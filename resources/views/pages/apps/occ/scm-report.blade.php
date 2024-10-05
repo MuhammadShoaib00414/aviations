@@ -11,33 +11,152 @@
             </ul>
         </div>
     </div>
-<div class="row mt-4 h-lg-45px">
-    <div class="col-lg-2 col-sm-6 mt-4 d-flex">
-        <label class="w-75px">Airline</label>
-        <select class="input rounded h-25px" >
-             <option value="airline1">AEE | A3</option>
-            <option value="airline2">EIN | EI</option>
-            <option value="airline3">BAW | BA</option>
-        </select>
+    <div class="card my-2">
+        <div class="card-body py-3 px-5">
+            <div class="row justify-content-center">
+                <h4 class="text-muted">Filter Criteria</h4>
+                <hr class="m-0">
+                <div class="col mx-4 mt-4 ">
+                    <label class="mb-0 w-60px">Airline</label>
+                    <select class="input rounded h-25px">
+                        <option value="2">
+                            4R | SEK | Star East Airlines
+                        </option>
+                        <option value="21">
+                            O8 | MTO | Marathon Airlines
+                        </option>
+                        <option value="32">
+                            KK | NGN | Leav Aviation
+                        </option>
+                        <option value="37">
+                            A3 | AEE | Aegean Airlines
+                        </option>
+                        <option value="38">
+                            EI | EIN | Aer Lingus
+                        </option>
+                        <option value="39">
+                            AH | DAH | Air Algerie
+                        </option>
+                        <option value="40">
+                            KC | KZR | Air Astana
+                        </option>
+                        <option value="41">
+                            AC | ACA | Air Canada
+                        </option>
+                        <option value="43">
+                            AI | AIC | Air India
+                        </option>
+                        <option value="44">
+                            YW | ANE | Air Nostrum
+                        </option>
+                        <option value="45">
+                            YP | APZ | Air Premia
+                        </option>
+                        <option value="47">
+                            AA | AAL | American Airlines
+                        </option>
+                        <option value="48">
+                            CJ | CFE | BA CityFlyer
+                        </option>
+                        <option value="49">
+                            BA | BAW | British Airways
+                        </option>
+                        <option value="51">
+                            MS | MSR | Egyptair
+                        </option>
+                        <option value="52">
+                            EY | ETD | Etihad Airways
+                        </option>
+                        <option value="53">
+                            ZQ | GER | German Airways
+                        </option>
+                        <option value="54">
+                            HG | HBN | Hibernian Airlines
+                        </option>
+                        <option value="55">
+                            IB | IBE | Iberia
+                        </option>
+                        <option value="56">
+                            I2 | IBS | IBERIA EXPRESS
+                        </option>
+                        <option value="57">
+                            LA | LAN | LATAM Airlines
+                        </option>
+                        <option value="58">
+                            NE | NMA | Nesma Airlines
+                        </option>
+                        <option value="59">
+                            WY | OMA | Oman Air
+                        </option>
+                        <option value="60">
+                            QR | QTR | Qatar Airways
+                        </option>
+                        <option value="61">
+                            SK | SAS | Scandinavian Airlines
+                        </option>
+                        <option value="62">
+                            QS | TVS | Smartwings
+                        </option>
+                        <option value="63">
+                            6D | TVQ | Smartwings Slovakia
+                        </option>
+                        <option value="65">
+                            TU | TAR | Tunisair
+                        </option>
+                        <option value="66">
+                            HY | UZB | Uzbekistan Airways
+                        </option>
+                        <option value="67">
+                            UK | VTI | Vistara
+                        </option>
+                        <option valgue="68">
+                            VY | VY | Vueling Airlines
+                        </option>
+                        <option value="72">
+                            UX | AEA | Air Europa
+                        </option>
+                        <option value="73">
+                            IV | GPX | GP Aviation
+                        </option>
+                        <option value="74">
+                            VN | HVN | Vietnam Airlines
+                        </option>
+                    </select>
+                </div>
+
+                <div class="col mx-4 mt-4  ">
+                    <label class="mb-0 w-60px">Airport</label>
+                    <select class="input  rounded h-25px">
+                        <option>EDDF | FRA</option>
+                        <option>EDDH | HAM</option>
+                        <option>EDDL | DUS</option>
+                    </select>
+                </div>
+                <div class="col mx-4 mt-4   ">
+                    <label class="my-0">Datetime </label>
+                    <input class="datepicker input  rounded h-25px" id="input4">
+                </div>
+                <div class="col mx-4 mt-4  ">
+                </div>
+                <div class="col mx-4 mt-4  ">
+                </div>
+            </div>
+        </div>
+        <div class="card-footer p-3">
+            <div class="row justify-content-end pe-lg-6">
+                <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                    <button type="submit" class="submitButton mx-0 submitButton-red">
+                        Reset
+                    </button>
+                </div>
+                <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                    <button type="submit" class="submitButton mx-0">
+                        Generate
+                    </button>
+                </div>
+            </div>
+        </div>
     </div>
-    <div class="col-lg-2 col-sm-6 mt-4  d-flex">
-        <label class="w-75px">Airport</label>
-        <select class="input rounded h-25px" >
-             <option value="airline1">FRA</option>
-            <option value="airline2">HAM</option>
-            <option value="airline3">DUS</option>
-        </select>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-4  d-flex">
-        <label  class="w-100px">Datetime</label>
-        <input type="datetime" class="input rounded h-25px datetimepicker-input">
-    </div>
-    <div class="col-lg-2 col-sm-6 mt-1 d-flex justify-content-end">
-        <button type="submit" class="submitButton">
-            Submit
-        </button>
-    </div>
-</div>
     <div class="add-search row align-items-center mt-md-1">
         <div class="add-button px-1 col-11 ms-2 col-lg-2 text-center text-md-start">
             <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
@@ -65,7 +184,7 @@
         </div>
         <div class="tab-pane fade show active" id="tabcreate" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
-                <div class="col searchCol">
+                <div class="col searchCol ps-12">
                     <div class="d-flex align-items-center position-relative my-1">
                         <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                             <span class="path1"></span>
@@ -76,14 +195,14 @@
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
-                    <div class="d-flex justify-content-end exportBtns">
+                    <div class="d-flex justify-content-end exportBtns pe-9">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
                         <div id="kt_datatable_export_menu"
                         class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"

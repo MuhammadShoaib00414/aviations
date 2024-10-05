@@ -46,174 +46,201 @@
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" href="#Roster-&-Hours-Reports" data-bs-toggle="tab"
-               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
                 Roster & Hours Reports
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#Expiry-Reports" data-bs-toggle="tab"
-               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-               id="airline_info" tabindex="-1">
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                id="airline_info" tabindex="-1">
                 Expiry Report
             </a>
         </li>
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#Expiry-Summary-Report" data-bs-toggle="tab"
-               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-               id="airline_service" tabindex="-1">
+                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                id="airline_service" tabindex="-1">
                 Expiry Summary Report
             </a>
         </li>
     </ul>
     <div class="tab-content">
         <div class="tab-pane fade show active " id="Roster-&-Hours-Reports" role="tabpanel"
-             aria-labelledby="flightsTab-tab">
-            <form id="rosterHoursReport">
-                 <div class="row mt-4">
-{{--                     <div class="col-lg-2 mt-2 col-sm-6 d-flex mt-2">--}}
-{{--                         <div class="w-60px mt-0">--}}
-{{--                             Airline--}}
-{{--                         </div>--}}
-{{--                         <div class="input-group">--}}
-{{--                             <select name="airline_ids[]" multiple class="input rounded multiselect h-20px" required>--}}
-{{--                                 @foreach ($airlines as $airline)--}}
-{{--                                     <option value="{{ $airline->id }}">--}}
-{{--                                         {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}--}}
-{{--                                     </option>--}}
-{{--                                 @endforeach--}}
-{{--                             </select>--}}
-{{--                         </div>--}}
-{{--                     </div>--}}
-                <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
-                    <label class="w-60px">Airline</label>
-                    <select class="input w-115px rounded h-25px" id="airline_id">
-                        <option value="" disabled="" selected="">Select Airline</option>
-                        @foreach ($airlines as $airline)
-                            <option value="{{ $airline->id }}">
-                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
+            aria-labelledby="flightsTab-tab">
+            <div class="card my-2">
+                <form id="rosterHoursReport">
+                    <div class="card-body py-3 px-5">
+                        <div class="row justify-content-center">
+                            <h4 class="text-muted">Filter Criteria</h4>
+                            <hr class="m-0">
+                            <div class="col mx-4 mt-4 ">
+                                <label class="mb-0 w-60px">Airline</label>
+                                <select class="input rounded h-25px" id="airline_id">
+                                    @foreach ($airlines as $airline)
+                                        <option value="{{ $airline->id }}">
+                                            {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
 
-                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-                    <label class="w-60px">Airport</label>
-                    <select class="input w-115px rounded h-25px" id="airport_id">
-                        <option value="" disabled="" selected="">Select Airport</option>
-                        @foreach ($airports as $airport)
-                            <option value="{{ $airport->id }}">
-                                 {{ $airport->iata_code }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-                    <label class="w-60px">SLA</label>
-                    <select class="input w-115px rounded h-25px" id="sla_service_id">
-                        <option value="" disabled="" selected="">Select SLA</option>
-                        @foreach($sla_services as $service)
-                            <option value="{{ $service->id }}">
-                                {{ $service->abbr }}
-                            </option>
-                        @endforeach
-                    </select>
-                </div>
-                <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
-                    <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                    <label class="w-100px mt-4 fs-5">Report Type</label>
-                    <select class="input w-115px rounded h-25px">
-                        <option value="" disabled="" selected="">Select Sector</option>
-                        <option value="airline1">Sector 1</option>
-                        <option value="airline2">Sector 2</option>
-                        <option value="airline3">Sector 3</option>
-                    </select>
-                </div>
-                <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
-                    <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                    <label class="w-115px mt-4 fs-5 ms-n2">Flight Number</label>
-                    <select class="input w-115px rounded h-25px ms-n3">
-                        <option value="" disabled="" selected="">Select Flight </option>
-                        <option value="airline1">Flight Number 1</option>
-                        <option value="airline2">Flight Number 2</option>
-                        <option value="airline3">Flight Number 3</option>
-                    </select>
-                </div>
-                <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex">
-                    <label class="w-150px">Export & Allocation Report</label>
-                    <input type="checkbox" class="input h-15px w-15px mt-2">
-                </div>
-                <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex pe-2">
-                    <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                    <label class="w-45px mt-4 fs-5">From</label>
-                    <input class="datepicker  input w-115px rounded h-25px">
-                </div>
-                <div class="col-lg-2 col-sm-6 mt-4 px-2 d-flex  ">
-                    <label class="w-60px">To </label>
-                    <input class="datepicker input w-115px rounded h-25px" id="input4">
-                </div>
-                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-                    <label class="w-60px">Year</label>
+                            <div class="col mx-4 mt-4  ">
+                                <label class="mb-0 w-60px">Airport</label>
+                                <select class="input  rounded h-25px" id="airport_id">
+                                    @foreach ($airports as $airport)
+                                        <option value="{{ $airport->id }}">
+                                            {{ $airport->iata_code }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col mx-4 mt-4  ">
+                                <label class="w-60px">SLA</label>
+                                <select class="input rounded h-25px" id="sla_service_id">
+                                    @foreach ($sla_services as $service)
+                                        <option value="{{ $service->id }}">
+                                            {{ $service->abbr }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col mx-4 mt-4  ">
+                                <div>
+                                    <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Report Type</label>
+                                </div>
+                                <div class="d-flex">
+                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                                    <select class="input  rounded h-25px ms-2  ">
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col mx-4 mt-4  ">
+                                <div>
+                                    <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
+                                </div>
+                                <div class="d-flex">
+                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                                    <select class="input  rounded h-25px ms-2  ">
+                                        <option value="airline1">Flight Number 1</option>
+                                        <option value="airline2">Flight Number 2</option>
+                                        <option value="airline3">Flight Number 3</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row justify-content-center">
+                            <div class="col mx-4 mt-4 d-flex justify-content-end align-items-center">
+                                <label class="mt-6 mb-0">Export & Allocation Report</label>
+                                <input type="checkbox" class="input h-15px w-15px mt-6">
+                            </div>
+                            <div class="col mx-4 mt-4 ">
+                                <div>
+                                    <label class=" fs-7 my-0 ms-lg-9">From</label>
+                                </div>
+                                <div class="d-flex">
+                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                                    <input class="datepicker  input  rounded h-25px ms-2  ">
+                                </div>
+                            </div>
+                            <div class="col mx-4 mt-4   ">
+                                <label class="my-0 ms-2">To </label>
+                                <input class="datepicker input  rounded h-25px" id="input4">
+                            </div>
+                            <div class="col mx-4 mt-4  ">
+                                <div>
+                                    <label class=" fs-7 my-0 ms-lg-9">Year</label>
+                                </div>
+                                <div class="d-flex">
+                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                                    <select class="input  rounded h-25px ms-2  ">
+                                        <option value="flight1">2023</option>
+                                        <option value="flight2">2022</option>
+                                        <option value="flight3">2021</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col mx-4 mt-4  ">
+                                <div>
+                                    <label class=" fs-7 my-0 ms-lg-9">Month</label>
+                                </div>
+                                <div class="d-flex">
+                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                                    <select class="input  rounded h-25px ms-2  ">
+                                        <option value="flight1">Jan</option>
+                                        <option value="flight2">Feb</option>
+                                        <option value="flight3">Mar</option>
+                                    </select>
+                                </div>
+                            </div>
 
-                    <select class="input w-115px rounded h-25px">
-                        <option value="flight1">2023</option>
-                        <option value="flight2">2022</option>
-                        <option value="flight3">2021</option>
-                    </select>
-                </div>
-                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-                    <label class="w-60px">Month</label>
 
-                    <select class="input w-115px rounded h-25px">
-                        <option value="flight1">Jan</option>
-                        <option value="flight2">Feb</option>
-                        <option value="flight3">Mar</option>
-                    </select>
-                </div>
 
-                <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex ">
-                    <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-                    <label class="w-45px  mt-4 fs-5">Period</label>
-                    <select class="input w-115px rounded h-25px">
-                        <option>Yearly</option>
-                        <option>Monthly</option>
-                        <option>Daily</option>
-                    </select>
-                </div>
-                <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
-                    <button type="submit" class="submitButton">
-                        Submit
-                    </button>
-                </div>
+                        </div>
+                        <div class="row">
+                            <div class="col mx-4 mt-4   ">
+                                <div>
+                                    <label class=" fs-7 my-0 ms-lg-9">Period</label>
+                                </div>
+                                <div class="d-flex">
+                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                                    <select class="input  rounded h-25px ms-2  ">
+                                        <option>Yearly</option>
+                                        <option>Monthly</option>
+                                        <option>Daily</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col mx-4"></div>
+                            <div class="col mx-4"></div>
+                            <div class="col mx-4"></div>
+                            <div class="col mx-4"></div>
+                        </div>
+                    </div>
+                    <div class="card-footer p-3">
+                        <div class="row justify-content-end pe-6">
+                            <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                                <button type="submit" class="submitButton mx-0 submitButton-red">
+                                    Reset
+                                </button>
+                            </div>
+                            <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                                <button type="submit" class="submitButton mx-0">
+                                    Generate
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
             </div>
-            </form>
 
             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#Hours-Report" data-bs-toggle="tab"
-                       class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent active">
+                        class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent active">
                         Hours Report
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#Export-Roster" data-bs-toggle="tab"
-                       tabindex="-1">
+                        role="tab" aria-selected="false" href="#Export-Roster" data-bs-toggle="tab"
+                        tabindex="-1">
                         Export Roster
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#Staff-Allocation-Report" data-bs-toggle="tab"
-                       tabindex="-1">
+                        role="tab" aria-selected="false" href="#Staff-Allocation-Report" data-bs-toggle="tab"
+                        tabindex="-1">
                         Staff Allocation Report
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#By-Staff" data-bs-toggle="tab" tabindex="-1">
+                        role="tab" aria-selected="false" href="#By-Staff" data-bs-toggle="tab" tabindex="-1">
                         By Staff
                         <span class="underline"></span>
                     </a>
@@ -221,31 +248,31 @@
 
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#Office-Duties" data-bs-toggle="tab"
-                       tabindex="-1">
+                        role="tab" aria-selected="false" href="#Office-Duties" data-bs-toggle="tab"
+                        tabindex="-1">
                         Office Duties
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#By-Airline" data-bs-toggle="tab"
-                       tabindex="-1">
+                        role="tab" aria-selected="false" href="#By-Airline" data-bs-toggle="tab"
+                        tabindex="-1">
                         By Airline
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#By-Flight" data-bs-toggle="tab" tabindex="-1">
+                        role="tab" aria-selected="false" href="#By-Flight" data-bs-toggle="tab" tabindex="-1">
                         By Flight
                         <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-                       role="tab" aria-selected="false" href="#By-Flight-Date" data-bs-toggle="tab"
-                       tabindex="-1">
+                        role="tab" aria-selected="false" href="#By-Flight-Date" data-bs-toggle="tab"
+                        tabindex="-1">
                         By Flight Date
                         <span class="underline"></span>
                     </a>
@@ -253,37 +280,39 @@
 
             </ul>
             <div class="tab-content">
-                {{--Hours Report Tab--}}
+                {{-- Hours Report Tab --}}
                 <div class="tab-pane fade show active" id="Hours-Report" role="tabpanel"
-                     aria-labelledby="flightsTab-tab">
+                    aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
-                        <table id="rosterHoursReportTable"  class="table dataTable tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="rosterHoursReportTable"
+                            class="table dataTable tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Airline</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Flight Number</th>
-                                <th class="px-5 align-middle" rowspan="2">Sector</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Service Type</th>
-                                <th class="px-5 align-middle" rowspan="2">Type</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Date Time</th>
-                                <th class="px-5 align-middle" rowspan="2">Type</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Date Time</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Staff Number</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">First Name</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Last Name</th>
-                                <th class="px-5 align-middle" rowspan="2">Postion</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Base</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Service</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Start Date Time</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Release Date Time</th>
-                            </tr>
-                            <tr>
-                                <th>PLN</th>
-                                <th>ACT</th>
-                                <th>PLN</th>
-                                <th>ACT</th>
-                            </tr>
+                                <tr>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Airline</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Flight Number</th>
+                                    <th class="px-5 align-middle" rowspan="2">Sector</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Service Type</th>
+                                    <th class="px-5 align-middle" rowspan="2">Type</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Date Time</th>
+                                    <th class="px-5 align-middle" rowspan="2">Type</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Date Time</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Staff Number</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">First Name</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Last Name</th>
+                                    <th class="px-5 align-middle" rowspan="2">Postion</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Base</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Service</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Start Date Time</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Release Date Time
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th>PLN</th>
+                                    <th>ACT</th>
+                                    <th>PLN</th>
+                                    <th>ACT</th>
+                                </tr>
                             </thead>
                             <tbody id="hoursReportTable">
 
@@ -293,34 +322,34 @@
                         </table>
                     </div>
                 </div>
-                {{--End Hours Report Tab--}}
+                {{-- End Hours Report Tab --}}
 
-                {{--Export Roster Tab--}}
+                {{-- Export Roster Tab --}}
                 <div class="tab-pane fade" id="Export-Roster" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                     data-kt-menu="true">
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -341,7 +370,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -349,7 +378,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                         data-kt-menu="true" id="kt-toolbar-filter">
+                                        data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -359,7 +388,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                            name="filter_status" id="filter_status">
+                                                        name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -372,8 +401,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                        data-kt-menu-dismiss="true"
-                                                        data-kt-docs-table-filter="filter">Apply</button>
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -382,24 +411,26 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table id="staffExportRosterTable" class="table tableStandard table-bordered border-dark mt-0 align-middle">
+                        <table id="staffExportRosterTable"
+                            class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
-                            <tr>
-                                <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">Flight Number (Sector)</th>
-                                <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">STD</th>
-                                <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">STA</th>
-                                @foreach($services as $service)
-                                    <th class="px-5" colspan="3">{{ $service->abbr }}</th>
-                                @endforeach
+                                <tr>
+                                    <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">Flight Number
+                                        (Sector)</th>
+                                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">STD</th>
+                                    <th rowspan="2" nowrap="nowrap" class="px-5 align-middle">STA</th>
+                                    @foreach ($services as $service)
+                                        <th class="px-5" colspan="3">{{ $service->abbr }}</th>
+                                    @endforeach
 
-                            </tr>
-                            <tr>
-                                @foreach($services as $service)
-                                    <th nowrap="nowrap" class="px-5">Staff</th>
-                                    <th nowrap="nowrap" class="px-5">Start - PLN</th>
-                                    <th class="px-5" nowrap="nowrap">End - PLN</th>
-                                @endforeach
-                            </tr>
+                                </tr>
+                                <tr>
+                                    @foreach ($services as $service)
+                                        <th nowrap="nowrap" class="px-5">Staff</th>
+                                        <th nowrap="nowrap" class="px-5">Start - PLN</th>
+                                        <th class="px-5" nowrap="nowrap">End - PLN</th>
+                                    @endforeach
+                                </tr>
                             </thead>
                             <tbody id="exportRostter">
 
@@ -407,35 +438,35 @@
                         </table>
                     </div>
                 </div>
-                {{--End Export Roster Tab--}}
+                {{-- End Export Roster Tab --}}
 
                 {{-- Staff Allocation Tab --}}
                 <div class="tab-pane fade" id="Staff-Allocation-Report" role="tabpanel"
-                     aria-labelledby="flightsTab-tab">
+                    aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                     data-kt-menu="true">
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -456,7 +487,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -464,7 +495,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                         data-kt-menu="true" id="kt-toolbar-filter">
+                                        data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -474,7 +505,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                            name="filter_status" id="filter_status">
+                                                        name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -487,8 +518,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                        data-kt-menu-dismiss="true"
-                                                        data-kt-docs-table-filter="filter">Apply</button>
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -498,52 +529,52 @@
                     </div>
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"
-                               id="staffAllocationTable">
+                            id="staffAllocationTable">
                             <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5">Flight Number (Sector)</th>
-                                <th class="px-5" nowrap="nowrap">STD</th>
-                                <th nowrap="nowrap" class="px-5">STA</th>
+                                <tr>
+                                    <th nowrap="nowrap" class="px-5">Flight Number (Sector)</th>
+                                    <th class="px-5" nowrap="nowrap">STD</th>
+                                    <th nowrap="nowrap" class="px-5">STA</th>
 
-                                 @foreach($services as $service)
-                                    <th class="px-5" nowrap="nowrap">{{$service->abbr}}</th>
-                                 @endforeach
-                            </tr>
+                                    @foreach ($services as $service)
+                                        <th class="px-5" nowrap="nowrap">{{ $service->abbr }}</th>
+                                    @endforeach
+                                </tr>
                             </thead>
-                            <tbody id="allocation_report" >
+                            <tbody id="allocation_report">
 
                             </tbody>
                         </table>
                     </div>
                 </div>
-                {{--End Staff Allocation Tab --}}
+                {{-- End Staff Allocation Tab --}}
 
-                {{--By Staff Tab--}}
+                {{-- By Staff Tab --}}
                 <div class="tab-pane fade " id="By-Staff" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                     data-kt-menu="true">
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -564,7 +595,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -572,7 +603,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                         data-kt-menu="true" id="kt-toolbar-filter">
+                                        data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -582,7 +613,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                            name="filter_status" id="filter_status">
+                                                        name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -595,8 +626,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                        data-kt-menu-dismiss="true"
-                                                        data-kt-docs-table-filter="filter">Apply</button>
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -605,65 +636,66 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table id="byStaffTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="byStaffTable"
+                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">No</th>
-                                <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Staff No</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">First Name</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Last Name</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Postion</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Cost Crnter</th>
-                                <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Company</th>
-                                <th class="px-5 align-middle" rowspan="3">Base</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">P/F</th>
-                                <th class="px-5 align-middle" colspan="4" nowrap="nowrap">Office Duties</th>
-                                <th class="px-5 align-middle" colspan="4" nowrap="nowrap">Roster Hours</th>
-                                <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Office Breaks</th>
-                                <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Total Hours</th>
-                            </tr>
-                            <tr>
-                                <th nowrap="nowrap" class="px-5" colspan="2">
-                                Planned Hours
-                                </th>
-                                <th nowrap="nowrap" class="px-5" colspan="2">
-                                    Actual Hours
-                                </th>
-                                <th nowrap="nowrap" class="px-5" colspan="2">
-                                Planned Hours
-                                </th>
-                                <th nowrap="nowrap" class="px-5" colspan="2">
-                                    Actual Hours
-                                </th>
+                                <tr>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">No</th>
+                                    <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Staff No</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">First Name</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Last Name</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Postion</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Cost Crnter</th>
+                                    <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Company</th>
+                                    <th class="px-5 align-middle" rowspan="3">Base</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">P/F</th>
+                                    <th class="px-5 align-middle" colspan="4" nowrap="nowrap">Office Duties</th>
+                                    <th class="px-5 align-middle" colspan="4" nowrap="nowrap">Roster Hours</th>
+                                    <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Office Breaks</th>
+                                    <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Total Hours</th>
+                                </tr>
+                                <tr>
+                                    <th nowrap="nowrap" class="px-5" colspan="2">
+                                        Planned Hours
+                                    </th>
+                                    <th nowrap="nowrap" class="px-5" colspan="2">
+                                        Actual Hours
+                                    </th>
+                                    <th nowrap="nowrap" class="px-5" colspan="2">
+                                        Planned Hours
+                                    </th>
+                                    <th nowrap="nowrap" class="px-5" colspan="2">
+                                        Actual Hours
+                                    </th>
 
-                            </tr>
-                            <tr>
-                                <th nowrap="nowrap" class="px-5">
-                                    With Overlap
-                                </th>
-                                <th nowrap="nowrap" class="px-5">
-                                    Without Overlap
-                                </th>
-                                <th nowrap="nowrap" class="px-5">
-                                    With Overlap
-                                </th>
-                                <th nowrap="nowrap" class="px-5">
-                                    Without Overlap
-                                </th>
+                                </tr>
+                                <tr>
+                                    <th nowrap="nowrap" class="px-5">
+                                        With Overlap
+                                    </th>
+                                    <th nowrap="nowrap" class="px-5">
+                                        Without Overlap
+                                    </th>
+                                    <th nowrap="nowrap" class="px-5">
+                                        With Overlap
+                                    </th>
+                                    <th nowrap="nowrap" class="px-5">
+                                        Without Overlap
+                                    </th>
 
-                                <th nowrap="nowrap" class="px-5">
-                                    With Overlap
-                                </th>
-                                <th nowrap="nowrap" class="px-5">
-                                    Without Overlap
-                                </th>
-                                <th nowrap="nowrap" class="px-5">
-                                    With Overlap
-                                </th>
-                                <th nowrap="nowrap" class="px-5">
-                                    Without Overlap
-                                </th>
-                            </tr>
+                                    <th nowrap="nowrap" class="px-5">
+                                        With Overlap
+                                    </th>
+                                    <th nowrap="nowrap" class="px-5">
+                                        Without Overlap
+                                    </th>
+                                    <th nowrap="nowrap" class="px-5">
+                                        With Overlap
+                                    </th>
+                                    <th nowrap="nowrap" class="px-5">
+                                        Without Overlap
+                                    </th>
+                                </tr>
                             </thead>
                             <tbody>
 
@@ -673,34 +705,34 @@
                         </table>
                     </div>
                 </div>
-                {{--End By Staff Tab--}}
+                {{-- End By Staff Tab --}}
 
-                {{--Office Duties Tab--}}
+                {{-- Office Duties Tab --}}
                 <div class="tab-pane fade " id="Office-Duties" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                     data-kt-menu="true">
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -721,7 +753,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -729,7 +761,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                         data-kt-menu="true" id="kt-toolbar-filter">
+                                        data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -739,7 +771,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                            name="filter_status" id="filter_status">
+                                                        name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -752,8 +784,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                        data-kt-menu-dismiss="true"
-                                                        data-kt-docs-table-filter="filter">Apply</button>
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -762,31 +794,32 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table id="officeDutyTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="officeDutyTable"
+                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Staff No</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">First Name</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Last Name</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Postion</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Cost Crnter</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Company</th>
-                                <th class="px-5 align-middle" rowspan="2">Base</th>
-                                <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Duty</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Planned</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">PLN-Duration</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Actual</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">ACT-Duration</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">RMKS</th>
-                                <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Created At</th>
-                            </tr>
-                            <tr>
-                                <th class="px-5 align-middle" nowrap="nowrap">From</th>
-                                <th class="px-5 align-middle" nowrap="nowrap">To</th>
-                                <th class="px-5 align-middle" nowrap="nowrap">From</th>
-                                <th class="px-5 align-middle" nowrap="nowrap">To</th>
-                            </tr>
+                                <tr>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Staff No</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">First Name</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Last Name</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Postion</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Cost Crnter</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Company</th>
+                                    <th class="px-5 align-middle" rowspan="2">Base</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Duty</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Planned</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">PLN-Duration</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Actual</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">ACT-Duration</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">RMKS</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Created At</th>
+                                </tr>
+                                <tr>
+                                    <th class="px-5 align-middle" nowrap="nowrap">From</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">To</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">From</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap">To</th>
+                                </tr>
                             </thead>
                             <tbody>
 
@@ -797,35 +830,35 @@
                         </table>
                     </div>
                 </div>
-                {{--End Office Duties Tab--}}
+                {{-- End Office Duties Tab --}}
 
 
-                {{--By Airline Tab--}}
+                {{-- By Airline Tab --}}
                 <div class="tab-pane fade " id="By-Airline" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                     data-kt-menu="true">
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -846,7 +879,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -854,7 +887,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                         data-kt-menu="true" id="kt-toolbar-filter">
+                                        data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -864,7 +897,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                            name="filter_status" id="filter_status">
+                                                        name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -877,8 +910,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                        data-kt-menu-dismiss="true"
-                                                        data-kt-docs-table-filter="filter">Apply</button>
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -887,15 +920,16 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table id="airlineDataTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="airlineDataTable"
+                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                <th class="px-5" nowrap="nowrap">Logo</th>
-                                <th nowrap="nowrap" class="px-5">Airline</th>
-                                <th nowrap="nowrap" class="px-5">Planned Hours</th>
-                                <th nowrap="nowrap" class="px-5">Actual Hours</th>
-                            </tr>
+                                <tr>
+                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                    <th class="px-5" nowrap="nowrap">Logo</th>
+                                    <th nowrap="nowrap" class="px-5">Airline</th>
+                                    <th nowrap="nowrap" class="px-5">Planned Hours</th>
+                                    <th nowrap="nowrap" class="px-5">Actual Hours</th>
+                                </tr>
                             </thead>
                             <tbody>
 
@@ -903,34 +937,34 @@
                         </table>
                     </div>
                 </div>
-                {{--End By Airline Tab--}}
+                {{-- End By Airline Tab --}}
 
-                {{--By Flight Tab--}}
+                {{-- By Flight Tab --}}
                 <div class="tab-pane fade " id="By-Flight" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" id="flightSearch" name="datatables-search"
-                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                     data-kt-menu="true">
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -951,7 +985,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -959,7 +993,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                         data-kt-menu="true" id="kt-toolbar-filter">
+                                        data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -969,7 +1003,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                            name="filter_status" id="filter_status">
+                                                        name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -982,8 +1016,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                        data-kt-menu-dismiss="true"
-                                                        data-kt-docs-table-filter="filter">Apply</button>
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -992,14 +1026,15 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table  id="flightDataTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="flightDataTable"
+                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                <th class="px-5" nowrap="nowrap">Flight</th>
-                                <th nowrap="nowrap" class="px-5">Planned Hours</th>
-                                <th nowrap="nowrap" class="px-5">Actual Hours</th>
-                            </tr>
+                                <tr>
+                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                    <th class="px-5" nowrap="nowrap">Flight</th>
+                                    <th nowrap="nowrap" class="px-5">Planned Hours</th>
+                                    <th nowrap="nowrap" class="px-5">Actual Hours</th>
+                                </tr>
                             </thead>
                             <tbody>
 
@@ -1007,35 +1042,34 @@
                         </table>
                     </div>
                 </div>
-                {{--End By Flight Tab--}}
+                {{-- End By Flight Tab --}}
 
-                {{--By Flight Date Tab--}}
-                <div class="tab-pane fade " id="By-Flight-Date" role="tabpanel"
-                     aria-labelledby="flightsTab-tab">
+                {{-- By Flight Date Tab --}}
+                <div class="tab-pane fade " id="By-Flight-Date" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol">
+                        <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
                                 <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" id="byFlightDateSearchField"  name="byFlightDateSearchField"
-                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns">
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
-                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu"
-                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                     data-kt-menu="true">
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -1056,7 +1090,7 @@
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
                                     <button type="button" class="btn btn-primary btn-sm"
-                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
@@ -1064,7 +1098,7 @@
                                         Filters
                                     </button>
                                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                         data-kt-menu="true" id="kt-toolbar-filter">
+                                        data-kt-menu="true" id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -1074,7 +1108,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid"
-                                                            name="filter_status" id="filter_status">
+                                                        name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -1087,8 +1121,8 @@
                                                     data-kt-menu-dismiss="true"
                                                     data-kt-docs-table-filter="reset">Reset</button>
                                                 <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                        data-kt-menu-dismiss="true"
-                                                        data-kt-docs-table-filter="filter">Apply</button>
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -1097,19 +1131,20 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table id="byFlightDateTable" class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table id="byFlightDateTable"
+                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
                             <thead class="text-center">
-                            <tr>
-                                <th nowrap="nowrap" class="px-5 w-1">No</th>
-                                <th class="px-5" nowrap="nowrap">Flight Number</th>
-                                <th class="px-5" nowrap="nowrap">SVC Type</th>
-                                <th nowrap="nowrap" class="px-5">STA</th>
-                                <th nowrap="nowrap" class="px-5">STD</th>
-                                <th class="px-5" nowrap="nowrap">ATA</th>
-                                <th class="px-5" nowrap="nowrap">ATD</th>
-                                <th nowrap="nowrap" class="px-5">Planned Hours</th>
-                                <th nowrap="nowrap" class="px-5">Actual Hours</th>
-                            </tr>
+                                <tr>
+                                    <th nowrap="nowrap" class="px-5 w-1">No</th>
+                                    <th class="px-5" nowrap="nowrap">Flight Number</th>
+                                    <th class="px-5" nowrap="nowrap">SVC Type</th>
+                                    <th nowrap="nowrap" class="px-5">STA</th>
+                                    <th nowrap="nowrap" class="px-5">STD</th>
+                                    <th class="px-5" nowrap="nowrap">ATA</th>
+                                    <th class="px-5" nowrap="nowrap">ATD</th>
+                                    <th nowrap="nowrap" class="px-5">Planned Hours</th>
+                                    <th nowrap="nowrap" class="px-5">Actual Hours</th>
+                                </tr>
                             </thead>
                             <tbody>
 
@@ -1117,7 +1152,7 @@
                         </table>
                     </div>
                 </div>
-                {{--End By Flight Date Tab--}}
+                {{-- End By Flight Date Tab --}}
 
 
             </div>
@@ -1133,7 +1168,7 @@
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 
     @push('scripts')
-        <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             $(document).ready(function() {
                 $('.multiselect').multiselect({
@@ -1152,7 +1187,7 @@
 </x-default-layout>
 
 <script>
-    $(document).ready(function () {
+    $(document).ready(function() {
         // Roster Hours Report
         $('#rosterHoursReport').submit(function(event) {
             event.preventDefault(); // Prevent the form from submitting the default way
@@ -1174,7 +1209,8 @@
                 method: 'POST',
                 data: formData,
                 headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // CSRF token for security
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
+                        'content') // CSRF token for security
                 },
                 success: function(response) {
                     // Parse the response
@@ -1224,7 +1260,7 @@
                             <td class="text-nowrap">${row.actual_release_date_time}</td>
                         </tr>
                     `);
-                 });
+                    });
 
                     // Destroy any existing DataTable instance before reinitializing
                     if (!$.fn.DataTable.isDataTable('#rosterHoursReportTable')) {
@@ -1235,9 +1271,12 @@
                             paging: true,
                             searching: true,
                             pageLength: 500,
-                            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                            lengthMenu: [
+                                [10, 25, 50, 100, 500, -1],
+                                [10, 25, 50, 100, 500, "All"]
+                            ],
                             fixedHeader: true,
-                            scrollX: true,   // Enable horizontal scrolling
+                            scrollX: true, // Enable horizontal scrolling
                             fixedColumns: {
                                 leftColumns: 4,
 
@@ -1245,7 +1284,7 @@
 
                         });
 
-                    }else{
+                    } else {
                         $('#rosterHoursReportTable').DataTable().clear().destroy();
 
                     }
@@ -1261,7 +1300,7 @@
 
         // Export Roster Report
 
-        $('a[href="#Export-Roster"]').on('shown.bs.tab', function (){
+        $('a[href="#Export-Roster"]').on('shown.bs.tab', function() {
 
             if (!$.fn.DataTable.isDataTable('#staffExportRosterTable')) {
 
@@ -1272,13 +1311,16 @@
                     searching: true,
                     paging: true,
                     pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
 
                     ajax: {
                         url: '/export-report',
                         type: 'GET',
                         dataSrc: '',
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error('Error fetching staff export data:', error);
                         }
                     },
@@ -1292,12 +1334,10 @@
                         { "data": "{{ $service->abbr }}_time_out" },
                         @endforeach
                     ],
-                    columnDefs: [
-                        {
-                            targets: '_all',
-                            className: 'text-center align-middle'
-                        }
-                    ]
+                    columnDefs: [{
+                        targets: '_all',
+                        className: 'text-center align-middle'
+                    }]
                 });
 
             } else {
@@ -1307,7 +1347,7 @@
 
 
         // Staff Allocation Report
-        $('a[href="#Staff-Allocation-Report"]').on('shown.bs.tab', function () {
+        $('a[href="#Staff-Allocation-Report"]').on('shown.bs.tab', function() {
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#staffAllocationTable')) {
 
@@ -1316,30 +1356,38 @@
                     searching: true,
                     paging: true,
                     pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, -1], [10, 25, 50, 100, "All"]],
+                    lengthMenu: [
+                        [10, 25, 50, 100, -1],
+                        [10, 25, 50, 100, "All"]
+                    ],
 
                     ajax: {
                         url: '/staff-allocation-report',
                         type: 'GET',
                         dataSrc: '',
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error('Error fetching staff allocation data:', error);
                         }
                     },
-                    columns: [
-                        { "data": "flight_number" },
-                        { "data": "std" },
-                        { "data": "sta" },
-                            @foreach($services as $service)
-                        { "data": "{{ $service->abbr }}" },
+                    columns: [{
+                            "data": "flight_number"
+                        },
+                        {
+                            "data": "std"
+                        },
+                        {
+                            "data": "sta"
+                        },
+                        @foreach ($services as $service)
+                            {
+                                "data": "{{ $service->abbr }}"
+                            },
                         @endforeach
                     ],
-                    columnDefs: [
-                        {
-                            targets: '_all',
-                            className: 'text-center align-middle'
-                        }
-                    ]
+                    columnDefs: [{
+                        targets: '_all',
+                        className: 'text-center align-middle'
+                    }]
                 });
             } else {
                 // If already initialized, just reload the data
@@ -1350,7 +1398,7 @@
 
 
         // By Staff Report
-        $('a[href="#By-Staff"]').on('shown.bs.tab', function () {
+        $('a[href="#By-Staff"]').on('shown.bs.tab', function() {
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#byStaffTable')) {
                 $('#byStaffTable').DataTable({
@@ -1358,7 +1406,10 @@
                     searching: true,
                     paging: true,
                     pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
@@ -1368,30 +1419,67 @@
                         url: '/get-staff-data',
                         type: 'GET',
 
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error('Error fetching staff data:', error);
                         }
                     },
-                    "columns": [
-                        { "data": "no" },
-                        { "data": "staff_no" },
-                        { "data": "first_name" },
-                        { "data": "last_name" },
-                        { "data": "position" },
-                        { "data": "cost_center" },
-                        { "data": "company" },
-                        { "data": "base" },
-                        { "data": "pf" },
-                        { "data": "planned_hours_with_overlap" },
-                        { "data": "planned_hours_without_overlap" },
-                        { "data": "actual_hours_with_overlap" },
-                        { "data": "actual_hours_without_overlap" },
-                        { "data": "roster_hours_planned_with_overlap" },
-                        { "data": "roster_hours_planned_without_overlap" },
-                        { "data": "roster_hours_actual_with_overlap" },
-                        { "data": "roster_hours_actual_without_overlap" },
-                        { "data": "office_breaks" },
-                        { "data": "total_hours" }
+                    "columns": [{
+                            "data": "no"
+                        },
+                        {
+                            "data": "staff_no"
+                        },
+                        {
+                            "data": "first_name"
+                        },
+                        {
+                            "data": "last_name"
+                        },
+                        {
+                            "data": "position"
+                        },
+                        {
+                            "data": "cost_center"
+                        },
+                        {
+                            "data": "company"
+                        },
+                        {
+                            "data": "base"
+                        },
+                        {
+                            "data": "pf"
+                        },
+                        {
+                            "data": "planned_hours_with_overlap"
+                        },
+                        {
+                            "data": "planned_hours_without_overlap"
+                        },
+                        {
+                            "data": "actual_hours_with_overlap"
+                        },
+                        {
+                            "data": "actual_hours_without_overlap"
+                        },
+                        {
+                            "data": "roster_hours_planned_with_overlap"
+                        },
+                        {
+                            "data": "roster_hours_planned_without_overlap"
+                        },
+                        {
+                            "data": "roster_hours_actual_with_overlap"
+                        },
+                        {
+                            "data": "roster_hours_actual_without_overlap"
+                        },
+                        {
+                            "data": "office_breaks"
+                        },
+                        {
+                            "data": "total_hours"
+                        }
                     ]
                 });
             } else {
@@ -1400,7 +1488,7 @@
         });
 
         // By Office Duty Report
-        $('a[href="#Office-Duties"]').on('shown.bs.tab', function () {
+        $('a[href="#Office-Duties"]').on('shown.bs.tab', function() {
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#officeDutyTable')) {
                 $('#officeDutyTable').DataTable({
@@ -1408,7 +1496,10 @@
                     searching: true,
                     paging: true,
                     pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
                     fixedColumns: {
                         leftColumns: 4
                     },
@@ -1416,28 +1507,78 @@
                         url: '/get-office-duty-data',
                         type: 'GET',
                         dataType: 'json',
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error('Error fetching office duty data:', error);
                         }
                     },
-                    columns: [
-                        { data: 'no', title: 'No' },
-                        { data: 'staff_no', title: 'Staff No' },
-                        { data: 'first_name', title: 'First Name' },
-                        { data: 'last_name', title: 'Last Name' },
-                        { data: 'position', title: 'Position' },
-                        { data: 'cost_center', title: 'Cost Center' },
-                        { data: 'company', title: 'Company' },
-                        { data: 'base', title: 'Base' },
-                        { data: 'duty', title: 'Duty' },
-                        { data: 'planned_from', title: 'Planned From' },
-                        { data: 'planned_to', title: 'Planned To' },
-                        { data: 'planned_duration', title: 'PLN-Duration' },
-                        { data: 'actual_from', title: 'Actual From' },
-                        { data: 'actual_to', title: 'Actual To' },
-                        { data: 'actual_duration', title: 'ACT-Duration' },
-                        { data: 'remarks', title: 'Remarks' },
-                        { data: 'created_at', title: 'Created At' }
+                    columns: [{
+                            data: 'no',
+                            title: 'No'
+                        },
+                        {
+                            data: 'staff_no',
+                            title: 'Staff No'
+                        },
+                        {
+                            data: 'first_name',
+                            title: 'First Name'
+                        },
+                        {
+                            data: 'last_name',
+                            title: 'Last Name'
+                        },
+                        {
+                            data: 'position',
+                            title: 'Position'
+                        },
+                        {
+                            data: 'cost_center',
+                            title: 'Cost Center'
+                        },
+                        {
+                            data: 'company',
+                            title: 'Company'
+                        },
+                        {
+                            data: 'base',
+                            title: 'Base'
+                        },
+                        {
+                            data: 'duty',
+                            title: 'Duty'
+                        },
+                        {
+                            data: 'planned_from',
+                            title: 'Planned From'
+                        },
+                        {
+                            data: 'planned_to',
+                            title: 'Planned To'
+                        },
+                        {
+                            data: 'planned_duration',
+                            title: 'PLN-Duration'
+                        },
+                        {
+                            data: 'actual_from',
+                            title: 'Actual From'
+                        },
+                        {
+                            data: 'actual_to',
+                            title: 'Actual To'
+                        },
+                        {
+                            data: 'actual_duration',
+                            title: 'ACT-Duration'
+                        },
+                        {
+                            data: 'remarks',
+                            title: 'Remarks'
+                        },
+                        {
+                            data: 'created_at',
+                            title: 'Created At'
+                        }
                     ]
                 });
             } else {
@@ -1446,7 +1587,7 @@
         });
 
         // By Airline Report
-        $('a[href="#By-Airline"]').on('shown.bs.tab', function () {
+        $('a[href="#By-Airline"]').on('shown.bs.tab', function() {
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#airlineDataTable')) {
                 $('#airlineDataTable').DataTable({
@@ -1454,23 +1595,41 @@
                     searching: true,
                     paging: true,
                     pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
                     ajax: {
                         url: '/get-airline-data',
                         type: 'GET',
                         dataType: 'json',
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error('Error fetching airline data:', error);
                         }
                     },
-                    columns: [
-                        { data: 'no', title: 'No' },
-                        { data: 'logo', title: 'Logo', render: function(data, type, row) {
+                    columns: [{
+                            data: 'no',
+                            title: 'No'
+                        },
+                        {
+                            data: 'logo',
+                            title: 'Logo',
+                            render: function(data, type, row) {
                                 return `<img class="ops-airline-logo w-70px" src="${data}" />`;
-                            }},
-                        { data: 'airline', title: 'Airline' },
-                        { data: 'planned_hours', title: 'Planned Hours' },
-                        { data: 'actual_hours', title: 'Actual Hours' }
+                            }
+                        },
+                        {
+                            data: 'airline',
+                            title: 'Airline'
+                        },
+                        {
+                            data: 'planned_hours',
+                            title: 'Planned Hours'
+                        },
+                        {
+                            data: 'actual_hours',
+                            title: 'Actual Hours'
+                        }
                     ]
                 });
             } else {
@@ -1494,15 +1653,26 @@
                         url: '/get-flight-data',  // Corrected URL for fetching flight data
                         type: 'GET',
                         dataType: 'json',
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error('Error fetching flight data:', error);
                         }
                     },
-                    columns: [
-                        { data: 'no', title: 'No' },
-                        { data: 'flight', title: 'Flight' },
-                        { data: 'planned_hours', title: 'Planned Hours' },
-                        { data: 'actual_hours', title: 'Actual Hours' }
+                    columns: [{
+                            data: 'no',
+                            title: 'No'
+                        },
+                        {
+                            data: 'flight',
+                            title: 'Flight'
+                        },
+                        {
+                            data: 'planned_hours',
+                            title: 'Planned Hours'
+                        },
+                        {
+                            data: 'actual_hours',
+                            title: 'Actual Hours'
+                        }
                     ]
                 });
 
@@ -1517,43 +1687,72 @@
 
 
         // By Flight Date
-        $('a[href="#By-Flight-Date"]').on('shown.bs.tab', function () {
-           var byFlightDate;
+        $('a[href="#By-Flight-Date"]').on('shown.bs.tab', function() {
+            var byFlightDate;
 
             if ($.fn.DataTable.isDataTable('#byFlightDateTable')) {
                 $('#byFlightDateTable').DataTable().destroy(); // Destroy previous instance if it exists
             }
 
-            byFlightDate= $('#byFlightDateTable').DataTable({
+            byFlightDate = $('#byFlightDateTable').DataTable({
                 processing: true,
                 searching: true,
                 paging: true,
                 pageLength: 500,
-                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
                 fixedHeader: true,
-                scrollX: true,   // Enable horizontal scrolling
+                scrollX: true, // Enable horizontal scrolling
                 fixedColumns: {
                     leftColumns: 3,
 
                 },
                 ajax: {
-                    url: '/get-flight-by-date',  // URL to fetch flight data by date
+                    url: '/get-flight-by-date', // URL to fetch flight data by date
                     type: 'GET',
 
-                    error: function (xhr, status, error) {
+                    error: function(xhr, status, error) {
                         console.error('Error fetching flight data:', error);
                     }
                 },
-                columns: [
-                    { data: 'no', class: 'w-1 text-center' },
-                    { data: 'flight_number', class: 'text-nowrap' },
-                    { data: 'svc_type', class: 'text-nowrap' },
-                    { data: 'sta', class: 'text-nowrap' },
-                    { data: 'std', class: 'text-nowrap' },
-                    { data: 'ata', class: 'text-nowrap' },
-                    { data: 'atd', class: 'text-nowrap' },
-                    { data: 'planned_hours', class: 'text-nowrap' },
-                    { data: 'actual_hours', class: 'text-nowrap' }
+                columns: [{
+                        data: 'no',
+                        class: 'w-1 text-center'
+                    },
+                    {
+                        data: 'flight_number',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'svc_type',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'sta',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'std',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'ata',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'atd',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'planned_hours',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'actual_hours',
+                        class: 'text-nowrap'
+                    }
                 ]
             });
 

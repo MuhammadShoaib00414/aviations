@@ -277,24 +277,25 @@
                 <div id="reportResult">
                     @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
                 </div>
-                
+
                 <input type="hidden" name="airport_id" id="airport_id" value="">
                 <input type="hidden" name="airline_ids[]" id="airline_ids" value="">
                 <input type="hidden" name="fromDate" id="from_date" value="">
                 <input type="hidden" name="toDate" id="to_date" value="">
                 <input type="hidden" name="time_zone" id="time_zone" value="">
 
-               
+
                 <div class="row">
                     <div class="col-md-12">
                     <button type="button"   id="loadMoreBtn"  data-next-page="" class="submitButton"> Load More</button>
                     </div>
                 </div>
 
-                @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
+                @include('pages.apps.hr-module.staff-roaster.partial.published-staff-list')
 
             </div>
         </div>
+        
         <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel" aria-labelledby="trainingsTab-tab">
 
             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
@@ -520,7 +521,7 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 ">
-                                    <div class="d-flex justify-content-end exportBtns">
+                                    <div class="d-flex justify-content-end exportBtns pe-9">
                                         <button type="button" class="btn btn-primary btn-sm  me-3"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                             fdprocessedid="bectcv">
@@ -528,7 +529,7 @@
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
                                             </i>
-                                            Export Report
+                                            Export
                                         </button>
                                         <div id="kt_datatable_export_menu"
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -854,7 +855,7 @@
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
-            
+
 
         function initializeMultiSelect()
         {
@@ -1026,7 +1027,7 @@
                 });
             });
 
-            
+
             $(document).ready(function() {
                 // Initially hide the button if no next page is provided
                 let nextPageUrl = $('#loadMoreBtn').data('next-page');
@@ -1103,7 +1104,7 @@
                                 key: selectedOption // The encrypted ID from the selected option
                             },
                             success: function(response) {
-                            
+
                                 setTimeout(function() {
                                     window.location.href =
                                         '{{ url('staff-roster') }}';
@@ -1243,7 +1244,6 @@
                     // Remove active class from all tabs
                     $('.nav-link').removeClass('active');
 
-// Add active class to the clicked tab
                     $('[data-airport-id="' + airportId + '"]').addClass('active');
 
 

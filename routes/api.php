@@ -33,6 +33,8 @@ Route::post('/flight-watch/ajax-get-flight', [FlightWatchController::class, 'get
 Route::any('/flight-watch/ajax-get-popup', [FlightWatchController::class, 'getFlightPopup']);
 Route::any('/flight-watch/flight-detail', [FlightWatchController::class, 'flightDetail']);
 
+Route::any('/flight-watch/ajax-get-flights', [FlightWatchController::class, 'getFlights']);
+
 Route::any('/flight-watch/flight-message-detail', [FlightWatchController::class, 'flightMessageDetail'])->name('flight-watch.flightMessageDetail');
 
 Route::any('/flight-watch/ajax-get-flight-info', [FlightWatchController::class, 'getFlightInfo']);
