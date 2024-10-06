@@ -230,8 +230,8 @@
                                                     $timeOut = $formattedTimeOutdata ?? '';
                                                 }   
                                                  
-                                                $start_date = $fromDate . " 00:00:00";
-                                                $end_date = $toDate . " 23:59:59"; 
+                                                $start_date = !empty($fromDate)?$fromDate . " 00:00:00":"";
+                                                $end_date = !empty($toDate)?$toDate . " 23:59:59":""; 
 
                                                 @endphp
                                                 <div
@@ -320,12 +320,16 @@
                                                                                     ->value('off_days');
 
                                                                                 $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
-                                                                                $period = \Carbon\CarbonPeriod::create($fromDate, $toDate);
-                                                                                $daysInRange = [];
 
-                                                                                foreach ($period as $date) {
-                                                                                    $daysInRange[] = $date->format('l');
+                                                                                $daysInRange = [];
+                                                                                if(!empty($fromDate) && !empty($toDate)){
+                                                                                    $period = \Carbon\CarbonPeriod::create($fromDate, $toDate);
+                                                                                    
+                                                                                    foreach ($period as $date) {
+                                                                                        $daysInRange[] = $date->format('l');
+                                                                                    }
                                                                                 }
+
 
                                                                                 $hasOffDayInRange = !empty(array_intersect($offDays, $daysInRange));   
                                                                                 @endphp
@@ -640,12 +644,17 @@
                                                                                     ->value('off_days');
 
                                                                                 $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
-                                                                                $period = \Carbon\CarbonPeriod::create($fromDate, $toDate);
+                                                                                
                                                                                 $daysInRange = [];
-
-                                                                                foreach ($period as $date) {
-                                                                                    $daysInRange[] = $date->format('l');
+                                                                                
+                                                                                if(!empty($froamDate) && !empty($toDate)){
+                                                                                    $period = \Carbon\CarbonPeriod::create($fromDate, $toDate);
+                                                                                    
+                                                                                    foreach ($period as $date) {
+                                                                                        $daysInRange[] = $date->format('l');
+                                                                                    }
                                                                                 }
+
 
                                                                                 $hasOffDayInRange = !empty(array_intersect($offDays, $daysInRange)); 
                                                                                 @endphp

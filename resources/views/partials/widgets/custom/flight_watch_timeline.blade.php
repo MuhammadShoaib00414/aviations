@@ -562,8 +562,8 @@
                 $('.flighInfoHtmlContent select[data-control="select2"]').select2();
                 $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
                 $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
-                // initializeMultiSelect();
-                // initDateTimePicker();
+                initializeMultiSelect();
+                initDateTimePicker();
                 // loadStaff(flightId);
             }).catch(error => {
                 console.error("There has been a problem with your fetch operation:", error);
