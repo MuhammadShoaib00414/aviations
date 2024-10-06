@@ -5538,7 +5538,13 @@ class FlightWatchController extends Controller
     public function loadFIStaff(Request $request){
         $flightId   =   $request->flightId;
 
-        $flight = Flight::where('id', $flightId)->first();
+        $flightSchedules = Flight::where('id', $flightId)->first();
+        
+        $flight_details         = FlightWatchModalResource::make($flightSchedules)->toArray($request);
+        
+        $flight = Flight::where('id', $flightSchedules['arrival_airport_id'])
+            ->orWhere('id', $flightSchedules['departure_airport_id'])
+            ->first();
 
         if ($flight) {
             $airportId = $flight->id;
@@ -5636,14 +5642,14 @@ class FlightWatchController extends Controller
         $include_roster_staff = $request->include_roster_staff;
         $airportName = Airport::find($airportId);
       
-        $flightID = $request->FlightID;
+        $flightID = $request->flightId;
 
         $fromDate = $rosterData->from??"";
         $toDate = $rosterData->to??"";
         return view(
-            'partials.widgets.custom.flight_information_data',
+            'partials.modals.flight_information_modals.fi_staff_detail',
             compact(
-                // 'flight_details',
+                'flight_details',
                 // 'airlines',
                 // 'aircraftTypes',
                 // 'aircrafts',
@@ -5653,18 +5659,18 @@ class FlightWatchController extends Controller
                 // 'trc',
                 // 'airport',
                 
-                // 'flightID',
-                // 'departureCombinedData',
-                // 'employees',
-                // 'airportName',
-                // 'airportId',
-                // 'airline_ids',
-                // 'fromDate',
-                // 'toDate',
-                // 'employeeDetails',
-                // 'include_roster_staff',
-                // 'arrival_airport',
-                // 'departure_airport'
+                'flightID',
+                'departureCombinedData',
+                'employees',
+                'airportName',
+                'airportId',
+                'airline_ids',
+                'fromDate',
+                'toDate',
+                'employeeDetails',
+                'include_roster_staff',
+                'arrival_airport',
+                'departure_airport'
             )
         );
     }
