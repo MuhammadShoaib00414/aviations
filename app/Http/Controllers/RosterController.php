@@ -238,7 +238,7 @@ class RosterController extends Controller
                 abort(404, 'Invalid key.');
             }
         }
-       
+
         $selectedRosters = Roster::where('status', 1)->pluck('id');
 
         $selectedRoster = Roster::first();
@@ -251,7 +251,7 @@ class RosterController extends Controller
         // Staff roster
         $rosters = RosterServiceClient::where('roster_type_id' , operator: 1)->with(['roster', 'employee'])->get();
         // $groupedRosters = $rosters->groupBy('employee_id');
-       
+
         // Flight roster
         $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
 
@@ -276,7 +276,7 @@ class RosterController extends Controller
     public function generateReport(Request $request)
     {
 
-      
+
         // $airportId = 337; // Airport ID
         // $airline_ids = '[
         //     "21", "32", "37", "38", "39", "40", "41", "43", "44", "45",
@@ -301,7 +301,7 @@ class RosterController extends Controller
             // 'manual_roster' => 'required',
         ]);
 
-  
+
 
         $airportId = $validated['airport_id'];
         $airline_ids = $validated['airline_ids'];
@@ -467,14 +467,25 @@ class RosterController extends Controller
 
     public function searchQueryReport(Request $request)
     {
-//         dd($request->all());
-        $time_in = $request->start ? date('Y-m-d', strtotime($request->start)) : null;
-        $time_out = $request->end ? date('Y-m-d', strtotime($request->end)) : null;
 
-        // Set default date range to last 15 days if start and end are null
+//        $time_in = $request->start ? date('Y-m-d', strtotime($request->start)) : null;
+//        $time_out = $request->end ? date('Y-m-d', strtotime($request->end)) : null;
+//
+//        // Set default date range to last 15 days if start and end are null
+//        if (is_null($time_in) && is_null($time_out)) {
+//            $time_in = Carbon::now()->subDays(15)->format('Y-m-d');
+//            $time_out = Carbon::now()->format('Y-m-d');
+//        }
+
+        $time_in = $request->start ? date('j-M-y', strtotime($request->start)) : null;
+        $time_out = $request->end ? date('j-M-y', strtotime($request->end)) : null;
+
+//        dd($time_in);
+
+// Set default date range to last 15 days if start and end are null
         if (is_null($time_in) && is_null($time_out)) {
-            $time_in = Carbon::now()->subDays(15)->format('Y-m-d');
-            $time_out = Carbon::now()->format('Y-m-d');
+            $time_in = Carbon::now()->subDays(15)->format('j-M-y');
+            $time_out = Carbon::now()->format('j-M-y');
         }
 
 
@@ -507,9 +518,12 @@ class RosterController extends Controller
                 return $q->whereIn('sla_id', $request->sla_id);
             })
             ->when($time_in && $time_out, function ($q) use ($time_in, $time_out) {
-                return $q->whereBetween('created_at', [$time_in, $time_out]);
+                return $q->whereBetween('date', [$time_in, $time_out]);
             })
+
             ->get();
+
+
 
 
         $counter = 1;
@@ -569,17 +583,28 @@ class RosterController extends Controller
             $airline_iata = !empty($airline_iatas) ? implode(', ', $airline_iatas) : '-';
 
             // Show Service
-            $sla = $item->sla_id;
-            if($sla == null){
-                $service_id = $item->rosterService->service_id;
-                $slas = Sla::where('id', $service_id)->first();
-                $services = Service::where('id', $slas->service_id)->first();
-                $service = $services->abbr ?? '-';
+            $sla = $item->sla_id ?? null;
 
 
-            }else{
-                $service= Service::where('id', $sla)->first();
-                $service = $service->abbr;
+            if ($sla == null) {
+                $serviceId = $item->rosterService->service_id ?? null;
+
+                if ($serviceId) {
+                    $slaRecord = Sla::where('id', $serviceId)->first();
+
+                    if ($slaRecord) {
+                        $serviceRecord = Service::where('id', $slaRecord->service_id)->first();
+                        $service = $serviceRecord ? $serviceRecord->abbr : '-';
+                    } else {
+                        $service = '-';
+                    }
+                } else {
+                    $service = '-';
+                }
+            } else {
+                $serviceRecord = Service::where('id', $sla)->first();
+
+                $service = $serviceRecord ? $serviceRecord->abbr : '-';
             }
 
 
@@ -651,7 +676,7 @@ class RosterController extends Controller
                 'min_res_time' => $request->min_res_time,
                 'airport_license' => $request->airport_license,
                 'airline_license' => $request->airline_license,
-                
+
                 'type' => 1,
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -892,7 +917,7 @@ class RosterController extends Controller
 
         foreach ($request->employee_id as $index => $employeeId) {
             $dateString = $request->dates[$index];
-            preg_match('/^\d{2}/', $dateString, $matches); 
+            preg_match('/^\d{2}/', $dateString, $matches);
             $day = $matches[0];
 
             $combinedDate = \Carbon\Carbon::create($request->year[$index], $request->month[$index], $day);
@@ -910,23 +935,25 @@ class RosterController extends Controller
         $roster = Roster::create([
             'from' => $minTimeIn,
             'to' => $maxTimeOut,
-            'airline_id' => '-1', 
+            'airline_id' => '-1',
+            'type' => '2',
+            'status' => 1,
             'created_at' => now(),
             'updated_at' => now(),
-            'airport_id' => $request->airport_id, 
+            'airport_id' => $request->airport_id,
         ]);
 
         $rosterService = RosterService::create([
             'roster_id' => $roster->id,
-            'flight_id' => '-1', 
-            'service_id' => '-1', 
+            'flight_id' => '-1',
+            'service_id' => '-1',
             'created_at' => now(),
             'updated_at' => now(),
         ]);
 
         foreach ($request->employee_id as $index => $employeeId) {
             $dateString = $request->dates[$index];
-            preg_match('/^\d{2}/', $dateString, $matches); 
+            preg_match('/^\d{2}/', $dateString, $matches);
             $day = $matches[0];
 
             $combinedDate = \Carbon\Carbon::create($request->year[$index], $request->month[$index], $day);
@@ -944,7 +971,8 @@ class RosterController extends Controller
                 'shift_id' => $request->shift_id[$index],
                 'time_in' => $timeIn,
                 'time_out' => $timeOut,
-                'date' => $combinedDate->format('Y-m-d'), 
+//                'date' => $combinedDate->format('Y-m-d'),
+                'date' => $combinedDate->format('j-M-y'),
                 'remark' => $request->remarks[$index] ?? null,
                 'sla_id' => $sla,
                 'entry_time' => now(),

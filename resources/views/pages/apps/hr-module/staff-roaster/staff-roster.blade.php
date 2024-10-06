@@ -295,7 +295,7 @@
 
             </div>
         </div>
-        
+
         <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel" aria-labelledby="trainingsTab-tab">
 
             <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
@@ -318,13 +318,13 @@
                         <span class="underline"></span>
                     </a>
                 </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#Create" data-bs-toggle="tab" tabindex="-1">
-                        Create
-                        <span class="underline"></span>
-                    </a>
-                </li>
+{{--                <li class="nav-item-inner ms-2" role="presentation">--}}
+{{--                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"--}}
+{{--                        role="tab" aria-selected="false" href="#Create" data-bs-toggle="tab" tabindex="-1">--}}
+{{--                        Create--}}
+{{--                        <span class="underline"></span>--}}
+{{--                    </a>--}}
+{{--                </li>--}}
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
                         role="tab" aria-selected="false" href="#MultipleInput" data-bs-toggle="tab"
@@ -390,9 +390,7 @@
                         </table>
                     </div>
                 </div>
-                <div class="tab-pane fade" id="Create" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    @include('pages.apps.hr-module.staff-roaster.create')
-                </div>
+
                 <div class="tab-pane fade  " id="MultipleInput" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
                         <li class="nav-item-inner" role="presentation"><a

@@ -77,7 +77,11 @@
                             <div class="col mx-4 mt-4 ">
                                 <label class="mb-0 w-60px">Airline</label>
                                 <select class="input rounded h-25px" id="airline_id">
+                                    <option selected disabled value="">
+                                        Select Airline
+                                    </option>
                                     @foreach ($airlines as $airline)
+
                                         <option value="{{ $airline->id }}">
                                             {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
                                         </option>
@@ -88,6 +92,9 @@
                             <div class="col mx-4 mt-4  ">
                                 <label class="mb-0 w-60px">Airport</label>
                                 <select class="input  rounded h-25px" id="airport_id">
+                                    <option selected disabled value="">
+                                        Select Airport
+                                    </option>
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}">
                                             {{ $airport->iata_code }}
@@ -98,6 +105,9 @@
                             <div class="col mx-4 mt-4  ">
                                 <label class="w-60px">SLA</label>
                                 <select class="input rounded h-25px" id="sla_service_id">
+                                    <option selected disabled value="">
+                                        Select SLA
+                                    </option>
                                     @foreach ($sla_services as $service)
                                         <option value="{{ $service->id }}">
                                             {{ $service->abbr }}

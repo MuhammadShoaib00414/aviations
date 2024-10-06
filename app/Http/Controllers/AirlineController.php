@@ -35,8 +35,110 @@ class AirlineController extends Controller
         //         ->get();
         // dd($s);
         if ($request->ajax()) {
+            if ($request->get('tab') === 'reports') {
+                // Airline records along with flights count for specific years and total flights
+                $query = Airline::withCount([
+                    'flights',
+                    'flights as flights_2018' => function ($query) {
+                        $query->whereYear('departure_date', 2018);
+                    },
+                    'flights as flights_2019' => function ($query) {
+                        $query->whereYear('departure_date', 2019);
+                    },
+                    'flights as flights_2020' => function ($query) {
+                        $query->whereYear('departure_date', 2020);
+                    },
+                    'flights as flights_2021' => function ($query) {
+                        $query->whereYear('departure_date', 2021);
+                    },
+                    'flights as flights_2022' => function ($query) {
+                        $query->whereYear('departure_date', 2022);
+                    },
+                    'flights as flights_2023' => function ($query) {
+                        $query->whereYear('departure_date', 2023);
+                    },
+                    'flights as flights_2024' => function ($query) {
+                        $query->whereYear('departure_date', 2024);
+                    }
+                ]);
+
+                // Apply filters for airline, airport, and date range
+                // if ($request->airline) {
+                //     $query->where('id', $request->airline);
+                // }
+                if ($request->airline) {
+                    $query->whereIn('id', $request->airline); // Multiple airline selection handled here
+                }
+
+                if ($request->airport) {
+                    $query->whereHas('flights', function ($q) use ($request) {
+                        // Update this line to use the correct airport column name
+                        $q->where('departure_airport_id', $request->airport); // or 'arrival_airport_id'
+                    });
+                }
+
+
+                // Apply date range filter
+                if ($request->date_from && $request->date_to) {
+                    $dateFrom = \Carbon\Carbon::createFromFormat('Y-m-d', $request->date_from)->startOfDay();
+                    $dateTo = \Carbon\Carbon::createFromFormat('Y-m-d', $request->date_to)->endOfDay();
+
+                    $query->whereHas('flights', function ($q) use ($dateFrom, $dateTo) {
+                        $q->whereBetween('departure_date', [$dateFrom, $dateTo]);
+                    });
+                }
+
+
+                // Apply type (departure, arrival, all) filter
+                if ($request->type) {
+                    if ($request->type === 'Departure') {
+                        $query->whereHas('flights', function ($q) {
+                            $q->where('type', 'departure');
+                        });
+                    } elseif ($request->type === 'Arrival') {
+                        $query->whereHas('flights', function ($q) {
+                            $q->where('type', 'arrival');
+                        });
+                    }
+                }
+
+                return DataTables::of($query)
+                    ->addIndexColumn()
+                    ->editColumn('flights_count', function ($row) {
+                        return $row->flights_count ?? 0;
+                    })
+                    ->editColumn('flights_2018', function ($row) {
+                        return $row->flights_2018 ?? 0;
+                    })
+                    ->editColumn('flights_2019', function ($row) {
+                        return $row->flights_2019 ?? 0;
+                    })
+                    ->editColumn('flights_2020', function ($row) {
+                        return $row->flights_2020 ?? 0;
+                    })
+                    ->editColumn('flights_2021', function ($row) {
+                        return $row->flights_2021 ?? 0;
+                    })
+                    ->editColumn('flights_2022', function ($row) {
+                        return $row->flights_2022 ?? 0;
+                    })
+                    ->editColumn('flights_2023', function ($row) {
+                        return $row->flights_2023 ?? 0;
+                    })
+                    ->editColumn('flights_2024', function ($row) {
+                        return $row->flights_2024 ?? 0;
+                    })
+                    ->rawColumns(['name'])
+                    ->make(true);
+            }
+
+
+
+
+
             $query = Airline::with('country')
                 ->orderBy('name', 'ASC');
+
 
             if ($request->has('filter_status')) {
                 $query->whereActive($request->get('filter_status'));
@@ -94,7 +196,12 @@ class AirlineController extends Controller
                 ->make(true);
         }
 
-        return view('pages.apps.airlines.index');
+        $airlines = Airline::orderBy('name', 'ASC')->get();
+        $currentYear = date('Y');
+        $years = range(2018, $currentYear);
+        $airports = Airport::where('handling_airport', 1)->get();
+        return view('pages.apps.airlines.index', compact('airlines', 'years', 'airports'));
+
     }
     public function store(Request $request)
     {
