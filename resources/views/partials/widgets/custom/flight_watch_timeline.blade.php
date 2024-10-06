@@ -111,6 +111,33 @@
     @include('partials.widgets.custom.flight_watch_details')
 </div>
 @include('partials.modals.flight_details_popup')
+
+<!-- Flight Info Modals Begin -->
+    @include('partials.modals.flight_information_modals.add_operator')
+
+    <!-- Add Flight Modal Begin -->
+    <div class="modal fade" id="addFlightNoFIModal" role="dialog" aria-labelledby="toddlersLabel"
+    aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light addFlightNoFIContent">
+            </div>
+        </div>
+    </div>
+    <!-- Add Flight Modal End -->
+
+    <!-- Add Aircraft Type Modal Begin -->
+    <div class="modal fade" id="addAircraftTypeFIModal" role="dialog" aria-labelledby="toddlersLabel"
+    aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light addAircraftTypeFIContent">
+                fdsfsf
+            </div>
+        </div>
+    </div>
+    <!-- Add Aircraft Type Modal End -->
+
+<!-- Flight Info Modals Begin -->
+
 @push('scripts')
 
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
@@ -119,6 +146,180 @@
         var flight_with_icao = null;
 
         $(function() {
+            //Flight Information Begin
+                $(document).on('click','#addAircraftTypeFI',function(){
+                    var airline_id = $("#airline_id").val();
+                    if (airline_id) {
+                        jQuery(".addAircraftTypeFIContent").empty();
+                        fetch("api/flight-watch/fi_add_aircraft_type_form", {
+                            headers: {
+                                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                                "Content-Type": "application/json"
+                            },
+                            method: "POST",
+                            body: JSON.stringify({ airline_id })
+                        }).then(response => {
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok " + response.statusText);
+                            }
+                            return response.text();
+                        }).then(htmlContent => {
+                            jQuery(".addAircraftTypeFIContent").html(htmlContent);
+                            $('#addAircraftTypeFIModal').modal('show');
+                            $('#addAircraftTypeFIForm [data-control="select2"]').select2({ dropdownParent: "#addAircraftTypeFIModal" });
+                        }).catch(error => {
+                            console.error("There has been a problem with your fetch operation:", error);
+                        });
+                    } else {
+                        toastr.error("", 'Select airline first.', MESSAGE_ERROR);
+                    }
+                });
+
+                $(document).on('submit', '#addAircraftTypeFIForm', function(e) {
+                    e.preventDefault();
+                    var url = $(this).attr('action');
+                    var form_fields = $(this).serializeArray();
+                    var flag = true;
+                    $.each(form_fields, function(index, field) {
+                        var f_name = field.name;
+                        var f_value = field.value;
+                        if ($("#" + f_name).hasClass('required') && f_value == '') {
+                            flag = false;
+                            $("#error_" + f_name).html(f_name + " is required.");
+                        } else {
+                            $("#error_" + f_name).html("");
+                        }
+                    });
+                    if (flag == true) {
+                        $.ajax({
+                            url: url,
+                            method: 'POST',
+                            data: form_fields,
+                            success: function(data) {
+                                if (data.status == false) {
+                                    if (data.error_code == "error_exception") {
+                                        // ShowNotification(data.message,'failed');
+                                        toastr.error("", data.message, MESSAGE_ERROR);
+                                    } else {
+                                        $("#error_" + data.error_code).html(data.message);
+                                    }
+                                } else {
+                                    $("#addAircraftTypeFIModal").modal('hide');
+                                    $("#addAircraftTypeFIForm")[0].reset();
+                                    // getAirlineAircraftType();
+                                    toastr.success("", data.message, MESSAGE_SUCCESS);
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                    xhr
+                                    .responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+                    }
+                });
+
+                $(document).on('click','#addoperator',function(){
+                    $("#addoperatorModal").modal("show");
+                });
+
+                $(document).on('submit','#addoperatorFIForm',function(e){
+                    e.preventDefault();
+                    var fi_ao_airline_name = $("#fi_ao_airline_name").val()??"";
+                    if(fi_ao_airline_name== ""){
+                        toastr.error("", "Operator name is required.", MESSAGE_ERROR);
+                        return;
+                    }
+                    var form_fields = $(this).serializeArray();
+                    $.ajax({
+                        url: "{{ route('add_airline') }}",
+                        method: 'POST',
+                        data: form_fields,
+                        success: function(data) {
+                            toastr.success("", "Airline Added!", "");
+                            $("#addoperatorModal").modal("hide");
+                        }
+                    });
+                });
+
+                $(document).on('click','#addFlightNoFI',function(){
+                    var airline_id = $("#airline_id").val();
+                    if (airline_id) {
+                        jQuery(".addFlightNoFIContent").empty();
+                        fetch("api/flight-watch/fi_add_flight_no_form", {
+                            headers: {
+                                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                                "Content-Type": "application/json"
+                            },
+                            method: "POST",
+                            body: JSON.stringify({ airline_id })
+                        }).then(response => {
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok " + response.statusText);
+                            }
+                            return response.text();
+                        }).then(htmlContent => {
+                            jQuery(".addFlightNoFIContent").html(htmlContent);
+                            $('#addFlightNoFIModal').modal('show');
+                            $('#edit_add_flight_no_form [data-control="select2"]').select2({ dropdownParent: "#addFlightNoFIModal" });
+                        }).catch(error => {
+                            console.error("There has been a problem with your fetch operation:", error);
+                        });
+
+                        // $("#addFlightNo_airline_id").val(airline_id);
+                    } else {
+                        toastr.error("", 'Select airline first.', MESSAGE_ERROR);
+                    }
+                });
+
+                $(document).on('submit', '#edit_add_flight_no_form', function(e) {
+                    e.preventDefault();
+                    var url = $(this).attr('action');
+                    var form_fields = $(this).serializeArray();
+                    var flag = true;
+                    $.each(form_fields, function(index, field) {
+                        var f_name = field.name;
+                        var f_value = field.value;
+                        if ($("#" + f_name).hasClass('required') && f_value == '') {
+                            flag = false;
+                            $("#error_" + f_name).html(f_name + " is required.");
+                        } else {
+                            $("#error_" + f_name).html("");
+                        }
+                    });
+                    if (flag == true) {
+                        $.ajax({
+                            url: url,
+                            method: 'POST',
+                            data: form_fields,
+                            success: function(data) {
+                                if (data.status == false) {
+                                    if (data.error_code == "error_exception") {
+                                        toastr.error("Error", data.message, MESSAGE_ERROR);
+                                    } else {
+                                        $("#error_" + data.error_code).html(data.message);
+                                    }
+                                } else {
+                                    $("#addFlightNoFIModal").modal('hide');
+                                    $("#edit_add_flight_no_form")[0].reset();
+                                    // getAirlineFlights();
+                                    toastr.success("", data.message, MESSAGE_SUCCESS);
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                    xhr.responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+                    }
+                });
+
+                
+            //Flight Information End
+
+
             document.getElementById('timeline_range').value = timeline_range;
             $(".kt_datepicker_8").flatpickr({
                 enableTime: true,
@@ -243,7 +444,7 @@
                 var currentDate = new Date(selected_date);
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                customMethod(selected_date)
+                customMethod(formatedDate)
                 // my_method()
             })
 
@@ -291,7 +492,34 @@
         }
 
         function flightInfo(flightId) {
-            $.ajax({
+            jQuery('.flighInfoHtmlContent').empty()
+            fetch("api/flight-watch/ajax-get-flight-info", {
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                    "Content-Type": "application/json"
+                },
+                method: "POST",
+                body: JSON.stringify({ flightId })
+            }).then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok " + response.statusText);
+                }
+                return response.text();
+            }).then(htmlContent => {
+                jQuery('#flightInformationTab-tab').trigger('click');
+                jQuery(".flighInfoHtmlContent").html(htmlContent);
+                jQuery('.flighInfoHtmlContent').show();
+                jQuery('.flighInfoHtmlContent2').hide(); //create
+                $('.flighInfoHtmlContent select[data-control="select2"]').select2();
+                $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
+                $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
+                initializeMultiSelect();
+                initDateTimePicker();
+                loadStaff(flightId);
+            }).catch(error => {
+                console.error("There has been a problem with your fetch operation:", error);
+            });
+            /*$.ajax({
                 type: 'POST',
                 url: 'api/flight-watch/ajax-get-flight-info',
                 data: {flightId: flightId},
@@ -311,6 +539,34 @@
                 error: function() {
                     alert('An error occurred while fetching flight details.');
                 },
+            });*/
+        }
+
+        function loadStaff(flightId) {
+            jQuery('.staffTabContent').empty()
+            fetch("api/flight-watch/fi-load-staff", {
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                    "Content-Type": "application/json"
+                },
+                method: "POST",
+                body: JSON.stringify({ flightId })
+            }).then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok " + response.statusText);
+                }
+                return response.text();
+            }).then(htmlContent => {
+                jQuery(".staffTabContent").html(htmlContent);
+               
+                $('.flighInfoHtmlContent select[data-control="select2"]').select2();
+                $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
+                $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
+                // initializeMultiSelect();
+                // initDateTimePicker();
+                // loadStaff(flightId);
+            }).catch(error => {
+                console.error("There has been a problem with your fetch operation:", error);
             });
         }
 
@@ -376,7 +632,7 @@
 
             // Start a new interval that calls the function every 2 minutes (120000 ms)
             intervalId = setInterval(() => {
-                var selectedDate = new Date($('.dateFilter').val());
+                var selectedDate = $('.dateFilter').val();
                 customMethod(selectedDate);
             }, 120000);  // 2 minutes interval
         }

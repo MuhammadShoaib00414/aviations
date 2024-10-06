@@ -145,6 +145,7 @@ class FlightWatchController extends Controller
         $departure_flights_all  = [];
         $arrival_flights_all    = [];
         $flights_all            = [];
+
         $flightSchedules        = FlightSequences::with('departureAirport', 'arrivalAirport', 'airline', 'aircraft', 'aircraft.aircraftType:id,icao')
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_arrival_time', '>=', $startDate)
@@ -462,8 +463,6 @@ class FlightWatchController extends Controller
                 }
                 //Delay Code End
             }
-
-
 
             $pax_tooltip    = '';
             $total_value    = 0;
@@ -4496,6 +4495,8 @@ class FlightWatchController extends Controller
         return view('partials.modals.flight_details_popup_data', compact('flight_details', 'flight_messages', 'flight_delays', 'tab'));
     }
 
+    
+
     public function addNewFormPopup(Request $request)
     {
         $flight     =   Flight::select('airline_id')->where('id', $request->flight_id)->first();
@@ -5402,9 +5403,142 @@ class FlightWatchController extends Controller
         $airport = Airport::select('id', 'iata_code', 'icao_code')->get();
 
         //-------------------Roster work---------------------------
-        $flight = Flight::where('id', $flightSchedules['arrival_airport_id'])
-            ->orWhere('id', $flightSchedules['departure_airport_id'])
-            ->first();
+        // $flight = Flight::where('id', $flightSchedules['arrival_airport_id'])
+        //     ->orWhere('id', $flightSchedules['departure_airport_id'])
+        //     ->first();
+
+        // if ($flight) {
+        //     $airportId = $flight->id;
+        //     $rosterData = Roster::where('airport_id', $airportId)
+        //         ->where('status', 1)
+        //         ->first();
+
+        //     $arrival_airport = 0;
+        //     $departure_airport = 0;
+        //     if ($rosterData) {
+        //         if ($rosterData->airport_id == $flightSchedules['arrival_airport_id']) {
+        //             $departure_airport = 1;
+        //         } elseif ($flightSchedules['arrival_airport_id']) {
+        //             $arrival_airport = 1;
+        //         }
+        //     }
+
+        //     if ($rosterData) {
+        //         $airline_ids = json_decode($rosterData->airline_id, true);
+        //         $fromDate = \Carbon\Carbon::parse($rosterData->from)->format('Y-m-d');
+        //         // $toDate = $fromDate;
+        //         // $fromDate = $rosterData->from;
+        //         // $toDate = $rosterData->to;
+        //         $departureFlights = DB::table('flights')
+        //             ->where(function ($query) use ($airportId) {
+        //                 $query->where('departure_airport_id', $airportId)
+        //                     ->orWhere('arrival_airport_id', $airportId);
+        //             })
+        //             ->whereIn('airline_id', $airline_ids)
+        //             // ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
+        //             ->where(DB::raw('DATE(flight_datetime)'), '=', $fromDate)
+        //             ->get();
+        //     } else {
+
+        //         $airline_ids = [$flightSchedules->airline_id];
+        //         $fromDate = \Carbon\Carbon::parse($flightSchedules->flight_datetime)->format('Y-m-d');
+        //         $toDate = $fromDate;
+
+        //         $departure_airport_id = $flightSchedules->departure_airport_id;
+        //         $arrival_airport_id = $flightSchedules->arrival_airport_id;
+
+        //         $departureFlights = DB::table('flights')
+        //             ->where(column: function ($query) use ($departure_airport_id,) {
+        //                 $query->where('departure_airport_id',  $departure_airport_id)
+        //                     ->orWhere('arrival_airport_id',  $departure_airport_id);
+        //             })
+        //             ->whereIn('airline_id', $airline_ids)
+        //             ->where(DB::raw('DATE(flight_datetime)'), '=', $fromDate)
+        //             ->get();
+        //     }
+
+        // } else {
+        //     $departureFlights = [];
+        // }
+
+
+        // $departureAirlineSlaData = DB::table('airline_sla')
+        //     ->leftJoin('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
+        //     ->whereIn('airline_sla.airline_id', $airline_ids)
+        //     ->where('airline_sla.airport_id', $airportId)
+        //     ->where(function ($query) {
+        //         $query->where('airline_sla_services.departure_service', 1)
+        //             ->orWhere('airline_sla_services.arrival_service', 1)
+        //             ->orWhere('airline_sla_services.turnaround_service', 1);
+        //     })
+        //     ->select('airline_sla.*', 'airline_sla_services.*', 'airline_sla_services.name as service_name', 'airline_sla_services.abbr as service_abbr')
+        //     ->get();
+
+        // $arrival_data = Airport::where('id', $flightSchedules['arrival_airport_id'])
+        //     ->Where('handling_airport', 1)
+        //     ->first();
+
+        // $departure_data = Airport::where('id', $flightSchedules['departure_airport_id'])
+        //     ->Where('handling_airport', 1)
+        //     ->first();
+
+        // $departureCombinedData = $departureFlights->map(function ($flight) use ($departureAirlineSlaData, $arrival_data, $departure_data) {
+
+        //     $services = $departureAirlineSlaData->where('airline_id', $flight->airline_id);
+        //     if ($arrival_data && !$departure_data) {
+        //         $flight->services = $services->where('arrival_service', 1)->values();
+        //     }
+        //     if ($departure_data && !$arrival_data) {
+        //         $flight->services = $services->where('departure_service', 1)->values();
+        //     }
+        //     return $flight;
+        // });
+
+        // $employees = User::get();
+        // $employeeDetails = \DB::table('hrm_employees')
+        //     ->whereIn('user_id', $employees->pluck('id'))
+        //     ->get()
+        //     ->keyBy('id');
+       
+        // $include_roster_staff = $request->include_roster_staff;
+        // $airportName = Airport::find($airportId);
+      
+        // $flightID = $request->FlightID;
+
+        // $fromDate = $rosterData->from??"";
+        // $toDate = $rosterData->to??"";
+        return view(
+            'partials.widgets.custom.flight_information_data',
+            compact(
+                'flight_details',
+                'airlines',
+                'aircraftTypes',
+                'aircrafts',
+                'flight_numbers',
+                // 'master_aircraftTypes',
+                'flight_delays',
+                'trc',
+                'airport',
+                // 'flightID',
+                // 'departureCombinedData',
+                // 'employees',
+                // 'airportName',
+                // 'airportId',
+                // 'airline_ids',
+                // 'fromDate',
+                // 'toDate',
+                // 'employeeDetails',
+                // 'include_roster_staff',
+                // 'arrival_airport',
+                // 'departure_airport'
+            )
+        );
+    }
+
+    public function loadFIStaff(Request $request){
+        $flightId   =   $request->flightId;
+
+        $flight = Flight::where('id', $flightId)->first();
 
         if ($flight) {
             $airportId = $flight->id;
@@ -5457,8 +5591,6 @@ class FlightWatchController extends Controller
             }
 
         } else {
-            // Handle case where flight is not found
-            // e.g., set $departureFlights to an empty array
             $departureFlights = [];
         }
 
@@ -5500,49 +5632,42 @@ class FlightWatchController extends Controller
             ->whereIn('user_id', $employees->pluck('id'))
             ->get()
             ->keyBy('id');
-        // if ($departureCombinedData->isEmpty()) {
-        //     return response()->json(['message' => 'No records found.'], 404);
-        // }
+       
         $include_roster_staff = $request->include_roster_staff;
-        // dd($departureCombinedData);
         $airportName = Airport::find($airportId);
-        // return response()->json([
-        //     'html' => view('pages.apps.hr-module.staff-roaster.partial.flights-service', compact('departureCombinedData', 'employees', 'airportName', 'airportId', 'airline_ids', 'fromDate', 'toDate', 'employeeDetails', 'include_roster_staff'))->render()
-        // ]);.;l
+      
         $flightID = $request->FlightID;
 
         $fromDate = $rosterData->from??"";
         $toDate = $rosterData->to??"";
-       
         return view(
             'partials.widgets.custom.flight_information_data',
             compact(
-                'flightID',
-                'flight_details',
-                'airlines',
-                'aircraftTypes',
-                'aircrafts',
-                'flight_numbers',
-                'master_aircraftTypes',
-                'flight_delays',
-                'trc',
-                'airport',
-                'departureCombinedData',
-                'employees',
-                'airportName',
-                'airportId',
-                'airline_ids',
-                'fromDate',
-                'toDate',
-                'employeeDetails',
-                'include_roster_staff',
-                'arrival_airport',
-                'departure_airport'
+                // 'flight_details',
+                // 'airlines',
+                // 'aircraftTypes',
+                // 'aircrafts',
+                // 'flight_numbers',
+                // // 'master_aircraftTypes',
+                // 'flight_delays',
+                // 'trc',
+                // 'airport',
+                
+                // 'flightID',
+                // 'departureCombinedData',
+                // 'employees',
+                // 'airportName',
+                // 'airportId',
+                // 'airline_ids',
+                // 'fromDate',
+                // 'toDate',
+                // 'employeeDetails',
+                // 'include_roster_staff',
+                // 'arrival_airport',
+                // 'departure_airport'
             )
         );
     }
-
-
 
     public function flightDetail(Request $request)
     {
@@ -5871,6 +5996,18 @@ class FlightWatchController extends Controller
         $airline->save();
         return response()->json(['message' => 'Airline added successfully'], 200);
         // return response()->json('message', 'Airline added successfully');
+    }
+
+    public function fi_add_aircraft_type_form(Request $request)
+    {
+        $airline_id     =   $request->airline_id;
+
+        $master_aircraftTypes   = AircraftType::select('id', 'name', 'iata_name', 'icao')
+            ->orderBy('name', 'asc')
+            ->whereNot('airline_id', $airline_id)
+            ->get();
+
+        return view('partials.modals.flight_information_modals.aircraft_type_form',compact("airline_id","master_aircraftTypes"));
     }
 
     public function add_aircraft_type(Request $request)
@@ -7356,6 +7493,13 @@ class FlightWatchController extends Controller
         }
     }
 
+    public function fi_add_flight_no_form(Request $request)
+    {
+        $airline_id = $request->airline_id;
+        $airport = Airport::all();
+        return view('partials.modals.flight_information_modals.add_flight_no_form',compact("airline_id","airport"));
+    }
+
     public function add_flight_no(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -7430,7 +7574,7 @@ class FlightWatchController extends Controller
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response($msg, true, '');
+            return ajax_form_response([], true,$msg);
         } else {
             DB::rollback();
             return ajax_form_response($msg, false, 'error_exception');
