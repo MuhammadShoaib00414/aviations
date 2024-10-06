@@ -67,31 +67,9 @@
                              @endphp
                         @endif
 
-                        {{-- Check for services in the flight --}}
-                        @foreach ($flight->services as $service)
-                            @php
-                                $rosterService = \DB::table('roster_services')
-                                    ->where('flight_id', $flight->id)
-                                    ->where('service_id', $service->id)
-                                    ->first();
-                            @endphp
+                   
 
-                            @if (
-                                    ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
-                                    ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
-                                    ($service->turnaround_service == 1 && $flight->arrival_airport_id == $airportId)
-                                )
-                                @php
-                                    $hasService = true; // Service found, set flag to true
-                                @endphp
-                                @break
-
-
-                            @endif
-                        @endforeach
-
-                        {{-- Show flight details only if a service exists --}}
-                        <!-- @if ($hasService) -->
+                      
                         <div class="row flight-row">
                             <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}" class="flight-id">
 
@@ -104,7 +82,7 @@
                                             d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
                                     </svg>
                                 </div>
-
+                                
                                 {{ $loop->iteration }}.
                                 /{{ $isDeparture ? 'DEP' : ($isArrival ? 'ARR' : 'TA') }}/{{ $flight->flight_info }}
                                 ({{ $departure_airport->iata_code ?? 'N/A' }} -
@@ -144,61 +122,22 @@
                                                     {{ $service->service_abbr }}
                                                 </div>
 
-                                                <div class="input-group w-175px ms-3 align-items-style">
+                                                <div class="input-group w-175px ms-3 align-items-style employee-select">
                                                     <span class="sla-staff-required">Required:
-                                                        {{-- {{ $isDeparture ? $services->dep_staff_req : ($isArrival ? $services->arr_staff_req :
-                                                        '') }}
-                                                        --}}
                                                         @if($isArrival)
-                                                            {{$service->arr_staff_req ?? 0 }}
+                                                            {{ $service->arr_staff_req ?? 0 }}
                                                         @else
-                                                            {{$service->dep_staff_req ?? 0}}
+                                                            {{ $service->dep_staff_req ?? 0 }}
                                                         @endif
                                                     </span>
+                                                
                                                     <select name="service_{{ $service->id }}_users[]" multiple
-                                                        class="input rounded multiselect h-20px" required>
-                                                        @foreach ($employees as $employee)
-                                                        @php
-                                                            $userDetails = $employeeDetails->get($employee->id);
-                                                            $emp_id = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
-                                                            $flightDateTime = \Carbon\Carbon::parse($flight->flight_datetime); // Parse flight datetime
-                                                            
-                                                            // Check if the employee is on leave during the flight datetime
-                                                            $onLeave = \DB::table('hrm_leaves')
-                                                                ->where('employee_id', $emp_id->id)
-                                                                ->where('status', 'approved')
-                                                                ->where(function ($query) use ($flightDateTime) {
-                                                                    $query->where('start_date', '<=', $flightDateTime)
-                                                                        ->where('end_date', '>=', $flightDateTime); // Check if flight datetime is within leave period
-                                                                })
-                                                                ->exists();
-
-                                                            // Get employee's off days
-                                                            $employeeOffDays = \DB::table('employee_off_days')
-                                                                ->where('employee_id', $emp_id->id)
-                                                                ->value('off_days');
-
-                                                            $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
-                                                            $flightDay = $flightDateTime->format('l'); // Get the day of the flight
-                                                            $hasOffDay = in_array($flightDay, $offDays); // Check if flight day is in employee's off days
-                                                        @endphp
-
-                                                        @if ($userDetails)
-                                                            <option value="{{ $employee->id }}" 
-                                                                {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }} 
-                                                                {{ $onLeave || $hasOffDay ? 'disabled' : '' }}>
-
-                                                                {{ $userDetails->first_name }} - {{ $userDetails->last_name }}
-
-                                                                @if ($onLeave)
-                                                                    - (<strong>On Leave</strong>)
-                                                                @elseif ($hasOffDay)
-                                                                    - (<strong>Day Off</strong>)
-                                                                @endif
-                                                            </option>
-                                                        @endif
-                                                    @endforeach
-
+                                                            class="input rounded multiselect h-20px"
+                                                            data-flight-id="{{ $flight->id }}" 
+                                                            data-service-id="{{ $service->id }}"
+                                                            data-airport-id="{{ $airportId }}"
+                                                            required>
+                                                        <!-- AJAX will populate options here -->
                                                     </select>
                                                 </div>
                                             </div>
@@ -206,7 +145,7 @@
                             @endforeach
                         </div>
 
-                        <!-- @endif -->
+                        
                 @endforeach
                 <!-- <a href="" class="btn btn-primary">Next</a> -->
                 {{-- <input type="text" value="" id="paginateData"> --}}
@@ -438,6 +377,60 @@
                 $label.addClass('disabled-option');
             });
         });
+
+        $(document).ready(function() {
+        // Bind the click event to the multiselect button within the specific employee-select container
+        $(document).on('click', '.employee-select .ms-options-wrap button', function() {
+            console.log('Multiselect button clicked');
+
+            // Find the specific select element within the same employee-select container
+            let employeeSelectContainer = $(this).closest('.employee-select');
+            let selectElement = employeeSelectContainer.find('select');
+
+            let flightId = selectElement.data('flight-id');
+            let serviceId = selectElement.data('service-id');
+            let airportId = selectElement.data('airport-id');
+
+            // Check if options are already loaded
+            if (selectElement.children('option').length === 0) {  
+                $.ajax({
+                    url: "{{ route('admin.fetch.available.employees') }}",  // Define the route for fetching employees
+                    type: "GET",
+                    data: {
+                        flight_id: flightId,
+                        service_id: serviceId,
+                        airport_id: airportId
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            let employees = response.employees;
+                            selectElement.empty();  // Clear current options
+                            $.each(employees, function(index, employee) {
+                                let optionText = employee.first_name + " - " + employee.last_name;
+                                if (employee.onLeave) {
+                                    optionText += " - (On Leave)";
+                                } else if (employee.hasOffDay) {
+                                    optionText += " - (Day Off)";
+                                }
+                                selectElement.append(new Option(optionText, employee.id, employee.isSelected, employee.isSelected));
+                            });
+
+                            // Reload the multiselect to reflect the new options
+                            selectElement.multiselect('reload');
+
+                            // Open the multiselect dropdown after reloading the options
+                            // employeeSelectContainer.find('.ms-options-wrap button').trigger('click');
+                        }
+                    },
+                    error: function(error) {
+                        console.error('Error fetching employees:', error);
+                    }
+                });
+            }
+        });
+    });
+
+
     </script>
 @endpush
 <style>

@@ -302,7 +302,7 @@ class RosterController extends Controller
                 ->whereIn('airline_id', $airline_ids)
 
                 ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
-                ->paginate(10); // Pagination
+                ->paginate(25); // Pagination
                 // ->get();
 
             $departureAirlineSlaData = DB::table('airline_sla')
@@ -887,6 +887,44 @@ class RosterController extends Controller
             'off_days' => $offDaysArray,
             'leave_days' => $leaveDaysArray,
             'not_available_times' => $notAvailableArray,
+        ]);
+    }
+
+    public function fetchAvailableEmployees(Request $request)
+    {
+        $flightId = $request->input('flight_id');
+        $serviceId = $request->input('service_id');
+        
+        $flight = Flight::find($flightId);
+        // $service = Service::find($serviceId);
+
+        // Fetch employees related to the flight and service
+        $employees = User::where('airport_id', $request->airport_id)
+                ->select('id', 'name') // Select only 'id' and 'name' columns
+                ->get();
+
+        $employeeDetails = Employee::whereIn('user_id', $employees->pluck('id'))
+            ->get()
+            ->keyBy('user_id');     
+
+        $availableEmployees = [];
+
+        foreach ($employeeDetails as $employee) {
+            $flightDateTime = Carbon::parse($flight->flight_datetime);
+            // $emp = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
+            $empDetails = [
+                'id' => $employee->id,
+                'first_name' => $employee->first_name,
+                'last_name' => $employee->last_name,
+                'onLeave' => $employee->isOnLeaveDuring($flightDateTime, $employee),  // Your logic to check leave
+                'hasOffDay' => $employee->hasOffDayOn($flightDateTime, $employee)     // Your logic to check off days
+            ];
+
+            $availableEmployees[] = $empDetails;
+        }
+        return response()->json([
+            'success' => true,
+            'employees' => $availableEmployees
         ]);
     }
 }

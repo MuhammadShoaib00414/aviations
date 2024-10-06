@@ -545,6 +545,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');
+        Route::get('/fetch-available-employees', [RosterController::class, 'fetchAvailableEmployees'])->name('fetch.available.employees');
+
 
         //department
         Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
