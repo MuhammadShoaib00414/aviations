@@ -367,4 +367,46 @@ class Employee extends Model
     {
         return $this->hasMany(AttachLicense::class, 'employee_id', 'id');
     }
+
+    
+
+    public function isOnLeaveDuring($flightDateTime, $employee){ // Parse flight datetime         
+        // Check if the employee is on leave during the flight datetime
+        $onLeave = \DB::table('hrm_leaves')
+            ->where('employee_id', $employee->id)
+            ->where('status', 'approved')
+            ->where(function ($query) use ($flightDateTime) {
+                $query->where('start_date', '<=', $flightDateTime)
+                    ->where('end_date', '>=', $flightDateTime); // Check if flight datetime is within leave period
+            })
+            ->exists();
+            return $onLeave;
+    }
+
+    public function hasOffDayOn($flightDateTime, $employee){
+        // Get employee's off days
+        $employeeOffDays = \DB::table('employee_off_days')
+            ->where('employee_id', $employee->id)
+            ->value('off_days');
+
+        $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
+        $flightDay = $flightDateTime->format('l'); // Get the day of the flight
+        $hasOffDay = in_array($flightDay, $offDays); // Check if flight day is in employee's off days
+        return $hasOffDay;
+    }
+
+    public function hasNotAvailable($flightDateTime, $employee){       
+        $flightDay = \Carbon\Carbon::parse($flightDateTime)->format('l');
+        $flightTime = \Carbon\Carbon::parse($flightDateTime)->format('H:i');
+    
+        // Check if the employee is unavailable on the same day and within the time range
+        $notAvailable = \DB::table('hrm_employee_not_availability')
+            ->where('employee_id', $employee->id)
+            ->whereRaw('LOWER(days) = ?', [strtolower($flightDay)]) 
+            ->where('from', '<=', $flightTime) 
+            ->where('to', '>=', $flightTime) 
+            ->exists();   
+    
+        return $notAvailable;
+    }
 }

@@ -175,7 +175,7 @@
 
 
                 <div class="row px-2 align-items-center mt-md-1">
-                    <div class="tab-content" id="">
+                    <div class="tab-content pe-0" id="">
                         <div class="tab-pane fade active show" id="tabgeneral" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_general')

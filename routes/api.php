@@ -33,12 +33,19 @@ Route::post('/flight-watch/ajax-get-flight', [FlightWatchController::class, 'get
 Route::any('/flight-watch/ajax-get-popup', [FlightWatchController::class, 'getFlightPopup']);
 Route::any('/flight-watch/flight-detail', [FlightWatchController::class, 'flightDetail']);
 
+Route::any('/flight-watch/ajax-get-flights', [FlightWatchController::class, 'getFlights']);
+
 Route::any('/flight-watch/flight-message-detail', [FlightWatchController::class, 'flightMessageDetail'])->name('flight-watch.flightMessageDetail');
 
 Route::any('/flight-watch/ajax-get-flight-info', [FlightWatchController::class, 'getFlightInfo']);
 Route::post('/flight-watch/add_airline', [FlightWatchController::class, 'add_airline'])->name('add_airline');
+
+Route::any('/flight-watch/fi_add_aircraft_type_form', [FlightWatchController::class, 'fi_add_aircraft_type_form'])->name('fi_add_aircraft_type_form');
 Route::post('/flight-watch/add_aircraft_type', [FlightWatchController::class, 'add_aircraft_type'])->name('add_aircraft_type');
+
 Route::post('/flight-watch/add_aircraft_reg', [FlightWatchController::class, 'add_aircraft_reg'])->name('add_aircraft_reg');
+
+Route::any('/flight-watch/fi_add_flight_no_form', [FlightWatchController::class, 'fi_add_flight_no_form'])->name('fi_add_flight_no_form');
 Route::post('/flight-watch/add_flight_no', [FlightWatchController::class, 'add_flight_no'])->name('add_flight_no');
 Route::post('/flight-watch/update_flight', [FlightWatchController::class, 'update_flight'])->name('update_flight');
 Route::post('/flight-watch/update_flight_note', [FlightWatchController::class, 'update_flight_note'])->name('flight-watch.update_flight_note');
@@ -51,6 +58,7 @@ Route::post('/flight-watch/restore_multiple_flights', [FlightWatchController::cl
 Route::post('/flight-watch/get-mvt', [FlightWatchController::class, 'getMvt']);
 Route::post('/flight-watch/get-tab-msg', [FlightWatchController::class, 'getTabMessage']);
 
+Route::post('/flight-watch/fi-load-staff', [FlightWatchController::class, 'loadFIStaff'])->name('loadFIStaff');
 Route::post('/flight-watch/update_flight_staff_list', [FlightWatchController::class, 'update_flight_staff_list'])->name('update_flight_staff_list');
 
 

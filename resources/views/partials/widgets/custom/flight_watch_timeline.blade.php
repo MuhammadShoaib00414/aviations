@@ -3,23 +3,15 @@
 {{-- <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}"> --}}
 @endpush
 <div class="flight_watch_container">
-    <div id="form_and_time_container">
+    <div id="form_and_time_container" class="mb-0">
         <div id="time_container" class="text-center">
             <span class="timeNow">Today: {{ date('D, d M y') }}</span>
             <h4 class="timeNow redTime">
                 Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
             </h4>
         </div>
-        <div class="row align-items-center align-self-center">
-            <div class="col">
-                <select id="timeline_range" name="timeline_range" class="form-control form-control-sm w-150px text-center">
-                    <option value="12">12 Hours</option>
-                    <option value="16">16 Hours</option>
-                    <option value="24" selected>24 Hours</option>
-                </select>
-            </div>
-        </div>
-        <div class="row justify-content-end my-3 rounded" style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+
+        <div class="row justify-content-end  rounded" style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
 
             <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
                 <div class="upperDateCol mt-1">
@@ -85,6 +77,15 @@
         </div>
 
     </div>
+    <div class="row align-items-center align-self-center">
+        <div class="col d-flex justify-content-center align-items-center">
+            <select id="timeline_range" name="timeline_range" class="form-control shadow-none w-115px px-2 border-0 border-top-0">
+                <option value="12">12 Hours View</option>
+                <option value="16">16 Hours View</option>
+                <option value="24" selected>24 Hours View</option>
+            </select>
+        </div>
+    </div>
     <div id="fleetwatch_message_block" style="clear: both"></div>
     <div id="timeline-container">
         <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
@@ -110,6 +111,33 @@
     @include('partials.widgets.custom.flight_watch_details')
 </div>
 @include('partials.modals.flight_details_popup')
+
+<!-- Flight Info Modals Begin -->
+    @include('partials.modals.flight_information_modals.add_operator')
+
+    <!-- Add Flight Modal Begin -->
+    <div class="modal fade" id="addFlightNoFIModal" role="dialog" aria-labelledby="toddlersLabel"
+    aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light addFlightNoFIContent">
+            </div>
+        </div>
+    </div>
+    <!-- Add Flight Modal End -->
+
+    <!-- Add Aircraft Type Modal Begin -->
+    <div class="modal fade" id="addAircraftTypeFIModal" role="dialog" aria-labelledby="toddlersLabel"
+    aria-modal="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light addAircraftTypeFIContent">
+                fdsfsf
+            </div>
+        </div>
+    </div>
+    <!-- Add Aircraft Type Modal End -->
+
+<!-- Flight Info Modals Begin -->
+
 @push('scripts')
 
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
@@ -118,6 +146,180 @@
         var flight_with_icao = null;
 
         $(function() {
+            //Flight Information Begin
+                $(document).on('click','#addAircraftTypeFI',function(){
+                    var airline_id = $("#airline_id").val();
+                    if (airline_id) {
+                        jQuery(".addAircraftTypeFIContent").empty();
+                        fetch("api/flight-watch/fi_add_aircraft_type_form", {
+                            headers: {
+                                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                                "Content-Type": "application/json"
+                            },
+                            method: "POST",
+                            body: JSON.stringify({ airline_id })
+                        }).then(response => {
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok " + response.statusText);
+                            }
+                            return response.text();
+                        }).then(htmlContent => {
+                            jQuery(".addAircraftTypeFIContent").html(htmlContent);
+                            $('#addAircraftTypeFIModal').modal('show');
+                            $('#addAircraftTypeFIForm [data-control="select2"]').select2({ dropdownParent: "#addAircraftTypeFIModal" });
+                        }).catch(error => {
+                            console.error("There has been a problem with your fetch operation:", error);
+                        });
+                    } else {
+                        toastr.error("", 'Select airline first.', MESSAGE_ERROR);
+                    }
+                });
+
+                $(document).on('submit', '#addAircraftTypeFIForm', function(e) {
+                    e.preventDefault();
+                    var url = $(this).attr('action');
+                    var form_fields = $(this).serializeArray();
+                    var flag = true;
+                    $.each(form_fields, function(index, field) {
+                        var f_name = field.name;
+                        var f_value = field.value;
+                        if ($("#" + f_name).hasClass('required') && f_value == '') {
+                            flag = false;
+                            $("#error_" + f_name).html(f_name + " is required.");
+                        } else {
+                            $("#error_" + f_name).html("");
+                        }
+                    });
+                    if (flag == true) {
+                        $.ajax({
+                            url: url,
+                            method: 'POST',
+                            data: form_fields,
+                            success: function(data) {
+                                if (data.status == false) {
+                                    if (data.error_code == "error_exception") {
+                                        // ShowNotification(data.message,'failed');
+                                        toastr.error("", data.message, MESSAGE_ERROR);
+                                    } else {
+                                        $("#error_" + data.error_code).html(data.message);
+                                    }
+                                } else {
+                                    $("#addAircraftTypeFIModal").modal('hide');
+                                    $("#addAircraftTypeFIForm")[0].reset();
+                                    // getAirlineAircraftType();
+                                    toastr.success("", data.message, MESSAGE_SUCCESS);
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                    xhr
+                                    .responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+                    }
+                });
+
+                $(document).on('click','#addoperator',function(){
+                    $("#addoperatorModal").modal("show");
+                });
+
+                $(document).on('submit','#addoperatorFIForm',function(e){
+                    e.preventDefault();
+                    var fi_ao_airline_name = $("#fi_ao_airline_name").val()??"";
+                    if(fi_ao_airline_name== ""){
+                        toastr.error("", "Operator name is required.", MESSAGE_ERROR);
+                        return;
+                    }
+                    var form_fields = $(this).serializeArray();
+                    $.ajax({
+                        url: "{{ route('add_airline') }}",
+                        method: 'POST',
+                        data: form_fields,
+                        success: function(data) {
+                            toastr.success("", "Airline Added!", "");
+                            $("#addoperatorModal").modal("hide");
+                        }
+                    });
+                });
+
+                $(document).on('click','#addFlightNoFI',function(){
+                    var airline_id = $("#airline_id").val();
+                    if (airline_id) {
+                        jQuery(".addFlightNoFIContent").empty();
+                        fetch("api/flight-watch/fi_add_flight_no_form", {
+                            headers: {
+                                "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                                "Content-Type": "application/json"
+                            },
+                            method: "POST",
+                            body: JSON.stringify({ airline_id })
+                        }).then(response => {
+                            if (!response.ok) {
+                                throw new Error("Network response was not ok " + response.statusText);
+                            }
+                            return response.text();
+                        }).then(htmlContent => {
+                            jQuery(".addFlightNoFIContent").html(htmlContent);
+                            $('#addFlightNoFIModal').modal('show');
+                            $('#edit_add_flight_no_form [data-control="select2"]').select2({ dropdownParent: "#addFlightNoFIModal" });
+                        }).catch(error => {
+                            console.error("There has been a problem with your fetch operation:", error);
+                        });
+
+                        // $("#addFlightNo_airline_id").val(airline_id);
+                    } else {
+                        toastr.error("", 'Select airline first.', MESSAGE_ERROR);
+                    }
+                });
+
+                $(document).on('submit', '#edit_add_flight_no_form', function(e) {
+                    e.preventDefault();
+                    var url = $(this).attr('action');
+                    var form_fields = $(this).serializeArray();
+                    var flag = true;
+                    $.each(form_fields, function(index, field) {
+                        var f_name = field.name;
+                        var f_value = field.value;
+                        if ($("#" + f_name).hasClass('required') && f_value == '') {
+                            flag = false;
+                            $("#error_" + f_name).html(f_name + " is required.");
+                        } else {
+                            $("#error_" + f_name).html("");
+                        }
+                    });
+                    if (flag == true) {
+                        $.ajax({
+                            url: url,
+                            method: 'POST',
+                            data: form_fields,
+                            success: function(data) {
+                                if (data.status == false) {
+                                    if (data.error_code == "error_exception") {
+                                        toastr.error("Error", data.message, MESSAGE_ERROR);
+                                    } else {
+                                        $("#error_" + data.error_code).html(data.message);
+                                    }
+                                } else {
+                                    $("#addFlightNoFIModal").modal('hide');
+                                    $("#edit_add_flight_no_form")[0].reset();
+                                    // getAirlineFlights();
+                                    toastr.success("", data.message, MESSAGE_SUCCESS);
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ?
+                                    xhr.responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+                    }
+                });
+
+                
+            //Flight Information End
+
+
             document.getElementById('timeline_range').value = timeline_range;
             $(".kt_datepicker_8").flatpickr({
                 enableTime: true,
@@ -233,7 +435,7 @@
                 e.preventDefault();
                 var inputDate = $(".dateFilter").val();
                 customMethod(inputDate)
-                my_method(inputDate)
+                // my_method()
             });
 
             jQuery('.custom_date_selector').on('click', function(e) {
@@ -242,8 +444,8 @@
                 var currentDate = new Date(selected_date);
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                customMethod(selected_date)
-                my_method(selected_date)
+                customMethod(formatedDate)
+                // my_method()
             })
 
             $('#btn_next_date').on('click', function() {
@@ -253,7 +455,7 @@
 
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
                 customMethod(formatedDate)
-                my_method(formatedDate)
+                // my_method()
             })
 
             $('#btn_prev_date').on('click', function() {
@@ -262,7 +464,7 @@
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
                 customMethod(formatedDate)
-                my_method(formatedDate)
+                // my_method()
 
             });
         });
@@ -290,7 +492,34 @@
         }
 
         function flightInfo(flightId) {
-            $.ajax({
+            jQuery('.flighInfoHtmlContent').empty()
+            fetch("api/flight-watch/ajax-get-flight-info", {
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                    "Content-Type": "application/json"
+                },
+                method: "POST",
+                body: JSON.stringify({ flightId })
+            }).then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok " + response.statusText);
+                }
+                return response.text();
+            }).then(htmlContent => {
+                jQuery('#flightInformationTab-tab').trigger('click');
+                jQuery(".flighInfoHtmlContent").html(htmlContent);
+                jQuery('.flighInfoHtmlContent').show();
+                jQuery('.flighInfoHtmlContent2').hide(); //create
+                $('.flighInfoHtmlContent select[data-control="select2"]').select2();
+                $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
+                $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
+                initializeMultiSelect();
+                initDateTimePicker();
+                loadStaff(flightId);
+            }).catch(error => {
+                console.error("There has been a problem with your fetch operation:", error);
+            });
+            /*$.ajax({
                 type: 'POST',
                 url: 'api/flight-watch/ajax-get-flight-info',
                 data: {flightId: flightId},
@@ -310,6 +539,34 @@
                 error: function() {
                     alert('An error occurred while fetching flight details.');
                 },
+            });*/
+        }
+
+        function loadStaff(flightId) {
+            jQuery('.staffTabContent').empty()
+            fetch("api/flight-watch/fi-load-staff", {
+                headers: {
+                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+                    "Content-Type": "application/json"
+                },
+                method: "POST",
+                body: JSON.stringify({ flightId })
+            }).then(response => {
+                if (!response.ok) {
+                    throw new Error("Network response was not ok " + response.statusText);
+                }
+                return response.text();
+            }).then(htmlContent => {
+                jQuery(".staffTabContent").html(htmlContent);
+               
+                $('.flighInfoHtmlContent select[data-control="select2"]').select2();
+                $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
+                $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
+                initializeMultiSelect();
+                initDateTimePicker();
+                // loadStaff(flightId);
+            }).catch(error => {
+                console.error("There has been a problem with your fetch operation:", error);
             });
         }
 
@@ -365,7 +622,25 @@
             return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
         }
 
-        function customMethod(date, airline = [], airport = []) {
+        let intervalId;
+
+        function startInterval() {
+            // Clear any existing interval to avoid multiple intervals running
+            if (intervalId) {
+                clearInterval(intervalId);
+            }
+
+            // Start a new interval that calls the function every 2 minutes (120000 ms)
+            intervalId = setInterval(() => {
+                var selectedDate = $('.dateFilter').val();
+                customMethod(selectedDate);
+            }, 120000);  // 2 minutes interval
+        }
+
+        async function customMethod(date, airline = [], airport = []) {
+            if(!intervalId){
+                startInterval();
+            }
 
             $('#flightMessages').find('tbody').empty();
             let start_date = date + " 00:00:00";
@@ -383,6 +658,8 @@
             let formattedEndDate = formatDateString(end_date);
             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
             timeline.redraw();
+            
+
             var request, loading = $("#loading-fleetwatch-data");
             var requestData = {
                 type: "GET",
@@ -395,23 +672,49 @@
                     airport: airport
                 }
             };
-
             loading.show();
+
+            try {
+                const data = await $.ajax(requestData);
+
+                if (typeof data.success !== "undefined") {
+                    var jsonData = data.jsonData,
+                        flights = prepareDataForTimeline(jsonData, true);
+
+                    if (flights.length) {
+                        timeline.setData(flights);
+                        timeline.redraw();
+                    }
+                } else {
+                    toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
+                }
+
+                jQuery('.flighInfoHtmlContent').empty();
+                jQuery('.flighInfoHtmlContent2').show();
+                $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
+
+            } catch (error) {
+                toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+            } finally {
+                loading.hide();
+                loadFlights(requestData.data.start_date,requestData.data.end_date);  // This is always called after request completes
+            }
+
+            /*
             request = $.ajax(requestData);
             request.done(function(data) {
                 if (typeof data.success !== "undefined") {
-
                     var flights = [],
                         flightItem, maintenanceItem, flt, jsonData = data.jsonData,
-                        flight_message = data.flight_messages,
-                        departure = data.flightTables.DEPARTURE,
-                        arrival = data.flightTables.ARRIVAL,
-                        all_flight = data.flightTables.ALL;
+                        // flight_message = data.flight_messages,
+                        // departure = data.flightTables.DEPARTURE,
+                        // arrival = data.flightTables.ARRIVAL,
+                        // all_flight = data.flightTables.ALL;
 
                     flights = prepareDataForTimeline(jsonData, true);
                     timeline.setData(flights);
                     timeline.redraw();
-                    updateFlightTracker(data);
+                    // updateFlightTracker(data);
                     jQuery('.flighInfoHtmlContent').empty();
                     jQuery('.flighInfoHtmlContent2').show();
                     $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
@@ -421,14 +724,572 @@
                 showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
             });
             request.always(function() {
-                loading.delay(2000).fadeOut(500);
-            });
+                loading.delay(100).fadeOut(500);
+            });*/
         }
 
+        async function loadFlights(start_date,end_date) {
+            try {
+                var requestData = {
+                    type: "GET",
+                    dataType: "JSON",
+                    url: baseUrl + "/api/flight-watch/ajax-get-flights",
+                    data: {
+                        // airport_id: airportIDs,
+                        // airline_id: airlineIDs,
+                        start_date: start_date,
+                        end_date:   end_date,
+                    }
+                };
 
-        function my_method(date, airline = [], airport = []) {
+                const data = await $.ajax(requestData);
+
+                if (typeof data.success !== "undefined") {
+                  
+
+                    var flightTables = data.flightTables;
+                    
+                    var table_1 = $('#departure_all').DataTable();
+                    table_1.destroy();
+                    var table_1 = $('#departure_all').DataTable({
+                        "data": flightTables["DEPARTURE"],
+                        "bPaginate": false,
+                        fixedHeader: true,
+                        scrollX: true,
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'copy', 'csv', 'excel', 'pdf', 'print'
+                        ],
+                        columns: [{
+                                "data": null,
+                                "title": "Airline",
+                                className: "p-2 text-center",
+                                "render": function(data) {
+                                    var url = "/storage/airline_img/" + data.logo;
+                                    return "<img class='w-65px mh-21px' src='" +
+                                        url + "' alt='Airline Logo'/>";
+                                }
+                            },
+                            {
+                                "data": "fltflt_no",
+                                "title": "Flt No",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return "<div class='td-flt-no'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "notes",
+                                "title": "Notes",
+                                className: "",
+                                /*"render": function(data) {
+                                    return "<div class='td-flt-no'>saaaffd</div>"
+                                }*/
+                            },
+                            {
+                                "data": "ac_registration",
+                                "title": "A/C REG (TYPE)",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return "<div class='td-ac_registration'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "adep",
+                                "title": "ADEP",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return "<div class='td-adep'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": null,
+                                "title": "STD",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    if (data.std.day_time != '--') {
+                                        return "<div class='td-STD'>"+data.std.day_time+"</div>"
+                                    } else {
+                                        return ' ';
+                                    }
+                                }
+                            },
+                            {
+                                "data": "dep_time",
+                                "title": "DEP",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return  "<div class='td-dep_time'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "flight_delays",
+                                "title": "DL CODE",
+                                className: "text-nowrap ",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-flight_delays'>"+data+"</div>"
+                                }
+                            },
+
+                            {
+                                "data": "delayTime",
+                                "title": "TIME",
+                                className: "",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-delayTime'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "gate",
+                                "title": "GATE",
+                                className: "",
+                                "render": function(data) {
+                                    if (data) {
+                                        return  "<div class='td-gate'>"+data+"</div>"
+                                    } else {
+                                        return "";
+                                    }
+                                }
+                            },
+                            {
+                                "data": "pos",
+                                "title": "POS",
+                                className: "p-2"
+                            },
+                            {
+                                "data": "pax_string",
+                                "title": "PAX",
+                                className: " text-nowrap ",
+                                "render": function(data) {
+                                    return  "<div class='td-pax_string'>"+data+"</div>"
+                                }
+                            },
+
+                            {
+                                "data": "pax_total",
+                                "title": "TOTAL",
+                                className: "text-nowrap ",
+                                "render": function(data, type, row) {
+                                    if (data != 0) {
+                                        return  "<div class='td-pax_total'>"+data+"</div>"
+                                    } else {
+                                        return "";
+                                    }
+                                }
+                            },
+                            
+                            {
+                                "data": "ades",
+                                "title": "ADES",
+                                className: "",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-ades'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": null,
+                                "title": "STA",
+                                className: "text-nowrap p-2 text-center",
+                                "render": function(data) {
+                                    if (data.sta.day_time != '--') {
+                                        return data.sta.day_time;
+                                    } else {
+                                        return ' ';
+                                    }
+                                }
+                            },
+                            {
+                                "data": "arr_time",
+                                "title": "ARR",
+                                className: "text-nowrap ",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-arr_time'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "flt_info",
+                                "title": "FLT INFO",
+                                className: "text-nowrap p-2 text-start",
+                                "render": function(data) {
+                                    return data;
+                                }
+                            },
+                        ]
+                    });
+
+                    $('#mySearchButtonDeparture').on('keyup', function() {
+                        table_1.search($('#mySearchButtonDeparture').val()).draw();
+                    });
+
+                    var table_2 = $('#arrival_all').DataTable();
+                    table_2.destroy();
+                    var table_2 = $('#arrival_all').DataTable({
+                        "data": flightTables["ARRIVAL"],
+                        "bPaginate": false,
+                        fixedHeader: true,
+                        scrollX: true,
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'copy', 'csv', 'excel', 'pdf', 'print'
+                        ],
+                        columns: [{
+                                "data": null,
+                                "title": "Airline",
+                                className: "p-2 text-center",
+                                "render": function(data) {
+                                    var url = "/storage/airline_img/" + data.logo;
+                                    return "<img class='w-65px mh-21px' src='" +
+                                        url + "' alt='Airline Logo'/>";
+                                }
+                            },
+                            {
+                                "data": "fltflt_no",
+                                "title": "Flt No",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return "<div class='td-flt-no'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "notes",
+                                "title": "Notes",
+                                className: "",
+                                /*"render": function(data) {
+                                    return "<div class='td-flt-no'>saaaffd</div>"
+                                }*/
+                            },
+                            {
+                                "data": "ac_registration",
+                                "title": "A/C REG (TYPE)",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return "<div class='td-ac_registration'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "adep",
+                                "title": "ADEP",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return "<div class='td-adep'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": null,
+                                "title": "STD",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    if (data.std.day_time != '--') {
+                                        return "<div class='td-STD'>"+data.std.day_time+"</div>"
+                                    } else {
+                                        return ' ';
+                                    }
+                                }
+                            },
+                            {
+                                "data": "dep_time",
+                                "title": "DEP",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return  "<div class='td-dep_time'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "flight_delays",
+                                "title": "DL CODE",
+                                className: "text-nowrap ",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-flight_delays'>"+data+"</div>"
+                                }
+                            },
+
+                            {
+                                "data": "delayTime",
+                                "title": "TIME",
+                                className: "",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-delayTime'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "gate",
+                                "title": "GATE",
+                                className: "",
+                                "render": function(data) {
+                                    if (data) {
+                                        return  "<div class='td-gate'>"+data+"</div>"
+                                    } else {
+                                        return "";
+                                    }
+                                }
+                            },
+                            {
+                                "data": "pos",
+                                "title": "POS",
+                                className: "p-2"
+                            },
+                            {
+                                "data": "pax_string",
+                                "title": "PAX",
+                                className: " text-nowrap ",
+                                "render": function(data) {
+                                    return  "<div class='td-pax_string'>"+data+"</div>"
+                                }
+                            },
+
+                            {
+                                "data": "pax_total",
+                                "title": "TOTAL",
+                                className: "text-nowrap ",
+                                "render": function(data, type, row) {
+                                    if (data != 0) {
+                                        return  "<div class='td-pax_total'>"+data+"</div>"
+                                    } else {
+                                        return "";
+                                    }
+                                }
+                            },
+                            
+                            {
+                                "data": "ades",
+                                "title": "ADES",
+                                className: "",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-ades'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": null,
+                                "title": "STA",
+                                className: "text-nowrap p-2 text-center",
+                                "render": function(data) {
+                                    if (data.sta.day_time != '--') {
+                                        return data.sta.day_time;
+                                    } else {
+                                        return ' ';
+                                    }
+                                }
+                            },
+                            {
+                                "data": "arr_time",
+                                "title": "ARR",
+                                className: "text-nowrap ",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-arr_time'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "flt_info",
+                                "title": "FLT INFO",
+                                className: "text-nowrap p-2 text-start",
+                                "render": function(data) {
+                                    return data;
+                                }
+                            },
+                        ]
+                    });
+                    $('#mySearchButtonArrival').on('keyup', function() {
+                        table_2.search($('#mySearchButtonArrival').val()).draw();
+                    });
+
+                    var table_3 = $('#all_flights1').DataTable();
+                    table_3.destroy();
+
+                    var table_3 = $('#all_flights1').DataTable({
+                        "data": flightTables["ALL"],
+                        "bPaginate": false,
+                        fixedHeader: true,
+                        scrollX: true,
+                        dom: 'Bfrtip',
+                        buttons: [
+                            'copy', 'csv', 'excel', 'pdf', 'print'
+                        ],
+                        columns: [{
+                                "data": null,
+                                "title": "Airline",
+                                className: "p-2 text-center",
+                                "render": function(data) {
+                                    var url = "/storage/airline_img/" + data.logo;
+                                    return "<img class='w-65px mh-21px' src='" +
+                                        url + "' alt='Airline Logo'/>";
+                                }
+                            },
+                            {
+                                "data": "fltflt_no",
+                                "title": "Flt No",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return "<div class='td-flt-no'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "notes",
+                                "title": "Notes",
+                                className: "",
+                                /*"render": function(data) {
+                                    return "<div class='td-flt-no'>saaaffd</div>"
+                                }*/
+                            },
+                            {
+                                "data": "ac_registration",
+                                "title": "A/C REG (TYPE)",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return "<div class='td-ac_registration'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "adep",
+                                "title": "ADEP",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return "<div class='td-adep'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": null,
+                                "title": "STD",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    if (data.std.day_time != '--') {
+                                        return "<div class='td-STD'>"+data.std.day_time+"</div>"
+                                    } else {
+                                        return ' ';
+                                    }
+                                }
+                            },
+                            {
+                                "data": "dep_time",
+                                "title": "DEP",
+                                className: "text-nowrap ",
+                                "render": function(data) {
+                                    return  "<div class='td-dep_time'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "flight_delays",
+                                "title": "DL CODE",
+                                className: "text-nowrap ",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-flight_delays'>"+data+"</div>"
+                                }
+                            },
+
+                            {
+                                "data": "delayTime",
+                                "title": "TIME",
+                                className: "",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-delayTime'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "gate",
+                                "title": "GATE",
+                                className: "",
+                                "render": function(data) {
+                                    if (data) {
+                                        return  "<div class='td-gate'>"+data+"</div>"
+                                    } else {
+                                        return "";
+                                    }
+                                }
+                            },
+                            {
+                                "data": "pos",
+                                "title": "POS",
+                                className: "p-2"
+                            },
+                            {
+                                "data": "pax_string",
+                                "title": "PAX",
+                                className: " text-nowrap ",
+                                "render": function(data) {
+                                    return  "<div class='td-pax_string'>"+data+"</div>"
+                                }
+                            },
+
+                            {
+                                "data": "pax_total",
+                                "title": "TOTAL",
+                                className: "text-nowrap ",
+                                "render": function(data, type, row) {
+                                    if (data != 0) {
+                                        return  "<div class='td-pax_total'>"+data+"</div>"
+                                    } else {
+                                        return "";
+                                    }
+                                }
+                            },
+                            
+                            {
+                                "data": "ades",
+                                "title": "ADES",
+                                className: "",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-ades'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": null,
+                                "title": "STA",
+                                className: "text-nowrap p-2 text-center",
+                                "render": function(data) {
+                                    if (data.sta.day_time != '--') {
+                                        return data.sta.day_time;
+                                    } else {
+                                        return ' ';
+                                    }
+                                }
+                            },
+                            {
+                                "data": "arr_time",
+                                "title": "ARR",
+                                className: "text-nowrap ",
+                                "render": function(data, type, row) {
+                                    return  "<div class='td-arr_time'>"+data+"</div>"
+                                }
+                            },
+                            {
+                                "data": "flt_info",
+                                "title": "FLT INFO",
+                                className: "text-nowrap p-2 text-start",
+                                "render": function(data) {
+                                    return data;
+                                }
+                            },
+                        ]
+                    });
+                    $('#mySearchButtonAllFlights').on('keyup', function() {
+                        table_3.search($('#mySearchButtonAllFlights').val()).draw();
+                    });
+                } else {
+                    toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
+                }
+
+               
+            } catch (error) {
+                toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+            } finally {
+                my_method()
+                // loadFlights(requestData.data.start_date,requestData.data.end_date);  // This is always called after request completes
+            }
+        }
+
+        function my_method() {
+            var date = $(".dateFilter").val();
+
             let start_date = date + " 00:00:00";
-            let end_date = date + " 15:59:59";
+            let end_date = date + " 23:59:59";
+
+            if(timeline_range === 12) {
+                start_date = date + " 00:00:00";
+                end_date = date + " 11:59:59";
+            }else if(timeline_range === 16){
+                start_date = date + " 00:00:00";
+                end_date = date + " 15:59:59";
+            }
+
             let formattedStartDate = formatDateString(start_date);
             let formattedEndDate = formatDateString(end_date);
             var request;
@@ -602,7 +1463,6 @@
 
                 let start_date  = _date_format(timeline.start);
                 let end_date    = _date_format(timeline.end);
-
                 if(timelineRangeValueNew === 12) {
                     timeline.setScale(3,30);
                     start_date = start_date + " 00:00:00";
@@ -620,6 +1480,7 @@
                 timeline.setVisibleChartRange(formatDateString(start_date), formatDateString(end_date));
                 timeline.redraw();
             });
+
             $(document).on('click', '#manual_entry', function(e) {
                 e.preventDefault();
                 $(this).attr('disabled', true);
@@ -762,11 +1623,10 @@
             });
 
         });
-    
+
         $(document).ready(function() {
             $(document).on('click', '#update_data_save', function(e) {
                 e.preventDefault();
-                console.log('here');
                 $('#loader').show();
                 // Gather the necessary data
                 let selectedEmployeeData = [];

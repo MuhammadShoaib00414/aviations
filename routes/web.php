@@ -545,6 +545,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');
+        Route::get('/fetch-available-employees', [RosterController::class, 'fetchAvailableEmployees'])->name('fetch.available.employees');
+
 
         //department
         Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
@@ -736,8 +738,8 @@ Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
         ->orderBy('flight_datetime', 'ASC')
         ->first();
     if($flight && function_exists('getFlightDataByAircraftReg')) {
-        getFlightDataByAircraftReg($flight->id);
     }
+        getFlightDataByAircraftReg(24385);
     return "Done";
 });
 

@@ -223,7 +223,7 @@ class RosterController extends Controller
                 abort(404, 'Invalid key.');
             }
         }
-        // dd('sa');
+       
         $selectedRosters = Roster::where('status', 1)->pluck('id');
 
         $selectedRoster = Roster::first();
@@ -234,8 +234,9 @@ class RosterController extends Controller
         $draftPublishedAirline = Roster::where('airline_id', '!=', -1)->get();
 
         // Staff roster
-        $rosters = RosterServiceClient::where('roster_type_id' , 2)->with(['roster', 'employee'])->get();
+        $rosters = RosterServiceClient::where('roster_type_id' , operator: 1)->with(['roster', 'employee'])->get();
         // $groupedRosters = $rosters->groupBy('employee_id');
+       
         // Flight roster
         $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
 
@@ -278,9 +279,9 @@ class RosterController extends Controller
             'from_date' => 'required|date',
             'to_date' => 'required|date|after_or_equal:from_date',
             'time_zone' => 'required|in:UTC',
-            'max_hours' => 'required',
-            'min_hours' => 'required',
-            'min_res_time' => 'required',
+            // 'max_hours' => 'nullable|required_if:min_hours,!=null|min_res_time,!=null',
+            // 'min_hours' => 'nullable|required_if:max_hours,!=null|min_res_time,!=null',
+            // 'min_res_time' => 'nullable|required_if:max_hours,!=null|min_hours,!=null',
 
             // 'manual_roster' => 'required',
         ]);
@@ -301,7 +302,7 @@ class RosterController extends Controller
                 ->whereIn('airline_id', $airline_ids)
 
                 ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
-                ->paginate(15); // Pagination
+                ->paginate(50); // Pagination
                 // ->get();
 
             $departureAirlineSlaData = DB::table('airline_sla')
@@ -496,6 +497,7 @@ class RosterController extends Controller
                 'min_res_time' => $request->min_res_time,
                 'airport_license' => $request->airport_license,
                 'airline_license' => $request->airline_license,
+                
                 'type' => 1,
                 'created_at' => now(),
                 'updated_at' => now(),
@@ -566,6 +568,7 @@ class RosterController extends Controller
                                         'sla_time_in' => $formattedTimeIn,
                                         'sla_time_out' => $formattedTimeOut,
                                         'user_id' => \Auth::user()->id,
+                                        'roster_type_id' => 1,
                                         'created_at' => now(),
                                         'updated_at' => now(),
                                     ]);
@@ -884,6 +887,45 @@ class RosterController extends Controller
             'off_days' => $offDaysArray,
             'leave_days' => $leaveDaysArray,
             'not_available_times' => $notAvailableArray,
+        ]);
+    }
+
+    public function fetchAvailableEmployees(Request $request)
+    {
+        $flightId = $request->input('flight_id');
+        $serviceId = $request->input('service_id');
+        
+        $flight = Flight::find($flightId);
+        // $service = Service::find($serviceId);
+
+        // Fetch employees related to the flight and service
+        $employees = User::where('airport_id', $request->airport_id)
+                ->select('id', 'name') // Select only 'id' and 'name' columns
+                ->get();
+
+        $employeeDetails = Employee::whereIn('user_id', $employees->pluck('id'))
+            ->get()
+            ->keyBy('user_id');     
+
+        $availableEmployees = [];
+
+        foreach ($employeeDetails as $employee) {
+            $flightDateTime = Carbon::parse($flight->flight_datetime);
+            // $emp = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
+            $empDetails = [
+                'id' => $employee->id,
+                'first_name' => $employee->first_name,
+                'last_name' => $employee->last_name,
+                'onLeave' => $employee->isOnLeaveDuring($flightDateTime, $employee), 
+                'hasOffDay' => $employee->hasOffDayOn($flightDateTime, $employee),
+                'notAvailable' => $employee->hasNotAvailable($flightDateTime, $employee)    
+            ];
+
+            $availableEmployees[] = $empDetails;
+        }
+        return response()->json([
+            'success' => true,
+            'employees' => $availableEmployees
         ]);
     }
 }

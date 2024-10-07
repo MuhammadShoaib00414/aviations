@@ -49,12 +49,12 @@ class AirlineController extends Controller
                 ->addColumn('picture', function ($row) {
                     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
                     return '<div class="btn-group btn-group-sm my-2" role="group">
-                                <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" ><img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/></a>
+                                <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">
+                                    <img src="' . $image_path . '" alt="' . $row->icao . '" style="max-width: 80px; max-height: 35px;"/>
+                                </a>
                             </div>';
                 })
-                ->editColumn('name', function ($row) {
-                    return '<a target="_blank" class="text-nowrap" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
-                })
+
                 ->editColumn('icao', function ($row) {
                     return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
                 })
@@ -374,7 +374,7 @@ class AirlineController extends Controller
                 'airportData' => $airportData
             ]
         );
-        
+
     }
 
     public function disable_airline(Airline $airline)
@@ -458,7 +458,7 @@ class AirlineController extends Controller
         addJavascriptFile('assets/js/custom/crud.js');
 
         if ($request->ajax()) {
-            $instance = Airline::query()->orderBy('picture', 'desc');
+            $instance = Airline::query()->orderBy('name', 'asc');
 
             if ($request->has('filter_status')) {
                 $instance->whereActive($request->get('filter_status'));
