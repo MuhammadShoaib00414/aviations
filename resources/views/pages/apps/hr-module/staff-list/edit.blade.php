@@ -166,9 +166,9 @@
                         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
                         @csrf
                         @php
-                        $offDays = $day_off?->off_days;
-
+                            $offDays = $day_off?->off_days ?? []; // If $day_off is null, $offDays will be an empty array.
                         @endphp
+
 
 
                         <div class="card-body">

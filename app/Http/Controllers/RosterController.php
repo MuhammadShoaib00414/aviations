@@ -302,7 +302,7 @@ class RosterController extends Controller
                 ->whereIn('airline_id', $airline_ids)
 
                 ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
-                ->paginate(25); // Pagination
+                ->paginate(50); // Pagination
                 // ->get();
 
             $departureAirlineSlaData = DB::table('airline_sla')
