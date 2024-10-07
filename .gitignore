@@ -1,7 +1,7 @@
 /node_modules
 /public/build
 /public/hot
-/public/assets
+
 /public/mix-manifest.json
 /storage/*.key
 /vendor
@@ -23,3 +23,9 @@ package-lock.json
 /storage/framework/views
 /storage/logs
 public/.htpasswd
+!public/assets/js/custom/timeline/**
+!public/assets/images/**
+
+/public/assets/css
+/public/assets/media
+/public/assets/plugins
