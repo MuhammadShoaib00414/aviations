@@ -4428,10 +4428,7 @@
             $.ajax({
                 url: "{{ route('update_flight') }}",
                 type: 'POST',
-                data: {
-                    delay_id: {{ $item->id }},
-                    delay_date: delay_date
-                },
+                data: { delay_id: {{ $item->id }}, delay_date: delay_date },
                 success: function(response) {},
                 error: function(xhr, status, error) {
                     console.error(xhr.responseText);
