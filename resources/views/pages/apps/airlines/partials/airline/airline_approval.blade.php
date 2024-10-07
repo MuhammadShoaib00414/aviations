@@ -6,7 +6,7 @@
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search" fdprocessedid="1ijwd">
+                <input type="text" data-kt-docs-table-filter="search" id="licenseApprovalSearch" class="input rounded py-2 w-250px ps-15" placeholder="Search">
             </div>
         </div>
         <div class="col-sm-5 mt-1 pe-0">
@@ -85,6 +85,7 @@
         </table>
     </div>
 </div>
+
 <div class="modal fade" id="editlicensemodal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
      aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -141,6 +142,73 @@
     <script>
 
         $(document).ready(function () {
+            // Initialize DataTable only once
+            // var licenceapprovaltable = $('#licenseApprovalTable').DataTable({
+            //     "processing": true,
+            //     "serverSide": true,
+            //     fixedHeader: true,
+            //     "pageLength": 500,
+            //     "ajax": "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
+            //     "columns": [
+            //         { "data": "DT_RowIndex", "orderable": true },
+            //         { "data": "name", "class": "text-nowrap" },
+            //         { "data": "abbr", "class": "text-nowrap" },
+            //         { "data": "licence_name", "class": "text-nowrap" },
+            //         { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
+            //     ],
+            //     order: [[1, 'ASC']]
+            // });
+
+            // // Attach search functionality to the DataTable
+            // $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
+            //     var searchText = $(this).val();
+            //     licenceapprovaltable.search(searchText).draw();
+            // });
+
+            var licenceapprovaltable;
+            function initializeLicenseApprovalTable(){
+                if ($.fn.DataTable.isDataTable('#licenseApprovalTable')) {
+                    $('#licenseApprovalTable').DataTable().destroy();
+                }
+                licenceapprovaltable= $('#licenseApprovalTable').DataTable({
+                    processing: true,
+                    serverSide: false,
+                    searching: true,
+
+                    enableExport: true,
+                    fixedHeader: true,
+                    scrollX: true,
+                    // fixedColumns: {
+                    //     leftColumns: 3,
+                    //     rightColumns: 1
+                    // },
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    ajax: {
+                        url: "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
+                        
+                        type: "GET",
+                    },
+                    "columns": [
+                        { "data": "DT_RowIndex", "orderable": true },
+                        { "data": "name", "class": "text-nowrap" },
+                        { "data": "abbr", "class": "text-nowrap" },
+                        { "data": "licence_name", "class": "text-nowrap" },
+                        { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
+                    ],
+                    order: [[1, 'ASC']]
+                });
+            }
+
+            $('#licenseApprovalTab').on('click', function () {
+                initializeLicenseApprovalTable();
+            });
+
+            $('#licenseApprovalSearch').on('keyup', function() {
+                licenceapprovaltable.search($('#licenseApprovalSearch').val()).draw();
+            });
+
             // Ensure the modal closes properly and Select2 is destroyed to avoid memory leaks
             $('#editlicensemodal').on('hide.bs.modal', function () {
                 // Reset all modal fields
@@ -149,28 +217,6 @@
                 $('#attachlicense_id').val('');
             });
 
-            // Initialize DataTable only once
-            var licenceapprovaltable = $('#licenseApprovalTable').DataTable({
-                "processing": true,
-                "serverSide": true,
-                fixedHeader: true,
-                "pageLength": 500,
-                "ajax": "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
-                "columns": [
-                    { "data": "DT_RowIndex", "orderable": true },
-                    { "data": "name", "class": "text-nowrap" },
-                    { "data": "abbr", "class": "text-nowrap" },
-                    { "data": "licence_name", "class": "text-nowrap" },
-                    { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
-                ],
-                order: [[1, 'ASC']]
-            });
-
-            // Attach search functionality to the DataTable
-            $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
-                var searchText = $(this).val();
-                licenceapprovaltable.search(searchText).draw();
-            });
 
             // Handle the edit button click and fetch license data through AJAX
             $(document).on('click', '.editLicenseBtn', function () {
@@ -296,9 +342,7 @@
                                     showConfirmButton: false,
                                     timer: 1500
                                 });
-
-                                // Reload the DataTable
-                                $('#licenseApprovalTable').DataTable().ajax.reload();
+                                licenceapprovaltable.ajax.reload();
                             },
                             error: function (xhr, status, error) {
                                 Swal.fire({
