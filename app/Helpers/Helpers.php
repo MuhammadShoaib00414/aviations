@@ -4014,8 +4014,10 @@ if (!function_exists('decimalToTime')) {
 
                                     $history_data['aircraft_id'] = $aircraft->id;
                                     $history_data['old_aircraft_id'] = $flight_q->airline_id;
+                                    $history_data['is_processed'] = 0;
                                 }
                             }
+                            
 
                             if(!empty($result['aircraft'])) {
                                 $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
