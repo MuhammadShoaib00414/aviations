@@ -40,8 +40,12 @@ class GeneralController extends Controller
                 $airline->iata = $request->input('iata');
                 $airline->callsign = $request->input('callsign');
                 $airline->country_id = $request->input('country_id');
-                $airline->commenced = date('Y-m-d H:i:s', strtotime($request->input('commenced')));
-                $airline->founded = date('Y-m-d H:i:s', strtotime($request->input('founded')));
+                // $airline->commenced = date('Y-m-d H:i:s', strtotime($request->input('commenced')));
+                // $airline->founded = date('Y-m-d H:i:s', strtotime($request->input('founded')));
+
+                $airline->commenced = $request->input('commenced')??null;
+                $airline->founded = $request->input('founded')??null;
+
                 $airline->hubs = $request->input('hubs');
                 $airline->name = $request->input('group_name');
                 $airline->frequent_flyer = $request->input('frequent_flyer');

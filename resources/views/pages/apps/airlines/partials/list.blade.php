@@ -128,8 +128,7 @@
                                 tabindex="-1">FHR</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" href="#tablicapproval" aria-selected="false" role="tab"
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval" aria-selected="false" role="tab"
                                 tabindex="-1">
                                 Licenses Approvals
                             </a>

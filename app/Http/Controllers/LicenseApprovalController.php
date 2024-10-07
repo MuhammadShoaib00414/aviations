@@ -269,7 +269,6 @@ class LicenseApprovalController extends Controller
 
     public function airlineLicenseIndex(Request $request, $id)
     {
-
         if ($request->ajax()) {
             $data= Sla::where('airline_id', $id)->with('services')->get();
 
@@ -298,9 +297,9 @@ class LicenseApprovalController extends Controller
                     $deleteBtnId = 'deleteBtn_' . $row->id;
 
                     return '<button id="' . $editBtnId . '" class="px-2 py-1 rounded-start editLicenseBtn editBtn" ' .
-                        'data-id="' . $row->services->id . '" data-service-id="' . $row->services->id. '">Edit/Attach Licenses</button>' .
+                        'data-id="' . $row->services?->id . '" data-service-id="' . $row->services?->id. '">Edit/Attach Licenses</button>' .
                         '<button id="' . $deleteBtnId . '" class="px-2 py-1 rounded-end deleteBtn deleteLicenseBtn" ' .
-                        'data-id="' . $row->services->id . '" data-service-id="' . $row->services->id . '">Detach All Licenses</button>';
+                        'data-id="' . $row->services?->id . '">Detach All Licenses</button>';
                 })
                 ->rawColumns(['action'])
 
