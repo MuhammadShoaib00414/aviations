@@ -67,7 +67,6 @@ $(function() {
 
 // Set callback to run when API is loaded
 
-let intervalTL;
 
 // Called when the Visualization API is loaded.
 function drawVisualization() {
@@ -476,8 +475,6 @@ function drawVisualization() {
     });
     */
 
-    
-    
     /**
      * Timeline range was changed event handler
      * @return void
@@ -485,6 +482,13 @@ function drawVisualization() {
     google.visualization.events.addListener(timeline, "rangechanged",
         function (dates) {
             var now = new Date();
+
+            /*
+             if ((dates.start <= now && now <= dates.end) && dateDiffInDays(dates.start, dates.end) <= 4) {
+             // range is not changed so many to send AJAX request
+             return false;
+             }
+             */
 
             var airportSelected = $(document).find("a.quick-airports.btn-warning"), airportIDs = [],
                 airlineSelected = $(document).find(".quick-airlines.selected"), airlineIDs = [];
@@ -497,7 +501,8 @@ function drawVisualization() {
                 airlineIDs.push($(item).attr("data-id"));
             });
 
-            var requestData = {
+            var request, loading = $("#loading-fleetwatch-data"),
+                requestData = {
                     type: "GET",
                     dataType: "JSON",
                     url: baseUrl + "/api/flight-watch/ajax-get-range",
@@ -509,215 +514,67 @@ function drawVisualization() {
                     }
                 };
 
-            fetchFlightWatchData(requestData)
-            // var request, loading = $("#loading-fleetwatch-data"),
-            //     requestData = {
-            //         type: "GET",
-            //         dataType: "JSON",
-            //         url: baseUrl + "/api/flight-watch/ajax-get-range",
-            //         data: {
-            //             airport_id: airportIDs,
-            //             airline_id: airlineIDs,
-            //             start_date: moment(dates.start).format("YYYY-MM-DD HH:mm:ss"),
-            //             end_date: moment(dates.end).format("YYYY-MM-DD HH:mm:ss")
-            //         }
-            //     };
+            loading.show();
+            request = $.ajax(requestData);
+            request.done(function (data) {
+                if (typeof data.success !== "undefined") {
+                    var flights = [], flightItem, maintenanceItem, flt, jsonData = data.jsonData;
+                    // recreate timeline
+                    /*if (typeof data.flights !== "undefined" && data.flights.length) {
+                     for (i = 0, l = data.flights.length; i < l; i++) {
+                     flightItem = data.flights[i];
+                     flt = {
+                     "start": getStartDate(flightItem),
+                     "end": getEndDate(flightItem),
+                     "group": getFlightGroup(flightItem),
+                     "className": getFlightClassName(flightItem)
+                     };
 
-            // loading.show();
-            // request = $.ajax(requestData);
-            // request.done(function (data) {
-            //     if (typeof data.success !== "undefined") {
-            //         var flights = [], flightItem, maintenanceItem, flt, jsonData = data.jsonData;
-            //         // recreate timeline
-            //         /*if (typeof data.flights !== "undefined" && data.flights.length) {
-            //          for (i = 0, l = data.flights.length; i < l; i++) {
-            //          flightItem = data.flights[i];
-            //          flt = {
-            //          "start": getStartDate(flightItem),
-            //          "end": getEndDate(flightItem),
-            //          "group": getFlightGroup(flightItem),
-            //          "className": getFlightClassName(flightItem)
-            //          };
+                     flt.content = getFlightContent(flightItem, flt.start, flt.end);
 
-            //          flt.content = getFlightContent(flightItem, flt.start, flt.end);
+                     flights.push(flt);
+                     }
+                     }
 
-            //          flights.push(flt);
-            //          }
-            //          }
+                     if (typeof data.aircraftMaintenance !== "undefined" && data.aircraftMaintenance.length) {
+                     for (i = 0, l = data.aircraftMaintenance.length; i < l; i++) {
+                     maintenanceItem = data.aircraftMaintenance[i];
+                     flights.push({
+                     "start": moment(maintenanceItem.arrival_time).toDate(),
+                     "end": moment(maintenanceItem.departure_time).toDate(),
+                     "content": getMaintenanceContent(maintenanceItem),
+                     "group": getFlightGroup(maintenanceItem),
+                     "className": FLIGHT_MAINTENANCE
+                     });
+                     }
+                     }*/
+                    flights = prepareDataForTimeline(jsonData, true);
+                    //if (flights.length) {
+                    timeline.setData(flights);
+                    timeline.redraw();
+                    //}
 
-            //          if (typeof data.aircraftMaintenance !== "undefined" && data.aircraftMaintenance.length) {
-            //          for (i = 0, l = data.aircraftMaintenance.length; i < l; i++) {
-            //          maintenanceItem = data.aircraftMaintenance[i];
-            //          flights.push({
-            //          "start": moment(maintenanceItem.arrival_time).toDate(),
-            //          "end": moment(maintenanceItem.departure_time).toDate(),
-            //          "content": getMaintenanceContent(maintenanceItem),
-            //          "group": getFlightGroup(maintenanceItem),
-            //          "className": FLIGHT_MAINTENANCE
-            //          });
-            //          }
-            //          }*/
-            //         flights = prepareDataForTimeline(jsonData, true);
-            //         //if (flights.length) {
-            //         timeline.setData(flights);
-            //         timeline.redraw();
-            //         //}
+                    // Update Flight tracker
+                    updateFlightTracker(data);
 
-            //         // Update Flight tracker
-            //         updateFlightTracker(data);
+                } else {
+                    showMessage(data.text, "Error!", MESSAGE_DANGER, messageBlock);
+                }
+                $("#start_visible_period").val(moment(dates.start).format("YYYY-MM-DD HH:mm:ss"));
+                $("#end_visible_period").val(moment(dates.end).format("YYYY-MM-DD HH:mm:ss"));
 
-            //     } else {
-            //         showMessage(data.text, "Error!", MESSAGE_DANGER, messageBlock);
-            //     }
-            //     $("#start_visible_period").val(moment(dates.start).format("YYYY-MM-DD HH:mm:ss"));
-            //     $("#end_visible_period").val(moment(dates.end).format("YYYY-MM-DD HH:mm:ss"));
-
-            // });
-            // request.fail(function (jqXHR, textStatus) {
-            //     toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
-            // });
-            // request.always(function () {
-            //     loading.hide();
-            // });
+            });
+            request.fail(function (jqXHR, textStatus) {
+                toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+            });
+            request.always(function () {
+                loading.hide();
+            });
         }
     );
-
     updateTimeline();
     // Update Timeline Every
-    // window.setInterval(updateTimeline, 12000);
-}
-
-function startIntervalTL() {
-    // Clear any existing interval to avoid multiple intervals running
-    if (intervalTL) {
-        clearInterval(intervalTL);
-    }
-
-    // Start a new interval that calls the function every 2 minutes (120000 ms)
-    intervalTL = setInterval(() => {
-        updateTimeline();
-    }, 120000);  // 2 minutes interval
-}
-
-function updateTimeline () {
-    
-    var now = new Date();
-    var timeObj = timeline.getVisibleChartRange();
-
-    var start_visible_time = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss"),
-        end_visible_time = moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss"),
-        start_visible_date = moment(timeObj.start),
-        end_visible_date = moment(timeObj.end),
-        todays_date = moment(now);
-
-    if (start_visible_date.isAfter(todays_date, 'day') || end_visible_date.isBefore(todays_date, 'day')){
-        return;
-    }
-    //end_visible_time = moment(now.setHours(now.getHours() + 12)).format("YYYY-MM-DD HH:mm:ss");
-
-    var airportSelected = $(document).find("a.quick-airports.btn-warning"), airportIDs = [],
-        airlineSelected = $(document).find(".quick-airlines.selected"), airlineIDs = [];
-
-    $.each(airportSelected, function(i, item){
-        airportIDs.push($(item).attr("data-id"));
-    });
-
-    $.each(airlineSelected, function(i, item){
-        airlineIDs.push($(item).attr("data-id"));
-    });
-    var requestData = {
-            type: "GET",
-            dataType: "JSON",
-            url: baseUrl + "/api/flight-watch/ajax-get-range",
-            data: {
-                airport_id: airportIDs,
-                airline_id: airlineIDs,
-                start_date: start_visible_time,
-                end_date:   end_visible_time,
-                flight_tracker : true,
-            }
-        };
-
-    fetchFlightWatchData(requestData);
-
-    // var request, loading = $("#loading-fleetwatch-data"),
-    //     requestData = {
-    //         type: "GET",
-    //         dataType: "JSON",
-    //         url: baseUrl + "/api/flight-watch/ajax-get-range",
-    //         data: {
-    //             airport_id: airportIDs,
-    //             airline_id: airlineIDs,
-    //             start_date: start_visible_time,
-    //             end_date:   end_visible_time,
-    //             flight_tracker : true,
-    //         }
-    //     };
-
-    // loading.show();
-    // request = $.ajax(requestData);
-    // request.done(function (data) {
-    //     if (typeof data.success !== "undefined") {
-    //         var jsonData = data.jsonData,
-    //             flights = prepareDataForTimeline(jsonData, true);
-
-    //         if (flights.length) {
-    //             timeline.setData(flights);
-    //             timeline.redraw();
-
-    //             // Update Flight tracker
-    //             // updateFlightTracker(data);
-    //         }
-    //     } else {
-    //         toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
-    //     }
-    //     $("#start_visible_period").val(start_visible_time);
-    //     $("#end_visible_period").val(end_visible_time);
-
-    // });
-    // request.fail(function (jqXHR, textStatus) {
-    //     toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
-    // });
-    // request.always(function () {
-    //     loading.hide();
-    // });
-}
-
-async function fetchFlightWatchData(requestData) {
-    if(!intervalTL){
-        startIntervalTL();
-    }
-    var loading = $("#loading-fleetwatch-data");
-
-    loading.show();
-
-    try {
-        const data = await $.ajax(requestData);
-
-        if (typeof data.success !== "undefined") {
-            var jsonData = data.jsonData,
-                flights = prepareDataForTimeline(jsonData, true);
-
-            if (flights.length) {
-                timeline.setData(flights);
-                timeline.redraw();
-
-                // Update Flight tracker
-                // updateFlightTracker(data);
-            }
-        } else {
-            toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
-        }
-        
-        $("#start_visible_period").val(requestData.start_date);
-        $("#end_visible_period").val(requestData.end_date);
-
-    } catch (error) {
-        toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
-    } finally {
-        loading.hide();
-        loadFlights();
-    }
+    window.setInterval(updateTimeline, 120000);
 }
 
 function resetLineSelection(){
@@ -725,6 +582,8 @@ function resetLineSelection(){
     $("#lineHeader").hide();
     $("#tableFltLine").find("tbody > tr").remove();
 }
+
+
 
 $(document).on("click", "a#save_line", function(){
     var _this = $(this), header = _this.parents("#lineHeader"),
@@ -1395,6 +1254,75 @@ function updateFlightTracker(data){
     }
 }
 
+function updateTimeline () {
+    var now = new Date();
+
+    var timeObj = timeline.getVisibleChartRange();
+
+    var start_visible_time = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss"),
+        end_visible_time = moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss"),
+        start_visible_date = moment(timeObj.start),
+        end_visible_date = moment(timeObj.end),
+        todays_date = moment(now);
+
+    if (start_visible_date.isAfter(todays_date, 'day') || end_visible_date.isBefore(todays_date, 'day')){
+        return;
+    }
+    //end_visible_time = moment(now.setHours(now.getHours() + 12)).format("YYYY-MM-DD HH:mm:ss");
+
+    var airportSelected = $(document).find("a.quick-airports.btn-warning"), airportIDs = [],
+        airlineSelected = $(document).find(".quick-airlines.selected"), airlineIDs = [];
+
+    $.each(airportSelected, function(i, item){
+        airportIDs.push($(item).attr("data-id"));
+    });
+
+    $.each(airlineSelected, function(i, item){
+        airlineIDs.push($(item).attr("data-id"));
+    });
+
+    var request, loading = $("#loading-fleetwatch-data"),
+        requestData = {
+            type: "GET",
+            dataType: "JSON",
+            url: baseUrl + "/api/flight-watch/ajax-get-range",
+            data: {
+                airport_id: airportIDs,
+                airline_id: airlineIDs,
+                start_date: start_visible_time,
+                end_date:   end_visible_time,
+                flight_tracker : true,
+            }
+        };
+
+    loading.show();
+    request = $.ajax(requestData);
+    request.done(function (data) {
+        if (typeof data.success !== "undefined") {
+            var jsonData = data.jsonData,
+                flights = prepareDataForTimeline(jsonData, true);
+
+            if (flights.length) {
+                timeline.setData(flights);
+                timeline.redraw();
+
+                // Update Flight tracker
+                updateFlightTracker(data);
+            }
+        } else {
+            toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
+        }
+        $("#start_visible_period").val(start_visible_time);
+        $("#end_visible_period").val(end_visible_time);
+
+    });
+    request.fail(function (jqXHR, textStatus) {
+        toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+    });
+    request.always(function () {
+        loading.hide();
+    });
+}
 
 function DisableStdSta(autoCreated) {
     var std = $('#std'), sta = $("#sta");
