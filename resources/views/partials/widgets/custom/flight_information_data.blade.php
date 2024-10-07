@@ -4347,6 +4347,8 @@
                                                                                                 - (On Leave)
                                                                                             @elseif($hasOffDayInRange)
                                                                                                 - (Day Off)
+                                                                                                @if($employee->hasNotAvailable($flightDateTime, $emp_id))
+                                                                                                - (Not Available)
                                                                                             @endif
                                                                                         </option>
                                                                                         @endif
