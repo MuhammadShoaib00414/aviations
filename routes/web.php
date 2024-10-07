@@ -738,8 +738,8 @@ Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
         ->orderBy('flight_datetime', 'ASC')
         ->first();
     if($flight && function_exists('getFlightDataByAircraftReg')) {
-        getFlightDataByAircraftReg($flight->id);
     }
+        getFlightDataByAircraftReg(24385);
     return "Done";
 });
 

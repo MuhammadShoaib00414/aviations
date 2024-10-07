@@ -913,14 +913,14 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
+                                    <div class="d-flex justify-content-end exportBtns pe-9">
                                         <button type="button" class="btn btn-primary btn-sm  me-3"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-down fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
                                             </i>
-                                            Export Report
+                                            Export
                                         </button>
                                         <div id="kt_datatable_export_menu"
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -1106,14 +1106,14 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
+                                    <div class="d-flex justify-content-end exportBtns pe-9">
                                         <button type="button" class="btn btn-primary btn-sm  me-3"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-down fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
                                             </i>
-                                            Export Report
+                                            Export
                                         </button>
                                         <div id="kt_datatable_export_menu"
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -1238,7 +1238,7 @@
                                                     <div class="chart position-relative text-center fs-3 fw-bold text-dark"
                                                         data-percent="73" data-scale-color="#ffb400">
                                                         <div class="position-absolute top-50 start-50 translate-middle">
-                                                            73% 
+                                                            73%
                                                         </div>
                                                     </div>
                                                     <h4 class="d-block text-dark text-center mt-3">SLA Performed</h4>
@@ -1511,7 +1511,7 @@
                                             <div class="d-flex justify-content-between w-100">
                                                 <!--begin::User-->
                                                 <div class="fw-bold m-0 fs-4">Skill Improvement</div>
-    
+
                                                 <div class=" m-0 float-end fs-4">Beginner</div>
                                             </div>
                                         </div>
@@ -1795,14 +1795,14 @@
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns">
+                            <div class="d-flex justify-content-end exportBtns pe-9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu"
                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -3222,14 +3222,14 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
+                                    <div class="d-flex justify-content-end exportBtns pe-9">
                                         <button type="button" class="btn btn-primary btn-sm  me-3"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-down fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
                                             </i>
-                                            Export Report
+                                            Export
                                         </button>
                                         <div id="kt_datatable_export_menu"
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -3401,14 +3401,14 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
+                                    <div class="d-flex justify-content-end exportBtns pe-9">
                                         <button type="button" class="btn btn-primary btn-sm  me-3"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-down fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
                                             </i>
-                                            Export Report
+                                            Export
                                         </button>
                                         <div id="kt_datatable_export_menu"
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -3531,14 +3531,14 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
+                                    <div class="d-flex justify-content-end exportBtns pe-9">
                                         <button type="button" class="btn btn-primary btn-sm  me-3"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-down fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
                                             </i>
-                                            Export Report
+                                            Export
                                         </button>
                                         <div id="kt_datatable_export_menu"
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"

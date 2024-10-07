@@ -15,15 +15,15 @@
                     <input type="text" id="search-input" class="input rounded py-2 w-250px ps-15" placeholder="Search">
                 </div>
             </div>
-            <div class="col-sm-5 mt-1 " style="display: none">
+            <div class="col-sm-5 mt-1 ">
                 <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-down fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        Export Report
+                        Export
                     </button>
                     <div id="kt_datatable_export_menu"
                         class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -61,8 +61,8 @@
                                 <section class="mb-10">
                                     <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                     <div class="d-flex flex-column flex-wrap fw-semibold">
-                                        <select class="form-select form-select-sm form-select-solid"
-                                            name="filter_status" id="filter_status">
+                                        <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                            id="filter_status">
 
                                             <option selected="" value="Y">Online</option>
                                             <option value="N">Offline</option>&gt;

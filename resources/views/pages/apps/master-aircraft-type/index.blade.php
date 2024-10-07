@@ -6,7 +6,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep w-200px">Master Aircraft Type</a></li>
+                <li><a href="#" class="secondStep w-225px">Master Aircraft Type</a></li>
             </ul>
         </div>
     </div>
@@ -30,13 +30,13 @@
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
-                    Export Report
+                    Export
                 </button>
                 <div id="kt_datatable_export_menu"
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -309,7 +309,7 @@
                         $("#actionBtn").text("Update");
 
                         $('#addMasterAircraftTypeModal').modal('show');
-                        
+
                     },
                     error: function(xhr, status, error) {
                         console.error('Error fetching aircraft type:', error);

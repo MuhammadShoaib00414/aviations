@@ -21,33 +21,31 @@
         <div class="add-search row align-items-center mt-md-1">
             <div class="tab-content">
                 <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="row">
-                        <div class="col ms-0 searchCol">
-                            <div class="d-flex align-items-center position-relative my-1">
+                    <div class="row mt-2">
+                        <div class="col searchCol ">
+                            <div class="d-flex align-items-center position-relative">
                                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="form-control form-control-solid w-250px ps-15" placeholder="Search ">
+                                <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search" fdprocessedid="1ijwd">
                             </div>
                         </div>
-                        <div class="col-sm-5 mt-1 m-t-1">
+                        <div class="col-sm-5 mt-1 ">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-solid ki-exit-down fs-2">
+                                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
+                                    <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                            clipboard</a>
+                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                                     </div>
                                     <div class="menu-item px-3">
-                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                            Excel</a>
+                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
                                     </div>
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
@@ -58,8 +56,8 @@
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-solid ki-filter fs-2">
+                                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="6e9sr">
+                                        <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
@@ -75,6 +73,7 @@
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                                     <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -165,7 +164,7 @@
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
                                     <div class="menu-item px-3">
@@ -291,7 +290,7 @@
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
                                     <div class="menu-item px-3">

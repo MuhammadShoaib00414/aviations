@@ -17,7 +17,7 @@
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                Export Report
+                Export
             </button>
             <div id="kt_datatable_export_menu"
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -82,8 +82,9 @@
         <thead>
             <tr>
                 <th class="text-center text-nowrap align-middle py-3 px-5 w-1">No</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">logo</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">Name</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5 p-0">
+                    Airline
+                </th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">ICAO</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">IATA</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">IATA Form No</th>
@@ -110,12 +111,6 @@
                 fixedHeader: true,
                 scrollX: true,
                 reportName: "Export Handling Airlines Services",
-                fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns: 3,
-                    rightColumns: 1
-                },
                 ajax: {
                     url: "{{ route('admin.airlines.index') }}",
                     type: "GET",
@@ -131,20 +126,20 @@
                     },
                     {
                         data: 'picture',
-                        class: ' p-0'
+                        class: 'p-0',
+                        orderable: true,
                     },
                     {
-                        data: 'name',
-                        class: 'text-start py-3'
+                        data: 'icao',
+                        orderable: true
                     },
                     {
-                        data: 'icao'
+                        data: 'iata',
+                        orderable: true
                     },
                     {
-                        data: 'iata'
-                    },
-                    {
-                        data: 'iata_form'
+                        data: 'iata_form',
+                        orderable: false
                     },
                     {
                         data: 'contact1'
@@ -160,10 +155,27 @@
                     },
                     {
                         data: 'actions'
-                    },
-                ]
+                    }
+                ],
+                order: [
+                    [2, 'asc']
+                ],
+                columnDefs: [{
+                    targets: 1,
+                    orderable: true,
+                    type: 'alt-text',
+                }],
             });
-
+            // $.fn.dataTable.ext.order['alt-text'] = function(settings, colIndex) {
+            //     return this.api()
+            //         .column(colIndex, {
+            //             order: 'applied'
+            //         })
+            //         .nodes()
+            //         .map(function(td, i) {
+            //             return $(td).find('img').attr('alt') || ''; // Extract alt text
+            //         });
+            // };
             $('#airlineOperatorSearch').on('keyup', function() {
                 Operatortables.search($('#airlineOperatorSearch').val()).draw();
             });
@@ -190,7 +202,9 @@
                     $.ajax({
                         url: '/admin/airlines/' + id,
                         type: 'POST',
-                        data: { '_method': 'DELETE' },
+                        data: {
+                            '_method': 'DELETE'
+                        },
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
