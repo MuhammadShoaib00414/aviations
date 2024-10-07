@@ -508,8 +508,8 @@ function drawVisualization() {
                         end_date: moment(dates.end).format("YYYY-MM-DD HH:mm:ss")
                     }
                 };
-
-            fetchFlightWatchData(requestData)
+                ///test
+            fetchFlightWatchData(requestData)///test osama
             // var request, loading = $("#loading-fleetwatch-data"),
             //     requestData = {
             //         type: "GET",
