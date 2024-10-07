@@ -916,8 +916,9 @@ class RosterController extends Controller
                 'id' => $employee->id,
                 'first_name' => $employee->first_name,
                 'last_name' => $employee->last_name,
-                'onLeave' => $employee->isOnLeaveDuring($flightDateTime, $employee),  // Your logic to check leave
-                'hasOffDay' => $employee->hasOffDayOn($flightDateTime, $employee)     // Your logic to check off days
+                'onLeave' => $employee->isOnLeaveDuring($flightDateTime, $employee), 
+                'hasOffDay' => $employee->hasOffDayOn($flightDateTime, $employee),
+                'notAvailable' => $employee->hasNotAvailable($flightDateTime, $employee)    
             ];
 
             $availableEmployees[] = $empDetails;

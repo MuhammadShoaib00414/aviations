@@ -411,6 +411,8 @@
                                     optionText += " - (On Leave)";
                                 } else if (employee.hasOffDay) {
                                     optionText += " - (Day Off)";
+                                } else if (employee.notAvailable) {
+                                    optionText += " - (Not Available)";
                                 }
                                 selectElement.append(new Option(optionText, employee.id, employee.isSelected, employee.isSelected));
                             });
