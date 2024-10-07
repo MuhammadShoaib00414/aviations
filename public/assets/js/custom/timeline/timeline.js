@@ -600,7 +600,6 @@ function startIntervalTL() {
 }
 
 function updateTimeline () {
-    
     var now = new Date();
     var timeObj = timeline.getVisibleChartRange();
 
@@ -637,7 +636,6 @@ function updateTimeline () {
                 flight_tracker : true,
             }
         };
-
     fetchFlightWatchData(requestData);
 
     // var request, loading = $("#loading-fleetwatch-data"),
