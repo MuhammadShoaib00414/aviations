@@ -636,7 +636,7 @@ function updateTimeline() {
             flight_tracker: true,
         }
     };
-    //Update
+    //Updates
     fetchFlightWatchData(requestData);
 
     // var request, loading = $("#loading-fleetwatch-data"),
