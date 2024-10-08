@@ -30,7 +30,8 @@ class FlightController extends Controller
             $query = Flight::query();
 
             if ($request->has('airline_id') && !empty($request->airline_id)) {
-                $query->where('airline_id',$request->airline_id);
+                // $airlineIds = is_array($request->airline_id) ? $request->airline_id : explode(',', $request->airline_id);
+                $query->whereIn('airline_id',$request->airline_id);
             }
            
             if ($request->has('flight') && !empty($request->flight)) {
