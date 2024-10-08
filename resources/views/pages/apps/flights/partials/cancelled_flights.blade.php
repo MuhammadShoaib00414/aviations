@@ -3,7 +3,7 @@
         <div class="w-100 d-flex h-lg-30px ms-lg-7">
             <div class="col-sm-1 w-125px ps-1 d-flex">
                 <input class=" border border-1 border-black mt-3 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox Cancel-selectAllCheckbox" type="checkbox" flight-for="Cancel" id="selectCancelAllCheckbox" aria-label="Select All">
-                <label style="font-size: 20px;margin: 0px;" for="selectCancelAllCheckbox">Select All</label>
+                <label class="mt-2" for="selectCancelAllCheckbox">Select All</label>
             </div>
             <div class="col-sm-4 ps-1 mt-2">
                 <button type="button" class="blueBtn rounded fs-7 py-1 restoreFlightMultiple" action-from="Cancel">Restore selected flights</button>
@@ -22,9 +22,9 @@
                 <input type="text" data-kt-docs-table-filter="search" id="live-flight-search" name="live-flight-search" class="input rounded py-2 w-250px ps-15" placeholder="Filter ">
             </div>
         </div>
-        <div class="col-sm-5 mt-1 m-t-1">
+        <div class="col-sm-5 mt-1 m-t-1 pe-lg-8">
             <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>

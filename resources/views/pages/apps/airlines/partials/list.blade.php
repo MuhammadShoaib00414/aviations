@@ -108,7 +108,6 @@
                         </a>
                     </div>
                 </div>
-
                 <div class="navigation mt-5 border-bottom-0">
 
                     <ul class="nav nav-tabs nav-line-tabs hidden-md-u" role="tablist">
@@ -171,8 +170,6 @@
                     </ul>
 
                 </div>
-
-
                 <div class="row px-2 align-items-center mt-md-1">
                     <div class="tab-content pe-0" id="">
                         <div class="tab-pane fade active show" id="tabgeneral" role="tabpanel"

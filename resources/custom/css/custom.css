@@ -530,6 +530,7 @@ textarea:valid ~ label {
     background-color: #ffffff;
     padding: 0rem;
     color: #032e66;
+    height: 7px;
 }
 .input-group select.input {
     height: 24px;
@@ -955,11 +956,11 @@ table.dataTable thead > tr > th.sorting {
     background: #f4f6fc !important;
 }
 .bgLightBlue {
-    background: #d7edff;
+    background: #d7edff !important;
     font-weight: bold !important;
 }
 .bgLightYellow {
-    background: #fff9cfa3 ;
+    background: #fff9cfa3 !important;
 }
 .removeIcon {
     width: 23px;
@@ -978,6 +979,9 @@ table.dataTable thead > tr > th.sorting {
 }
 .w-17px{
     width: 17px;
+}
+.w-170px{
+    width: 170px;
 }
 table.dataTable td, table.dataTable th {
     box-sizing: inherit !important;

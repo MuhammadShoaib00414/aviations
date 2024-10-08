@@ -29,8 +29,8 @@ class FlightTypeController extends Controller
                     ->addColumn('actions', function ($row) {
                         return '<td>
                             <div class="btn-group btn-group-sx" role="group" tyle="padding: 0px;">
-                            <button type="button" class="editBtn editFlightType" data-id="'.$row->id.'" style="width: 148%;">Edit</button>
-                            <button type="button" class="deleteBtn deleteFlightType" data-id="'.$row->id.'">Delete</button>
+                            <button type="button" class="editBtn editFlightType rounded-start" data-id="'.$row->id.'" style="width: 148%;">Edit</button>
+                            <button type="button" class="deleteBtn deleteFlightType rounded-end" data-id="'.$row->id.'">Delete</button>
                         </div>
                         </td>';
                     })

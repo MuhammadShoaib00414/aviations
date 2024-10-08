@@ -64,7 +64,7 @@
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
                                     <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm  me-3"
+                                        <button type="button" class="btn btn-primary btn-sm  me-5"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-down fs-2">
                                                 <span class="path1"></span>
@@ -145,16 +145,16 @@
                                 id="kt_table_read_and_sign_library_filter">
                                 <thead class="text-center">
                                     <tr class="align-middle">
-                                        <th rowspan="2">No</th>
-                                        <th rowspan="2">Station</th>
-                                        <th rowspan="2">Departments</th>
-                                        <th rowspan="2">Positions</th>
-                                        <th rowspan="2">Staff</th>
-                                        <th colspan="2">Created</th>
+                                        <th rowspan="2" class="px-5">No</th>
+                                        <th rowspan="2" class="px-5">Station</th>
+                                        <th rowspan="2" class="px-5">Departments</th>
+                                        <th rowspan="2" class="px-5">Positions</th>
+                                        <th rowspan="2" class="px-5">Staff</th>
+                                        <th colspan="2" class="px-5">Created</th>
                                     </tr>
                                     <tr class="align-middle">
-                                        <th>User</th>
-                                        <th>Datetime</th>
+                                        <th class="px-5">User</th>
+                                        <th class="px-5">Datetime</th>
                                     </tr>
                                 </thead>
                             </table>
@@ -176,7 +176,7 @@
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
                                     <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm  me-3"
+                                        <button type="button" class="btn btn-primary btn-sm  me-5"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-down fs-2">
                                                 <span class="path1"></span>
@@ -260,7 +260,7 @@
                             <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
                                 <thead class="text-center">
                                     <tr class="align-middle">
-                                        <th rowspan="1">No</th>
+                                        <th rowspan="1" class="w-1">No</th>
                                         <th rowspan="1">Staff</th>
                                         <th rowspan="1">Station</th>
                                         <th rowspan="1">Last Viewed</th>
@@ -343,10 +343,6 @@
                 serverSide: true,
                 searching: true,
                 fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns:4,
-                },
                 ajax: {
                     url: "{{ route('admin.ReadAndSign_filter.index') }}", // Ensure this route returns the correct data for staff
                     type: "GET",

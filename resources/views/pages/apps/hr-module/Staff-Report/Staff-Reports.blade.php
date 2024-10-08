@@ -12,9 +12,7 @@
             display: inline-block;
             max-width: 100%;
             margin-bottom: 5px;
-            text-align: end;
             margin-top: 0.15rem;
-            padding-right: 8px;
             font-weight: 500;
         }
 
@@ -24,14 +22,16 @@
         textarea:valid~label {
             display: inline-block !important;
             max-width: 100% !important;
-            text-align: end !important;
-            padding-right: 8px !important;
             font-weight: 500 !important;
-            color: black
+            color: black;
+            transform: translateY(0%) scale(0.8);
         }
 
         .mt-1-3 {
             margin-top: 0.35rem
+        }
+        .card{
+            --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
     </style>
     <div class=" d-flex align-items-start">
@@ -75,7 +75,7 @@
                             <h4 class="text-muted">Filter Criteria</h4>
                             <hr class="m-0">
                             <div class="col mx-4 mt-4 ">
-                                <label class="mb-0 w-60px">Airline</label>
+                                <label class="mb-0 w-60px ms-2">Airline</label>
                                 <select class="input rounded h-25px" id="airline_id">
                                     @foreach ($airlines as $airline)
                                         <option value="{{ $airline->id }}">
@@ -86,7 +86,7 @@
                             </div>
 
                             <div class="col mx-4 mt-4  ">
-                                <label class="mb-0 w-60px">Airport</label>
+                                <label class="mb-0 w-60px ms-2">Airport</label>
                                 <select class="input  rounded h-25px" id="airport_id">
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}">
@@ -96,7 +96,7 @@
                                 </select>
                             </div>
                             <div class="col mx-4 mt-4  ">
-                                <label class="w-60px">SLA</label>
+                                <label class="w-60px ms-2">SLA</label>
                                 <select class="input rounded h-25px" id="sla_service_id">
                                     @foreach ($sla_services as $service)
                                         <option value="{{ $service->id }}">
@@ -130,7 +130,7 @@
                             </div>
                         </div>
                         <div class="row justify-content-center">
-                            <div class="col mx-4 mt-4 d-flex justify-content-end align-items-center">
+                            <div class="col mx-4 mt-2 d-flex justify-content-end align-items-center">
                                 <label class="mt-6 mb-0">Export & Allocation Report</label>
                                 <input type="checkbox" class="input h-15px w-15px mt-6">
                             </div>
@@ -199,7 +199,7 @@
                     </div>
                     <div class="card-footer p-3">
                         <div class="row justify-content-end pe-6">
-                            <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                          <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
                                 <button type="submit" class="submitButton mx-0 submitButton-red">
                                     Reset
                                 </button>
@@ -339,7 +339,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
@@ -456,7 +456,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
@@ -564,7 +564,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
@@ -722,7 +722,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
@@ -848,7 +848,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
@@ -954,7 +954,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
@@ -1059,7 +1059,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>

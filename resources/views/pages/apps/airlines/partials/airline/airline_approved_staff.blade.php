@@ -20,7 +20,7 @@
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
+                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -83,17 +83,17 @@
 
     </div>
 </div>
-<div class="data-table table-responsive align-middle">
+<div class="data-table table-responsive align-middle tableStandard">
     <table class="table  mt-4 align-middle" id="approvedstaff">
         <thead class="text-center">
             <tr class="align-middle">
                 <th class="align-middle text-center" scope="col">No.</th>
-                <th scope="col">Profile</th>
-                <th scope="col">First Name</th>
-                <th scope="col">Last Name</th>
-                <th scope="col">Station</th>
+                <th scope="col" class="text-nowrap px-3">Profile</th>
+                <th scope="col" class="text-nowrap px-3">First Name</th>
+                <th scope="col" class="text-nowrap px-3">Last Name</th>
+                <th scope="col" class="text-nowrap px-3">Station</th>
                 @foreach($staffapproservices as $k => $staffapproservice)
-                <th scope="col">{{ $staffapproservice->abbr }}</th>
+                <th scope="col" class="text-nowrap px-3">{{ $staffapproservice->abbr }}</th>
                 @endforeach
             </tr>
         </thead>
@@ -136,13 +136,16 @@
                             ->pluck('service_id')->toArray();
                     @endphp
                     @foreach($staffapproservices AS $staffapproservice)
-                        <td class="text-center">
+
                             @if(in_array($staffapproservice->id,$staffSlas))
+                            <td class="text-center text-success">
                                 ✔
+                            </td>
                             @else
+                            <td class="text-center text-danger">
                                 ✖
+                            </td>
                             @endif
-                        </td>
                     @endforeach
 
             </tr>

@@ -54,7 +54,7 @@
                                 <span class="path3"></span>
                             </i>
                             <div class="d-flex flex-column">
-                                <span>The alert component can be used to highlight certain parts of your page for higher content visibility.</span>
+                                <span>Your device is not registered. Please <a data-bs-toggle="modal" data-bs-target="#registerNow" class="text-dark">register</a> to proceed with login. </span>
                             </div>
                         </div>
                     </div>
