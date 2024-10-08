@@ -399,6 +399,7 @@ class Employee extends Model
         $flightDay = \Carbon\Carbon::parse($flightDateTime)->format('l');
         $flightTime = \Carbon\Carbon::parse($flightDateTime)->format('H:i');
     
+        // dd($employee,$flightDay,$flightTime);
         // Check if the employee is unavailable on the same day and within the time range
         $notAvailable = \DB::table('hrm_employee_not_availability')
             ->where('employee_id', $employee->id)
