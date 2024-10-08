@@ -255,13 +255,15 @@
                                                             ->first();
                                                         $flightsArrivalTime =
                                                             $service && $service->arrival_service == 1
-                                                                ? \Carbon\Carbon::parse($flight->scheduled_arrival_time)
+                                                                ? \Carbon\Carbon::parse($flight->sta)
                                                                 : \Carbon\Carbon::parse(
-                                                                    $flight->scheduled_departure_time,
+                                                                    $flight->std,
                                                                 );
 
-                                                        $depReportTime = intval($service->dep_report_time);
-                                                        $depReleaseTime = intval($service->dep_release_time);
+                                                        $depReportTime = intval($service->arr_report_time);
+                                                       
+                                                        $depReleaseTime = intval($service->arr_release_time);
+                                                        
                                                         $depReportInterval = CarbonInterval::minutes($depReportTime);
 
                                                         $startTime = $flightsArrivalTime
