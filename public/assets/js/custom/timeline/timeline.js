@@ -577,7 +577,139 @@ function drawVisualization() {
     window.setInterval(updateTimeline, 120000);
 }
 
-function resetLineSelection(){
+function startIntervalTL() {
+    // Clear any existing interval to avoid multiple intervals running
+    if (intervalTL) {
+        clearInterval(intervalTL);
+    }
+
+    // Start a new interval that calls the function every 2 minutes (120000 ms)
+    intervalTL = setInterval(() => {
+        updateTimeline();
+    }, 120000);  // 2 minutes interval
+}
+
+function updateTimeline() {
+    var now = new Date();
+    var timeObj = timeline.getVisibleChartRange();
+
+    var start_visible_time = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss"),
+        end_visible_time = moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss"),
+        start_visible_date = moment(timeObj.start),
+        end_visible_date = moment(timeObj.end),
+        todays_date = moment(now);
+
+    if (start_visible_date.isAfter(todays_date, 'day') || end_visible_date.isBefore(todays_date, 'day')) {
+        return;
+    }
+    //end_visible_time = moment(now.setHours(now.getHours() + 12)).format("YYYY-MM-DD HH:mm:ss");
+
+    var airportSelected = $(document).find("a.quick-airports.btn-warning"), airportIDs = [],
+        airlineSelected = $(document).find(".quick-airlines.selected"), airlineIDs = [];
+
+    $.each(airportSelected, function (i, item) {
+        airportIDs.push($(item).attr("data-id"));
+    });
+
+    $.each(airlineSelected, function (i, item) {
+        airlineIDs.push($(item).attr("data-id"));
+    });
+    var requestData = {
+        type: "GET",
+        dataType: "JSON",
+        url: baseUrl + "/api/flight-watch/ajax-get-range",
+        data: {
+            airport_id: airportIDs,
+            airline_id: airlineIDs,
+            start_date: start_visible_time,
+            end_date: end_visible_time,
+            flight_tracker: true,
+        }
+    };
+    //Updates
+    fetchFlightWatchData(requestData);
+
+    // var request, loading = $("#loading-fleetwatch-data"),
+    //     requestData = {
+    //         type: "GET",
+    //         dataType: "JSON",
+    //         url: baseUrl + "/api/flight-watch/ajax-get-range",
+    //         data: {
+    //             airport_id: airportIDs,
+    //             airline_id: airlineIDs,
+    //             start_date: start_visible_time,
+    //             end_date:   end_visible_time,
+    //             flight_tracker : true,
+    //         }
+    //     };
+
+    // loading.show();
+    // request = $.ajax(requestData);
+    // request.done(function (data) {
+    //     if (typeof data.success !== "undefined") {
+    //         var jsonData = data.jsonData,
+    //             flights = prepareDataForTimeline(jsonData, true);
+
+    //         if (flights.length) {
+    //             timeline.setData(flights);
+    //             timeline.redraw();
+
+    //             // Update Flight tracker
+    //             // updateFlightTracker(data);
+    //         }
+    //     } else {
+    //         toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
+    //     }
+    //     $("#start_visible_period").val(start_visible_time);
+    //     $("#end_visible_period").val(end_visible_time);
+
+    // });
+    // request.fail(function (jqXHR, textStatus) {
+    //     toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+    // });
+    // request.always(function () {
+    //     loading.hide();
+    // });
+}
+
+async function fetchFlightWatchData(requestData) {
+    if (!intervalTL) {
+        startIntervalTL();
+    }
+    var loading = $("#loading-fleetwatch-data");
+
+    loading.show();
+
+    try {
+        const data = await $.ajax(requestData);
+
+        if (typeof data.success !== "undefined") {
+            var jsonData = data.jsonData,
+                flights = prepareDataForTimeline(jsonData, true);
+
+            if (flights.length) {
+                timeline.setData(flights);
+                timeline.redraw();
+
+                // Update Flight tracker
+                // updateFlightTracker(data);
+            }
+        } else {
+            toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
+        }
+
+        $("#start_visible_period").val(requestData.start_date);
+        $("#end_visible_period").val(requestData.end_date);
+
+    } catch (error) {
+        toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+    } finally {
+        loading.hide();
+        loadFlights();
+    }
+}
+
+function resetLineSelection() {
     $("#lineTitle").text("");
     $("#lineHeader").hide();
     $("#tableFltLine").find("tbody > tr").remove();
@@ -711,7 +843,7 @@ function updateFlightTracker(data){
     //     airlinesSelector = $("#airline_id");
 
     var flightTables = data.flightTables;
-    
+
     var table_1 = $('#departure_all').DataTable();
     table_1.destroy();
     var table_1 = $('#departure_all').DataTable({
@@ -840,7 +972,7 @@ function updateFlightTracker(data){
                     }
                 }
             },
-            
+
             {
                 "data": "ades",
                 "title": "ADES",
@@ -1012,7 +1144,7 @@ function updateFlightTracker(data){
                     }
                 }
             },
-            
+
             {
                 "data": "ades",
                 "title": "ADES",
@@ -1184,7 +1316,7 @@ function updateFlightTracker(data){
                     }
                 }
             },
-            
+
             {
                 "data": "ades",
                 "title": "ADES",

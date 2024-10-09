@@ -449,7 +449,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                                     toastr.error("", data.message, '');
                                 } else {
                                     toastr.success("", data.message, '');
-                                    FlightNumberTable.DataTable().ajax.reload();
+                                    FlightNumberTable.ajax.reload();
                                 }
                             },
                             error: function(xhr, status, error) {

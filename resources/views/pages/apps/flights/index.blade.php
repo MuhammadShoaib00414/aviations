@@ -4,7 +4,7 @@
     @endsection
 
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
             label {
                 display: inline-block;
@@ -54,6 +54,14 @@
                     <div class="col mx-4 mt-4 ">
                         <label class="mb-0 w-60px ms-2" for="airline_id">Airline</label>
                         <div class="input-group">
+                            <select name="airline_id" multiple id="airline_id" class="multiselect">
+                                @if(isset($airlines) && count($airlines) > 0)
+                                    @foreach ($airlines as $airline)
+                                        <option value="{{$airline->id}}"><span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}</option>
+                                    @endforeach
+                                @endif
+                            </select>
+                            {{-- 
                             <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id" multiple="multiple">
                                 @foreach ($airlines as $airline)
                                     <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
@@ -61,6 +69,7 @@
                                     </option>
                                 @endforeach
                             </select>
+                            --}}
                         </div>
                     </div>
 
@@ -528,10 +537,37 @@
     @push('scripts')
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
-
-        <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             jQuery(document).ready(function() {
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
+                /*$('#airline_id').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,
+                    selectAll: true,
+                    onLoad: function(element) {
+                        var multiselectContainer = $('#airline_id').next('.ms-options-wrap').find('input[type="checkbox"]');
+                        
+                        $(element).find('option').each(function(index, item) {
+                            if ($(item).val() == 2) {
+                                multiselectContainer.filter('[value="'+$(item).val()+'"]').prop('disabled', true);
+                            }
+                        });
+                    }
+                });*/
+
                 // 'use strict';
 
                 jQuery('#from_date, #to_date').datetimepicker({
@@ -551,41 +587,44 @@
                         closeOnDateSelect: true,
                     });
                 }
-                $('#airline_id').select2({
-                dropdownAutoWidth : true,
-                templateResult: formatAirlineOption,
-                templateSelection: formatAirlineOption
-            });
-            function formatAirlineOption(option) {
-                if (!option.id) {
-                    return option.text;
+                // $('#airline_id').select2({
+                //     dropdownAutoWidth : true,
+                //     templateResult: formatAirlineOption,
+                //     templateSelection: formatAirlineOption
+                // });
+
+                // function formatAirlineOption(option) {
+                //     if (!option.id) {
+                //         return option.text;
+                //     }
+                //     var $option = $(
+                //         '<div class="airline-option">' +
+                //         '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                //         '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                //         option.text.split('|')[2].trim() +
+                //         '</div>'
+                //     );
+                //     return $option;
+                // }
+
+                $('#airport_id').select2({
+                    dropdownAutoWidth : true,
+                    templateResult: formatAirportOption,
+                    templateSelection: formatAirportOption
+                });
+                function formatAirportOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    var $option = $(
+                        '<div class="airport-option">' +
+                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span>' +
+                        '</div>'
+                    );
+                    return $option;
                 }
-                var $option = $(
-                    '<div class="airline-option">' +
-                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                    option.text.split('|')[2].trim() +
-                    '</div>'
-                );
-                return $option;
-            }
-            $('#airport_id').select2({
-                dropdownAutoWidth : true,
-                templateResult: formatAirportOption,
-                templateSelection: formatAirportOption
-            });
-            function formatAirportOption(option) {
-                if (!option.id) {
-                    return option.text;
-                }
-                var $option = $(
-                    '<div class="airport-option">' +
-                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span>' +
-                    '</div>'
-                );
-                return $option;
-            }
+
                 $(document).ready(function() {
                     $('.selectAllCheckbox').change(function() {
                         var flight_for = $(this).attr('flight-for');

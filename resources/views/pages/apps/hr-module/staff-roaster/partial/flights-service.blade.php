@@ -327,8 +327,8 @@
                         success: function (response) {
                             // Handle success
                             $('#loader').hide();
-                            location
-                                .reload(); // Optionally reload the page or handle success response
+                             location
+                                 .reload(); // Optionally reload the page or handle success response
                         },
                         error: function (xhr) {
                             // Handle error

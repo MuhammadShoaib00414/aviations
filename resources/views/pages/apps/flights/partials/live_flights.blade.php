@@ -200,7 +200,7 @@
                 data: function (d) {
                     d.flightsFor    =   "Live";
                     // d.filter_status = $('[name="filter_status"]').val();
-                    d.airline_id = $('[name="airline_id"]').val();
+                    d.airline_id = $('[name="airline_id"]').val()??"";
                     d.airport_id = $('[name="airport_id"]').val();
                     d.from_date = $('[name="from_date"]').val();
                     d.to_date = $('[name="to_date"]').val();

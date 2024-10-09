@@ -4722,10 +4722,13 @@ if (!function_exists('decimalToTime')) {
                                 $history_data['function_name'] = 'getFlightDataApi';
                                 CrawlerHistory::create($history_data);
                             }
+                        } else {
+                            $flight_q->update(['scrapper_failed' => 3]);
                         }
                     }
                 }
             }catch (Exception $e) {
+                $flight_q->update(['scrapper_failed' => 3]);
                 Log::error('Error occurred in getFlightDataApi function : ' . $e->getMessage());
             }
         }
