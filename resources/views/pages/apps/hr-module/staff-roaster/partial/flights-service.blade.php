@@ -112,14 +112,17 @@
                                     @endphp
 
                                     @if (
-                                            ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
-                                            ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
-                                            ($service->turnaround_service == 1 && $flight->arrival_airport_id == $airportId)
+                                            ($service->status === 'Active' && $service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
+                                            ($service->status === 'Active'  && $service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
+                                            ($service->status === 'Active'  && $service->turnaround_service == 1 && $flight->arrival_airport_id == $airportId)
                                         )
                                             <div class="col-lg-3 mt-2 col-sm-6 d-flex">
                                                 <div
                                                     class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
-                                                    {{ $service->service_abbr }}
+                                                 
+                                                   {{ $service->service_abbr }} 
+                                                  
+                                                   
                                                 </div>
 
                                                 <div class="input-group w-175px ms-3 align-items-style employee-select">
@@ -404,24 +407,40 @@
                     success: function(response) {
                         if (response.success) {
                             let employees = response.employees;
-                            selectElement.empty();  // Clear current options
+
+                            // Prepare an array for options
+                            let options = [];
+                            // selectElement.empty();  // Clear current options
                             $.each(employees, function(index, employee) {
-                                let optionText = employee.first_name + " - " + employee.last_name;
+                                let optionText = employee.first_name + " " + employee.last_name;
+                                let isDisabled = false;
                                 if (employee.onLeave) {
                                     optionText += " - (On Leave)";
+                                    isDisabled = true;
                                 } else if (employee.hasOffDay) {
                                     optionText += " - (Day Off)";
+                                    isDisabled = true;
                                 } else if (employee.notAvailable) {
                                     optionText += " - (Not Available)";
+                                    isDisabled = true;
                                 }
-                                selectElement.append(new Option(optionText, employee.id, employee.isSelected, employee.isSelected));
+                                // let option = new Option(optionText, employee.id, employee.isSelected, employee.isSelected);
+                                // if (isDisabled) {
+                                //     option.disabled = true;
+                                // }
+                                // selectElement.append(option);
+                                options.push({
+                                    name: optionText,
+                                    value: employee.id,
+                                    checked: employee.isSelected,
+                                    attributes: {
+                                        disabled: isDisabled // Disable the option if required
+                                    }
+                                });
                             });
-
-                            // Reload the multiselect to reflect the new options
-                            selectElement.multiselect('reload');
-
-                            // Open the multiselect dropdown after reloading the options
-                            // employeeSelectContainer.find('.ms-options-wrap button').trigger('click');
+                            // Load options dynamically using loadOptions method
+                            selectElement.multiselect('loadOptions', options);
+                            disableMultiselectOption();
                         }
                     },
                     error: function(error) {
@@ -431,6 +450,24 @@
             }
         });
     });
+
+    function disableMultiselectOption() {
+        var multiselect = $('.multiselect');
+        
+        multiselect.find('option[disabled]').each(function() {
+
+            const $option = $(this);
+            const optionValue = $option.val();
+            var multiselectContainer = multiselect.next('.ms-options-wrap').find('input[type="checkbox"]');
+
+            multiselectContainer.each(function() {
+                const $checkbox = $(this);
+                if ($checkbox.val() == optionValue) {
+                    $checkbox.prop('disabled', true); 
+                }
+            });
+        });
+    }
 
 
     </script>
