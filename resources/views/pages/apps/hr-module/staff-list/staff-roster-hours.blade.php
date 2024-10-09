@@ -98,7 +98,6 @@
                            tabindex="-1">
                             Total
                             <span class="underline"></span>
-
                         </a>
                     </li>
                     <li class="nav-item-inner ms-2" role="presentation">
@@ -219,7 +218,7 @@
                             </div>
                         </div>
                         <div class="data-table table-responsive align-middle">
-                            <table
+                            <table id="rosterTable"
                                 class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
                                 <thead class="">
                                 <tr>
@@ -246,10 +245,25 @@
                                         $rosterService = $rosEmployee->rosterService;
                                         $flight = $rosterService->flight;
                                         $slaService= $rosterService->slaService;
-//                                        dd($slaService);
 
-                                        $departureAirport = \App\Models\HRM\Airport::where('id', $flight->departure_airport_id)->first();
-                                        $arrivalAirport = \App\Models\HRM\Airport::where('id', $flight->arrival_airport_id)->first();
+
+                                        if($flight){
+                                             $departureAirport = \App\Models\HRM\Airport::where('id', $flight->departure_airport_id)->first();
+                                              $arrivalAirport = \App\Models\HRM\Airport::where('id', $flight->arrival_airport_id)->first();
+                                              $departureAirport = $departureAirport->iata_code;
+                                              $arrivalAirport = $arrivalAirport->iata_code;
+                                        }else{
+                                            $departureAirport = '';
+                                            $arrivalAirport = '';
+                                        }
+
+                                        // Planned Duration
+                                        $pln_duration = \Carbon\Carbon::parse($rosEmployee->time_in)->diffInMinutes($rosEmployee->time_out);
+
+                                        // Actual Duration
+                                       $act_duration = $rosEmployee->actual_time_in ? \Carbon\Carbon::parse($rosEmployee->actual_time_in)->diffInMinutes($rosEmployee->actual_time_out) : '-';
+
+
 
                                     @endphp
                                     <tr>
@@ -257,40 +271,50 @@
                                            {{ $flight->flight_info ?? 'N/A' }}
                                         </td>
                                         <td class="text-nowrap">
-                                            {{ $departureAirport->iata_code ?? 'N/A' }} - {{ $arrivalAirport->iata_code ?? 'N/A' }}
+                                            {{ $departureAirport }} - {{ $arrivalAirport }}
                                         </td>
                                         <td class="text-nowrap">
-                                            @if($slaService->turnaround_service == 1)
+                                            @if($slaService)
+                                                @if($slaService->turnaround_service == 1)
+                                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
+                                                        Turnaround
+                                                    </div>
+                                                @elseif($slaService->departure_service == 1)
+                                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
+                                                        Departure
+                                                    </div>
+                                                @elseif($slaService->arrival_service == 1)
+                                                    <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
+                                                        Arrival
+                                                    </div>
+                                                @endif
+                                            @else
                                                 <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
-                                                    Turnaround
-                                                </div>
-                                            @elseif($slaService->departure_service == 1)
-                                                <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
-                                                    Departure
-                                                </div>
-                                            @elseif($slaService->arrival_service == 1)
-                                                <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 ">
-                                                    Arrival
+                                                    N/A
                                                 </div>
                                             @endif
                                         </td>
 
                                         <td class="text-nowrap">
-                                            @if($slaService->turnaround_service == 1)
-                                               {{ $flight->std}}
-                                             @elseif($slaService->departure_service == 1)
-                                                {{ $flight->scheduled_departure_time}}
-                                             @elseif ($slaService->arrival_service == 1)
-                                                {{ $flight->scheduled_arrival_time}}
+                                            @if($slaService)
+                                                @if($slaService->turnaround_service == 1)
+                                                   {{ $flight->std}}
+                                                 @elseif($slaService->departure_service == 1)
+                                                    {{ $flight->scheduled_departure_time}}
+                                                 @elseif ($slaService->arrival_service == 1)
+                                                    {{ $flight->scheduled_arrival_time}}
+                                                @endif
+                                            @else
+                                                N/A
                                             @endif
                                         </td>
-                                        <td class="text-nowrap">{{ $slaService->name ?? 'N/A' }} </td>
+                                        <td class="text-nowrap">{{ $slaService->abbr ?? 'N/A' }} </td>
                                         <td class="text-nowrap"> {{ $rosEmployee->time_in ? date('d-M-Y h:i', strtotime($rosEmployee->time_in)) : '-' }}</td>
                                         <td class="text-nowrap">{{ $rosEmployee->actual_time_in ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_in)) : '-' }}</td>
                                         <td class="text-nowrap">{{ $rosEmployee->time_out ? date('d-M-Y h:i', strtotime($rosEmployee->time_out)) : '-' }}</td>
                                         <td class="text-nowrap">{{ $rosEmployee->actual_time_out ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_out)) : '-' }}</td>
-                                        <td class="text-nowrap">{{ $rosterService->pln_duration ?? '-' }}</td>
-                                        <td class="text-nowrap">{{ $rosterService->act_duration ?? '-' }}</td>
+                                        <td class="text-nowrap">{{ $pln_duration ?? '-' }}</td>
+                                        <td class="text-nowrap">{{ $act_duration ?? '-' }}</td>
                                         <td class="text-nowrap">{{ $rosEmployee->remark ?? '' }}</td>
                                         <td class="text-nowrap">{{ $rosEmployee->signature ?? '' }}</td>
                                         <td class="text-nowrap">{{ $rosEmployee->created_at ?? '' }}</td>
@@ -392,8 +416,8 @@
                             </div>
                         </div>
                         <div class="data-table table-responsive align-middle">
-                            <table
-                                class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                            <table id="officeDutiesTable"
+                                   class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
                                 <thead class="">
                                 <tr>
                                     <th class="px-5">No</th>
@@ -416,21 +440,6 @@
                                 </thead>
                                 <tbody>
 
-                                <tr>
-                                    <td>Total</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                    <td>00:00</td>
-                                    <td></td>
-                                    <td></td>
-                                    <td></td>
-                                </tr>
-
-                                <tr>
-                                    <td colspan="9">Showing 1 to 1 of 1 entries</td>
-                                </tr>
                                 </tbody>
                             </table>
 
@@ -527,7 +536,7 @@
                             </div>
                         </div>
                         <div class="data-table table-responsive align-middle">
-                            <table
+                            <table id="totalDutiesTable"
                                 class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
                                 <thead class="">
                                 <tr>
@@ -546,21 +555,6 @@
                                 </thead>
                                 <tbody>
 
-                                <tr>
-                                    <td>0</td>
-                                    <td>3.25</td>
-                                    <td>0</td>
-                                    <td>0</td>
-                                    <td>0</td>
-                                    <td>0</td>
-                                    <td>0</td>
-                                    <td>0</td>
-
-                                </tr>
-
-                                <tr>
-                                    <td colspan="8">Showing 1 to 1 of 1 entries</td>
-                                </tr>
                                 </tbody>
                             </table>
 
@@ -589,186 +583,104 @@
 <script type="text/javascript">
     $(document).ready(function () {
 
-
-        $(document).on('click', '#attachLicenseBtn', function () {
-            // Show the modal
-            $("#attachLicenseApproval").modal("show");
-
-            // Initialize Select2 with search enabled (default behavior)
-            $('#license').select2({
-                dropdownParent: $('#attachLicenseApproval') // Make sure this matches the modal's ID
-            });
-
-            // Attach license
-            $('#attachBtn').on('click', function (event) {
-
-                event.preventDefault();
-                var formData = {
-                    license_id: $('#license').val(),
-                    doi: $('#doi').val(),
-                    dex: $('#dex').val(),
-                    _token: '{{ csrf_token() }}'
-                };
+        $('#rosterTable').DataTable({
+            processing: true,
+            searching: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            fixedHeader: true,
+            scrollX: true,   // Enable horizontal scrolling
+            fixedColumns: {
+                leftColumns: 3,
+            },
+        });
 
 
-                $.ajax({
-                    url: '/hr/attach-license',
-                    type: 'POST',
-                    data: formData,
-                    success: function (response) {
+        $('a[href="#office"]').on('shown.bs.tab', function () {
 
-                        $("#attachLicenseApproval").modal('hide');
-                        location.reload();
+            if (!$.fn.DataTable.isDataTable('#officeDutiesTable')) {
+                $('#officeDutiesTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    fixedHeader: true,
+                    scrollX: true, // Enable horizontal scrolling
+                    fixedColumns: {
+                        leftColumns: 3
                     },
+                    ajax: {
+                        url: '/get-profile-office-duties', // URL to fetch office duties data
+                        type: 'GET',
 
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching office duties data:', error);
+                        }
+                    },
+                    columns: [
+                        { data: 'no', class: 'w-1 text-center' },
+                        { data: 'duty', class: 'text-nowrap' },
+                        { data: 'airline', class: 'text-nowrap' },
+                        { data: 'service', class: 'text-nowrap' },
+                        { data: 'shift', class: 'text-nowrap' },
+                        { data: 'pln_start_time', class: 'text-nowrap' },
+                        { data: 'act_start_time', class: 'text-nowrap' },
+                        { data: 'pln_release_time', class: 'text-nowrap' },
+                        { data: 'act_release_time', class: 'text-nowrap' },
+                        { data: 'pln_duration', class: 'text-nowrap' },
+                        { data: 'act_duration', class: 'text-nowrap' },
+                        { data: 'remarks', class: 'text-nowrap' },
+                        { data: 'signature', class: 'text-nowrap' },
+                        { data: 'date', class: 'text-nowrap' }
+                    ]
                 });
-            });
-        });
-
-        $(document).on('click', '.delAttachLicense', function () {
-            let attachlicenseId = $(this).data('id');
-
-            Swal.fire({
-                title: 'Are you sure?',
-                text: "You won't be able to revert this!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: '/hr/attach-licenses/delete/' + attachlicenseId, // ensure the leading slash is present
-                        method: 'DELETE',
-                        data: {
-                            _token: $('meta[name="csrf-token"]').attr('content'),
-                        },
-                    });
-                    location.reload();
-                }
-            });
-        });
-
-
-        // Get Date Calendar for DOI and DEX
-        $(document).ready(function () {
-            var now = new Date();
-            var month = (now.getMonth() + 1);
-            var day = now.getDate();
-            if (month < 10) month = "0" + month;
-            if (day < 10) day = "0" + day;
-            var today = now.getFullYear() + '-' + month + '-' + day;
-            $('.current_date').val(today);
-
-            // Initialize datepickers
-            $('.datepicker').datepicker({
-                changeYear: true,
-                yearRange: "1900:2030",
-                dateFormat: "yy-mm-dd",
-                onSelect: function (dateText, inst) {
-                    if (inst.id === "doi") {
-                        var startDate = $(this).val();
-                        $("#dex").datepicker("option", "minDate", startDate); // Set min date for DEX
-                        calculateTotalDays();
-                    } else if (inst.id === "dex") {
-                        calculateTotalDays();
-                    }
-                }
-            });
-
-            $('#doi').val(today); // Set today's date for DOI
-
-
-            function calculateTotalDays() {
-                var startDate = $('#doi').val();
-                var endDate = $('#dex').val();
-
-                if (startDate && endDate) {
-                    var start = new Date(startDate);
-                    var end = new Date(endDate);
-
-                    if (!isNaN(start) && !isNaN(end) && end >= start) {
-                        var timeDiff = end - start;
-                        var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1; // Include end date
-
-                        $('#total_days_show').val(daysDiff); // Display total days
-                    } else {
-                        $('#total_days_show').val('');
-                    }
-                } else {
-                    $('#total_days_show').val('');
-                }
+            } else{
+                $('#officeDutiesTable').DataTable().ajax.reload();
             }
+        });
 
-            $('#doi, #dex').on('change', function () {
-                calculateTotalDays();
-            });
+
+
+        $('a[href="#total"]').on('shown.bs.tab', function () {
+
+            if (!$.fn.DataTable.isDataTable('#totalDutiesTable')) {
+                $('#totalDutiesTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: false,
+                    ajax: {
+                        url: '/get-total-roster-hours',
+                        type: 'GET',
+
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching total duties data:', error);
+                        }
+                    },
+                    columns: [
+                        { data: 'total_office_duties', class: 'text-center' },
+                        { data: 'total_planned_hours', class: 'text-center' },
+                        { data: 'total_actual_hours', class: 'text-center' },
+                        { data: 'total_hours', class: 'text-center' },
+                        { data: 'normal_hours', class: 'text-center' },
+                        { data: 'night_shift', class: 'text-center' },
+                        { data: 'weekend', class: 'text-center' },
+                        { data: 'public_holiday', class: 'text-center' }
+                    ]
+                });
+            }else{
+                $('#totalDutiesTable').DataTable().ajax.reload();
+            }
         });
 
 
     });
 
-    // Upload document for license
-    function triggerFileUpload(attachLicenseId) {
-        document.getElementById('attachLicenseId').value = attachLicenseId;
-        document.getElementById('filedocumentInput').click();
-    }
 
-    document.getElementById('filedocumentInput').addEventListener('change', function (event) {
-        let file = event.target.files[0];
-        let attachLicenseId = document.getElementById('attachLicenseId').value;
-        if (file && attachLicenseId) {
-            let formData = new FormData();
-            formData.append('document', file);
-            formData.append('attach_license_id', attachLicenseId);
-            formData.append('_token', '{{ csrf_token() }}'); // Add CSRF token
-
-            fetch('{{ url('/hr/licenses/upload') }}', {
-                method: 'POST',
-                body: formData
-            })
-            location.reload();
-        }
-    });
-
-    //Remove attach license Document
-    function removeDocument(attachLicenseId) {
-        if (confirm('Are you sure you want to remove this document?')) {
-            fetch('{{ url('/hr/licenses/remove') }}', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}' // Add CSRF token
-                },
-                body: JSON.stringify({attach_license_id: attachLicenseId})
-            })
-            location.reload();
-        }
-    }
-
-    // View Document
-    function viewDocument(fileUrl) {
-        // Open the file in a new tab
-        window.open(fileUrl, '_blank');
-    }
-
-    // Download document
-    function downloadDocument(fileUrl) {
-
-        var link = document.createElement('a');
-        link.href = fileUrl;
-        link.download = fileUrl.split('/').pop(); // Extract file name from URL
-
-
-        document.body.appendChild(link);
-
-        // Programmatically click the link to trigger the download
-        link.click();
-
-        // Remove the link from the body
-        document.body.removeChild(link);
-    }
 
 
 </script>
