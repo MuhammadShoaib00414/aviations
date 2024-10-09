@@ -1342,6 +1342,32 @@ if (!function_exists('decimalToTime')) {
                 ]);
             }*/
 
+
+            if($etd && $flight && !empty($flight->sta) && !empty($flight->std)) {
+                $sta_datetime = Carbon::parse($flight->sta);
+                $std_datetime = Carbon::parse($flight->std);
+                if(Carbon::parse($etd)->greaterThan($sta_datetime)) {
+                    $sta_difference = Carbon::parse($std_datetime)->diffInMinutes($sta_datetime);
+                    if($sta_difference > 0) {
+                        MessagesLog::insert([
+                            'flight_id'         => $flight->id,
+                            'flight_info'       => $flight_info_new,
+                            'message_id'        => $message->id,
+                            'atd'               => $atd,
+                            'ata'               => $ata,
+                            'flight_datetime'   => $flightDate,
+                            'comment'           => 'ETD is greater than STA ('.$sta_difference.' minutes).',
+                            'created_at'        => now(),
+                            'updated_at'        => now()
+                        ]);
+                        $update_file = Flight::find($flight->id);
+                            $update_file->scheduled_arrival_time = Carbon::parse($etd)->addMinutes($sta_difference)->toDateTimeString();
+                            $update_file->etd_sta = 1;
+                        $update_file->saveQuietly();
+                    }
+                }
+            }
+
             $attribute_message  = [
                 'flight_id'         => $flight->id,
                 'message_type'      => $parsedMessage['message_type'] ?? '',
@@ -4017,7 +4043,7 @@ if (!function_exists('decimalToTime')) {
                                     $history_data['is_processed'] = 0;
                                 }
                             }
-                            
+
 
                             if(!empty($result['aircraft'])) {
                                 $aircraft_type = AircraftType::where('airline_id', $flight_q->airline_id)
@@ -4181,7 +4207,7 @@ if (!function_exists('decimalToTime')) {
                         }
                         Log::info('getFlightDataByAircraftReg scrapper : '.$flight->id."=".$flight->flight_info."=" .$pairedFlight->flight_info);
                         $flight->update(['is_processed' => 1]);
-                    
+
                 } else {
                     echo "Already Exist</br>";
                     $flight->update(['is_processed' => 1]);

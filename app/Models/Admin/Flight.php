@@ -157,6 +157,7 @@ class Flight extends Model
         'codeshares',
         'codeshares_iata',
         'is_processed',
+        'etd_sta'
     ];
 
 
