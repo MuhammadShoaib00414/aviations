@@ -337,7 +337,7 @@
             <div class="table-responsive">
 
                 <table
-                    class="table table-striped table-sm table-primary mt-0 tableStandard border-top no-footer dataTable"
+                    class="table table-striped table-sm mt-0 tableStandard border-top no-footer dataTable"
                     id=" " role="grid" aria-describedby="">
                     <thead class="text-center" style="">
                         <tr>
@@ -3097,7 +3097,7 @@
         <div class="tab-pane" id="flightMessages">
             <div class="table-responsive">
                 <table
-                    class="table table-striped table-sm table-primary tableStandard border-top no-footer dataTable">
+                    class="table table-striped table-sm tableStandard border-top no-footer dataTable">
                     <thead class="text-center" style="">
                         <tr>
                             <th class="text-center align-middle px-3 text-nowrap p-2 sorting sorting_asc"

@@ -94,40 +94,40 @@
                         <th nowrap="nowrap" rowspan="2">Actions</th>
                     </tr>
                     <tr>
-                        <td nowrap="nowrap" class="px-5">Staff Req
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Staff Min
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Report
+                        <th nowrap="nowrap" class="px-5">Staff Req
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Staff Min
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Report
                             Time
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Release Time</td>
-                        <td nowrap="nowrap"> &nbsp;Duration
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Staff Req
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Staff Min
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Report
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Release Time</th>
+                        <th nowrap="nowrap"> &nbsp;Duration
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Staff Req
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Staff Min
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Report
                             Time
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Release Time</td>
-                        <td nowrap="nowrap"> &nbsp;Duration
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Staff Req
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Staff Min
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Report
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Release Time</th>
+                        <th nowrap="nowrap"> &nbsp;Duration
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Staff Req
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Staff Min
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Report
                             Time
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Release Time</td>
-                        <td nowrap="nowrap"> &nbsp;Duration
-                        </td>
-                        <td nowrap="nowrap" class="px-5">
-                            From</td>
-                        <td nowrap="nowrap">To
-                        </td>
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Release Time</th>
+                        <th nowrap="nowrap"> &nbsp;Duration
+                        </th>
+                        <th nowrap="nowrap" class="px-5">
+                            From</th>
+                        <th nowrap="nowrap">To
+                        </th>
                     </tr>
                 </thead>
                 <tbody>

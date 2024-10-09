@@ -203,19 +203,19 @@
                                                     <div class="form-check d-flex ps-2">
                                                         <input type="radio" id="g_male" value="Male"
                                                             name="gender" class="h-40px">
-                                                        <label class="form-check-label bg-transparent mt-6 fs-5"
+                                                        <label class="form-check-label bg-transparent mt-5 fs-5"
                                                             for="g_male">{{ __('Male') }}</label>
                                                     </div>
                                                     <div class="form-check d-flex ps-5">
                                                         <input type="radio" id="g_female" value="Female"
                                                             name="gender" class="h-40px">
-                                                        <label class="form-check-label bg-transparent mt-6 fs-5"
+                                                        <label class="form-check-label bg-transparent mt-5 fs-5"
                                                             for="g_female">{{ __('Female') }}</label>
                                                     </div>
                                                     <div class="form-check d-flex ps-5">
                                                         <input type="radio" id="g_diver" value="Diver"
                                                             name="gender" class="h-40px">
-                                                        <label class="form-check-label bg-transparent mt-6 fs-5"
+                                                        <label class="form-check-label bg-transparent mt-5 fs-5"
                                                             for="g_diver">{{ __('Diver') }}</label>
                                                     </div>
                                                 </div>
@@ -236,7 +236,7 @@
                                                             'class' => 'h-40px',
                                                             'id' => 'designated_approver_yes',
                                                         ]) !!}
-                                                        {!! Form::label('designated_approver_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
+                                                        {!! Form::label('designated_approver_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-5 fs-5']) !!}
                                                     </div>
 
                                                     <div class="form-check d-flex ps-8">
@@ -244,7 +244,7 @@
                                                             'class' => 'h-40px',
                                                             'id' => 'designated_approver_no',
                                                         ]) !!}
-                                                        {!! Form::label('designated_approver_no', 'No', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
+                                                        {!! Form::label('designated_approver_no', 'No', ['class' => 'form-check-label bg-transparent mt-5 fs-5']) !!}
                                                     </div>
 
                                                 </div>
@@ -557,14 +557,14 @@
                                                             'class' => 'h-40px',
                                                             'id' => 'contractor_yes',
                                                         ]) !!}
-                                                        {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
+                                                        {!! Form::label('contractor_yes', 'Yes', ['class' => 'form-check-label bg-transparent mt-5 fs-5']) !!}
                                                     </div>
                                                     <div class="d-flex">
                                                         {!! Form::radio('contractor', 'no', old('contractor') === 'no', [
                                                             'class' => 'h-40px',
                                                             'id' => 'contractor_no',
                                                         ]) !!}
-                                                        {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-6 fs-5']) !!}
+                                                        {!! Form::label('contractor_no', 'No', ['class' => 'form-check-label bg-transparent mt-5 fs-5']) !!}
                                                     </div>
                                                 </div>
                                             </div>

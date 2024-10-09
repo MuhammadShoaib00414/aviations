@@ -14,9 +14,9 @@
         @php
             $i = 1;
         @endphp
-      
+
         @foreach ($groupedFlightRosters->groupBy('flight_id') as $flightId => $employeeRosters)
-         
+
             @php
                 // Initialize counters
                 $totalStaffReq = 0;
@@ -181,9 +181,9 @@
                                             ->first();
 
                                         // Total hours in a day
-                                           
+
                                     @endphp
-                                    
+
                                     <tr data-bs-toggle="collapse" data-bs-target="#collapse_{{ $flightt->id }}"
                                         aria-expanded="false" aria-controls="collapse_{{ $flightt->id }}"
                                         class="cursor-pointer">
@@ -205,7 +205,7 @@
                                         <td colspan="8" class="p-0">
                                             <div class="data-table table-responsive">
                                                 <table
-                                                    class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                    class="table tableStandard table-striped table-sm mb-0 align-top">
                                                     <thead>
                                                         <tr>
                                                             <th class="px-5">No</th>
@@ -226,7 +226,7 @@
                                                                 $timeIn = Carbon::parse($emp->sla_time_in);
                                                                 $timeOut = Carbon::parse($emp->sla_time_out);
                                                                 // Get the difference in hours and minutes
-                                                                $diffInHoursAndMinutes = $timeOut->diff($timeIn)->format('%h:%i');  
+                                                                $diffInHoursAndMinutes = $timeOut->diff($timeIn)->format('%h:%i');
                                                             @endphp
                                                             <tr>
                                                                 <td>{{ $index + 1 }}</td>

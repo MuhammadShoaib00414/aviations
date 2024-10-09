@@ -394,7 +394,7 @@
                             class="input rounded py-2 w-250px ps-15" placeholder="Search " />
                     </div>
                 </div>
-                <div class="col-sm-5 mt-1 ps-0 ">
+                <div class="col-sm-5 mt-1 px-0 ">
                     <div class="d-flex justify-content-end exportBtns pe-9">
                         <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">

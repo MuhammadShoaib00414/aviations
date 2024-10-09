@@ -416,9 +416,10 @@ td {
 .airlineDetailsTable th {
     font-size: 0.9rem;
     text-align: center !important;
-    font-weight: 500 !important;
+    font-weight: bold !important;
     color: black;
     width: 61px;
+    background: #7dd7ff !important;
     padding: 0;
     border: 1px solid #ddd !important;
 }
@@ -937,8 +938,9 @@ table.table-responsive {
     visibility: collapse;
 }
 table.dataTable thead > tr > th.sorting {
-    text-align: center;
+    font-weight: bold;
     border: 1px solid #ddd !important;
+    background: #7dd7ff !important;
 }
 .ms-options-wrap > button:focus, .ms-options-wrap > button {
     border: 1px solid #032e66 !important;
@@ -986,3 +988,15 @@ table.dataTable thead > tr > th.sorting {
 table.dataTable td, table.dataTable th {
     box-sizing: inherit !important;
 }
+.even{
+    background: #e5f7ff !important;
+}
+table.dataTable tbody tr>.dtfc-fixed-left, table.dataTable tbody tr>.dtfc-fixed-right {
+    background-color:inherit !important
+}
+.tableStandard tr:nth-child(even) {
+    background: #e5f7ff !important;
+  }
+.tableStandard tr:nth-child(odd) {
+    background: #ffff !important;
+  }

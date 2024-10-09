@@ -150,7 +150,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                     {
                         data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0',width: '15px',
                     },
-                    { data: 'name', class:'text-start text-nowrap',searchable: true,sortable: true },
+                    { data: 'name', class:'text-start text-nowrap h-35px',searchable: true,sortable: true },
 
                      @foreach($h_airports as $h_airport)
                 @if(isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))

@@ -139,7 +139,7 @@
                     },
                     {
                         data: 'iata_form',
-                        orderable: false
+                        orderable: true
                     },
                     {
                         data: 'contact1'
@@ -154,7 +154,8 @@
                         data: 'contact4'
                     },
                     {
-                        data: 'actions'
+                        data: 'actions',
+                        class: 'text-center'
                     }
                 ],
                 order: [

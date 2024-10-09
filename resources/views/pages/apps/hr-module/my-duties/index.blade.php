@@ -31,7 +31,7 @@
             </div>
         </div>
     </form>
-    <div class="row mt-2">
+    <div class="row mt-2 pe-0">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative ">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -42,9 +42,9 @@
                        placeholder="Search">
             </div>
         </div>
-        <div class="col-sm-5 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns pe-9">
-                <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
+        <div class="col-sm-5 mt-1 pe-0">
+            <div class="d-flex justify-content-end exportBtns">
+                <button type="button" class="btn btn-primary btn-sm  me-2" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>

@@ -1,5 +1,5 @@
 @push('styles')
-   
+
 @endpush
 
 <form method="POST" action="javascript:void(0)" accept-charset="UTF-8" class="form-horizontal" id="form_flight_watch">
@@ -1632,7 +1632,7 @@
 
 
         </div>
-        
+
         <div class="tab-pane" id="staffTab">
             <div class="row">
                 <div class="col-md-12 flight-container border-bottom no-padding" data-num="1">
@@ -1783,7 +1783,7 @@
                                                     class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
                                             </div>
                                             <a
-                                                class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton d-flex justify-content-center align-items-center">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none"
                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
                                                     class="w-6 h-6 h-20px">
@@ -1808,7 +1808,7 @@
                                                     class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
                                             </div>
                                             <a
-                                                class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton d-flex justify-content-center align-items-center">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none"
                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
                                                     class="w-6 h-6 h-20px">
@@ -1848,7 +1848,7 @@
                                                     class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
                                             </div>
                                             <a
-                                                class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton d-flex justify-content-center align-items-center">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none"
                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
                                                     class="w-6 h-6 h-20px">
@@ -1873,7 +1873,7 @@
                                                     class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px" />
                                             </div>
                                             <a
-                                                class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton">
+                                                class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton d-flex justify-content-center align-items-center">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none"
                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
                                                     class="w-6 h-6 h-20px">
@@ -1889,7 +1889,7 @@
                         </div>
                     </div>
                 </div>
-                
+
             </div>
             <div class="row pt-5">
                 <div class="col-sm-5">

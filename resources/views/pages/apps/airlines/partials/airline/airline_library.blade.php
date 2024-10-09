@@ -409,7 +409,7 @@
                             <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
-                            <th class="px-5 text-success" nowrap="nowrap" rowspan="2">Read & Sign</th>
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
@@ -428,18 +428,18 @@
                             <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
                         </tr>
                         <tr>
-                            <td class="px-5">Datetime
-                            </td>
-                            <td class="px-5">User
-                            </td>
-                            <td class="px-5">Datetime
-                            </td>
-                            <td class="px-5">User
-                            </td>
-                            <td class="px-5">Datetime
-                            </td>
-                            <td class="px-5">User
-                            </td>
+                            <th class="px-5">Datetime
+                            </th>
+                            <th class="px-5">User
+                            </th>
+                            <th class="px-5">Datetime
+                            </th>
+                            <th class="px-5">User
+                            </th>
+                            <th class="px-5">Datetime
+                            </th>
+                            <th class="px-5">User
+                            </th>
                         </tr>
                     </thead>
                 </table>

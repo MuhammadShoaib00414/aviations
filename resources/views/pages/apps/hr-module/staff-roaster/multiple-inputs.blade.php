@@ -11,19 +11,19 @@
             <div class="col-12">
                 <div class="row px-3 mt-4">
                     <div class="col-lg-2 col-sm-6 mt-4">
-                        <label class="pe-1 w-75px">Staff</label>
+                        <label class="pe-1 mb-0 w-75px">Staff</label>
                         <div class="input-group">
                             <select name="employee_id[]" id="employeeSelect" autocomplete="off"
                                 class="input rounded h-25px">
                                 <option>SELECT</option>
-    
+
                             </select>
                         </div>
                     </div>
                     <div class="col-lg-1 col-sm-6 mt-4">
                         <div class="d-flex">
-                            <label class="pe-1 w-75px">Condition</label>
-                            <div class="d-flex align-items-center mb-1">
+                            <label class="pe-1 mb-0 w-75px">Condition</label>
+                            <div class="d-flex align-items-center mt-n2">
                                 <button class="button bg-transparent border-0" data-bs-toggle="modal"
                                     data-bs-target="#CreateConditionMultiple">
                                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
@@ -34,7 +34,7 @@
                                         <path d="M12 16V8" stroke-width="1.5"></path>
                                     </svg>
                                 </button>
-    
+
                             </div>
                         </div>
                         <div class="input-group d-flex">
@@ -47,11 +47,11 @@
                                     </option>
                                 @endforeach
                             </select>
-                      
+
                         </div>
                     </div>
                     <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 w-75px">SLA</label>
+                        <label class="pe-1 mb-0 w-75px">SLA</label>
                         <div class="input-group">
                             <select autocomplete="off" name="sla_id[]" class="input rounded h-25px">
                                 <option>SELECT</option>
@@ -62,14 +62,14 @@
                         </div>
                     </div>
                     <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 w-75px">RMKS</label>
+                        <label class="pe-1 mb-0 w-75px">RMKS</label>
                         <div class="input-group">
                             <input required="" type="text" name="remarks[]" autocomplete="off"
                                 class="input rounded h-25px" value="" id="name">
                         </div>
                     </div>
                     <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 w-75px">Airline</label>
+                        <label class="pe-1 mb-0 w-75px">Airline</label>
                         <div class="input-group">
                             <select name="airline_id[]" autocomplete="off" class="input rounded h-25px">
                                 <option value="">SELECT</option>
@@ -82,14 +82,14 @@
                         </div>
                     </div>
                     <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 w-75px">Year</label>
+                        <label class="pe-1 mb-0 w-75px">Year</label>
                         <div class="input-group">
                             <select name="year" id="yearSelect" class="input rounded h-25px">
                             </select>
                         </div>
                     </div>
                     <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 w-75px">Month</label>
+                        <label class="pe-1 mb-0 w-75px">Month</label>
                         <div class="input-group">
                             <select name="month" id="monthSelect" class="input rounded h-25px">
                                 <option value="">SELECT</option>
@@ -109,14 +109,14 @@
                         </div>
                     </div>
                     <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 w-75px">Date</label>
+                        <label class="pe-1 mb-0 w-75px">Date</label>
                         <div class="input-group">
                             <select name="dates[]" id="dateSelect" class="input rounded h-25px" multiple>
                             </select>
                         </div>
                     </div>
                     <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 w-75px">Shift</label>
+                        <label class="pe-1 mb-0 w-75px">Shift</label>
 
                         <div class="input-group">
                             <select name="shift_id[]" autocomplete="off" class="input rounded h-25px shiftDropdown">
@@ -131,14 +131,14 @@
                         </div>
                     </div>
                     <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 w-75px">Start</label>
+                        <label class="pe-1 mb-0 w-75px">Start</label>
                         <div class="input-group">
                             <input required="" type="text" name="time_in[]" autocomplete="off"
                                 class="input rounded h-25px fromField" value="">
                         </div>
                     </div>
                     <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 w-75px">End</label>
+                        <label class="pe-1 mb-0 w-75px">End</label>
                         <div class="input-group">
                             <input required="" type="text" name="time_out[]" autocomplete="off"
                                 class="input rounded h-25px toField" value="">

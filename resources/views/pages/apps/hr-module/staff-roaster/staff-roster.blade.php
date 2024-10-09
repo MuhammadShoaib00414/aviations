@@ -425,57 +425,55 @@
 
                             <div class="tab-pane fade" id="Query">
                                 <div class="row px-3 mt-4">
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Staff</label>
+                                    <div class="col-lg-2 col-sm-6">
+                                        <label class="ps-2 w-75px">Staff</label>
                                         <div class="input-group">
                                             <select autocomplete="off" class="input rounded h-25px">
                                                 <option>SELECT</option>
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Condition</label>
+                                    <div class="col">
+                                        <label class="ps-2 w-75px">Condition</label>
                                         <div class="input-group d-flex">
                                             <select autocomplete="off" class="input rounded h-25px">
                                                 <option>SELECT</option>
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">SLA</label>
+                                    <div class="col">
+                                        <label class="ps-2 w-75px">SLA</label>
                                         <div class="input-group">
                                             <select autocomplete="off" class="input rounded h-25px">
                                                 <option>SELECT</option>
                                             </select>
                                         </div>
                                     </div>
-                                </div>
-                                <div class="row px-3 mt-4">
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Airline</label>
+                                    <div class="col">
+                                        <label class="ps-2 w-75px">Airline</label>
                                         <div class="input-group">
                                             <select autocomplete="off" class="input rounded h-25px">
                                                 <option>SELECT</option>
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Shift</label>
+                                    <div class="col">
+                                        <label class="ps-2 w-75px">Shift</label>
                                         <div class="input-group">
                                             <select autocomplete="off" class="input rounded h-25px">
                                                 <option>SELECT</option>
                                             </select>
                                         </div>
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Start</label>
+                                    <div class="col">
+                                        <label class="ps-2 w-75px">Start</label>
                                         <div class="input-group">
                                             <input required="" name="text" autocomplete="off"
                                                 class="input rounded h-25px datetimepicker-input" value="">
                                         </div>
                                     </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">End</label>
+                                    <div class="col">
+                                        <label class="ps-2 w-75px">End</label>
                                         <div class="input-group">
                                             <input required="" name="text" autocomplete="off"
                                                 class="input rounded h-25px datetimepicker-input" value="">

@@ -175,7 +175,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -283,7 +283,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -345,7 +345,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -502,7 +502,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -569,7 +569,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -652,7 +652,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -719,7 +719,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -827,7 +827,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -889,7 +889,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -1046,7 +1046,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -1113,7 +1113,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -1196,7 +1196,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -1263,7 +1263,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -1371,7 +1371,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -1433,7 +1433,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -1590,7 +1590,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -1657,7 +1657,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -1740,7 +1740,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
