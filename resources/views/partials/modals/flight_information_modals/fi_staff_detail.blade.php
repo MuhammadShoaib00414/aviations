@@ -339,12 +339,16 @@
                                                                                 
                                                                                 <option value="{{ $emp_id->id }}" 
                                                                                     {{ in_array($emp_id->id, $selectedIds) ? 'selected' : '' }} 
+                                                                                    {{ $onLeave || $hasOffDayInRange || $emp_id->hasNotAvailable($flightDateTime, $emp_id) ? 'disabled' : ''}}
                                                                                 >
                                                                                     {{ $employee->name }}
                                                                                     @if($onLeave)
                                                                                         - (On Leave)
                                                                                     @elseif($hasOffDayInRange)
                                                                                         - (Day Off)
+                                                                                    @endif
+                                                                                    @elseif($emp_id->hasNotAvailable($flightDateTime, $emp_id))
+                                                                                        - (Not Available)
                                                                                     @endif
                                                                                 </option>
                                                                                 @endif
@@ -662,12 +666,16 @@
                                                                                  @if($isEligible)
                                                                                 <option
                                                                                     value="{{ $emp_id->id }}"
+                                                                                    {{ $onLeave || $hasOffDayInRange || $emp_id->hasNotAvailable($flightDateTime, $emp_id) ? 'disabled' : ''}}
                                                                                    >
                                                                                     {{ $employee->name }}
                                                                                     @if($onLeave)
                                                                                     - (On Leave)
                                                                                     @elseif($hasOffDayInRange)
                                                                                         - (Day Off)
+                                                                                    @endif
+                                                                                    @elseif($emp_id->hasNotAvailable($flightDateTime, $emp_id))
+                                                                                        - (Not Available)
                                                                                     @endif
                                                                                 </option>
                                                                                 @endif

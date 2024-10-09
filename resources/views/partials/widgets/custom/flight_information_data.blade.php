@@ -4456,6 +4456,24 @@
             }
         });
     }
+    function disableMultiselectOption() {
+        var multiselect = $('.multiselect');
+        
+        multiselect.find('option[disabled]').each(function() {
+            
+            const $option = $(this);
+            const optionValue = $option.val();
+            var multiselectContainer = multiselect.next('.ms-options-wrap').find('input[type="checkbox"]');
+
+            multiselectContainer.each(function() {
+                const $checkbox = $(this);
+                if ($checkbox.val() == optionValue) {
+                    $checkbox.prop('disabled', true); 
+                }
+            });
+        });
+    }
     initDateTimePicker();
+    disableMultiselectOption();
 </script>
 @endpush
