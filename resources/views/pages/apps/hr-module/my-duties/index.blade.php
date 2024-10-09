@@ -154,18 +154,17 @@
                         $flight_info = 'N/A';
                         $departureAirport = 'N/A';
                         $arrivalAirport = 'N/A';
-                        $airline_icao_codes_str = '-';
+//                        $airline_icao_codes_str = '-';
                     }
 
                    // Show Break Time
                     $breaks = \App\Models\HRM\StaffBreak::where('roster_service_employee_id', $rosEmployee->id)->get();
-                    $break_from = '-';
-                    $break_to = '-';
 
-                    if ($breaks->count() > 0) {
-                        $first_break = $breaks->first();
-                        $break_from = date('h:i', strtotime($first_break->from));
-                        $break_to = date('h:i', strtotime($first_break->to));
+
+
+                    foreach ($breaks as $break){
+                        $break_from = date('h:i', strtotime($break->from));
+                        $break_to = date('h:i', strtotime($break->to));
                     }
 
 
@@ -214,8 +213,26 @@
                     <td>{{ $rosEmployee->time_out ? \Carbon\Carbon::parse($rosEmployee->time_out)->format('d-M-Y h:i') : '-' }}</td>
                     <td>{{ $rosEmployee->actual_time_out ? \Carbon\Carbon::parse($rosEmployee->actual_time_out)->format('d-M-Y h:i') : '-' }}</td>
 
-                    <td>{{ $break_from }}</td>
-                    <td>{{ $break_to }}</td>
+                    <td>
+                        @if ($breaks->count() > 0)
+                            @foreach ($breaks as $break)
+                                <div>{{ date('h:i', strtotime($break->from)) }}
+                                </div>
+                            @endforeach
+                        @else
+                           -
+                        @endif
+                    </td>
+                    <td>
+                        @if ($breaks->count() > 0)
+                            @foreach ($breaks as $break)
+                                <div>{{ date('h:i', strtotime($break->to)) }}
+                                </div>
+                            @endforeach
+                        @else
+                           -
+                        @endif
+                    </td>
                     <td>{{ $rosEmployee->remark ?? '-' }}</td>
                     <td>
                         <div class="btn-group btn-group-sm" role="group">

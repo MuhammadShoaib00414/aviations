@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\HRM;
 
 use App\Models\HRM\Attendance;
+use App\Models\HRM\Condition;
+use App\Models\HRM\Shift;
 use App\Models\LeaveApproval;
 use File;
 use App\Models\NOC;
@@ -1533,9 +1535,14 @@ class StaffController extends Controller
             $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
                 ->where('id', '!=', $id)
                 ->first();
+
+            $rosterType = '1';
             $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
                 ->with(['rosterService.flight', 'rosterService.slaService'])
-                ->get();
+                ->whereHas('roster', function ($query) use ($rosterType) {
+                    $query->where('type', '=', $rosterType);
+                    $query->where('status', '=', '1');
+                })->get();
 
             return view('pages.apps.hr-module.staff-list.staff-roster-hours',
                 compact('userDetail', 'employeesReportingTo', 'employee',
@@ -1545,6 +1552,150 @@ class StaffController extends Controller
         }
 
     }
+
+    // Office Duties Report
+    public function staffOfficeDuties(Request $request)
+    {
+
+
+        $user_id = Auth::user();
+
+        $employee = Employee::where('user_id', $user_id->id)->first();
+
+
+        $rosterType = '2'; // Example roster type for office duties
+
+        $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
+            ->with(['rosterService.flight', 'rosterService.slaService'])
+            ->where('is_active', '1')
+            ->whereHas('roster', function ($query) use ($rosterType) {
+                $query->where('type', '=', $rosterType);
+                $query->where('status', '=', '1');
+            })->get();
+
+
+
+        // Format the data for DataTables
+        $data = $rosterEmployees->map(function ($duty, $key) {
+            // Show Duty
+            $condition = Condition::where('id',$duty->condition_id)->first();
+            $condition_name = $condition->name ?? '-';
+
+            // Show Airline
+             $flight_id = $duty->rosterService->flight_id;
+
+             // Show Service
+             $sla_id =  $duty->sla_id;
+             $service= Service::where('id', $sla_id)->first();
+             $service_name = $service->abbr ?? '-';
+
+            // Show Shift
+            $shift = Shift::where('id',$duty->shift_id)->first();
+            $shift_name = $shift->shift_name ?? '-';
+
+            // Planned Start Time and Planned End Time
+            $plannedStart =  Carbon::parse($duty->time_in)->format('d-M-y H:i');
+            $plannedEnd = Carbon::parse($duty->time_out)->format('d-M-y H:i');
+
+            // Planned Duration
+            $plannedDuration = Carbon::parse($duty->time_in)->diffInHours($duty->time_out);
+
+
+            // Actual Start time and Actual End Time
+            $actualStart =  $duty->actual_time_in ? Carbon::parse($duty->actual_time_in)->format('d-M-y H:i') : '-';
+            $actualEnd = $duty->actual_time_out ? Carbon::parse($duty->actual_time_out)->format('d-M-y H:i') : '-';
+
+            // Actual Duration
+            $actualDuration = $duty->actual_time_in ? Carbon::parse($duty->actual_time_in)->diffInHours($duty->actual_time_out) : '-';
+
+
+
+
+            return [
+                'no' => $key + 1,
+                'duty' => $condition_name,
+                'airline' => '-',
+                'service' => $service_name,
+                'shift' => $shift_name,
+                'pln_start_time' => $plannedStart,
+                'act_start_time' => $actualStart,
+                'pln_release_time' =>$plannedEnd,
+                'act_release_time' => $actualEnd,
+                'pln_duration' => $plannedDuration, // Add calculation for this field if needed
+                'act_duration' => $actualDuration,  // Add calculation for this field if needed
+                'remarks' => $duty->remark ?? '-',
+                'signature' => $duty->signature ?? '-',
+                'date' => $duty->date
+            ];
+        });
+
+        return response()->json([
+            'data' => $data
+        ]);
+    }
+
+    // Total Roster Hours Report
+    public function getTotalRosterHours(Request $request)
+    {
+        // Get the current authenticated user and their employee record
+        $user_id = Auth::user();
+        $employee = Employee::where('user_id', $user_id->id)->first();
+
+         $rostype = 1;
+
+        $rosterDuty = RosterServiceClient::where('employee_id', $employee->id)
+            ->with(['rosterService.flight', 'rosterService.slaService'])
+            ->where('is_active', '1')
+            ->whereHas('roster', function ($query) use ($rostype) {
+                $query->where('type', '=', $rostype);
+                $query->where('status', '=', '1');
+            })->get();
+
+
+
+
+
+        // Get Office Duty
+        $rosterType = '2'; // Example roster type for office duties
+
+        $officeDuty = RosterServiceClient::where('employee_id', $employee->id)
+            ->with(['rosterService.flight', 'rosterService.slaService'])
+            ->where('is_active', '1')
+            ->whereHas('roster', function ($query) use ($rosterType) {
+                $query->where('type', '=', $rosterType);
+                $query->where('status', '=', '1');
+            })->get();
+
+
+        // Calculate the total office duties
+
+
+
+
+
+
+
+
+
+
+        // Prepare the data for DataTables
+        $data = [
+            'total_office_duties' => $totalOfficeDuties,
+            'total_planned_hours' => $totalPlannedHours,
+            'total_actual_hours' => $totalActualHours,
+            'total_hours' => $totalHours,
+            'normal_hours' => $normalHours,
+            'night_shift' => $nightShift,
+            'weekend' => $weekend,
+            'public_holiday' => $publicHoliday
+        ];
+
+        return response()->json([
+            'data' => [$data] // Since it's a single row of totals, we return an array with one element
+        ]);
+    }
+
+
 
     // My Duties
     public function myDuties(Request $request)

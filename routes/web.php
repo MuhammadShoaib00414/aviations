@@ -186,6 +186,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Staff-Roster-Hour
         Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
 
+        // Office Duties in Staff Profile
+        Route::get('/get-profile-office-duties', [StaffController::class, 'staffOfficeDuties']);
+
+        // Get Total Roster Hours
+        Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
+
+
         //Conditions
         Route::post('/conditions', [MainDepartmentController::class, 'condition_store'])->name('condition.store');
         Route::put('/conditions/update/{id}', [MainDepartmentController::class, 'condition_update'])->name('condition.update');
@@ -252,6 +259,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Office Duty Report
         Route::get('/get-office-duty-data', [StaffReportController::class, 'getOfficeDutyReport']);
+
+
+
 
         // By Airline Report
         Route::get('/get-airline-data', [StaffReportController::class, 'getAirlineReport']);
