@@ -112,14 +112,17 @@
                                     @endphp
 
                                     @if (
-                                            ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
-                                            ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
-                                            ($service->turnaround_service == 1 && $flight->arrival_airport_id == $airportId)
+                                            ($service->status === 'Active' && $service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
+                                            ($service->status === 'Active'  && $service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
+                                            ($service->status === 'Active'  && $service->turnaround_service == 1 && $flight->arrival_airport_id == $airportId)
                                         )
                                             <div class="col-lg-3 mt-2 col-sm-6 d-flex">
                                                 <div
                                                     class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
-                                                    {{ $service->service_abbr }}
+                                                 
+                                                   {{ $service->service_abbr }} 
+                                                  
+                                                   
                                                 </div>
 
                                                 <div class="input-group w-175px ms-3 align-items-style employee-select">
@@ -409,7 +412,7 @@
                             let options = [];
                             // selectElement.empty();  // Clear current options
                             $.each(employees, function(index, employee) {
-                                let optionText = employee.first_name + " - " + employee.last_name;
+                                let optionText = employee.first_name + " " + employee.last_name;
                                 let isDisabled = false;
                                 if (employee.onLeave) {
                                     optionText += " - (On Leave)";
