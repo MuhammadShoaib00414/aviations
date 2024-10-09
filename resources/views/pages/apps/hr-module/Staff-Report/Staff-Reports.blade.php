@@ -77,7 +77,11 @@
                             <div class="col mx-4 mt-4 ">
                                 <label class="mb-0 w-60px">Airline</label>
                                 <select class="input rounded h-25px" id="airline_id">
+                                    <option selected disabled value="">
+                                        Select Airline
+                                    </option>
                                     @foreach ($airlines as $airline)
+
                                         <option value="{{ $airline->id }}">
                                             {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
                                         </option>
@@ -88,6 +92,9 @@
                             <div class="col mx-4 mt-4  ">
                                 <label class="mb-0 w-60px">Airport</label>
                                 <select class="input  rounded h-25px" id="airport_id">
+                                    <option selected disabled value="">
+                                        Select Airport
+                                    </option>
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}">
                                             {{ $airport->iata_code }}
@@ -98,6 +105,9 @@
                             <div class="col mx-4 mt-4  ">
                                 <label class="w-60px">SLA</label>
                                 <select class="input rounded h-25px" id="sla_service_id">
+                                    <option selected disabled value="">
+                                        Select SLA
+                                    </option>
                                     @foreach ($sla_services as $service)
                                         <option value="{{ $service->id }}">
                                             {{ $service->abbr }}
@@ -1324,26 +1334,14 @@
                             console.error('Error fetching staff export data:', error);
                         }
                     },
-                    columns: [{
-                            "data": "flight_number"
-                        },
-                        {
-                            "data": "sector"
-                        },
-                        {
-                            "data": "std"
-                        },
-                        {
-                            "data": "sta"
-                        },
-                        @foreach ($services as $service)
-                            {
-                                "data": "{{ $service->abbr }}_staff"
-                            }, {
-                                "data": "{{ $service->abbr }}_time_in"
-                            }, {
-                                "data": "{{ $service->abbr }}_time_out"
-                            },
+                    columns: [
+                        { "data": "flight_number" },
+                        { "data": "std" },
+                        { "data": "sta" },
+                            @foreach($services as $service)
+                        { "data": "{{ $service->abbr }}_staff" },
+                        { "data": "{{ $service->abbr }}_time_in" },
+                        { "data": "{{ $service->abbr }}_time_out" },
                         @endforeach
                     ],
                     columnDefs: [{
@@ -1650,7 +1648,9 @@
         });
 
         // By Flight
-        $('a[href="#By-Flight"]').on('shown.bs.tab', function() {
+
+
+        $('a[href="#By-Flight"]').on('shown.bs.tab', function () {
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#flightDataTable')) {
                 var flighttable = $('#flightDataTable').DataTable({
@@ -1658,12 +1658,9 @@
                     searching: true,
                     paging: true,
                     pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
-                        url: '/get-flight-data', // AJAX route for fetching flight data
+                        url: '/get-flight-data',  // Corrected URL for fetching flight data
                         type: 'GET',
                         dataType: 'json',
                         error: function(xhr, status, error) {
@@ -1689,14 +1686,15 @@
                     ]
                 });
 
-                $('#flightSearch').on('keyup', function() {
-
-                    flighttable.search(this.value).draw(); // Trigger the search
+                // Search functionality for the flight table
+                $('#flightSearch').on('keyup', function () {
+                    flighttable.search(this.value).draw();  // Trigger the search
                 });
             } else {
                 $('#flightDataTable').DataTable().ajax.reload();
             }
         });
+
 
         // By Flight Date
         $('a[href="#By-Flight-Date"]').on('shown.bs.tab', function() {
