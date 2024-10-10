@@ -629,6 +629,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
         // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
         Route::get('flight-tracker',[FlightTrackerController::class,'index'])->name('flight-tracker.index');
+        Route::get('flight-tracker-data',[FlightTrackerController::class,'flightTrackerData'])->name('flight-tracker.flightTrackerData');
+        Route::get('ft-flight-messages',[FlightTrackerController::class,'flightMessages'])->name('flight-tracker.flightMessages');
         //Flight Tracker End
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
