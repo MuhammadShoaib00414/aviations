@@ -2,7 +2,7 @@
     @section('title')
         Login
     @endsection
-    <form class="form w-100" novalidate="novalidate" id="kt_sign_in_form" data-kt-redirect-url="{{ url('/choose-panel') }}" action="{{ route('login') }}">
+    <form class="form w-100" novalidate="novalidate" id="kt_sign_in_form" data-kt-redirect-url="{{ url('/2fa/verify') }}" action="{{ route('login') }}">
     @csrf
     <div class="row">
         <div class="col-12 text-center">

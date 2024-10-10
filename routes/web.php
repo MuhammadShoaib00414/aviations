@@ -14,6 +14,7 @@ use App\Http\Controllers\Apps\PermissionManagementController;
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Auth\SocialiteController;
+use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\StaffLocationController;
@@ -84,6 +85,11 @@ Route::get('/clear-cache', function () {
                 <h4 style="text-align:center;"><a href="' . url("/") . '" style="text-align:center;">Go Back</a></h4>
             </div>';
 });
+
+
+Route::get('2fa/verify', [TwoFactorController::class, 'index'])->name('2fa.verify');
+Route::post('2fa/verify', [TwoFactorController::class, 'verify'])->name('2fa.verify.post');
+
 
 // Route::view('/staff-report', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
 
