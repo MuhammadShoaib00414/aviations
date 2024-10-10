@@ -34,6 +34,8 @@ use App\Http\Controllers\AirlineSettingController;
 use App\Http\Controllers\LicenseApprovalController;
 use App\Http\Controllers\RosterController;
 use App\Http\Controllers\FlightTypeController;
+use App\Http\Controllers\Admin\FlightTrackerController;
+
 use App\Http\Controllers\HRM\UserController;
 use App\Http\Controllers\HRM\StaffController;
 use App\Http\Controllers\HRM\ReportController;
@@ -123,9 +125,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/sinlgeFlightDetails', 'pages.apps.flight-schedule.sinlgeFlightDetails');
     Route::view('/Flights', 'pages.apps.flights-admin.index');
     Route::view('/Edit-flight', 'pages.apps.flights-admin.Edit-flight');
-    Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
+    
+    // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
+    // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
+    
     Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index');
-    Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
+
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
     Route::get('/', [DashboardController::class, 'index']);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
@@ -185,6 +190,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Staff-Roster-Hour
         Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
+
+        // Office Duties in Staff Profile
+        Route::get('/get-profile-office-duties', [StaffController::class, 'staffOfficeDuties']);
+
+        // Get Total Roster Hours
+        Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
+
 
         //Conditions
         Route::post('/conditions', [MainDepartmentController::class, 'condition_store'])->name('condition.store');
@@ -253,6 +265,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Office Duty Report
         Route::get('/get-office-duty-data', [StaffReportController::class, 'getOfficeDutyReport']);
 
+
+
+
         // By Airline Report
         Route::get('/get-airline-data', [StaffReportController::class, 'getAirlineReport']);
 
@@ -261,6 +276,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // By Flight Date Report
         Route::get('/get-flight-by-date', [StaffReportController::class, 'getFlightByDate']);
+
+        // Query Data Report
+        Route::get('/querySearchReport', [RosterController::class, 'searchQueryReport'])->name('search.roster');
+
 
 
 
@@ -324,7 +343,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //Delaycode-Crud Operation
         Route::get('/admin/airline/delaycodes', [DelayCodeController::class, 'index'])->name('airline.delaycodes.index');
         // Route::post('/admin/airline/delaycodes', [DelayCodeController::class, 'store'])->name('airline.delaycodes.store');
-        
+
         Route::post('/admin/delaycodes/add-group', [DelayCodeController::class, 'addGroup'])->name('airline.delaycodes.addGroup');
 
         Route::post('/admin/airline/{airlineId}/delaycodes', [DelayCodeController::class, 'store'])->name('airline.delaycodes.store');
@@ -606,6 +625,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('flight-type/delete',[FlightTypeController::class,'delete'])->name('flight-type.delete');
         //Flight Type End
 
+        //Flight Tracker Begin
+        // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
+        // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
+        Route::get('flight-tracker',[FlightTrackerController::class,'index'])->name('flight-tracker.index');
+        //Flight Tracker End
+
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
         Route::view('/User-Tracking','pages.apps.user-tracking.index');
         // Route::get('modulespermissions',function(){
@@ -737,6 +762,7 @@ Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
         })
         ->orderBy('flight_datetime', 'ASC')
         ->first();
+
     if($flight && function_exists('getFlightDataByAircraftReg')) {
     }
         getFlightDataByAircraftReg(24385);

@@ -374,7 +374,7 @@ class Employee extends Model
         // Check if the employee is on leave during the flight datetime
         $onLeave = \DB::table('hrm_leaves')
             ->where('employee_id', $employee->id)
-            ->where('status', 'approved')
+            ->where('status', 'Approved')
             ->where(function ($query) use ($flightDateTime) {
                 $query->where('start_date', '<=', $flightDateTime)
                     ->where('end_date', '>=', $flightDateTime); // Check if flight datetime is within leave period

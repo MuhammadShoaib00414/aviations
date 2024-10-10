@@ -1001,7 +1001,8 @@
                     },
                     type: "GET",
                 },
-                columns: [{
+                columns: [
+                    {
                         data: 'DT_RowIndex',
                         searchable: false,
                         sortable: false,
@@ -1009,16 +1010,9 @@
                     },
                     {
                         data: 'picture',
-                        render: function(data, type, row) {
-                            if (type === 'sort') {
-                                return row.picture; // Ensure this is sortable
-                            }
-                            return data; // Let DataTables handle the HTML rendering
-                        },
                         class: 'p-0',
                         orderable: true
                     },
-
                     {
                         data: 'name',
                         class: 'text-start text-nowrap'
@@ -1029,30 +1023,31 @@
                     {
                         data: 'iata'
                     },
-                    @forelse($services as $service)
-                        {
-                            data: 'sla.{{ $loop->index }}',
-                            name: 'sla.{{ $loop->index }}',
-                            render: function(data, type, row) {
-                                if (type === 'display') {
-                                    return $('<div/>').html(data).text();
-                                }
-                                return data;
+                    {
+                        data: 'airport',
+                        name: 'airport'
+                    },
+                    {
+                        data: 'sla',
+                        name: 'sla',
+                        render: function(data, type, row) {
+                            if (type === 'display') {
+                                return data; // Directly return the HTML for checkboxes
                             }
-                        },
-                    @empty
-                    @endforelse
+                            return data; // For sorting
+                        }
+                    }
                 ],
                 columnDefs: [{
                     targets: 1, // Target the "Logo" column (picture)
                     orderable: true,
-                    type: 'alt-text', // Ensure this is correct
+                    type: 'alt-text',
                 }],
-
                 order: [
                     [2, 'asc']
                 ]
             });
+
 
             $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
                 const btn = $(e.currentTarget);
