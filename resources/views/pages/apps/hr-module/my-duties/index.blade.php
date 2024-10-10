@@ -91,13 +91,13 @@
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Start Date Time</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">PLN-Release Date Time</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Release Date Time</th>
-                <th class="px-5 align-middle" scope="col" colspan="2">Break Time</th>
+                <th class="px-5 align-middle text-nowrap" scope="col" colspan="2">Break Time</th>
                 <th class="px-5 align-middle" scope="col" rowspan="2">RMKS</th>
                 <th class="px-5 align-middle" scope="col" rowspan="2">Actions</th>
             </tr>
             <tr>
-                <td>From</td>
-                <td> To</td>
+                <th>From</th>
+                <th> To</th>
             </tr>
             </thead>
             <tbody>

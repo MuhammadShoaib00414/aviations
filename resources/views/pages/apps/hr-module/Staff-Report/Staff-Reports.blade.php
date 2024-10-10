@@ -662,7 +662,7 @@
                                     <th class="px-5 align-middle" colspan="4" nowrap="nowrap">Office Duties</th>
                                     <th class="px-5 align-middle" colspan="4" nowrap="nowrap">Roster Hours</th>
                                     <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Office Breaks</th>
-                                    <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Total Hours</th>
+                                    <th class="px-5 align-middle" colspan="2" nowrap="nowrap">Total Hours</th>
                                 </tr>
                                 <tr>
                                     <th nowrap="nowrap" class="px-5" colspan="2">
@@ -676,6 +676,12 @@
                                     </th>
                                     <th nowrap="nowrap" class="px-5" colspan="2">
                                         Actual Hours
+                                    </th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">
+                                       Operational
+                                    </th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">
+                                        Duties
                                     </th>
 
                                 </tr>

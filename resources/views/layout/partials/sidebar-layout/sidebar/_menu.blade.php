@@ -232,6 +232,14 @@
                             <span class="menu-title">User Modules</span>
                         </a>
                     </div>
+                    <div class="menu-item pt-1">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Roles')}}"  target="_blank">
+                            <span class="menu-bullet ms-8">
+								<span class="bullet bullet-dot"></span>
+							</span>
+                            <span class="menu-title">Roles & Permissions</span>
+                        </a>
+                    </div>
                 </div>
             </div>
             <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1">
