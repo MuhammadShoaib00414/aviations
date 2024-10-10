@@ -3,11 +3,878 @@
 namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use App\Models\Admin\Flight;
+use Illuminate\Support\Carbon;
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
+use App\Models\Admin\FlightSequences;
+use App\Models\Admin\FlightNumber;
+use App\Models\Admin\Messages;
+use Illuminate\Support\Facades\DB;
 
 class FlightTrackerController extends Controller
 {
     public function index(Request $request)
     {
-        return view('pages.apps.flight-tracker.index');
+        $airlines = Airline::select('id','name','iata','icao')->where('active', 'Y')->get();
+        $airports = Airport::select('id','name','iata_code','icao_code')->where('status','Active')->where('handling_airport',1)->get();
+        $flight_numbers         =   FlightNumber::with('departureAirport')->with('arrivalAirport')
+            // ->where('airline_id', $airline_id)
+            ->get();
+        return view('pages.apps.flight-tracker.index',compact('airlines','airports','flight_numbers'));
+    }
+
+    public function flightMessages(Request $request)
+    {
+        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $startDate          = Carbon::parse($request->get('start_date'));
+        $endDate            = Carbon::parse($request->get('end_date'));
+        
+        $airline_id             =   $request->get('airline_id');
+        $airport_id             =   $request->get('airport');
+        $flight_no              =   $request->get("flight_no");
+
+        $flight_messages    = [];
+
+        $flightQuery    = Flight::with('departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
+            ->where('status', '!=', 'Remove')
+            ->whereBetween('flight_datetime', [$startDate, $endDate])
+            ->where(function ($query) use ($h_airports) {
+                $query->where(function ($q) use ($h_airports) {
+                    $q->whereIn('departure_airport_id', $h_airports)
+                        ->whereNotNull('std');
+                })
+                    ->orWhere(function ($q) use ($h_airports) {
+                        $q->whereIn('arrival_airport_id', $h_airports)
+                            ->whereNotNull('sta');
+                    });
+            });
+
+        if ($flight_no) {
+            $flightQuery->whereIn('master_id', $flight_no);
+        }
+
+        if ($airline_id) {
+            $flightQuery->whereIn('airline_id', $airline_id);
+        }
+
+        if ($airport_id) {
+            $flightQuery    = $flightQuery->where(function ($query) use ($airport_id) {
+                $query->whereIn('departure_airport_id', $airport_id)
+                    ->orWhereIn('arrival_airport_id', $airport_id);
+            });
+        }
+
+        $flightSchedules =  $flightQuery->get();
+
+        foreach ($flightSchedules as $schedule) {
+
+            $flightDatetime = Carbon::parse($schedule->flight_datetime);
+            $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
+            $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
+            $flight_info    = $schedule->flight_info;
+
+            $temp_airline   = substr($flight_info, 0, 2);
+
+            /// change EZ code to U2, Because flight_info EZY2197 / U22197 belong to EasyJet
+            /// although EZ is the code of Evergreen International Airlines and Sun Air of Scandinavia
+            if ($temp_airline === 'EZ' || $temp_airline === 'EJ') {
+                $temp_airline = 'U2';
+            }
+
+            if ($airline_id > 0) {
+                $airline = Airline::where('iata', $temp_airline)->whereIn('id', $airline_id)->where('active', 'Y')->first();
+            } else {
+                $airline = Airline::where('iata', $temp_airline)->where('active', 'Y')->first();
+            }
+
+            if (empty($airline)) {
+                continue;
+            }
+
+            $airline_picture        = $airline_name = '';
+            if ($airline) {
+                $airline_picture    = $airline->picture ?? '';
+                $airline_name       = $airline->name ?? '';
+            }
+
+            $sta                    = formatTimestamps($schedule->sta);
+            $eta                    = formatTimestamps($schedule->eta);
+            $ata                    = formatTimestamps($schedule->ata);
+            $pta                    = formatTimestamps($schedule->pta);
+            $std                    = formatTimestamps($schedule->std);
+            $etd                    = formatTimestamps($schedule->etd);
+            $atd                    = formatTimestamps($schedule->atd);
+            $ptd                    = formatTimestamps($schedule->ptd);
+
+            // Flight Messages format
+            $message_type_count = Messages::select('message_type', 'is_arrival', DB::raw('COUNT(*) as count'))
+                ->groupBy('message_type', 'is_arrival')
+                ->where('flight_id', $schedule->id)
+                ->get();
+
+            $departureAirport   = $schedule->departureAirport?->iata_code ?? '';
+            $arrivalAirport     = $schedule->arrivalAirport->iata_code ?? '';
+
+            $flight_messages[]  = [
+                'flight_id'             => $schedule->id,
+                'logo'                  => $airline_picture,
+                'fltflt_no'             => $flight_info,
+                'adep'              => $departureAirport,
+                'ades'                => $arrivalAirport,
+                'departure_date'        => formatTimestamps($departureTime),
+                'arrival_date'          => formatTimestamps($arrivalTime),
+                "message_type_count"    => $message_type_count,
+                'eta'                   => $eta,
+                'sta'                   => $sta,
+                'pta'                   => $pta,
+                'ata'                   => $ata,
+                'etd'                   => $etd,
+                'std'                   => $std,
+                'ptd'                   => $ptd,
+                'atd'                   => $atd,
+            ];
+        }
+        return response()->json($flight_messages);
+    }
+
+    public function flightTrackerData(Request $request)
+    {
+        $h_airports             = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        
+        // $currentDate            = Carbon::now();
+        // $startOfDay             = $currentDate->startOfDay();
+        // $endOfDay               = $currentDate->copy()->endOfDay();
+        // $startDate              = Carbon::parse($request->get('start_date', $startOfDay));
+        // $endDate                = Carbon::parse($request->get('end_date', $endOfDay));
+
+        $currentDate            =   Carbon::now();
+        $startOfDay             =   $currentDate->startOfDay();
+        $endOfDay               =   $currentDate->copy()->endOfDay();
+        
+        $startDate              =   Carbon::parse($startOfDay);
+        $endDate                =   Carbon::parse($endOfDay);
+        if (!empty($request->start_date) && !empty($request->end_date)) {
+            $startDate              =   Carbon::parse($request->start_date)->startOfDay();
+            $endDate                =   Carbon::parse($request->end_date)->endOfDay();
+        }
+
+        $airline_id             =   $request->get('airline_id');
+        $airport_id             =   $request->get('airport');
+        $flight_no              =   $request->get("flight_no");
+
+        $filter                 =   [
+            "startDate" =>  $startDate,
+            "endDate"   =>  $endDate,
+            "airline_id"=>  $airline_id,
+            "airport_id"=>  $airport_id,
+            "flight_no" =>  $flight_no,
+        ];
+        
+        $data                   = [];
+        $departure_flights_all  = [];
+        $arrival_flights_all    = [];
+        $flights_all            = [];
+
+        $fsQuery        = FlightSequences::with('flight','departureAirport', 'arrivalAirport', 'airline', 'aircraft', 'aircraft.aircraftType:id,icao')
+            ->whereHas('flight', function ($query) {
+                $query->where('status', '!=', 'Remove');
+            })
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+
+        if ($flight_no) {
+            $fsQuery->whereHas('flight', function ($query) use ($flight_no) {
+                $query->whereIn('master_id', $flight_no);
+            });
+        }
+
+        if ($airline_id) {
+            $fsQuery->whereIn('airline_id', $airline_id);
+        }
+
+        if ($airport_id) {
+            $fsQuery    = $fsQuery->where(function ($query) use ($airport_id) {
+                $query->whereIn('departure_airport_id', $airport_id)
+                    ->orWhereIn('arrival_airport_id', $airport_id);
+            });
+        }
+
+        $flights        = $fsQuery
+            // ->orderBy('airline_id', 'ASC')
+            ->orderByRaw("
+                CASE
+                    WHEN arrival_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_arrival_time
+                    WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_departure_time
+                    ELSE NULL
+                END
+            ")
+            ->get();
+
+        //DEPARTURE BEGIN
+            $departure_flights = $flights;
+
+            $departure_flights = $departure_flights->filter(function ($schedule) use ($h_airports) {
+                return in_array($schedule->departure_airport_id, $h_airports);
+            });
+
+            foreach ($departure_flights as $schedule) {
+                $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
+                $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
+                $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
+
+                if (!$departureTime->between($startDate, $endDate)) {
+                    continue;
+                }
+
+                $result = $this->tableRecords($filter,$h_airports,$schedule);
+                if (count($result) > 0) {
+                    $departure_flights_all[] = $result;
+                }
+            }
+        //DEPARTURE END
+
+        //ARRIVAL BEGIN
+            $arrival_flights = $flights;
+
+            $arrival_flights = $arrival_flights->filter(function ($schedule) use ($h_airports) {
+                return in_array($schedule->arrival_airport_id, $h_airports);
+            });
+
+            foreach ($arrival_flights as $schedule) {
+                $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
+                $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
+                $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
+
+                if (!$arrivalTime->between($startDate, $endDate)) {
+                    continue;
+                }
+
+                $result = $this->tableRecords($filter,$h_airports,$schedule);
+                if (count($result) > 0) {
+                    $arrival_flights_all[] = $result;
+                }
+            }
+        //ARRIVAL END
+
+        //ALL BEGIN
+            $all_flights = $flights;
+
+            foreach ($all_flights as $schedule) {
+                $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
+                $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
+                $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
+
+                if (!$departureTime->between($startDate, $endDate)) {
+                    continue;
+                }
+
+                if (!$arrivalTime->between($startDate, $endDate)) {
+                    continue;
+                }
+
+                $result = $this->tableRecords($filter,$h_airports,$schedule);
+                if (count($result) > 0) {
+                    $flights_all[] = $result;
+                }
+            }
+        //ALL END
+
+        $jsonData['flightTables']   = ["DEPARTURE" => $departure_flights_all, "ARRIVAL" => $arrival_flights_all, "ALL" => $flights_all];
+        $jsonData['success']        = true;
+
+        return response()->json($jsonData);
+    }
+
+    private function tableRecords($filter,$h_airports,$schedule){
+        $startDate  =  $filter['startDate']??"";
+        $endDate  =  $filter['endDate']??"";
+        $airline_id  =  $filter['airline_id']??"";
+        $airport_id  =  $filter['airport_id']??"";
+       
+        $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
+        $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
+
+        $departureAirport      = $schedule->departureAirport?->iata_code;
+        $arrivalAirport         = $schedule->arrivalAirport->iata_code ?? '';
+        $flight_info            = $schedule->flight_info;
+        $aircraft_regisration   = $schedule->flight?->aircraft?->name ?? '';
+        if (!empty($aircraft_regisration)) {
+            $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '';
+        } else {
+            $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? $schedule->flight->aircraftType?->icao : '';
+        }
+
+        $arrival_class          = $schedule->arrivalAirport->handling_airport ?? '';
+            $departure_class        = $schedule->departureAirport->handling_airport ?? '';
+
+            $temp_airline = substr($flight_info, 0, 2);
+
+            if ($temp_airline == 'EZ' || $temp_airline == 'EJ')
+                $temp_airline = 'U2';
+
+            if ($airline_id > 0)
+                $airline = Airline::where('iata', $temp_airline)->whereIn('id', $airline_id)->where('active', 'Y')->first();
+            else
+                $airline = Airline::where('iata', $temp_airline)->where('active', 'Y')->first();
+
+            if (empty($airline))
+                return [];
+
+            $airline_picture = $airline_name = '';
+            if ($airline) {
+                $airline_picture = $airline->picture ?? '';
+                $airline_name = $airline->name ?? '';
+            }
+
+
+            //Pax
+            $pax_string = "";
+            $pax_total = 0;
+
+            //Booked Pax Begin
+            $booked_pax_string  =   "";
+            $booked_pax_f_total   =   0;
+            if (!empty($schedule->flight?->capacity_f) && $schedule->flight?->capacity_f != '-') {
+                $booked_pax_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $booked_pax_total += is_numeric($item['pax_a_booked'])
+                            ? $item['pax_a_booked']
+                            : 0;
+                    }
+                }
+
+                if (!empty($schedule->flight?->pax_a_booked) && $schedule->flight?->pax_a_booked != '-') {
+                    $booked_pax_total += is_numeric($schedule->flight?->pax_a_booked) ? $schedule->flight?->pax_a_booked : 0;
+                }
+
+                if ($booked_pax_total > 0) {
+                    $booked_pax_f_total += $booked_pax_total;
+                    $booked_pax_string .= 'F' . $booked_pax_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->capacity_j) && $schedule->flight?->capacity_j != '-') {
+                $booked_pax_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $booked_pax_total += is_numeric($item['pax_c_booked'])
+                            ? $item['pax_c_booked']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_c_booked) && $schedule->flight?->pax_c_booked != '-') {
+                    $booked_pax_total += is_numeric($schedule->flight?->pax_c_booked) ? $schedule->flight?->pax_c_booked : 0;
+                }
+
+                if ($booked_pax_total > 0) {
+                    $booked_pax_f_total += $booked_pax_total;
+                    $booked_pax_string .= 'J' . $booked_pax_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->capacity_c) && $schedule->flight?->capacity_c != '-') {
+                $booked_pax_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $booked_pax_total += is_numeric($item['pax_c_booked'])
+                            ? $item['pax_c_booked']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_c_booked) && $schedule->flight?->pax_c_booked != '-') {
+                    $booked_pax_total += is_numeric($schedule->flight?->pax_c_booked) ? $schedule->flight?->pax_c_booked : 0;
+                }
+
+                if ($booked_pax_total > 0) {
+                    $booked_pax_f_total += $booked_pax_total;
+                    $booked_pax_string .= 'C' . $booked_pax_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->capacity_s) && $schedule->flight?->capacity_s != '-') {
+                $booked_pax_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $booked_pax_total += is_numeric($item['pax_w_booked'])
+                            ? $item['pax_w_booked']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_w_booked) && $schedule->flight?->pax_w_booked != '-') {
+                    $booked_pax_total += is_numeric($schedule->flight?->pax_w_booked) ? $schedule->flight?->pax_w_booked : 0;
+                }
+
+                if ($booked_pax_total > 0) {
+                    $booked_pax_f_total += $booked_pax_total;
+                    $booked_pax_string .= 'S' . $booked_pax_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->capacity_w) && $schedule->flight?->capacity_w != '-') {
+                $booked_pax_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $booked_pax_total += is_numeric($item['pax_w_booked'])
+                            ? $item['pax_w_booked']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_w_booked) && $schedule->flight?->pax_w_booked != '-') {
+                    $booked_pax_total += is_numeric($schedule->flight?->pax_w_booked) ? $schedule->flight?->pax_w_booked : 0;
+                }
+
+                if ($booked_pax_total > 0) {
+                    $booked_pax_f_total += $booked_pax_total;
+                    $booked_pax_string .= 'W' . $booked_pax_total . ' ';
+                }
+            }
+
+            if (!empty($this->capacity_m) && $this->capacity_m != '-') {
+                $booked_pax_total = 0;
+                if (isset($this->sector_ldm) && count($this->sector_ldm) > 0) {
+                    foreach ($this->sector_ldm as $item) {
+                        $booked_pax_total += is_numeric($item['pax_y_booked'])
+                            ? $item['pax_y_booked']
+                            : 0;
+                    }
+                }
+                if (!empty($this->pax_y_booked) && $this->pax_y_booked != '-') {
+                    $booked_pax_total += is_numeric($this->pax_y_booked) ? $this->pax_y_booked : 0;
+                }
+
+                if ($booked_pax_total > 0) {
+                    $booked_pax_f_total += $booked_pax_total;
+                    $booked_pax_string .= 'M' . $booked_pax_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->capacity_y) && $schedule->flight?->capacity_y != '-') {
+                $booked_pax_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $booked_pax_total += is_numeric($item['pax_y_booked'])
+                            ? $item['pax_y_booked']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_y_booked) && $schedule->flight?->pax_y_booked != '-') {
+                    $booked_pax_total += is_numeric($schedule->flight?->pax_y_booked) ? $schedule->flight?->pax_y_booked : 0;
+                }
+
+                if ($booked_pax_total > 0) {
+                    $booked_pax_f_total += $booked_pax_total;
+                    $booked_pax_string .= 'Y' . $booked_pax_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->flag_mvt_ldm) && $schedule->flight?->flag_mvt_ldm != '-') {
+                $booked_pax_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $booked_pax_total += is_numeric($item['pax_y_booked'])
+                            ? $item['pax_y_booked']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_y_booked) && $schedule->flight?->pax_y_booked != '-') {
+                    $booked_pax_total += is_numeric($schedule->flight?->pax_y_booked) ? $schedule->flight?->pax_y_booked : 0;
+                }
+
+                if ($booked_pax_total > 0) {
+                    $booked_pax_f_total += $booked_pax_total;
+                    $booked_pax_string .= 'Y' . $booked_pax_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->pax_inf_booked) && $schedule->flight?->pax_inf_booked != '-') {
+                $booked_pax_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $booked_pax_total += is_numeric($item['pax_inf_booked'])
+                            ? $item['pax_inf_booked']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_inf_booked) && $schedule->flight?->pax_inf_booked != '-') {
+                    $booked_pax_total += is_numeric($schedule->flight?->pax_inf_booked)
+                        ? $schedule->flight?->pax_inf_booked
+                        : 0;;
+                }
+                if ($booked_pax_total > 0) {
+                    // $booked_pax_f_total += $booked_pax_total;
+                    $booked_pax_f_total .= '+' . $booked_pax_total . ' INF' . ' ';
+                }
+            }
+
+            if (!empty($booked_pax_string)) {
+                $pax_string = $pax_string = "<span class='lightBlueBtn'>ACT</span>&nbsp{$booked_pax_string}";
+                $pax_total = $booked_pax_f_total;
+            }
+            //Booked Pax Begin
+
+            //Actual Pax Begin
+            $actual_pax_string  =   "";
+            $actual_pax_f_total  =   0;
+
+            if (!empty($schedule->flight?->capacity_f) && $schedule->flight?->capacity_f != '-') {
+                $pax_actual_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $pax_actual_total += is_numeric($item['pax_a_actual'])
+                            ? $item['pax_a_actual']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_a_actual) && $schedule->flight?->pax_a_actual != '-') {
+                    $pax_actual_total += is_numeric($schedule->flight?->pax_a_actual)
+                        ? $schedule->flight?->pax_a_actual
+                        : 0;
+                }
+                if ($pax_actual_total > 0) {
+                    $actual_pax_f_total += $pax_actual_total;
+                    $actual_pax_string .= 'F' . $pax_actual_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->capacity_j) && $schedule->flight?->capacity_j != '-') {
+                $pax_actual_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $pax_actual_total += is_numeric($item['pax_c_actual'])
+                            ? $item['pax_c_actual']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_c_actual) && $schedule->flight?->pax_c_actual != '-') {
+                    $pax_actual_total += is_numeric($schedule->flight?->pax_c_actual)
+                        ? $schedule->flight?->pax_c_actual
+                        : 0;
+                }
+                if ($pax_actual_total > 0) {
+                    $actual_pax_f_total += $pax_actual_total;
+                    $actual_pax_string .= 'J' . $pax_actual_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->capacity_c) && $schedule->flight?->capacity_c != '-') {
+                $pax_actual_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $pax_actual_total += is_numeric($item['pax_c_actual'])
+                            ? $item['pax_c_actual']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_c_actual) && $schedule->flight?->pax_c_actual != '-') {
+                    $pax_actual_total += is_numeric($schedule->flight?->pax_c_actual)
+                        ? $schedule->flight?->pax_c_actual
+                        : 0;
+                }
+                if ($pax_actual_total > 0) {
+                    $actual_pax_f_total += $pax_actual_total;
+                    $actual_pax_string .= 'C' . $pax_actual_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->capacity_s) && $schedule->flight?->capacity_s != '-') {
+                $pax_actual_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $pax_actual_total += is_numeric($item['pax_w_actual'])
+                            ? $item['pax_w_actual']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_w_actual) && $schedule->flight?->pax_w_actual != '-') {
+                    $pax_actual_total += is_numeric($schedule->flight?->pax_w_actual)
+                        ? $schedule->flight?->pax_w_actual
+                        : 0;
+                }
+                if ($pax_actual_total > 0) {
+                    $actual_pax_f_total += $pax_actual_total;
+                    $actual_pax_string .= 'S' . $pax_actual_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->capacity_w) && $schedule->flight?->capacity_w != '-') {
+                $pax_actual_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $pax_actual_total += is_numeric($item['pax_w_actual'])
+                            ? $item['pax_w_actual']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_w_actual) && $schedule->flight?->pax_w_actual != '-') {
+                    $pax_actual_total += is_numeric($schedule->flight?->pax_w_actual)
+                        ? $schedule->flight?->pax_w_actual
+                        : 0;
+                }
+                if ($pax_actual_total > 0) {
+                    $actual_pax_f_total += $pax_actual_total;
+                    $actual_pax_string .= 'W' . $pax_actual_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->capacity_m) && $schedule->flight?->capacity_m != '-') {
+                $pax_actual_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $pax_actual_total += is_numeric($item['pax_y_actual'])
+                            ? $item['pax_y_actual']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_y_actual) && $schedule->flight?->pax_y_actual != '-') {
+                    $pax_actual_total += is_numeric($schedule->flight?->pax_y_actual)
+                        ? $schedule->flight?->pax_y_actual
+                        : 0;
+                }
+                if ($pax_actual_total > 0) {
+                    $actual_pax_f_total += $pax_actual_total;
+                    $actual_pax_string .= 'M' . $pax_actual_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->capacity_y) && $schedule->flight?->capacity_y != '-') {
+                $pax_actual_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $pax_actual_total += is_numeric($item['pax_y_actual'])
+                            ? $item['pax_y_actual']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_y_actual) && $schedule->flight?->pax_y_actual != '-') {
+                    $pax_actual_total += is_numeric($schedule->flight?->pax_y_actual)
+                        ? $schedule->flight?->pax_y_actual
+                        : 0;
+                }
+                if ($pax_actual_total > 0) {
+                    $actual_pax_f_total += $pax_actual_total;
+                    $actual_pax_string .= 'Y' . $pax_actual_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->airline?->flag_mvt_ldm) && $schedule->airline?->flag_mvt_ldm != '-') {
+                $pax_actual_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $pax_actual_total += is_numeric($item['pax_mvt_total'])
+                            ? $item['pax_mvt_total']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_mvt_total) && $schedule->flight?->pax_mvt_total != '-') {
+                    $pax_actual_total += is_numeric($schedule->flight?->pax_mvt_total)
+                        ? $schedule->flight?->pax_mvt_total
+                        : 0;
+                }
+                if ($pax_actual_total > 0) {
+                    $actual_pax_f_total += $pax_actual_total;
+                    $actual_pax_string .= 'Y' . $pax_actual_total . ' ';
+                }
+            }
+
+            if (!empty($schedule->flight?->pax_inf_actual) && $schedule->flight?->pax_inf_actual != '-') {
+                $pax_actual_total = 0;
+                if (isset($schedule->flight?->sector_ldm) && count($schedule->flight?->sector_ldm) > 0) {
+                    foreach ($schedule->flight?->sector_ldm as $item) {
+                        $pax_actual_total += is_numeric($item['pax_inf_actual'])
+                            ? $item['pax_inf_actual']
+                            : 0;
+                    }
+                }
+                if (!empty($schedule->flight?->pax_inf_actual) && $schedule->flight?->pax_inf_actual != '-') {
+                    $pax_actual_total += is_numeric($schedule->flight?->pax_inf_actual)
+                        ? $schedule->flight?->pax_inf_actual
+                        : 0;
+                }
+                if ($pax_actual_total > 0) {
+                    // $actual_pax_f_total += $pax_actual_total;
+                    $actual_pax_f_total .= '+' . $pax_actual_total . ' INF' . ' ';
+                }
+            }
+
+            if (!empty($actual_pax_string)) {
+                $pax_string = "<span class='lightBlueBtn'>ACT</span>&nbsp;{$actual_pax_string}";
+                $pax_total = $actual_pax_f_total;
+            }
+            //Actual Pax End
+
+            //Pax
+            //Delays
+            $flight_delays = '';
+            $delay_code_array = [];
+            if (isset($schedule->flight?->flightDelays) && count($schedule->flight?->flightDelays) > 0) {
+                if (count($schedule->flight?->flightDelays) > 1) {
+                    foreach ($schedule->flight?->flightDelays as $key => $delay) {
+                        if ($key == 0) {
+                            $flight_delays .= $delay->delay_type;
+                        }
+                        if (!in_array($delay->delay_code, $delay_code_array) && count($delay_code_array) < 4) {
+                            $delay_code_array[] = $delay->delay_code;
+                            $flight_delays .= '/' . $delay->delay_code;
+                        }
+                    }
+                } else {
+                    foreach ($schedule->flight?->flightDelays as $key => $delay) {
+                        $flight_delays .= $delay->delay_type . $delay->delay_code;
+                        $delay_date_arrays = explode("/", $delay->delay_date);
+                        foreach ($delay_date_arrays as $key => $delay_date) {
+                            if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 2) {
+                                $delay_code_array[] = $delay_date;
+                                $flight_delays .= '/' . $delay_date;
+                            }
+                        }
+                    }
+                }
+            }
+            $flight_delays = trim($flight_delays, '/');
+            if (!empty($flight_delays)) {
+                $flight_delays = "<span class='text-danger'>" . $flight_delays . "</span>";
+            }
+
+            $delayTime = '';
+            $delay_color = "";
+
+            $dep_title = "";
+            $dep_time = "";
+            $dep_color = "lightBlueBtn";
+
+            $std = (isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != '--') ? formatTimestamps($schedule->flight?->std) : '';
+            $atd = (isset($schedule->flight?->atd) and !empty($schedule->flight?->atd) and $schedule->flight?->atd != '--') ? formatTimestamps($schedule->flight?->atd) : '';
+            $etd = (isset($schedule->flight?->etd) and !empty($schedule->flight?->etd) and $schedule->flight?->etd != '--') ? formatTimestamps($schedule->flight?->etd) : '';
+
+            if ((isset($atd) and !empty($atd))) {
+                $dep_title = "ATD";
+                $dep_time   =   $atd['day_time'];
+                if (isset($std) and !empty($std)) {
+                    $stdC = \Carbon\Carbon::createFromTimeString($std['time']);
+                    $atdC = \Carbon\Carbon::createFromTimeString($atd['time']);
+                    if ($atdC->greaterThan($stdC)) {
+                        $delayTime = $stdC->diff($atdC)->format('%H:%I');
+                        $delay_color = "text-danger";
+
+                        $dep_color = "redBtn";
+                    } elseif ($atdC->lessThan($stdC)) {
+                        $delay_color = "text-success";
+                        $delayTime = $stdC->diff($atdC)->format('%H:%I');
+
+                        $dep_color = "greenBtn";
+                    } else {
+                        $dep_color = "greenBtn";
+                    }
+                }
+            } elseif (isset($etd) and !empty($etd)) {
+                $dep_title  =   'ETD';
+                $dep_time   =   $etd['day_time'];
+                $dep_color  =   'yellowBtn';
+            } elseif ((isset($std) and !empty($std))) {
+                $dep_title = 'STD';
+                $dep_time = $std['day_time'];
+            }
+
+            if (!empty($delayTime)) {
+                $delayTime = "<span class='" . $delay_color . "'>" . $delayTime . "</span>";
+            }
+            if (!empty($dep_time)) {
+                $dep_time = "<span class='" . $dep_color . "'>" . $dep_title . "</span>&nbsp;" . $dep_time;
+            }
+
+
+            $arr_title = "";
+            $arr_time = "";
+            $arr_color = "lightBlueBtn";
+
+            $sta = (isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != '--') ? formatTimestamps($schedule->flight?->sta) : '';
+            $ata = (isset($schedule->flight?->ata) and !empty($schedule->flight?->ata) and $schedule->flight?->ata != '--') ? formatTimestamps($schedule->flight?->ata) : '';
+            $eta = (isset($schedule->flight?->eta) and !empty($schedule->flight?->eta) and $schedule->flight?->eta != '--') ? formatTimestamps($schedule->flight?->eta) : '';
+
+            if ((isset($ata) && !empty($ata))) {
+                $arr_title = "ATA";
+                $arr_time = $ata['day_time'];
+
+                if (isset($sta) && !empty($sta)) {
+                    $staC = \Carbon\Carbon::createFromTimeString($sta['time']);
+                    $ataC = \Carbon\Carbon::createFromTimeString($ata['time']);
+                    if ($ataC->greaterThan($staC)) {
+                        $arr_color = 'redBtn';
+                    } elseif ($ataC->lessThan($staC)) {
+                        $arr_color = 'greenBtn';
+                    } else {
+                        $arr_color = 'greenBtn';
+                    }
+                }
+            } elseif (isset($eta) && !empty($eta)) {
+                $arr_title = "ETA";
+                $arr_time = $eta['day_time'];
+                $arr_color  =   'yellowBtn';
+            } elseif (isset($sta) && !empty($sta)) {
+                $arr_title = "STA";
+                $arr_time = $sta['day_time'];
+            }
+            if (!empty($arr_time)) {
+                $arr_time = "<span class='" . $arr_color . "'>" . $arr_title . "</span>&nbsp;" . $arr_time;
+            }
+            //Delays
+
+
+            $flt_info = "Unknown";
+            if (isset($schedule->flight?->ata) && !empty($schedule->flight?->ata) && $schedule->flight?->ata != "--" && formatTimestamps($schedule->flight?->ata) !== "--") {
+                $flt_info = "Landed " . formatTimestamps($schedule->flight?->ata)['time'];
+            } else if (isset($schedule->flight?->eta) && !empty($schedule->flight?->eta) && $schedule->flight?->eta != "--" && formatTimestamps($schedule->flight?->eta) !== "--") {
+
+                $eta_dt = Carbon::parse($schedule->flight?->eta);
+                $etaPlusOneHour = $eta_dt->addHour();
+
+                $currentTime = Carbon::now();
+
+                if ($currentTime->greaterThan($etaPlusOneHour)) {
+                    $flt_info = "Unknown";
+                } else {
+                    $flt_info = "Est. Arrival " . formatTimestamps($schedule->flight?->eta)['time'];
+                }
+            }
+
+
+        $data = [
+            'flight_id'         => $schedule->id,
+            'notes'             => '',
+            'logo'              => $airline_picture,
+            'ac_registration'   => $aircraft_regisration . ' ' . $aircraft_type_icao,
+            'fltflt_no'         => $flight_info,
+            'adep'              => $departureAirport,
+            'ades'              => $arrivalAirport,
+            'departure_date'    => formatTimestamps($departureTime),
+            'arrival_date'      => formatTimestamps($arrivalTime),
+            'pos'               => ' ',
+            'gate'              => $schedule->flight?->gate,
+            'ckin'              => $schedule->flight?->ckin_num ? $schedule->flight?->ckin_num : ' ',
+            'pax_string'        =>  $pax_string,
+            'pax_total'         =>  $pax_total,
+            'flight_delays'     =>  $flight_delays,
+            'delayTime'         =>  $delayTime,
+            'dep_time'          =>  $dep_time,
+            'arr_time'          =>  $arr_time,
+            'flt_info'          =>  $flt_info,
+            'std'               => formatTimestamps($schedule->flight?->std),
+            'ptd'               => formatTimestamps($schedule->flight?->ptd),
+            'etd'               => formatTimestamps($schedule->flight?->etd),
+            'atd'               => formatTimestamps($schedule->flight?->atd),
+            'etot'              => formatTimestamps($schedule->flight?->etot),
+            'sta'               => formatTimestamps($schedule->flight?->sta),
+            'pta'               => formatTimestamps($schedule->flight?->pta),
+            'eta'               => formatTimestamps($schedule->flight?->eta),
+            'ata'               => formatTimestamps($schedule->flight?->ata),
+            'abn'               => formatTimestamps($schedule->flight?->abn),
+            'tdn'               => formatTimestamps($schedule->flight?->tdn),
+        ];
+
+        return $data;
     }
 }
