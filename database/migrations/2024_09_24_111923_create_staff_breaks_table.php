@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('staff_breaks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('roster_service_employee_id')->constrained('roster_service_employee')->onDelete('cascade');
-            $table->string('date')->nullable();
-            $table->string('from')->nullable();
-            $table->string('to')->nullable();
+            $table->date('date')->nullable();
+            $table->timestamp('from')->nullable();
+            $table->timestamp('to')->nullable();
             $table->timestamp('created_by')->nullable();
             $table->timestamp('updated_by')->nullable();
             $table->timestamps();

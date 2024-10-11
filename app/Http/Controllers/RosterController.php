@@ -1039,8 +1039,8 @@ class RosterController extends Controller
                 'shift_id' => $request->shift_id[$index],
                 'time_in' => $timeIn,
                 'time_out' => $timeOut,
-//                'date' => $combinedDate->format('Y-m-d'),
-                'date' => $combinedDate->format('j-M-y'),
+                'date' => $combinedDate->format('Y-m-d'),
+//                'date' => $combinedDate->format('j-M-y'),
                 'remark' => $request->remarks[$index] ?? null,
                 'sla_id' => $sla,
                 'entry_time' => now(),
@@ -1168,7 +1168,7 @@ class RosterController extends Controller
                 'last_name' => $employee->last_name,
                 'onLeave' => $employee->isOnLeaveDuring($flightDateTime, $employee),  // Your logic to check leave
                 'hasOffDay' => $employee->hasOffDayOn($flightDateTime, $employee),    // Your logic to check off days
-                'notAvailable' => $employee->hasNotAvailable($flightDateTime, $employee) 
+                'notAvailable' => $employee->hasNotAvailable($flightDateTime, $employee)
             ];
 
             $availableEmployees[] = $empDetails;

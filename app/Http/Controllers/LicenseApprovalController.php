@@ -69,9 +69,9 @@ class LicenseApprovalController extends Controller
             $licenseApproval->notification = $request->notification ? true : false;
             $licenseApproval->save();
 
-            return response()->json(['message' => 'License approval saved successfully'], 201);
+            return redirect()->back()->with('success', 'License store successfully');
         } catch (\Exception $e) {
-            return response()->json(['error' => $e->getMessage()], 500);
+           return redirect()->back()->with('error', 'License store failed');
         }
     }
 
@@ -89,7 +89,7 @@ class LicenseApprovalController extends Controller
                 'services' => $services,
             ]);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'License not found'], 404);
+            return redirect()->back()->with('error', 'License not found');
         }
     }
 
@@ -113,32 +113,22 @@ class LicenseApprovalController extends Controller
             $license_approval->notification = $request->notification ?? false;
             $license_approval->save();
 
-            return response()->json([
-                'message' => 'License approval updated successfully!',
-            ], 200);
+            return redirect()->back()->with('success', 'License updated successfully');
 
         } catch (\Exception $e) {
-            return response()->json([
-                'error' => 'License approval not found or update failed'
-            ], 404);
+            return redirect()->back()->with('error', 'License update failed');
         }
     }
 
     public function delete($id)
     {
-        try {
-            $license_approval = LicenseApproval::findOrFail($id);
-            $license_approval->delete();
 
-            return response()->json([
-                'message' => 'License approval deleted successfully!'
-            ], 200);
 
-        } catch (\Exception $e) {
-            return response()->json([
-                'error' => 'License approval not found or deletion failed.'
-            ], 404);
-        }
+        $license_approval = LicenseApproval::findOrFail($id);
+        $license_approval->delete();
+        return redirect()->back()->with('success', 'License approval deleted successfully');
+
+
     }
 
     // Show airline Table Data

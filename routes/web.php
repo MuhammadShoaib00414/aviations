@@ -125,10 +125,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/sinlgeFlightDetails', 'pages.apps.flight-schedule.sinlgeFlightDetails');
     Route::view('/Flights', 'pages.apps.flights-admin.index');
     Route::view('/Edit-flight', 'pages.apps.flights-admin.Edit-flight');
-    
+
     // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
     // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
-    
+
     Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index');
 
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
@@ -192,7 +192,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
 
         // Office Duties in Staff Profile
-        Route::get('/get-profile-office-duties', [StaffController::class, 'staffOfficeDuties']);
+        Route::get('/get-profile-roster-duties', [StaffController::class, 'staffOfficeDuties']);
 
         // Get Total Roster Hours
         Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
