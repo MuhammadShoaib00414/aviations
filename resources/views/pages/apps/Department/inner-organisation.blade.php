@@ -1,35 +1,42 @@
 <x-default-layout>
     @section('title')
-     Organisation
+        Organisation
     @endsection
-    @include('pages.apps.inner-navbar')
+    <div class="d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="/departments" aria-current="page">Department</a></li>
+                <li><a href="{{ url('department-organisation') }}">Organisation</a></li>
+            </ul>
+        </div>
+    </div>
     <div class="row">
         <div class="col-sm-5 d-flex mt-4">
             <label class="w-125px">Select Department</label>
             <div class="input-group w-150px">
                 <select name="department_id" id="department-select" class="input rounded w-150px">
                     <option value="">Select</option>
-                    <option value="all" @if($id === 'all') selected @endif>All</option>
+                    <option value="all" @if ($id === 'all') selected @endif>All</option>
                     @foreach ($departments as $department)
-                        <option value="{{ $department->id }}"
-                            @if($department->id == $id) selected @endif>
+                        <option value="{{ $department->id }}" @if ($department->id == $id) selected @endif>
                             {{ $department->name }}
                         </option>
                     @endforeach
                 </select>
             </div>&nbsp;&nbsp;
             <a href="#" id="positions-link">
-                <button type="button" class="submitButton mt-0">Submit</button>
+                <button type="button" class="submitButton mt-0 h-25px">Submit</button>
             </a>
         </div>
     </div>
     <div class="row">
         <div class="col-lg-3 col-sm-12 mt-5">
-            <div class="border scroll-y h-lg-auto mh-650px p-3"  style="display: none;">
+            <div class="border scroll-y h-lg-auto mh-650px p-3" style="display: none;">
                 <h3>
                     Auto Layout Options
                 </h3>
-                <div class="detailBox" >
+                <div class="detailBox">
                     <h5 class="mt-4">Page Fit Mode</h5>
                     <div class="form-check">
                         <input class="form-check-input h-20px w-20px" type="radio" name="flexRadioDefault"
@@ -195,7 +202,8 @@
                                 </div>
                                 <div class="d-flex">
                                     @if ($head->user)
-                                        <img src="{{ asset('uploads/avatar/' . $head->user->avatar) }}" height="35px" class="rounded">
+                                        <img src="{{ asset('uploads/avatar/' . $head->user->avatar) }}" height="35px"
+                                            class="rounded">
                                     @else
                                         <img src="/storage/uploads/avatar/avatar.png" height="35px" class="rounded">
                                     @endif
@@ -206,17 +214,21 @@
                         <ol class="level-4-wrapper position-relative w-75 ms-auto list-style-none ps-0">
                             @foreach ($head->employees->skip(1) as $employee)
                                 <li>
-                                    <h4 class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
+                                    <h4
+                                        class="level-4 fw-normal bg-secondary bg-opacity-75 rectangle shadow-sm position-relative px-4 py-2">
                                         <div class="blueBtn w-100 rounded text-center py-1 fs-6 mb-3">
                                             {{ $employee->name }} | FRA
                                         </div>
                                         <div class="d-flex">
                                             @if ($employee->user->avatar)
-                                                <img src="{{ asset('uploads/avatar/' . $employee->user->avatar) }}" height="35px" class="rounded">
+                                                <img src="{{ asset('uploads/avatar/' . $employee->user->avatar) }}"
+                                                    height="35px" class="rounded">
                                             @else
-                                                <img src="/storage/uploads/avatar/avatar.png" height="35px" class="rounded">
+                                                <img src="/storage/uploads/avatar/avatar.png" height="35px"
+                                                    class="rounded">
                                             @endif
-                                            <span class="fs-7 text-dark ms-2 mt-2">{{  $employee->position->report_to  }}</span>
+                                            <span
+                                                class="fs-7 text-dark ms-2 mt-2">{{ $employee->position->report_to }}</span>
                                         </div>
                                     </h4>
                                 </li>
@@ -232,7 +244,7 @@
 
 </x-default-layout>
 <script>
-   document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function() {
         const departmentSelect = document.getElementById('department-select');
         const positionsLink = document.getElementById('positions-link');
 

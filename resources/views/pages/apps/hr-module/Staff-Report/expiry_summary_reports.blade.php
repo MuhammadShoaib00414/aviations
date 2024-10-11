@@ -11,7 +11,7 @@
     </div>
     <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
         <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-        <label class="w-100px mt-4 fs-5">Report Type</label>
+        <label class="w-100px fs-5">Report Type</label>
         <select class="input w-115px rounded h-25px">
             <option value="airline1">Sector 1</option>
             <option value="airline2">Sector 2</option>

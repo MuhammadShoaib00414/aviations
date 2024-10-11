@@ -174,8 +174,8 @@
                 </div>
                 <div class="col mx-4 mt-4   ">
                     <div class=" d-flex align-items-center">
-                        <input type="checkbox" class="h-15px w-17px mt-3">
-                        <label class="bg-transparent fs-3 mt-5">
+                        <input type="checkbox" class="h-15px w-17px mt-8">
+                        <label class="bg-transparent fs-3 mt-8">
                             Include SSR </label>
 
                     </div>
@@ -185,7 +185,7 @@
         </div>
         <div class="card-footer p-3">
             <div class="row justify-content-end pe-lg-6">
-                <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
                     <button type="submit" class="submitButton mx-0 submitButton-red">
                         Reset
                     </button>
@@ -211,7 +211,7 @@
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns pe-9">
-                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
