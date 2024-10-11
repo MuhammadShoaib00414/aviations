@@ -18,6 +18,7 @@ class EnsureTwoFactorIsVerified
 
     public function handle($request, Closure $next)
     {
+       
         if (Auth::check() && Auth::user()->two_factor_code) {
             return redirect()->route('2fa.verify');
         }
