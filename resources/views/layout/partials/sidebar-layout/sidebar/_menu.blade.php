@@ -216,14 +216,14 @@
                             <span class="menu-title">Telephone Directory</span>
                         </a>
                     </div>
-                    <div class="menu-item pt-1">
+                    {{-- <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('user-management/users')}}" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
                             <span class="menu-title">Users Admin</span>
                         </a>
-                    </div>
+                    </div> --}}
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}"  target="_blank">
                             <span class="menu-bullet ms-8">

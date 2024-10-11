@@ -1,11 +1,20 @@
 <x-default-layout>
     <style>
-        .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
             transform: translateY(0%) scale(0.95) !important;
             background-color: #ffffff;
             padding: 0rem;
             color: #032e66;
             height: 7px;
+        }
+
+        .tableStandard td,
+        #tabgeneral td,
+        .airlineDetailsTable td {
+            padding: 3px 15px !important;
         }
     </style>
     @section('title')
@@ -24,18 +33,18 @@
             <div class="row justify-content-center">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                    <div class="col mx-4 mt-4   ">
-                        <label class="ms-2 mb-0">First name </label>
-                        <input class=" input  rounded h-25px" id="input4">
-                    </div>
+                <div class="col mx-4 mt-4   ">
+                    <label class="ms-2 mb-0">First name </label>
+                    <input class=" input  rounded h-25px" id="input4">
+                </div>
 
-                    <div class="col mx-4 mt-4   ">
-                        <label class="ms-2 mb-0">Last Name </label>
-                        <input class=" input  rounded h-25px" id="input4">
-                    </div>
+                <div class="col mx-4 mt-4   ">
+                    <label class="ms-2 mb-0">Last Name </label>
+                    <input class=" input  rounded h-25px" id="input4">
+                </div>
                 <div class="col mx-4 mt-4  ">
-                        <label class="ms-2 mb-0">Department</label>
-                    <select class="input rounded h-25px" >
+                    <label class="ms-2 mb-0">Department</label>
+                    <select class="input rounded h-25px">
                         <option>Finance</option>
                         <option>HR</option>
                         <option>Management</option>
@@ -81,7 +90,7 @@
         </div>
         <div class="col-sm-5 mt-1 pe-lg-8">
             <div class="d-flex justify-content-end exportBtns pe-4">
-                    <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
@@ -150,30 +159,76 @@
         <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
             <thead>
                 <tr>
-                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                    <th class="text-center align-middle text-nowrap px-5">Picture</th>
-                    <th class="text-center align-middle text-nowrap px-5">Full Name</th>
-                    <th class="text-center align-middle text-nowrap px-5">Base</th>
-                    <th class="text-center align-middle text-nowrap px-5">User Role</th>
-                    <th class="text-center align-middle text-nowrap px-5">Department</th>
-                    <th class="text-center align-middle text-nowrap px-5">Position</th>
-                    <th class="text-center align-middle text-nowrap px-5">Modules</th>
+                    <th class="text-center align-middle text-nowrap px-1 w-1">No</th>
+                    <th class="text-center align-middle text-nowrap px-1">Picture</th>
+                    <th class="text-center align-middle text-nowrap px-1">First Name</th>
+                    <th class="text-center align-middle text-nowrap px-1">Last Name</th>
+                    <th class="text-center align-middle text-nowrap px-1">Email</th>
+                    <th class="text-center align-middle text-nowrap px-1">Base</th>
+                    <th class="text-center align-middle text-nowrap px-1">User Role</th>
+                    <th class="text-center align-middle text-nowrap px-1">Department</th>
+                    <th class="text-center align-middle text-nowrap px-1">Position</th>
+                    <th class="text-center align-middle text-nowrap px-1">Status</th>
+                    <th class="text-center align-middle text-nowrap px-1">Privilege</th>
+                    <th class="text-center align-middle text-nowrap px-1">Modules</th>
+                    <th class="text-center align-middle text-nowrap px-1">Actions</th>
                 </tr>
             </thead>
             <tbody>
                 <tr class="toggleRow">
                     <td>1</td>
                     <td><img src="assets/media/avatars/300-19.jpg" height="35px" alt="Donald Image"></td>
-                    <td class="text-start">Peter Rause</td>
+                    <td class="text-start">Peter</td>
+                    <td class="text-start">Rause</td>
+                    <td class="text-start">peterrause@gmail.com</td>
                     <td>MUC</td>
                     <td class="text-start">User</td>
                     <td class="text-start">Finance</td>
                     <td class="text-start">Head of Finance
                     </td>
+                    <td class="text-start text-success">Activated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px">Save</button>
+                        </div>
+                    </td>
                     <td><span class="badge badge-primary rounded-pill">12</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                <button class="editBtn rounded">
+                                    Edit
+                                </button>
+                            </option>
+                            <option>
+                                Delete
+                            </option>
+                            <option>
+                                Deactivate
+                            </option>
+                            <option>
+                                Permanent Deletion
+                            </option>
+                            <option>
+                                Send Temp Password
+                            </option>
+                        </select>
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="p-0 ">
+                    <td colspan="13" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
                             <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
@@ -195,7 +250,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -227,12 +282,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Organisation </label>
+                                                    Organisation </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -264,12 +319,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   User Admin </label>
+                                                    User Admin </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -289,7 +344,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -304,12 +359,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Delay codes </label>
+                                                    Delay codes </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -334,16 +389,56 @@
                 <tr class="toggleRow">
                     <td>2</td>
                     <td><img src="assets/media/avatars/300-15.jpg" height="35px" alt="Donald Image"></td>
-                    <td class="text-start">John Albert</td>
+                    <td class="text-start">John</td>
+                    <td class="text-start">Albert</td>
+                    <td class="text-start">johnalbert@gmail.com</td>
                     <td>HDQ</td>
                     <td class="text-start">Admin</td>
                     <td class="text-start">Management</td>
                     <td class="text-start">CEO
                     </td>
+                    <td class="text-start text-success">Activated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px" fdprocessedid="ksaxvv">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px"
+                                fdprocessedid="nrh4qa">Save</button>
+                        </div>
+                    </td>
                     <td><span class="badge badge-primary rounded-pill">19</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                Edit
+                            </option>
+                            <option>
+                                Delete
+                            </option>
+                            <option>
+                                Deactivate
+                            </option>
+                            <option>
+                                Permanent Deletion
+                            </option>
+                            <option>
+                                Send Temp Password
+                            </option>
+                        </select>
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="p-0 ">
+                    <td colspan="13" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
                             <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
@@ -365,7 +460,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -397,12 +492,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Organisation </label>
+                                                    Organisation </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -429,12 +524,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   User Admin </label>
+                                                    User Admin </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -471,7 +566,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -508,7 +603,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -523,12 +618,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Delay codes </label>
+                                                    Delay codes </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -558,16 +653,56 @@
                 <tr class="toggleRow">
                     <td>3</td>
                     <td><img src="assets/media/avatars/300-10.jpg" height="35px" alt="Donald Image"></td>
-                    <td class="text-start">Adaora Lens</td>
+                    <td class="text-start">Adaora</td>
+                    <td class="text-start">Lens</td>
+                    <td class="text-start">adoralens@gmail.com</td>
                     <td>FRA</td>
                     <td class="text-start">Department Admin</td>
                     <td class="text-start">HR</td>
                     <td class="text-start">HR Assistant
                     </td>
+                    <td class="text-start text-danger">Deactivated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px" fdprocessedid="ksaxvv">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px"
+                                fdprocessedid="nrh4qa">Save</button>
+                        </div>
+                    </td>
                     <td><span class="badge badge-primary rounded-pill">11</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                Edit
+                            </option>
+                            <option>
+                                Delete
+                            </option>
+                            <option>
+                                Deactivate
+                            </option>
+                            <option>
+                                Permanent Deletion
+                            </option>
+                            <option>
+                                Send Temp Password
+                            </option>
+                        </select>
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="p-0 ">
+                    <td colspan="13" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
                             <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
@@ -584,12 +719,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Organisation </label>
+                                                    Organisation </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -616,12 +751,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   User Admin </label>
+                                                    User Admin </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -658,7 +793,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -673,12 +808,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Delay codes </label>
+                                                    Delay codes </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -708,16 +843,45 @@
                 <tr class="toggleRow">
                     <td>1</td>
                     <td><img src="assets/media/avatars/300-19.jpg" height="35px" alt="Donald Image"></td>
-                    <td class="text-start">Peter Rause</td>
+                    <td class="text-start">Peter</td>
+                    <td class="text-start">Rause</td>
+                    <td class="text-start">peterrause@gmail.com</td>
                     <td>MUC</td>
                     <td class="text-start">User</td>
                     <td class="text-start">Finance</td>
                     <td class="text-start">Head of Finance
                     </td>
+                    <td class="text-start text-success">Activated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px">Save</button>
+                        </div>
+                    </td>
                     <td><span class="badge badge-primary rounded-pill">12</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                <button class="editBtn rounded">
+                                    Edit
+                                </button>
+                            </option>
+                        </select>
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="p-0 ">
+                    <td colspan="13" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
                             <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
@@ -739,7 +903,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -771,12 +935,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Organisation </label>
+                                                    Organisation </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -808,12 +972,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   User Admin </label>
+                                                    User Admin </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -833,7 +997,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -848,12 +1012,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Delay codes </label>
+                                                    Delay codes </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -878,16 +1042,56 @@
                 <tr class="toggleRow">
                     <td>2</td>
                     <td><img src="assets/media/avatars/300-15.jpg" height="35px" alt="Donald Image"></td>
-                    <td class="text-start">John Albert</td>
+                    <td class="text-start">John</td>
+                    <td class="text-start">Albert</td>
+                    <td class="text-start">johnalbert@gmail.com</td>
                     <td>HDQ</td>
                     <td class="text-start">Admin</td>
                     <td class="text-start">Management</td>
                     <td class="text-start">CEO
                     </td>
+                    <td class="text-start text-success">Activated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px" fdprocessedid="ksaxvv">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px"
+                                fdprocessedid="nrh4qa">Save</button>
+                        </div>
+                    </td>
                     <td><span class="badge badge-primary rounded-pill">19</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                Edit
+                            </option>
+                            <option>
+                                Delete
+                            </option>
+                            <option>
+                                Deactivate
+                            </option>
+                            <option>
+                                Permanent Deletion
+                            </option>
+                            <option>
+                                Send Temp Password
+                            </option>
+                        </select>
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="p-0 ">
+                    <td colspan="13" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
                             <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
@@ -909,7 +1113,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -941,12 +1145,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Organisation </label>
+                                                    Organisation </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -973,12 +1177,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   User Admin </label>
+                                                    User Admin </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1015,7 +1219,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1052,7 +1256,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1067,12 +1271,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Delay codes </label>
+                                                    Delay codes </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1102,16 +1306,56 @@
                 <tr class="toggleRow">
                     <td>3</td>
                     <td><img src="assets/media/avatars/300-10.jpg" height="35px" alt="Donald Image"></td>
-                    <td class="text-start">Adaora Lens</td>
+                    <td class="text-start">Adaora</td>
+                    <td class="text-start">Lens</td>
+                    <td class="text-start">adoralens@gmail.com</td>
                     <td>FRA</td>
                     <td class="text-start">Department Admin</td>
                     <td class="text-start">HR</td>
                     <td class="text-start">HR Assistant
                     </td>
+                    <td class="text-start text-danger">Deactivated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px" fdprocessedid="ksaxvv">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px"
+                                fdprocessedid="nrh4qa">Save</button>
+                        </div>
+                    </td>
                     <td><span class="badge badge-primary rounded-pill">11</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                Edit
+                            </option>
+                            <option>
+                                Delete
+                            </option>
+                            <option>
+                                Deactivate
+                            </option>
+                            <option>
+                                Permanent Deletion
+                            </option>
+                            <option>
+                                Send Temp Password
+                            </option>
+                        </select>
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="p-0 ">
+                    <td colspan="13" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
                             <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
@@ -1128,12 +1372,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Organisation </label>
+                                                    Organisation </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1160,12 +1404,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   User Admin </label>
+                                                    User Admin </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1202,7 +1446,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1217,12 +1461,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Delay codes </label>
+                                                    Delay codes </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1252,16 +1496,45 @@
                 <tr class="toggleRow">
                     <td>1</td>
                     <td><img src="assets/media/avatars/300-19.jpg" height="35px" alt="Donald Image"></td>
-                    <td class="text-start">Peter Rause</td>
+                    <td class="text-start">Peter</td>
+                    <td class="text-start">Rause</td>
+                    <td class="text-start">peterrause@gmail.com</td>
                     <td>MUC</td>
                     <td class="text-start">User</td>
                     <td class="text-start">Finance</td>
                     <td class="text-start">Head of Finance
                     </td>
+                    <td class="text-start text-success">Activated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px">Save</button>
+                        </div>
+                    </td>
                     <td><span class="badge badge-primary rounded-pill">12</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                <button class="editBtn rounded">
+                                    Edit
+                                </button>
+                            </option>
+                        </select>
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="p-0 ">
+                    <td colspan="13" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
                             <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
@@ -1283,7 +1556,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1315,12 +1588,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Organisation </label>
+                                                    Organisation </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1352,12 +1625,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   User Admin </label>
+                                                    User Admin </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1377,7 +1650,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1392,12 +1665,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Delay codes </label>
+                                                    Delay codes </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1422,16 +1695,56 @@
                 <tr class="toggleRow">
                     <td>2</td>
                     <td><img src="assets/media/avatars/300-15.jpg" height="35px" alt="Donald Image"></td>
-                    <td class="text-start">John Albert</td>
+                    <td class="text-start">John</td>
+                    <td class="text-start">Albert</td>
+                    <td class="text-start">johnalbert@gmail.com</td>
                     <td>HDQ</td>
                     <td class="text-start">Admin</td>
                     <td class="text-start">Management</td>
                     <td class="text-start">CEO
                     </td>
+                    <td class="text-start text-success">Activated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px" fdprocessedid="ksaxvv">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px"
+                                fdprocessedid="nrh4qa">Save</button>
+                        </div>
+                    </td>
                     <td><span class="badge badge-primary rounded-pill">19</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                Edit
+                            </option>
+                            <option>
+                                Delete
+                            </option>
+                            <option>
+                                Deactivate
+                            </option>
+                            <option>
+                                Permanent Deletion
+                            </option>
+                            <option>
+                                Send Temp Password
+                            </option>
+                        </select>
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="p-0 ">
+                    <td colspan="13" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
                             <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
@@ -1453,7 +1766,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1485,12 +1798,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Organisation </label>
+                                                    Organisation </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1517,12 +1830,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   User Admin </label>
+                                                    User Admin </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1559,7 +1872,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1596,7 +1909,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1611,12 +1924,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Delay codes </label>
+                                                    Delay codes </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1646,16 +1959,56 @@
                 <tr class="toggleRow">
                     <td>3</td>
                     <td><img src="assets/media/avatars/300-10.jpg" height="35px" alt="Donald Image"></td>
-                    <td class="text-start">Adaora Lens</td>
+                    <td class="text-start">Adaora</td>
+                    <td class="text-start">Lens</td>
+                    <td class="text-start">adoralens@gmail.com</td>
                     <td>FRA</td>
                     <td class="text-start">Department Admin</td>
                     <td class="text-start">HR</td>
                     <td class="text-start">HR Assistant
                     </td>
+                    <td class="text-start text-danger">Deactivated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px" fdprocessedid="ksaxvv">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px"
+                                fdprocessedid="nrh4qa">Save</button>
+                        </div>
+                    </td>
                     <td><span class="badge badge-primary rounded-pill">11</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                Edit
+                            </option>
+                            <option>
+                                Delete
+                            </option>
+                            <option>
+                                Deactivate
+                            </option>
+                            <option>
+                                Permanent Deletion
+                            </option>
+                            <option>
+                                Send Temp Password
+                            </option>
+                        </select>
+                    </td>
                 </tr>
                 <tr>
-                    <td colspan="8" class="p-0 ">
+                    <td colspan="13" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
                             <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
@@ -1672,12 +2025,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Organisation </label>
+                                                    Organisation </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1704,12 +2057,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   User Admin </label>
+                                                    User Admin </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1746,7 +2099,7 @@
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1761,12 +2114,12 @@
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
                                                 <label class="bg-transparent ps-2">
-                                                   Delay codes </label>
+                                                    Delay codes </label>
 
                                             </div>
                                         </td>
                                         <td>
-                                            <div class="d-flex ps-3 justify-content-end">
+                                            <div class="d-flex ps-3 justify-content-center">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
                                                     <label class="bg-transparent ps-2">
@@ -1793,6 +2146,660 @@
                     </td>
 
                 </tr>
+                <tr class="toggleRow">
+                    <td>1</td>
+                    <td><img src="assets/media/avatars/300-19.jpg" height="35px" alt="Donald Image"></td>
+                    <td class="text-start">Peter</td>
+                    <td class="text-start">Rause</td>
+                    <td class="text-start">peterrause@gmail.com</td>
+                    <td>MUC</td>
+                    <td class="text-start">User</td>
+                    <td class="text-start">Finance</td>
+                    <td class="text-start">Head of Finance
+                    </td>
+                    <td class="text-start text-success">Activated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px">Save</button>
+                        </div>
+                    </td>
+                    <td><span class="badge badge-primary rounded-pill">12</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                <button class="editBtn rounded">
+                                    Edit
+                                </button>
+                            </option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="13" class="p-0 ">
+                        <div class="data-table table-responsive align-top toggleTable">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
+                                <thead class="">
+                                    <tr>
+                                        <th nowrap="nowrap" class="px-5" colspan="1">Modules
+                                        </th>
+                                        <th nowrap="nowrap" class="px-5" colspan="1">Permissions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Licenses Approval </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Delete </label>
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Edit </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Create </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Organisation </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Delete </label>
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Edit </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Create </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    User Admin </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Flights</label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Delay codes </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Create </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </td>
+
+                </tr>
+                <tr class="toggleRow">
+                    <td>2</td>
+                    <td><img src="assets/media/avatars/300-15.jpg" height="35px" alt="Donald Image"></td>
+                    <td class="text-start">John</td>
+                    <td class="text-start">Albert</td>
+                    <td class="text-start">johnalbert@gmail.com</td>
+                    <td>HDQ</td>
+                    <td class="text-start">Admin</td>
+                    <td class="text-start">Management</td>
+                    <td class="text-start">CEO
+                    </td>
+                    <td class="text-start text-success">Activated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px" fdprocessedid="ksaxvv">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px"
+                                fdprocessedid="nrh4qa">Save</button>
+                        </div>
+                    </td>
+                    <td><span class="badge badge-primary rounded-pill">19</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                Edit
+                            </option>
+                            <option>
+                                Delete
+                            </option>
+                            <option>
+                                Deactivate
+                            </option>
+                            <option>
+                                Permanent Deletion
+                            </option>
+                            <option>
+                                Send Temp Password
+                            </option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="13" class="p-0 ">
+                        <div class="data-table table-responsive align-top toggleTable">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
+                                <thead class="">
+                                    <tr>
+                                        <th nowrap="nowrap" class="px-5" colspan="1">Modules
+                                        </th>
+                                        <th nowrap="nowrap" class="px-5" colspan="1">Permissions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Licenses Approval </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Delete </label>
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Edit </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Create </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Organisation </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Edit </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Create </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    User Admin </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Delete </label>
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Edit </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Create </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Flight Numbers </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Delete </label>
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Edit </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Create </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Flights</label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Delay codes </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Delete </label>
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Create </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </td>
+
+                </tr>
+                <tr class="toggleRow">
+                    <td>3</td>
+                    <td><img src="assets/media/avatars/300-10.jpg" height="35px" alt="Donald Image"></td>
+                    <td class="text-start">Adaora</td>
+                    <td class="text-start">Lens</td>
+                    <td class="text-start">adoralens@gmail.com</td>
+                    <td>FRA</td>
+                    <td class="text-start">Department Admin</td>
+                    <td class="text-start">HR</td>
+                    <td class="text-start">HR Assistant
+                    </td>
+                    <td class="text-start text-danger">Deactivated
+                    </td>
+                    <td class="text-start">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select class="input rounded w-100px h-25px" fdprocessedid="ksaxvv">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px"
+                                fdprocessedid="nrh4qa">Save</button>
+                        </div>
+                    </td>
+                    <td><span class="badge badge-primary rounded-pill">11</span></td>
+                    <td>
+                        <select class="input rounded w-100px h-25px">
+                            <option>
+                                Edit
+                            </option>
+                            <option>
+                                Delete
+                            </option>
+                            <option>
+                                Deactivate
+                            </option>
+                            <option>
+                                Permanent Deletion
+                            </option>
+                            <option>
+                                Send Temp Password
+                            </option>
+                        </select>
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="13" class="p-0 ">
+                        <div class="data-table table-responsive align-top toggleTable">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
+                                <thead class="">
+                                    <tr>
+                                        <th nowrap="nowrap" class="px-5" colspan="1">Modules
+                                        </th>
+                                        <th nowrap="nowrap" class="px-5" colspan="1">Permissions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Organisation </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Edit </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Create </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    User Admin </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Delete </label>
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Edit </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Create </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Flights</label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex ps-3">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">
+                                                    Delay codes </label>
+
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="d-flex ps-3 justify-content-center">
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Delete </label>
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        Create </label>
+
+                                                </div>
+                                                <div class="w-100px d-flex">
+                                                    <input type="checkbox" class="h-15px w-15px">
+                                                    <label class="bg-transparent ps-2">
+                                                        View </label>
+
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </td>
+
+                </tr>
+
             </tbody>
         </table>
     </div>
