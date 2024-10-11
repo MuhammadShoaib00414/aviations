@@ -1,5 +1,13 @@
 <x-default-layout>
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <style>
+        .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
+            transform: translateY(0%) scale(0.95) !important;
+            background-color: #ffffff;
+            padding: 0rem;
+            color: #032e66;
+            height: 7px;
+        }
+    </style>
     @section('title')
         User Module
     @endsection
@@ -47,7 +55,7 @@
         </div>
         <div class="card-footer p-3">
             <div class="row justify-content-end pe-lg-6">
-                <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
                     <button type="submit" class="submitButton mx-0 submitButton-red">
                         Reset
                     </button>
@@ -71,9 +79,9 @@
                     class="input rounded py-2 w-250px ps-15" placeholder="Search">
             </div>
         </div>
-        <div class="col-sm-5 mt-1 ">
+        <div class="col-sm-5 mt-1 pe-lg-8">
             <div class="d-flex justify-content-end exportBtns pe-4">
-                    <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
@@ -167,7 +175,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -181,7 +189,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                     Licenses Approval </label>
 
                                             </div>
@@ -190,24 +198,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -218,7 +226,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Organisation </label>
 
                                             </div>
@@ -227,24 +235,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -255,7 +263,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    User Admin </label>
 
                                             </div>
@@ -264,7 +272,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -275,7 +283,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-4">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -284,7 +292,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -295,7 +303,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Delay codes </label>
 
                                             </div>
@@ -304,13 +312,13 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -337,7 +345,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -351,7 +359,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                     Licenses Approval </label>
 
                                             </div>
@@ -360,24 +368,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -388,7 +396,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Organisation </label>
 
                                             </div>
@@ -397,19 +405,19 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -420,7 +428,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    User Admin </label>
 
                                             </div>
@@ -429,24 +437,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -457,7 +465,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                     Flight Numbers </label>
 
                                             </div>
@@ -466,24 +474,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -494,7 +502,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-4">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -503,7 +511,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -514,7 +522,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Delay codes </label>
 
                                             </div>
@@ -523,18 +531,18 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -561,7 +569,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -575,7 +583,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Organisation </label>
 
                                             </div>
@@ -584,19 +592,19 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -607,7 +615,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    User Admin </label>
 
                                             </div>
@@ -616,24 +624,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -644,7 +652,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-4">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -653,7 +661,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -664,7 +672,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Delay codes </label>
 
                                             </div>
@@ -673,18 +681,18 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -711,7 +719,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -725,7 +733,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                     Licenses Approval </label>
 
                                             </div>
@@ -734,24 +742,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -762,7 +770,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Organisation </label>
 
                                             </div>
@@ -771,24 +779,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -799,7 +807,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    User Admin </label>
 
                                             </div>
@@ -808,7 +816,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -819,7 +827,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-4">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -828,7 +836,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -839,7 +847,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Delay codes </label>
 
                                             </div>
@@ -848,13 +856,13 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -881,7 +889,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -895,7 +903,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                     Licenses Approval </label>
 
                                             </div>
@@ -904,24 +912,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -932,7 +940,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Organisation </label>
 
                                             </div>
@@ -941,19 +949,19 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -964,7 +972,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    User Admin </label>
 
                                             </div>
@@ -973,24 +981,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1001,7 +1009,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                     Flight Numbers </label>
 
                                             </div>
@@ -1010,24 +1018,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1038,7 +1046,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-4">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -1047,7 +1055,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1058,7 +1066,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Delay codes </label>
 
                                             </div>
@@ -1067,18 +1075,18 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1105,7 +1113,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -1119,7 +1127,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Organisation </label>
 
                                             </div>
@@ -1128,19 +1136,19 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1151,7 +1159,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    User Admin </label>
 
                                             </div>
@@ -1160,24 +1168,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1188,7 +1196,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-4">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -1197,7 +1205,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1208,7 +1216,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Delay codes </label>
 
                                             </div>
@@ -1217,18 +1225,18 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1255,7 +1263,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -1269,7 +1277,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                     Licenses Approval </label>
 
                                             </div>
@@ -1278,24 +1286,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1306,7 +1314,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Organisation </label>
 
                                             </div>
@@ -1315,24 +1323,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1343,7 +1351,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    User Admin </label>
 
                                             </div>
@@ -1352,7 +1360,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1363,7 +1371,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-4">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -1372,7 +1380,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1383,7 +1391,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Delay codes </label>
 
                                             </div>
@@ -1392,13 +1400,13 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1425,7 +1433,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -1439,7 +1447,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                     Licenses Approval </label>
 
                                             </div>
@@ -1448,24 +1456,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1476,7 +1484,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Organisation </label>
 
                                             </div>
@@ -1485,19 +1493,19 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1508,7 +1516,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    User Admin </label>
 
                                             </div>
@@ -1517,24 +1525,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1545,7 +1553,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                     Flight Numbers </label>
 
                                             </div>
@@ -1554,24 +1562,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1582,7 +1590,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-4">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -1591,7 +1599,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1602,7 +1610,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Delay codes </label>
 
                                             </div>
@@ -1611,18 +1619,18 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1649,7 +1657,7 @@
                 <tr>
                     <td colspan="8" class="p-0 ">
                         <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5" colspan="1">Modules
@@ -1663,7 +1671,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Organisation </label>
 
                                             </div>
@@ -1672,19 +1680,19 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1695,7 +1703,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    User Admin </label>
 
                                             </div>
@@ -1704,24 +1712,24 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Edit </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1732,7 +1740,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-4">
+                                                <label class="bg-transparent ps-2">
                                                     Flights</label>
 
                                             </div>
@@ -1741,7 +1749,7 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>
@@ -1752,7 +1760,7 @@
                                         <td>
                                             <div class="d-flex ps-3">
                                                 <input type="checkbox" class="h-15px w-15px">
-                                                <label class="bg-transparent fs-5 mt-2 ps-2">
+                                                <label class="bg-transparent ps-2">
                                                    Delay codes </label>
 
                                             </div>
@@ -1761,18 +1769,18 @@
                                             <div class="d-flex ps-3 justify-content-end">
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Delete </label>
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         Create </label>
 
                                                 </div>
                                                 <div class="w-100px d-flex">
                                                     <input type="checkbox" class="h-15px w-15px">
-                                                    <label class="bg-transparent fs-5 mt-2">
+                                                    <label class="bg-transparent ps-2">
                                                         View </label>
 
                                                 </div>

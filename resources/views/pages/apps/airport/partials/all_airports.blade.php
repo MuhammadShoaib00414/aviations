@@ -35,7 +35,7 @@
     <div class="w-100 d-flex ">
         <div class="col-sm-1 w-125px ps-1 d-flex">
             <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px aaSelectAllCheckbox" flight-for="Live" type="checkbox" id="aaSelectAllCheckbox" aria-label="Select All">
-            <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="aaSelectAllCheckbox">Select All</label>
+            <label class="mt-6" for="aaSelectAllCheckbox">Select All</label>
         </div>
         <div class="col-sm-4 ps-1 mt-4">
             <button type="button" class="deleteBtn rounded fs-7 py-1 aaDeleteSelectAllCheckbox" action-from="Live">Delete selected airports</button>
@@ -52,7 +52,7 @@
     </div>
     <div class="col-sm-5 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+            <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-down fs-2">
                     <span class="path1"></span>

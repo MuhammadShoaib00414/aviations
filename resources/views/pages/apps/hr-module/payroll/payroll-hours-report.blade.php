@@ -94,7 +94,7 @@
         </div>
         <div class="card-footer p-3">
             <div class="row justify-content-end pe-lg-6">
-                <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
                     <button type="submit" class="submitButton mx-0 submitButton-red">
                         Reset
                     </button>
@@ -118,8 +118,8 @@
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
-            <div class="d-flex justify-content-end exportBtns pe-lg-9">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+            <div class="d-flex justify-content-end exportBtns pe-lg-8">
+                <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>

@@ -732,7 +732,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-top toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -810,7 +810,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -886,7 +886,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -964,7 +964,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -1134,7 +1134,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -1212,7 +1212,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -1288,7 +1288,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -1456,7 +1456,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -1534,7 +1534,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -1610,7 +1610,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -1688,7 +1688,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -1859,7 +1859,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -1935,7 +1935,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -2013,7 +2013,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -2181,7 +2181,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -2259,7 +2259,7 @@
                                                                 <div
                                                                     class="data-table table-responsive align-middle toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-middle">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-middle">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">No
@@ -2580,7 +2580,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -2728,7 +2728,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -2799,7 +2799,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -2976,7 +2976,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -3047,7 +3047,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -3118,7 +3118,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -3189,7 +3189,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -3366,7 +3366,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -3437,7 +3437,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -3508,7 +3508,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -3685,7 +3685,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -3756,7 +3756,7 @@
                                                             <td colspan="8" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
@@ -3827,7 +3827,7 @@
                                                             <td colspan="9" class="p-0">
                                                                 <div class="data-table table-responsive toggleTable">
                                                                     <table
-                                                                        class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                        class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                         <thead class="">
                                                                             <tr>
                                                                                 <th nowrap="nowrap" class="px-5">
