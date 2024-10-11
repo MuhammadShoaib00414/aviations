@@ -406,7 +406,7 @@
                     </div>
 
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Flight-Tracker')}}"  target="_blank" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{route('admin.flight-tracker.index')}}"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -561,7 +561,7 @@
                 </a>
             </div>
             <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Flight-Tracker')}}" target="_blank">
+                <a class="menu-link border border-light pe-2 rounded-0" href="{{route('admin.flight-tracker.index')}}" target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-globe"></i>
                     </span>
