@@ -74,8 +74,8 @@
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 mb-2">
-                                <div class="d-flex justify-content-end exportBtns pe-9">
-                                    <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <div class="d-flex justify-content-end exportBtns">
+                                    <button type="button" class="btn btn-primary btn-sm  me-5"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-exit-down fs-2">
                                             <span class="path1"></span>
@@ -153,7 +153,7 @@
                         {{-- departures flight --}}
                         <div class="table-responsive">
                             <table
-                                class="table table-striped table-sm table-primary dataTable tableStandard border-top"
+                                class="table table-striped table-sm dataTable tableStandard border-top"
                                 id="departure_all" role="grid" aria-describedby="flightMessages_info">
                                 <thead class="text-center">
                                     <tr>
@@ -209,8 +209,8 @@
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 mb-2">
-                                <div class="d-flex justify-content-end exportBtns pe-9">
-                                    <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <div class="d-flex justify-content-end exportBtns">
+                                    <button type="button" class="btn btn-primary btn-sm  me-5"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-exit-down fs-2">
                                             <span class="path1"></span>
@@ -288,7 +288,7 @@
                         {{-- departures flight --}}
                         <div class="table-responsive">
                             <table
-                                class="table table-striped table-sm table-primary dataTable tableStandard border-top"
+                                class="table table-striped table-sm dataTable tableStandard border-top"
                                 id="arrival_all" role="grid" aria-describedby="flightMessages_info">
                                 <thead class="text-center">
                                     <tr>
@@ -344,8 +344,8 @@
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 mb-2">
-                                <div class="d-flex justify-content-end exportBtns pe-9">
-                                    <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <div class="d-flex justify-content-end exportBtns">
+                                    <button type="button" class="btn btn-primary btn-sm  me-5"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-exit-down fs-2">
                                             <span class="path1"></span>
@@ -423,7 +423,7 @@
                         {{-- departures flight --}}
                         <div class="table-responsive">
                             <table
-                                class="table table-striped table-sm table-primary dataTable tableStandard border-top"
+                                class="table table-striped table-sm dataTable tableStandard border-top"
                                 id="all_flights1" role="grid" aria-describedby="flightMessages_info">
                                 <thead class="text-center">
                                     <tr>
@@ -502,8 +502,8 @@
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 mb-2">
-                                <div class="d-flex justify-content-end exportBtns pe-9">
-                                    <button type="button" class="btn btn-primary btn-sm  me-3"
+                                <div class="d-flex justify-content-end exportBtns">
+                                    <button type="button" class="btn btn-primary btn-sm  me-5"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-exit-down fs-2">
                                             <span class="path1"></span>
@@ -581,7 +581,7 @@
                         {{-- flightmessagestable --}}
                         <div class="table-responsive">
                             <table
-                                class="table table-striped table-sm table-primary dataTable tableStandard border-top"
+                                class="table table-striped table-sm dataTable tableStandard border-top"
                                 id="flightMessages" role="grid" aria-describedby="flightMessages_info">
                                 <thead class="text-center">
                                     <tr>

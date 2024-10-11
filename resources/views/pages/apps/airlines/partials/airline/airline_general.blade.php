@@ -24,7 +24,7 @@
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Founded</label>
                     <input type="number" name="founded" value="{{$airline->founded}}" id="founded" class="input rounded w-100 h-25px">
-                    {{-- 
+                    {{--
                     <input name="founded" id="founded"
                         value="{{ !empty($airline->founded) ? date('Y-m-d\TH:i', strtotime($airline->founded)) : '' }}" class="input rounded">
                     --}}
@@ -65,7 +65,7 @@
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Commenced</label>
                     <input type="number" name="commenced" id="commenced" value="{{ $airline->commenced }}" autocomplete="off" class="input rounded">
-                    {{-- 
+                    {{--
                     <input name="commenced" id="commenced"
                         value="{{ !empty($airline->commenced) ? date('Y-m-d\TH:i', strtotime($airline->commenced)) : '' }}" class="input rounded">
                     --}}
@@ -102,8 +102,7 @@
         <input type="hidden" name="icao" id="icao_save_data" value="">
         <input type="hidden" name="iata" id="iata_save_data" value="">
         <input type="hidden" name="callsign" id="callsign_save_data" value="">
-        <button type="submit" create="" id="btnGeneral" class="submitButton mt-4 w-100px"> Edit
-            Details</button>
+        <button type="submit" create="" id="btnGeneral" class="submitButton mt-4 w-100px">Save Changes</button>
 
     </div>
 </form>

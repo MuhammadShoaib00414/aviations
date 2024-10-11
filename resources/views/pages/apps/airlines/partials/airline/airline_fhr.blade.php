@@ -34,10 +34,12 @@
                 <hr class="m-0">
                 <div class="col mx-4 mt-4  ">
                     <label class="mb-0 w-60px">Airport</label>
+
                     <select class="input rounded h-25px" name="airport_id">
                         @forelse($airport1 as $airport)
-                            <option value="{{ $airport->id }}">{{ $airport->name }}</option>
-                        @empty
+                            <option value="{{ $airport->id }}">
+                                {{ $airport->icao_code }}  | {{ $airport->iata_code }}
+                        </option> @empty
                             <option value="" disabled>No airports available</option>
                         @endforelse
                     </select>
@@ -65,13 +67,13 @@
         </div>
         <div class="card-footer p-3">
             <div class="row">
-                    <div class="col-lg-6 col-sm-6 ps-lg-8">
-                        <a href="{{ url('/fhr_setting') }}"
-                            class=" submitButton submitButton-green w-90px pt-4 me-0 ps-3">FHR Setting</a>
-                    </div>
+                <div class="col-lg-6 col-sm-6 ps-lg-8">
+                    <a href="{{ url('/fhr_setting') }}"
+                        class=" submitButton submitButton-green w-90px pt-4 me-0 ps-3">FHR Setting</a>
+                </div>
                 <div class="col-lg-6 col-sm-6 ">
                     <div class="row w-100 justify-content-end">
-                        <div class="col-lg-2 col-sm-6 mt-1 px-1">
+                        <div class="col-lg-2 col-sm-6 mt-1 px-1 me-4">
                             <button type="submit" class="submitButton mx-0 submitButton-red">
                                 Reset
                             </button>
@@ -103,7 +105,7 @@
     </div>
     <div class="col-sm-5 mt-1 pe-10">
         <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+            <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
                 <i class="ki-duotone ki-exit-down fs-2">
                     <span class="path1"></span>
