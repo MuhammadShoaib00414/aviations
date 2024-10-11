@@ -41,12 +41,74 @@
                 </div>
         </div>
     </div>
-    {{--<div class="fv-row mb-3 text-muted text-center">
-        <p>
-            <span class="fw-bold">Powered By:</span> AvBIS - Aviation Management System<br>
-            <img src="{{image('logo/AvBIS_logo.jpg')}}" class="img-fluid w-100px" alt="">
-        </p>
-    </div>--}}
+    <div class="modal fade" id="registerNow" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            Register Your Device
+                        </h5>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-5">
+                                <label class="w-175px">Name</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-5">
+                                <label class="w-175px">Station</label>
+                                <div class="input-group">
+                                    <div class="input-group">
+                                        <select class="input rounded">
+                                          <option>EDDF | FRA</option>
+                                          <option>EDDL | DUS</option>
+                                          <option>EDDH | HAM</option>
+                                          <option>EDDM | MUC</option>
+                                        </select>
+                                      </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-5">
+                                <label class="w-175px">Phone No</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-5">
+                                <label class="w-175px">Email</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-5">
+                                <label class="w-175px">Device Name</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded" value="">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-5">
+                                <label class="w-175px">Device Type</label>
+                                <div class="input-group">
+                                  <select class="input rounded">
+                                    <option>IOS</option>
+                                    <option>Android</option>
+                                  </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer pt-0">
+                        <button type="submit" class="submitButton w-100px">Register</button>
+                    </div>
+            </div>
+        </div>
+    </div>
 </form>
 <script>
     (function() {

@@ -512,6 +512,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
 
+        Route::view('/Roles', 'pages.apps.roles.index');
+        Route::view('/Roles-Permissions', 'pages.apps.roles.add-role');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/payroll-hours', 'pages.apps.hr-module.payroll.payroll-hours-report');
         Route::view('/By-station', 'pages.apps.occ.punctuality.by-station');
@@ -629,6 +631,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
         // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
         Route::get('flight-tracker',[FlightTrackerController::class,'index'])->name('flight-tracker.index');
+        Route::get('flight-tracker-data',[FlightTrackerController::class,'flightTrackerData'])->name('flight-tracker.flightTrackerData');
+        Route::get('ft-flight-messages',[FlightTrackerController::class,'flightMessages'])->name('flight-tracker.flightMessages');
         //Flight Tracker End
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');

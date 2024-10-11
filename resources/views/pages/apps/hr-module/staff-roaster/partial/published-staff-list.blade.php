@@ -49,7 +49,7 @@
                     @php
                         $i = 1;
                     @endphp
-                   
+
                     @foreach ($groupedRosters as $employeeId => $employeeRosters)
                         @php
                             $employee = \App\Models\HRM\Employee::where('id', $employeeId)->first();
@@ -177,7 +177,7 @@
 
 
                                             @foreach ($employeeRostersGrouped as $date => $rosters)
-                                                
+
                                                 @php
                                                     $services = [];
                                                     $totalDurationMinutes = 0;
@@ -188,7 +188,7 @@
 
                                                         // Get the difference in hours and minutes
                                                         $diffInHoursAndMinutes = $timeOut->diff($timeIn)->format('%h:%i');
-                                                   
+
                                                         $service = \DB::table('airline_sla_services')->find(
                                                             $roster->service->service_id,
                                                         );
@@ -321,7 +321,7 @@
                                                     $remainingHoursAndMinutes = $remainingTime->format('H:i');
 
                                                 // Now, format the remaining hours and minutes (since elapsedHours is in whole hours, minutes will be 0)
-                                               
+
 
                                                 @endphp
 
@@ -366,7 +366,7 @@
                                                     <td style="padding: 3px 8px!important;" colspan="10">
                                                         <div class="p-3">
                                                             <table
-                                                                class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                 <thead>
                                                                     <tr>
 

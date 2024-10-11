@@ -33,7 +33,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 ">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
+                                <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -159,7 +159,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-solid ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -285,7 +285,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-solid ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
@@ -400,8 +400,7 @@
             fixedHeader: true,
             scrollX: true,
             fixedColumns: {
-                leftColumns: 3,
-                rightColumns: 1
+                leftColumns: 4
             },
             ajax: "{{ route('admin.airport-aircraft.index', ['id' => $id]) }}",
             columns: [
