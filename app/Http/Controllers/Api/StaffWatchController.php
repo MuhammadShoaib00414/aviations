@@ -388,7 +388,7 @@ class StaffWatchController extends Controller
 
         $startDate  = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d'). ' 00:00:00';
         $endDate    = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d'). ' 23:59:59';
-        $dateNumber = Carbon::createFromFormat('d-M-Y', $date)->format('d');
+        //$dateNumber = Carbon::createFromFormat('d-M-Y', $date)->format('d');
   
 
         $firstQuery = DB::table('airline_sla')
@@ -399,7 +399,7 @@ class StaffWatchController extends Controller
                         ->where('flights.flight_datetime', '>=', $startDate)
                         ->where('flights.flight_datetime', '<=', $endDate)
                         ->where('flights.departure_airport_id', $airport_id)
-                        ->where('flights.flight_day', $dateNumber)
+                        //->where('flights.flight_day', $dateNumber)
                         ->where('airline_sla_services.dep_staff_req', '>', 0);
         $secondQuery = DB::table('airline_sla')
                         ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
@@ -409,7 +409,7 @@ class StaffWatchController extends Controller
                         ->where('flights.flight_datetime', '>=', $startDate)
                         ->where('flights.flight_datetime', '<=', $endDate)
                         ->where('flights.arrival_airport_id', $airport_id)
-                        ->where('flights.flight_day', $dateNumber)
+                        //->where('flights.flight_day', $dateNumber)
                         ->where('airline_sla_services.arr_staff_req', '>', 0);
         $flights = $firstQuery->unionAll($secondQuery)->orderBy('flight_info')->get();
 
