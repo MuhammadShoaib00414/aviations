@@ -49,7 +49,7 @@
                     @php
                         $i = 1;
                     @endphp
-                   
+
                     @foreach ($groupedRosters as $employeeId => $employeeRosters)
                         @php
                             $employee = \App\Models\HRM\Employee::where('id', $employeeId)->first();
@@ -177,67 +177,18 @@
 
 
                                             @foreach ($employeeRostersGrouped as $date => $rosters)
-                                                @php
-                                                    $index++;
-                                                    $totalDurationMinutes = 0;
-                                                    $service = \DB::table('airline_sla_services')->find(
-                                                        $rosters->first()->service->service_id,
-                                                    );
-                                                    $flight = \App\Models\Admin\Flight::find(
-                                                        $rosters->first()->service->flight_id,
-                                                    );
 
-                                                    $flightsArrivalTime =
-                                                        $service && $service->arrival_service == 1
-                                                            ? Carbon::parse($flight->scheduled_arrival_time)
-                                                            : Carbon::parse($flight->scheduled_departure_time);
-
-                                                    $depReportTime = intval($service->dep_report_time);
-                                                    $depReleaseTime = intval($service->dep_release_time);
-
-                                                    $depReportInterval = CarbonInterval::minutes($depReportTime);
-
-                                                    $startTime = $flightsArrivalTime->copy()->sub($depReportInterval);
-
-                                                    $endTime =
-                                                        $depReleaseTime && $depReleaseTime != 0
-                                                            ? $flightsArrivalTime->copy()->addMinutes($depReleaseTime)
-                                                            : $flightsArrivalTime;
-
-                                                    $durationDifference =
-                                                        $endTime && $startTime
-                                                            ? $endTime->diff($startTime)->format('%H:%I')
-                                                            : 'N/A';
-
-                                                    $formattedStartTime = $startTime
-                                                        ? $startTime->format('j-M-y H:i')
-                                                        : 'N/A';
-                                                    $formattedEndTime = $endTime
-                                                        ? $endTime->format('j-M-y H:i')
-                                                        : 'N/A';
-
-                                                    if ($durationDifference != 'N/A') {
-                                                        [$hours, $minutes] = explode(':', $durationDifference);
-                                                        $totalDurationMinutes += $hours * 60 + $minutes;
-                                                    }
-
-                                                    $totalHours = floor($totalDurationMinutes / 60);
-                                                    $totalMinutes = $totalDurationMinutes % 60;
-                                                    $totalDurationFormatted = sprintf(
-                                                        '%02d:%02d',
-                                                        $totalHours,
-                                                        $totalMinutes,
-                                                    );
-
-                                                    $service_sla = \DB::table('services')
-                                                        ->where('id', $rosters->first()->service->service_id)
-                                                        ->first();
-                                                @endphp
                                                 @php
                                                     $services = [];
                                                     $totalDurationMinutes = 0;
 
                                                     foreach ($rosters as $roster) {
+                                                        $timeIn = Carbon::parse($roster->time_in);
+                                                        $timeOut = Carbon::parse($roster->time_out);
+
+                                                        // Get the difference in hours and minutes
+                                                        $diffInHoursAndMinutes = $timeOut->diff($timeIn)->format('%h:%i');
+
                                                         $service = \DB::table('airline_sla_services')->find(
                                                             $roster->service->service_id,
                                                         );
@@ -255,9 +206,9 @@
                                                             ->first();
                                                         $flightsArrivalTime =
                                                             $service && $service->arrival_service == 1
-                                                                ? \Carbon\Carbon::parse($flight->scheduled_arrival_time)
+                                                                ? \Carbon\Carbon::parse($flight->sta)
                                                                 : \Carbon\Carbon::parse(
-                                                                    $flight->scheduled_departure_time,
+                                                                    $flight->std,
                                                                 );
 
                                                         $depReportTime = intval($service->dep_report_time);
@@ -353,7 +304,28 @@
                                                         $remainingMinutes,
                                                     );
 
+
+                                                     // Total hours in a day
+                                                     $totalHoursInDay = Carbon::createFromTime(24, 0);  // 24 hours, 00 minutes
+
+                                                    // Assuming $diffInHoursAndMinutes = '1:15'
+                                                    list($hours, $minutes) = explode(':', $diffInHoursAndMinutes);  // Separate hours and minutes
+
+                                                    // Convert $diffInHoursAndMinutes to Carbon object
+                                                    $diffTime = Carbon::createFromTime($hours, $minutes);
+
+                                                    // Subtract the time difference from 24 hours
+                                                    $remainingTime = $totalHoursInDay->subHours($diffTime->hour)->subMinutes($diffTime->minute);
+
+                                                    // Format the remaining time as "H:i" (hours:minutes)
+                                                    $remainingHoursAndMinutes = $remainingTime->format('H:i');
+
+                                                // Now, format the remaining hours and minutes (since elapsedHours is in whole hours, minutes will be 0)
+
+
                                                 @endphp
+
+
 
                                                 {{-- var_dump( $totalTimeSpent[0]); --}}
 
@@ -365,12 +337,18 @@
                                                     <td style="padding: 3px 8px!important;">
                                                         <div class="deleteBtn rounded py-1 w-75px">Night</div>
                                                     </td>
-                                                    <td style="padding: 3px 8px!important;" class="text-nowrap">{{ $formattedStartTime }}</td>
-                                                    <td style="padding: 3px 8px!important;" class="text-nowrap">{{ $formattedEndTime }}</td>
-                                                    <td style="padding: 3px 8px!important;">{{ $totalDurationFormatted }}</td>
+                                                    <td style="padding: 3px 8px!important;" class="text-nowrap">
+                                                    <!-- {{ $formattedStartTime }} -->
+                                                      {{$roster->time_in}}
+                                                </td>
+                                                    <td style="padding: 3px 8px!important;" class="text-nowrap">
+                                                    {{$roster->time_out}}
+                                                    <!-- {{ $formattedEndTime }} -->
+                                                </td>
+                                                    <td style="padding: 3px 8px!important;">{{ $diffInHoursAndMinutes }}</td>
                                                     <td style="padding: 3px 8px!important;">
                                                         {{-- {{ $remainingDurationFormatted }} --}}
-                                                        {{ $remainingTimeFormatted }}
+                                                        {{ $remainingHoursAndMinutes }}
                                                     </td>
                                                     <td style="padding: 3px 8px!important;">
 
@@ -388,7 +366,7 @@
                                                     <td style="padding: 3px 8px!important;" colspan="10">
                                                         <div class="p-3">
                                                             <table
-                                                                class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                                class="table tableStandard table-striped table-sm mb-0 align-top">
                                                                 <thead>
                                                                     <tr>
 
@@ -429,10 +407,10 @@
                                                                                 $service &&
                                                                                 $service->arrival_service == 1
                                                                                     ? \Carbon\Carbon::parse(
-                                                                                        $flight->scheduled_arrival_time,
+                                                                                        $flight->sta,
                                                                                     )
                                                                                     : \Carbon\Carbon::parse(
-                                                                                        $flight->scheduled_departure_time,
+                                                                                        $flight->std,
                                                                                     );
                                                                             $depReportTime = intval(
                                                                                 $service->dep_report_time,
@@ -491,9 +469,9 @@
 
                                                                             </td>
                                                                             <td style="padding: 3px 8px!important;">{{ $service->abbr ?? 'N/A' }}</td>
-                                                                            <td style="padding: 3px 8px!important;">{{ $formattedStartTime }}</td>
-                                                                            <td style="padding: 3px 8px!important;">{{ $formattedEndTime }}</td>
-                                                                            <td style="padding: 3px 8px!important;">{{ $durationDifference }}</td>
+                                                                            <td style="padding: 3px 8px!important;">{{$roster->time_in}}</td>
+                                                                            <td style="padding: 3px 8px!important;">{{$roster->time_out}}</td>
+                                                                            <td style="padding: 3px 8px!important;">{{ $diffInHoursAndMinutes }}</td>
 
                                                                         </tr>
                                                                     @endforeach

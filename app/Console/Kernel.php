@@ -43,6 +43,8 @@ class Kernel extends ConsoleKernel
         $schedule->command('app:flight-numbers-pairing')->everyFiveMinutes();
 
         $schedule->command('app:parse-imap-skipped-message')->everyThirtyMinutes();
+
+        $schedule->command('app:schedule-arrival-time-by-etd')->everyMinute();
     }
 
     /**

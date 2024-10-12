@@ -70,7 +70,7 @@
                             </div>
                             <div class="col-sm-5 mt-1 m-t-1">
                                 <div class="d-flex justify-content-end exportBtns">
-                                    <button type="button" class="btn btn-primary btn-sm  me-3"
+                                    <button type="button" class="btn btn-primary btn-sm  me-5"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-exit-down fs-2">
                                             <span class="path1"></span>
@@ -145,8 +145,7 @@
                             </div>
                         </div>
                         <div class="data-table table-responsive align-middle">
-                            <table class="table align-middle"
-                                id="kt_table_read_and_sign_library_filter">
+                            <table class="table align-middle" id="kt_table_read_and_sign_library_filter">
                                 <thead class="text-center">
                                     <tr class="align-middle">
                                         <th rowspan="2" class="px-5">No</th>
@@ -174,14 +173,13 @@
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    <input type="text" data-kt-docs-table-filter="search"
-                                        name="datatables-search" class="input rounded py-2 w-250px ps-15"
-                                        placeholder="Search">
+                                    <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 m-t-1">
                                 <div class="d-flex justify-content-end exportBtns">
-                                    <button type="button" class="btn btn-primary btn-sm  me-3"
+                                    <button type="button" class="btn btn-primary btn-sm  me-5"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-exit-down fs-2">
                                             <span class="path1"></span>
@@ -198,8 +196,7 @@
                                                 clipboard</a>
                                         </div>
                                         <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3"
-                                                data-kt-export="excel">Export
+                                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export
                                                 as
                                                 Excel</a>
                                         </div>
@@ -234,8 +231,7 @@
                                                 <section class="mb-10">
                                                     <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                     <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                        <select
-                                                            class="form-select form-select-sm form-select-solid"
+                                                        <select class="form-select form-select-sm form-select-solid"
                                                             name="filter_status" id="filter_status">
                                                             <option selected="" value="Y">Online
                                                             </option>
@@ -261,7 +257,8 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive align-middle">
-                        <table class="table align-middle tableStandard mt-0" id="kt_table_read_and_sign_library_staff">
+                        <table class="table align-middle tableStandard mt-0"
+                            id="kt_table_read_and_sign_library_staff">
                             <thead class="text-center">
                                 <tr class="align-middle">
                                     <th rowspan="1">No</th>
@@ -336,7 +333,7 @@
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-solid ki-exit-down fs-2">
                                 <span class="path1"></span>
@@ -412,7 +409,7 @@
                             <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
-                            <th class="px-5 text-success" nowrap="nowrap" rowspan="2">Read & Sign</th>
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
@@ -431,25 +428,24 @@
                             <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
                         </tr>
                         <tr>
-                            <td class="px-5">Datetime
-                            </td>
-                            <td class="px-5">User
-                            </td>
-                            <td class="px-5">Datetime
-                            </td>
-                            <td class="px-5">User
-                            </td>
-                            <td class="px-5">Datetime
-                            </td>
-                            <td class="px-5">User
-                            </td>
+                            <th class="px-5">Datetime
+                            </th>
+                            <th class="px-5">User
+                            </th>
+                            <th class="px-5">Datetime
+                            </th>
+                            <th class="px-5">User
+                            </th>
+                            <th class="px-5">Datetime
+                            </th>
+                            <th class="px-5">User
+                            </th>
                         </tr>
                     </thead>
                 </table>
             </div>
         </div>
     </div>
-
     <div class="tab-pane fade" role="tabpanel" aria-labelledby="flightsTab-tab" id="tabFolderStructure">
         <div id="accordion">
             @foreach ($folders ?? [] as $folder)
@@ -639,51 +635,50 @@
     aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="exampleModalLabel">Assign Document</h5>
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Assign Document
+                </h5>
                 <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                     aria-label="Close">
-                    <span aria-hidden="true">&times;</span>
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
-            <div class="modal-body">
-                <form id="assignForm">
-                    <div class="form-group">
-                        <div class="form-group">
-                            <label for="departmentSelect">Department</label>
-                            <select class="form-control" id="departmentSelect">
-                                <option value="">Select Department</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="positionSelect">Position</label>
-                            <select class="form-control" id="positionSelect" multiple="multiple">
-                                <option value="">Select Position</option>
-                            </select>
-                        </div>
-                        <div class="form-group">
-                            <label for="employeeSelect">Employee</label>
-                            <select class="form-control" id="employeeSelect" multiple="multiple">
-                                <option value="">Select Employee</option>
-                            </select>
-                        </div>
-
-
-
-                    </div>
-                    <div class="form-group">
-                        <label for="timeLimit">Time Limit:</label>
-                        <input class="form-control target-time-limit" id="timeLimit">
+            <form id="assignForm">
+                <div class="modal-body">
+                    <div class="col-12 d-flex mt-3">
+                        <label class="w-150px" for="departmentSelect">Department</label>
+                        <select class="input rounded" id="departmentSelect">
+                            <option value="">Select Department</option>
+                        </select>
                     </div>
 
-                    <button type="submit" class="btn btn-primary">Assign</button>
-                </form>
-            </div>
+                    <div class="col-12 d-flex mt-3">
+                        <label class="w-150px" for="positionSelect">Position</label>
+                        <select class="input rounded" id="positionSelect" multiple="multiple">
+                            <option value="">Select Position</option>
+                        </select>
+                    </div>
+                    <div class="col-12 d-flex mt-3">
+                        <label class="w-150px" for="employeeSelect">Employee</label>
+                        <select class="input rounded" id="employeeSelect" multiple="multiple">
+                            <option value="">Select Employee</option>
+                            <!-- Employees will be dynamically populated -->
+                        </select>
+                    </div>
+                    <div class="col-12 d-flex mt-3">
+                        <label for="timeLimit"class="w-150px">Time Limit:</label>
+                        <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit">
+                    </div>
+                </div>
+                <div class="modal-footer pt-0">
+                    <button type="submit" class="submitButton">Assign</button>
+                </div>
+            </form>
         </div>
     </div>
 </div>
-
 <div class="modal fade" id="Create-Folder2" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
     aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -750,30 +745,32 @@
 <div class="modal fade" id="uploadModal" tabindex="-1" aria-labelledby="uploadModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="uploadModalLabel">Upload Document</h5>
-                <button type="button" class="btn-close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close"></button>
+            <div class="modal-header darkbluebg text-white px-2 py-0">
+                <h5 class="modal-title fs-6 text-white fw-bold">
+                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                    Upload Document
+                </h5>
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                    aria-label="Close">
+                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                </button>
             </div>
             <div class="modal-body">
                 <form id="uploadForm">
                     <input type="hidden" id="library_id" name="library_id" value="">
-                    <div class="mb-3">
-                        <label for="document" class="form-label">Choose Document:</label>
-                        <input type="file" class="form-control" id="document" name="document">
+                    <div class="mb-3 d-flex">
+                        <label for="document" class="form-label w-200px">Choose Document:</label>
+                        <input type="file" class="input rounded ms-3" id="document" name="document">
                     </div>
                 </form>
             </div>
             <div class="modal-footer pt-0">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary" id="uploadSubmit"
+                <button type="button" class="submitButton" id="uploadSubmit"
                     onclick="upload_document()">Upload</button>
             </div>
         </div>
     </div>
 </div>
-
-
 @push('scripts')
     <link rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/jquery-datetimepicker@2.5.20/build/jquery.datetimepicker.min.css">
@@ -1660,7 +1657,7 @@
                         {
                             data: 'document_id',
                             name: 'attachments',
-                            class: 'text-nowrap',
+                            class: 'text-nowrap text-center',
                             render: function(data, type, row, meta) {
                                 if (data === null) {
                                     return '<button class="rounded blueBtn" data-id="' +
@@ -1690,7 +1687,7 @@
                         {
                             data: 'actions',
                             name: 'actions',
-                            class: 'text-nowrap',
+                            class: 'text-nowrap text-center',
                             orderable: false,
                             searchable: false
                         }
@@ -1823,7 +1820,7 @@
                         // **This is the key part - reload the DataTable without page reload**
                         if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
                             $('#kt_table_airline_library2').DataTable().ajax.reload(null,
-                            false); // Reload the table and keep the current page
+                                false); // Reload the table and keep the current page
                         } else {
                             console.error('DataTable not initialized');
                         }

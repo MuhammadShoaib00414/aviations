@@ -14,9 +14,9 @@
         @php
             $i = 1;
         @endphp
-      
+
         @foreach ($groupedFlightRosters->groupBy('flight_id') as $flightId => $employeeRosters)
-         
+
             @php
                 // Initialize counters
                 $totalStaffReq = 0;
@@ -36,16 +36,13 @@
                 $arrival_airport = \App\Models\Admin\Airport::find($flight?->arrival_airport_id);
                 $airline_pic = \DB::table('airline')->find($flight?->airline_id);
 
-                $checkStatus = \DB::table('roster_service_employee')
-                        ->where('roster_service_id', $roster_services?->id)
-                        ->first();
 
 
 
                 $flightsArrivalTime =
                     $service && $service->arrival_service == 1
-                        ? \Carbon\Carbon::parse($flight?->scheduled_arrival_time)
-                        : \Carbon\Carbon::parse($flight?->scheduled_departure_time);
+                        ? \Carbon\Carbon::parse($flight?->sta)
+                        : \Carbon\Carbon::parse($flight?->std);
 
                 // Get the required, minimum, and actual staff counts
                 $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->get();
@@ -59,8 +56,7 @@
                     $totalStaffAct += $staffAct;
                 }
             @endphp
-          
-            @if($flightId != -1  && $checkStatus->is_active == 1)
+            @if($flightId != -1)
             <tr>
                 <td>{{ $i++ }}</td>
                 <td>
@@ -179,14 +175,22 @@
                                         $employeeCount = \DB::table('roster_service_employee')
                                             ->where('roster_service_id', $flightt->id)
                                             ->count();
+
+                                            $employeeroster = \DB::table('roster_service_employee')
+                                            ->where('roster_service_id', $flightt->id)
+                                            ->first();
+
+                                        // Total hours in a day
+
                                     @endphp
+
                                     <tr data-bs-toggle="collapse" data-bs-target="#collapse_{{ $flightt->id }}"
                                         aria-expanded="false" aria-controls="collapse_{{ $flightt->id }}"
                                         class="cursor-pointer">
                                         <td>{{ $j++ }}</td>
                                         <td>{{ $service_name->abbr ?? 'N/A' }}</td>
-                                        <td>{{ $formattedStartTime }}</td>
-                                        <td>{{ $formattedEndTime }}</td>
+                                        <td>{{ $employeeroster->time_in }}</td>
+                                        <td>{{ $employeeroster->time_out }}</td>
                                         <td>{{ $durationDifference ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_min ?? '0' }}</td>
@@ -201,7 +205,7 @@
                                         <td colspan="8" class="p-0">
                                             <div class="data-table table-responsive">
                                                 <table
-                                                    class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                    class="table tableStandard table-striped table-sm mb-0 align-top">
                                                     <thead>
                                                         <tr>
                                                             <th class="px-5">No</th>
@@ -219,6 +223,10 @@
                                                                 $employee = \DB::table('hrm_employees')
                                                                     ->where('id',$emp->employee_id)
                                                                     ->first();
+                                                                $timeIn = Carbon::parse($emp->sla_time_in);
+                                                                $timeOut = Carbon::parse($emp->sla_time_out);
+                                                                // Get the difference in hours and minutes
+                                                                $diffInHoursAndMinutes = $timeOut->diff($timeIn)->format('%h:%i');
                                                             @endphp
                                                             <tr>
                                                                 <td>{{ $index + 1 }}</td>
@@ -233,9 +241,9 @@
                                                                         class="bg-danger text-light py-1 rounded w-125px">
                                                                         Manually Rostered</div>
                                                                 </td>
-                                                                <td>{{ $formattedStartTime }}</td>
-                                                                <td>{{ $formattedEndTime }}</td>
-                                                                <td>{{ $durationDifference }}</td>
+                                                                <td>{{ $emp->sla_time_in }}</td>
+                                                                <td>{{ $emp->sla_time_out }}</td>
+                                                                <td>{{ $diffInHoursAndMinutes }}</td>
                                                                 {{-- <td></td> --}}
                                                             </tr>
                                                         @endforeach
