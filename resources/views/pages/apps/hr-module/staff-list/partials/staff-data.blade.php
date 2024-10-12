@@ -1,5 +1,5 @@
 <div class="data-table table-responsive  ">
-    <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle staffListTable"
+    <table class="table tableStandard table-bordered border-dark mt-0 align-middle staffListTable"
            id="employeeTable">
         <thead class="text-center">
         <tr>

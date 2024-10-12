@@ -32,9 +32,8 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#" class="w-200px">Payroll Hours Report</a></li>
+                <li><a href="#">HR</a></li>
+                <li><a href="#" class="w-200px secondStep">Payroll Hours Report</a></li>
             </ul>
         </div>
     </div>
@@ -180,7 +179,7 @@
         </div>
     </div>
     <div class="data-table table-responsive  ">
-        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+        <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
             <thead class="text-center">
                 <tr>
                     <th nowrap="nowrap" class="px-5">Staff No</th>

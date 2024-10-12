@@ -219,7 +219,7 @@
                         </div>
                         <div class="data-table table-responsive align-middle">
                             <table id="rosterTable"
-                                class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                class="table tableStandard table-bordered border-dark mt-2 align-middle">
                                 <thead class="">
                                 <tr>
                                     <th class="px-5" nowrap="nowrap">Flight Number</th>
@@ -417,7 +417,7 @@
                         </div>
                         <div class="data-table table-responsive align-middle">
                             <table id="officeDutiesTable"
-                                   class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                   class="table tableStandard table-bordered border-dark mt-2 align-middle">
                                 <thead class="">
                                 <tr>
                                     <th class="px-5">No</th>
@@ -537,7 +537,7 @@
                         </div>
                         <div class="data-table table-responsive align-middle">
                             <table id="totalDutiesTable"
-                                class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                class="table tableStandard table-bordered border-dark mt-2 align-middle">
                                 <thead class="">
                                 <tr>
                                     <th colspan="">Total Office Duties</th>

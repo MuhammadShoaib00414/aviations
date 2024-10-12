@@ -115,7 +115,7 @@
                             </div>
 
                             <div class="data-table table-responsive mt-3">
-                                <table class="table table-bordered table-hover border-dark mt-0 align-middle"
+                                <table class="table table-bordered border-dark mt-0 align-middle"
                                     id="example">
                                     <thead class="text-center">
                                         <tr>

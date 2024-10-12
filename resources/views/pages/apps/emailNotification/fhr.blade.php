@@ -14,12 +14,12 @@
         </div>
     </div>
      <div class="add-search row align-items-center mt-md-1">
-        <div class="add-button px-1 col-11 ms-2 mb-2 col-lg-2 text-center text-md-start">
-            <div class="col-sm-3">
-                <button type="submit" class="submitButton" data-bs-toggle="modal"
-                data-bs-target="#createFhr">Create
-                </button>
-            </div>
+        <div class="add-button  col-11  col-lg-3  text-md-start mt-2">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
+            data-bs-target="#createFhr" fdprocessedid="3g0xk">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                Add New FHR
+            </button>
         </div>
     </div>
     <div class="row mt-2">

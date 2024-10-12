@@ -1477,7 +1477,7 @@
                         {{-- MVT --}}
                         <div class="row mt-3">
                             <div class="col">
-                                <div class="upperHead">
+                                <div class="upperHead d-flex">
                                     <div class="square1 mt-1"></div> &nbsp;- Departure
                                 </div>
                                 <div id="departure-msg">
@@ -1502,7 +1502,7 @@
                                 </div>
                             </div>
                             <div class="col">
-                                <div class="upperHead">
+                                <div class="upperHead d-flex">
                                     <div class="square2 mt-1"></div>&nbsp; - Arrival
                                 </div>
                                 <div id="arrival-msg">

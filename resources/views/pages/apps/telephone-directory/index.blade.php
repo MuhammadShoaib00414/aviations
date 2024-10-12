@@ -167,7 +167,7 @@
                             </td>
                             <td class="text-start">
                                 sustainability@airbaltic.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -193,7 +193,7 @@
                             </td>
                             <td class="text-start">
                                 finnair@123.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -219,7 +219,7 @@
                             </td>
                             <td class="text-start">
                                 Vacaciones.iberia@ba.com</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -245,7 +245,7 @@
                             </td>
                             <td class="text-start">
                                 sustainability@airbaltic.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -271,7 +271,7 @@
                             </td>
                             <td class="text-start">
                                 finnair@123.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -297,7 +297,7 @@
                             </td>
                             <td class="text-start">
                                 Vacaciones.iberia@ba.com</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -323,7 +323,7 @@
                             </td>
                             <td class="text-start">
                                 sustainability@airbaltic.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -349,7 +349,7 @@
                             </td>
                             <td class="text-start">
                                 finnair@123.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -375,7 +375,7 @@
                             </td>
                             <td class="text-start">
                                 Vacaciones.iberia@ba.com</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -401,7 +401,7 @@
                             </td>
                             <td class="text-start">
                                 sustainability@airbaltic.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -427,7 +427,7 @@
                             </td>
                             <td class="text-start">
                                 finnair@123.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -453,7 +453,7 @@
                             </td>
                             <td class="text-start">
                                 Vacaciones.iberia@ba.com</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -479,7 +479,7 @@
                             </td>
                             <td class="text-start">
                                 sustainability@airbaltic.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -505,7 +505,7 @@
                             </td>
                             <td class="text-start">
                                 finnair@123.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -531,7 +531,7 @@
                             </td>
                             <td class="text-start">
                                 Vacaciones.iberia@ba.com</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -557,7 +557,7 @@
                             </td>
                             <td class="text-start">
                                 sustainability@airbaltic.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -583,7 +583,7 @@
                             </td>
                             <td class="text-start">
                                 finnair@123.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -609,7 +609,7 @@
                             </td>
                             <td class="text-start">
                                 Vacaciones.iberia@ba.com</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -635,7 +635,7 @@
                             </td>
                             <td class="text-start">
                                 sustainability@airbaltic.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -661,7 +661,7 @@
                             </td>
                             <td class="text-start">
                                 finnair@123.com </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -687,7 +687,7 @@
                             </td>
                             <td class="text-start">
                                 Vacaciones.iberia@ba.com</td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -819,7 +819,7 @@
                             <td>
 
                             </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -845,7 +845,7 @@
                             <td class="text-start">
                                 customerservice@dus.com
                             </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -870,7 +870,7 @@
                             <td class="text-start">
                                 info@fraport.de.
                             </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -895,7 +895,7 @@
                             <td class="text-start">
                                 info@ham.airport.de
                             </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -920,7 +920,7 @@
                             <td class="text-start">
                                 info@munich-airport.de
                             </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>
@@ -945,7 +945,7 @@
                             <td class="text-start">
                                 info@stuttgart-airport.com
                             </td>
-                            <td>
+                            <td class="text-center">
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
                                     <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                         data-bs-target="#editNewLicense" fdprocessedid="tkznim">Edit</button>

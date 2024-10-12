@@ -33,9 +33,8 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Staff Turnover</a></li>
+                <li><a href="#">HR</a></li>
+                <li><a href="#" class="secondStep">Staff Turnover</a></li>
             </ul>
         </div>
     </div>

@@ -35,8 +35,8 @@
     <h2 class="mt-3">
         Permissions
     </h2>
-    <div class="row mt-2">
-        <div class="col searchCol ms-7">
+    <div class="row mt-2 pe-0">
+        <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
@@ -46,7 +46,7 @@
                     class="input rounded py-2 w-250px ps-15" placeholder="Search">
             </div>
         </div>
-        <div class="col-sm-5 mt-1 pe-lg-8">
+        <div class="col-sm-5 mt-1 pe-0">
             <div class="d-flex justify-content-end exportBtns pe-4">
                 <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
@@ -4889,7 +4889,7 @@
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     Create </label>
-                            
+
                             </div>
                             <div class="w-100px d-flex">
                            </div>
@@ -4962,7 +4962,7 @@
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     Create </label>
-                            
+
                             </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">
@@ -5047,7 +5047,7 @@
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     Create </label>
-                            
+
                             </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">

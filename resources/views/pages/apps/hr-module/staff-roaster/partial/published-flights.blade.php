@@ -2,7 +2,7 @@
     use Carbon\Carbon;
     use Carbon\CarbonInterval;
 @endphp
-<table class="table tableStandard table-bordered table-hover border-dark mt-2 align-top">
+<table class="table tableStandard table-bordered border-dark mt-2 align-top">
     <thead class="">
         <tr>
             <th class="px-5 w-40px">No</th>
@@ -129,7 +129,7 @@
                 </td>
                 <td class="px-0" style="padding: 3px 0px!important;">
                     <div class="data-table table-responsive align-top">
-                        <table class="table tableStandard table-bordered table-hover border-dark align-top mb-0">
+                        <table class="table tableStandard table-bordered border-dark align-top mb-0">
                             <thead>
                                 <tr>
                                     <th rowspan="2" class="align-middle text-nowrap px-5 ">No</th>

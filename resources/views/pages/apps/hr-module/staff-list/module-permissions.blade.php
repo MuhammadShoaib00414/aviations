@@ -152,7 +152,7 @@
                     <div class="col-xl-12">
 
                         <div class="data-table table-responsive align-middle">
-                            <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                            <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                                 <thead class="">
                                     <tr>
                                         <th colspan="2">Preferences</th>
@@ -207,7 +207,7 @@
                                 <button type="button" class="blueBtn ">Save</button>
                                 <button type="button" class="deleteBtn ">Cancel</button>
                             </div>
-                            <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                            <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
                                 <thead class="">
                                     <tr>
                                         <th colspan="5">Admin</th>

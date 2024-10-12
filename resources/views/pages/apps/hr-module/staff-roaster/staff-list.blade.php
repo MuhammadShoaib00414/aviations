@@ -339,7 +339,7 @@
                         aria-labelledby="flightsTab-tab">
                         <div class="data-table table-responsive align-middle">
                             <table
-                                class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                class="table tableStandard table-bordered border-dark mt-2 align-middle">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5">No</th>

@@ -263,7 +263,7 @@ input.dataTable-input {
                 </div>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                         <tr>
                             <th class="px-5">No</th>
@@ -610,7 +610,7 @@ input.dataTable-input {
                 </div>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                         <tr>
                             <th class="px-5">No</th>
@@ -958,7 +958,7 @@ input.dataTable-input {
                 </div>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                         <tr>
                             <th class="px-5">No</th>
@@ -1195,7 +1195,7 @@ input.dataTable-input {
                 </div>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                         <tr>
                             <th class="px-5">No</th>
