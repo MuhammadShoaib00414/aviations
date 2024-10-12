@@ -117,8 +117,8 @@
     <table class="table mt-4 align-middle tableStandard" id="kt_table_all_airports">
         <thead>
             <tr>
-                <th class="text-nowrap px-5 w-12">Sel</th>
-                <th class="text-nowrap px-5 w-12">No</th>
+                <th class="text-nowrap px-5 w-1">Sel</th>
+                <th class="text-nowrap px-5 w-1">No</th>
                 <th class="text-nowrap px-5">Name</th>
                 <th class="text-nowrap px-5">IATA</th>
                 <th class="text-nowrap px-5">ICAO</th>
