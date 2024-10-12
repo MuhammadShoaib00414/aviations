@@ -1554,89 +1554,172 @@ class StaffController extends Controller
     }
 
     // Office Duties Report
+
+//    public function staffOfficeDuties(Request $request)
+//    {
+//        $user_id = Auth::user();
+//        $employee = Employee::where('user_id', $user_id->id)->first();
+//
+//        // Convert the date range into 'Y-m-d' format for comparison
+//        $from_date = date('Y-m-d', strtotime($request->from_date));
+//        $to_date = date('Y-m-d', strtotime($request->to_date));
+//
+//        // Fetch roster duties based on the date range
+//        $rosterDuties = RosterServiceClient::where('employee_id', $employee->id)
+//            ->with(['rosterService.flight', 'rosterService.slaService'])
+//            ->whereHas('roster', function ($query) {
+//                $query->where('status', '1');
+//            })
+//            ->whereBetween('date', [$from_date, $to_date])
+//            ->get();
+//
+//        // Prepare the data for the DataTable
+//        $data = [];
+//
+//        // Create an array of all dates between the given range
+//        $dateRange = [];
+//        $start = new \DateTime($from_date);
+//        $end = new \DateTime($to_date);
+//
+//        // Generate the date range array
+//        while ($start <= $end) {
+//            $dateRange[] = $start->format('Y-m-d'); // Use Y-m-d format for matching
+//            $start->modify('+1 day');
+//        }
+//
+//        // Populate the data for each date in the range
+//        foreach ($dateRange as $date) {
+//            // Find matching duties for the current date
+//            $matchingDuties = $rosterDuties->filter(function ($duty) use ($date) {
+//                return $duty->date === $date; // Ensure date comparison matches the format
+//            });
+//
+//            // If matching duties exist, loop through all duties for the current date
+//            if ($matchingDuties->isNotEmpty()) {
+//                foreach ($matchingDuties as $duty) {
+//                    $data[] = [
+//                        'date' => $date,
+//                        'detail' => 'Office Duty',
+//                        'airline' => 'airline',  // Adjust if you have actual airline data
+//                        'service' => 'airline',  // Adjust if you have actual service data
+//                        'pln_start_datetime' => $duty->time_in,
+//                        'act_start_datetime' => $duty->actual_time_in,
+//                        'pln_release_datetime' => $duty->time_out,
+//                        'act_release_datetime' => $duty->actual_time_out,
+//                        'break_from' => 'start',  // Adjust as needed
+//                        'break_to' => 'start',    // Adjust as needed
+//                        'rmks' => 'done',         // Adjust as needed
+//                    ];
+//                }
+//            } else {
+//                // If no duties exist for this date, return empty data
+//                $data[] = [
+//                    'date' => $date,
+//                    'detail' => null,
+//                    'airline' => null,
+//                    'service' => null,
+//                    'pln_start_datetime' => null,
+//                    'act_start_datetime' => null,
+//                    'pln_release_datetime' => null,
+//                    'act_release_datetime' => null,
+//                    'break_from' => null,
+//                    'break_to' => null,
+//                    'rmks' => null,
+//                ];
+//            }
+//        }
+//
+//
+//
+//        return response()->json($data);
+//    }
+
     public function staffOfficeDuties(Request $request)
     {
-
-
         $user_id = Auth::user();
-
         $employee = Employee::where('user_id', $user_id->id)->first();
 
+        // Convert the date range into 'Y-m-d' format for comparison
+        $from_date = date('Y-m-d', strtotime($request->from_date));
+        $to_date = date('Y-m-d', strtotime($request->to_date));
 
-        $rosterType = '2'; // Example roster type for office duties
-
-        $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
+        // Fetch roster duties based on the date range
+        $rosterDuties = RosterServiceClient::where('employee_id', $employee->id)
             ->with(['rosterService.flight', 'rosterService.slaService'])
-            ->where('is_active', '1')
-            ->whereHas('roster', function ($query) use ($rosterType) {
-                $query->where('type', '=', $rosterType);
-                $query->where('status', '=', '1');
-            })->get();
+            ->whereHas('roster', function ($query) {
+                $query->where('status', '1');
+            })
+            ->whereBetween('date', [$from_date, $to_date])
+            ->get();
 
+        // Prepare the data for the DataTable
+        $data = [];
 
+        // Create an array of all dates between the given range
+        $dateRange = [];
+        $start = new \DateTime($from_date);
+        $end = new \DateTime($to_date);
 
-        // Format the data for DataTables
-        $data = $rosterEmployees->map(function ($duty, $key) {
-            // Show Duty
-            $condition = Condition::where('id',$duty->condition_id)->first();
-            $condition_name = $condition->name ?? '-';
+        // Generate the date range array
+        while ($start <= $end) {
+            $dateRange[] = $start->format('Y-m-d'); // Use Y-m-d format for matching
+            $start->modify('+1 day');
+        }
 
-            // Show Airline
-             $flight_id = $duty->rosterService->flight_id;
+        // Populate the data for each date in the range
+        foreach ($dateRange as $date) {
+            // Find matching duties for the current date
+            $matchingDuties = $rosterDuties->filter(function ($duty) use ($date) {
+                return $duty->date === $date; // Ensure date comparison matches the format
+            });
 
-             // Show Service
-             $sla_id =  $duty->sla_id;
-             $service= Service::where('id', $sla_id)->first();
-             $service_name = $service->abbr ?? '-';
+            // If matching duties exist, add each duty as a separate row
+            if ($matchingDuties->isNotEmpty()) {
+                foreach ($matchingDuties as $duty) {
+                    $data[] = [
+                        'date' => $date,
+                        'detail' => 'Office Duty',
+                        'airline' => 'airline',  // Adjust if you have actual airline data
+                        'service' => 'airline',  // Adjust if you have actual service data
+                        'pln_start_datetime' => $duty->time_in,
+                        'act_start_datetime' => $duty->actual_time_in,
+                        'pln_release_datetime' => $duty->time_out,
+                        'act_release_datetime' => $duty->actual_time_out,
+                        'break_from' => 'start',  // Adjust as needed
+                        'break_to' => 'start',    // Adjust as needed
+                        'rmks' => 'done',         // Adjust as needed
+                    ];
+                }
+            } else {
+                // If no duties exist for this date, return an empty row
+                $data[] = [
+                    'date' => $date,
+                    'detail' => null,
+                    'airline' => null,
+                    'service' => null,
+                    'pln_start_datetime' => null,
+                    'act_start_datetime' => null,
+                    'pln_release_datetime' => null,
+                    'act_release_datetime' => null,
+                    'break_from' => null,
+                    'break_to' => null,
+                    'rmks' => null,
+                ];
+            }
+        }
 
-            // Show Shift
-            $shift = Shift::where('id',$duty->shift_id)->first();
-            $shift_name = $shift->shift_name ?? '-';
-
-            // Planned Start Time and Planned End Time
-            $plannedStart =  Carbon::parse($duty->time_in)->format('d-M-y H:i');
-            $plannedEnd = Carbon::parse($duty->time_out)->format('d-M-y H:i');
-
-            // Planned Duration
-            $plannedDuration = Carbon::parse($duty->time_in)->diffInHours($duty->time_out);
-
-
-            // Actual Start time and Actual End Time
-            $actualStart =  $duty->actual_time_in ? Carbon::parse($duty->actual_time_in)->format('d-M-y H:i') : '-';
-            $actualEnd = $duty->actual_time_out ? Carbon::parse($duty->actual_time_out)->format('d-M-y H:i') : '-';
-
-            // Actual Duration
-            $actualDuration = $duty->actual_time_in ? Carbon::parse($duty->actual_time_in)->diffInHours($duty->actual_time_out) : '-';
-
-
-
-
-            return [
-                'no' => $key + 1,
-                'duty' => $condition_name,
-                'airline' => '-',
-                'service' => $service_name,
-                'shift' => $shift_name,
-                'pln_start_time' => $plannedStart,
-                'act_start_time' => $actualStart,
-                'pln_release_time' =>$plannedEnd,
-                'act_release_time' => $actualEnd,
-                'pln_duration' => $plannedDuration, // Add calculation for this field if needed
-                'act_duration' => $actualDuration,  // Add calculation for this field if needed
-                'remarks' => $duty->remark ?? '-',
-                'signature' => $duty->signature ?? '-',
-                'date' => $duty->date
-            ];
-        });
-
-        return response()->json([
-            'data' => $data
-        ]);
+        return response()->json($data);
     }
+
+
+
+
+
 
     // Total Roster Hours Report
     public function getTotalRosterHours(Request $request)
     {
+        dd($request->all());
         // Get the current authenticated user and their employee record
         $user_id = Auth::user();
         $employee = Employee::where('user_id', $user_id->id)->first();
@@ -1650,6 +1733,8 @@ class StaffController extends Controller
                 $query->where('type', '=', $rostype);
                 $query->where('status', '=', '1');
             })->get();
+
+        dd($rosterDuty);
 
 
 

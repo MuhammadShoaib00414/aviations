@@ -198,7 +198,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
 
         // Office Duties in Staff Profile
-        Route::get('/get-profile-office-duties', [StaffController::class, 'staffOfficeDuties']);
+        Route::get('/get-profile-roster-duties', [StaffController::class, 'staffOfficeDuties']);
 
         // Get Total Roster Hours
         Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
