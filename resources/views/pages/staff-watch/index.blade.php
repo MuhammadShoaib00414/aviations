@@ -85,7 +85,7 @@
                     </button>
                 </div>
 
-                <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody">
+                <div class="modal-body py-4 addNewStaffFormBody" id="addNewStaffFormBody" style="width: 100%">
 
                 </div>
 
@@ -161,36 +161,67 @@
                 selector: '.context-menu-one',
                 callback: function(key, opt, e) {
                     if(key === "new"){
-                        let flight_id    = extractFlightID(opt.$trigger[0].id)
-                        let date         = $('.dateFilter').val()
-                        let airport_id   = $('#airport').find(":selected").val()
-                        let airport_name = $('#airport').find(":selected").text();
-                        console.log(airport)
-                        $.ajax({
-                            url: "{{url('api/staff-watch/add-new-form-popup')}}",
-                            method: 'GET',
-                            data: {
-                                'flight_id'    : flight_id,
-                                'airport_id'   : airport_id,
-                                'airport_name' : airport_name
-                            },
-                            success: function(data) {
-                                $("#addNewStaffFormBody").html(data);
-                                $("#addNewStaffModalMain").modal('show');
-                                $('select[data-control="select2"]').each(function() {
-                                    $(this).select2({
-                                        dropdownParent: $('.addNewStaffModalMain'),
-                                        closeOnSelect: $(this).data('close-on-select') === true,
-                                        placeholder: $(this).data('placeholder'),
-                                        allowClear: $(this).data('allow-clear') === true
+                        let idString = $(this).attr('id');  // Get the id of the clicked element
+                        let parts = idString.split('-');
+                        let prefix = parts[0];
+                        if(prefix=='flight'){
+                            let flight_id    = extractFlightID(opt.$trigger[0].id)
+                            let date         = $('.dateFilter').val()
+                            let airport_id   = $('#airport').find(":selected").val()
+                            let airport_name = $('#airport').find(":selected").text();
+                            $.ajax({
+                                url: "{{url('api/staff-watch/add-new-form-popup')}}",
+                                method: 'GET',
+                                data: {
+                                    'flight_id'    : flight_id,
+                                    'airport_id'   : airport_id,
+                                    'airport_name' : airport_name
+                                },
+                                success: function(data) {
+                                    $("#addNewStaffFormBody").html(data);
+                                    $("#addNewStaffModalMain").modal('show');
+                                    $('select[data-control="select2"]').each(function() {
+                                        $(this).select2({
+                                            dropdownParent: $('.addNewStaffModalMain'),
+                                            closeOnSelect: $(this).data('close-on-select') === true,
+                                            placeholder: $(this).data('placeholder'),
+                                            allowClear: $(this).data('allow-clear') === true
+                                        });
                                     });
-                                });
-                            },
-                            error: function(xhr, status, error) {
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                            }
-                        });
+                                },
+                                error: function(xhr, status, error) {
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+                        if(prefix=='employee'){
+                            let name          = $(this).attr('data-name');
+                            let date          = $('.dateFilter').val()
+                            let airport_id    = $('#airport').find(":selected").val()
+                            let airport_name  = $('#airport').find(":selected").text();
+                            let employee_name = name;
+                            let employee_id   = parts[1];
+                            $.ajax({
+                                url: "{{url('api/staff-watch/add-new-employe-form-popup')}}",
+                                method: 'GET',
+                                data: {
+                                    'employee_id'    : employee_id,
+                                    'employee_name'  : employee_name,
+                                    'date'           : date,
+                                    'airport_id'     : airport_id,
+                                    'airport_name'   : airport_name
+                                },
+                                success: function(data) {
+                                    $("#addNewStaffFormBody").html(data);
+                                    $("#addNewStaffModalMain").modal('show');
+                                },
+                                error: function(xhr, status, error) {
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
                     }
                 },
                 items: {
