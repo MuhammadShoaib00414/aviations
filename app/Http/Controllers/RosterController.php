@@ -883,14 +883,14 @@ class RosterController extends Controller
                 ]);
             }
             foreach ($services as $key => $service) {
-                $employee_id = $service['employee_id'];
+                $employee_ids = $service['employee_id'];
                 $service_id = $service['service_id'];
                 $departure_service = $service['departure_service'];
                 $arrival_service   = $service['arrival_service'];
                 $dep_report_time   = $service['dep_report_time'];
                 $dep_release_time  = $service['dep_release_time'];
-                if($employee_id ){
-
+                if($employee_ids ){
+                foreach ($employee_ids as $employee_id) {
                     $rosterService = RosterService::create([
                         'roster_id' => $roster->id,
                         'flight_id' => $flight_id,
@@ -927,6 +927,7 @@ class RosterController extends Controller
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]);
+                }
                 }
             }
             DB::commit();
