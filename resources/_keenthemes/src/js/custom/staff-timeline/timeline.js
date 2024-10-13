@@ -441,14 +441,14 @@ function drawVisualization() {
 
             var airportIDs      = $(document).find("#airport").val(),
                 airlineIDs      = $(document).find("#airline").val();
-
+            return
             var request, loading = $("#loading-fleetwatch-data"),
                 requestData = {
                     type: "GET",
                     dataType: "JSON",
                     url: baseUrl + "/api/staff-watch/ajax-get-range",
                     data: {
-                        airport_id: airportIDs,
+                        airport: airportIDs,
                         airline_id: $("#airline").val(), //airlineIDs,
                         start_date: moment(dates.start).format("YYYY-MM-DD HH:mm:ss"),
                         end_date: moment(dates.end).format("YYYY-MM-DD HH:mm:ss"),
