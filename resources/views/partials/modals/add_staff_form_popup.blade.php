@@ -20,7 +20,7 @@
             <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $flight->abbr }} - {{($flight->arr_staff_req ??'')}} {{($flight->dep_staff_req ??'')}} </div>
             <div class="input-group ms-3 align-items-style"> 
                 
-                <select class="mt-3 form-select fs-8 h-25px input rounded employee_id" data-dep_release_time="{{ $flight->dep_release_time}}" data-dep_report_time="{{ $flight->dep_report_time}}" data-departure_service="{{$flight->departure_service}}" data-arrival_service="{{ $flight->arrival_service }}" data-service_id="{{ $flight->service_id }}" name="employee_id[]" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" multiple>
+                <select class="mt-3 form-select fs-8 h-25px input rounded employee_id" data-dep_release_time="{{ $flight->dep_release_time}}" data-dep_report_time="{{ $flight->dep_report_time}}" data-departure_service="{{$flight->departure_service}}" data-arrival_service="{{ $flight->arrival_service }}" data-service_id="{{ $flight->service_id }}" data-arr_report_time="{{ $flight->arr_report_time }}" data-arr_release_time="{{ $flight->arr_release_time }}" data-arr_report_type="{{ $flight->arr_report_type }}" data-arr_release_type="{{ $flight->arr_release_type }}" data-dep_report_type="{{ $flight->dep_report_type }}" data-dep_release_type="{{ $flight->dep_release_type }}" name="employee_id[]" data-control="select2" data-close-on-select="true" data-placeholder="Select" data-allow-clear="true" multiple>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
                     @foreach ($employees as $employee)
                         <option value="{{ $employee->id }}">{{ $employee->name }}</option>
                     @endforeach
@@ -53,6 +53,12 @@
                         arrival_service: $(this).data('arrival_service'),
                         dep_release_time: $(this).data('dep_release_time'),
                         dep_report_time: $(this).data('dep_report_time'),
+                        arr_report_time: $(this).data('arr_report_time'),
+                        arr_release_time: $(this).data('arr_release_time'),
+                        arr_report_type: $(this).data('arr_report_type'),
+                        arr_release_type: $(this).data('arr_release_type'),
+                        dep_report_type: $(this).data('dep_report_type'),
+                        dep_release_type: $(this).data('dep_release_type'),
                         employee_id:employeeId
                     };
                 }).get();
