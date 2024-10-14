@@ -75,7 +75,9 @@ class User extends Authenticatable
         'email_verified_at',
         'max_hours',
         'min_hours',
-        'airport_id'
+        'airport_id',
+        'two_factor_code',
+        'two_factor_expires_at'
     ];
 
     /**
@@ -148,4 +150,7 @@ class User extends Authenticatable
 
         return date($settings['site_date_format'], strtotime($date));
     }
+
+   
+
 }
