@@ -566,6 +566,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
         Route::post('/assign-employee', [RosterController::class, 'assignEmployee'])->name('assignEmployee');
+        Route::post('/assign-service-employee', [RosterController::class, 'assignServiceEmployee'])->name('assignServiceEmployee');
 
 
         Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');
