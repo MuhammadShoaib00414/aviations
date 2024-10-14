@@ -60,7 +60,7 @@
             <div class="col-lg-4 col-sm-12">
                 @if ($availability->time_index == 0)
                     <div class="d-flex align-items-center">
-                        <button class="button bg-transparent border-0 ms-1 add-time-range" type="submit">
+                        <button class="button bg-transparent border-0 ms-1 add-time-range" >
                             <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;"
                                 viewBox="0 0 24 24" class="icon">
                                 <path
@@ -73,7 +73,7 @@
                     </div>
                 @else
                     <div class="d-flex align-items-center">
-                        <button class="button bg-transparent border-0 ms-1 remove-time-range" type="submit">
+                        <button class="button bg-transparent border-0 ms-1 remove-time-range" >
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -86,7 +86,7 @@
         @if ($loop->last || $availability->days !== $employeenotavailability[$loop->index + 1]->days)
 </div>
 </div>
-@endif
+@endif 
 @endforeach
 
 <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
