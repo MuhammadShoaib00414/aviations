@@ -740,7 +740,9 @@ class RosterController extends Controller
                                 ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
                                 ->first();
 
+
                             if ($service) {
+
                                 // Determine if the flight type is arrival or departure
                                 if ($checkFlight->flight_type == 'arrivalflight' && $service->arrival_service == 1) {
                                     $baseTime = \Carbon\Carbon::parse($flight->sta);

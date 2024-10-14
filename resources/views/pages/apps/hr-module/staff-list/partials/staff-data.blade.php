@@ -38,8 +38,9 @@
                                class="text-white rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
                                 <img id="blah" width="35"
                                      src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/' . $employee->user->avatar) : $profile . 'avatar.png' }}" />
-                        </span>
+
                     </a>
+                    </span>
                 </td>
                 <td class="text-start text-nowrap">
                     <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
@@ -233,3 +234,22 @@
     });
 
 </script>
+
+@push('scripts')
+<script>
+    $(document).ready(function() {
+        $('#employeeTable').DataTable({
+            processing: true,
+            searching: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            fixedHeader: true,
+            scrollX: true,   // Enable horizontal scrolling
+            fixedColumns: {
+                leftColumns: 4,
+            },
+        });
+    });
+</script>
+@endpush

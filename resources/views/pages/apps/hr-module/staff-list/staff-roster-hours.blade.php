@@ -218,22 +218,19 @@
                                            class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
                                         <thead class="">
                                         <tr>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Date</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Detail</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Airline</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Service</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">PLN - Star Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">ACT - Star Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">PLN - Release Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">ACT - Release Date Time</th>
-                                            <th class="px-5 align-middle" scope="col" colspan="2">Break Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">RMKS</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap" >Date</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap" >Detail</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap" >Airline</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap">Service</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap" >PLN - Star Date Time</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap" >ACT - Star Date Time</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap" >PLN - Release Date Time</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap" >ACT - Release Date Time</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap" >Break Time</th>
+                                            <th class="px-5 align-middle" nowrap="nowrap" >RMKS</th>
 
                                         </tr>
-                                        <tr>
-                                            <th class="px-5 align-middle">From</th>
-                                            <th class="px-5 align-middle"> To</th>
-                                        </tr>
+
                                         </thead>
                                         <tbody>
 
@@ -553,8 +550,7 @@
                         { data: 'act_start_datetime', class: 'text-center' },
                         { data: 'pln_release_datetime', class: 'text-center' },
                         { data: 'act_release_datetime', class: 'text-center' },
-                        { data: 'break_from', class: 'text-center' },
-                        { data: 'break_to', class: 'text-center' },
+                        { data: 'break_time', class: 'text-center' },
                         { data: 'rmks', class: 'text-center' }
                     ]
                 });

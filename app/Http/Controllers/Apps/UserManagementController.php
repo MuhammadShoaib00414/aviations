@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Apps;
 
 use App\DataTables\UsersDataTable;
 use App\Http\Controllers\Controller;
+use App\Models\HRM\Employee;
 use App\Models\User;
 use Illuminate\Http\Request;
 
@@ -15,6 +16,11 @@ class UserManagementController extends Controller
     public function index(UsersDataTable $dataTable)
     {
         return $dataTable->render('pages.apps.user-management.users.list');
+    }
+
+    public function userAdminList(){
+        $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user'])->get();
+        return view('pages.apps.user-management.users.list', compact('employees'));
     }
 
     /**
