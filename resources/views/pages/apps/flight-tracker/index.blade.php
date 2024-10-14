@@ -162,7 +162,7 @@
             <div class="card-footer p-3">
                 <div class="row justify-content-end pe-lg-3">
                     <div class="col-lg-1 col-md-6 mt-1 px-1">
-                        <button type="button" class="resetSearchForm submitButton mx-0 submitButton-red">
+                        <button type="button" class="resetSearchForm submitButton mx-0 submitButton-orange">
                             Reset
                         </button>
                     </div>
@@ -177,7 +177,7 @@
     </div>
 
     <div class="card my-2">
-        <div class="card-body py-3 px-5"> 
+        <div class="card-body py-3 px-5">
             <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
                 <li class="nav-item-inner px-0" role="presentation">
                     <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active " data-bs-toggle="tab" href="#flights" aria-selected="true" role="tab" tabindex="-1"> Flights</button>
@@ -906,7 +906,7 @@
 
                         if (typeof data.success !== "undefined") {
                             var flightTables = data.flightTables;
-                            
+
                             var table_1 = $('#departure_all').DataTable();
                             table_1.destroy();
                             var table_1 = $('#departure_all').DataTable({
@@ -915,7 +915,7 @@
                                 lengthChange: true,
                                 fixedHeader: true,
                                 scrollX: true,
-                                // dom: 'lfrtip',                                
+                                // dom: 'lfrtip',
                                 dom: 't<"bottom"ilp>',
                                 buttons: [
                                     'copy', 'csv', 'excel', 'pdf', 'print'
@@ -942,7 +942,7 @@
                                 lengthChange: true,
                                 fixedHeader: true,
                                 scrollX: true,
-                                // dom: 'lfrtip',                                
+                                // dom: 'lfrtip',
                                 dom: 't<"bottom"ilp>',
                                 buttons: [
                                     'copy', 'csv', 'excel', 'pdf', 'print'
@@ -969,7 +969,7 @@
                                 lengthChange: true,
                                 fixedHeader: true,
                                 scrollX: true,
-                                // dom: 'lfrtip',                                
+                                // dom: 'lfrtip',
                                 dom: 't<"bottom"ilp>',
                                 buttons: [
                                     'copy', 'csv', 'excel', 'pdf', 'print'
@@ -1015,7 +1015,7 @@
                         if ($.fn.DataTable.isDataTable('#flightMessages')) {
                             $('#flightMessages').DataTable().destroy();
                         }
-                        
+
                         var table = $('#flightMessages').DataTable({
                             columnDefs: [{
                                 "defaultContent": "-",
@@ -1026,7 +1026,7 @@
                             lengthChange: true,
                             fixedHeader: true,
                             scrollX: true,
-                            // dom: 'lfrtip',                                
+                            // dom: 'lfrtip',
                             dom: 't<"bottom"ilp>',
                             buttons: [
                                 'copy', 'csv', 'excel', 'pdf', 'print'

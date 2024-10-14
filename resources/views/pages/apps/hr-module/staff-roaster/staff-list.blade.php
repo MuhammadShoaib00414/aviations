@@ -5,22 +5,6 @@
         .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
             transform: translateY(0%) scale(0.8);
         }
-        div.ms-options-wrap {
-            width: 155px!important;
-        }
-    </style>
-
-    <style>
-            .input:focus~label,
-            input:valid~label,
-            select:valid~label,
-            textarea:valid~label {
-                transform: translateY(0%) scale(0.8);
-            }
-
-            div.ms-options-wrap {
-                width: 155px !important;
-            }
 
             .input:focus~label,
             input:valid~label,
@@ -28,17 +12,15 @@
             textarea:valid~label {
                 transform: translateY(0%) scale(0.8);
             }
-
-            div.ms-options-wrap {
-                width: 155px !important;
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
             }
-        </style>
-    <style>
         .deleteBtn.w-25px.h-25px.d-flex.align-items-center.justify-content-center.rounded.me-2 {
             cursor: pointer;
         }
-    </style>
-    <style>
     hr {
         margin-top: 18px !important;
     }

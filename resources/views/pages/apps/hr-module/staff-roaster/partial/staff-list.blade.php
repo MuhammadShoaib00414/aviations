@@ -58,7 +58,7 @@
         <td style="padding: 3px 8px!important;">{{ $loop->iteration }}</td>
         <td style="padding: 3px 8px!important;" class="w-100 ps-0">
             <div class="row">
-                <div class="col-2">
+                <div class="col-lg-2 col-sm-12">
                     <div class="BlueBg text-light mb-1 rounded w-55px">
                         @php
                             $roster = $employeeRosters->first()->roster;
@@ -80,9 +80,9 @@
                     @endif
                 </div>
 
-                <div class="col-10">
+                <div class="col-lg-10 col-sm-12">
                     <div class="row">
-                        <div class="col-4 ps-2">
+                        <div class="col-lg-4 col-sm-12 ps-2">
                             <div class="w-125px fs-5 text-start text-wrap">
                                 <p class="mb-0">{{ $employee?->first_name }} - {{ $employee?->last_name }}</p>
                                 Max Weekly:
@@ -91,7 +91,7 @@
                                 <span class="text-warning fw-bold">3</span>
                             </div>
                         </div>
-                        <div class="col-8">
+                        <div class="col-lg-8 col-sm-12">
                             <div class="d-flex flex-column align-items-center w-100">
                                 <div class="d-flex">
                                     <div class="w-125px h-40px fs-5">

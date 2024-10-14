@@ -604,6 +604,10 @@ textarea:valid ~ label {
     background-color: rgb(240, 160, 11) !important;
     border: 2px solid rgb(240, 160, 11) !important;
 }
+.submitButton-orange {
+    background-color: #ff6c00 !important;
+    border: 2px solid #ff6c00 !important;
+}
 ::-webkit-scrollbar {
     width: 6px;
 }

@@ -131,7 +131,8 @@
                     },
                     {
                         data: 'icao',
-                        orderable: true
+                        orderable: true,
+                        class: 'h-35px'
                     },
                     {
                         data: 'iata',

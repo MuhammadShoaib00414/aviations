@@ -7,11 +7,6 @@
             textarea:valid~label {
                 transform: translateY(0%) scale(0.8);
             }
-
-            div.ms-options-wrap {
-                width: 155px !important;
-            }
-
             .tableStandard td,
             #tabgeneral td,
             .airlineDetailsTable td {
