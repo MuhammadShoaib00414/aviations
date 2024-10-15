@@ -2412,11 +2412,13 @@ class FlightWatchController extends Controller
         $departure_flights_all  = [];
         $arrival_flights_all    = [];
         $flights_all            = [];
-        $flightSchedules        = FlightSequences::with('departureAirport', 'arrivalAirport', 'airline', 'aircraft', 'aircraft.aircraftType:id,icao')
+        
+        $flightSchedules        = FlightSequences::with('flight','departureAirport', 'arrivalAirport', 'airline', 'aircraft', 'aircraft.aircraftType:id,icao')
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_arrival_time', '>=', $startDate)
                     ->where('scheduled_departure_time', '<=', $endDate);
             });
+
         if ($airport_id) {
             $flightSchedules    = $flightSchedules->where(function ($query) use ($airport_id) {
                 $query->whereIn('departure_airport_id', $airport_id)
@@ -2445,7 +2447,6 @@ class FlightWatchController extends Controller
                 return null;
             });
         //Filters for listing flights end
-
         //Arrival Begin
             $arrival_flights = $flightSchedules;
 
@@ -3688,13 +3689,13 @@ class FlightWatchController extends Controller
                 $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
                 $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
 
-                if (!$departureTime->between($startDate, $endDate)) {
-                    continue;
-                }
+                // if (!$departureTime->between($startDate, $endDate)) {
+                //     continue;
+                // }
 
-                if (!$arrivalTime->between($startDate, $endDate)) {
-                    continue;
-                }
+                // if (!$arrivalTime->between($startDate, $endDate)) {
+                //     continue;
+                // }
 
 
                 $departureAirport       = $schedule->departureAirport?->iata_code;
@@ -4379,7 +4380,7 @@ class FlightWatchController extends Controller
         $flight_id          = $request->get('flightId');
         $flightSchedules    = Flight::with(
             'sector_ldm',
-            'airline:id,name,iata,icao,callsign,flag_mvt_ldm',
+            'airline:id,name,iata,icao,callsign,flag_mvt_ldm,picture',
             'departureAirport:id,country_id,name,city,icao_code,iata_code',
             'arrivalAirport:id,country_id,name,city,icao_code,iata_code',
             'aircraft:id,name,aircraft_type_id',
@@ -4465,6 +4466,7 @@ class FlightWatchController extends Controller
             ]);
 
         $flight_details     = FlightWatchModalResource::make($flightSchedules)->toArray($request);
+       
         $flight_messages    = Messages::with('mergeMessage')->where('flight_id', $flight_id)->orderBy('received_datetime', 'DESC')->get();
         $flight_messages    = collect($flight_messages->toArray());
         // $flight_delays      = FlightDelays::where('flight_id', '=', $flight_id)->get();
@@ -4496,7 +4498,6 @@ class FlightWatchController extends Controller
     }
 
     
-
     public function addNewFormPopup(Request $request)
     {
         $flight     =   Flight::select('airline_id')->where('id', $request->flight_id)->first();

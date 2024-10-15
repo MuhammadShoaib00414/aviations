@@ -121,14 +121,15 @@ class TwoFactorController extends Controller
             // Check if the user has a log entry with matching OS and IP address
             $existingLog = UserDevicesDetails::where('user_id', $user->id)
                 ->where('macaddress', $macAddress)
-                ->where('ip', $request->ip())
+                ->where('ip_address', $request->ip())
                 ->where('expire_at', '>', now())
                 ->first();
            
             if ($existingLog) {
                 // If the OS and IP address match, skip 2FA and log the user in
                 Auth::login($user);
-                return redirect()->route('dashboard'); // Redirect to the dashboard
+                return 'dashboard';
+                // return redirect()->route('dashboard'); // Redirect to the dashboard
             } else {
                 // If no matching log, generate 2FA code and send email
                 $twoFactorCode = random_int(100000, 999999);
@@ -186,8 +187,7 @@ class TwoFactorController extends Controller
         $userId = $request->session()->get('two_factor_user_id');
         $user = \App\Models\User::find($userId);
         $currentOs = php_uname('s'); // Get current OS info
-        $userLogs = UserDevicesDetails::where('user_id',$userId)->where('os',$currentOs)->where('expire_at', '>', now())->first();
-    //    dd($userLogs);
+        $userLogs = UserDevicesDetails::where('user_id',$userId)->where('os',$currentOs)->where('expire_at', '>', now())->orderBy('id','DESC')->first();
         if (!$user) {
             return back()->withErrors(['two_factor_code' => 'User session not found.']);
         }

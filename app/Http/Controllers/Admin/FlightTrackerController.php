@@ -10,6 +10,8 @@ use App\Models\Admin\Airport;
 use App\Models\Admin\FlightSequences;
 use App\Models\Admin\FlightNumber;
 use App\Models\Admin\Messages;
+use App\Http\Resources\FlightWatchModalResource;
+use App\Models\Admin\FlightDelays;
 use Illuminate\Support\Facades\DB;
 
 class FlightTrackerController extends Controller
@@ -117,7 +119,7 @@ class FlightTrackerController extends Controller
             $arrivalAirport     = $schedule->arrivalAirport->iata_code ?? '';
 
             $flight_messages[]  = [
-                'flight_id'             => $schedule->id,
+                'flight_id'             => $schedule->flight_id,
                 'logo'                  => $airline_picture,
                 'fltflt_no'             => $flight_info,
                 'adep'              => $departureAirport,
@@ -843,7 +845,7 @@ class FlightTrackerController extends Controller
 
 
         $data = [
-            'flight_id'         => $schedule->id,
+            'flight_id'         => $schedule->flight_id,
             'notes'             => '',
             'logo'              => $airline_picture,
             'ac_registration'   => $aircraft_regisration . ' ' . $aircraft_type_icao,
@@ -876,5 +878,191 @@ class FlightTrackerController extends Controller
         ];
 
         return $data;
+    }
+
+    public function flightTrackerHistory(Request $request,$id)
+    {
+        $airlines = Airline::select('id','name','iata','icao')->where('active', 'Y')->get();
+        $airports = Airport::select('id','name','iata_code','icao_code')->where('status','Active')->where('handling_airport',1)->get();
+        $flight_numbers         =   FlightNumber::with('departureAirport')->with('arrivalAirport')
+            // ->where('airline_id', $airline_id)
+            ->get();
+
+        $flight_id          = $id;
+        $flightSchedules    = Flight::with(
+            'sector_ldm',
+            'airline:id,name,iata,icao,callsign,flag_mvt_ldm,picture',
+            'departureAirport:id,country_id,name,city,icao_code,iata_code',
+            'arrivalAirport:id,country_id,name,city,icao_code,iata_code',
+            'aircraft:id,name,aircraft_type_id',
+            'aircraft.aircraftType:id,icao,iata_name,config_a,config_c,config_w,config_y',
+            'departureAirport.country:id,name',
+            'arrivalAirport.country:id,name',
+            'trcs'
+        )
+            //->whereNotNull('arrival_airport_id')
+            ->where('id', $flight_id)
+            ->first([
+                'id',
+                'id AS flight_id',
+                'aircraft_id',
+                'aircraft_type_id',
+                'airline_id',
+                'flight_datetime',
+                'master_id',
+                'departure_airport_id',
+                'arrival_airport_id',
+                'scheduled_departure_time',
+                'scheduled_arrival_time',
+                'flight_info',
+                'flight_day',
+                'std',
+                'pta',
+                'etd',
+                'atd',
+                'abn',
+                'sta',
+                'pta',
+                'eta',
+                'tdn',
+                'ata',
+                'etot',
+                'ptd',
+                'tsat',
+                'tobt',
+                'ctot',
+                'eibt',
+                'pax_a_actual',
+                'pax_c_actual',
+                'pax_w_actual',
+                'pax_y_actual',
+                'pax_mvt_total',
+                'pax_mvt_inf',
+                'pax_inf_actual',
+                'pax_adults_actual',
+                'pax_m_actual',
+                'pax_f_actual',
+                'pax_ch_actual',
+                'cmp_total_wt',
+                'cmp_1_wt',
+                'cmp_2_wt',
+                'cmp_3_wt',
+                'cmp_4_wt',
+                'cmp_5_wt',
+                'baggage',
+                'baggage_pcs',
+                'cargo',
+                'cargo_pcs',
+                'mail',
+                'mail_pcs',
+                'fuel',
+                'capacity_f',
+                'capacity_w',
+                'capacity_y',
+                'capacity_c',
+                'crew',
+                'deadhead_crew',
+                'cargo_in_cabin',
+                'eic',
+                'eic_pcs',
+                'transit',
+                'transit_pcs',
+                'pax_a_booked',
+                'pax_c_booked',
+                'pax_w_booked',
+                'pax_y_booked',
+                'pax_inf_booked',
+                'capacity_s',
+                'capacity_m',
+                'capacity_j'
+            ]);
+
+        $flight_details     = FlightWatchModalResource::make($flightSchedules)->toArray($request);
+        $flight_messages    = Messages::with('mergeMessage')->where('flight_id', $flight_id)->orderBy('received_datetime', 'DESC')->get();
+        $flight_messages    = collect($flight_messages->toArray());
+        // $flight_delays      = FlightDelays::where('flight_id', '=', $flight_id)->get();
+
+        $flight_delays_master      = FlightDelays::where('flight_id', '=', $flight_id)->get();
+
+
+        $flight_delays = [];
+
+        foreach ($flight_delays_master as $flight_delay) {
+            if (isset($flight_delays[$flight_delay->delay_code])) {
+                if ($flight_delays[$flight_delay->delay_code]->created_at < $flight_delay->created_at) {
+                    $flight_delays[$flight_delay->delay_code] = $flight_delay;
+                }
+            } else {
+                $flight_delays[$flight_delay->delay_code] = $flight_delay;
+            }
+        }
+
+        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $tab = "all";
+        if (in_array($flightSchedules->departure_airport_id, $h_airports)) {
+            $tab = "departure";
+        } elseif (in_array($flightSchedules->arrival_airport_id, $h_airports)) {
+            $tab = "arrival";
+        }
+        return view('pages.apps.flight-tracker.detail', compact('airlines','airports','flight_numbers','flight_details', 'flight_messages', 'flight_delays', 'tab'));
+
+        // $flight_id  =   $id;
+        // return view('pages.apps.flight-tracker.detail',compact('airlines','airports','flight_id'));
+    }
+
+    public function flightTrackerHistoryFlights(Request $request)
+    {
+        $h_airports             = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $currentDate  = Carbon::now();
+        $endDate = $currentDate->endOfDay();
+        $startDate = $endDate->copy()->subDays(30)->startOfDay();
+
+        $master_id             =   $request->get('id');
+        
+        $data                   = [];
+        
+        $flights_all            = [];
+
+        $filter                 =   [
+            "startDate" =>  $startDate,
+            "endDate"   =>  $endDate,
+        ];
+
+        $fsQuery        = FlightSequences::with('flight','departureAirport', 'arrivalAirport', 'airline', 'aircraft', 'aircraft.aircraftType:id,icao')
+            ->whereHas('flight', function ($query) use ($master_id) {
+                $query->where('master_id',$master_id)->where('status', '!=', 'Remove');
+            })
+            ->where(function ($query) use ($startDate, $endDate) {
+                $query->where('scheduled_arrival_time', '>=', $startDate)
+                    ->where('scheduled_departure_time', '<=', $endDate);
+            });
+
+        $flights        = $fsQuery->orderby('flight_date','DESC')->get();
+        
+        //ALL BEGIN
+            foreach ($flights as $schedule) {
+                $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
+                $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
+                $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
+
+                if (!$departureTime->between($startDate, $endDate)) {
+                    continue;
+                }
+
+                if (!$arrivalTime->between($startDate, $endDate)) {
+                    continue;
+                }
+
+                $result = $this->tableRecords($filter,$h_airports,$schedule);
+                if (count($result) > 0) {
+                    $flights_all[] = $result;
+                }
+            }
+        //ALL END
+
+        $jsonData['flights']    =   $flights_all;
+        $jsonData['success']    =   true;
+
+        return response()->json($jsonData);
     }
 }

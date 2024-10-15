@@ -162,6 +162,7 @@
                     <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_1" aria-selected="false"
                         role="tab" tabindex="-1" id="prl_tab">PRL</a>
                 </li>
+                
                 <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'PNL') !!}>
                     <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_2" aria-selected="false"
                         role="tab" tabindex="-1" id="pnl_tab">PNL</a>

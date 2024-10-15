@@ -411,7 +411,7 @@
                             <td class="p-2 text-center sorting_1"><img class="w-65px mh-21px"
                                     src="/storage/airline_img/IB.png" alt="Airline Logo"></td>
                             <td class=" text-nowrap p-2 td-alignment">
-                                <div class="td-flt-no"><a href="{{url('Flight-tracker')}}" target="_blank">IB 8713</a></div>
+                                <div class="td-flt-no"><a href="{{url('flight-tracker')}}" target="_blank">IB 8713</a></div>
                             </td>
                             <td class=" p-2 td-alignment"></td>
                             <td class=" text-nowrap p-2 td-alignment">
@@ -454,7 +454,7 @@
                             <td class="p-2 text-center sorting_1"><img class="w-65px mh-21px"
                                     src="/storage/airline_img/BA.png" alt="Airline Logo"></td>
                             <td class=" text-nowrap p-2 td-alignment">
-                                <div class="td-flt-no"><a href="{{url('Flight-tracker')}}" target="_blank">BA 963</a></div>
+                                <div class="td-flt-no"><a href="{{url('flight-tracker')}}" target="_blank">BA 963</a></div>
                             </td>
                             <td class=" p-2 td-alignment"></td>
                             <td class=" text-nowrap p-2 td-alignment">
@@ -497,7 +497,7 @@
                             <td class="p-2 text-center sorting_1"><img class="w-65px mh-21px"
                                     src="/storage/airline_img/BA.png" alt="Airline Logo"></td>
                             <td class=" text-nowrap p-2 td-alignment">
-                                <div class="td-flt-no"><a href="{{url('Flight-tracker')}}" target="_blank">BA 901 </a></div>
+                                <div class="td-flt-no"><a href="{{url('flight-tracker')}}" target="_blank">BA 901 </a></div>
                             </td>
                             <td class=" p-2 td-alignment"></td>
                             <td class=" text-nowrap p-2 td-alignment">

@@ -90,6 +90,20 @@
         </div>
     </div>
 
+    @php
+        $airline_id = request()->input('airline_id');
+        $airlineIds = explode('-', $airline_id);
+
+        $airport_id = request()->input('airport_id');
+        $airportIds = explode('-', $airport_id);
+
+        $flight_no = request()->input('flight_no');
+        $flightNos = explode('-', $flight_no);
+
+        $startDate = request()->input('start_date')??"";
+        $endDate = request()->input('end_date')??"";
+    @endphp
+
     <div class="card my-2">
         <form action="javascript:void(0)" id="searchForm">
             <div class="card-body py-3 px-5">
@@ -101,7 +115,7 @@
                         <select name="airline_id" multiple id="airline_id" class="multiselect">
                             @if(isset($airlines) && count($airlines) > 0)
                                 @foreach ($airlines as $airline)
-                                    <option value="{{$airline->id}}"><span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}</option>
+                                    <option {{ in_array($airline->id, $airlineIds) ? 'selected' : '' }} value="{{$airline->id}}"><span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}</option>
                                 @endforeach
                             @endif
                         </select>
@@ -112,7 +126,7 @@
                         <select name="airport_id" multiple id="airport_id" class="multiselect">
                             @if(isset($airports) && count($airports) > 0)
                                 @foreach ($airports as $airport)
-                                    <option value="{{$airport->id}}"><span>{{ $airport->icao_code ?? 'X' }}</span> | <span>{{ $airport->iata_code ?? 'X' }}</span></option>
+                                    <option {{ in_array($airport->id, $airportIds) ? 'selected' : '' }} value="{{$airport->id}}"><span>{{ $airport->icao_code ?? 'X' }}</span> | <span>{{ $airport->iata_code ?? 'X' }}</span></option>
                                 @endforeach
                             @endif
                         </select>
@@ -133,7 +147,7 @@
                                             $airport_detail .= ' - ' . $flight_number->arrivalAirport?->iata_code ?? null;
                                             $flight_info = substr($flight_number->flight_info, 2);
                                         @endphp
-                                        <option value="{{ $flight_number->id }}">
+                                        <option {{in_array($flight_number->id, $flightNos)}} value="{{ $flight_number->id }}">
                                             {{ $flight_info . ' ' . $airport_detail }}</option>
                                     @endforeach
                                 @endif
@@ -148,13 +162,13 @@
                         </div>
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                            <input id="start_date" name="start_date" class="datepicker  input  rounded h-25px ms-2  " value="{{ date('Y-m-d') }}">
+                            <input id="start_date" name="start_date" class="datepicker  input  rounded h-25px ms-2  " value="{{ $startDate??date('Y-m-d') }}">
                         </div>
                     </div>
 
                     <div class="col mx-4 mt-4   ">
                         <label class="my-0" for="end_date">To </label>
-                        <input id="end_date" name="end_date" class="datepicker input  rounded h-25px" value="{{ date('Y-m-d') }}">
+                        <input id="end_date" name="end_date" class="datepicker input  rounded h-25px" value="{{ $endDate??date('Y-m-d') }}">
                     </div>
                 </div>
             </div>
@@ -193,6 +207,14 @@
                     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                         <li class="nav-item-inner ms-2" role="presentation">
                             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative active"
+                                role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab" tabindex="-1">
+                                All
+                                <span class="underline"></span>
+                            </a>
+                        </li>
+
+                        <li class="nav-item-inner ms-2" role="presentation">
+                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
                                 role="tab" aria-selected="true" href="#departureTab" data-bs-toggle="tab" tabindex="-1">
                                 Departure
                                 <span class="underline"></span>
@@ -206,18 +228,136 @@
                             </a>
                         </li>
 
-                        <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-0  text-dark border-0 position-relative"
-                                role="tab" aria-selected="false" href="#allFlightsTab" data-bs-toggle="tab" tabindex="-1">
-                                All
-                                <span class="underline"></span>
-                            </a>
-                        </li>
                     </ul>
 
                     <div class="tab-content mt-5">
+                        {{-- All Flights Begin --}}
+                            <div class="tab-pane fade show active bg-color-white  w-100" id="allFlightsTab">
+                                <div class="row">
+                                    <div class="col searchCol">
+                                        <div class="d-flex align-items-center position-relative mt-2 mb-0">
+                                            <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                            <input type="text" id="mySearchButtonAllFlights" data-kt-docs-table-filter="search"
+                                                name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search"
+                                                fdprocessedid="v4yw7m">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-5 mt-1 mb-0">
+                                        <div class="d-flex justify-content-end exportBtns">
+                                            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                                                data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
+                                                <i class="ki-duotone ki-exit-down fs-2">
+                                                    <span class="path1"></span>
+                                                    <span class="path2"></span>
+                                                </i>
+                                                Export
+                                            </button>
+                                            <div id="kt_datatable_export_menu"
+                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                                data-kt-menu="true">
+                                                <div class="menu-item px-3">
+                                                    <a class="menu-link px-3" data-kt-export="copy" id="flight_arrival_copy">Copy to
+                                                        clipboard</a>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <a class="menu-link px-3" data-kt-export="excel" id="flight_arrival_excel">Export as
+                                                        Excel</a>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <a class="menu-link px-3" data-kt-export="csv" id="flight_arrival_csv">Export as
+                                                        CSV</a>
+                                                </div>
+                                                <div class="menu-item px-3">
+                                                    <a class="menu-link px-3" data-kt-export="pdf" id="flight_arrival_pdf">Export as
+                                                        PDF</a>
+                                                </div>
+                                            </div>
+                                            <div id="kt_datatable_export_buttons" class="d-none"></div>
+                                            <div data-kt-docs-table-toolbar="base">
+                                                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                                                    data-kt-menu-placement="bottom-end" fdprocessedid="zvnjzn">
+                                                    <i class="ki-duotone ki-filter fs-2">
+                                                        <span class="path1"></span>
+                                                        <span class="path2"></span>
+                                                    </i>
+                                                    Filters
+                                                </button>
+                                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                                    id="kt-toolbar-filter">
+                                                    <div class="px-7 py-5">
+                                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                                    </div>
+                                                    <div class="separator border-gray-200"></div>
+                                                    <div class="px-7 py-5">
+                                                        <section class="mb-10">
+                                                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                                            <div class="d-flex flex-column flex-wrap fw-semibold">
+                                                                <select class="form-select form-select-sm form-select-solid"
+                                                                    name="filter_status" id="filter_status">
+                                                                    <option selected="" value="Y">Online</option>
+                                                                    <option value="N">Offline</option>&gt;
+                                                                </select>
+                                                            </div>
+                                                        </section>
+
+                                                        <div class="d-flex justify-content-end">
+                                                            <button
+                                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                                data-kt-menu-dismiss="true"
+                                                                data-kt-docs-table-filter="reset">Reset</button>
+                                                            <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                                data-kt-menu-dismiss="true"
+                                                                data-kt-docs-table-filter="filter">Apply</button>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-sm  dataTable tableStandard border-top" id="all_flights" role="grid">
+                                        <thead class="text-center">
+                                            <tr>
+                                                <th class="text-center align-middle px-3 text-nowrap">Airline
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">Flt No
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">Notes
+                                                </th>
+                                                <th class="text-center align-middle px-3 text-nowrap">A/C REG
+                                                    (TYPE)</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">DEP</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
+
+                                                <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                                                <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        {{-- All Flights End --}}
+                        
                         {{-- Departure Begin --}}
-                            <div class="tab-pane fade show active bg-color-white  w-100" id="departureTab">
+                            <div class="tab-pane fade show  bg-color-white  w-100" id="departureTab">
                                 <div class="row">
                                     <div class="col searchCol">
                                         <div class="d-flex align-items-center position-relative mt-2 mb-0">
@@ -305,7 +445,7 @@
                                 </div>
 
                                 <div class="table-responsive">
-                                    <table class="table table-striped table-sm table-primary dataTable tableStandard border-top" id="departure_all" role="grid">
+                                    <table class="table table-striped table-sm  dataTable tableStandard border-top" id="departure_all" role="grid">
                                         <thead class="text-center">
                                             <tr>
                                                 <th class="text-center align-middle px-3 text-nowrap">Airline
@@ -430,7 +570,7 @@
                                 </div>
 
                                 <div class="table-responsive">
-                                    <table class="table table-striped table-sm table-primary dataTable tableStandard border-top" id="arrival_all" role="grid">
+                                    <table class="table table-striped table-sm  dataTable tableStandard border-top" id="arrival_all" role="grid">
                                         <thead class="text-center">
                                             <tr>
                                                 <th class="text-center align-middle px-3 text-nowrap">Airline
@@ -466,130 +606,7 @@
                             </div>
                         {{-- Arrival End --}}
 
-                        {{-- All Flights Begin --}}
-                            <div class="tab-pane fade show bg-color-white  w-100" id="allFlightsTab">
-                                <div class="row">
-                                    <div class="col searchCol">
-                                        <div class="d-flex align-items-center position-relative mt-2 mb-0">
-                                            <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            <input type="text" id="mySearchButtonAllFlights" data-kt-docs-table-filter="search"
-                                                name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search"
-                                                fdprocessedid="v4yw7m">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-5 mt-1 mb-0">
-                                        <div class="d-flex justify-content-end exportBtns">
-                                            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                                                data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                                                <i class="ki-duotone ki-exit-down fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                Export
-                                            </button>
-                                            <div id="kt_datatable_export_menu"
-                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                                data-kt-menu="true">
-                                                <div class="menu-item px-3">
-                                                    <a class="menu-link px-3" data-kt-export="copy" id="flight_arrival_copy">Copy to
-                                                        clipboard</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a class="menu-link px-3" data-kt-export="excel" id="flight_arrival_excel">Export as
-                                                        Excel</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a class="menu-link px-3" data-kt-export="csv" id="flight_arrival_csv">Export as
-                                                        CSV</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a class="menu-link px-3" data-kt-export="pdf" id="flight_arrival_pdf">Export as
-                                                        PDF</a>
-                                                </div>
-                                            </div>
-                                            <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                            <div data-kt-docs-table-toolbar="base">
-                                                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                                                    data-kt-menu-placement="bottom-end" fdprocessedid="zvnjzn">
-                                                    <i class="ki-duotone ki-filter fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                    </i>
-                                                    Filters
-                                                </button>
-                                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                                    id="kt-toolbar-filter">
-                                                    <div class="px-7 py-5">
-                                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                                    </div>
-                                                    <div class="separator border-gray-200"></div>
-                                                    <div class="px-7 py-5">
-                                                        <section class="mb-10">
-                                                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                                <select class="form-select form-select-sm form-select-solid"
-                                                                    name="filter_status" id="filter_status">
-                                                                    <option selected="" value="Y">Online</option>
-                                                                    <option value="N">Offline</option>&gt;
-                                                                </select>
-                                                            </div>
-                                                        </section>
-
-                                                        <div class="d-flex justify-content-end">
-                                                            <button
-                                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                                data-kt-menu-dismiss="true"
-                                                                data-kt-docs-table-filter="reset">Reset</button>
-                                                            <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                                data-kt-menu-dismiss="true"
-                                                                data-kt-docs-table-filter="filter">Apply</button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="table-responsive">
-                                    <table class="table table-striped table-sm table-primary dataTable tableStandard border-top" id="all_flights" role="grid">
-                                        <thead class="text-center">
-                                            <tr>
-                                                <th class="text-center align-middle px-3 text-nowrap">Airline
-                                                </th>
-                                                <th class="text-center align-middle px-3 text-nowrap">Flt No
-                                                </th>
-                                                <th class="text-center align-middle px-3 text-nowrap">Notes
-                                                </th>
-                                                <th class="text-center align-middle px-3 text-nowrap">A/C REG
-                                                    (TYPE)</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">DEP</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">TIME</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">GATE</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">POS</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">PAX</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
-
-                                                <th class="text-center align-middle px-3 text-nowrap">ADES</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">STA</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">ARR</th>
-                                                <th class="text-center align-middle px-3 text-nowrap">FLT INFO
-                                                </th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        {{-- All Flights End --}}
+                        
                     </div>
                 </div>
 
@@ -685,7 +702,7 @@
                     </div>
                     {{-- flightmessagestable --}}
                     <div class="table-responsive">
-                        <table class="table table-striped table-sm table-primary dataTable tableStandard border-top"
+                        <table class="table table-striped table-sm  dataTable tableStandard border-top"
                             id="flightMessages" role="grid" aria-describedby="flightMessages_info">
                             <thead class="text-center">
                                 <tr>
@@ -762,11 +779,13 @@
                         }
                     },
                     {
-                        "data": "fltflt_no",
+                        "data": null,
                         "title": "Flt No",
                         className: "text-nowrap",
-                        "render": function(data) {
-                            return "<div class='td-flt-no'>" + data + "</div>";
+                        render: function(data, type, row) {
+                            return `<a href="/flight-tracker-history/${row.flight_id}" target="_blank">
+                                        <div class='td-flt-no'>${row.fltflt_no}</div>
+                                    </a>`;
                         }
                     },
                     {
@@ -915,17 +934,21 @@
                                 lengthChange: true,
                                 fixedHeader: true,
                                 scrollX: true,
+                                enableExport: true,
                                 // dom: 'lfrtip',                                
-                                dom: 't<"bottom"ilp>',
-                                buttons: [
-                                    'copy', 'csv', 'excel', 'pdf', 'print'
-                                ],
+                                // dom: 't<"bottom"ilp>',
+                                // buttons: [
+                                //     'copy', 'csv', 'excel', 'pdf', 'print'
+                                // ],
                                 fixedColumns: {
                                     leftColumns:2,
                                 },
                                 paging: true,
                                 pageLength: 500,
-                                dom: 't<"top"ilp>',
+                                // dom: 't<"top"ilp>',
+                                processing: true,
+                                serverSide: false,
+                                searching: true,
                                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                                 columns: flightColumns
                             });
@@ -942,17 +965,21 @@
                                 lengthChange: true,
                                 fixedHeader: true,
                                 scrollX: true,
+                                enableExport: true,
                                 // dom: 'lfrtip',                                
-                                dom: 't<"bottom"ilp>',
-                                buttons: [
-                                    'copy', 'csv', 'excel', 'pdf', 'print'
-                                ],
+                                // dom: 't<"bottom"ilp>',
+                                // buttons: [
+                                //     'copy', 'csv', 'excel', 'pdf', 'print'
+                                // ],
                                 fixedColumns: {
                                     leftColumns:2,
                                 },
                                 paging: true,
                                 pageLength: 500,
-                                dom: 't<"top"ilp>',
+                                // dom: 't<"top"ilp>',
+                                processing: true,
+                                serverSide: false,
+                                searching: true,
                                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                                 columns: flightColumns
                             });
@@ -969,17 +996,21 @@
                                 lengthChange: true,
                                 fixedHeader: true,
                                 scrollX: true,
+                                enableExport: true,
                                 // dom: 'lfrtip',                                
-                                dom: 't<"bottom"ilp>',
-                                buttons: [
-                                    'copy', 'csv', 'excel', 'pdf', 'print'
-                                ],
+                                // dom: 't<"bottom"ilp>',
+                                // buttons: [
+                                //     'copy', 'csv', 'excel', 'pdf', 'print'
+                                // ],
                                 fixedColumns: {
                                     leftColumns:2,
                                 },
                                 paging: true,
                                 pageLength: 500,
-                                dom: 't<"top"ilp>',
+                                // dom: 't<"top"ilp>',
+                                processing: true,
+                                serverSide: false,
+                                searching: true,
                                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                                 columns: flightColumns
                             });
@@ -1026,17 +1057,21 @@
                             lengthChange: true,
                             fixedHeader: true,
                             scrollX: true,
+                            enableExport: true,
                             // dom: 'lfrtip',                                
-                            dom: 't<"bottom"ilp>',
-                            buttons: [
-                                'copy', 'csv', 'excel', 'pdf', 'print'
-                            ],
+                            // dom: 't<"bottom"ilp>',
+                            // buttons: [
+                            //     'copy', 'csv', 'excel', 'pdf', 'print'
+                            // ],
                             fixedColumns: {
                                 leftColumns:2,
                             },
                             paging: true,
                             pageLength: 500,
-                            dom: 't<"top"ilp>',
+                            // dom: 't<"top"ilp>',
+                            processing: true,
+                            serverSide: false,
+                            searching: true,
                             lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
 
 
