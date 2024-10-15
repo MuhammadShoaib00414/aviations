@@ -89,33 +89,37 @@ class TwoFactorController extends Controller
 
     public function store(Request $request)
     {
-     
-        // Validate the incoming request
         $request->validate([
             'email' => 'required|email',
             'password' => 'required|string',
         ]);
-        // Find the user by email
+
         $user = \App\Models\User::where('email', $request->email)->first();
         if ($user && Hash::check($request->password, $user->password)) {
-            $currentOs = php_uname('s'); // Get current OS info
-            $currentBrowser = $request->header('User-Agent'); // Get browser info from User-Agent
-            // dd( $currentOs);
-            $access_token = '28e1690b8ee50e'; // Replace this with your actual token
-            $client = new Client();
-            $response = $client->get('https://api.ipify.org?format=json');
-            $publicIpData = json_decode($response->getBody(), true);
-            $publicIpAddress = $publicIpData['ip']; // Extract the public IP from the response
-            $ipinfoClient = new IPinfo($access_token);
-            $details = $ipinfoClient->getDetails($publicIpAddress);
+
+            try {
+                $currentOs = php_uname('s'); // Get current OS info
+                $currentBrowser = $request->header('User-Agent'); // Get browser info from User-Agent
+                $access_token = '28e1690b8ee50e'; // Replace this with your actual token
+                $client = new Client();
+                $response = $client->get('https://api.ipify.org?format=json');
+                $publicIpData = json_decode($response->getBody(), true);
+                $publicIpAddress = $publicIpData['ip']; // Extract the public IP from the response
+                $ipinfoClient = new IPinfo($access_token);
+                $details = $ipinfoClient->getDetails($publicIpAddress);
 
 
-            $macAddress = exec('getmac');
+                $macAddress = exec('getmac');
 
-            // Remove the unwanted parts like 'Media disconnected'
-            if (preg_match('/([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})/', $macAddress, $matches)) {
-                $macAddress = $matches[0]; // This will contain the MAC address (e.g., 9C-B6-D0-F0-50-24)
+                // Remove the unwanted parts like 'Media disconnected'
+                if (preg_match('/([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})/', $macAddress, $matches)) {
+                    $macAddress = $matches[0]; // This will contain the MAC address (e.g., 9C-B6-D0-F0-50-24)
+                }
+            } catch (RequestException $e) {
+                Log::info('Two factor: '.$e->getMessage());
+                return "failed";
             }
+
              
            
             // Check if the user has a log entry with matching OS and IP address
@@ -123,6 +127,7 @@ class TwoFactorController extends Controller
                 ->where('macaddress', $macAddress)
                 ->where('ip_address', $request->ip())
                 ->where('expire_at', '>', now())
+                ->orderBy('id','DESC')
                 ->first();
            
             if ($existingLog) {
