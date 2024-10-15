@@ -1734,6 +1734,10 @@ class StaffController extends Controller
         $employee = Employee::where('user_id', $user_id->id)->first();
         $from_date = Carbon::parse($request->from_date);
         $to_date = Carbon::parse($request->to_date);
+
+        $from_date_leave =($request->from_date);
+        $to_date_leave =($request->to_date);
+        
         $employeeOffDays = \DB::table('employee_off_days')
             ->where('employee_id', $employee->id)
             ->value('off_days');
