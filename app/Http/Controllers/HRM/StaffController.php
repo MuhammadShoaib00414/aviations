@@ -1553,86 +1553,8 @@ class StaffController extends Controller
 
     // Office Duties Report
 
-//    public function staffOfficeDuties(Request $request)
-//    {
-//        $user_id = Auth::user();
-//        $employee = Employee::where('user_id', $user_id->id)->first();
-//
-//        // Convert the date range into 'Y-m-d' format for comparison
-//        $from_date = date('Y-m-d', strtotime($request->from_date));
-//        $to_date = date('Y-m-d', strtotime($request->to_date));
-//
-//        // Fetch roster duties based on the date range
-//        $rosterDuties = RosterServiceClient::where('employee_id', $employee->id)
-//            ->with(['rosterService.flight', 'rosterService.slaService'])
-//            ->whereHas('roster', function ($query) {
-//                $query->where('status', '1');
-//            })
-//            ->whereBetween('date', [$from_date, $to_date])
-//            ->get();
-//
-//        // Prepare the data for the DataTable
-//        $data = [];
-//
-//        // Create an array of all dates between the given range
-//        $dateRange = [];
-//        $start = new \DateTime($from_date);
-//        $end = new \DateTime($to_date);
-//
-//        // Generate the date range array
-//        while ($start <= $end) {
-//            $dateRange[] = $start->format('Y-m-d'); // Use Y-m-d format for matching
-//            $start->modify('+1 day');
-//        }
-//
-//        // Populate the data for each date in the range
-//        foreach ($dateRange as $date) {
-//            // Find matching duties for the current date
-//            $matchingDuties = $rosterDuties->filter(function ($duty) use ($date) {
-//                return $duty->date === $date; // Ensure date comparison matches the format
-//            });
-//
-//            // If matching duties exist, loop through all duties for the current date
-//            if ($matchingDuties->isNotEmpty()) {
-//                foreach ($matchingDuties as $duty) {
-//                    $data[] = [
-//                        'date' => $date,
-//                        'detail' => 'Office Duty',
-//                        'airline' => 'airline',  // Adjust if you have actual airline data
-//                        'service' => 'airline',  // Adjust if you have actual service data
-//                        'pln_start_datetime' => $duty->time_in,
-//                        'act_start_datetime' => $duty->actual_time_in,
-//                        'pln_release_datetime' => $duty->time_out,
-//                        'act_release_datetime' => $duty->actual_time_out,
-//                        'break_from' => 'start',  // Adjust as needed
-//                        'break_to' => 'start',    // Adjust as needed
-//                        'rmks' => 'done',         // Adjust as needed
-//                    ];
-//                }
-//            } else {
-//                // If no duties exist for this date, return empty data
-//                $data[] = [
-//                    'date' => $date,
-//                    'detail' => null,
-//                    'airline' => null,
-//                    'service' => null,
-//                    'pln_start_datetime' => null,
-//                    'act_start_datetime' => null,
-//                    'pln_release_datetime' => null,
-//                    'act_release_datetime' => null,
-//                    'break_from' => null,
-//                    'break_to' => null,
-//                    'rmks' => null,
-//                ];
-//            }
-//        }
-//
-//
-//
-//        return response()->json($data);
-//    }
 
-    public function staffOfficeDuties(Request $request)
+    public function staffOfficeDutiesAleem(Request $request)
     {
         $user_id = Auth::user();
         $employee = Employee::where('user_id', $user_id->id)->first();
@@ -1678,7 +1600,7 @@ class StaffController extends Controller
                     $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
                 }
 
-               //Show Detail
+                //Show Detail
                 $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
                     '<div class="d-flex">' .
                     '<div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">' .
@@ -1692,26 +1614,26 @@ class StaffController extends Controller
                 $service_abbr = $slaService->abbr ?? '-';
 
 
-            }else{
-            // Office Duty Data
+            } else {
+                // Office Duty Data
 
-            // Get Condition
-            $condition = Condition::where('id', $duty->condition_id)->first();
-            $condition_name = $condition->name ?? '-';
+                // Get Condition
+                $condition = Condition::where('id', $duty->condition_id)->first();
+                $condition_name = $condition->name ?? '-';
 
-            // Show Detail
-            $detail = $condition_name;
+                // Show Detail
+                $detail = $condition_name;
 
-            // Show Airline
-            $airline = Airline::where('id', $duty->airline_id)->first();
-            $airline_icao = $airline->icao ?? '-';
+                // Show Airline
+                $airline = Airline::where('id', $duty->airline_id)->first();
+                $airline_icao = $airline->icao ?? '-';
 
-            // Show Service
-              $service=Service::where('id',  $duty->sla_id)->first();
-              $service_abbr = $service->abbr ?? '-';
+                // Show Service
+                $service = Service::where('id', $duty->sla_id)->first();
+                $service_abbr = $service->abbr ?? '-';
 
 
-           }
+            }
 
             // Show Time In and Time Out
             $timeIn = date('d-M-Y h:i', strtotime($duty->time_in));
@@ -1743,7 +1665,6 @@ class StaffController extends Controller
             $totalBreakTime = sprintf('%02d:%02d', $totalBreakHours, $totalBreakMinutes);
 
 
-
             return [
                 'date' => date('d-M-Y', strtotime($duty->date)),
                 'detail' => $detail,
@@ -1759,249 +1680,472 @@ class StaffController extends Controller
         });
 
 
-return response()->json($data);
-}
-
-
-// Total Roster Hours Report
-public
-function getTotalRosterHours(Request $request)
-{
-    dd($request->all());
-    // Get the current authenticated user and their employee record
-    $user_id = Auth::user();
-    $employee = Employee::where('user_id', $user_id->id)->first();
-
-    $rostype = 1;
-
-    $rosterDuty = RosterServiceClient::where('employee_id', $employee->id)
-        ->with(['rosterService.flight', 'rosterService.slaService'])
-        ->where('is_active', '1')
-        ->whereHas('roster', function ($query) use ($rostype) {
-            $query->where('type', '=', $rostype);
-            $query->where('status', '=', '1');
-        })->get();
-
-    dd($rosterDuty);
-
-
-    // Get Office Duty
-    $rosterType = '2'; // Example roster type for office duties
-
-    $officeDuty = RosterServiceClient::where('employee_id', $employee->id)
-        ->with(['rosterService.flight', 'rosterService.slaService'])
-        ->where('is_active', '1')
-        ->whereHas('roster', function ($query) use ($rosterType) {
-            $query->where('type', '=', $rosterType);
-            $query->where('status', '=', '1');
-        })->get();
-
-
-    // Calculate the total office duties
-
-
-    // Prepare the data for DataTables
-    $data = [
-        'total_office_duties' => $totalOfficeDuties,
-        'total_planned_hours' => $totalPlannedHours,
-        'total_actual_hours' => $totalActualHours,
-        'total_hours' => $totalHours,
-        'normal_hours' => $normalHours,
-        'night_shift' => $nightShift,
-        'weekend' => $weekend,
-        'public_holiday' => $publicHoliday
-    ];
-
-    return response()->json([
-        'data' => [$data] // Since it's a single row of totals, we return an array with one element
-    ]);
-}
-
-
-// My Duties
-public
-function myDuties(Request $request)
-{
-
-    $user_id = Auth::user()->id;
-    $employee = Employee::where('user_id', $user_id)->first();
-
-    $fromDate = null;
-    $toDate = null;
-
-
-    $query = RosterServiceClient::where('employee_id', $employee->id)
-        ->with(['rosterService.flight', 'rosterService.slaService'])
-        ->where('is_active', 1);
-    // Check if dates are provided
-    if ($request->has('from_date') && $request->has('to_date')) {
-        $fromDate = date('Y-m-d', strtotime($request->input('from_date')));
-        $toDate = date('Y-m-d', strtotime($request->input('to_date')));
-
-        // Filter by date range
-        $query->whereBetween('date', [$fromDate, $toDate]);
+        return response()->json($data);
     }
 
-    $rosterEmployees = $query->get();
+    public function staffOfficeDuties(Request $request)
+    {
+        $user_id = Auth::user();
+        $employee = Employee::where('user_id', $user_id->id)->first();
+        $from_date = Carbon::parse($request->from_date);
+        $to_date = Carbon::parse($request->to_date);
+        $employeeOffDays = \DB::table('employee_off_days')
+            ->where('employee_id', $employee->id)
+            ->value('off_days');
+        $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
+        $data = [];
+        $currentDate = $from_date->copy();
+        while ($currentDate->lte($to_date)) {
+            $currentDayOfWeek = $currentDate->format('l'); // 'l' returns full day name (e.g., "Saturday")
+            $duty = RosterServiceClient::where('employee_id', $employee->id)
+                ->with(['rosterService.flight', 'rosterService.slaService'])
+                ->whereHas('roster', function ($query) {
+                    $query->where('status', '1');
+                })
+                ->whereDate('date', $currentDate->format('Y-m-d'))
+                ->first();
+            if ($duty) {
+                $roster = Roster::where('id', $duty->roster_id)->first();
+                if ($roster->type == 1) {
+                    // Roster Duty Data
+                    $flight = $duty->rosterService->flight;
+                    $flight_info = $flight->flight_info;
+
+                    $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
+                    $arrivalAirport = Airport::where('id', $flight->arrival_airport_id)->first();
 
 
-    return view('pages.apps.hr-module.my-duties.index', compact('rosterEmployees',
-        'fromDate', 'toDate'));
-}
+                    $slaService = $duty->rosterService->slaService;
+                    if ($slaService->turnaround_service == 1) {
+                        $serviceType = 'TURNAROUND';
+                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+                    } elseif ($slaService->departure_service == 1) {
+                        $serviceType = 'DEPARTURE';
+                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+                    } elseif ($slaService->arrival_service == 1) {
+                        $serviceType = 'ARRIVAL';
+                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
+                    }
 
-public
-function storeMyDuties(Request $request)
-{
+                    //Show Detail
+                    $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
+                        '<div class="d-flex">' .
+                        '<div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">' .
+                        $serviceType . '</div>' . $scheduledTime . '</div>';
 
+                    // Show Airline
+                    $airline = Airline::where('id', $flight->airline_id)->first();
+                    $airline_icao = $airline->icao ?? '-';
 
-    $rosterEmployee = RosterServiceClient::where('id', $request->roster_id)->first();
-    $rosterEmployee->actual_time_in = $request->actual_start ?? $rosterEmployee->actual_time_in;
-    $rosterEmployee->actual_time_out = $request->actual_end ?? $rosterEmployee->actual_time_out;
-    $rosterEmployee->remark = $request->remark ?? $rosterEmployee->remark;
-    $rosterEmployee->save();
+                    // Show Serive
+                    $service_abbr = $slaService->abbr ?? '-';
+                } else {
+                    // Get Condition
+                    $condition = Condition::where('id', $duty->condition_id)->first();
+                    $condition_name = $condition->name ?? '-';
 
-    if (isset($request->from, $request->to)) {
-        $break = new StaffBreak();
-        $break->roster_service_employee_id = $rosterEmployee->id;
-        $break->date = now();
-        $break->from = $request->from;
-        $break->to = $request->to;
-        $break->save();
-    }
+                    // Show Detail
+                    $detail = $condition_name;
 
-    return redirect()->back()->with('success', 'Duties updated successfully');
-}
+                    // Show Airline
+                    $airline = Airline::where('id', $duty->airline_id)->first();
+                    $airline_icao = $airline->icao ?? '-';
 
-public
-function updateActualTimes(Request $request)
-{
-    $employee = RosterServiceClient::where('user_id', $request->user_id)
-        ->where('id', $request->roster_service_id)
-        ->first();
+                    // Show Service
+                    $service = Service::where('id', $duty->sla_id)->first();
+                    $service_abbr = $service->abbr ?? '-';
+                }
+                $timeIn = date('d-M-Y h:i', strtotime($duty->time_in));
+                $actualTimeIn = $duty->actual_time_in ? date('d-M-Y h:i', strtotime($duty->actual_time_in)) : '-';
+                $timeOut = date('d-M-Y h:i', strtotime($duty->time_out));
+                $actualTimeOut = $duty->actual_time_out ? date('d-M-Y h:i', strtotime($duty->actual_time_out)) : '-';
+                $totalBreakMinutes = 0;
+                $breaks = StaffBreak::where('roster_service_employee_id', $duty->id)->get();
+                foreach ($breaks as $break) {
+                    $breakStart = Carbon::parse($break->from);
+                    $breakEnd = Carbon::parse($break->to);
+                    $totalBreakMinutes += $breakEnd->diffInMinutes($breakStart);
+                }
+                $totalBreakTime = sprintf('%02d:%02d', floor($totalBreakMinutes / 60), $totalBreakMinutes % 60);
+                $isDayOff = in_array($currentDayOfWeek, $offDays);
+                $data[] = [
+                    'date' => $currentDate->format('d-M-Y') . ($isDayOff ? ' (Day Off)' : ''),
+                    'detail' => $detail,
+                    'airline' => $airline_icao,
+                    'service' => $service_abbr,
+                    'pln_start_datetime' => $timeIn,
+                    'act_start_datetime' => $actualTimeIn,
+                    'pln_release_datetime' => $timeOut,
+                    'act_release_datetime' => $actualTimeOut,
+                    'break_time' => $totalBreakTime,
+                    'rmks' => $duty->remark ?? '-',
+                ];
+            } else {
+                if (in_array($currentDayOfWeek, $offDays)) {
+                    $data[] = [
+                        'date' => $currentDate->format('d-M-Y'),
+                        'detail' => '-',
+                        'airline' => '-',
+                        'service' => '-',
+                        'pln_start_datetime' => '-',
+                        'act_start_datetime' => 'Day Off',
+                        'pln_release_datetime' => '-',
+                        'act_release_datetime' => '-',
+                        'break_time' => '-',
+                        'rmks' => '-',
+                    ];
+                }
+            }
 
-    if (!$employee) {
-        return redirect()->back()->with('error', 'Record not found.');
-    }
-
-    if ($request->filled('actual_time_in')) {
-        $employee->actual_time_in = $request->actual_time_in;
-    }
-    if ($request->filled('actual_time_out')) {
-        $employee->actual_time_out = $request->actual_time_out;
-    }
-    if ($request->filled('remark')) {
-        $employee->remark = $request->remark;
-    }
-
-    // Save the changes to the database
-    $employee->save();
-
-    return redirect()->back()->with('success', 'Record updated successfully');
-}
-
-// Attendance Time In
-public
-function timeIn(Request $request)
-{
-
-    $user = Auth::user();
-    $employee = Employee::where('user_id', $user->id)->first();
-
-    $attendance = Attendance::where('employee_id', $employee->id)
-        ->where('date', now()->format('j-M-y')) // Format today's date to match stored format
-        ->first();
-
-    if ($attendance) {
-        return redirect()->back()->with('error', 'You have already clocked in today.');
-    }
-
-    $attendance = new Attendance();
-    $attendance->employee_id = $employee->id;
-    $attendance->date = now()->format('j-M-y');
-    $attendance->time_in = now();
-    $attendance->save();
-    return redirect()->back()->with('success', 'Time In recorded successfully.');
-}
-
-public
-function timeOut(Request $request)
-{
-    $user = Auth::user();
-    $employee = Employee::where('user_id', $user->id)->first();
-
-    // Find today's attendance record
-    $attendance = Attendance::where('employee_id', $employee->id)
-        ->where('date', now()->format('j-M-y')) // Format today's date to match stored format
-        ->first();
-
-    $attendance->time_out = now();
-    $attendance->save();
-
-    return redirect()->back()->with('success', 'Time Out recorded successfully.');
-}
-
-// Upload Staff
-
-public
-function uploadStaff()
-{
-    return view('pages.apps.hr-module.staff-list.upload-staff');
-}
-
-public
-function storeUploadStaff(Request $request)
-{
-
-    $staffData = Excel::toArray(new StaffImport, $request->file('file'));
-
-    foreach ($staffData[0] as $key => $row) {
-
-        if ($key == 0) {
-            continue;
+            // Move to the next day in the range
+            $currentDate->addDay();
         }
 
-        if (is_numeric($row[3])) { // DOB - Date of Birth
-            $row[3] = Date::excelToDateTimeObject($row[3])->format('Y-m-d'); // Convert to 'Y-m-d' format
+        return response()->json($data);
+    }
+
+
+    // Total Roster Hours Report
+    public function getTotalRosterHours(Request $request)
+    {
+
+        // Get the current authenticated user and their employee record
+        $user_id = Auth::user();
+        $employee = Employee::where('user_id', $user_id->id)->first();
+
+        $from_date = date('Y-m-d', strtotime($request->from_date));
+        $to_date = date('Y-m-d', strtotime($request->to_date));
+
+        // Get Office Duty
+        $rosterType = '2'; // Example roster type for office duties
+
+        $officeDuty = RosterServiceClient::where('employee_id', $employee->id)
+            ->with(['rosterService.flight', 'rosterService.slaService'])
+            ->where('is_active', '1')
+            ->whereBetween('date', [$from_date, $to_date])
+            ->whereHas('roster', function ($query) use ($rosterType) {
+                $query->where('type', '=', $rosterType);
+                $query->where('status', '=', '1');
+            })->get();
+
+
+        //  Calculate Office Planned and Actual Hours
+        $plannedOfficeService =[];
+        $actualOfficeService =[];
+
+        foreach ($officeDuty as $rosterEmployee) {
+            $startTime = Carbon::parse($rosterEmployee->time_in);
+            $endTime = Carbon::parse($rosterEmployee->time_out);
+            $actualTime = Carbon::parse($rosterEmployee->actual_time_in);
+            $actualEndTime = Carbon::parse($rosterEmployee->actual_time_out);
+
+
+            // Collect start and end times for planned hours
+            $plannedOfficeService[] = [
+                'start_datetime' => $startTime,
+                'end_datetime' => $endTime,
+            ];
+
+            // Collect start and end times for actual hours
+            $actualOfficeService[] = [
+                'start_datetime' => $actualTime,
+                'end_datetime' => $actualEndTime,
+            ];
         }
 
-        if (is_numeric($row[4])) { // DOJ - Date of Joining
-            $row[4] = Date::excelToDateTimeObject($row[4])->format('Y-m-d'); // Convert to 'Y-m-d' format
+        // Calculate Office overlap time for planned hours
+        $totalOfficePlannedOverlap = $this->calculateOverlapTime($plannedOfficeService);
+        $totalOfficeActualOverlap = $this->calculateOverlapTime($actualOfficeService);
+
+        // Format times into hours and minutes for Office Hours
+        $plannedOfficeWithOverlap = sprintf('%02d:%02d', floor($totalOfficePlannedOverlap / 60), $totalOfficePlannedOverlap % 60);
+        $actualOfficeWithOverlap = sprintf('%02d:%02d', floor($totalOfficeActualOverlap / 60), $totalOfficeActualOverlap % 60);
+
+
+        // Get Roster Duty
+        $rostype = 1;
+
+        $rosterDuty = RosterServiceClient::where('employee_id', $employee->id)
+            ->with(['rosterService.flight', 'rosterService.slaService'])
+            ->whereBetween('date', [$from_date, $to_date])
+            ->where('is_active', '1')
+            ->whereHas('roster', function ($query) use ($rostype) {
+                $query->where('type', '=', $rostype);
+                $query->where('status', '=', '1');
+            })->get();
+
+        $plannedServices = [];
+        $actualServices = [];
+
+        foreach ($rosterDuty as $rosterEmployee) {
+            $startTime = Carbon::parse($rosterEmployee->time_in);
+            $endTime = Carbon::parse($rosterEmployee->time_out);
+            $actualTime = Carbon::parse($rosterEmployee->actual_time_in);
+            $actualEndTime = Carbon::parse($rosterEmployee->actual_time_out);
+
+
+            // Collect start and end times for planned hours
+            $plannedServices[] = [
+                'start_datetime' => $startTime,
+                'end_datetime' => $endTime,
+            ];
+
+            // Collect start and end times for actual hours
+            $actualServices[] = [
+                'start_datetime' => $actualTime,
+                'end_datetime' => $actualEndTime,
+            ];
         }
 
-        $staffData[0][$key] = $row;
+        // Calculate overlap time for planned and actual roster hours
+        $totalPlannedOverlap = $this->calculateOverlapTime($plannedServices);
+        $totalActualOverlap = $this->calculateOverlapTime($actualServices);
+
+        $plannedWithOverlap = sprintf('%02d:%02d', floor($totalPlannedOverlap / 60), $totalPlannedOverlap % 60);
+        $actualWithOverlap = sprintf('%02d:%02d', floor($totalActualOverlap / 60), $totalActualOverlap % 60);
 
 
-        // Save User data
-        $user = User::create([
-            'name' => $row[1] . ' ' . $row[2],  // Full Name
-            'email' => $row[7],                 // Email
-            'gender' => $row[10],               // Gender
-            'dob' => $row[3],                   // Date of Birth
-            'doj' => $row[4],                   // Date of Joining
-            'airport_id' => Airport::where('iata_code', $row[6])->first()->id ?? null,  // Station (airport)
-            'position' => Position::where('name', $row[9])->first()->name ?? null,     // Position
-            'password' => Hash::make('123456'), // Default Papssword
-            'type' => 'employee',                // User Type
+        // Total Planned hours
+        $plannedOfficeMinutes = $totalOfficePlannedOverlap;
+        $plannedRosterMinutes = $totalPlannedOverlap;
+        $totalPlannedMinutes = $plannedOfficeMinutes + $plannedRosterMinutes;
+
+        $totalPlannedHours = sprintf('%02d:%02d', floor($totalPlannedMinutes / 60), $totalPlannedMinutes % 60);
+
+        // Total Actual hours
+        $actualOfficeMinutes = $totalOfficeActualOverlap;
+        $actualRosterMinutes = $totalActualOverlap;
+        $totalActualMinutes = $actualOfficeMinutes + $actualRosterMinutes;
+
+        $totalActualHours = sprintf('%02d:%02d', floor($totalActualMinutes / 60), $totalActualMinutes % 60);
+
+        // Prepare the data for DataTables
+        $data = [
+            'total_office_planned_hours' => $plannedOfficeWithOverlap,
+            'total_office_actual_hours' => $actualOfficeWithOverlap,
+            'total_roster_planned_hours' => $plannedWithOverlap,
+            'total_roster_actual_hours' => $actualWithOverlap,
+            'total_planned_hours' => $totalPlannedHours,
+            'total_actual_hours'=>$totalActualHours,
+            'normal_hours' => '-',
+            'night_shift' => '-',
+            'weekend' => '-',
+            'public_holiday' => '-',
+        ];
+
+        return response()->json([
+            'data' => [$data] // Since it's a single row of totals, we return an array with one element
         ]);
-
-        // Save Employee data
-        Employee::create([
-            'user_id' => $user->id,
-            'first_name' => $row[1],            // First Name
-            'last_name' => $row[2],             // Last Name
-            'name' => $row[1] . ' ' . $row[2],  // Full Name
-            'dob' => $row[3],                   // Date of Birth
-            'gender' => $row[10],               // Gender
-            'email' => $row[7],                 // Email
-            'department_id' => Department::where('name', $row[8])->first()->id ?? null,  // Department
-            'password' => Hash::make('123456'), // Default Password for Employee
-            'created_by' => $user->id,          // Created by
-        ]);
-
     }
 
-    return response()->json($staffData[0]);
-}
+
+    private function calculateOverlapTime($services)
+    {
+        // Sort services by start time
+        usort($services, function ($a, $b) {
+            return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
+        });
+
+        // Calculate overlap time
+        $totalTimeSpentMinutes = 0;
+        $lastEndTime = Carbon::createFromTimestamp(0);
+
+        foreach ($services as $service) {
+            $start = $service['start_datetime'];
+            $end = $service['end_datetime'];
+
+            if ($lastEndTime !== null && $start->lt($lastEndTime)) {
+                $start = $lastEndTime;
+            }
+
+            if ($start->lt($end)) {
+                $totalTimeSpentMinutes += $start->diffInMinutes($end);
+            }
+
+            $lastEndTime = $end->gt($lastEndTime) ? $end : $lastEndTime;
+        }
+
+        return $totalTimeSpentMinutes;
+    }
+
+    // My Duties
+    public function myDuties(Request $request)
+    {
+
+        $user_id = Auth::user()->id;
+        $employee = Employee::where('user_id', $user_id)->first();
+
+        $fromDate = null;
+        $toDate = null;
+
+
+        $query = RosterServiceClient::where('employee_id', $employee->id)
+            ->with(['rosterService.flight', 'rosterService.slaService'])
+            ->where('is_active', 1);
+        // Check if dates are provided
+        if ($request->has('from_date') && $request->has('to_date')) {
+            $fromDate = date('Y-m-d', strtotime($request->input('from_date')));
+            $toDate = date('Y-m-d', strtotime($request->input('to_date')));
+
+            // Filter by date range
+            $query->whereBetween('date', [$fromDate, $toDate]);
+        }
+
+        $rosterEmployees = $query->get();
+
+
+        return view('pages.apps.hr-module.my-duties.index', compact('rosterEmployees',
+            'fromDate', 'toDate'));
+    }
+
+    public function storeMyDuties(Request $request)
+    {
+
+
+        $rosterEmployee = RosterServiceClient::where('id', $request->roster_id)->first();
+        $rosterEmployee->actual_time_in = $request->actual_start ?? $rosterEmployee->actual_time_in;
+        $rosterEmployee->actual_time_out = $request->actual_end ?? $rosterEmployee->actual_time_out;
+        $rosterEmployee->remark = $request->remark ?? $rosterEmployee->remark;
+        $rosterEmployee->save();
+
+        if (isset($request->from, $request->to)) {
+            $break = new StaffBreak();
+            $break->roster_service_employee_id = $rosterEmployee->id;
+            $break->date = now();
+            $break->from = $request->from;
+            $break->to = $request->to;
+            $break->save();
+        }
+
+        return redirect()->back()->with('success', 'Duties updated successfully');
+    }
+
+    public function updateActualTimes(Request $request)
+    {
+        $employee = RosterServiceClient::where('user_id', $request->user_id)
+            ->where('id', $request->roster_service_id)
+            ->first();
+
+        if (!$employee) {
+            return redirect()->back()->with('error', 'Record not found.');
+        }
+
+        if ($request->filled('actual_time_in')) {
+            $employee->actual_time_in = $request->actual_time_in;
+        }
+        if ($request->filled('actual_time_out')) {
+            $employee->actual_time_out = $request->actual_time_out;
+        }
+        if ($request->filled('remark')) {
+            $employee->remark = $request->remark;
+        }
+
+        // Save the changes to the database
+        $employee->save();
+
+        return redirect()->back()->with('success', 'Record updated successfully');
+    }
+
+    // Attendance Time In
+    public function timeIn(Request $request)
+    {
+
+        $user = Auth::user();
+        $employee = Employee::where('user_id', $user->id)->first();
+
+        $attendance = Attendance::where('employee_id', $employee->id)
+            ->where('date', now()->format('j-M-y')) // Format today's date to match stored format
+            ->first();
+
+        if ($attendance) {
+            return redirect()->back()->with('error', 'You have already clocked in today.');
+        }
+
+        $attendance = new Attendance();
+        $attendance->employee_id = $employee->id;
+        $attendance->date = now()->format('j-M-y');
+        $attendance->time_in = now();
+        $attendance->save();
+        return redirect()->back()->with('success', 'Time In recorded successfully.');
+    }
+
+    public function timeOut(Request $request)
+    {
+        $user = Auth::user();
+        $employee = Employee::where('user_id', $user->id)->first();
+
+        // Find today's attendance record
+        $attendance = Attendance::where('employee_id', $employee->id)
+            ->where('date', now()->format('j-M-y')) // Format today's date to match stored format
+            ->first();
+
+        $attendance->time_out = now();
+        $attendance->save();
+
+        return redirect()->back()->with('success', 'Time Out recorded successfully.');
+    }
+
+    // Upload Staff
+
+    public function uploadStaff()
+    {
+        return view('pages.apps.hr-module.staff-list.upload-staff');
+    }
+
+    public
+    function storeUploadStaff(Request $request)
+    {
+
+        $staffData = Excel::toArray(new StaffImport, $request->file('file'));
+
+        foreach ($staffData[0] as $key => $row) {
+
+            if ($key == 0) {
+                continue;
+            }
+
+            if (is_numeric($row[3])) { // DOB - Date of Birth
+                $row[3] = Date::excelToDateTimeObject($row[3])->format('Y-m-d'); // Convert to 'Y-m-d' format
+            }
+
+            if (is_numeric($row[4])) { // DOJ - Date of Joining
+                $row[4] = Date::excelToDateTimeObject($row[4])->format('Y-m-d'); // Convert to 'Y-m-d' format
+            }
+
+            $staffData[0][$key] = $row;
+
+
+            // Save User data
+            $user = User::create([
+                'name' => $row[1] . ' ' . $row[2],  // Full Name
+                'email' => $row[7],                 // Email
+                'gender' => $row[10],               // Gender
+                'dob' => $row[3],                   // Date of Birth
+                'doj' => $row[4],                   // Date of Joining
+                'airport_id' => Airport::where('iata_code', $row[6])->first()->id ?? null,  // Station (airport)
+                'position' => Position::where('name', $row[9])->first()->name ?? null,     // Position
+                'password' => Hash::make('123456'), // Default Papssword
+                'type' => 'employee',                // User Type
+            ]);
+
+            // Save Employee data
+            Employee::create([
+                'user_id' => $user->id,
+                'first_name' => $row[1],            // First Name
+                'last_name' => $row[2],             // Last Name
+                'name' => $row[1] . ' ' . $row[2],  // Full Name
+                'dob' => $row[3],                   // Date of Birth
+                'gender' => $row[10],               // Gender
+                'email' => $row[7],                 // Email
+                'department_id' => Department::where('name', $row[8])->first()->id ?? null,  // Department
+                'password' => Hash::make('123456'), // Default Password for Employee
+                'created_by' => $user->id,          // Created by
+            ]);
+
+        }
+
+        return response()->json($staffData[0]);
+    }
 
 
 }

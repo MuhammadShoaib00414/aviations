@@ -58,15 +58,15 @@
                           <div class="col-lg-2 col-sm-6 d-flex align-items-center">
                             <label class="w-50px text-end pe-1">From</label>
                             <div class="input-group">
-                                <input type="date" id="from_date" name="from_date" autocomplete="off"
-                                       class="input rounded w-125px h-25px" value="">
+                                <input  id="from_date" name="from_date" autocomplete="off"
+                                       class="datepicker input rounded w-125px h-25px" value="">
                             </div>
                         </div>
                           <div class="col-lg-2 col-sm-6 d-flex align-items-center">
                             <label class="w-50px text-end pe-1">To</label>
                             <div class="input-group">
-                                <input type="date" id="to_date" name="to_date" autocomplete="off"
-                                       class="input rounded w-125px h-25px" value="">
+                                <input  id="to_date" name="to_date" autocomplete="off"
+                                       class="datepicker input rounded w-125px h-25px" value="">
                             </div>
                         </div>
 
@@ -503,6 +503,8 @@
 </x-default-layout>
 <script type="text/javascript">
     $(document).ready(function() {
+
+
         $('#dateRangeForm').submit(function(e) {
             e.preventDefault();
 
@@ -525,67 +527,79 @@
         });
 
         function loadDutiesData(formData) {
-            if (!$.fn.DataTable.isDataTable('#rosterTable')) {
-                $('#rosterTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                    ajax: {
-                        url: '/get-profile-roster-duties',
-                        type: 'GET',
-                        data: formData,
-                        dataSrc: '', // Use this if your response is just the array
-                        error: function (xhr, status, error) {
-                            console.error('Error fetching duties data:', error);
-                        }
-                    },
-                    columns: [
-                        { data: 'date', class: 'text-center' }, // Show date on each row
-                        { data: 'detail', class: 'text-center' },
-                        { data: 'airline', class: 'text-center' },
-                        { data: 'service', class: 'text-center' },
-                        { data: 'pln_start_datetime', class: 'text-center' },
-                        { data: 'act_start_datetime', class: 'text-center' },
-                        { data: 'pln_release_datetime', class: 'text-center' },
-                        { data: 'act_release_datetime', class: 'text-center' },
-                        { data: 'break_time', class: 'text-center' },
-                        { data: 'rmks', class: 'text-center' }
-                    ]
-                });
-            } else {
-                $('#rosterTable').DataTable().ajax.reload();
-            }
-        }
 
+            if ($.fn.DataTable.isDataTable('#rosterTable')) {
+                $('#rosterTable').DataTable().destroy(); // Destroy previous instance if it exists
+            }
+
+            $('#rosterTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 4
+                },
+                ajax: {
+                    url: '/get-profile-roster-duties',
+                    type: 'GET',
+                    data: formData,
+                    dataSrc: '', // Use this if your response is just the array
+                    error: function (xhr, status, error) {
+                        console.error('Error fetching duties data:', error);
+                    }
+                },
+                columns: [
+                    { data: 'date', class: 'text-center' }, // Show date on each row
+                    { data: 'detail', class: 'text-center' },
+                    { data: 'airline', class: 'text-center' },
+                    { data: 'service', class: 'text-center' },
+                    { data: 'pln_start_datetime', class: 'text-center' },
+                    { data: 'act_start_datetime', class: 'text-center' },
+                    { data: 'pln_release_datetime', class: 'text-center' },
+                    { data: 'act_release_datetime', class: 'text-center' },
+                    { data: 'break_time', class: 'text-center' },
+                    { data: 'rmks', class: 'text-center' }
+                ]
+            });
+
+        }
 
 
         function loadTotalData(formData) {
             $('a[href="#total"]').on('shown.bs.tab', function () {
-                if (!$.fn.DataTable.isDataTable('#totalDutiesTable')) {
-                    $('#totalDutiesTable').DataTable({
-                        ajax: {
-                            url: '/get-total-roster-hours',
-                            type: 'GET',
-                            data: formData,
-                            error: function (xhr, status, error) {
-                                console.error('Error fetching total duties data:', error);
-                            }
-                        },
-                        columns: [
-                            { data: 'total_office_duties', class: 'text-center' },
-                            { data: 'total_planned_hours', class: 'text-center' },
-                            { data: 'total_actual_hours', class: 'text-center' },
-                            { data: 'normal_hours', class: 'text-center' },
-                            { data: 'night_shift', class: 'text-center' },
-                            { data: 'weekend', class: 'text-center' },
-                            { data: 'public_holiday', class: 'text-center' }
-                        ]
-                    });
-                } else {
-                    $('#totalDutiesTable').DataTable().ajax.reload();
+
+
+                if ($.fn.DataTable.isDataTable('#totalDutiesTable')) {
+                    $('#totalDutiesTable').DataTable().destroy(); // Destroy previous instance if it exists
                 }
+
+                $('#totalDutiesTable').DataTable({
+                    ajax: {
+                        url: '/get-total-roster-hours',
+                        type: 'GET',
+                        data: formData,
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching total duties data:', error);
+                        }
+                    },
+                    columns: [
+                        { data: 'total_office_planned_hours', class: 'text-center' },
+                        { data: 'total_office_actual_hours', class: 'text-center' },
+                        { data: 'total_roster_planned_hours', class: 'text-center' },
+                        { data: 'total_roster_actual_hours', class: 'text-center' },
+                        { data: 'total_planned_hours', class: 'text-center' },
+                        { data: 'total_actual_hours', class: 'text-center' },
+                        { data: 'normal_hours', class: 'text-center' },
+                        { data: 'night_shift', class: 'text-center' },
+                        { data: 'weekend', class: 'text-center' },
+                        { data: 'public_holiday', class: 'text-center' }
+                    ]
+                });
+
             });
         }
     });
