@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Traits\FlightCalculations;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Flight;
 use App\Models\Admin\Service;
@@ -29,6 +30,7 @@ class RosterController extends Controller
      * Display a listing of the resource.
      */
 
+    use FlightCalculations;
 
     public function StaffRosterProfile()
     {
@@ -634,7 +636,7 @@ class RosterController extends Controller
 
     public function saveFlightData(Request $request)
     {
-        // dd( request()->ip());
+        // dd( $request->all());
         \DB::beginTransaction();
         try {
             $validatedData = $request->validate([
@@ -788,12 +790,10 @@ class RosterController extends Controller
                                 }
 
                                 // Formatting date and time regardless of flight type
-                                $formattedDate = $timeIn->format('j-M-y');
-                                $formattedTimeIn = $timeIn->format('j-M-y H:i');
-                                $formattedTimeOut = $timeOut->format('j-M-y H:i');
+                                $formattedDate = $timeIn->format('Y-m-d');
+                                $formattedTimeIn = $timeIn->format('Y-m-d H:i');
+                                $formattedTimeOut = $timeOut->format('Y-m-d H:i');
                             }
-
-// dd( $formattedTimeIn, $formattedTimeOut);
                             // Save RosterServiceClient records
                             if (isset($request->users_ids[$flightId][$serviceId])) {
                                 $uniqueUserIds = array_unique($request->users_ids[$flightId][$serviceId]);
@@ -891,6 +891,12 @@ class RosterController extends Controller
                 $arrival_service   = $service['arrival_service'];
                 $dep_report_time   = $service['dep_report_time'];
                 $dep_release_time  = $service['dep_release_time'];
+                $arr_report_time   = $service['arr_report_time'];
+                $arr_release_time  = $service['arr_release_time'];
+                $arr_report_type   = $service['arr_report_type'];
+                $arr_release_type  = $service['arr_release_type'];
+                $dep_report_type   = $service['dep_report_type'];
+                $dep_release_type  = $service['dep_release_type'];
                 if($employee_ids ){
                 foreach ($employee_ids as $employee_id) {
                     $rosterService = RosterService::create([
@@ -901,15 +907,12 @@ class RosterController extends Controller
                         'updated_at' => now(),
                     ]);
 
-                    $baseTime = $arrival_service == 1 ? \Carbon\Carbon::parse($flight_scheduled_arrival_time) : \Carbon\Carbon::parse($flight_scheduled_departure_time);// Determine the base time (arrival or departure time)
-                    $reportTime = intval($dep_report_time);// Calculate time_in (start time)
-                    $timeIn = $baseTime->copy()->subMinutes($reportTime);// Calculate time_in (start time)
-                    $releaseTime = intval($dep_release_time);// Calculate time_out (end time)
-                    $timeOut = $releaseTime > 0 ? $baseTime->copy()->addMinutes($releaseTime) : $baseTime;// Calculate time_out (end time)
-                    $formattedDate = $timeIn->format('j-M-y');// Format times
-                    $formattedTimeIn = $timeIn->format('j-M-y H:i');// Format times
-                    $formattedTimeOut = $timeOut->format('j-M-y H:i');// Format times
-
+                    $scheduled_times  = $this->calculateFlightTime($flight_scheduled_departure_time, $flight_scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time);
+                    $timeIn           = $scheduled_times['startTime'];
+                    $timeOut          = $scheduled_times['endTime'];
+                    $formattedDate    = $timeIn->format('j-M-y');
+                    $formattedTimeIn  = $timeIn->format('j-M-y H:i');
+                    $formattedTimeOut = $timeOut->format('j-M-y H:i');
                     RosterServiceClient::create([
                         'roster_id' => $roster->id,
                         'roster_service_id' => $rosterService->id,
@@ -986,6 +989,12 @@ class RosterController extends Controller
                 $flight_id                 = $service['flight_id'];
                 $scheduled_arrival_time    = $service['scheduled_arrival_time'];
                 $scheduled_departure_time  = $service['scheduled_departure_time'];
+                $arr_report_time           = $service['arr_report_time'];
+                $arr_release_time          = $service['arr_release_time'];
+                $arr_report_type           = $service['arr_report_type'];
+                $arr_release_type          = $service['arr_release_type'];
+                $dep_report_type           = $service['dep_report_type'];
+                $dep_release_type          = $service['dep_release_type']; 
 
                 $airline_ids = json_decode($roster['airline_id']??json_encode([]), true);
                 if (!in_array($airline_id, $airline_ids)) {
@@ -1002,14 +1011,12 @@ class RosterController extends Controller
                         'updated_at' => now(),
                     ]);
 
-                    $baseTime         = $arrival_service == 1 ? \Carbon\Carbon::parse($scheduled_arrival_time) : \Carbon\Carbon::parse($scheduled_departure_time);// Determine the base time (arrival or departure time)
-                    $reportTime       = intval($dep_report_time);// Calculate time_in (start time)
-                    $timeIn           = $baseTime->copy()->subMinutes($reportTime);// Calculate time_in (start time)
-                    $releaseTime      = intval($dep_release_time);// Calculate time_out (end time)
-                    $timeOut          = $releaseTime > 0 ? $baseTime->copy()->addMinutes($releaseTime) : $baseTime;// Calculate time_out (end time)
-                    $formattedDate    = $timeIn->format('j-M-y');// Format times
-                    $formattedTimeIn  = $timeIn->format('j-M-y H:i');// Format times
-                    $formattedTimeOut = $timeOut->format('j-M-y H:i');// Format times
+                    $scheduled_times  = $this->calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time);
+                    $timeIn           = $scheduled_times['startTime'];
+                    $timeOut          = $scheduled_times['endTime'];
+                    $formattedDate    = $timeIn->format('j-M-y');
+                    $formattedTimeIn  = $timeIn->format('j-M-y H:i');
+                    $formattedTimeOut = $timeOut->format('j-M-y H:i');
                     
                     RosterServiceClient::create([
                         'roster_id'           => $roster->id,

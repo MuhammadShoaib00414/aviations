@@ -183,14 +183,14 @@
                             <label class="w-150px mt-1">Max Hours</label>
                             <div class="input-group">
                                 <input required type="text" name="max_hours" autocomplete="off"
-                                    class="input rounded w-200px h-25px" id="max_hours">
+                                    class="input rounded w-200px h-25px" id="max_hours"  value="4">
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 d-flex">
                             <label class="w-150px mt-1">Min Hours</label>
                             <div class="input-group">
                                 <input required type="text" name="min_hours" autocomplete="off"
-                                    class="input rounded w-200px h-25px" id="min_hours">
+                                    class="input rounded w-200px h-25px" id="min_hours"  value="3">
                             </div>
                         </div>
 
@@ -198,7 +198,7 @@
                             <label class="w-200px mt-1">Min Rest Time</label>
                             <div class="input-group">
                                 <input required type="text" name="min_res_time" autocomplete="off"
-                                    class="input rounded w-200px h-25px" id="min_res_time">
+                                    class="input rounded w-200px h-25px" id="min_res_time"  value="10.5">
                             </div>
                         </div>
                     </div>
@@ -283,7 +283,7 @@
                         </div>
                     </div>
 
-                    @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
+                    @include('pages.apps.hr-module.staff-roaster.partial.published-staff-list')
                 </div>
             </div>
 
