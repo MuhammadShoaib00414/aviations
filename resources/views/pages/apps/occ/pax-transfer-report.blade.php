@@ -257,13 +257,11 @@
             </div>
         </div>
         <div class="card-footer p-3">
-            <div class="row justify-content-end pe-lg-6">
-                <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
-                    <button type="submit" class="submitButton mx-0 submitButton-red">
+            <div class="col-sm-12 mt-1 ">
+                <div class="d-flex justify-content-end pe-6">
+                    <button type="submit" class="submitButton mx-0 submitButton-orange me-6">
                         Reset
                     </button>
-                </div>
-                <div class="col-lg-1 col-sm-6 mt-1 px-1">
                     <button type="submit" class="submitButton mx-0">
                         Generate
                     </button>

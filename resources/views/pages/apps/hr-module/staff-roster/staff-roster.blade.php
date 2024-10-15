@@ -603,7 +603,7 @@
                     </div>
                     <div class="tab-pane fade  " id="StaffList" role="tabpanel" aria-labelledby="flightsTab-tab">
                         <div class="data-table table-responsive align-top">
-                            <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-top">
+                            <table class="table tableStandard table-bordered border-dark mt-2 align-top">
                                 <thead class="">
                                     <tr>
                                         <th class="px-5">No</th>
@@ -676,7 +676,7 @@
                                         <td class="p-0">
                                             <div class="data-table table-responsive align-top">
                                                 <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-top mb-0">
+                                                    class="table tableStandard table-bordered border-dark align-top mb-0">
                                                     <thead>
                                                         <tr>
                                                             <th rowspan="2" class="align-middle text-nowrap px-5">
@@ -1078,7 +1078,7 @@
                                         <td class="p-0">
                                             <div class="data-table table-responsive align-middle">
                                                 <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-middle mb-0">
+                                                    class="table tableStandard table-bordered border-dark align-middle mb-0">
                                                     <thead>
                                                         <tr>
                                                             <th rowspan="2" class="align-middle text-nowrap px-5">
@@ -1400,7 +1400,7 @@
                                         <td class="p-0">
                                             <div class="data-table table-responsive align-middle">
                                                 <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-middle mb-0">
+                                                    class="table tableStandard table-bordered border-dark align-middle mb-0">
                                                     <thead>
                                                         <tr>
                                                             <th rowspan="2" class="align-middle text-nowrap px-5">
@@ -1801,7 +1801,7 @@
                                         <td class="p-0">
                                             <div class="data-table table-responsive align-middle">
                                                 <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-middle mb-0">
+                                                    class="table tableStandard table-bordered border-dark align-middle mb-0">
                                                     <thead>
                                                         <tr>
                                                             <th rowspan="2" class="align-middle text-nowrap px-5">
@@ -2125,7 +2125,7 @@
                                         <td class="p-0">
                                             <div class="data-table table-responsive align-middle">
                                                 <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-middle mb-0">
+                                                    class="table tableStandard table-bordered border-dark align-middle mb-0">
                                                     <thead>
                                                         <tr>
                                                             <th rowspan="2" class="align-middle text-nowrap px-5">
@@ -2318,7 +2318,7 @@
                         aria-labelledby="flightsTab-tab">
                         <div class="data-table table-responsive align-middle">
                             <table
-                                class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                class="table tableStandard table-bordered border-dark mt-2 align-middle">
                                 <thead class="">
                                     <tr>
                                         <th nowrap="nowrap" class="px-5">No</th>
@@ -2442,7 +2442,7 @@
                     <div class="tab-pane fade  " id="Flights" role="tabpanel"
                         aria-labelledby="flightsTab-tab">
                         <div class="data-table table-responsive align-top">
-                            <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-top">
+                            <table class="table tableStandard table-bordered border-dark mt-2 align-top">
                                 <thead class="">
                                     <tr>
                                         <th class="px-5">No</th>
@@ -2528,7 +2528,7 @@
                                         <td class="p-0">
                                             <div class="data-table table-responsive align-top">
                                                 <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-top mb-0">
+                                                    class="table tableStandard table-bordered border-dark align-top mb-0">
                                                     <thead>
                                                         <tr>
                                                             <th rowspan="2"
@@ -2924,7 +2924,7 @@
                                         <td class="p-0">
                                             <div class="data-table table-responsive align-top">
                                                 <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-top mb-0">
+                                                    class="table tableStandard table-bordered border-dark align-top mb-0">
                                                     <thead>
                                                         <tr>
                                                             <th rowspan="2"
@@ -3314,7 +3314,7 @@
                                         <td class="p-0">
                                             <div class="data-table table-responsive align-top">
                                                 <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-top mb-0">
+                                                    class="table tableStandard table-bordered border-dark align-top mb-0">
                                                     <thead>
                                                         <tr>
                                                             <th rowspan="2"
@@ -3633,7 +3633,7 @@
                                         <td class="p-0">
                                             <div class="data-table table-responsive align-top">
                                                 <table
-                                                    class="table tableStandard table-bordered table-hover border-dark align-top mb-0">
+                                                    class="table tableStandard table-bordered border-dark align-top mb-0">
                                                     <thead>
                                                         <tr>
                                                             <th rowspan="2"

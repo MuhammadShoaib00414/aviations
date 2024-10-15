@@ -1,7 +1,7 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
-    Uld-Report
+        Uld-Report
     @endsection
     <style>
         label {
@@ -214,13 +214,11 @@
             </div>
         </div>
         <div class="card-footer p-3">
-            <div class="row justify-content-end pe-lg-6">
-                <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
-                    <button type="submit" class="submitButton mx-0 submitButton-red">
+            <div class="col-sm-12 mt-1 ">
+                <div class="d-flex justify-content-end pe-6">
+                    <button type="submit" class="submitButton mx-0 submitButton-orange me-6">
                         Reset
                     </button>
-                </div>
-                <div class="col-lg-1 col-sm-6 mt-1 px-1">
                     <button type="submit" class="submitButton mx-0">
                         Generate
                     </button>
@@ -232,29 +230,25 @@
         <li class="nav-item-inner px-0" role="presentation">
             <button
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  active"
-                data-bs-toggle="tab" href="#tabuldm" aria-selected="true"
-                role="tab" tabindex="-1">
+                data-bs-toggle="tab" href="#tabuldm" aria-selected="true" role="tab" tabindex="-1">
                 ULD Movements</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" href="#tabulds" aria-selected="false"
-                role="tab" tabindex="-1">
+                data-bs-toggle="tab" href="#tabulds" aria-selected="false" role="tab" tabindex="-1">
                 ULD Stock By Type</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" href="#tabuldi" aria-selected="false"
-                role="tab" tabindex="-1">
+                data-bs-toggle="tab" href="#tabuldi" aria-selected="false" role="tab" tabindex="-1">
                 ULD Stock By ID</button>
         </li>
         <li class="nav-item-inner px-0" role="presentation">
             <button
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                data-bs-toggle="tab" href="#tabuldus" aria-selected="false"
-                role="tab" tabindex="-1">
+                data-bs-toggle="tab" href="#tabuldus" aria-selected="false" role="tab" tabindex="-1">
                 ULD Search</button>
         </li>
     </ul>
@@ -268,21 +262,21 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns pe-9">
                         <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-down fs-2">
+                            data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
                                 <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
@@ -300,8 +294,8 @@
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
                             <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-filter fs-2">
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
@@ -317,8 +311,8 @@
                                     <section class="mb-10">
                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                                id="filter_status">
+                                            <select class="form-select form-select-sm form-select-solid"
+                                                name="filter_status" id="filter_status">
 
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
@@ -327,12 +321,15 @@
                                     </section>
 
                                     <div class="d-flex justify-content-end">
-                                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                            <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                        <button
+                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="reset">Reset</button>
+                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                            data-kt-menu-dismiss="true"
                                             data-kt-docs-table-filter="filter">Apply</button>
-                                        </div>
                                     </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -368,7 +365,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{ url('Report') }}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -383,7 +380,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{ url('Report') }}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -398,7 +395,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{ url('Report') }}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -413,7 +410,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{ url('Report') }}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -428,7 +425,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{ url('Report') }}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -443,7 +440,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{ url('Report') }}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -458,7 +455,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{ url('Report') }}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -473,7 +470,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{ url('Report') }}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -488,7 +485,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{ url('Report') }}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -503,7 +500,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{ url('Report') }}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -518,7 +515,7 @@
                             <td>A1120</td>
                             <td>DEL-FRA</td>
                             <td>4 May 23</td>
-                            <td><a class="text-danger" target="_blank" href="{{url('Report')}}">AKE1166AI</a></td>
+                            <td><a class="text-danger" target="_blank" href="{{ url('Report') }}">AKE1166AI</a></td>
                             <td>AKE</td>
                             <td>AI</td>
                         </tr>
@@ -535,21 +532,21 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns pe-9">
                         <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-down fs-2">
+                            data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
                                 <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
@@ -567,8 +564,8 @@
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
                             <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-filter fs-2">
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
@@ -584,8 +581,8 @@
                                     <section class="mb-10">
                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                                id="filter_status">
+                                            <select class="form-select form-select-sm form-select-solid"
+                                                name="filter_status" id="filter_status">
 
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
@@ -594,12 +591,15 @@
                                     </section>
 
                                     <div class="d-flex justify-content-end">
-                                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                            <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                        <button
+                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="reset">Reset</button>
+                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                            data-kt-menu-dismiss="true"
                                             data-kt-docs-table-filter="filter">Apply</button>
-                                        </div>
                                     </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -653,21 +653,21 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns pe-9">
                         <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-down fs-2">
+                            data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
                                 <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
@@ -685,8 +685,8 @@
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
                             <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-filter fs-2">
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
@@ -702,8 +702,8 @@
                                     <section class="mb-10">
                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                                id="filter_status">
+                                            <select class="form-select form-select-sm form-select-solid"
+                                                name="filter_status" id="filter_status">
 
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
@@ -712,12 +712,15 @@
                                     </section>
 
                                     <div class="d-flex justify-content-end">
-                                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                            <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                        <button
+                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="reset">Reset</button>
+                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                            data-kt-menu-dismiss="true"
                                             data-kt-docs-table-filter="filter">Apply</button>
-                                        </div>
                                     </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -808,21 +811,21 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns pe-9">
                         <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                        <i class="ki-duotone ki-exit-down fs-2">
+                            data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                             data-kt-menu="true">
                             <div class="menu-item px-3">
                                 <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
@@ -840,8 +843,8 @@
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
                             <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-filter fs-2">
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
@@ -857,8 +860,8 @@
                                     <section class="mb-10">
                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                                id="filter_status">
+                                            <select class="form-select form-select-sm form-select-solid"
+                                                name="filter_status" id="filter_status">
 
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
@@ -867,12 +870,15 @@
                                     </section>
 
                                     <div class="d-flex justify-content-end">
-                                        <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                            <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                        <button
+                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="reset">Reset</button>
+                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                            data-kt-menu-dismiss="true"
                                             data-kt-docs-table-filter="filter">Apply</button>
-                                        </div>
                                     </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -881,24 +887,24 @@
             <div class="row mt-2 border-top">
                 <div class="col-lg-2 col-sm-6 mt-4 d-flex">
                     <label class="w-75px">Airline</label>
-                    <select class="input rounded h-25px" >
-                                     <option value="airline1">AEE | A3</option>
+                    <select class="input rounded h-25px">
+                        <option value="airline1">AEE | A3</option>
                         <option value="airline2">EIN | EI</option>
                         <option value="airline3">BAW | BA</option>
                     </select>
                 </div>
                 <div class="col-lg-2 col-sm-6 mt-4  d-flex">
                     <label class="w-100px">Uld Type</label>
-                    <select class="input rounded h-25px" >
-                                     <option value="airline1">Type 1</option>
+                    <select class="input rounded h-25px">
+                        <option value="airline1">Type 1</option>
                         <option value="airline2">Type 2</option>
                         <option value="airline3">Type 3</option>
                     </select>
                 </div>
                 <div class="col-lg-2 col-sm-6 mt-4  d-flex pe-0">
-                    <input class="form-check-input w-20px h-15px mt-1" type="radio"  >
-                    <label  class="w-75px mt-4 fs-5">Uld Id</label>
-                    <select class="input rounded h-25px" >
+                    <input class="form-check-input w-20px h-15px mt-1" type="radio">
+                    <label class="w-75px mt-4 fs-5">Uld Id</label>
+                    <select class="input rounded h-25px">
                         <option value="" disabled="" selected="">Select Uld Id</option>
                         <option value="airline1">Uld Id 1</option>
                         <option value="airline2">Uld Id 2</option>

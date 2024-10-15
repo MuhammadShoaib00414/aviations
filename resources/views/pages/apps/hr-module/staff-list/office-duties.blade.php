@@ -152,7 +152,7 @@
 
                 </div>
                 <div class="data-table table-responsive align-middle">
-                    <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                    <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
                         <thead class="">
                             <tr>
                                 <th>No</th>

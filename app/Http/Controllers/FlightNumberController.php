@@ -14,7 +14,7 @@ use Illuminate\Support\Facades\DB;
 
 class FlightNumberController extends Controller
 {
-   
+
     public function index(Request $request)
     {
         try {
@@ -62,8 +62,8 @@ class FlightNumberController extends Controller
                     ->addColumn('actions', function ($row) {
                         return '<td>
                             <div class="btn-group btn-group-sx" style="padding: 0px;">
-                            <button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber" data-id="'.$row->id.'">Edit</button>
-                            <button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber" data-id="'.$row->id.'">Delete</button>
+                            <button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber rounded-start" data-id="'.$row->id.'">Edit</button>
+                            <button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber rounded-end" data-id="'.$row->id.'">Delete</button>
                         </div>
                         </td>';
                     })
@@ -77,7 +77,7 @@ class FlightNumberController extends Controller
     }
 
     public function add(Request $request)
-    {   
+    {
         $validator = Validator::make($request->all(),[
             'airline_id'        =>  ['required'],
             'flight_number'        =>  ['required'],
@@ -112,8 +112,8 @@ class FlightNumberController extends Controller
 
             $airline = Airline::where('id',$request->airline_id)->first();
             $flt_no = $request->flight_number;
-            
-            $parts = preg_split("/[\s-]+/", $flt_no, 2); 
+
+            $parts = preg_split("/[\s-]+/", $flt_no, 2);
             if (count($parts) > 1) {
                 $fn     =   trim($parts[1]);
             } else {
@@ -150,14 +150,14 @@ class FlightNumberController extends Controller
                 ]);
                 if (!empty($flight_number)) {
                     $reply  =   1;
-                    $msg    =   "Flight number added successfully"; 
+                    $msg    =   "Flight number added successfully";
                 } else {
                     $msg    =   "Flight number not creat.";
                 }
             } else {
                 $msg    =   "Flight number Already exist";
             }
-            
+
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -191,16 +191,16 @@ class FlightNumberController extends Controller
                 FlightNumber::create($data);
                 $message = 'Flight Number created successfully';
             }
-          
+
 
             return response()->json(['message' => 'Flight Number created successfully']);
         } catch (\Exception $e) {
-         
+
             return response()->json(['message' => 'Error creating record: ' . $e->getMessage()], 500);
         }*/
     }
 
-    public function edit($id) {
+    public function B($id) {
         $flight_number = FlightNumber::where('id',$id)->first();
         $flighttypes = Flighttype::all();
         $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
@@ -219,7 +219,7 @@ class FlightNumberController extends Controller
     }
 
     public function update(Request $request)
-    {   
+    {
         $validator = Validator::make($request->all(),[
             'id'                =>  ['required'],
             'airline_id'        =>  ['required'],
@@ -258,8 +258,8 @@ class FlightNumberController extends Controller
 
                 $airline = Airline::where('id',$request->airline_id)->first();
                 $flt_no = $request->flight_number;
-                
-                $parts = preg_split("/[\s-]+/", $flt_no, 2); 
+
+                $parts = preg_split("/[\s-]+/", $flt_no, 2);
                 if (count($parts) > 1) {
                     $fn     =   trim($parts[1]);
                 } else {
@@ -296,7 +296,7 @@ class FlightNumberController extends Controller
                     ]);
                     if (!empty($flight_number)) {
                         $reply  =   1;
-                        $msg    =   "Flight number update successfully"; 
+                        $msg    =   "Flight number update successfully";
                     } else {
                         $msg    =   "Flight number not update.";
                     }
@@ -320,7 +320,7 @@ class FlightNumberController extends Controller
         }
     }
 
-    public function delete($id) 
+    public function delete($id)
     {
         $msg    =   "";
         $reply  =   0;
@@ -352,26 +352,26 @@ class FlightNumberController extends Controller
         // if (!$flight_number) {
         //     return response()->json(['message' => 'Flight Number not found'], 404);
         // }
-    
+
         // $flight_number->delete();
-    
+
         // return response()->json(['message' => 'Flight Number deleted successfully']);
     }
 
     public function add_flight_type(Request $request)
     {
         $request->validate([
-            'name' => 'required', 
+            'name' => 'required',
             'code' => 'required',
         ]);
-    
-    
+
+
         $flightType = Flighttype::create([
             'name' => $request->name,
             'code' => $request->code,
         ]);
-    
-    
+
+
         return response()->json(['success' => true, 'message' => 'Flight type added successfully']);
     }
     public function delete_selected(Request $request)
@@ -407,5 +407,5 @@ class FlightNumberController extends Controller
         }*/
     }
 
-   
+
 }

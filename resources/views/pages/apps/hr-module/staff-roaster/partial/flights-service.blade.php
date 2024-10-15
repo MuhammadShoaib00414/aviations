@@ -8,20 +8,11 @@
             textarea:valid~label {
                 transform: translateY(0%) scale(0.8);
             }
-
-            div.ms-options-wrap {
-                width: 155px !important;
-            }
-
             .input:focus~label,
             input:valid~label,
             select:valid~label,
             textarea:valid~label {
                 transform: translateY(0%) scale(0.8);
-            }
-
-            div.ms-options-wrap {
-                width: 155px !important;
             }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -62,27 +53,27 @@
                                 <hr>
                             @endif
                             <h3>{{ $flightDate }}</h3>
-                            @php           
-                                 $currentDate = $flightDate; 
+                            @php
+                                 $currentDate = $flightDate;
                              @endphp
                         @endif
 
-                   
 
-                      
+
+
                         <div class="row flight-row">
                             <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}" class="flight-id">
 
                             <!-- Flight Details -->
                             <div class="col-lg-3 mt-2 col-sm-6 d-flex pe-0">
-                                <div class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
+                                <div class="deleteBtn w-15px h-15px d-flex align-items-center justify-content-center rounded me-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                         class="bi bi-x-lg" viewBox="0 0 16 16">
                                         <path
                                             d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z" />
                                     </svg>
                                 </div>
-                                
+
                                 {{ $loop->iteration }}.
                                 /{{ $isDeparture ? 'DEP' : ($isArrival ? 'ARR' : 'TA') }}/{{ $flight->flight_info }}
                                 ({{ $departure_airport->iata_code ?? 'N/A' }} -
@@ -119,24 +110,21 @@
                                             <div class="col-lg-3 mt-2 col-sm-6 d-flex">
                                                 <div
                                                     class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
-                                                 
-                                                   {{ $service->service_abbr }} 
-                                                  
-                                                   
+
+                                                   {{ $service->service_abbr }} -     @if($isArrival)
+                                                   {{ $service->arr_staff_req ?? 0 }}
+                                               @else
+                                                   {{ $service->dep_staff_req ?? 0 }}
+                                               @endif
+
+
                                                 </div>
 
-                                                <div class="input-group w-175px ms-3 align-items-style employee-select">
-                                                    <span class="sla-staff-required">Required:
-                                                        @if($isArrival)
-                                                            {{ $service->arr_staff_req ?? 0 }}
-                                                        @else
-                                                            {{ $service->dep_staff_req ?? 0 }}
-                                                        @endif
-                                                    </span>
-                                                
+                                                <div class="input-group w-200px ms-3 align-items-style employee-select">
+
                                                     <select name="service_{{ $service->id }}_users[]" multiple
                                                             class="input rounded multiselect h-20px"
-                                                            data-flight-id="{{ $flight->id }}" 
+                                                            data-flight-id="{{ $flight->id }}"
                                                             data-service-id="{{ $service->id }}"
                                                             data-airport-id="{{ $airportId }}"
                                                             required>
@@ -148,7 +136,7 @@
                             @endforeach
                         </div>
 
-                        
+
                 @endforeach
                 <!-- <a href="" class="btn btn-primary">Next</a> -->
                 {{-- <input type="text" value="" id="paginateData"> --}}
@@ -395,7 +383,7 @@
             let airportId = selectElement.data('airport-id');
 
             // Check if options are already loaded
-            if (selectElement.children('option').length === 0) {  
+            if (selectElement.children('option').length === 0) {
                 $.ajax({
                     url: "{{ route('admin.fetch.available.employees') }}",  // Define the route for fetching employees
                     type: "GET",
@@ -453,7 +441,7 @@
 
     function disableMultiselectOption() {
         var multiselect = $('.multiselect');
-        
+
         multiselect.find('option[disabled]').each(function() {
 
             const $option = $(this);
@@ -463,7 +451,7 @@
             multiselectContainer.each(function() {
                 const $checkbox = $(this);
                 if ($checkbox.val() == optionValue) {
-                    $checkbox.prop('disabled', true); 
+                    $checkbox.prop('disabled', true);
                 }
             });
         });
@@ -472,9 +460,3 @@
 
     </script>
 @endpush
-<style>
-    .align-items-style {
-        position: relative;
-        top: -21px;
-    }
-</style>

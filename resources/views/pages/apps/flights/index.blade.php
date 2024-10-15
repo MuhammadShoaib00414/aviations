@@ -61,7 +61,7 @@
                                     @endforeach
                                 @endif
                             </select>
-                            {{-- 
+                            {{--
                             <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id" multiple="multiple">
                                 @foreach ($airlines as $airline)
                                     <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
@@ -111,7 +111,7 @@
             <div class="card-footer p-3">
                 <div class="row justify-content-end pe-lg-6">
                     <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
-                        <button type="submit" class="submitButton mx-0 submitButton-red resetSearchForm">
+                        <button type="submit" class="submitButton mx-0 submitButton-orange resetSearchForm">
                             Reset
                         </button>
                     </div>
@@ -559,7 +559,7 @@
                     selectAll: true,
                     onLoad: function(element) {
                         var multiselectContainer = $('#airline_id').next('.ms-options-wrap').find('input[type="checkbox"]');
-                        
+
                         $(element).find('option').each(function(index, item) {
                             if ($(item).val() == 2) {
                                 multiselectContainer.filter('[value="'+$(item).val()+'"]').prop('disabled', true);

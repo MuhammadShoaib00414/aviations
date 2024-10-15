@@ -213,21 +213,27 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="data-table table-responsive align-middle">
-                                    <table id="rosterTable"
-                                           class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
-                                        <thead class="">
-                                        <tr>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Date</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Detail</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Airline</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Service</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">PLN - Star Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">ACT - Star Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">PLN - Release Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">ACT - Release Date Time</th>
-                                            <th class="px-5 align-middle" scope="col" colspan="2">Break Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">RMKS</th>
+                            </div>
+                        </div>
+                        <div class="data-table table-responsive align-middle">
+                            <table id="rosterTable"
+                                class="table tableStandard table-bordered border-dark mt-2 align-middle">
+                                <thead class="">
+                                <tr>
+                                    <th class="px-5" nowrap="nowrap">Flight Number</th>
+                                    <th class="px-5" nowrap="nowrap">Sector</th>
+                                    <th class="px-5" nowrap="nowrap">Service Type</th>
+                                    <th class="px-5" nowrap="nowrap">Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">Service</th>
+                                    <th class="px-5" nowrap="nowrap">PLN - Star Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">ACT - Star Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">PLN - Release Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">ACT - Release Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">PLN - Duration</th>
+                                    <th class="px-5" nowrap="nowrap">ACT - Duration</th>
+                                    <th class="px-5" nowrap="nowrap">RMKS</th>
+                                    <th class="px-5" nowrap="nowrap">Signature</th>
+                                    <th class="px-5" nowrap="nowrap">Date</th>
 
                                         </tr>
                                         <tr>
@@ -335,25 +341,27 @@
                                         </div>
                                     </div>
                                 </div>
-                                <div class="data-table table-responsive align-middle">
-                                    <table id="officeDutiesTable"
-                                           class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
-                                        <thead class="">
-                                        <tr>
-                                            <th class="px-5">No</th>
-                                            <th class="px-5">Duty</th>
-                                            <th class="px-5">Airline</th>
-                                            <th class="px-5">Service</th>
-                                            <th class="px-5">Shift</th>
-                                            <th class="px-5" nowrap="nowrap">PLN - Star Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">ACT - Star Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">PLN - Release Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">ACT - Release Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">PLN - Duration</th>
-                                            <th class="px-5" nowrap="nowrap">ACT - Duration</th>
-                                            <th class="px-5">RMKS</th>
-                                            <th class="px-5">Signature</th>
-                                            <th class="px-5">Date</th>
+                            </div>
+                        </div>
+                        <div class="data-table table-responsive align-middle">
+                            <table id="officeDutiesTable"
+                                   class="table tableStandard table-bordered border-dark mt-2 align-middle">
+                                <thead class="">
+                                <tr>
+                                    <th class="px-5">No</th>
+                                    <th class="px-5">Duty</th>
+                                    <th class="px-5">Airline</th>
+                                    <th class="px-5">Service</th>
+                                    <th class="px-5">Shift</th>
+                                    <th class="px-5" nowrap="nowrap">PLN - Star Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">ACT - Star Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">PLN - Release Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">ACT - Release Date Time</th>
+                                    <th class="px-5" nowrap="nowrap">PLN - Duration</th>
+                                    <th class="px-5" nowrap="nowrap">ACT - Duration</th>
+                                    <th class="px-5">RMKS</th>
+                                    <th class="px-5">Signature</th>
+                                    <th class="px-5">Date</th>
 
 
                                         </tr>
@@ -498,6 +506,45 @@
                                 Yearly
                             </div>
                         </div>
+                        <div class="data-table table-responsive align-middle">
+                            <table id="totalDutiesTable"
+                                class="table tableStandard table-bordered border-dark mt-2 align-middle">
+                                <thead class="">
+                                <tr>
+                                    <th colspan="">Total Office Duties</th>
+                                    <th colspan="">Total Planned Hours</th>
+                                    <th colspan="">Total Actual Hours</th>
+                                    <th colspan="">Total Total Hours</th>
+                                    <th colspan="">Normal Hours</th>
+                                    <th colspan="">Night Shift (NS)</th>
+                                    <th colspan="">Weekend (WE)</th>
+                                    <th colspan="">Public Holiday (PH)</th>
+
+
+
+                                </tr>
+                                </thead>
+                                <tbody>
+
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                    <div class="tab-pane fade " id="daily" role="tabpanel"
+                         aria-labelledby="flightsTab-tab">
+                        Daily
+                    </div>
+                    <div class="tab-pane fade " id="monthly" role="tabpanel"
+                         aria-labelledby="flightsTab-tab">
+                        Monthly
+                    </div>
+                    <div class="tab-pane fade " id="yearly" role="tabpanel"
+                         aria-labelledby="flightsTab-tab">
+
+                        Yearly
+                    </div>
+                </div>
 
             </div>
         </div>

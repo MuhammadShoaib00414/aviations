@@ -74,7 +74,7 @@
                 <div class="col-lg-6 col-sm-6 ">
                     <div class="row w-100 justify-content-end">
                         <div class="col-lg-2 col-sm-6 mt-1 px-1 me-4">
-                            <button type="submit" class="submitButton mx-0 submitButton-red">
+                            <button type="submit" class="submitButton mx-0 submitButton-orange">
                                 Reset
                             </button>
                         </div>

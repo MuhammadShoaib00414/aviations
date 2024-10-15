@@ -2,7 +2,7 @@
     use Carbon\Carbon;
     use Carbon\CarbonInterval;
 @endphp
-<table class="table tableStandard table-bordered table-hover border-dark mt-2 align-top">
+<table class="table tableStandard table-bordered border-dark mt-2 align-top">
     <thead class="">
         <tr>
             <th class="px-5 w-40px">No</th>
@@ -61,7 +61,7 @@
                 <td>{{ $i++ }}</td>
                 <td>
                     <div class="row">
-                        <div class="col-4">
+                        <div class="col-lg-4 col-sm-12">
                             <!-- Airline Picture and Flight Information -->
                             <div class="staff-img d-flex align-items-start mb-2">
                                 @if ($airline_pic && $airline_pic->picture)
@@ -92,7 +92,7 @@
                             @endif
 
                         </div>
-                        <div class="col-8">
+                        <div class="col-lg-8 col-sm-12">
                             <!-- Service Information -->
                             <div class="d-flex align-items-center w-100">
                                 <div class="w-125px fs-6 text-start">Station:</div>
@@ -129,7 +129,7 @@
                 </td>
                 <td class="px-0" style="padding: 3px 0px!important;">
                     <div class="data-table table-responsive align-top">
-                        <table class="table tableStandard table-bordered table-hover border-dark align-top mb-0">
+                        <table class="table tableStandard table-bordered border-dark align-top mb-0">
                             <thead>
                                 <tr>
                                     <th rowspan="2" class="align-middle text-nowrap px-5 ">No</th>

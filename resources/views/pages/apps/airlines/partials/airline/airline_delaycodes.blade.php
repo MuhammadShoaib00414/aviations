@@ -112,19 +112,19 @@
     <table class="table mt-4 align-middle" id="kt_table_deley1">
         <thead class="text-center">
             <tr class="align-middle">
-                <th class="px-5" scope="col">Sel</th>
-                <th class="px-5 align-middle text-center" scope="col">No.</th>
-                <th class="px-5" scope="col">Group</th>
-                <th class="px-5" scope="col" nowrap="nowrap">Group (Local)</th>
-                <th class="px-5" scope="col">Airline</th>
-                <th class="px-5" scope="col" nowrap="nowrap">Code - Numeric Alpha</th>
-                <th class="px-5" scope="col" nowrap="nowrap">Code - Alpha</th>
-                <th class="px-5" scope="col" nowrap="nowrap">Email Notification Group</th>
-                <th class="px-5" scope="col">Description</th>
-                <th class="px-5" scope="col" nowrap="nowrap">Description (Local)</th>
-                <th class="px-5" scope="col">Explanatiom</th>
-                <th class="px-5" scope="col" nowrap="nowrap">Explanatiom (Local)</th>
-                <th class="px-5" scope="col">Actions</th>
+                <th class="px-2 sorting_disabled" scope="col" style="width: 50px !important">Sel</th>
+                <th class="px-3 align-middle text-center" scope="col">No.</th>
+                <th class="px-3" scope="col">Group</th>
+                <th class="px-3" scope="col" nowrap="nowrap">Group (Local)</th>
+                <th class="px-3" scope="col">Airline</th>
+                <th class="px-3" scope="col" nowrap="nowrap">Code - Numeric Alpha</th>
+                <th class="px-3" scope="col" nowrap="nowrap">Code - Alpha</th>
+                <th class="px-3" scope="col" nowrap="nowrap">Email Notification Group</th>
+                <th class="px-3" scope="col">Description</th>
+                <th class="px-3" scope="col" nowrap="nowrap">Description (Local)</th>
+                <th class="px-3" scope="col">Explanatiom</th>
+                <th class="px-3" scope="col" nowrap="nowrap">Explanatiom (Local)</th>
+                <th class="px-3" scope="col">Actions</th>
             </tr>
         </thead>
         <tbody>

@@ -33,7 +33,7 @@ class FlightController extends Controller
                 // $airlineIds = is_array($request->airline_id) ? $request->airline_id : explode(',', $request->airline_id);
                 $query->whereIn('airline_id',$request->airline_id);
             }
-           
+
             if ($request->has('flight') && !empty($request->flight)) {
                 $query->where('flight_info','LIKE','%'.$request->flight.'%');
             }
@@ -49,7 +49,7 @@ class FlightController extends Controller
             $currentDate            =   Carbon::now();
             $startOfDay             =   $currentDate->startOfDay();
             $endOfDay               =   $currentDate->copy()->endOfDay();
-            
+
             $startDate              =   Carbon::parse($startOfDay);
             $endDate                =   Carbon::parse($endOfDay);
             if (!empty($request->from_date) && !empty($request->to_date)) {
@@ -66,7 +66,7 @@ class FlightController extends Controller
                           ->orWhereIn('arrival_airport_id', $h_airports);
                 });
 
-            
+
             if ($request->flightsFor == 'Live') {
                 $query->where('status','Active');
             } elseif ($request->flightsFor == 'AutoCreated') {
@@ -77,8 +77,8 @@ class FlightController extends Controller
                 $query->where('status','Removed');
             } elseif ($request->flightsFor == 'ManualCreated') {
                 $query->where('created_by_email',2);
-            } 
-            
+            }
+
 
             $query->whereNotNull('airline_id')->orderBy('scheduled_departure_time');
 
@@ -107,7 +107,7 @@ class FlightController extends Controller
                                 })
                                 ->orWhereHas('aircraft', function($q) use ($searchValue) {
                                     $q->where('name', 'LIKE', "%$searchValue%");
-                                });                            
+                                });
                         });
                     }
                 }, true)
@@ -141,7 +141,7 @@ class FlightController extends Controller
                         }
 
                         if ($row->status != "Cancelled") {
-                            $actions    .=  '<button type="button" class="py-1 deleteBtn rounded-end cancelFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
+                            $actions    .=  '<button type="button" class="py-1 deleteBtn cancelFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
                         }
 
                         if ($row->status != "Removed") {
@@ -251,32 +251,32 @@ class FlightController extends Controller
                     if (!empty($row->departureAirport)) {
                         $departure     =   $row->departureAirport->iata_code;
                     }
-                    return $departure;                    
+                    return $departure;
                 })
                 ->addColumn('arrival', function ($row) {
                     $arrival     =   "-";
                     if (!empty($row->arrivalAirport)) {
                         $arrival     =   $row->arrivalAirport->iata_code;
                     }
-                    return $arrival;                    
+                    return $arrival;
                 })
                 ->addColumn('aircraft_type', function ($row) {
                     $aircraft_type     =   "-";
                     if (isset($row->aircraftType) && !empty($row->aircraftType)) {
                         $aircraft_type     =   $row->aircraftType->iata_name;
                     }
-                    return $aircraft_type;                    
+                    return $aircraft_type;
                 })
                 ->addColumn('aircraft', function ($row) {
                     $aircraft     =   "-";
                     if (isset($row->aircraft) && !empty($row->aircraft)) {
                         $aircraft     =   $row->aircraft->name;
                     }
-                    return $aircraft;                    
+                    return $aircraft;
                 })
                 ->addColumn('staff_assigned', function ($row) {
                     $aircraft     =   "-";
-                    return $aircraft;                    
+                    return $aircraft;
                 })
                 ->addColumn('notes', function ($row) {
                     $notes     =   "";
@@ -286,7 +286,7 @@ class FlightController extends Controller
                     if (!empty($row->note_2)) {
                         $notes .= '<br>'.$row->note_2;
                     }
-                    return $notes;                    
+                    return $notes;
                 })
 
                 ->addColumn('last_updated_user', function ($row) {
@@ -294,7 +294,7 @@ class FlightController extends Controller
                     if (isset($row->updatedBy) && !empty($row->updatedBy)) {
                         $last_updated_user     =   $row->updatedBy->name;
                     }
-                    return $last_updated_user;                    
+                    return $last_updated_user;
                 })
 
                 ->addColumn('last_updated_at', function ($row) {
@@ -302,12 +302,12 @@ class FlightController extends Controller
                     if (!empty($row->updated_at)) {
                         $last_updated_at     =   $row->updated_at;
                     }
-                    return $last_updated_at;                    
+                    return $last_updated_at;
                 })
 
                 ->addColumn('schedule', function ($row) {
                     $schedule     =   "-";
-                    return $schedule;                    
+                    return $schedule;
                 })
 
                 ->addColumn('created_by_user', function ($row) {
@@ -315,7 +315,7 @@ class FlightController extends Controller
                     if (isset($row->createdBy) && !empty($row->createdBy)) {
                         $created_by_user     =   $row->createdBy->name;
                     }
-                    return $created_by_user;                    
+                    return $created_by_user;
                 })
 
                 ->addColumn('created_at', function ($row) {
@@ -323,9 +323,9 @@ class FlightController extends Controller
                     if (!empty($row->created_at)) {
                         $created_at     =   $row->created_at;
                     }
-                    return $created_at;                    
+                    return $created_at;
                 })
-                
+
                 ->rawColumns(['sel','messages','actions','std','etd','atd','abn','sta','eta','tdn','ata','flight','svc_type','departure','arrival','aircraft_type','aircraft','staff_assigned','notes','last_updated_user','last_updated_at','schedule','created_by_user','created_at'])
                 ->make(true);
         }
@@ -380,8 +380,8 @@ class FlightController extends Controller
         try {
             $flight_info    =   null;
             $master_id      =   $request->master_id;
-            $departure_airport_id   =   0; 
-            $arrival_airport_id   =   0; 
+            $departure_airport_id   =   0;
+            $arrival_airport_id   =   0;
             $flt = Flight::where('id',$request->flight_id)->first();
 
             $flightNumber = FlightNumber::where('id',$request->master_id)->first();
@@ -396,11 +396,11 @@ class FlightController extends Controller
                 $departure_airport  =   $request->departure_airport??"";
                 $arrival_airport    =   $request->arrival_airport??"";
 
-                $departure_airport_id   =   0; 
-                $arrival_airport_id   =   0; 
+                $departure_airport_id   =   0;
+                $arrival_airport_id   =   0;
 
                 if (!empty($new_flight_number)) {
-            
+
                     //Origin
                         if (!empty($departure_airport)) {
                             $origin         =   trim($departure_airport);
@@ -430,18 +430,18 @@ class FlightController extends Controller
                             if (!empty($destination_airport)) {
                                 $arrival_airport_id = $destination_airport->id;
                             }
-                        } 
+                        }
                     //Destination
-                    
+
                     $new_flight_number  =   trim($new_flight_number);
-                    $parts = preg_split("/[\s-]+/", $new_flight_number, 2); 
+                    $parts = preg_split("/[\s-]+/", $new_flight_number, 2);
                     if (count($parts) > 1) {
                         $fn     =   trim($parts[1]);
                     } else {
                         $fn     =   $new_flight_number;
                     }
 
-                    
+
                     $flight_number  =   FlightNumber::where([
                         'flight_number' => $fn,
                         'airline_id'=>$flt->airline_id,
@@ -478,7 +478,7 @@ class FlightController extends Controller
                 }
             }
 
-       
+
             $update_data = [
                 "aircraft_id"       =>  $request->aircraft_id??0,
                 "aircraft_type_id"  =>  $request->aircraft_type_id??0,
@@ -495,9 +495,9 @@ class FlightController extends Controller
                 "std"               =>  $request->std??null,
                 "tdn"               =>  $request->tdn??null,
             ];
-            
+
             if (!empty($request->sta) && ($flt->tdn === "" || $flt->tdn === null) && ($flt->ata === "" || $flt->ata === null)) {
-                $update_data['scheduled_arrival_time']  =   $request->sta;  
+                $update_data['scheduled_arrival_time']  =   $request->sta;
             }
 
             Flight::where('id',$request->flight_id)->update($update_data);
@@ -505,7 +505,7 @@ class FlightController extends Controller
 
             $reply = 1;
             $msgs = "Flight update successfully.";
-            
+
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');

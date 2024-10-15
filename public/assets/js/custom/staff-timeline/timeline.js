@@ -441,7 +441,6 @@ function drawVisualization() {
 
             var airportIDs      = $(document).find("#airport").val(),
                 airlineIDs      = $(document).find("#airline").val();
-
             var request, loading = $("#loading-fleetwatch-data"),
                 requestData = {
                     type: "GET",

@@ -1,7 +1,7 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
         <div class="w-100 d-flex h-lg-30px ms-lg-7">
-            <div class="col-sm-1 w-125px ps-1 d-flex">
+            <div class="col-sm-1 w-115px ps-1 d-flex">
                 <input class=" border border-1 border-black mt-3 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox Remove-selectAllCheckbox" flight-for="Remove" type="checkbox" id="selectRemoveAllCheckbox" aria-label="Select All">
                 <label class="mt-2" for="selectRemoveAllCheckbox">Select All</label>
             </div>
