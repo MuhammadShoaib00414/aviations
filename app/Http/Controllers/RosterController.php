@@ -634,7 +634,7 @@ class RosterController extends Controller
 
     public function saveFlightData(Request $request)
     {
-        // dd( request()->ip());
+        // dd( $request->all());
         \DB::beginTransaction();
         try {
             $validatedData = $request->validate([
@@ -786,12 +786,10 @@ class RosterController extends Controller
                                 }
 
                                 // Formatting date and time regardless of flight type
-                                $formattedDate = $timeIn->format('j-M-y');
-                                $formattedTimeIn = $timeIn->format('j-M-y H:i');
-                                $formattedTimeOut = $timeOut->format('j-M-y H:i');
+                                $formattedDate = $timeIn->format('Y-m-d');
+                                $formattedTimeIn = $timeIn->format('Y-m-d H:i');
+                                $formattedTimeOut = $timeOut->format('Y-m-d H:i');
                             }
-
-// dd( $formattedTimeIn, $formattedTimeOut);
                             // Save RosterServiceClient records
                             if (isset($request->users_ids[$flightId][$serviceId])) {
                                 $uniqueUserIds = array_unique($request->users_ids[$flightId][$serviceId]);
