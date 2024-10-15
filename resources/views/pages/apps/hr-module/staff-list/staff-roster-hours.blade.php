@@ -584,32 +584,37 @@
         }
 
 
-
         function loadTotalData(formData) {
             $('a[href="#total"]').on('shown.bs.tab', function () {
-                if (!$.fn.DataTable.isDataTable('#totalDutiesTable')) {
-                    $('#totalDutiesTable').DataTable({
-                        ajax: {
-                            url: '/get-total-roster-hours',
-                            type: 'GET',
-                            data: formData,
-                            error: function (xhr, status, error) {
-                                console.error('Error fetching total duties data:', error);
-                            }
-                        },
-                        columns: [
-                            { data: 'total_office_duties', class: 'text-center' },
-                            { data: 'total_planned_hours', class: 'text-center' },
-                            { data: 'total_actual_hours', class: 'text-center' },
-                            { data: 'normal_hours', class: 'text-center' },
-                            { data: 'night_shift', class: 'text-center' },
-                            { data: 'weekend', class: 'text-center' },
-                            { data: 'public_holiday', class: 'text-center' }
-                        ]
-                    });
-                } else {
-                    $('#totalDutiesTable').DataTable().ajax.reload();
+
+
+                if ($.fn.DataTable.isDataTable('#totalDutiesTable')) {
+                    $('#totalDutiesTable').DataTable().destroy(); // Destroy previous instance if it exists
                 }
+
+                $('#totalDutiesTable').DataTable({
+                    ajax: {
+                        url: '/get-total-roster-hours',
+                        type: 'GET',
+                        data: formData,
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching total duties data:', error);
+                        }
+                    },
+                    columns: [
+                        { data: 'total_office_planned_hours', class: 'text-center' },
+                        { data: 'total_office_actual_hours', class: 'text-center' },
+                        { data: 'total_roster_planned_hours', class: 'text-center' },
+                        { data: 'total_roster_actual_hours', class: 'text-center' },
+                        { data: 'total_planned_hours', class: 'text-center' },
+                        { data: 'total_actual_hours', class: 'text-center' },
+                        { data: 'normal_hours', class: 'text-center' },
+                        { data: 'night_shift', class: 'text-center' },
+                        { data: 'weekend', class: 'text-center' },
+                        { data: 'public_holiday', class: 'text-center' }
+                    ]
+                });
+
             });
         }
     });

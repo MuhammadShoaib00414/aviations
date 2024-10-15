@@ -1418,8 +1418,8 @@
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#byStaffTable')) {
                 $('#byStaffTable').DataTable({
-                    processing: true,
-                    searching: true,
+                    // processing: true,
+                    // searching: true,
                     paging: true,
                     pageLength: 500,
                     lengthMenu: [
