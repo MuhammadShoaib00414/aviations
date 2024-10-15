@@ -1879,22 +1879,21 @@ class StaffController extends Controller
             ->where('status', 'Approved')
             ->where(function ($query) use ($from_date, $to_date) {
                 $query->where(function ($subquery) use ($from_date, $to_date) {
-                    // Case 1: The leave fully covers the date range
+                    // Case 1: The leave fully covers the given date range
                     $subquery->where('start_date', '<=', $from_date)
                         ->where('end_date', '>=', $to_date);
                 })->orWhere(function ($subquery) use ($from_date, $to_date) {
-                    // Case 2: The leave starts within the date range
-                    $subquery->whereBetween('start_date', [$from_date, $to_date]);
+                    // Case 2: The leave starts before or within the date range and ends during or after the date range
+                    $subquery->whereBetween('start_date', [$from_date, $to_date])
+                        ->orWhereBetween('end_date', [$from_date, $to_date]);
                 })->orWhere(function ($subquery) use ($from_date, $to_date) {
-                    // Case 3: The leave ends within the date range
-                    $subquery->whereBetween('end_date', [$from_date, $to_date]);
-                })->orWhere(function ($subquery) use ($from_date, $to_date) {
-                    // Case 4: The leave overlaps the date range partially
+                    // Case 3: The leave starts before the date range and ends during or after the date range
                     $subquery->where('start_date', '<=', $to_date)
                         ->where('end_date', '>=', $from_date);
                 });
             })
             ->exists();
+        // dd($onLeave);
         return $onLeave;
     }
 
