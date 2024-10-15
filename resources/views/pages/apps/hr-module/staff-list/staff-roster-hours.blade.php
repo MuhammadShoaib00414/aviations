@@ -14,10 +14,18 @@
         </script>
     @endpush
     <style>
+        /* Light green for Day Off rows */
+        .day-off {
+            background-color: lightgreen !important;
+        }
 
+        /* Light pink for On Leave rows */
+        .on-leave {
+            background-color: lightpink !important;
+        }
     </style>
     @section('title')
-        Edit Staff
+    Edit Staff
     @endsection
 
     <div class=" d-flex align-items-start">
@@ -41,9 +49,9 @@
             @include('pages.apps.hr-module.staff-list.profile.employee-header')
             <div class="card p-5 pt-0">
 
-                <form id="dateRangeForm"  >
-                      <div class="row  align-items-center mt-4">
-                          <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+                <form id="dateRangeForm">
+                    <div class="row  align-items-center mt-4">
+                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
                             <label class="w-50px text-end pe-1">Period</label>
                             <div class="input-group">
                                 <select type="text" class="input rounded w-125px h-25px">
@@ -55,446 +63,419 @@
                                 </select>
                             </div>
                         </div>
-                          <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
                             <label class="w-50px text-end pe-1">From</label>
                             <div class="input-group">
                                 <input type="date" id="from_date" name="from_date" autocomplete="off"
-                                       class="input rounded w-125px h-25px" value="">
+                                    class="input rounded w-125px h-25px" value="">
                             </div>
                         </div>
-                          <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
                             <label class="w-50px text-end pe-1">To</label>
                             <div class="input-group">
                                 <input type="date" id="to_date" name="to_date" autocomplete="off"
-                                       class="input rounded w-125px h-25px" value="">
+                                    class="input rounded w-125px h-25px" value="">
                             </div>
                         </div>
 
-                            <div class="col-lg-1 col-sm-6 ps-3">
-                                <button type="submit" class="submitButton">Submit</button>
-                            </div>
-                     </div>
+                        <div class="col-lg-1 col-sm-6 ps-3">
+                            <button type="submit" class="submitButton">Submit</button>
+                        </div>
+                    </div>
                 </form>
 
-                        <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
-                            <li class="nav-item-inner" role="presentation">
-                                <a role="tab" aria-selected="true" href="#roster" data-bs-toggle="tab"
-                                   class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
-                                    Duties
-                                    <span class="underline"></span>
+                <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+                    <li class="nav-item-inner" role="presentation">
+                        <a role="tab" aria-selected="true" href="#roster" data-bs-toggle="tab"
+                            class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
+                            Duties
+                            <span class="underline"></span>
 
-                                </a>
-                            </li>
-                            <li class="nav-item-inner ms-2" role="presentation">
-                                <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                                   role="tab" aria-selected="false" href="#total" data-bs-toggle="tab"
-                                   tabindex="-1">
-                                    Total
-                                    <span class="underline"></span>
-                                </a>
-                            </li>
-                            <li class="nav-item-inner ms-2" role="presentation">
-                                <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                                   role="tab" aria-selected="false" href="#daily" data-bs-toggle="tab"
-                                   tabindex="-1">
-                                    Daily
-                                    <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                            role="tab" aria-selected="false" href="#total" data-bs-toggle="tab" tabindex="-1">
+                            Total
+                            <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                            role="tab" aria-selected="false" href="#daily" data-bs-toggle="tab" tabindex="-1">
+                            Daily
+                            <span class="underline"></span>
 
-                                </a>
-                            </li>
-                            <li class="nav-item-inner ms-2" role="presentation">
-                                <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                                   role="tab" aria-selected="false" href="#monthly" data-bs-toggle="tab"
-                                   tabindex="-1">
-                                    Monthly
-                                    <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                            role="tab" aria-selected="false" href="#monthly" data-bs-toggle="tab" tabindex="-1">
+                            Monthly
+                            <span class="underline"></span>
 
-                                </a>
-                            </li>
-                            <li class="nav-item-inner ms-2" role="presentation">
-                                <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                                   role="tab" aria-selected="false" href="#yearly" data-bs-toggle="tab"
-                                   tabindex="-1">
-                                    Yearly
-                                </a>
-                            </li>
-                        </ul>
-                        <div class="tab-content ">
-                            <div class="tab-pane fade show active " id="roster" role="tabpanel"
-                                 aria-labelledby="flightsTab-tab">
-                                <div class="row">
-                                    <div class="col ms-0 searchCol">
-                                        <div class="d-flex align-items-center position-relative my-1">
-                                            <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
+                            role="tab" aria-selected="false" href="#yearly" data-bs-toggle="tab" tabindex="-1">
+                            Yearly
+                        </a>
+                    </li>
+                </ul>
+                <div class="tab-content ">
+                    <div class="tab-pane fade show active " id="roster" role="tabpanel"
+                        aria-labelledby="flightsTab-tab">
+                        <div class="row">
+                            <div class="col ms-0 searchCol">
+                                <div class="d-flex align-items-center position-relative my-1">
+                                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                        class="input rounded py-2 w-250px ps-15" placeholder="Search ">
+                                </div>
+                            </div>
+                            <div class="col-sm-5 mt-1 m-t-1">
+                                <div class="d-flex justify-content-end exportBtns pe-9">
+                                    <button type="button" class="btn btn-primary btn-sm  me-3"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-exit-down fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                        Export
+                                    </button>
+                                    <div id="kt_datatable_export_menu"
+                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                        data-kt-menu="true">
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                                clipboard</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                                Excel</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                        </div>
+                                    </div>
+                                    <div id="kt_datatable_export_buttons" class="d-none"></div>
+                                    <div data-kt-docs-table-toolbar="base">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            <i class="ki-duotone ki-filter fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
                                             </i>
-                                            <input type="text" data-kt-docs-table-filter="search"
-                                                   name="datatables-search" class="input rounded py-2 w-250px ps-15"
-                                                   placeholder="Search ">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-5 mt-1 m-t-1">
-                                        <div class="d-flex justify-content-end exportBtns pe-9">
-                                            <button type="button" class="btn btn-primary btn-sm  me-3"
-                                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                                <i class="ki-duotone ki-exit-down fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                Export
-                                            </button>
-                                            <div id="kt_datatable_export_menu"
-                                                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                                 data-kt-menu="true">
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="copy">Copy to clipboard</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="excel">Export as Excel</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="csv">Export as CSV</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="pdf">Export as PDF</a>
-                                                </div>
+                                            Filters
+                                        </button>
+                                        <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
+                                            data-kt-menu="true" id="kt-toolbar-filter">
+                                            <div class="px-7 py-5">
+                                                <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                             </div>
-                                            <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                            <div data-kt-docs-table-toolbar="base">
-                                                <button type="button" class="btn btn-primary btn-sm"
-                                                        data-kt-menu-trigger="click"
-                                                        data-kt-menu-placement="bottom-end">
-                                                    <i class="ki-duotone ki-filter fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                    </i>
-                                                    Filters
-                                                </button>
-                                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                     data-kt-menu="true" id="kt-toolbar-filter">
-                                                    <div class="px-7 py-5">
-                                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                            <div class="separator border-gray-200"></div>
+                                            <div class="px-7 py-5">
+                                                <section class="mb-10">
+                                                    <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                                    <div class="d-flex flex-column flex-wrap fw-semibold">
+                                                        <select class="form-select form-select-sm form-select-solid"
+                                                            name="filter_status" id="filter_status">
+                                                            <option selected="" value="Y">Online
+                                                            </option>
+                                                            <option value="N">Offline</option>&gt;
+                                                        </select>
                                                     </div>
-                                                    <div class="separator border-gray-200"></div>
-                                                    <div class="px-7 py-5">
-                                                        <section class="mb-10">
-                                                            <label
-                                                                class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                                <select
-                                                                    class="form-select form-select-sm form-select-solid"
-                                                                    name="filter_status" id="filter_status">
-                                                                    <option selected="" value="Y">Online
-                                                                    </option>
-                                                                    <option value="N">Offline</option>&gt;
-                                                                </select>
-                                                            </div>
-                                                        </section>
+                                                </section>
 
-                                                        <div class="d-flex justify-content-end">
-                                                            <button
-                                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                                data-kt-menu-dismiss="true"
-                                                                data-kt-docs-table-filter="reset">Reset
-                                                            </button>
-                                                            <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                                    data-kt-menu-dismiss="true"
-                                                                    data-kt-docs-table-filter="filter">Apply
-                                                            </button>
-                                                        </div>
-                                                    </div>
+                                                <div class="d-flex justify-content-end">
+                                                    <button
+                                                        class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="reset">Reset
+                                                    </button>
+                                                    <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="filter">Apply
+                                                    </button>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="data-table table-responsive align-middle">
-                                    <table id="rosterTable"
-                                           class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
-                                        <thead class="">
-                                        <tr>
-                                            <th class="px-5 align-middle" nowrap="nowrap" >Date</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" >Detail</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" >Airline</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap">Service</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" >PLN - Star Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" >ACT - Star Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" >PLN - Release Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" >ACT - Release Date Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" >Break Time</th>
-                                            <th class="px-5 align-middle" nowrap="nowrap" >RMKS</th>
-
-                                        </tr>
-
-                                        </thead>
-                                        <tbody>
-
-
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            <div class="tab-pane fade " id="office" role="tabpanel"
-                                 aria-labelledby="flightsTab-tab">
-                                <div class="row">
-                                    <div class="col ms-0 searchCol">
-                                        <div class="d-flex align-items-center position-relative my-1">
-                                            <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            <input type="text" data-kt-docs-table-filter="search"
-                                                   name="datatables-search" class="input rounded py-2 w-250px ps-15"
-                                                   placeholder="Search ">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-5 mt-1 m-t-1">
-                                        <div class="d-flex justify-content-end exportBtns pe-9">
-                                            <button type="button" class="btn btn-primary btn-sm  me-3"
-                                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                                <i class="ki-duotone ki-exit-down fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                Export
-                                            </button>
-                                            <div id="kt_datatable_export_menu"
-                                                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                                 data-kt-menu="true">
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="copy">Copy to clipboard</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="excel">Export as Excel</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="csv">Export as CSV</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="pdf">Export as PDF</a>
-                                                </div>
-                                            </div>
-                                            <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                            <div data-kt-docs-table-toolbar="base">
-                                                <button type="button" class="btn btn-primary btn-sm"
-                                                        data-kt-menu-trigger="click"
-                                                        data-kt-menu-placement="bottom-end">
-                                                    <i class="ki-duotone ki-filter fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                    </i>
-                                                    Filters
-                                                </button>
-                                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                     data-kt-menu="true" id="kt-toolbar-filter">
-                                                    <div class="px-7 py-5">
-                                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                                    </div>
-                                                    <div class="separator border-gray-200"></div>
-                                                    <div class="px-7 py-5">
-                                                        <section class="mb-10">
-                                                            <label
-                                                                class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                                <select
-                                                                    class="form-select form-select-sm form-select-solid"
-                                                                    name="filter_status" id="filter_status">
-                                                                    <option selected="" value="Y">Online
-                                                                    </option>
-                                                                    <option value="N">Offline</option>&gt;
-                                                                </select>
-                                                            </div>
-                                                        </section>
-
-                                                        <div class="d-flex justify-content-end">
-                                                            <button
-                                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                                data-kt-menu-dismiss="true"
-                                                                data-kt-docs-table-filter="reset">Reset
-                                                            </button>
-                                                            <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                                    data-kt-menu-dismiss="true"
-                                                                    data-kt-docs-table-filter="filter">Apply
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="data-table table-responsive align-middle">
-                                    <table id="officeDutiesTable"
-                                           class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
-                                        <thead class="">
-                                        <tr>
-                                            <th class="px-5">No</th>
-                                            <th class="px-5">Duty</th>
-                                            <th class="px-5">Airline</th>
-                                            <th class="px-5">Service</th>
-                                            <th class="px-5">Shift</th>
-                                            <th class="px-5" nowrap="nowrap">PLN - Star Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">ACT - Star Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">PLN - Release Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">ACT - Release Date Time</th>
-                                            <th class="px-5" nowrap="nowrap">PLN - Duration</th>
-                                            <th class="px-5" nowrap="nowrap">ACT - Duration</th>
-                                            <th class="px-5">RMKS</th>
-                                            <th class="px-5">Signature</th>
-                                            <th class="px-5">Date</th>
-
-
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-
-                                        </tbody>
-                                    </table>
-
-                                </div>
-                            </div>
-                            <div class="tab-pane fade " id="total" role="tabpanel"
-                                 aria-labelledby="flightsTab-tab">
-                                <div class="row">
-                                    <div class="col ms-0 searchCol">
-                                        <div class="d-flex align-items-center position-relative my-1">
-                                            <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            <input type="text" data-kt-docs-table-filter="search"
-                                                   name="datatables-search" class="input rounded py-2 w-250px ps-15"
-                                                   placeholder="Search ">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-5 mt-1 m-t-1">
-                                        <div class="d-flex justify-content-end exportBtns pe-9">
-                                            <button type="button" class="btn btn-primary btn-sm  me-3"
-                                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                                <i class="ki-duotone ki-exit-down fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                Export
-                                            </button>
-                                            <div id="kt_datatable_export_menu"
-                                                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                                 data-kt-menu="true">
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="copy">Copy to clipboard</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="excel">Export as Excel</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="csv">Export as CSV</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                       data-kt-export="pdf">Export as PDF</a>
-                                                </div>
-                                            </div>
-                                            <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                            <div data-kt-docs-table-toolbar="base">
-                                                <button type="button" class="btn btn-primary btn-sm"
-                                                        data-kt-menu-trigger="click"
-                                                        data-kt-menu-placement="bottom-end">
-                                                    <i class="ki-duotone ki-filter fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                    </i>
-                                                    Filters
-                                                </button>
-                                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                     data-kt-menu="true" id="kt-toolbar-filter">
-                                                    <div class="px-7 py-5">
-                                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                                    </div>
-                                                    <div class="separator border-gray-200"></div>
-                                                    <div class="px-7 py-5">
-                                                        <section class="mb-10">
-                                                            <label
-                                                                class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                                <select
-                                                                    class="form-select form-select-sm form-select-solid"
-                                                                    name="filter_status" id="filter_status">
-                                                                    <option selected="" value="Y">Online
-                                                                    </option>
-                                                                    <option value="N">Offline</option>&gt;
-                                                                </select>
-                                                            </div>
-                                                        </section>
-
-                                                        <div class="d-flex justify-content-end">
-                                                            <button
-                                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                                data-kt-menu-dismiss="true"
-                                                                data-kt-docs-table-filter="reset">Reset
-                                                            </button>
-                                                            <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                                    data-kt-menu-dismiss="true"
-                                                                    data-kt-docs-table-filter="filter">Apply
-                                                            </button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="data-table table-responsive align-middle">
-                                    <table id="totalDutiesTable"
-                                           class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
-                                        <thead class="">
-                                        <tr>
-                                            <th colspan="">Total Office Duties Planned Hours</th>
-                                            <th colspan="">Total Office Duties Actual Hours</th>
-                                            <th colspan="">Total Planned Hours</th>
-                                            <th colspan="">Total Actual Hours</th>
-                                            <th colspan="">Total Total Planned Hours</th>
-                                            <th colspan="">Total Total Actual Hours</th>
-                                            <th colspan="">Normal Hours</th>
-                                            <th colspan="">Night Shift (NS)</th>
-                                            <th colspan="">Weekend (WE)</th>
-                                            <th colspan="">Public Holiday (PH)</th>
-
-
-                                        </tr>
-                                        </thead>
-                                        <tbody>
-
-                                        </tbody>
-                                    </table>
-
-                                </div>
-                            </div>
-                            <div class="tab-pane fade " id="daily" role="tabpanel"
-                                 aria-labelledby="flightsTab-tab">
-                                Daily
-                            </div>
-                            <div class="tab-pane fade " id="monthly" role="tabpanel"
-                                 aria-labelledby="flightsTab-tab">
-                                Monthly
-                            </div>
-                            <div class="tab-pane fade " id="yearly" role="tabpanel"
-                                 aria-labelledby="flightsTab-tab">
-
-                                Yearly
                             </div>
                         </div>
+                        <div class="data-table table-responsive align-middle">
+                            <table id="rosterTable"
+                                class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                <thead class="">
+                                    <tr>
+                                        <th class="px-5 align-middle" nowrap="nowrap">Date</th>
+                                        <th class="px-5 align-middle" nowrap="nowrap">Detail</th>
+                                        <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
+                                        <th class="px-5 align-middle" nowrap="nowrap">Service</th>
+                                        <th class="px-5 align-middle" nowrap="nowrap">PLN - Star Date Time</th>
+                                        <th class="px-5 align-middle" nowrap="nowrap">ACT - Star Date Time</th>
+                                        <th class="px-5 align-middle" nowrap="nowrap">PLN - Release Date Time</th>
+                                        <th class="px-5 align-middle" nowrap="nowrap">ACT - Release Date Time</th>
+                                        <th class="px-5 align-middle" nowrap="nowrap">Break Time</th>
+                                        <th class="px-5 align-middle" nowrap="nowrap">RMKS</th>
+
+                                    </tr>
+
+                                </thead>
+                                <tbody>
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="tab-pane fade " id="office" role="tabpanel" aria-labelledby="flightsTab-tab">
+                        <div class="row">
+                            <div class="col ms-0 searchCol">
+                                <div class="d-flex align-items-center position-relative my-1">
+                                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                        class="input rounded py-2 w-250px ps-15" placeholder="Search ">
+                                </div>
+                            </div>
+                            <div class="col-sm-5 mt-1 m-t-1">
+                                <div class="d-flex justify-content-end exportBtns pe-9">
+                                    <button type="button" class="btn btn-primary btn-sm  me-3"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-exit-down fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                        Export
+                                    </button>
+                                    <div id="kt_datatable_export_menu"
+                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                        data-kt-menu="true">
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                                clipboard</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                                Excel</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                        </div>
+                                    </div>
+                                    <div id="kt_datatable_export_buttons" class="d-none"></div>
+                                    <div data-kt-docs-table-toolbar="base">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            <i class="ki-duotone ki-filter fs-2">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                            Filters
+                                        </button>
+                                        <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
+                                            data-kt-menu="true" id="kt-toolbar-filter">
+                                            <div class="px-7 py-5">
+                                                <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                            </div>
+                                            <div class="separator border-gray-200"></div>
+                                            <div class="px-7 py-5">
+                                                <section class="mb-10">
+                                                    <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                                    <div class="d-flex flex-column flex-wrap fw-semibold">
+                                                        <select class="form-select form-select-sm form-select-solid"
+                                                            name="filter_status" id="filter_status">
+                                                            <option selected="" value="Y">Online
+                                                            </option>
+                                                            <option value="N">Offline</option>&gt;
+                                                        </select>
+                                                    </div>
+                                                </section>
+
+                                                <div class="d-flex justify-content-end">
+                                                    <button
+                                                        class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="reset">Reset
+                                                    </button>
+                                                    <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="filter">Apply
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="data-table table-responsive align-middle">
+                            <table id="officeDutiesTable"
+                                class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                <thead class="">
+                                    <tr>
+                                        <th class="px-5">No</th>
+                                        <th class="px-5">Duty</th>
+                                        <th class="px-5">Airline</th>
+                                        <th class="px-5">Service</th>
+                                        <th class="px-5">Shift</th>
+                                        <th class="px-5" nowrap="nowrap">PLN - Star Date Time</th>
+                                        <th class="px-5" nowrap="nowrap">ACT - Star Date Time</th>
+                                        <th class="px-5" nowrap="nowrap">PLN - Release Date Time</th>
+                                        <th class="px-5" nowrap="nowrap">ACT - Release Date Time</th>
+                                        <th class="px-5" nowrap="nowrap">PLN - Duration</th>
+                                        <th class="px-5" nowrap="nowrap">ACT - Duration</th>
+                                        <th class="px-5">RMKS</th>
+                                        <th class="px-5">Signature</th>
+                                        <th class="px-5">Date</th>
+
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                    <div class="tab-pane fade " id="total" role="tabpanel" aria-labelledby="flightsTab-tab">
+                        <div class="row">
+                            <div class="col ms-0 searchCol">
+                                <div class="d-flex align-items-center position-relative my-1">
+                                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                        class="input rounded py-2 w-250px ps-15" placeholder="Search ">
+                                </div>
+                            </div>
+                            <div class="col-sm-5 mt-1 m-t-1">
+                                <div class="d-flex justify-content-end exportBtns pe-9">
+                                    <button type="button" class="btn btn-primary btn-sm  me-3"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-exit-down fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                        Export
+                                    </button>
+                                    <div id="kt_datatable_export_menu"
+                                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                        data-kt-menu="true">
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                                clipboard</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                                Excel</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                        </div>
+                                        <div class="menu-item px-3">
+                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                        </div>
+                                    </div>
+                                    <div id="kt_datatable_export_buttons" class="d-none"></div>
+                                    <div data-kt-docs-table-toolbar="base">
+                                        <button type="button" class="btn btn-primary btn-sm"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                            <i class="ki-duotone ki-filter fs-2">
+                                                <span class="path1"></span>
+                                                <span class="path2"></span>
+                                            </i>
+                                            Filters
+                                        </button>
+                                        <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
+                                            data-kt-menu="true" id="kt-toolbar-filter">
+                                            <div class="px-7 py-5">
+                                                <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                            </div>
+                                            <div class="separator border-gray-200"></div>
+                                            <div class="px-7 py-5">
+                                                <section class="mb-10">
+                                                    <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                                    <div class="d-flex flex-column flex-wrap fw-semibold">
+                                                        <select class="form-select form-select-sm form-select-solid"
+                                                            name="filter_status" id="filter_status">
+                                                            <option selected="" value="Y">Online
+                                                            </option>
+                                                            <option value="N">Offline</option>&gt;
+                                                        </select>
+                                                    </div>
+                                                </section>
+
+                                                <div class="d-flex justify-content-end">
+                                                    <button
+                                                        class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="reset">Reset
+                                                    </button>
+                                                    <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="filter">Apply
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="data-table table-responsive align-middle">
+                            <table id="totalDutiesTable"
+                                class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                <thead class="">
+                                    <tr>
+                                        <th colspan="">Total Office Duties Planned Hours</th>
+                                        <th colspan="">Total Office Duties Actual Hours</th>
+                                        <th colspan="">Total Planned Hours</th>
+                                        <th colspan="">Total Actual Hours</th>
+                                        <th colspan="">Total Total Planned Hours</th>
+                                        <th colspan="">Total Total Actual Hours</th>
+                                        <th colspan="">Normal Hours</th>
+                                        <th colspan="">Night Shift (NS)</th>
+                                        <th colspan="">Weekend (WE)</th>
+                                        <th colspan="">Public Holiday (PH)</th>
+
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                </tbody>
+                            </table>
+
+                        </div>
+                    </div>
+                    <div class="tab-pane fade " id="daily" role="tabpanel" aria-labelledby="flightsTab-tab">
+                        Daily
+                    </div>
+                    <div class="tab-pane fade " id="monthly" role="tabpanel" aria-labelledby="flightsTab-tab">
+                        Monthly
+                    </div>
+                    <div class="tab-pane fade " id="yearly" role="tabpanel" aria-labelledby="flightsTab-tab">
+
+                        Yearly
+                    </div>
+                </div>
 
             </div>
         </div>
@@ -502,8 +483,8 @@
 
 </x-default-layout>
 <script type="text/javascript">
-    $(document).ready(function() {
-        $('#dateRangeForm').submit(function(e) {
+    $(document).ready(function () {
+        $('#dateRangeForm').submit(function (e) {
             e.preventDefault();
 
 
@@ -542,7 +523,7 @@
                         }
                     },
                     columns: [
-                        { data: 'date', class: 'text-center' }, // Show date on each row
+                        { data: 'date', class: 'text-center' },
                         { data: 'detail', class: 'text-center' },
                         { data: 'airline', class: 'text-center' },
                         { data: 'service', class: 'text-center' },
@@ -552,7 +533,17 @@
                         { data: 'act_release_datetime', class: 'text-center' },
                         { data: 'break_time', class: 'text-center' },
                         { data: 'rmks', class: 'text-center' }
-                    ]
+                    ],
+                    createdRow: function (row, data, dataIndex) {
+                        // Check if the act_start_datetime indicates "Day Off"
+                        if (data.act_start_datetime === 'Day Off') {
+                            $(row).addClass('day-off'); // Add class for Day Off
+                        }
+                        // Check if the act_start_datetime indicates "On Leave"
+                        else if (data.act_start_datetime === 'On Leave') {
+                            $(row).addClass('on-leave'); // Add class for On Leave
+                        }
+                    }
                 });
             } else {
                 $('#rosterTable').DataTable().ajax.reload();

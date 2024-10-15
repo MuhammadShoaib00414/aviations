@@ -990,9 +990,9 @@ table.dataTable td,
 table.dataTable th {
     box-sizing: inherit !important;
 }
-.even {
+/* .even {
     background: #e5f7ff !important;
-}
+} */
 table.dataTable tbody tr > .dtfc-fixed-left,
 table.dataTable tbody tr > .dtfc-fixed-right {
     background-color: inherit !important;
@@ -1001,10 +1001,10 @@ table.dataTable.table-striped > tbody > tr.odd > * {
     box-shadow: none;
 }
 .tableStandard tr:nth-child(even) {
-    background: #e5f7ff !important;
+    /* background: #e5f7ff !important; */
 }
 .tableStandard tr:nth-child(odd) {
-    background: #ffff !important;
+    /* background: #ffff !important; */
 }
 .labelFont {
     font-size: 10px;
