@@ -171,7 +171,7 @@
                                                     return $flightsArrivalTime->format('Y-m-d');
                                                 });
 
-                                                $index = 0;
+                                                $index = 1;
                                                 $totalDurationMinutes = 0;
                                             @endphp
 
@@ -179,6 +179,7 @@
                                             @foreach ($employeeRostersGrouped as $date => $rosters)
 
                                                 @php
+                                                 $index = 1;
                                                     $services = [];
                                                     $totalDurationMinutes = 0;
 
@@ -338,12 +339,14 @@
                                                         <div class="deleteBtn rounded py-1 w-75px">Night</div>
                                                     </td>
                                                     <td style="padding: 3px 8px!important;" class="text-nowrap">
-                                                    <!-- {{ $formattedStartTime }} -->
-                                                      {{$roster->time_in}}
+                                                    {{ \Carbon\Carbon::parse($roster->time_in)->format('j-M-y H:i') }}
+
+                                                   
                                                 </td>
                                                     <td style="padding: 3px 8px!important;" class="text-nowrap">
-                                                    {{$roster->time_out}}
-                                                    <!-- {{ $formattedEndTime }} -->
+                                                  
+                                                    {{ \Carbon\Carbon::parse($roster->time_out)->format('j-M-y H:i') }}
+
                                                 </td>
                                                     <td style="padding: 3px 8px!important;">{{ $diffInHoursAndMinutes }}</td>
                                                     <td style="padding: 3px 8px!important;">
@@ -469,8 +472,8 @@
 
                                                                             </td>
                                                                             <td style="padding: 3px 8px!important;">{{ $service->abbr ?? 'N/A' }}</td>
-                                                                            <td style="padding: 3px 8px!important;">{{$roster->time_in}}</td>
-                                                                            <td style="padding: 3px 8px!important;">{{$roster->time_out}}</td>
+                                                                            <td style="padding: 3px 8px!important;"> {{ \Carbon\Carbon::parse($roster->time_in)->format('j-M-y H:i') }}</td>
+                                                                            <td style="padding: 3px 8px!important;"> {{ \Carbon\Carbon::parse($roster->time_out)->format('j-M-y H:i') }}</td>
                                                                             <td style="padding: 3px 8px!important;">{{ $diffInHoursAndMinutes }}</td>
 
                                                                         </tr>

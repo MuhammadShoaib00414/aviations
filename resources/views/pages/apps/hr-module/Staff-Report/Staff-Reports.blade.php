@@ -1,6 +1,8 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     <style>
 
     </style>
@@ -1417,8 +1419,8 @@
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#byStaffTable')) {
                 $('#byStaffTable').DataTable({
-                    processing: true,
-                    searching: true,
+                    // processing: true,
+                    // searching: true,
                     paging: true,
                     pageLength: 500,
                     lengthMenu: [
@@ -1665,31 +1667,24 @@
                     pageLength: 500,
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
-                        url: '/get-flight-data',  // Corrected URL for fetching flight data
+                        url: '/get-flight-data',
                         type: 'GET',
-                        dataType: 'json',
+                        dataSrc: function (json) {
+                            console.log(json);  // Log response to verify structure
+                            return json.data;   // Ensure 'data' key is an array
+                        },
                         error: function(xhr, status, error) {
                             console.error('Error fetching flight data:', error);
                         }
                     },
-                    columns: [{
-                            data: 'no',
-                            title: 'No'
-                        },
-                        {
-                            data: 'flight',
-                            title: 'Flight'
-                        },
-                        {
-                            data: 'planned_hours',
-                            title: 'Planned Hours'
-                        },
-                        {
-                            data: 'actual_hours',
-                            title: 'Actual Hours'
-                        }
+                    columns: [
+                        { data: 'no', class: 'text-center' },
+                        { data: 'flight', class: 'text-center' },
+                        { data: 'planned_hours', class: 'text-center' },
+                        { data: 'actual_hours', class: 'text-center' }
                     ]
                 });
+
 
                 // Search functionality for the flight table
                 $('#flightSearch').on('keyup', function () {
@@ -1734,39 +1729,39 @@
                 },
                 columns: [{
                         data: 'no',
-                        class: 'w-1 text-center'
+                        class: 'text-center'
                     },
                     {
                         data: 'flight_number',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'svc_type',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'sta',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'std',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'ata',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'atd',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'planned_hours',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'actual_hours',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     }
                 ]
             });

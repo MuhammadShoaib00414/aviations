@@ -189,8 +189,8 @@
                                         class="cursor-pointer">
                                         <td>{{ $j++ }}</td>
                                         <td>{{ $service_name->abbr ?? 'N/A' }}</td>
-                                        <td>{{ $employeeroster->time_in }}</td>
-                                        <td>{{ $employeeroster->time_out }}</td>
+                                        <td> {{ \Carbon\Carbon::parse($employeeroster->time_in )->format('j-M-y H:i') }}</td>
+                                        <td> {{ \Carbon\Carbon::parse($employeeroster->time_out )->format('j-M-y H:i') }}</td>
                                         <td>{{ $durationDifference ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_min ?? '0' }}</td>
@@ -241,8 +241,8 @@
                                                                         class="bg-danger text-light py-1 rounded w-125px">
                                                                         Manually Rostered</div>
                                                                 </td>
-                                                                <td>{{ $emp->sla_time_in }}</td>
-                                                                <td>{{ $emp->sla_time_out }}</td>
+                                                                <td>{{ \Carbon\Carbon::parse($emp->sla_time_in )->format('j-M-y H:i') }}</td>
+                                                                <td>{{ \Carbon\Carbon::parse($emp->sla_time_out  )->format('j-M-y H:i') }}</td>
                                                                 <td>{{ $diffInHoursAndMinutes }}</td>
                                                                 {{-- <td></td> --}}
                                                             </tr>
