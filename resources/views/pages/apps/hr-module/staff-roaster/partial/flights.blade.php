@@ -2,7 +2,7 @@
     use Carbon\Carbon;
     use Carbon\CarbonInterval;
 @endphp
-<table class="table tableStandard table-bordered table-hover border-dark mt-2 align-top">
+<table class="table tableStandard table-bordered border-dark mt-2 align-top">
     <thead class="">
         <tr>
             <th class="px-5 w-40px">No</th>
@@ -61,7 +61,7 @@
                 <td>{{ $i++ }}</td>
                 <td>
                     <div class="row">
-                        <div class="col-4">
+                        <div class="col-lg-4 col-sm-12">
                             <!-- Airline Picture and Flight Information -->
                             <div class="staff-img d-flex align-items-start mb-2">
                                 @if ($airline_pic && $airline_pic->picture)
@@ -92,7 +92,7 @@
                             @endif
 
                         </div>
-                        <div class="col-8">
+                        <div class="col-lg-8 col-sm-12">
                             <!-- Service Information -->
                             <div class="d-flex align-items-center w-100">
                                 <div class="w-125px fs-6 text-start">Station:</div>
@@ -129,7 +129,7 @@
                 </td>
                 <td class="px-0" style="padding: 3px 0px!important;">
                     <div class="data-table table-responsive align-top">
-                        <table class="table tableStandard table-bordered table-hover border-dark align-top mb-0">
+                        <table class="table tableStandard table-bordered border-dark align-top mb-0">
                             <thead>
                                 <tr>
                                     <th rowspan="2" class="align-middle text-nowrap px-5 ">No</th>
@@ -189,8 +189,8 @@
                                         class="cursor-pointer">
                                         <td>{{ $j++ }}</td>
                                         <td>{{ $service_name->abbr ?? 'N/A' }}</td>
-                                        <td>{{ $employeeroster->time_in }}</td>
-                                        <td>{{ $employeeroster->time_out }}</td>
+                                        <td> {{ \Carbon\Carbon::parse($employeeroster->time_in )->format('j-M-y H:i') }}</td>
+                                        <td> {{ \Carbon\Carbon::parse($employeeroster->time_out )->format('j-M-y H:i') }}</td>
                                         <td>{{ $durationDifference ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_min ?? '0' }}</td>
@@ -241,8 +241,8 @@
                                                                         class="bg-danger text-light py-1 rounded w-125px">
                                                                         Manually Rostered</div>
                                                                 </td>
-                                                                <td>{{ $emp->sla_time_in }}</td>
-                                                                <td>{{ $emp->sla_time_out }}</td>
+                                                                <td>{{ \Carbon\Carbon::parse($emp->sla_time_in )->format('j-M-y H:i') }}</td>
+                                                                <td>{{ \Carbon\Carbon::parse($emp->sla_time_out  )->format('j-M-y H:i') }}</td>
                                                                 <td>{{ $diffInHoursAndMinutes }}</td>
                                                                 {{-- <td></td> --}}
                                                             </tr>

@@ -122,7 +122,7 @@
                 </div>
             </div>
             <div class="data-table table-responsive  " >
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle" id="kt_table_aircraft">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="kt_table_aircraft">
                     <thead class="text-center">
                         <tr>
                             <th rowspan="2" class="px-5 align-middle">Id</th>
@@ -252,7 +252,7 @@
                 </div>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                         <tr>
                             <th rowspan="2" class="px-5 align-middle">Id</th>
@@ -471,7 +471,7 @@
                 </div>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                         <tr>
                             <th rowspan="2" class="px-5 align-middle">Id</th>

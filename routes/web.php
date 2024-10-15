@@ -14,6 +14,7 @@ use App\Http\Controllers\Apps\PermissionManagementController;
 use App\Http\Controllers\Apps\RoleManagementController;
 use App\Http\Controllers\Apps\UserManagementController;
 use App\Http\Controllers\Auth\SocialiteController;
+use App\Http\Controllers\Auth\TwoFactorController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\LibraryController;
 use App\Http\Controllers\StaffLocationController;
@@ -85,6 +86,11 @@ Route::get('/clear-cache', function () {
             </div>';
 });
 
+
+Route::get('2fa/verify', [TwoFactorController::class, 'index'])->name('2fa.verify');
+Route::post('2fa/verify', [TwoFactorController::class, 'verify'])->name('2fa.verify.post');
+
+
 // Route::view('/staff-report', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
 
 // Route::get('/airline.php', [sla_data_view_controller::class, 'index'])->name('todos.index');
@@ -141,10 +147,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     Route::name('user-management.')->group(function () {
-        Route::resource('/user-management/users', UserManagementController::class);
+
+//        Route::resource('/user-management/users', UserManagementController::class);
         Route::resource('/user-management/roles', RoleManagementController::class);
         Route::resource('/user-management/permissions', PermissionManagementController::class);
     });
+
+    Route::get('/users-admin',[UserManagementController::class, 'userAdminList'])->name('admin-list');
 
 
     Route::name('hr.')->group(function () {
@@ -192,7 +201,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
 
         // Office Duties in Staff Profile
-        Route::get('/get-profile-office-duties', [StaffController::class, 'staffOfficeDuties']);
+        Route::get('/get-profile-roster-duties', [StaffController::class, 'staffOfficeDuties']);
 
         // Get Total Roster Hours
         Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
@@ -630,10 +639,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //Flight Tracker Begin
         // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
-        // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
+        Route::view('/flight-tracker-html', 'pages.apps.flight-tracker.index_html');
+        Route::view('/flight-tracker-history', 'pages.apps.flight-tracker.flighttracker');
         Route::get('flight-tracker',[FlightTrackerController::class,'index'])->name('flight-tracker.index');
         Route::get('flight-tracker-data',[FlightTrackerController::class,'flightTrackerData'])->name('flight-tracker.flightTrackerData');
         Route::get('ft-flight-messages',[FlightTrackerController::class,'flightMessages'])->name('flight-tracker.flightMessages');
+
+        Route::get('flight-tracker-history/{id?}',[FlightTrackerController::class,'flightTrackerHistory'])->name('flight-tracker.flightTrackerHistory');
+        Route::get('fth-flights',[FlightTrackerController::class,'flightTrackerHistoryFlights'])->name('flight-tracker.flightTrackerHistoryFlights');
         //Flight Tracker End
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');

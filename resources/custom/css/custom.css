@@ -42,16 +42,6 @@ td.g-row {
 .flight_watch_container td.b-row {
     background: #d5ffbe;
 }
-@media (min-width: 768px) {
-    .col-sm-5 {
-        width: 41.66666667%;
-    }
-}
-@media (min-width: 768px) {
-    .col-sm-7 {
-        width: 58.33333333%;
-    }
-}
 .nav-line-tabs .nav-item:first-child .nav-link {
     margin-left: 0.5rem !important;
 }
@@ -81,14 +71,6 @@ h3#m_arrv_airport {
     color: #032e66 !important;
     font-size: 1.39rem;
     margin-top: 4px;
-}
-th.table-heading-bag {
-    text-align: center;
-    background: #686868;
-    padding: 3px !important;
-    font-weight: 700;
-    font-size: 16px;
-    border: 5px solid transparent !important;
 }
 span.label.bg-color-blue {
     font-size: 0.6rem;
@@ -261,12 +243,6 @@ tr.ops-body.odd {
 .StaffCol {
     border-bottom: 1px solid lightgray;
 }
-.staffForm {
-    margin: 0px !important;
-}
-.staffBtns {
-    text-align: end !important;
-}
 .nextBtn {
     background-color: #3378b9 !important;
     border: 1px solid #3378b9;
@@ -309,9 +285,6 @@ th.table-heading {
     background-color: #b6d8fe;
     min-height: 100px;
     font-size: 0.8rem;
-}
-.upperHead {
-    display: flex;
 }
 .square1 {
     background-color: #cef3d2;
@@ -421,6 +394,10 @@ td {
     width: 61px;
     background: #7dd7ff !important;
     padding: 0;
+    border: 1px solid #ddd !important;
+}
+table.dataTable thead tr>.dtfc-fixed-left{
+    background: #7dd7ff !important;
     border: 1px solid #ddd !important;
 }
 .tableStandard tr,
@@ -627,6 +604,10 @@ textarea:valid ~ label {
     background-color: rgb(240, 160, 11) !important;
     border: 2px solid rgb(240, 160, 11) !important;
 }
+.submitButton-orange {
+    background-color: #ff6c00 !important;
+    border: 2px solid #ff6c00 !important;
+}
 ::-webkit-scrollbar {
     width: 6px;
 }
@@ -694,7 +675,7 @@ input[type="file"]::file-selector-button {
         margin-top: 5px !important;
     }
     .steps a {
-        width: 100px !important;
+        width: 108px !important;
     }
     .steps [aria-current] {
         width: 125px !important;
@@ -990,8 +971,16 @@ table.dataTable td,
 table.dataTable th {
     box-sizing: inherit !important;
 }
+table.dataTable th {
+    background: #7dd7ff !important;
+    border: 1px solid #ddd !important;
+    font-weight: bold
+}
 .even {
     background: #e5f7ff !important;
+}
+.odd {
+    background: #fff !important;
 }
 table.dataTable tbody tr > .dtfc-fixed-left,
 table.dataTable tbody tr > .dtfc-fixed-right {
@@ -1001,11 +990,11 @@ table.dataTable.table-striped > tbody > tr.odd > * {
     box-shadow: none;
 }
 .tableStandard tr:nth-child(even) {
-    background: #e5f7ff !important;
+    /* background: #e5f7ff !important; */
 }
 .tableStandard tr:nth-child(odd) {
-    background: #ffff !important;
+    /* background: #ffff !important; */
 }
 .labelFont {
-    font-size: 10px;
+    font-size: 11px;
 }

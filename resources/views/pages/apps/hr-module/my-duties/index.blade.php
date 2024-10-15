@@ -154,8 +154,12 @@
                         $flight_info = 'N/A';
                         $departureAirport = 'N/A';
                         $arrivalAirport = 'N/A';
-//                        $airline_icao_codes_str = '-';
+                        $airline_icao_codes_str = '-';
                     }
+
+                    //office Duty Airline
+                    $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
+                    $offAirline_icao_codes_str = $offAirline->icao ?? '-';
 
                    // Show Break Time
                     $breaks = \App\Models\HRM\StaffBreak::where('roster_service_employee_id', $rosEmployee->id)->get();
@@ -202,7 +206,11 @@
                         <td>{{$condition_name}}</td>
                     @endif
 
-                    <td>{{ $airline_icao_codes_str }}</td>
+                    @if($roster->type == 1)
+                        <td>{{ $airline_icao_codes_str }}</td>
+                    @else
+                    <td>{{$offAirline_icao_codes_str}}</td>
+                    @endif
                     @if($roster->type == 1)
                         <td>{{ $slaService->abbr }}</td>
                     @elseif($roster->type == 2)
@@ -445,7 +453,7 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         // Initialize DateTimePicker with date range
-        function initDateTimePicker(plannedStart, plannedEnd,fromElement,toElement ) {
+        function initDateTimePicker(plannedStart, plannedEnd ) {
 
             $(".datetimepicker-input").datetimepicker({
                 format: 'y-M-d H:i',
@@ -454,8 +462,6 @@
                 minDate: plannedStart ? new Date(plannedStart) : false, // Set min date to planned start
                 maxDate: plannedEnd ? new Date(plannedEnd) : false, // Set max date to planned end
             });
-
-
 
         }
 

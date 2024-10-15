@@ -72,7 +72,7 @@
         <table class="table mt-4 align-middle tableStandard w-100" id="licenseApprovalTable">
             <thead class="text-center w-100">
             <tr class="align-middle w-100">
-                <th class="align-middle text-center" scope="col">No.</th>
+                <th class="align-middle text-center px-2" scope="col">No.</th>
                 <th scope="col" class="px-5">Decode</th>
                 <th scope="col" class="px-5">Name</th>
                 <th scope="col" class="px-5">Attached Licenses/Approvals</th>
@@ -187,7 +187,7 @@
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
                         url: "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
-                        
+
                         type: "GET",
                     },
                     "columns": [

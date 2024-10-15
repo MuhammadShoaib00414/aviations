@@ -636,7 +636,7 @@ class RosterController extends Controller
 
     public function saveFlightData(Request $request)
     {
-        // dd( request()->ip());
+        // dd( $request->all());
         \DB::beginTransaction();
         try {
             $validatedData = $request->validate([
@@ -742,7 +742,9 @@ class RosterController extends Controller
                                 ->whereBetween(DB::raw('DATE(flight_datetime)'), [$fromDate, $toDate])
                                 ->first();
 
+
                             if ($service) {
+
                                 // Determine if the flight type is arrival or departure
                                 if ($checkFlight->flight_type == 'arrivalflight' && $service->arrival_service == 1) {
                                     $baseTime = \Carbon\Carbon::parse($flight->sta);
@@ -788,12 +790,10 @@ class RosterController extends Controller
                                 }
 
                                 // Formatting date and time regardless of flight type
-                                $formattedDate = $timeIn->format('j-M-y');
-                                $formattedTimeIn = $timeIn->format('j-M-y H:i');
-                                $formattedTimeOut = $timeOut->format('j-M-y H:i');
+                                $formattedDate = $timeIn->format('Y-m-d');
+                                $formattedTimeIn = $timeIn->format('Y-m-d H:i');
+                                $formattedTimeOut = $timeOut->format('Y-m-d H:i');
                             }
-
-// dd( $formattedTimeIn, $formattedTimeOut);
                             // Save RosterServiceClient records
                             if (isset($request->users_ids[$flightId][$serviceId])) {
                                 $uniqueUserIds = array_unique($request->users_ids[$flightId][$serviceId]);
@@ -1149,8 +1149,8 @@ class RosterController extends Controller
                 'shift_id' => $request->shift_id[$index],
                 'time_in' => $timeIn,
                 'time_out' => $timeOut,
-//                'date' => $combinedDate->format('Y-m-d'),
-                'date' => $combinedDate->format('j-M-y'),
+                'date' => $combinedDate->format('Y-m-d'),
+//                'date' => $combinedDate->format('j-M-y'),
                 'remark' => $request->remarks[$index] ?? null,
                 'sla_id' => $sla,
                 'entry_time' => now(),
@@ -1278,7 +1278,7 @@ class RosterController extends Controller
                 'last_name' => $employee->last_name,
                 'onLeave' => $employee->isOnLeaveDuring($flightDateTime, $employee),  // Your logic to check leave
                 'hasOffDay' => $employee->hasOffDayOn($flightDateTime, $employee),    // Your logic to check off days
-                'notAvailable' => $employee->hasNotAvailable($flightDateTime, $employee) 
+                'notAvailable' => $employee->hasNotAvailable($flightDateTime, $employee)
             ];
 
             $availableEmployees[] = $empDetails;

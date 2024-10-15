@@ -968,7 +968,7 @@
                         <i class="fas fa-chevron-right"></i>
                     </button>
                 </div>
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
                     id="kt_table_aircraft_registration">
                     <thead class="text-center">
                         <tr>
@@ -1115,7 +1115,7 @@
                 </div>
             </div>
             <div class="table-responsive">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
                     id="engineTable">
                     <thead class="text-center">
                         <tr>

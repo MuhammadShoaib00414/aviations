@@ -4,6 +4,7 @@ namespace App\Http\Controllers\HRM;
 
 use App\Models\HRM\Attendance;
 use App\Models\HRM\Condition;
+use App\Models\HRM\Roster;
 use App\Models\HRM\Shift;
 use App\Models\LeaveApproval;
 use File;
@@ -87,15 +88,15 @@ class StaffController extends Controller
         // dd('sa');
         if (\Auth::user()->can('Create Employee')) {
             $company_settings = Utility::settings();
-            $documents        = Document::where('created_by', \Auth::user()->id)->get();
-            $branches         = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-            $departments      = Department::get()->pluck('name', 'id');
+            $documents = Document::where('created_by', \Auth::user()->id)->get();
+            $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $departments = Department::get()->pluck('name', 'id');
             // $designations     = Designation::get()->pluck('name', 'id');
-            $designations     = Position::get()->pluck('name', 'id');
+            $designations = Position::get()->pluck('name', 'id');
 
-            $employees        = User::where('created_by', \Auth::user()->id)->get();
-            $employeesId      = \Auth::user()->employeeIdFormat($this->employeeNumber());
-            $users            = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
+            $employees = User::where('created_by', \Auth::user()->id)->get();
+            $employeesId = \Auth::user()->employeeIdFormat($this->employeeNumber());
+            $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
 
             $maxHour = Setting::where('name', 'max_hour')->value('value');
             $minHours = Setting::where('name', 'min_hours')->value('value');
@@ -140,10 +141,10 @@ class StaffController extends Controller
                 return redirect()->back()->withInput()->with('error', $messages->first());
             }
 
-            $objUser        = User::find(\Auth::user()->id);
+            $objUser = User::find(\Auth::user()->id);
 
             $total_employee = $objUser->countEmployees();
-            $plan           = 1;
+            $plan = 1;
             // dd($plan);
             $date = date("Y-m-d H:i:s");
             $default_language = DB::table('settings')->select('value')->where('name', 'default_language')->where('created_by', \Auth::user()->creatorId())->first();
@@ -161,12 +162,12 @@ class StaffController extends Controller
 
                     if ($result == 1) {
                         $filenameWithExt = $request->file('document')[$key]->getClientOriginalName();
-                        $filename        = pathinfo($filenameWithExt, PATHINFO_FILENAME);
-                        $extension       = $request->file('document')[$key]->getClientOriginalExtension();
+                        $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+                        $extension = $request->file('document')[$key]->getClientOriginalExtension();
                         $fileNameToStore = $filename . '_' . time() . '.' . $extension;
-                        $dir             = 'uploads/document/';
+                        $dir = 'uploads/document/';
 
-                        $image_path      = $dir . $fileNameToStore;
+                        $image_path = $dir . $fileNameToStore;
 
                         $path = \App\Models\Utility::upload_coustom_file($request, 'document', $fileNameToStore, $dir, $key, []);
 
@@ -183,8 +184,8 @@ class StaffController extends Controller
             $user = User::create(
                 [
                     'name' => $request['name'],
-                    'first_name'  => $request['first_name'],
-                    'last_name'  => $request['last_name'],
+                    'first_name' => $request['first_name'],
+                    'last_name' => $request['last_name'],
                     'email' => $request['email'],
                     'password' => Hash::make($request['password']),
                     'type' => 'employee',
@@ -214,13 +215,13 @@ class StaffController extends Controller
                 [
                     'user_id' => $user->id,
                     'name' => $request['name'],
-                    'first_name'  => $request['first_name'],
-                    'last_name'  => $request['last_name'],
-                    'company'  => $request['contractor'] == 0 ? $request['company'] : null,
-                    'company_id'  => $request['contractor'] == 1 ? $request['company_id'] : null,
-                    'id_card_number'  => $request['id_card_number'],
-                    'id_card_expiry'  => $request['id_card_expiry'],
-                    'contractor'  => $request['contractor'],
+                    'first_name' => $request['first_name'],
+                    'last_name' => $request['last_name'],
+                    'company' => $request['contractor'] == 0 ? $request['company'] : null,
+                    'company_id' => $request['contractor'] == 1 ? $request['company_id'] : null,
+                    'id_card_number' => $request['id_card_number'],
+                    'id_card_expiry' => $request['id_card_expiry'],
+                    'contractor' => $request['contractor'],
                     'dob' => $request['dob'],
                     'gender' => $request['gender'],
                     'phone' => $request->input('phone'),
@@ -246,8 +247,8 @@ class StaffController extends Controller
                     'max_hours' => $request['max_hours'],
 
                     'min_hours' => $request['min_hours'],
-                    'report_id' =>  $request['report_id'],
-                    'alternate_report_to' =>  $request['alternate_report_to'],
+                    'report_id' => $request['report_id'],
+                    'alternate_report_to' => $request['alternate_report_to'],
                     'created_by' => Auth::user()->id,
                     'emergency_contact_name' => $request->input('emergency_contact_name'),
                     'emergency_contact_number' => $request->input('emergency_contact_number'),
@@ -263,7 +264,7 @@ class StaffController extends Controller
 
                 // Create a new EmployeeNotAvailability instance for each day
                 $availability = new EmployeeNotAvailability([
-                    'employee_id' =>  $employee->id,
+                    'employee_id' => $employee->id,
                     'days' => $day,
                 ]);
 
@@ -279,12 +280,12 @@ class StaffController extends Controller
 
                     if ($result == 1) {
                         $filenameWithExt = $request->file('document')[$key]->getClientOriginalName();
-                        $filename        = pathinfo($filenameWithExt, PATHINFO_FILENAME);
-                        $extension       = $request->file('document')[$key]->getClientOriginalExtension();
+                        $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+                        $extension = $request->file('document')[$key]->getClientOriginalExtension();
                         $fileNameToStore = $filename . '_' . time() . '.' . $extension;
-                        $dir             = 'uploads/document/';
+                        $dir = 'uploads/document/';
 
-                        $image_path      = $dir . $fileNameToStore;
+                        $image_path = $dir . $fileNameToStore;
 
                         $path = \App\Models\Utility::upload_coustom_file($request, 'document', $fileNameToStore, $dir, $key, []);
 
@@ -337,15 +338,15 @@ class StaffController extends Controller
 
 
         if (\Auth::user()->can('Edit Employee')) {
-            $documents    = Document::where('created_by', \Auth::user()->id)->get();
-            $branches     = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-            $departments  = Department::get()->pluck('name', 'id');
-            $positionName  = Department::get()->pluck('name', 'id');
+            $documents = Document::where('created_by', \Auth::user()->id)->get();
+            $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
+            $departments = Department::get()->pluck('name', 'id');
+            $positionName = Department::get()->pluck('name', 'id');
             // $designations = Designation::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
-            $employee     = Employee::find($id);
-            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
-            $assets =    Asset::where('employee_id', '=', $id)->get();
-            $userDetail =  Employee::with('user', 'airports')->find($id);
+            $employee = Employee::find($id);
+            $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $assets = Asset::where('employee_id', '=', $id)->get();
+            $userDetail = Employee::with('user', 'airports')->find($id);
 
 
             // Employee Leave Request
@@ -446,11 +447,9 @@ class StaffController extends Controller
 //                ->get();
 
 
-
-
-            $designations     = Position::get()->pluck('name', 'id');
+            $designations = Position::get()->pluck('name', 'id');
             // dd($designations);
-            $reportto   = Employee::with('user')->where('id', $userDetail->report_id)->first();
+            $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
 
             $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)
                 ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
@@ -471,12 +470,12 @@ class StaffController extends Controller
             $airports = DB::table('airports')->where('handling_airport', 1)->get();
             $companies = Company::where('status', 1)->get();
 
-            $employees_airport  = Employee::whereHas('airports', function ($query) {
+            $employees_airport = Employee::whereHas('airports', function ($query) {
                 $query->where('handling_airport', 1);
             })->with('airports')->get();
             $allAirports = Airport::where('handling_airport', 1)->get();
-            $users            = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
-            $employeeassets   = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
+            $users = Employee::with(['designation', 'branch'])->where('designated_approver', 1)->get();
+            $employeeassets = Employee::where('id', '=', $id)->get()->pluck('name', 'id');
 
             $reportToPositionId = $userDetail->report_id;
 
@@ -489,13 +488,40 @@ class StaffController extends Controller
             $leavetypes = LeaveType::get();
 
             $day_off = EmployeeOffDay::where('employee_id', $id)->first();
-            return view('pages.apps.hr-module.staff-list.edit', compact('positionName',
-                'allLeave', 'employeesReportingTo', 'employeeassets', 'users', 'allAirports',
-                'employees_airport', 'companies', 'reportto', 'airports', 'leaves', 'employeenotavailability',
-                'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations',
-                'documents', 'leavetypes','pendingLeaves','pendingApprovalDeclineLeaves',
-                'reviewOverridenLeaves','inlineLeaves','approvedLeaves','declinedLeaves','voidLeaves',
-                'allLeaves','finalApprovalApprovedLeaves','finalApprovalDeclinedLeaves','day_off'));
+            return view('pages.apps.hr-module.staff-list.edit', compact(
+                'positionName',
+                'allLeave',
+                'employeesReportingTo',
+                'employeeassets',
+                'users',
+                'allAirports',
+                'employees_airport',
+                'companies',
+                'reportto',
+                'airports',
+                'leaves',
+                'employeenotavailability',
+                'userDetail',
+                'assets',
+                'employee',
+                'employeesId',
+                'branches',
+                'departments',
+                'designations',
+                'documents',
+                'leavetypes',
+                'pendingLeaves',
+                'pendingApprovalDeclineLeaves',
+                'reviewOverridenLeaves',
+                'inlineLeaves',
+                'approvedLeaves',
+                'declinedLeaves',
+                'voidLeaves',
+                'allLeaves',
+                'finalApprovalApprovedLeaves',
+                'finalApprovalDeclinedLeaves',
+                'day_off'
+            ));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -507,16 +533,16 @@ class StaffController extends Controller
         $id = Crypt::decrypt($id);
 
         if (\Auth::user()->can('Edit Employee')) {
-            $documents    = Document::where('created_by', \Auth::user()->creatorId())->get();
-            $branches     = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $departments  = Department::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
+            $documents = Document::where('created_by', \Auth::user()->creatorId())->get();
+            $branches = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
+            $departments = Department::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
             $designations = Designation::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $employee     = Employee::find($id);
-            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
-            $assets =    Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
+            $employee = Employee::find($id);
+            $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $assets = Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
             // dd($assets );
-            $userDetail =  Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find($id);
-            $employeenotavailability =  EmployeeNotAvailability::where('employee_id', $id)->get();
+            $userDetail = Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find($id);
+            $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->get();
 
             $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
@@ -544,16 +570,16 @@ class StaffController extends Controller
         $id = Crypt::decrypt($id);
 
         if (\Auth::user()->can('Edit Employee')) {
-            $documents    = Document::where('created_by', \Auth::user()->creatorId())->get();
-            $branches     = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $departments  = Department::get()->pluck('name', 'id');
+            $documents = Document::where('created_by', \Auth::user()->creatorId())->get();
+            $branches = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
+            $departments = Department::get()->pluck('name', 'id');
             $designations = Designation::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $employee     = Employee::find($id);
-            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
-            $assets =    Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
+            $employee = Employee::find($id);
+            $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $assets = Asset::where('created_by', '=', \Auth::user()->creatorId())->get();
             // dd($assets );
-            $userDetail =  Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find($id);
-            $employeenotavailability =  EmployeeNotAvailability::where('employee_id', $id)->get();
+            $userDetail = Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find($id);
+            $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->get();
 
             $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
@@ -567,7 +593,7 @@ class StaffController extends Controller
             $services = Service::distinct('abbr')->get();
             $airlineData = Airline::with('country')
                 ->orderByDesc('picture')->get();
-            $userDetail =  Employee::with('user', 'airports')->find($id);
+            $userDetail = Employee::with('user', 'airports')->find($id);
             $reportToPositionId = $userDetail->report_id;
             $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
                 ->where('id', '!=', $id)
@@ -631,7 +657,6 @@ class StaffController extends Controller
     }
 
 
-
     public function update(Request $request, $id)
     {
 
@@ -671,12 +696,12 @@ class StaffController extends Controller
                             Utility::changeStorageLimit(\Auth::user()->creatorId(), $file_path);
 
                             $filenameWithExt = $request->file('document')[$key]->getClientOriginalName();
-                            $filename        = pathinfo($filenameWithExt, PATHINFO_FILENAME);
-                            $extension       = $request->file('document')[$key]->getClientOriginalExtension();
+                            $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+                            $extension = $request->file('document')[$key]->getClientOriginalExtension();
                             $fileNameToStore = $filename . '_' . time() . '.' . $extension;
-                            $dir             = 'uploads/document/';
+                            $dir = 'uploads/document/';
 
-                            $image_path      = $dir . $fileNameToStore;
+                            $image_path = $dir . $fileNameToStore;
 
                             $path = \App\Models\Utility::upload_coustom_file($request, 'document', $fileNameToStore, $dir, $key, []);
                             if (!empty($employee_document)) {
@@ -686,9 +711,9 @@ class StaffController extends Controller
                                 $employee_document->document_value = $fileNameToStore;
                                 $employee_document->save();
                             } else {
-                                $employee_document                 = new EmployeeDocument();
-                                $employee_document->employee_id    = $employee->employee_id;
-                                $employee_document->document_id    = $key;
+                                $employee_document = new EmployeeDocument();
+                                $employee_document->employee_id = $employee->employee_id;
+                                $employee_document->document_id = $key;
                                 $employee_document->document_value = $fileNameToStore;
                                 $employee_document->save();
                             }
@@ -721,7 +746,7 @@ class StaffController extends Controller
             }
 
             $employee = Employee::findOrFail($id);
-            $input    = $request->all();
+            $input = $request->all();
             $employee->fill($input)->save();
             if ($request->salary) {
                 return redirect()->route('setsalary.index')->with('success', 'Employee successfully updated.');
@@ -742,8 +767,8 @@ class StaffController extends Controller
     {
 
         if (Auth::user()->can('Delete Employee')) {
-            $employee      = Employee::findOrFail($id);
-            $user          = User::where('id', '=', $employee->user_id)->first();
+            $employee = Employee::findOrFail($id);
+            $user = User::where('id', '=', $employee->user_id)->first();
             $emp_documents = EmployeeDocument::where('employee_id', $employee->employee_id)->get();
             $ContractEmployee = Contract::where('employee_name', '=', $employee->user_id)->get();
             $payslips = PaySlip::where('created_by', $id)->get();
@@ -779,23 +804,22 @@ class StaffController extends Controller
     }
 
 
-
     public function show($id)
     {
 
         if (\Auth::user()->can('Show Employee')) {
             try {
-                $empId        = \Illuminate\Support\Facades\Crypt::decrypt($id);
+                $empId = \Illuminate\Support\Facades\Crypt::decrypt($id);
             } catch (\RuntimeException $e) {
                 return redirect()->back()->with('error', __('Employee not avaliable'));
             }
-            $documents    = Document::where('created_by', \Auth::user()->creatorId())->get();
-            $branches     = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $departments  = Department::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
+            $documents = Document::where('created_by', \Auth::user()->creatorId())->get();
+            $branches = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
+            $departments = Department::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
             $designations = Designation::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $employee     = Employee::find($empId);
-            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
-            $empId        = Crypt::decrypt($id);
+            $employee = Employee::find($empId);
+            $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $empId = Crypt::decrypt($id);
 
             //     $employee     = Employee::find($empId);
             // $branch= Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
@@ -805,7 +829,6 @@ class StaffController extends Controller
             return redirect()->back()->with('error', __('Permission denied.'));
         }
     }
-
 
 
     function employeeNumber()
@@ -849,7 +872,7 @@ class StaffController extends Controller
 
         $employees = (new EmployeesImport())->toArray(request()->file('file'))[0];
         $totalCustomer = count($employees) - 1;
-        $errorArray    = [];
+        $errorArray = [];
 
         for ($i = 1; $i <= count($employees) - 1; $i++) {
 
@@ -871,30 +894,30 @@ class StaffController extends Controller
                 $user->save();
                 $user->assignRole('Employee');
                 $employeeData = new Employee();
-                $employeeData->employee_id      = $this->employeeNumber();
-                $employeeData->user_id             = $user->id;
+                $employeeData->employee_id = $this->employeeNumber();
+                $employeeData->user_id = $user->id;
             }
 
 
-            $employeeData->name                = $employee[0];
-            $employeeData->dob                 = $employee[1];
-            $employeeData->gender              = $employee[2];
-            $employeeData->phone               = $employee[3];
-            $employeeData->address             = $employee[4];
-            $employeeData->email               = $employee[5];
-            $employeeData->password            = \Hash::make($employee[6]);
-            $employeeData->employee_id         = $this->employeeNumber();
-            $employeeData->branch_id           = $employee[8];
-            $employeeData->department_id       = $employee[9];
-            $employeeData->designation_id      = $employee[10];
-            $employeeData->company_doj         = $employee[11];
+            $employeeData->name = $employee[0];
+            $employeeData->dob = $employee[1];
+            $employeeData->gender = $employee[2];
+            $employeeData->phone = $employee[3];
+            $employeeData->address = $employee[4];
+            $employeeData->email = $employee[5];
+            $employeeData->password = \Hash::make($employee[6]);
+            $employeeData->employee_id = $this->employeeNumber();
+            $employeeData->branch_id = $employee[8];
+            $employeeData->department_id = $employee[9];
+            $employeeData->designation_id = $employee[10];
+            $employeeData->company_doj = $employee[11];
             $employeeData->account_holder_name = $employee[12];
-            $employeeData->account_number      = $employee[13];
-            $employeeData->bank_name           = $employee[14];
+            $employeeData->account_number = $employee[13];
+            $employeeData->bank_name = $employee[14];
             $employeeData->bank_identifier_code = $employee[15];
-            $employeeData->branch_location     = $employee[16];
-            $employeeData->tax_payer_id        = $employee[17];
-            $employeeData->created_by          = \Auth::user()->creatorId();
+            $employeeData->branch_location = $employee[16];
+            $employeeData->tax_payer_id = $employee[17];
+            $employeeData->created_by = \Auth::user()->creatorId();
 
             if (empty($employeeData)) {
 
@@ -909,10 +932,10 @@ class StaffController extends Controller
 
         if (empty($errorArray)) {
             $data['status'] = 'success';
-            $data['msg']    = __('Record successfully imported');
+            $data['msg'] = __('Record successfully imported');
         } else {
             $data['status'] = 'error';
-            $data['msg']    = count($errorArray) . ' ' . __('Record imported fail out of' . ' ' . $totalCustomer . ' ' . 'record');
+            $data['msg'] = count($errorArray) . ' ' . __('Record imported fail out of' . ' ' . $totalCustomer . ' ' . 'record');
 
 
             foreach ($errorArray as $errorData) {
@@ -942,18 +965,18 @@ class StaffController extends Controller
 
         $selectedPosition = Position::find($request->designation_id);
 
-        $reportToPosition = Position::where('name', !empty($selectedPosition)?$selectedPosition->report_to:"")->first();
-        $alternateReportToPosition = Position::where('name', !empty($selectedPosition)?$selectedPosition->alternate_report_to:"")->first();
+        $reportToPosition = Position::where('name', !empty($selectedPosition) ? $selectedPosition->report_to : "")->first();
+        $alternateReportToPosition = Position::where('name', !empty($selectedPosition) ? $selectedPosition->alternate_report_to : "")->first();
 
         $reportToPositionId = $selectedPosition ? $reportToPosition->id : null;
         $alternateReportToPositionId = $alternateReportToPosition ? $alternateReportToPosition->id : null;
 
         $formattedEmployees = [
-            'id' => !empty($selectedPosition)?$selectedPosition->id:"",
+            'id' => !empty($selectedPosition) ? $selectedPosition->id : "",
             'reportToPositionId' => $reportToPositionId,
             'alternateReportToPositionId' => $alternateReportToPositionId,
-            'name_position' => !empty($selectedPosition)?$selectedPosition->report_to:"",
-            'alternate_name_position' => !empty($selectedPosition)?$selectedPosition->alternate_report_to:"", // Initialize alternate name position as empty
+            'name_position' => !empty($selectedPosition) ? $selectedPosition->report_to : "",
+            'alternate_name_position' => !empty($selectedPosition) ? $selectedPosition->alternate_report_to : "", // Initialize alternate name position as empty
         ];
 
         return response()->json($formattedEmployees);
@@ -983,10 +1006,9 @@ class StaffController extends Controller
     public function getPositions(Request $request)
     {
 
-        $selectedPosition = Position::where('department_id',$request->department_id)->get();
+        $selectedPosition = Position::where('department_id', $request->department_id)->get();
         return response()->json($selectedPosition);
     }
-
 
 
     public function profile(Request $request)
@@ -1023,17 +1045,17 @@ class StaffController extends Controller
     public function profileShow($id)
     {
         if (\Auth::user()->can('Show Employee Profile')) {
-            $empId        = Crypt::decrypt($id);
-            $documents    = Document::where('created_by', \Auth::user()->creatorId())->get();
-            $branches     = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $departments  = Department::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
+            $empId = Crypt::decrypt($id);
+            $documents = Document::where('created_by', \Auth::user()->creatorId())->get();
+            $branches = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
+            $departments = Department::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
             $designations = Designation::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
-            $employee     = Employee::find($empId);
+            $employee = Employee::find($empId);
             if ($employee == null) {
-                $employee     = Employee::where('user_id', $empId)->first();
+                $employee = Employee::where('user_id', $empId)->first();
             }
 
-            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
 
             return view('employee.show', compact('employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         } else {
@@ -1047,7 +1069,7 @@ class StaffController extends Controller
 
         $time = date_create($request->month);
         $firstDayofMOnth = (date_format($time, 'Y-m-d'));
-        $lastDayofMonth =    \Carbon\Carbon::parse($request->month)->endOfMonth()->toDateString();
+        $lastDayofMonth = \Carbon\Carbon::parse($request->month)->endOfMonth()->toDateString();
         $objUser = \Auth::user();
 
         $usersList = User::where('created_by', '=', $objUser->creatorId())
@@ -1070,7 +1092,7 @@ class StaffController extends Controller
             $userdetails->where('date', '<=', $lastDayofMonth);
         }
         if (!empty($request->employee)) {
-            $userdetails->where(['user_id'  => $request->employee]);
+            $userdetails->where(['user_id' => $request->employee]);
         }
         $userdetails = $userdetails->get();
 
@@ -1096,7 +1118,7 @@ class StaffController extends Controller
         $secs = strtotime($settings['company_start_time']) - strtotime("00:00");
         $result = date("H:i", strtotime($settings['company_end_time']) - $secs);
         $obj = [
-            'date' =>  \Auth::user()->dateFormat($date),
+            'date' => \Auth::user()->dateFormat($date),
             'app_name' => env('APP_NAME'),
             'employee_name' => $employees->name,
             'address' => !empty($employees->address) ? $employees->address : '',
@@ -1111,6 +1133,7 @@ class StaffController extends Controller
         $joiningletter->content = JoiningLetter::replaceVariable($joiningletter->content, $obj);
         return view('employee.template.joiningletterpdf', compact('joiningletter', 'employees'));
     }
+
     public function joiningletterDoc($id)
     {
         $users = \Auth::user();
@@ -1124,9 +1147,8 @@ class StaffController extends Controller
         $result = date("H:i", strtotime($settings['company_end_time']) - $secs);
 
 
-
         $obj = [
-            'date' =>  \Auth::user()->dateFormat($date),
+            'date' => \Auth::user()->dateFormat($date),
 
             'app_name' => env('APP_NAME'),
             'employee_name' => $employees->name,
@@ -1159,13 +1181,13 @@ class StaffController extends Controller
         $result = date("H:i", strtotime($settings['company_end_time']) - $secs);
         $date1 = date_create($employees->company_doj);
         $date2 = date_create($employees->termination_date);
-        $diff  = date_diff($date1, $date2);
+        $diff = date_diff($date1, $date2);
         $duration = $diff->format("%a days");
 
         if (!empty($termination->termination_date)) {
 
             $obj = [
-                'date' =>  \Auth::user()->dateFormat($date),
+                'date' => \Auth::user()->dateFormat($date),
                 'app_name' => env('APP_NAME'),
                 'employee_name' => $employees->name,
                 'payroll' => !empty($employees->salaryType->name) ? $employees->salaryType->name : '',
@@ -1181,6 +1203,7 @@ class StaffController extends Controller
         $experience_certificate->content = ExperienceCertificate::replaceVariable($experience_certificate->content, $obj);
         return view('employee.template.ExpCertificatepdf', compact('experience_certificate', 'employees'));
     }
+
     public function ExpCertificateDoc($id)
     {
         $currantLang = \Cookie::get('LANGUAGE');
@@ -1190,17 +1213,18 @@ class StaffController extends Controller
         $termination = Termination::where('employee_id', $id)->where('created_by', \Auth::user()->creatorId())->first();
         $experience_certificate = ExperienceCertificate::where('lang', $currantLang)->where('created_by', \Auth::user()->creatorId())->first();
         $date = date('Y-m-d');
-        $employees = Employee::where('id', $id)->where('created_by', \Auth::user()->creatorId())->first();;
+        $employees = Employee::where('id', $id)->where('created_by', \Auth::user()->creatorId())->first();
+        ;
         $settings = \App\Models\Utility::settings();
         $secs = strtotime($settings['company_start_time']) - strtotime("00:00");
         $result = date("H:i", strtotime($settings['company_end_time']) - $secs);
         $date1 = date_create($employees->company_doj);
         $date2 = date_create($employees->termination_date);
-        $diff  = date_diff($date1, $date2);
+        $diff = date_diff($date1, $date2);
         $duration = $diff->format("%a days");
         if (!empty($termination->termination_date)) {
             $obj = [
-                'date' =>  \Auth::user()->dateFormat($date),
+                'date' => \Auth::user()->dateFormat($date),
                 'app_name' => env('APP_NAME'),
                 'employee_name' => $employees->name,
                 'payroll' => !empty($employees->salaryType->name) ? $employees->salaryType->name : '',
@@ -1215,6 +1239,7 @@ class StaffController extends Controller
         $experience_certificate->content = ExperienceCertificate::replaceVariable($experience_certificate->content, $obj);
         return view('employee.template.ExpCertificatedocx', compact('experience_certificate', 'employees'));
     }
+
     public function NocPdf($id)
     {
         $users = \Auth::user();
@@ -1229,7 +1254,7 @@ class StaffController extends Controller
 
 
         $obj = [
-            'date' =>  \Auth::user()->dateFormat($date),
+            'date' => \Auth::user()->dateFormat($date),
             'employee_name' => $employees->name,
             'designation' => !empty($employees->designation->name) ? $employees->designation->name : '',
             'app_name' => env('APP_NAME'),
@@ -1238,6 +1263,7 @@ class StaffController extends Controller
         $noc_certificate->content = NOC::replaceVariable($noc_certificate->content, $obj);
         return view('employee.template.Nocpdf', compact('noc_certificate', 'employees'));
     }
+
     public function NocDoc($id)
     {
         $users = \Auth::user();
@@ -1252,7 +1278,7 @@ class StaffController extends Controller
 
 
         $obj = [
-            'date' =>  \Auth::user()->dateFormat($date),
+            'date' => \Auth::user()->dateFormat($date),
             'employee_name' => $employees->name,
             'designation' => !empty($employees->designation->name) ? $employees->designation->name : '',
             'app_name' => env('APP_NAME'),
@@ -1335,17 +1361,17 @@ class StaffController extends Controller
 
         if (\Auth::user()->can('Edit Employee')) {
 
-            $employee     = Employee::find($id);
-            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
-            $userDetail =  Employee::with('user', 'airports')->find($id);
+            $employee = Employee::find($id);
+            $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $userDetail = Employee::with('user', 'airports')->find($id);
             $reportToPositionId = $userDetail->report_id;
             $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
                 ->where('id', '!=', $id)
                 ->first();
 
-            $readAndSigns = ReadAndSign::where('employee_id',$employee->id)->get();
+            $readAndSigns = ReadAndSign::where('employee_id', $employee->id)->get();
 
-            return view('pages.apps.hr-module.staff-list.staff-redesign', compact('userDetail','employee','employeesId', 'employeesReportingTo','readAndSigns'));
+            return view('pages.apps.hr-module.staff-list.staff-redesign', compact('userDetail', 'employee', 'employeesId', 'employeesReportingTo', 'readAndSigns'));
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -1373,9 +1399,9 @@ class StaffController extends Controller
         $id = Crypt::decrypt($id);
 
         if (\Auth::user()->can('Edit Employee')) {
-            $employee     = Employee::find($id);
-            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
-            $userDetail =  Employee::with('user', 'airports')->find($id);
+            $employee = Employee::find($id);
+            $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $userDetail = Employee::with('user', 'airports')->find($id);
             $reportToPositionId = $userDetail->report_id;
             $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
                 ->where('id', '!=', $id)
@@ -1385,9 +1411,17 @@ class StaffController extends Controller
             // Show License Attachments
             $attachLicenses = AttachLicense::where('employee_id', $id)->get();
 
-            return view('pages.apps.hr-module.staff-list.staff-license-approval',
-                compact('userDetail', 'employeesReportingTo', 'employee',
-                    'employeesId','licenseApprovals','attachLicenses'));
+            return view(
+                'pages.apps.hr-module.staff-list.staff-license-approval',
+                compact(
+                    'userDetail',
+                    'employeesReportingTo',
+                    'employee',
+                    'employeesId',
+                    'licenseApprovals',
+                    'attachLicenses'
+                )
+            );
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -1408,7 +1442,7 @@ class StaffController extends Controller
         $attachLicense->license_id = $request->license_id;
         $attachLicense->employee_id = $employee->id;
         $attachLicense->doi = $request->doi;
-        $attachLicense->dex= $request->dex;
+        $attachLicense->dex = $request->dex;
         $attachLicense->created_by = now();
         $attachLicense->save();
 
@@ -1418,7 +1452,7 @@ class StaffController extends Controller
         $attachLicenseHistory = new AttachLicenseHistory();
         $attachLicenseHistory->attach_license_id = $attachLicense->id;
         $attachLicenseHistory->previous = 'Added';
-        $attachLicenseHistory->new = 'License: ' . $licenseName .'|'
+        $attachLicenseHistory->new = 'License: ' . $licenseName . '|'
             . ' Date of Issue: ' . $attachLicense->doi . '|'
             . ' Date of Expiry: ' . $attachLicense->dex;
         $attachLicenseHistory->created_by = $employee->id;
@@ -1441,13 +1475,13 @@ class StaffController extends Controller
             $file = $request->file('document');
             $filename = time() . '_' . $file->getClientOriginalName();
             $file->move(public_path('uploads/attach-license-document'), $filename);
-            $attachLicense->document= $filename;
+            $attachLicense->document = $filename;
             $attachLicense->updated_by = now();
             $attachLicense->save();
 
 
             $history = new AttachLicenseHistory();
-            $history->attach_license_id= $attachLicense->id;
+            $history->attach_license_id = $attachLicense->id;
             $history->previous = $previousDocument;
             $history->new = 'Attachment File: ' . $filename;
             $history->created_by = $attachLicense->employee_id;
@@ -1513,24 +1547,26 @@ class StaffController extends Controller
         return redirect()->back()->with('success', 'License deleted successfully');
     }
 
-// Show History
+    // Show History
     public function showHistory($id)
     {
         $attachLicenseHistory = AttachLicenseHistory::where('attach_license_id', $id)->get();
-        return view('pages.apps.hr-module.staff-list.license-history',
-            compact('attachLicenseHistory'));
+        return view(
+            'pages.apps.hr-module.staff-list.license-history',
+            compact('attachLicenseHistory')
+        );
     }
 
- // Staff Roster Hours
+    // Staff Roster Hours
 
     public function staffRosterHour($id)
     {
         $id = Crypt::decrypt($id);
 
         if (\Auth::user()->can('Edit Employee')) {
-            $employee     = Employee::find($id);
-            $employeesId  = \Auth::user()->employeeIdFormat($employee->employee_id);
-            $userDetail =  Employee::with('user', 'airports')->find($id);
+            $employee = Employee::find($id);
+            $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
+            $userDetail = Employee::with('user', 'airports')->find($id);
             $reportToPositionId = $userDetail->report_id;
             $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
                 ->where('id', '!=', $id)
@@ -1544,9 +1580,16 @@ class StaffController extends Controller
                     $query->where('status', '=', '1');
                 })->get();
 
-            return view('pages.apps.hr-module.staff-list.staff-roster-hours',
-                compact('userDetail', 'employeesReportingTo', 'employee',
-                    'employeesId','rosterEmployees'));
+            return view(
+                'pages.apps.hr-module.staff-list.staff-roster-hours',
+                compact(
+                    'userDetail',
+                    'employeesReportingTo',
+                    'employee',
+                    'employeesId',
+                    'rosterEmployees'
+                )
+            );
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -1554,106 +1597,317 @@ class StaffController extends Controller
     }
 
     // Office Duties Report
-    public function staffOfficeDuties(Request $request)
+
+
+    public function staffOfficeDutiesAleem(Request $request)
     {
-
-
         $user_id = Auth::user();
-
         $employee = Employee::where('user_id', $user_id->id)->first();
 
+        // Convert the date range into 'Y-m-d' format for comparison
+        $from_date = date('Y-m-d', strtotime($request->from_date));
+        $to_date = date('Y-m-d', strtotime($request->to_date));
 
-        $rosterType = '2'; // Example roster type for office duties
-
-        $rosterEmployees = RosterServiceClient::where('employee_id', $employee->id)
+        // Fetch roster duties based on the date range
+        $rosterDuties = RosterServiceClient::where('employee_id', $employee->id)
             ->with(['rosterService.flight', 'rosterService.slaService'])
-            ->where('is_active', '1')
-            ->whereHas('roster', function ($query) use ($rosterType) {
-                $query->where('type', '=', $rosterType);
-                $query->where('status', '=', '1');
-            })->get();
+            ->whereHas('roster', function ($query) {
+                $query->where('status', '1');
+            })
+            ->whereBetween('date', [$from_date, $to_date])
+            ->get();
+
+        $data = $rosterDuties->map(function ($duty) {
 
 
-
-        // Format the data for DataTables
-        $data = $rosterEmployees->map(function ($duty, $key) {
-            // Show Duty
-            $condition = Condition::where('id',$duty->condition_id)->first();
-            $condition_name = $condition->name ?? '-';
-
-            // Show Airline
-             $flight_id = $duty->rosterService->flight_id;
-
-             // Show Service
-             $sla_id =  $duty->sla_id;
-             $service= Service::where('id', $sla_id)->first();
-             $service_name = $service->abbr ?? '-';
-
-            // Show Shift
-            $shift = Shift::where('id',$duty->shift_id)->first();
-            $shift_name = $shift->shift_name ?? '-';
-
-            // Planned Start Time and Planned End Time
-            $plannedStart =  Carbon::parse($duty->time_in)->format('d-M-y H:i');
-            $plannedEnd = Carbon::parse($duty->time_out)->format('d-M-y H:i');
-
-            // Planned Duration
-            $plannedDuration = Carbon::parse($duty->time_in)->diffInHours($duty->time_out);
+            $roster = Roster::where('id', $duty->roster_id)->first();
 
 
-            // Actual Start time and Actual End Time
-            $actualStart =  $duty->actual_time_in ? Carbon::parse($duty->actual_time_in)->format('d-M-y H:i') : '-';
-            $actualEnd = $duty->actual_time_out ? Carbon::parse($duty->actual_time_out)->format('d-M-y H:i') : '-';
+            // Show Detail Section
+            if ($roster->type == 1) {
+                // Roster Duty Data
+                $flight = $duty->rosterService->flight;
+                $flight_info = $flight->flight_info;
 
-            // Actual Duration
-            $actualDuration = $duty->actual_time_in ? Carbon::parse($duty->actual_time_in)->diffInHours($duty->actual_time_out) : '-';
+                $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
+                $arrivalAirport = Airport::where('id', $flight->arrival_airport_id)->first();
 
 
+                $slaService = $duty->rosterService->slaService;
+                if ($slaService->turnaround_service == 1) {
+                    $serviceType = 'TURNAROUND';
+                    $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+                } elseif ($slaService->departure_service == 1) {
+                    $serviceType = 'DEPARTURE';
+                    $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+                } elseif ($slaService->arrival_service == 1) {
+                    $serviceType = 'ARRIVAL';
+                    $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
+                }
+
+                //Show Detail
+                $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
+                    '<div class="d-flex">' .
+                    '<div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">' .
+                    $serviceType . '</div>' . $scheduledTime . '</div>';
+
+                // Show Airline
+                $airline = Airline::where('id', $flight->airline_id)->first();
+                $airline_icao = $airline->icao ?? '-';
+
+                // Show Serive
+                $service_abbr = $slaService->abbr ?? '-';
+
+
+            } else {
+                // Office Duty Data
+
+                // Get Condition
+                $condition = Condition::where('id', $duty->condition_id)->first();
+                $condition_name = $condition->name ?? '-';
+
+                // Show Detail
+                $detail = $condition_name;
+
+                // Show Airline
+                $airline = Airline::where('id', $duty->airline_id)->first();
+                $airline_icao = $airline->icao ?? '-';
+
+                // Show Service
+                $service = Service::where('id', $duty->sla_id)->first();
+                $service_abbr = $service->abbr ?? '-';
+
+
+            }
+
+            // Show Time In and Time Out
+            $timeIn = date('d-M-Y h:i', strtotime($duty->time_in));
+            $timeOut = date('d-M-Y h:i', strtotime($duty->time_out));
+
+            // Show Actual Time In and Action Time Out
+            $actualTimeIn = $duty->actual_time_in ? date('d-M-Y h:i', strtotime($duty->actual_time_in)) : '-';
+            $actualTimeOut = $duty->actual_time_out ? date('d-M-Y h:i', strtotime($duty->actual_time_out)) : '-';
+
+
+            // Show Break
+
+            $totalBreakMinutes = 0;
+
+            $breaks = StaffBreak::where('roster_service_employee_id', $duty->id)->get();
+
+            foreach ($breaks as $break) {
+                $breakStart = Carbon::parse($break->from);
+                $breakEnd = Carbon::parse($break->to);
+
+                // Calculate total break minutes
+                $totalBreakMinutes += $breakEnd->diffInMinutes($breakStart);
+            }
+
+            $totalBreakHours = floor($totalBreakMinutes / 60);
+
+            $totalBreakMinutes = $totalBreakMinutes % 60; // Remaining minutes after converting to hours
+
+            $totalBreakTime = sprintf('%02d:%02d', $totalBreakHours, $totalBreakMinutes);
 
 
             return [
-                'no' => $key + 1,
-                'duty' => $condition_name,
-                'airline' => '-',
-                'service' => $service_name,
-                'shift' => $shift_name,
-                'pln_start_time' => $plannedStart,
-                'act_start_time' => $actualStart,
-                'pln_release_time' =>$plannedEnd,
-                'act_release_time' => $actualEnd,
-                'pln_duration' => $plannedDuration, // Add calculation for this field if needed
-                'act_duration' => $actualDuration,  // Add calculation for this field if needed
-                'remarks' => $duty->remark ?? '-',
-                'signature' => $duty->signature ?? '-',
-                'date' => $duty->date
+                'date' => date('d-M-Y', strtotime($duty->date)),
+                'detail' => $detail,
+                'airline' => $airline_icao,
+                'service' => $service_abbr,
+                'pln_start_datetime' => $timeIn,
+                'act_start_datetime' => $actualTimeIn,
+                'pln_release_datetime' => $timeOut,
+                'act_release_datetime' => $actualTimeOut,
+                'break_time' => $totalBreakTime,
+                'rmks' => $duty->remark ?? '-',
             ];
         });
 
-        return response()->json([
-            'data' => $data
-        ]);
+
+        return response()->json($data);
     }
+
+    public function staffOfficeDuties(Request $request)
+    {
+        $user_id = Auth::user();
+        $employee = Employee::where('user_id', $user_id->id)->first();
+        $from_date = Carbon::parse($request->from_date);
+        $to_date = Carbon::parse($request->to_date);
+
+        $from_date_leave =($request->from_date);
+        $to_date_leave =($request->to_date);
+
+        $employeeOffDays = \DB::table('employee_off_days')
+            ->where('employee_id', $employee->id)
+            ->value('off_days');
+        $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
+        $data = [];
+        $currentDate = $from_date->copy();
+        while ($currentDate->lte($to_date)) {
+            $currentDayOfWeek = $currentDate->format('l'); // 'l' returns full day name (e.g., "Saturday")
+            $duty = RosterServiceClient::where('employee_id', $employee->id)
+                ->with(['rosterService.flight', 'rosterService.slaService'])
+                ->whereHas('roster', function ($query) {
+                    $query->where('status', '1');
+                })
+                ->whereDate('date', $currentDate->format('Y-m-d'))
+                ->first();
+            if ($duty) {
+                $roster = Roster::where('id', $duty->roster_id)->first();
+                if ($roster->type == 1) {
+                    // Roster Duty Data
+                    $flight = $duty->rosterService->flight;
+                    $flight_info = $flight->flight_info;
+
+                    $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
+                    $arrivalAirport = Airport::where('id', $flight->arrival_airport_id)->first();
+
+
+                    $slaService = $duty->rosterService->slaService;
+                    if ($slaService->turnaround_service == 1) {
+                        $serviceType = 'TURNAROUND';
+                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+                    } elseif ($slaService->departure_service == 1) {
+                        $serviceType = 'DEPARTURE';
+                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+                    } elseif ($slaService->arrival_service == 1) {
+                        $serviceType = 'ARRIVAL';
+                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
+                    }
+
+                    //Show Detail
+                    $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
+                        '<div class="d-flex">' .
+                        '<div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">' .
+                        $serviceType . '</div>' . $scheduledTime . '</div>';
+
+                    // Show Airline
+                    $airline = Airline::where('id', $flight->airline_id)->first();
+                    $airline_icao = $airline->icao ?? '-';
+
+                    // Show Serive
+                    $service_abbr = $slaService->abbr ?? '-';
+                } else {
+                    // Get Condition
+                    $condition = Condition::where('id', $duty->condition_id)->first();
+                    $condition_name = $condition->name ?? '-';
+
+                    // Show Detail
+                    $detail = $condition_name;
+
+                    // Show Airline
+                    $airline = Airline::where('id', $duty->airline_id)->first();
+                    $airline_icao = $airline->icao ?? '-';
+
+                    // Show Service
+                    $service = Service::where('id', $duty->sla_id)->first();
+                    $service_abbr = $service->abbr ?? '-';
+                }
+                $timeIn = date('d-M-Y h:i', strtotime($duty->time_in));
+                $actualTimeIn = $duty->actual_time_in ? date('d-M-Y h:i', strtotime($duty->actual_time_in)) : '-';
+                $timeOut = date('d-M-Y h:i', strtotime($duty->time_out));
+                $actualTimeOut = $duty->actual_time_out ? date('d-M-Y h:i', strtotime($duty->actual_time_out)) : '-';
+                $totalBreakMinutes = 0;
+                $breaks = StaffBreak::where('roster_service_employee_id', $duty->id)->get();
+                foreach ($breaks as $break) {
+                    $breakStart = Carbon::parse($break->from);
+                    $breakEnd = Carbon::parse($break->to);
+                    $totalBreakMinutes += $breakEnd->diffInMinutes($breakStart);
+                }
+                $totalBreakTime = sprintf('%02d:%02d', floor($totalBreakMinutes / 60), $totalBreakMinutes % 60);
+                $isDayOff = in_array($currentDayOfWeek, $offDays);
+                $data[] = [
+                    'date' => $currentDate->format('d-M-Y') . ($isDayOff ? ' (Day Off)' : ''),
+                    'detail' => $detail,
+                    'airline' => $airline_icao,
+                    'service' => $service_abbr,
+                    'pln_start_datetime' => $timeIn,
+                    'act_start_datetime' => $actualTimeIn,
+                    'pln_release_datetime' => $timeOut,
+                    'act_release_datetime' => $actualTimeOut,
+                    'break_time' => $totalBreakTime,
+                    'rmks' => $duty->remark ?? '-',
+                ];
+            } else {
+                if (in_array($currentDayOfWeek, $offDays)) {
+                    $data[] = [
+                        'date' => $currentDate->format('d-M-Y'),
+                        'detail' => '-',
+                        'airline' => '-',
+                        'service' => '-',
+                        'pln_start_datetime' => '-',
+                        'act_start_datetime' => 'Day Off',
+                        'pln_release_datetime' => '-',
+                        'act_release_datetime' => '-',
+                        'break_time' => '-',
+                        'rmks' => '-',
+                    ];
+                }
+
+                $onleave = $this->isOnLeaveDuringUserReport($from_date_leave, $to_date_leave, $employee);
+                if ($onleave) {
+                    $data[] = [
+                        'date' => $currentDate->format('d-M-Y'),
+                        'detail' => ' ',
+                        'airline' => ' ',
+                        'service' => ' ',
+                        'pln_start_datetime' => ' ',
+                        'act_start_datetime' => 'On Leave',  // Set this to "On Leave"
+                        'pln_release_datetime' => ' ',
+                        'act_release_datetime' => ' ',
+                        'break_time' => ' ',
+                        'rmks' => ' ',
+                    ];
+                }
+
+
+            }
+
+            // Move to the next day in the range
+            $currentDate->addDay();
+        }
+
+        return response()->json($data);
+    }
+
+    public function isOnLeaveDuringUserReport($from_date, $to_date, $employee)
+    {
+        // Check if the employee is on leave during the date range
+        $onLeave = \DB::table('hrm_leaves')
+            ->where('employee_id', $employee->id)
+            ->where('status', 'Approved')
+            ->where(function ($query) use ($from_date, $to_date) {
+                $query->where(function ($subquery) use ($from_date, $to_date) {
+                    // Case 1: The leave fully covers the given date range
+                    $subquery->where('start_date', '<=', $from_date)
+                        ->where('end_date', '>=', $to_date);
+                })->orWhere(function ($subquery) use ($from_date, $to_date) {
+                    // Case 2: The leave starts before or within the date range and ends during or after the date range
+                    $subquery->whereBetween('start_date', [$from_date, $to_date])
+                        ->orWhereBetween('end_date', [$from_date, $to_date]);
+                })->orWhere(function ($subquery) use ($from_date, $to_date) {
+                    // Case 3: The leave starts before the date range and ends during or after the date range
+                    $subquery->where('start_date', '<=', $to_date)
+                        ->where('end_date', '>=', $from_date);
+                });
+            })
+            ->exists();
+        // dd($onLeave);
+        return $onLeave;
+    }
+
 
     // Total Roster Hours Report
     public function getTotalRosterHours(Request $request)
     {
+
         // Get the current authenticated user and their employee record
         $user_id = Auth::user();
         $employee = Employee::where('user_id', $user_id->id)->first();
 
-         $rostype = 1;
-
-        $rosterDuty = RosterServiceClient::where('employee_id', $employee->id)
-            ->with(['rosterService.flight', 'rosterService.slaService'])
-            ->where('is_active', '1')
-            ->whereHas('roster', function ($query) use ($rostype) {
-                $query->where('type', '=', $rostype);
-                $query->where('status', '=', '1');
-            })->get();
-
-
-
-
+        $from_date = date('Y-m-d', strtotime($request->from_date));
+        $to_date = date('Y-m-d', strtotime($request->to_date));
 
         // Get Office Duty
         $rosterType = '2'; // Example roster type for office duties
@@ -1661,33 +1915,114 @@ class StaffController extends Controller
         $officeDuty = RosterServiceClient::where('employee_id', $employee->id)
             ->with(['rosterService.flight', 'rosterService.slaService'])
             ->where('is_active', '1')
+            ->whereBetween('date', [$from_date, $to_date])
             ->whereHas('roster', function ($query) use ($rosterType) {
                 $query->where('type', '=', $rosterType);
                 $query->where('status', '=', '1');
             })->get();
 
 
-        // Calculate the total office duties
+        //  Calculate Office Planned and Actual Hours
+        $plannedOfficeService =[];
+        $actualOfficeService =[];
+
+        foreach ($officeDuty as $rosterEmployee) {
+            $startTime = Carbon::parse($rosterEmployee->time_in);
+            $endTime = Carbon::parse($rosterEmployee->time_out);
+            $actualTime = Carbon::parse($rosterEmployee->actual_time_in);
+            $actualEndTime = Carbon::parse($rosterEmployee->actual_time_out);
 
 
+            // Collect start and end times for planned hours
+            $plannedOfficeService[] = [
+                'start_datetime' => $startTime,
+                'end_datetime' => $endTime,
+            ];
+
+            // Collect start and end times for actual hours
+            $actualOfficeService[] = [
+                'start_datetime' => $actualTime,
+                'end_datetime' => $actualEndTime,
+            ];
+        }
+
+        // Calculate Office overlap time for planned hours
+        $totalOfficePlannedOverlap = $this->calculateOverlapTime($plannedOfficeService);
+        $totalOfficeActualOverlap = $this->calculateOverlapTime($actualOfficeService);
+
+        // Format times into hours and minutes for Office Hours
+        $plannedOfficeWithOverlap = sprintf('%02d:%02d', floor($totalOfficePlannedOverlap / 60), $totalOfficePlannedOverlap % 60);
+        $actualOfficeWithOverlap = sprintf('%02d:%02d', floor($totalOfficeActualOverlap / 60), $totalOfficeActualOverlap % 60);
 
 
+        // Get Roster Duty
+        $rostype = 1;
+
+        $rosterDuty = RosterServiceClient::where('employee_id', $employee->id)
+            ->with(['rosterService.flight', 'rosterService.slaService'])
+            ->whereBetween('date', [$from_date, $to_date])
+            ->where('is_active', '1')
+            ->whereHas('roster', function ($query) use ($rostype) {
+                $query->where('type', '=', $rostype);
+                $query->where('status', '=', '1');
+            })->get();
+
+        $plannedServices = [];
+        $actualServices = [];
+
+        foreach ($rosterDuty as $rosterEmployee) {
+            $startTime = Carbon::parse($rosterEmployee->time_in);
+            $endTime = Carbon::parse($rosterEmployee->time_out);
+            $actualTime = Carbon::parse($rosterEmployee->actual_time_in);
+            $actualEndTime = Carbon::parse($rosterEmployee->actual_time_out);
 
 
+            // Collect start and end times for planned hours
+            $plannedServices[] = [
+                'start_datetime' => $startTime,
+                'end_datetime' => $endTime,
+            ];
 
+            // Collect start and end times for actual hours
+            $actualServices[] = [
+                'start_datetime' => $actualTime,
+                'end_datetime' => $actualEndTime,
+            ];
+        }
 
+        // Calculate overlap time for planned and actual roster hours
+        $totalPlannedOverlap = $this->calculateOverlapTime($plannedServices);
+        $totalActualOverlap = $this->calculateOverlapTime($actualServices);
 
+        $plannedWithOverlap = sprintf('%02d:%02d', floor($totalPlannedOverlap / 60), $totalPlannedOverlap % 60);
+        $actualWithOverlap = sprintf('%02d:%02d', floor($totalActualOverlap / 60), $totalActualOverlap % 60);
+
+        // Total Planned hours
+        $plannedOfficeMinutes = $totalOfficePlannedOverlap;
+        $plannedRosterMinutes = $totalPlannedOverlap;
+        $totalPlannedMinutes = $plannedOfficeMinutes + $plannedRosterMinutes;
+
+        $totalPlannedHours = sprintf('%02d:%02d', floor($totalPlannedMinutes / 60), $totalPlannedMinutes % 60);
+
+        // Total Actual hours
+        $actualOfficeMinutes = $totalOfficeActualOverlap;
+        $actualRosterMinutes = $totalActualOverlap;
+        $totalActualMinutes = $actualOfficeMinutes + $actualRosterMinutes;
+
+        $totalActualHours = sprintf('%02d:%02d', floor($totalActualMinutes / 60), $totalActualMinutes % 60);
 
         // Prepare the data for DataTables
         $data = [
-            'total_office_duties' => $totalOfficeDuties,
+            'total_office_planned_hours' => $plannedOfficeWithOverlap,
+            'total_office_actual_hours' => $actualOfficeWithOverlap,
+            'total_roster_planned_hours' => $plannedWithOverlap,
+            'total_roster_actual_hours' => $actualWithOverlap,
             'total_planned_hours' => $totalPlannedHours,
-            'total_actual_hours' => $totalActualHours,
-            'total_hours' => $totalHours,
-            'normal_hours' => $normalHours,
-            'night_shift' => $nightShift,
-            'weekend' => $weekend,
-            'public_holiday' => $publicHoliday
+            'total_actual_hours'=>$totalActualHours,
+            'normal_hours' => '-',
+            'night_shift' => '-',
+            'weekend' => '-',
+            'public_holiday' => '-',
         ];
 
         return response()->json([
@@ -1695,13 +2030,40 @@ class StaffController extends Controller
         ]);
     }
 
+    private function calculateOverlapTime($services)
+    {
+        // Sort services by start time
+        usort($services, function ($a, $b) {
+            return $a['start_datetime']->lt($b['start_datetime']) ? -1 : 1;
+        });
 
+        // Calculate overlap time
+        $totalTimeSpentMinutes = 0;
+        $lastEndTime = Carbon::createFromTimestamp(0);
+
+        foreach ($services as $service) {
+            $start = $service['start_datetime'];
+            $end = $service['end_datetime'];
+
+            if ($lastEndTime !== null && $start->lt($lastEndTime)) {
+                $start = $lastEndTime;
+            }
+
+            if ($start->lt($end)) {
+                $totalTimeSpentMinutes += $start->diffInMinutes($end);
+            }
+
+            $lastEndTime = $end->gt($lastEndTime) ? $end : $lastEndTime;
+        }
+
+        return $totalTimeSpentMinutes;
+    }
 
     // My Duties
     public function myDuties(Request $request)
     {
 
-        $user_id= Auth::user()->id;
+        $user_id = Auth::user()->id;
         $employee = Employee::where('user_id', $user_id)->first();
 
         $fromDate = null;
@@ -1724,7 +2086,7 @@ class StaffController extends Controller
 
 
         return view('pages.apps.hr-module.my-duties.index', compact('rosterEmployees',
-            'fromDate','toDate'));
+            'fromDate', 'toDate'));
     }
 
     public function storeMyDuties(Request $request)
@@ -1792,7 +2154,7 @@ class StaffController extends Controller
 
         $attendance = new Attendance();
         $attendance->employee_id = $employee->id;
-        $attendance->date =  now()->format('j-M-y');
+        $attendance->date = now()->format('j-M-y');
         $attendance->time_in = now();
         $attendance->save();
         return redirect()->back()->with('success', 'Time In recorded successfully.');
@@ -1808,7 +2170,7 @@ class StaffController extends Controller
             ->where('date', now()->format('j-M-y')) // Format today's date to match stored format
             ->first();
 
-        $attendance->time_out =  now();
+        $attendance->time_out = now();
         $attendance->save();
 
         return redirect()->back()->with('success', 'Time Out recorded successfully.');
@@ -1821,7 +2183,8 @@ class StaffController extends Controller
         return view('pages.apps.hr-module.staff-list.upload-staff');
     }
 
-    public function storeUploadStaff(Request $request)
+    public
+    function storeUploadStaff(Request $request)
     {
 
         $staffData = Excel::toArray(new StaffImport, $request->file('file'));
@@ -1853,7 +2216,7 @@ class StaffController extends Controller
                 'airport_id' => Airport::where('iata_code', $row[6])->first()->id ?? null,  // Station (airport)
                 'position' => Position::where('name', $row[9])->first()->name ?? null,     // Position
                 'password' => Hash::make('123456'), // Default Papssword
-                'type'=> 'employee',                // User Type
+                'type' => 'employee',                // User Type
             ]);
 
             // Save Employee data

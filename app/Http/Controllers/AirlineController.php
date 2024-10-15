@@ -150,7 +150,7 @@ class AirlineController extends Controller
                 ->addIndexColumn()
                 ->addColumn('picture', function ($row) {
                     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-                    return '<div class="btn-group btn-group-sm my-2" role="group">
+                    return '<div class="btn-group btn-group-sm" role="group">
                                 <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">
                                     <img src="' . $image_path . '" alt="' . $row->icao . '" style="max-width: 80px; max-height: 35px;"/>
                                 </a>
@@ -517,7 +517,7 @@ class AirlineController extends Controller
 
                 ->addColumn('picture', function ($row) {
                     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-                    return '<div class="btn-group btn-group-sm my-2" role="group">
+                    return '<div class="btn-group btn-group-sm" role="group">
                         <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" ><img src="' . $image_path . '" alt="' . $row->name . '" style="    max-width: 80px;
                         max-height: 35px;"/></a>
                     </div>';

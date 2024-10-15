@@ -32,9 +32,8 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#" class="w-200px">Payroll Hours Report</a></li>
+                <li><a href="#">HR</a></li>
+                <li><a href="#" class="w-200px secondStep">Payroll Hours Report</a></li>
             </ul>
         </div>
     </div>
@@ -93,13 +92,11 @@
             </div>
         </div>
         <div class="card-footer p-3">
-            <div class="row justify-content-end pe-lg-6">
-                <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
-                    <button type="submit" class="submitButton mx-0 submitButton-red">
+            <div class="col-sm-12 mt-1 ">
+                <div class="d-flex justify-content-end pe-6">
+                    <button type="submit" class="submitButton mx-0 submitButton-orange me-6">
                         Reset
                     </button>
-                </div>
-                <div class="col-lg-1 col-sm-6 mt-1 px-1">
                     <button type="submit" class="submitButton mx-0">
                         Generate
                     </button>
@@ -180,7 +177,7 @@
         </div>
     </div>
     <div class="data-table table-responsive  ">
-        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+        <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
             <thead class="text-center">
                 <tr>
                     <th nowrap="nowrap" class="px-5">Staff No</th>

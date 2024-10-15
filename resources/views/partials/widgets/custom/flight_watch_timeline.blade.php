@@ -641,7 +641,6 @@
             if(!intervalId){
                 startInterval();
             }
-
             $('#flightMessages').find('tbody').empty();
             let start_date = date + " 00:00:00";
             let end_date = date + " 23:59:59";
@@ -697,7 +696,7 @@
                 toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
             } finally {
                 loading.hide();
-                loadFlights(requestData.data.start_date,requestData.data.end_date);  // This is always called after request completes
+                loadFlights();  // This is always called after request completes
             }
 
             /*
@@ -728,8 +727,22 @@
             });*/
         }
 
-        async function loadFlights(start_date,end_date) {
+        async function loadFlights() {
             try {
+                var now = new Date();
+                var timeObj = timeline.getVisibleChartRange();
+                var start_visible_time = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss"),
+                    end_visible_time = moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss"),
+                    start_visible_date = moment(timeObj.start),
+                    end_visible_date = moment(timeObj.end),
+                    todays_date = moment(now);
+                // console.log(timeObj);
+                // return;
+
+                // if (start_visible_date.isAfter(todays_date, 'day') || end_visible_date.isBefore(todays_date, 'day')){
+                //     return;
+                // }
+
                 var requestData = {
                     type: "GET",
                     dataType: "JSON",
@@ -737,8 +750,8 @@
                     data: {
                         // airport_id: airportIDs,
                         // airline_id: airlineIDs,
-                        start_date: start_date,
-                        end_date:   end_date,
+                        start_date: start_visible_time,
+                        end_date:   end_visible_time,
                     }
                 };
 
@@ -1277,32 +1290,40 @@
         }
 
         function my_method() {
-            var date = $(".dateFilter").val();
+            var now = new Date();
+            var timeObj = timeline.getVisibleChartRange();
+            var start_visible_time = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss"),
+                end_visible_time = moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss"),
+                start_visible_date = moment(timeObj.start),
+                end_visible_date = moment(timeObj.end),
+                todays_date = moment(now);
+                
+            // var date = $(".dateFilter").val();
 
-            let start_date = date + " 00:00:00";
-            let end_date = date + " 23:59:59";
+            // let start_date = date + " 00:00:00";
+            // let end_date = date + " 23:59:59";
 
-            if(timeline_range === 12) {
-                start_date = date + " 00:00:00";
-                end_date = date + " 11:59:59";
-            }else if(timeline_range === 16){
-                start_date = date + " 00:00:00";
-                end_date = date + " 15:59:59";
-            }
+            // if(timeline_range === 12) {
+            //     start_date = date + " 00:00:00";
+            //     end_date = date + " 11:59:59";
+            // }else if(timeline_range === 16){
+            //     start_date = date + " 00:00:00";
+            //     end_date = date + " 15:59:59";
+            // }
 
-            let formattedStartDate = formatDateString(start_date);
-            let formattedEndDate = formatDateString(end_date);
+            // let formattedStartDate = formatDateString(start_date);
+            // let formattedEndDate = formatDateString(end_date);
             var request;
             var requestData = {
                 type: "GET",
                 dataType: "JSON",
                 url: baseUrl + "/api/flight-watch/get-flight-messages",
                 data: {
-                    start_date: formattedStartDate,
-                    end_date: formattedEndDate
+                    start_date: start_visible_time,
+                    end_date: end_visible_time
                 }
             };
-            // loading.show();
+
             request = $.ajax(requestData);
 
             request.done(function(responseData) {

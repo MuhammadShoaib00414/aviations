@@ -162,6 +162,7 @@
                     <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_1" aria-selected="false"
                         role="tab" tabindex="-1" id="prl_tab">PRL</a>
                 </li>
+                
                 <li class="nav-item" role="presentation" {!! check_msg_available($flight_messages, 'PNL') !!}>
                     <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_2" aria-selected="false"
                         role="tab" tabindex="-1" id="pnl_tab">PNL</a>
@@ -1477,7 +1478,7 @@
                         {{-- MVT --}}
                         <div class="row mt-3">
                             <div class="col">
-                                <div class="upperHead">
+                                <div class="upperHead d-flex">
                                     <div class="square1 mt-1"></div> &nbsp;- Departure
                                 </div>
                                 <div id="departure-msg">
@@ -1502,7 +1503,7 @@
                                 </div>
                             </div>
                             <div class="col">
-                                <div class="upperHead">
+                                <div class="upperHead d-flex">
                                     <div class="square2 mt-1"></div>&nbsp; - Arrival
                                 </div>
                                 <div id="arrival-msg">

@@ -36,7 +36,7 @@
 <div class="tab-content">
     <div class="tab-pane fade  show active" id="StaffListLoads" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="data-table table-responsive align-top">
-            <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-top">
+            <table class="table tableStandard table-bordered border-dark mt-2 align-top">
                 <thead class="">
                     <tr>
                         <th class="px-5">No</th>
@@ -82,8 +82,8 @@
 
                                     <div class="col-10">
                                         <div class="row">
-                                            <div class="col-5 ps-2">
-                                                <div class="w-150px fs-5 text-start">
+                                            <div class="col-4 ps-2">
+                                                <div class="w-125px fs-5 text-start text-wrap">
                                                     <p class="mb-0">{{ $employee?->first_name }} - {{ $employee?->last_name }}</p>
                                                     Max Weekly:
                                                     <div class="text-warning fw-bold">{{ $employee?->max_hours / 4 }}:00</div>
@@ -91,7 +91,7 @@
                                                     <span class="text-warning fw-bold">3</span>
                                                 </div>
                                             </div>
-                                            <div class="col-7">
+                                            <div class="col-8">
                                                 <div class="d-flex flex-column align-items-center w-100">
                                                     <div class="d-flex">
                                                         <div class="w-125px h-40px fs-5">
@@ -131,7 +131,7 @@
                                 <div class="data-table table-responsive align-middle">
 
                                     <table
-                                        class="table tableStandard table-bordered table-hover border-dark align-middle mb-0">
+                                        class="table tableStandard table-bordered border-dark align-middle mb-0">
 
                                         <thead>
                                             <thead>
@@ -171,7 +171,7 @@
                                                     return $flightsArrivalTime->format('Y-m-d');
                                                 });
 
-                                                $index = 0;
+                                                $index = 1;
                                                 $totalDurationMinutes = 0;
                                             @endphp
 
@@ -179,6 +179,7 @@
                                             @foreach ($employeeRostersGrouped as $date => $rosters)
 
                                                 @php
+                                                 $index = 1;
                                                     $services = [];
                                                     $totalDurationMinutes = 0;
 
@@ -338,12 +339,14 @@
                                                         <div class="deleteBtn rounded py-1 w-75px">Night</div>
                                                     </td>
                                                     <td style="padding: 3px 8px!important;" class="text-nowrap">
-                                                    <!-- {{ $formattedStartTime }} -->
-                                                      {{$roster->time_in}}
+                                                    {{ \Carbon\Carbon::parse($roster->time_in)->format('j-M-y H:i') }}
+
+                                                   
                                                 </td>
                                                     <td style="padding: 3px 8px!important;" class="text-nowrap">
-                                                    {{$roster->time_out}}
-                                                    <!-- {{ $formattedEndTime }} -->
+                                                  
+                                                    {{ \Carbon\Carbon::parse($roster->time_out)->format('j-M-y H:i') }}
+
                                                 </td>
                                                     <td style="padding: 3px 8px!important;">{{ $diffInHoursAndMinutes }}</td>
                                                     <td style="padding: 3px 8px!important;">
@@ -469,8 +472,8 @@
 
                                                                             </td>
                                                                             <td style="padding: 3px 8px!important;">{{ $service->abbr ?? 'N/A' }}</td>
-                                                                            <td style="padding: 3px 8px!important;">{{$roster->time_in}}</td>
-                                                                            <td style="padding: 3px 8px!important;">{{$roster->time_out}}</td>
+                                                                            <td style="padding: 3px 8px!important;"> {{ \Carbon\Carbon::parse($roster->time_in)->format('j-M-y H:i') }}</td>
+                                                                            <td style="padding: 3px 8px!important;"> {{ \Carbon\Carbon::parse($roster->time_out)->format('j-M-y H:i') }}</td>
                                                                             <td style="padding: 3px 8px!important;">{{ $diffInHoursAndMinutes }}</td>
 
                                                                         </tr>

@@ -1,6 +1,8 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     <style>
 
     </style>
@@ -37,9 +39,8 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Staff Report</a></li>
+                <li><a href="#" >HR</a></li>
+                <li><a href="#" class="secondStep">Staff Report</a></li>
             </ul>
         </div>
     </div>
@@ -210,7 +211,7 @@
                     <div class="card-footer p-3">
                         <div class="row justify-content-end pe-6">
                           <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
-                                <button type="submit" class="submitButton mx-0 submitButton-red">
+                                <button type="submit" class="submitButton mx-0 submitButton-orange">
                                     Reset
                                 </button>
                             </div>
@@ -295,7 +296,7 @@
                     aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
                         <table id="rosterHoursReportTable"
-                            class="table dataTable tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                            class="table dataTable tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
@@ -538,7 +539,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"
+                        <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
                             id="staffAllocationTable">
                             <thead class="text-center">
                                 <tr>
@@ -647,7 +648,7 @@
                     </div>
                     <div class="data-table table-responsive  ">
                         <table id="byStaffTable"
-                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                            class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">No</th>
@@ -811,7 +812,7 @@
                     </div>
                     <div class="data-table table-responsive  ">
                         <table id="officeDutyTable"
-                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                            class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>
@@ -937,7 +938,7 @@
                     </div>
                     <div class="data-table table-responsive  ">
                         <table id="airlineDataTable"
-                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                            class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 w-1">No</th>
@@ -1043,7 +1044,7 @@
                     </div>
                     <div class="data-table table-responsive  ">
                         <table id="flightDataTable"
-                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                            class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 w-1">No</th>
@@ -1148,7 +1149,7 @@
                     </div>
                     <div class="data-table table-responsive  ">
                         <table id="byFlightDateTable"
-                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                            class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
                                     <th nowrap="nowrap" class="px-5 w-1">No</th>
@@ -1418,8 +1419,8 @@
             // Check if DataTable is already initialized
             if (!$.fn.DataTable.isDataTable('#byStaffTable')) {
                 $('#byStaffTable').DataTable({
-                    processing: true,
-                    searching: true,
+                    // processing: true,
+                    // searching: true,
                     paging: true,
                     pageLength: 500,
                     lengthMenu: [
@@ -1666,31 +1667,24 @@
                     pageLength: 500,
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
-                        url: '/get-flight-data',  // Corrected URL for fetching flight data
+                        url: '/get-flight-data',
                         type: 'GET',
-                        dataType: 'json',
+                        dataSrc: function (json) {
+                            console.log(json);  // Log response to verify structure
+                            return json.data;   // Ensure 'data' key is an array
+                        },
                         error: function(xhr, status, error) {
                             console.error('Error fetching flight data:', error);
                         }
                     },
-                    columns: [{
-                            data: 'no',
-                            title: 'No'
-                        },
-                        {
-                            data: 'flight',
-                            title: 'Flight'
-                        },
-                        {
-                            data: 'planned_hours',
-                            title: 'Planned Hours'
-                        },
-                        {
-                            data: 'actual_hours',
-                            title: 'Actual Hours'
-                        }
+                    columns: [
+                        { data: 'no', class: 'text-center' },
+                        { data: 'flight', class: 'text-center' },
+                        { data: 'planned_hours', class: 'text-center' },
+                        { data: 'actual_hours', class: 'text-center' }
                     ]
                 });
+
 
                 // Search functionality for the flight table
                 $('#flightSearch').on('keyup', function () {
@@ -1735,39 +1729,39 @@
                 },
                 columns: [{
                         data: 'no',
-                        class: 'w-1 text-center'
+                        class: 'text-center'
                     },
                     {
                         data: 'flight_number',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'svc_type',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'sta',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'std',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'ata',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'atd',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'planned_hours',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'actual_hours',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     }
                 ]
             });

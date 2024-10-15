@@ -33,9 +33,8 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Staff Turnover</a></li>
+                <li><a href="#">HR</a></li>
+                <li><a href="#" class="secondStep">Staff Turnover</a></li>
             </ul>
         </div>
     </div>
@@ -127,7 +126,7 @@
         <div class="card-footer p-3">
             <div class="row justify-content-end pe-lg-6">
                 <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
-                    <button type="submit" class="submitButton mx-0 submitButton-red"  onclick="resetForm()">
+                    <button type="submit" class="submitButton mx-0 submitButton-orange"  onclick="resetForm()">
                         Reset
                     </button>
                 </div>

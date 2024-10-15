@@ -121,7 +121,7 @@
     <table class="table mt-4 align-middle" id="kt_table_flightNum">
         <thead class="text-center">
             <tr class="align-middle">
-                <th class="px-5" scope="col">Sel</th>
+                <th class="px-0" scope="col">Sel</th>
                 <th class="px-5" class="align-middle text-center" scope="col">No.</th>
                 <th class="px-5" scope="col">Airline</th>
                 <th class="px-5" scope="col">Flight Number</th>
@@ -312,12 +312,12 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                         type: "GET",
                     },
                     columns: [
-                        { data: 'sel',class:'w-12', searchable: false, sortable: false },
+                        { data: 'sel',class:'w-1', searchable: false, sortable: false },
                         {
                             data: 'DT_RowIndex',
                             searchable: false,
                             // sortable: false,
-                            class: 'fw-bold w-12'
+                            class: 'fw-bold w-1'
                         },
                         {
                             data: 'airline_name',

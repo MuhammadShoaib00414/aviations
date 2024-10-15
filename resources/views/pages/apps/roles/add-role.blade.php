@@ -35,8 +35,8 @@
     <h2 class="mt-3">
         Permissions
     </h2>
-    <div class="row mt-2">
-        <div class="col searchCol ms-7">
+    <div class="row mt-2 pe-0">
+        <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
@@ -46,7 +46,7 @@
                     class="input rounded py-2 w-250px ps-15" placeholder="Search">
             </div>
         </div>
-        <div class="col-sm-5 mt-1 pe-lg-8">
+        <div class="col-sm-5 mt-1 pe-0">
             <div class="d-flex justify-content-end exportBtns pe-4">
                 <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
@@ -204,7 +204,7 @@
                 <tr>
                     <td>
                         <div class="d-flex ps-3">
-                            <label class="bg-transparent ps-2 labelFont mb-0 ps-7">
+                            <label class="bg-transparent labelFont mb-0 ps-7">
                                 Airline Service </label>
                         </div>
                     </td>
@@ -292,7 +292,7 @@
                 <tr>
                     <td>
                         <div class="d-flex ps-3">
-                            <label class="bg-transparent ps-2 labelFont mb-0 ps-7">
+                            <label class="bg-transparent labelFont mb-0 ps-7">
                                 Airline Reports </label>
                         </div>
                     </td>
@@ -417,7 +417,7 @@
                 <tr>
                     <td>
                         <div class="d-flex ps-3">
-                            <label class="bg-transparent ps-2 labelFont mb-0 ps-7">
+                            <label class="bg-transparent labelFont mb-0 ps-7">
                                 FHR </label>
                         </div>
                     </td>
@@ -502,7 +502,7 @@
                 <tr>
                     <td>
                         <div class="d-flex ps-3">
-                            <label class="bg-transparent ps-2 labelFont mb-0 ps-7">
+                            <label class="bg-transparent labelFont mb-0 ps-7">
                                 Approved Staff </label>
                         </div>
                     </td>
@@ -526,7 +526,7 @@
                 <tr>
                     <td>
                         <div class="d-flex ps-3">
-                            <label class="bg-transparent ps-2 labelFont mb-0 ps-7">
+                            <label class="bg-transparent labelFont mb-0 ps-7">
                                 A/C Type </label>
                         </div>
                     </td>
@@ -550,7 +550,7 @@
                 <tr>
                     <td>
                         <div class="d-flex ps-3">
-                            <label class="bg-transparent ps-2 labelFont mb-0 ps-7">
+                            <label class="bg-transparent labelFont mb-0 ps-7">
                                 Sub Fleet </label>
                         </div>
                     </td>
@@ -574,7 +574,7 @@
                 <tr>
                     <td>
                         <div class="d-flex ps-3">
-                            <label class="bg-transparent ps-2 labelFont mb-0 ps-7">
+                            <label class="bg-transparent labelFont mb-0 ps-7">
                                 A/C Registration </label>
                         </div>
                     </td>
@@ -2295,7 +2295,7 @@
                 <tr>
                     <td>
                         <div class="d-flex ps-3">
-                            <label class="bg-transparent ps-2 labelFont mb-0 ps-7">
+                            <label class="bg-transparent labelFont mb-0 ps-7">
                                 Upload Staff </label>
                         </div>
                     </td>
@@ -2997,7 +2997,7 @@
                 <tr>
                     <td>
                         <div class="d-flex ps-3">
-                            <label class="bg-transparent ps-2 labelFont mb-0 ps-7 fw-bold">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
                                 Load And Publish </label>
                         </div>
                     </td>
@@ -3502,92 +3502,2143 @@
                             </div>
                         </div>
                     </td>
-    </tr>
-    <tr>
-        <td>
-            <div class="d-flex ps-3">
-                <label class="bg-transparent ps-2 labelFont mb-0 ps-7 fw-bold">
-                    Add New </label>
-            </div>
-        </td>
-        <td>
-            <div class="d-flex ps-3 justify-content-end">
-                <div class="w-100px d-flex">
-                    <input type="checkbox" class="h-15px w-15px">
-                    <label class="bg-transparent ps-2">
-                        Create </label>
-                </div>
-                <div class="w-100px d-flex">
-                </div>
-                <div class="w-100px d-flex">
-                </div>
-                <div class="w-100px d-flex">
-                </div>
-            </div>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                Add New </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Create </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
 
-</td>
+                    </td>
 
-    </tr>
-    <tr>
-        <td
-            style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
-            <div class="d-flex justify-content-start align-items-center">
-                <div class="w-115px">Organisation</div>
-            </div>
-        </td>
-        <td>
+                </tr>
+                <tr>
+                    <td
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">Organisation</div>
+                        </div>
+                    </td>
+                    <td>
 
-        </td>
-        <td>
-            <div class="d-flex ps-3 justify-content-end">
-                <div class="w-100px d-flex">
-                </div>
-                <div class="w-100px d-flex">
-                    <input type="checkbox" class="h-15px w-15px">
-                    <label class="bg-transparent ps-2">
-                        View </label>
-                </div>
-                <div class="w-100px d-flex">
-                </div>
-                <div class="w-100px d-flex">
-                </div>
-            </div>
-        </td>
-    </tr>
-    <tr>
-        <td style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
-            <div class="d-flex justify-content-start align-items-center">
-                <div class="w-115px">My Duties</div>
-                <input type="checkbox" class="h-15px w-15px pe-2">
-                <div class="ps-2">Select All</div>
-            </div>
-        </td>
-        <td>
-            <div class="d-flex ps-3">
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">My Duties</div>
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3">
 
 
-            </div>
-        </td>
-        <td>
-            <div class="d-flex ps-3 justify-content-end">
-                <div class="w-100px d-flex">
-               </div>
-                <div class="w-100px d-flex">
-                    <input type="checkbox" class="h-15px w-15px">
-                    <label class="bg-transparent ps-2">
-                        View </label>
-                </div>
-                <div class="w-100px d-flex">
-                    <input type="checkbox" class="h-15px w-15px">
-                    <label class="bg-transparent ps-2">
-                        Manage </label>
-                </div>
-                <div class="w-100px d-flex">
-               </div>
-            </div>
-        </td>
-    </tr>
-    </tbody>
-    </table>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Manage </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="80"
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#000000">
+                        <div class="d-flex justify-content-start ps-4 align-items-center">
+                            <div class="w-65px">OCC</div><br>
+
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td rowspan="21"
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">Flight Comms</div>
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                Flights</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                TRC</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                CHECK IN</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                SSR</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                ARR</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                PTS</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                DSR</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                FHR</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                STAFF</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                OCC</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                PIC</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                MVT</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                LDM</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                LIR</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                LDS</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                NOTOC</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                CPM</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                PAL/CAL</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                PSM</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                PTM</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                SOD</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="20" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">Flight Tracker</div>
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                Flights</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                Flights Messages</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                Flight Tracker</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Flights
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Flight Messages
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                PRL
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                PNL
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                MVT
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                LDM
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                LIR
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                CPM
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                CAL
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                PSM
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                PTM
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                LDS
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                NOCTOC
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                ONLOAD
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                OTHS
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                SOD
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                SOD History
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+
+
+
+
+
+
+                <tr>
+                    <td rowspan="4" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#ededed ">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">Flight Schedule</div>
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                Active</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                Draft</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Publish </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                Create Schedule</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Create </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                Upload Schedule</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Upload </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="13" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">Flight Watch</div>
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                Flights</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Create </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                           </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Delete </label>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Departure
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Arrival
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                All
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                Flight Messages</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Messages Recieved
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Manual Entry
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Create </label>
+
+                            </div>
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                Flight Information</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                               Flight Details
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Staff
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Create </label>
+
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                           </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Delete </label>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                MVT</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                             Departure
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Create </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Arrival
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Create </label>
+
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                           </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                          </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">Turnaround Watch</div>
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                Turnaround Service</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                             </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                Turnaround Details</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">Monthly Statics</div>
+                        </div>
+                    </td>
+                    <td>
+
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#ededed !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">OPS Report</div>
+                        </div>
+                    </td>
+                    <td>
+
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">Pax Report</div>
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                List</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-6">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                PAX Report Detail
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-15">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Arrivals
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-15 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-15">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Departures
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-15 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">PAX Detailed Report</div>
+                        </div>
+                    </td>
+                    <td>
+
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">PTS Report</div>
+                        </div>
+                    </td>
+                    <td>
+
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">Pax Transfer Report</div>
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                List</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                             </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                Summary</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                             </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">OTP</div>
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                By Station</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                               Network</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                          </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Dashboard
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-15 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-11">
+                            <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
+                                Delayed Flights
+                            </label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-15 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="2" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">SCM Report</div>
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <input type="checkbox" class="h-15px w-15px">
+                            <label class="bg-transparent ps-2 fw-bold">
+                                Create</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Create </label>
+                           </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Edit </label>
+                             </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    Delte </label>
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                SCM</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td rowspan="4" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c ">
+                        <div class="d-flex justify-content-start align-items-center">
+                            <div class="w-115px">ULD Reports</div>
+                            <input type="checkbox" class="h-15px w-15px pe-2">
+                            <div class="ps-2">Select All</div>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                ULD Movement</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                ULD Stock by type</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View
+                                     </label>
+                            </div>
+                            <div class="w-100px d-flex">
+
+                            </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                ULD Stock by ID</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="d-flex ps-3">
+                            <label class="bg-transparent labelFont mb-0 ps-7 fw-bold">
+                                ULD Search</label>
+                        </div>
+                    </td>
+                    <td>
+                        <div class="d-flex ps-3 justify-content-end">
+                            <div class="w-100px d-flex">
+                            </div>
+                            <div class="w-100px d-flex">
+                                <input type="checkbox" class="h-15px w-15px">
+                                <label class="bg-transparent ps-2">
+                                    View </label>
+                            </div>
+                            <div class="w-100px d-flex">
+                           </div>
+                            <div class="w-100px d-flex">
+                            </div>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
     </div>
 </x-default-layout>

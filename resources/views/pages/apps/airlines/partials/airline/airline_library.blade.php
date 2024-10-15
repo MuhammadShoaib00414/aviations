@@ -291,8 +291,8 @@
                 </button>
             </div>
         </div>
-        <ul id="folder-tabs" class="nav nav-tabs nav-line-tabs border-0 mt-4" role="tablist">
-            <li class="nav-item-inner" role="presentation">
+        <ul id="folder-tabs" class="nav nav-tabs nav-line-tabs border-0" role="tablist">
+            <li class="nav-item-inner mt-3" role="presentation">
                 <a role="tab" aria-selected="true" id="all-folder" data-bs-toggle="tab"
                     class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0">
                     All
@@ -301,7 +301,7 @@
             </li>
             @foreach ($folders ?? [] as $folder)
                 @if ($folder->parent_id === null)
-                    <li class="nav-item-inner" role="presentation">
+                    <li class="nav-item-inner mt-3" role="presentation">
                         <a class=" nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                             role="tab" data-bs-toggle="tab" data-folder-id="{{ $folder->id }}">
                             {{ $folder->name }}
