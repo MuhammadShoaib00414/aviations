@@ -1737,7 +1737,7 @@ class StaffController extends Controller
 
         $from_date_leave =($request->from_date);
         $to_date_leave =($request->to_date);
-        
+
         $employeeOffDays = \DB::table('employee_off_days')
             ->where('employee_id', $employee->id)
             ->value('off_days');
@@ -1844,7 +1844,7 @@ class StaffController extends Controller
                         'rmks' => '-',
                     ];
                 }
-                
+
                 $onleave = $this->isOnLeaveDuringUserReport($from_date_leave, $to_date_leave, $employee);
                 if ($onleave) {
                     $data[] = [
@@ -1860,7 +1860,7 @@ class StaffController extends Controller
                         'rmks' => ' ',
                     ];
                 }
-                
+
 
             }
 
@@ -1873,36 +1873,37 @@ class StaffController extends Controller
 
     public function isOnLeaveDuringUserReport($from_date, $to_date, $employee)
     {
-      
         // Check if the employee is on leave during the date range
         $onLeave = \DB::table('hrm_leaves')
             ->where('employee_id', $employee->id)
             ->where('status', 'Approved')
             ->where(function ($query) use ($from_date, $to_date) {
                 $query->where(function ($subquery) use ($from_date, $to_date) {
-                    // Case 1: The leave fully covers the given date range
+                    // Case 1: The leave fully covers the date range
                     $subquery->where('start_date', '<=', $from_date)
                         ->where('end_date', '>=', $to_date);
                 })->orWhere(function ($subquery) use ($from_date, $to_date) {
-                    // Case 2: The leave starts before or within the date range and ends during or after the date range
-                    $subquery->whereBetween('start_date', [$from_date, $to_date])
-                        ->orWhereBetween('end_date', [$from_date, $to_date]);
+                    // Case 2: The leave starts within the date range
+                    $subquery->whereBetween('start_date', [$from_date, $to_date]);
                 })->orWhere(function ($subquery) use ($from_date, $to_date) {
-                    // Case 3: The leave starts before the date range and ends during or after the date range
+                    // Case 3: The leave ends within the date range
+                    $subquery->whereBetween('end_date', [$from_date, $to_date]);
+                })->orWhere(function ($subquery) use ($from_date, $to_date) {
+                    // Case 4: The leave overlaps the date range partially
                     $subquery->where('start_date', '<=', $to_date)
                         ->where('end_date', '>=', $from_date);
                 });
             })
             ->exists();
-            // dd($onLeave);
         return $onLeave;
     }
 
 
-
     // Total Roster Hours Report
-    public function getTotalRosterHours(Request $request) {
-       
+    public function getTotalRosterHours(Request $request)
+    {
+
+        // Get the current authenticated user and their employee record
         $user_id = Auth::user();
         $employee = Employee::where('user_id', $user_id->id)->first();
 
@@ -1997,7 +1998,6 @@ class StaffController extends Controller
         $plannedWithOverlap = sprintf('%02d:%02d', floor($totalPlannedOverlap / 60), $totalPlannedOverlap % 60);
         $actualWithOverlap = sprintf('%02d:%02d', floor($totalActualOverlap / 60), $totalActualOverlap % 60);
 
-
         // Total Planned hours
         $plannedOfficeMinutes = $totalOfficePlannedOverlap;
         $plannedRosterMinutes = $totalPlannedOverlap;
@@ -2030,7 +2030,6 @@ class StaffController extends Controller
             'data' => [$data] // Since it's a single row of totals, we return an array with one element
         ]);
     }
-
 
     private function calculateOverlapTime($services)
     {

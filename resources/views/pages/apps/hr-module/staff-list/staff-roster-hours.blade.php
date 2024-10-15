@@ -82,41 +82,6 @@
                     </div>
                 </form>
 
-                <!-- <form id="dateRangeForm">
-                    <div class="row  align-items-center mt-4">
-                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                            <label class="w-50px text-end pe-1">Period</label>
-                            <div class="input-group">
-                                <select type="text" class="input rounded w-125px h-25px">
-                                    <option selected="" disabled="">Select Period</option>
-                                    <option value="1">Period 1</option>
-                                    <option value="2">Period 2</option>
-                                    <option value="3">Period 3</option>
-                                    <option value="4">Period 4</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                            <label class="w-50px text-end pe-1">From</label>
-                            <div class="input-group">
-                                <input type="date" id="from_date" name="from_date" autocomplete="off"
-                                    class="input rounded w-125px h-25px" value="">
-                            </div>
-                        </div>
-                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                            <label class="w-50px text-end pe-1">To</label>
-                            <div class="input-group">
-                                <input type="date" id="to_date" name="to_date" autocomplete="off"
-                                    class="input rounded w-125px h-25px" value="">
-                            </div>
-                        </div>
-
-                        <div class="col-lg-1 col-sm-6 ps-3">
-                            <button type="submit" class="submitButton">Submit</button>
-                        </div>
-                    </div>
-                </form> -->
-
                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                     <li class="nav-item-inner" role="presentation">
                         <a role="tab" aria-selected="true" href="#roster" data-bs-toggle="tab"
@@ -531,7 +496,6 @@
             };
 
 
-
             // Trigger data reload on tab click
             loadDutiesData(formData);
             loadTotalData(formData);
@@ -539,8 +503,11 @@
         });
 
         function loadDutiesData(formData) {
-            if (!$.fn.DataTable.isDataTable('#rosterTable')) {
-                $('#rosterTable').DataTable({
+            if ($.fn.DataTable.isDataTable('#rosterTable')) {
+                $('#rosterTable').DataTable().destroy(); // Destroy previous instance if it exists
+            }
+
+            $('#rosterTable').DataTable({
                     processing: true,
                     searching: true,
                     paging: true,
@@ -577,16 +544,13 @@
                             $(row).addClass('on-leave'); // Add class for On Leave
                         }
                     }
-                });
-            } else {
-                $('#rosterTable').DataTable().ajax.reload();
-            }
+            });
+
         }
 
 
         function loadTotalData(formData) {
             $('a[href="#total"]').on('shown.bs.tab', function () {
-
 
                 if ($.fn.DataTable.isDataTable('#totalDutiesTable')) {
                     $('#totalDutiesTable').DataTable().destroy(); // Destroy previous instance if it exists
