@@ -1666,31 +1666,24 @@
                     pageLength: 500,
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
-                        url: '/get-flight-data',  // Corrected URL for fetching flight data
+                        url: '/get-flight-data',
                         type: 'GET',
-                        dataType: 'json',
+                        dataSrc: function (json) {
+                            console.log(json);  // Log response to verify structure
+                            return json.data;   // Ensure 'data' key is an array
+                        },
                         error: function(xhr, status, error) {
                             console.error('Error fetching flight data:', error);
                         }
                     },
-                    columns: [{
-                            data: 'no',
-                            title: 'No'
-                        },
-                        {
-                            data: 'flight',
-                            title: 'Flight'
-                        },
-                        {
-                            data: 'planned_hours',
-                            title: 'Planned Hours'
-                        },
-                        {
-                            data: 'actual_hours',
-                            title: 'Actual Hours'
-                        }
+                    columns: [
+                        { data: 'no', class: 'text-center' },
+                        { data: 'flight', class: 'text-center' },
+                        { data: 'planned_hours', class: 'text-center' },
+                        { data: 'actual_hours', class: 'text-center' }
                     ]
                 });
+
 
                 // Search functionality for the flight table
                 $('#flightSearch').on('keyup', function () {
@@ -1735,39 +1728,39 @@
                 },
                 columns: [{
                         data: 'no',
-                        class: 'w-1 text-center'
+                        class: 'text-center'
                     },
                     {
                         data: 'flight_number',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'svc_type',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'sta',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'std',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'ata',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'atd',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'planned_hours',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     },
                     {
                         data: 'actual_hours',
-                        class: 'text-nowrap'
+                        class: 'text-center'
                     }
                 ]
             });

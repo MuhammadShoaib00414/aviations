@@ -48,8 +48,41 @@
 
             @include('pages.apps.hr-module.staff-list.profile.employee-header')
             <div class="card p-5 pt-0">
-
                 <form id="dateRangeForm">
+                    <div class="row align-items-center mt-4">
+                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+                            <label class="w-50px text-end pe-1">Period</label>
+                            <div class="input-group">
+                                <select id="period" class="input rounded w-125px h-25px">
+                                    <option selected="" disabled="">Select Period</option>
+                                    <option value="1">Period 1</option>
+                                    <option value="2">Period 2</option>
+                                    <option value="3">Period 3</option>
+                                    <option value="4">Period 4</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+                            <label class="w-50px text-end pe-1">From</label>
+                            <div class="input-group">
+                                <input type="text" id="from_date" name="from_date" autocomplete="off"
+                                    class="datepicker input rounded w-125px h-25px">
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
+                            <label class="w-50px text-end pe-1">To</label>
+                            <div class="input-group">
+                                <input type="text" id="to_date" name="to_date" autocomplete="off"
+                                    class="datepicker input rounded w-125px h-25px">
+                            </div>
+                        </div>
+                        <div class="col-lg-1 col-sm-6 ps-3">
+                            <button type="submit" class="submitButton">Submit</button>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- <form id="dateRangeForm">
                     <div class="row  align-items-center mt-4">
                         <div class="col-lg-2 col-sm-6 d-flex align-items-center">
                             <label class="w-50px text-end pe-1">Period</label>
@@ -82,7 +115,7 @@
                             <button type="submit" class="submitButton">Submit</button>
                         </div>
                     </div>
-                </form>
+                </form> -->
 
                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                     <li class="nav-item-inner" role="presentation">
@@ -584,5 +617,3 @@
 
 
 </script>
-
-

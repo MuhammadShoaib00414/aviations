@@ -878,16 +878,11 @@ class StaffReportController extends Controller
 
 
     // Get Flight Report
-
     public function getFlightReport(Request $request)
     {
         $index = 1;
 
-//        $flights = RosterService::with(['flight', 'rosterServiceClients'])
-//            ->where('flight_id', '!=', -1)
-//            ->get();
-//            ->unique('flight_id')
-//            ->values();
+        // Retrieve all flights with active roster service clients
         $flights = RosterService::with(['flight', 'rosterServiceClients' => function ($query) {
             $query->where('is_active', 1);
         }])
@@ -897,12 +892,14 @@ class StaffReportController extends Controller
             })
             ->get();
 
+        $uniqueFlightIds = $flights->pluck('flight_id')->unique();
 
-        $data = $flights->map(function ($item) use (&$index) {
-            $flight = $item->flight;
+        // Prepare the data for each unique flight
+        $data = $uniqueFlightIds->map(function ($flightId) use ($flights, &$index) {
+            $flight = Flight::find($flightId);
             if (!$flight) {
                 return [
-                    'no' => '-', // Increment the index with each iteration
+                    'no' => '-',  // Increment the index with each iteration
                     'flight' => '-',
                     'planned_hours' => '-',
                     'actual_hours' => '-',
@@ -915,42 +912,46 @@ class StaffReportController extends Controller
             $flight_info = $flight->flight_info;
             $sector = ($departureAirport ? $departureAirport->iata_code : '-') . ' - ' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
 
-            // Initialize planned and actual hours as numbers
+            // Initialize planned and actual hours
             $plannedHours = 0;
             $actualHours = 0;
 
-            $rosterServiceClients = RosterServiceClient::where('roster_service_id', $item->id)->where('is_active', 1)->get();
+            // Sum the hours for this flight
+            foreach ($flights->where('flight_id', $flightId) as $fli) {
+                $rosterServiceClients = $fli->rosterServiceClients;
+                foreach ($rosterServiceClients as $rosterServiceClient) {
 
-            foreach ($rosterServiceClients as $rosterServiceClient) {
-                // Accumulate planned hours (difference between time_in and time_out)
-                $timeIn = $rosterServiceClient->time_in;
-                $timeOut = $rosterServiceClient->time_out;
-                if ($timeIn && $timeOut) {
-                    $plannedHours += round((strtotime($timeOut) - strtotime($timeIn)) / 3600, 2);
-                }
+                    $timeIn = $rosterServiceClient->time_in;
+                    $timeOut = $rosterServiceClient->time_out;
+                    if ($timeIn && $timeOut) {
+                        $plannedHours += round((strtotime($timeOut) - strtotime($timeIn)) / 3600, 2);
+                    }
 
-                // Accumulate actual hours (difference between actual_time_in and actual_time_out)
-                $actualTimeIn = $rosterServiceClient->actual_time_in;
-                $actualTimeOut = $rosterServiceClient->actual_time_out;
-                if ($actualTimeIn && $actualTimeOut) {
-                    $actualHours += round((strtotime($actualTimeOut) - strtotime($actualTimeIn)) / 3600, 2);
+                    // Accumulate actual hours (difference between actual_time_in and actual_time_out)
+                    $actualTimeIn = $rosterServiceClient->actual_time_in;
+                    $actualTimeOut = $rosterServiceClient->actual_time_out;
+                    if ($actualTimeIn && $actualTimeOut) {
+                        $actualHours += round((strtotime($actualTimeOut) - strtotime($actualTimeIn)) / 3600, 2);
+                    }
                 }
             }
 
-            // Set to '-' if no hours were calculated
+            // If no hours were calculated, show '-'
             $plannedHours = $plannedHours > 0 ? $plannedHours : '-';
             $actualHours = $actualHours > 0 ? $actualHours : '-';
 
             return [
-                'no' => $index++, // Increment the index with each iteration
+                'no' => $index++,
                 'flight' => $flight_info . ' (' . $sector . ')',
                 'planned_hours' => $plannedHours,
                 'actual_hours' => $actualHours,
             ];
-        });
+        });  // Convert the collection to a simple array
 
-        return response()->json(['data' => $data]);
+        return response()->json(['data' => $data->values()]);
     }
+
+
 
 
     // Get Flight Report by Date
@@ -967,11 +968,11 @@ class StaffReportController extends Controller
             ->get();
 
 
+        $uniqueFlightIds = $flights->pluck('flight_id')->unique();
 
-
-
-        $data = $flights->map(function ($item) use (&$index) {
-            $flight = $item->flight;
+        // Prepare the data for each unique flight
+        $data = $uniqueFlightIds->map(function ($flightId) use ($flights, & $index) {
+            $flight = Flight::find($flightId);
             if (!$flight) {
                 return [
                     'no' => '-', // Increment the index with each iteration
@@ -986,17 +987,15 @@ class StaffReportController extends Controller
                 ];
             }
 
-            // Flight Info and Sector
             $arrivalAirport = Airport::find($flight->arrival_airport_id);
             $departureAirport = Airport::find($flight->departure_airport_id);
 
             $flight_info = $flight->flight_info;
             $sector = ($departureAirport ? $departureAirport->iata_code : '-') . ' - ' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
 
+            $rosterServiceFlight = RosterService::where('flight_id', $flightId)->first();
 
-            // Service Type
-
-            $slaService = AirlineSlaService::where('id', $item->service_id)->first();
+            $slaService = AirlineSlaService::where('id', $rosterServiceFlight->service_id)->first();
             if ($slaService->turnaround_service == 1) {
                 $service_type = 'Turnaround';
             } elseif ($slaService->departure_service == 1) {
@@ -1011,36 +1010,36 @@ class StaffReportController extends Controller
             $ata = $flight->ata ? date('d-m-y H:i', strtotime($flight->ata)) : '-';
             $atd = $flight->atd ? date('d-m-y H:i', strtotime($flight->atd)) : '-';
 
-
-
-            // Initialize planned and actual hours as numbers
+            // Initialize planned and actual hours
             $plannedHours = 0;
             $actualHours = 0;
 
-            $rosterServiceClients = RosterServiceClient::where('roster_service_id', $item->id)->where('is_active', 1)->get();
+            // Sum the hours for this flight
+            foreach ($flights->where('flight_id', $flightId) as $fli) {
+                $rosterServiceClients = $fli->rosterServiceClients;
+                foreach ($rosterServiceClients as $rosterServiceClient) {
 
-            foreach ($rosterServiceClients as $rosterServiceClient) {
-                // Accumulate planned hours (difference between time_in and time_out)
-                $timeIn = $rosterServiceClient->time_in;
-                $timeOut = $rosterServiceClient->time_out;
-                if ($timeIn && $timeOut) {
-                    $plannedHours += round((strtotime($timeOut) - strtotime($timeIn)) / 3600, 2);
-                }
+                    $timeIn = $rosterServiceClient->time_in;
+                    $timeOut = $rosterServiceClient->time_out;
+                    if ($timeIn && $timeOut) {
+                        $plannedHours += round((strtotime($timeOut) - strtotime($timeIn)) / 3600, 2);
+                    }
 
-                // Accumulate actual hours (difference between actual_time_in and actual_time_out)
-                $actualTimeIn = $rosterServiceClient->actual_time_in;
-                $actualTimeOut = $rosterServiceClient->actual_time_out;
-                if ($actualTimeIn && $actualTimeOut) {
-                    $actualHours += round((strtotime($actualTimeOut) - strtotime($actualTimeIn)) / 3600, 2);
+                    // Accumulate actual hours (difference between actual_time_in and actual_time_out)
+                    $actualTimeIn = $rosterServiceClient->actual_time_in;
+                    $actualTimeOut = $rosterServiceClient->actual_time_out;
+                    if ($actualTimeIn && $actualTimeOut) {
+                        $actualHours += round((strtotime($actualTimeOut) - strtotime($actualTimeIn)) / 3600, 2);
+                    }
                 }
             }
 
-            // Set to '-' if no hours were calculated
+            // If no hours were calculated, show '-'
             $plannedHours = $plannedHours > 0 ? $plannedHours : '-';
             $actualHours = $actualHours > 0 ? $actualHours : '-';
 
             return [
-                'no' => $index++, // Increment the index with each iteration
+                'no' => $index++,
                 'flight_number' => $flight_info . ' (' . $sector . ')',
                 'svc_type' => $service_type,
                 'sta' => $sta,
@@ -1050,9 +1049,13 @@ class StaffReportController extends Controller
                 'planned_hours' => $plannedHours,
                 'actual_hours' => $actualHours,
             ];
-        });
+        });  // Convert the collection to a simple array
 
-        return response()->json(['data' => $data]);
+
+
+
+
+        return response()->json(['data' => $data->values()]);
 
 
 
