@@ -14,7 +14,7 @@
                 @for($i = 1; $i <= $total_staff_reqs; $i++) 
                     <div class="col-sm-3 d-flex justify-content-center align-items-center text-center ">
                         <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $row->abbr }}</div>            
-                        <input type="checkbox" name="service_id[]" style="margin-top:5px; margin-left:9px; transform: scale(1.7);" data-employee_id="{{ $employee_id }}" data-scheduled_departure_time="{{$row->scheduled_departure_time}}" data-scheduled_arrival_time="{{$row->scheduled_arrival_time}}" data-flight_id="{{ $row->flight_id }}" data-airline_id="{{ $row->airline_id }}" data-service_id="{{ $row->service_id }}" data-dep_release_time="{{ $row->dep_release_time}}" data-dep_report_time="{{ $row->dep_report_time}}" data-departure_service="{{$row->departure_service??0}}" data-arrival_service="{{ $row->arrival_service??0 }}">
+                        <input type="checkbox" name="service_id[]" style="margin-top:5px; margin-left:9px; transform: scale(1.7);" data-employee_id="{{ $employee_id }}" data-scheduled_departure_time="{{$row->scheduled_departure_time}}" data-scheduled_arrival_time="{{$row->scheduled_arrival_time}}" data-flight_id="{{ $row->flight_id }}" data-airline_id="{{ $row->airline_id }}" data-service_id="{{ $row->service_id }}" data-dep_release_time="{{ $row->dep_release_time}}" data-dep_report_time="{{ $row->dep_report_time}}" data-departure_service="{{$row->departure_service??0}}" data-arrival_service="{{ $row->arrival_service??0 }}"  data-arr_report_time="{{ $row->arr_report_time }}" data-arr_release_time="{{ $row->arr_release_time }}" data-arr_report_type="{{ $row->arr_report_type }}" data-arr_release_type="{{ $row->arr_release_type }}" data-dep_report_type="{{ $row->dep_report_type }}" data-dep_release_type="{{ $row->dep_release_type }}">
                     </div>
                 @endfor
             @endforeach
@@ -42,6 +42,12 @@
                         flight_id                : $(this).data('flight_id'),
                         scheduled_arrival_time   : $(this).data('scheduled_arrival_time'),
                         scheduled_departure_time : $(this).data('scheduled_departure_time'),
+                        arr_report_time          : $(this).data('arr_report_time'),
+                        arr_release_time         : $(this).data('arr_release_time'),
+                        arr_report_type          : $(this).data('arr_report_type'),
+                        arr_release_type         : $(this).data('arr_release_type'),
+                        dep_report_type          : $(this).data('dep_report_type'),
+                        dep_release_type         : $(this).data('dep_release_type'),
                         employee_id              : $(this).data('employee_id'),
                     };
                 }).get();
