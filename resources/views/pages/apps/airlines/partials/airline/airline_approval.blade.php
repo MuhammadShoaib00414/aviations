@@ -1,30 +1,24 @@
 <div class="add-search row align-items-center mt-md-1">
-
-    <div class="row mt-2">
-        <div class="col ms-0 searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
+    <div class="row mt-2 pe-0">
+        <div class="col searchCol ">
+            <div class="d-flex align-items-center position-relative">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                       class="input rounded py-2 w-250px ps-15" placeholder="Search ">
+                <input type="text" data-kt-docs-table-filter="search" id="licenseApprovalSearch" class="input rounded py-2 w-250px ps-15" placeholder="Search">
             </div>
         </div>
-
-        <div class="col-sm-5 mt-1 m-t-1">
+        <div class="col-sm-5 mt-1 pe-0">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                    <i class="ki-solid ki-exit-down fs-2">
+                <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
+                    <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
-                    Export Report
+                    Export
                 </button>
-                <div id="kt_datatable_export_menu"
-                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                     data-kt-menu="true">
+                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
                     <div class="menu-item px-3">
                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                     </div>
@@ -40,16 +34,14 @@
                 </div>
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
-                        <i class="ki-solid ki-filter fs-2">
+                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="6e9sr">
+                        <i class="ki-duotone ki-filter fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         Filters
                     </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                         id="kt-toolbar-filter">
+                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
                         <div class="px-7 py-5">
                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                         </div>
@@ -58,8 +50,8 @@
                             <section class="mb-10">
                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid"
-                                            name="filter_status" id="filter_status">
+                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+
                                         <option selected="" value="Y">Online</option>
                                         <option value="N">Offline</option>&gt;
                                     </select>
@@ -67,12 +59,8 @@
                             </section>
 
                             <div class="d-flex justify-content-end">
-                                <button
-                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary"
-                                        data-kt-menu-dismiss="true"
-                                        data-kt-docs-table-filter="filter">Apply</button>
+                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
                             </div>
                         </div>
                     </div>
@@ -84,7 +72,7 @@
         <table class="table mt-4 align-middle tableStandard w-100" id="licenseApprovalTable">
             <thead class="text-center w-100">
             <tr class="align-middle w-100">
-                <th class="align-middle text-center" scope="col">No.</th>
+                <th class="align-middle text-center px-2" scope="col">No.</th>
                 <th scope="col" class="px-5">Decode</th>
                 <th scope="col" class="px-5">Name</th>
                 <th scope="col" class="px-5">Attached Licenses/Approvals</th>
@@ -97,6 +85,7 @@
         </table>
     </div>
 </div>
+
 <div class="modal fade" id="editlicensemodal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
      aria-hidden="true">
     <div class="modal-dialog" role="document">
@@ -153,6 +142,73 @@
     <script>
 
         $(document).ready(function () {
+            // Initialize DataTable only once
+            // var licenceapprovaltable = $('#licenseApprovalTable').DataTable({
+            //     "processing": true,
+            //     "serverSide": true,
+            //     fixedHeader: true,
+            //     "pageLength": 500,
+            //     "ajax": "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
+            //     "columns": [
+            //         { "data": "DT_RowIndex", "orderable": true },
+            //         { "data": "name", "class": "text-nowrap" },
+            //         { "data": "abbr", "class": "text-nowrap" },
+            //         { "data": "licence_name", "class": "text-nowrap" },
+            //         { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
+            //     ],
+            //     order: [[1, 'ASC']]
+            // });
+
+            // // Attach search functionality to the DataTable
+            // $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
+            //     var searchText = $(this).val();
+            //     licenceapprovaltable.search(searchText).draw();
+            // });
+
+            var licenceapprovaltable;
+            function initializeLicenseApprovalTable(){
+                if ($.fn.DataTable.isDataTable('#licenseApprovalTable')) {
+                    $('#licenseApprovalTable').DataTable().destroy();
+                }
+                licenceapprovaltable= $('#licenseApprovalTable').DataTable({
+                    processing: true,
+                    serverSide: false,
+                    searching: true,
+
+                    enableExport: true,
+                    fixedHeader: true,
+                    scrollX: true,
+                    // fixedColumns: {
+                    //     leftColumns: 3,
+                    //     rightColumns: 1
+                    // },
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    ajax: {
+                        url: "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
+
+                        type: "GET",
+                    },
+                    "columns": [
+                        { "data": "DT_RowIndex", "orderable": true },
+                        { "data": "name", "class": "text-nowrap" },
+                        { "data": "abbr", "class": "text-nowrap" },
+                        { "data": "licence_name", "class": "text-nowrap" },
+                        { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
+                    ],
+                    order: [[1, 'ASC']]
+                });
+            }
+
+            $('#licenseApprovalTab').on('click', function () {
+                initializeLicenseApprovalTable();
+            });
+
+            $('#licenseApprovalSearch').on('keyup', function() {
+                licenceapprovaltable.search($('#licenseApprovalSearch').val()).draw();
+            });
+
             // Ensure the modal closes properly and Select2 is destroyed to avoid memory leaks
             $('#editlicensemodal').on('hide.bs.modal', function () {
                 // Reset all modal fields
@@ -161,28 +217,6 @@
                 $('#attachlicense_id').val('');
             });
 
-            // Initialize DataTable only once
-            var licenceapprovaltable = $('#licenseApprovalTable').DataTable({
-                "processing": true,
-                "serverSide": true,
-                fixedHeader: true,
-                "pageLength": 500,
-                "ajax": "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
-                "columns": [
-                    { "data": "DT_RowIndex", "orderable": true },
-                    { "data": "name", "class": "text-nowrap" },
-                    { "data": "abbr", "class": "text-nowrap" },
-                    { "data": "licence_name", "class": "text-nowrap" },
-                    { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
-                ],
-                order: [[1, 'ASC']]
-            });
-
-            // Attach search functionality to the DataTable
-            $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
-                var searchText = $(this).val();
-                licenceapprovaltable.search(searchText).draw();
-            });
 
             // Handle the edit button click and fetch license data through AJAX
             $(document).on('click', '.editLicenseBtn', function () {
@@ -308,9 +342,7 @@
                                     showConfirmButton: false,
                                     timer: 1500
                                 });
-
-                                // Reload the DataTable
-                                $('#licenseApprovalTable').DataTable().ajax.reload();
+                                licenceapprovaltable.ajax.reload();
                             },
                             error: function (xhr, status, error) {
                                 Swal.fire({

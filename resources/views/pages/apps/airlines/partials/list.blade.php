@@ -108,7 +108,6 @@
                         </a>
                     </div>
                 </div>
-
                 <div class="navigation mt-5 border-bottom-0">
 
                     <ul class="nav nav-tabs nav-line-tabs hidden-md-u" role="tablist">
@@ -128,8 +127,7 @@
                                 tabindex="-1">FHR</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" href="#tablicapproval" aria-selected="false" role="tab"
+                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval" aria-selected="false" role="tab"
                                 tabindex="-1">
                                 Licenses Approvals
                             </a>
@@ -172,10 +170,8 @@
                     </ul>
 
                 </div>
-
-
                 <div class="row px-2 align-items-center mt-md-1">
-                    <div class="tab-content" id="">
+                    <div class="tab-content pe-0" id="">
                         <div class="tab-pane fade active show" id="tabgeneral" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_general')

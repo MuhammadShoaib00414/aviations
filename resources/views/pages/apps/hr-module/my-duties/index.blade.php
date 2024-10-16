@@ -17,13 +17,15 @@
             <div class="col-lg-2 col-sm-6 d-flex">
                 <div class="w-60px mt-2">From</div>
                 <div class="input-group mt-2">
-                    <input  type="text" name="from_date" autocomplete="off" class="input rounded h-25px datepicker">
+                    <input  type="text" name="from_date"  autocomplete="off" class="input rounded h-25px datepicker"
+                            value=" {{ $fromDate ? $fromDate : '' }}">
                 </div>
             </div>
             <div class="col-lg-2 col-sm-6 d-flex">
                 <div class="w-60px mt-2">To</div>
                 <div class="input-group mt-2">
-                    <input  type="text" name="to_date" autocomplete="off" class="input rounded h-25px datepicker">
+                    <input  type="text" name="to_date"  autocomplete="off" class="input rounded h-25px datepicker"
+                            value="{{  $toDate ? $toDate : '' }}">
                 </div>
             </div>
             <div class="col-lg-2 col-sm-6">
@@ -31,7 +33,7 @@
             </div>
         </div>
     </form>
-    <div class="row mt-2">
+    <div class="row mt-2 pe-0">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative ">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
@@ -42,15 +44,15 @@
                        placeholder="Search">
             </div>
         </div>
-        <div class="col-sm-5 mt-1 ">
+        <div class="col-sm-5 mt-1 pe-0">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm  me-2" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
-                    Export Report
+                    Export
                 </button>
                 <div id="kt_datatable_export_menu"
                      class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -85,50 +87,27 @@
                 <th class="px-5 align-middle" scope="col" rowspan="2">Details</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Airline</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Service</th>
-                <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">Condition</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">PLN-Start Date Time</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Start Date Time</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">PLN-Release Date Time</th>
                 <th class="px-5 align-middle" scope="col" nowrap="nowrap" rowspan="2">ACT-Release Date Time</th>
-                <th class="px-5 align-middle" scope="col" colspan="2">Break Time</th>
+                <th class="px-5 align-middle text-nowrap" scope="col" colspan="2">Break Time</th>
                 <th class="px-5 align-middle" scope="col" rowspan="2">RMKS</th>
                 <th class="px-5 align-middle" scope="col" rowspan="2">Actions</th>
             </tr>
             <tr>
-                <td>From</td>
-                <td> To</td>
+                <th>From</th>
+                <th> To</th>
             </tr>
             </thead>
             <tbody>
             @foreach ($rosterEmployees as $rosEmployee)
+
                 @php
                     //Get Roster Data
                     $roster_id = $rosEmployee->roster_id;
                     $roster= \App\Models\HRM\Roster::where('id', $roster_id)->first();
 
-                    // Decode Airline ID JSON
-                    $airline_ids = json_decode($roster->airline_id, true);  // Decode as an array
-                    $airline_icao_codes = [];
-
-
-                    // Fetch ICAO code for each airline
-                    if ($airline_ids && is_array($airline_ids)) {
-                        foreach ($airline_ids as $airline_id) {
-                            $airline = \App\Models\HRM\Airline::find($airline_id);
-
-                            if ($airline) {
-                                $airline_icao_codes[] = $airline->icao;
-                            } else {
-                                $airline_icao_codes[] = '-';  // Default value if airline not found
-                            }
-                        }
-
-                    } else {
-                        $airline_icao_codes[] = '-';  // Default if no airline IDs found
-                    }
-
-
-                     $airline_icao_codes_str = implode(', ', $airline_icao_codes);
 
                     // Get Condition Data
                     $condition_id = $rosEmployee->condition_id;
@@ -152,11 +131,14 @@
 
                     $rosterService = $rosEmployee->rosterService;
 
-                    $flight = $rosterService->flight;
+
 
                     $slaService = $rosterService->slaService;
 
 
+
+
+                    $flight = $rosterService->flight;
 
                     if($flight){
                         $flight_info = $flight->flight_info;
@@ -164,22 +146,29 @@
                             $flight->departure_airport_id,)->first();
                         $arrivalAirport = \App\Models\HRM\Airport::where('id',
                             $flight->arrival_airport_id,)->first();
+
+                         // Show Airline which is assigned to the Flight
+                         $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
+                          $airline_icao_codes_str = $airline->icao;
                     }else{
                         $flight_info = 'N/A';
                         $departureAirport = 'N/A';
                         $arrivalAirport = 'N/A';
+                        $airline_icao_codes_str = '-';
                     }
 
+                    //office Duty Airline
+                    $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
+                    $offAirline_icao_codes_str = $offAirline->icao ?? '-';
 
                    // Show Break Time
                     $breaks = \App\Models\HRM\StaffBreak::where('roster_service_employee_id', $rosEmployee->id)->get();
-                    $break_from = '-';
-                    $break_to = '-';
 
-                    if ($breaks->count() > 0) {
-                        $first_break = $breaks->first();
-                        $break_from = date('h:i', strtotime($first_break->from));
-                        $break_to = date('h:i', strtotime($first_break->to));
+
+
+                    foreach ($breaks as $break){
+                        $break_from = date('h:i', strtotime($break->from));
+                        $break_to = date('h:i', strtotime($break->to));
                     }
 
 
@@ -217,23 +206,41 @@
                         <td>{{$condition_name}}</td>
                     @endif
 
-                    <td>{{ $airline_icao_codes_str }}</td>
+                    @if($roster->type == 1)
+                        <td>{{ $airline_icao_codes_str }}</td>
+                    @else
+                    <td>{{$offAirline_icao_codes_str}}</td>
+                    @endif
                     @if($roster->type == 1)
                         <td>{{ $slaService->abbr }}</td>
                     @elseif($roster->type == 2)
                         <td>{{$service_abbr}}</td>
                     @endif
-                    <td>{{ $condition_name ?? '-' }}</td>
-                    <td>{{ $rosEmployee->time_in ? date('d-M-Y h:i', strtotime($rosEmployee->time_in)) : '-' }}
+                    <td>{{ $rosEmployee->time_in ? \Carbon\Carbon::parse($rosEmployee->time_in)->format('d-M-Y h:i') : '-' }}</td>
+                    <td>{{ $rosEmployee->actual_time_in ? \Carbon\Carbon::parse($rosEmployee->actual_time_in)->format('d-M-Y h:i') : '-' }}</td>
+                    <td>{{ $rosEmployee->time_out ? \Carbon\Carbon::parse($rosEmployee->time_out)->format('d-M-Y h:i') : '-' }}</td>
+                    <td>{{ $rosEmployee->actual_time_out ? \Carbon\Carbon::parse($rosEmployee->actual_time_out)->format('d-M-Y h:i') : '-' }}</td>
+
+                    <td>
+                        @if ($breaks->count() > 0)
+                            @foreach ($breaks as $break)
+                                <div>{{ date('h:i', strtotime($break->from)) }}
+                                </div>
+                            @endforeach
+                        @else
+                           -
+                        @endif
                     </td>
-                    <td>{{ $rosEmployee->actual_time_in ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_in)) : '-' }}
+                    <td>
+                        @if ($breaks->count() > 0)
+                            @foreach ($breaks as $break)
+                                <div>{{ date('h:i', strtotime($break->to)) }}
+                                </div>
+                            @endforeach
+                        @else
+                           -
+                        @endif
                     </td>
-                    <td>{{ $rosEmployee->time_out ? date('d-M-Y h:i', strtotime($rosEmployee->time_out)) : '-' }}
-                    </td>
-                    <td>{{ $rosEmployee->actual_time_out ? date('d-M-Y h:i', strtotime($rosEmployee->actual_time_out)) : '-' }}
-                    </td>
-                    <td>{{ $break_from }}</td>
-                    <td>{{ $break_to }}</td>
                     <td>{{ $rosEmployee->remark ?? '-' }}</td>
                     <td>
                         <div class="btn-group btn-group-sm" role="group">
@@ -283,6 +290,10 @@
                     <meta name="csrf-token" content="{{ csrf_token() }}">
                     <div class="modal-body py-2">
                         <input type="hidden" name="roster_id" id="roster-id" value="">
+                        <input type="hidden" name="time_in" id="timein" value="">
+
+
+
                         <div class="row mt-3">
                             {{-- <div class="w-150px">
                                 <label class="serviceHeading">Start Time</label>
@@ -315,7 +326,7 @@
                                         <label class="w-100px">Start Time</label>
 
                                         <div class="input-group w-125px">
-                                            <input type="text" name="planned_start" class="input rounded"
+                                            <input type="text" name="planned_start" class="input rounded pln_start"
                                                    readonly>
                                         </div>
                                     </div>
@@ -442,17 +453,19 @@
 
     document.addEventListener('DOMContentLoaded', function () {
         // Initialize DateTimePicker with date range
-        function initDateTimePicker(plannedStart, plannedEnd,fromElement,toElement ) {
+        function initDateTimePicker(plannedStart, plannedEnd ) {
+
             $(".datetimepicker-input").datetimepicker({
                 format: 'y-M-d H:i',
                 step: 5,
                 closeOnDateSelect: true,
                 minDate: plannedStart ? new Date(plannedStart) : false, // Set min date to planned start
-                maxDate: plannedEnd ? new Date(plannedEnd) : false // Set max date to planned end
+                maxDate: plannedEnd ? new Date(plannedEnd) : false, // Set max date to planned end
             });
 
-
         }
+
+
 
         // Handle Start Time Arrow Button Click
         document.getElementById('arrow-start').addEventListener('click', function () {
@@ -520,6 +533,34 @@
             // Set Planned Start and End times
             $("input[name='planned_start']").val(plannedStart);
             $("input[name='planned_end']").val(plannedEnd);
+            $("#timein").val(plannedStart);
+
+            function initDateTimePicker(fromElement, toElement) {
+                // Get the value of time_in and convert to a Date object
+                const timeIn = document.getElementById('timein').value;
+
+                const dateIn = timeIn ? new Date(timeIn) : null;
+
+                // Initialize the DateTimePicker for "From" and "To"
+                $(fromElement).datetimepicker({
+                    format: 'y-M-d H:i',
+                    step: 5,
+                    closeOnDateSelect: true,
+                    minDate: dateIn, // Set minimum date to time_in
+                    maxDate: dateIn // Set maximum date to time_in
+                });
+
+                $(toElement).datetimepicker({
+                    format: 'y-M-d H:i',
+                    step: 5,
+                    closeOnDateSelect: true,
+                    minDate: dateIn, // Set minimum date to time_in
+                    maxDate: dateIn // Set maximum date to time_in
+                });
+            }
+
+            // Initialize DateTimePicker for "From" and "To" fields
+            initDateTimePicker('#from', '#to');
 
         });
 
@@ -533,9 +574,8 @@
             var from = document.getElementById('from').value;
             var to = document.getElementById('to').value;
 
-
-            actualStart = moment(actualStart, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
-            actualEnd = moment(actualEnd, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
+            // actualStart = moment(actualStart, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
+            // actualEnd = moment(actualEnd, 'DD-MMM-YY HH:mm').format('YYYY-MM-DD HH:mm:ss');
 
 
             var formData = {

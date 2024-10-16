@@ -20,7 +20,7 @@
     <div class="table-responsive">
 
         <table
-            class="table table-striped table-sm table-primary mt-4 tableStandard border-top no-footer dataTable" >
+            class="table table-striped table-sm mt-4 tableStandard border-top no-footer dataTable" >
             <thead>
                 <tr>
                     <th rowspan="2" class="px-4 align-middle">Previous Values </th>

@@ -201,13 +201,13 @@ input.dataTable-input {
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    <div class="d-flex justify-content-end exportBtns pe-9">
+                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
                         <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
                             <div class="menu-item px-3">
@@ -263,7 +263,7 @@ input.dataTable-input {
                 </div>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                         <tr>
                             <th class="px-5">No</th>
@@ -548,13 +548,13 @@ input.dataTable-input {
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    <div class="d-flex justify-content-end exportBtns pe-9">
+                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
                         <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
                             <div class="menu-item px-3">
@@ -610,7 +610,7 @@ input.dataTable-input {
                 </div>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                         <tr>
                             <th class="px-5">No</th>
@@ -896,13 +896,13 @@ input.dataTable-input {
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    <div class="d-flex justify-content-end exportBtns pe-9">
+                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
                         <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
                             <div class="menu-item px-3">
@@ -958,7 +958,7 @@ input.dataTable-input {
                 </div>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                         <tr>
                             <th class="px-5">No</th>
@@ -1133,13 +1133,13 @@ input.dataTable-input {
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                    <div class="d-flex justify-content-end exportBtns pe-9">
+                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
                         <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
                             <div class="menu-item px-3">
@@ -1195,7 +1195,7 @@ input.dataTable-input {
                 </div>
             </div>
             <div class="data-table table-responsive  ">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                         <tr>
                             <th class="px-5">No</th>

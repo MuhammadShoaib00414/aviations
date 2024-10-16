@@ -2,7 +2,7 @@
     use Carbon\Carbon;
     use Carbon\CarbonInterval;
 @endphp
-<table class="table tableStandard table-bordered table-hover border-dark mt-2 align-top">
+<table class="table tableStandard table-bordered border-dark mt-2 align-top">
     <thead class="">
         <tr>
             <th class="px-5 w-40px">No</th>
@@ -14,9 +14,9 @@
         @php
             $i = 1;
         @endphp
-      
+
         @foreach ($groupedFlightRosters->groupBy('flight_id') as $flightId => $employeeRosters)
-         
+
             @php
                 // Initialize counters
                 $totalStaffReq = 0;
@@ -41,8 +41,8 @@
 
                 $flightsArrivalTime =
                     $service && $service->arrival_service == 1
-                        ? \Carbon\Carbon::parse($flight?->scheduled_arrival_time)
-                        : \Carbon\Carbon::parse($flight?->scheduled_departure_time);
+                        ? \Carbon\Carbon::parse($flight?->sta)
+                        : \Carbon\Carbon::parse($flight?->std);
 
                 // Get the required, minimum, and actual staff counts
                 $roster_services = \DB::table('roster_services')->where('flight_id', $flightId)->get();
@@ -61,7 +61,7 @@
                 <td>{{ $i++ }}</td>
                 <td>
                     <div class="row">
-                        <div class="col-4">
+                        <div class="col-lg-4 col-sm-12">
                             <!-- Airline Picture and Flight Information -->
                             <div class="staff-img d-flex align-items-start mb-2">
                                 @if ($airline_pic && $airline_pic->picture)
@@ -92,7 +92,7 @@
                             @endif
 
                         </div>
-                        <div class="col-8">
+                        <div class="col-lg-8 col-sm-12">
                             <!-- Service Information -->
                             <div class="d-flex align-items-center w-100">
                                 <div class="w-125px fs-6 text-start">Station:</div>
@@ -129,7 +129,7 @@
                 </td>
                 <td class="px-0" style="padding: 3px 0px!important;">
                     <div class="data-table table-responsive align-top">
-                        <table class="table tableStandard table-bordered table-hover border-dark align-top mb-0">
+                        <table class="table tableStandard table-bordered border-dark align-top mb-0">
                             <thead>
                                 <tr>
                                     <th rowspan="2" class="align-middle text-nowrap px-5 ">No</th>
@@ -175,14 +175,22 @@
                                         $employeeCount = \DB::table('roster_service_employee')
                                             ->where('roster_service_id', $flightt->id)
                                             ->count();
+
+                                            $employeeroster = \DB::table('roster_service_employee')
+                                            ->where('roster_service_id', $flightt->id)
+                                            ->first();
+
+                                        // Total hours in a day
+
                                     @endphp
+
                                     <tr data-bs-toggle="collapse" data-bs-target="#collapse_{{ $flightt->id }}"
                                         aria-expanded="false" aria-controls="collapse_{{ $flightt->id }}"
                                         class="cursor-pointer">
                                         <td>{{ $j++ }}</td>
                                         <td>{{ $service_name->abbr ?? 'N/A' }}</td>
-                                        <td>{{ $formattedStartTime }}</td>
-                                        <td>{{ $formattedEndTime }}</td>
+                                        <td> {{ \Carbon\Carbon::parse($employeeroster->time_in )->format('j-M-y H:i') }}</td>
+                                        <td> {{ \Carbon\Carbon::parse($employeeroster->time_out )->format('j-M-y H:i') }}</td>
                                         <td>{{ $durationDifference ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_min ?? '0' }}</td>
@@ -197,7 +205,7 @@
                                         <td colspan="8" class="p-0">
                                             <div class="data-table table-responsive">
                                                 <table
-                                                    class="table tableStandard table-striped table-sm table-primary mb-0 align-top">
+                                                    class="table tableStandard table-striped table-sm mb-0 align-top">
                                                     <thead>
                                                         <tr>
                                                             <th class="px-5">No</th>
@@ -215,6 +223,10 @@
                                                                 $employee = \DB::table('hrm_employees')
                                                                     ->where('id',$emp->employee_id)
                                                                     ->first();
+                                                                $timeIn = Carbon::parse($emp->sla_time_in);
+                                                                $timeOut = Carbon::parse($emp->sla_time_out);
+                                                                // Get the difference in hours and minutes
+                                                                $diffInHoursAndMinutes = $timeOut->diff($timeIn)->format('%h:%i');
                                                             @endphp
                                                             <tr>
                                                                 <td>{{ $index + 1 }}</td>
@@ -229,9 +241,9 @@
                                                                         class="bg-danger text-light py-1 rounded w-125px">
                                                                         Manually Rostered</div>
                                                                 </td>
-                                                                <td>{{ $formattedStartTime }}</td>
-                                                                <td>{{ $formattedEndTime }}</td>
-                                                                <td>{{ $durationDifference }}</td>
+                                                                <td>{{ \Carbon\Carbon::parse($emp->sla_time_in )->format('j-M-y H:i') }}</td>
+                                                                <td>{{ \Carbon\Carbon::parse($emp->sla_time_out  )->format('j-M-y H:i') }}</td>
+                                                                <td>{{ $diffInHoursAndMinutes }}</td>
                                                                 {{-- <td></td> --}}
                                                             </tr>
                                                         @endforeach

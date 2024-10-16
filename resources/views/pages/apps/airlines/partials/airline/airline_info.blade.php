@@ -60,7 +60,7 @@
             columns: [
                 { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold p-0' },
                 { data: 'picture', class: ' p-0' },
-                { data: 'name', class: 'w-150px text-start py-3' },
+                { data: 'name', class: 'w-150px text-start py-3 h-35px' },
                 { data: 'icao' },
                 { data: 'iata' },
                 { data: 'handling_airport_terminal',class: 'w-200px text-start' },

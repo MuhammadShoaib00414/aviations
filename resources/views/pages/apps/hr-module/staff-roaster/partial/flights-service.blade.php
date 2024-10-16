@@ -8,20 +8,11 @@
             textarea:valid~label {
                 transform: translateY(0%) scale(0.8);
             }
-
-            div.ms-options-wrap {
-                width: 155px !important;
-            }
-
             .input:focus~label,
             input:valid~label,
             select:valid~label,
             textarea:valid~label {
                 transform: translateY(0%) scale(0.8);
-            }
-
-            div.ms-options-wrap {
-                width: 155px !important;
             }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -62,42 +53,20 @@
                                 <hr>
                             @endif
                             <h3>{{ $flightDate }}</h3>
-                            @php           
-                                 $currentDate = $flightDate; 
+                            @php
+                                 $currentDate = $flightDate;
                              @endphp
                         @endif
 
-                        {{-- Check for services in the flight --}}
-                        @foreach ($flight->services as $service)
-                            @php
-                                $rosterService = \DB::table('roster_services')
-                                    ->where('flight_id', $flight->id)
-                                    ->where('service_id', $service->id)
-                                    ->first();
-                            @endphp
-
-                            @if (
-                                    ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
-                                    ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
-                                    ($service->turnaround_service == 1 && $flight->arrival_airport_id == $airportId)
-                                )
-                                @php
-                                    $hasService = true; // Service found, set flag to true
-                                @endphp
-                                @break
 
 
-                            @endif
-                        @endforeach
 
-                        {{-- Show flight details only if a service exists --}}
-                        <!-- @if ($hasService) -->
                         <div class="row flight-row">
                             <input type="hidden" name="flight_ids[]" value="{{ $flight->id }}" class="flight-id">
 
                             <!-- Flight Details -->
                             <div class="col-lg-3 mt-2 col-sm-6 d-flex pe-0">
-                                <div class="deleteBtn w-25px h-25px d-flex align-items-center justify-content-center rounded me-2">
+                                <div class="deleteBtn w-15px h-15px d-flex align-items-center justify-content-center rounded me-2">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
                                         class="bi bi-x-lg" viewBox="0 0 16 16">
                                         <path
@@ -134,40 +103,32 @@
                                     @endphp
 
                                     @if (
-                                            ($service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
-                                            ($service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
-                                            ($service->turnaround_service == 1 && $flight->arrival_airport_id == $airportId)
+                                            ($service->status === 'Active' && $service->departure_service == 1 && $flight->departure_airport_id == $airportId) ||
+                                            ($service->status === 'Active'  && $service->arrival_service == 1 && $flight->arrival_airport_id == $airportId) ||
+                                            ($service->status === 'Active'  && $service->turnaround_service == 1 && $flight->arrival_airport_id == $airportId)
                                         )
                                             <div class="col-lg-3 mt-2 col-sm-6 d-flex">
                                                 <div
                                                     class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
-                                                    {{ $service->service_abbr }}
+
+                                                   {{ $service->service_abbr }} -     @if($isArrival)
+                                                   {{ $service->arr_staff_req ?? 0 }}
+                                               @else
+                                                   {{ $service->dep_staff_req ?? 0 }}
+                                               @endif
+
+
                                                 </div>
 
-                                                <div class="input-group w-175px ms-3 align-items-style">
-                                                    <span class="sla-staff-required">Required:
-                                                        {{-- {{ $isDeparture ? $services->dep_staff_req : ($isArrival ? $services->arr_staff_req :
-                                                        '') }}
-                                                        --}}
-                                                        @if($isArrival)
-                                                            {{$service->arr_staff_req ?? 0 }}
-                                                        @else
-                                                            {{$service->dep_staff_req ?? 0}}
-                                                        @endif
-                                                    </span>
+                                                <div class="input-group w-200px ms-3 align-items-style employee-select">
+
                                                     <select name="service_{{ $service->id }}_users[]" multiple
-                                                        class="input rounded multiselect h-20px" required>
-                                                        @foreach ($employees as $employee)
-                                                                    @php                    $userDetails = $employeeDetails->get($employee->id);
-                                                                        $emp_id = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();
-                                                                    @endphp
-                                                                    @if ($userDetails)
-                                                                        <option value="{{ $employee->id }}" {{ $include_roster_staff == 1 && in_array($emp_id->id, $selected_employee_ids) ? 'selected' : '' }}>
-                                                                            {{ $userDetails->first_name }} -
-                                                                            {{ $userDetails->last_name }}
-                                                                        </option>
-                                                                    @endif
-                                                        @endforeach
+                                                            class="input rounded multiselect h-20px"
+                                                            data-flight-id="{{ $flight->id }}"
+                                                            data-service-id="{{ $service->id }}"
+                                                            data-airport-id="{{ $airportId }}"
+                                                            required>
+                                                        <!-- AJAX will populate options here -->
                                                     </select>
                                                 </div>
                                             </div>
@@ -175,7 +136,7 @@
                             @endforeach
                         </div>
 
-                        <!-- @endif -->
+
                 @endforeach
                 <!-- <a href="" class="btn btn-primary">Next</a> -->
                 {{-- <input type="text" value="" id="paginateData"> --}}
@@ -192,11 +153,11 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
-        
+
         // @if(isset($departureCombinedData) && !$departureCombinedData->isEmpty())
-        //     let nextPageUrl = "{{ $departureFlights->nextPageUrl() }}"; // Get the next page URL from the paginated data
+            //     let nextPageUrl = "{{ $departureFlights->nextPageUrl() }}"; // Get the next page URL from the paginated data
         // @else
-        //     let nextPageUrl = $('#paginateData').val();
+            //     let nextPageUrl = $('#paginateData').val();
         // @endif
 
         // Infinite Scroll Handler
@@ -357,8 +318,8 @@
                         success: function (response) {
                             // Handle success
                             $('#loader').hide();
-                            location
-                                .reload(); // Optionally reload the page or handle success response
+                             location
+                                 .reload(); // Optionally reload the page or handle success response
                         },
                         error: function (xhr) {
                             // Handle error
@@ -381,11 +342,121 @@
                 }
             });
         });
+
+
+
+        $(document).ready(function () {
+
+            // Handle disabled options
+            $('.multiselect option[disabled]').each(function () {
+                const $option = $(this);
+                console.log($option.val());
+                const labelText = $option.text();
+
+                // Find the associated label and checkbox input
+                const $input = $('.multiselect').siblings('.multiselect-container').find('input[value="' + $option.val() + '"]');
+                const $label = $input.closest('label');
+
+                // Disable the input and change the label style
+                $input.prop('disabled', true);
+                $label.css({
+                    'color': 'gray', // Change color to indicate disabled
+                    'cursor': 'not-allowed'
+                });
+
+                // Optionally add a class for additional styling
+                $label.addClass('disabled-option');
+            });
+        });
+
+        $(document).ready(function() {
+        // Bind the click event to the multiselect button within the specific employee-select container
+        $(document).on('click', '.employee-select .ms-options-wrap button', function() {
+            console.log('Multiselect button clicked');
+
+            // Find the specific select element within the same employee-select container
+            let employeeSelectContainer = $(this).closest('.employee-select');
+            let selectElement = employeeSelectContainer.find('select');
+
+            let flightId = selectElement.data('flight-id');
+            let serviceId = selectElement.data('service-id');
+            let airportId = selectElement.data('airport-id');
+
+            // Check if options are already loaded
+            if (selectElement.children('option').length === 0) {
+                $.ajax({
+                    url: "{{ route('admin.fetch.available.employees') }}",  // Define the route for fetching employees
+                    type: "GET",
+                    data: {
+                        flight_id: flightId,
+                        service_id: serviceId,
+                        airport_id: airportId
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            let employees = response.employees;
+
+                            // Prepare an array for options
+                            let options = [];
+                            // selectElement.empty();  // Clear current options
+                            $.each(employees, function(index, employee) {
+                                let optionText = employee.first_name + " " + employee.last_name;
+                                let isDisabled = false;
+                                if (employee.onLeave) {
+                                    optionText += " - (On Leave)";
+                                    isDisabled = true;
+                                } else if (employee.hasOffDay) {
+                                    optionText += " - (Day Off)";
+                                    isDisabled = true;
+                                } else if (employee.notAvailable) {
+                                    optionText += " - (Not Available)";
+                                    isDisabled = true;
+                                }
+                                // let option = new Option(optionText, employee.id, employee.isSelected, employee.isSelected);
+                                // if (isDisabled) {
+                                //     option.disabled = true;
+                                // }
+                                // selectElement.append(option);
+                                options.push({
+                                    name: optionText,
+                                    value: employee.id,
+                                    checked: employee.isSelected,
+                                    attributes: {
+                                        disabled: isDisabled // Disable the option if required
+                                    }
+                                });
+                            });
+                            // Load options dynamically using loadOptions method
+                            selectElement.multiselect('loadOptions', options);
+                            disableMultiselectOption();
+                        }
+                    },
+                    error: function(error) {
+                        console.error('Error fetching employees:', error);
+                    }
+                });
+            }
+        });
+    });
+
+    function disableMultiselectOption() {
+        var multiselect = $('.multiselect');
+
+        multiselect.find('option[disabled]').each(function() {
+
+            const $option = $(this);
+            const optionValue = $option.val();
+            var multiselectContainer = multiselect.next('.ms-options-wrap').find('input[type="checkbox"]');
+
+            multiselectContainer.each(function() {
+                const $checkbox = $(this);
+                if ($checkbox.val() == optionValue) {
+                    $checkbox.prop('disabled', true);
+                }
+            });
+        });
+    }
+
+
     </script>
 @endpush
-<style>
-    .align-items-style {
-        position: relative;
-        top: -21px;
-    }
-</style>

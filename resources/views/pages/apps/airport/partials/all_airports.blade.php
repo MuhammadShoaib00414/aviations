@@ -35,7 +35,7 @@
     <div class="w-100 d-flex ">
         <div class="col-sm-1 w-125px ps-1 d-flex">
             <input class="form-check-input border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px aaSelectAllCheckbox" flight-for="Live" type="checkbox" id="aaSelectAllCheckbox" aria-label="Select All">
-            <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="aaSelectAllCheckbox">Select All</label>
+            <label class="mt-6" for="aaSelectAllCheckbox">Select All</label>
         </div>
         <div class="col-sm-4 ps-1 mt-4">
             <button type="button" class="deleteBtn rounded fs-7 py-1 aaDeleteSelectAllCheckbox" action-from="Live">Delete selected airports</button>
@@ -52,13 +52,13 @@
     </div>
     <div class="col-sm-5 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+            <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-down fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                Export Report
+                Export
             </button>
             <div id="kt_datatable_export_menu"
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -117,8 +117,8 @@
     <table class="table mt-4 align-middle tableStandard" id="kt_table_all_airports">
         <thead>
             <tr>
-                <th class="text-nowrap px-5 w-12">Sel</th>
-                <th class="text-nowrap px-5 w-12">No</th>
+                <th class="text-nowrap px-5 w-1">Sel</th>
+                <th class="text-nowrap px-5 w-1">No</th>
                 <th class="text-nowrap px-5">Name</th>
                 <th class="text-nowrap px-5">IATA</th>
                 <th class="text-nowrap px-5">ICAO</th>

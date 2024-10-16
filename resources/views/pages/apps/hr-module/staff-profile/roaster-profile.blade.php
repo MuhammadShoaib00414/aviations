@@ -335,7 +335,7 @@
                 </div>
                 <div class="tab-pane fade " id="services" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                        <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
                             <div class="btn-group btn-group-sx p-0 mt-2" role="group" aria-label="Basic example">
                                 <button type="button" class="editBtn rounded-start rounded-end">Edit All</button>
                             </div>
@@ -1000,7 +1000,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                        <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
                             <thead class="text-center">
                                 <tr>
                                     <th>No</th>
@@ -1481,7 +1481,7 @@
                 <div class="data-table table-responsive align-middle">
 
                     <table
-                        class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        class="table tableStandard table-bordered border-dark mt-0 align-middle">
                         <thead class="text-center">
                             <tr>
                                 <th colspan="">No</th>

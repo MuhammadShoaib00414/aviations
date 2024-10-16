@@ -98,7 +98,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-4 ps-0">
-                                                        <div class="staffBtns d-flex">
+                                                        <div class="staffBtns d-flex text-end">
                                                             <button class="button ms-1 border-0 bg-transparent">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                     viewBox="0 0 24 24" class="icon">
@@ -359,7 +359,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-4 ps-0">
-                                                        <div class="staffBtns d-flex">
+                                                        <div class="staffBtns d-flex text-end">
                                                             <button class="button ms-1 border-0 bg-transparent">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                     viewBox="0 0 24 24" class="icon">
@@ -619,7 +619,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-4 ps-0">
-                                                        <div class="staffBtns d-flex">
+                                                        <div class="staffBtns d-flex text-end">
                                                             <button class="button ms-1 border-0 bg-transparent">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                     viewBox="0 0 24 24" class="icon">
@@ -879,7 +879,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-4 ps-0">
-                                                        <div class="staffBtns d-flex">
+                                                        <div class="staffBtns d-flex text-end">
                                                             <button class="button ms-1 border-0 bg-transparent">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                     viewBox="0 0 24 24" class="icon">
@@ -1139,7 +1139,7 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-4 ps-0">
-                                                        <div class="staffBtns d-flex">
+                                                        <div class="staffBtns d-flex text-end">
                                                             <button class="button ms-1 border-0 bg-transparent">
                                                                 <svg xmlns="http://www.w3.org/2000/svg"
                                                                     viewBox="0 0 24 24" class="icon">

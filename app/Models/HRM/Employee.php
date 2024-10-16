@@ -91,25 +91,25 @@ class Employee extends Model
 
     public function get_net_salary()
     {
-        $allowances      = Allowance::where('employee_id', '=', $this->id)->get();
+        $allowances = Allowance::where('employee_id', '=', $this->id)->get();
         $total_allowance = 0;
         foreach ($allowances as $allowance) {
             if ($allowance->type == 'percentage') {
-                $employee          = Employee::find($allowance->employee_id);
-                $total_allowance  = $allowance->amount * $employee->salary / 100  + $total_allowance;
+                $employee = Employee::find($allowance->employee_id);
+                $total_allowance = $allowance->amount * $employee->salary / 100 + $total_allowance;
             } else {
                 $total_allowance = $allowance->amount + $total_allowance;
             }
         }
 
         //commission
-        $commissions      = Commission::where('employee_id', '=', $this->id)->get();
+        $commissions = Commission::where('employee_id', '=', $this->id)->get();
 
         $total_commission = 0;
         foreach ($commissions as $commission) {
             if ($commission->type == 'percentage') {
-                $employee          = Employee::find($commission->employee_id);
-                $total_commission  = $commission->amount * $employee->salary / 100 + $total_commission;
+                $employee = Employee::find($commission->employee_id);
+                $total_commission = $commission->amount * $employee->salary / 100 + $total_commission;
             } else {
                 $total_commission = $commission->amount + $total_commission;
             }
@@ -118,12 +118,12 @@ class Employee extends Model
 
 
         //Loan
-        $loans      = Loan::where('employee_id', '=', $this->id)->get();
+        $loans = Loan::where('employee_id', '=', $this->id)->get();
         $total_loan = 0;
         foreach ($loans as $loan) {
             if ($loan->type == 'percentage') {
                 $employee = Employee::find($loan->employee_id);
-                $total_loan  = $loan->amount * $employee->salary / 100   + $total_loan;
+                $total_loan = $loan->amount * $employee->salary / 100 + $total_loan;
             } else {
                 $total_loan = $loan->amount + $total_loan;
             }
@@ -131,35 +131,35 @@ class Employee extends Model
         }
 
         //Saturation Deduction
-        $saturation_deductions      = SaturationDeduction::where('employee_id', '=', $this->id)->get();
+        $saturation_deductions = SaturationDeduction::where('employee_id', '=', $this->id)->get();
         $total_saturation_deduction = 0;
         foreach ($saturation_deductions as $saturation_deduction) {
             if ($saturation_deduction->type == 'percentage') {
-                $employee          = Employee::find($saturation_deduction->employee_id);
-                $total_saturation_deduction  = $saturation_deduction->amount * $employee->salary / 100 + $total_saturation_deduction;
+                $employee = Employee::find($saturation_deduction->employee_id);
+                $total_saturation_deduction = $saturation_deduction->amount * $employee->salary / 100 + $total_saturation_deduction;
             } else {
                 $total_saturation_deduction = $saturation_deduction->amount + $total_saturation_deduction;
             }
         }
 
         //OtherPayment
-        $other_payments      = OtherPayment::where('employee_id', '=', $this->id)->get();
+        $other_payments = OtherPayment::where('employee_id', '=', $this->id)->get();
         $total_other_payment = 0;
         foreach ($other_payments as $other_payment) {
             if ($other_payment->type == 'percentage') {
-                $employee          = Employee::find($other_payment->employee_id);
-                $total_other_payment  = $other_payment->amount * $employee->salary / 100  + $total_other_payment;
+                $employee = Employee::find($other_payment->employee_id);
+                $total_other_payment = $other_payment->amount * $employee->salary / 100 + $total_other_payment;
             } else {
                 $total_other_payment = $other_payment->amount + $total_other_payment;
             }
         }
 
         //Overtime
-        $over_times      = Overtime::where('employee_id', '=', $this->id)->get();
+        $over_times = Overtime::where('employee_id', '=', $this->id)->get();
         $total_over_time = 0;
         foreach ($over_times as $over_time) {
-            $total_work      = $over_time->number_of_days * $over_time->hours;
-            $amount          = $total_work * $over_time->rate;
+            $total_work = $over_time->number_of_days * $over_time->hours;
+            $amount = $total_work * $over_time->rate;
             $total_over_time = $amount + $total_over_time;
         }
 
@@ -167,9 +167,9 @@ class Employee extends Model
         //Net Salary Calculate
         $advance_salary = $total_allowance + $total_commission - $total_loan - $total_saturation_deduction + $total_other_payment + $total_over_time;
 
-        $employee       = Employee::where('id', '=', $this->id)->first();
+        $employee = Employee::where('id', '=', $this->id)->first();
 
-        $net_salary     = (!empty($employee->salary) ? $employee->salary : 0) + $advance_salary;
+        $net_salary = (!empty($employee->salary) ? $employee->salary : 0) + $advance_salary;
 
         return $net_salary;
     }
@@ -177,7 +177,7 @@ class Employee extends Model
     public static function allowance($id)
     {
         //allowance
-        $allowances      = Allowance::where('employee_id', '=', $id)->get();
+        $allowances = Allowance::where('employee_id', '=', $id)->get();
         $total_allowance = 0;
         foreach ($allowances as $allowance) {
             $total_allowance = $allowance->amount + $total_allowance;
@@ -191,7 +191,7 @@ class Employee extends Model
     public static function commission($id)
     {
         //commission
-        $commissions      = Commission::where('employee_id', '=', $id)->get();
+        $commissions = Commission::where('employee_id', '=', $id)->get();
         $total_commission = 0;
 
         foreach ($commissions as $commission) {
@@ -205,7 +205,7 @@ class Employee extends Model
     public static function loan($id)
     {
         //Loan
-        $loans      = Loan::where('employee_id', '=', $id)->get();
+        $loans = Loan::where('employee_id', '=', $id)->get();
         $total_loan = 0;
         foreach ($loans as $loan) {
             $total_loan = $loan->amount + $total_loan;
@@ -218,7 +218,7 @@ class Employee extends Model
     public static function saturation_deduction($id)
     {
         //Saturation Deduction
-        $saturation_deductions      = SaturationDeduction::where('employee_id', '=', $id)->get();
+        $saturation_deductions = SaturationDeduction::where('employee_id', '=', $id)->get();
         $total_saturation_deduction = 0;
         foreach ($saturation_deductions as $saturation_deduction) {
             $total_saturation_deduction = $saturation_deduction->amount + $total_saturation_deduction;
@@ -231,7 +231,7 @@ class Employee extends Model
     public static function other_payment($id)
     {
         //OtherPayment
-        $other_payments      = OtherPayment::where('employee_id', '=', $id)->get();
+        $other_payments = OtherPayment::where('employee_id', '=', $id)->get();
         $total_other_payment = 0;
         foreach ($other_payments as $other_payment) {
             $total_other_payment = $other_payment->amount + $total_other_payment;
@@ -244,11 +244,11 @@ class Employee extends Model
     public static function overtime($id)
     {
         //Overtime
-        $over_times      = Overtime::where('employee_id', '=', $id)->get();
+        $over_times = Overtime::where('employee_id', '=', $id)->get();
         $total_over_time = 0;
         foreach ($over_times as $over_time) {
-            $total_work      = $over_time->number_of_days * $over_time->hours;
-            $amount          = $total_work * $over_time->rate;
+            $total_work = $over_time->number_of_days * $over_time->hours;
+            $amount = $total_work * $over_time->rate;
             $total_over_time = $amount + $total_over_time;
         }
         $over_time_json = json_encode($over_times);
@@ -366,5 +366,55 @@ class Employee extends Model
     public function attachLicenses()
     {
         return $this->hasMany(AttachLicense::class, 'employee_id', 'id');
+    }
+
+
+   
+
+
+
+
+    public function isOnLeaveDuring($flightDateTime, $employee)
+    { // Parse flight datetime         
+        // Check if the employee is on leave during the flight datetime
+        $onLeave = \DB::table('hrm_leaves')
+            ->where('employee_id', $employee->id)
+            ->where('status', 'Approved')
+            ->where(function ($query) use ($flightDateTime) {
+                $query->where('start_date', '<=', $flightDateTime)
+                    ->where('end_date', '>=', $flightDateTime); // Check if flight datetime is within leave period
+            })
+            ->exists();
+        return $onLeave;
+    }
+
+    public function hasOffDayOn($flightDateTime, $employee)
+    {
+        // Get employee's off days
+        $employeeOffDays = \DB::table('employee_off_days')
+            ->where('employee_id', $employee->id)
+            ->value('off_days');
+
+        $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
+        $flightDay = $flightDateTime->format('l'); // Get the day of the flight
+        $hasOffDay = in_array($flightDay, $offDays); // Check if flight day is in employee's off days
+        return $hasOffDay;
+    }
+
+    public function hasNotAvailable($flightDateTime, $employee)
+    {
+        $flightDay = \Carbon\Carbon::parse($flightDateTime)->format('l');
+        $flightTime = \Carbon\Carbon::parse($flightDateTime)->format('H:i');
+
+        // dd($employee,$flightDay,$flightTime);
+        // Check if the employee is unavailable on the same day and within the time range
+        $notAvailable = \DB::table('hrm_employee_not_availability')
+            ->where('employee_id', $employee->id)
+            ->whereRaw('LOWER(days) = ?', [strtolower($flightDay)])
+            ->where('from', '<=', $flightTime)
+            ->where('to', '>=', $flightTime)
+            ->exists();
+
+        return $notAvailable;
     }
 }
