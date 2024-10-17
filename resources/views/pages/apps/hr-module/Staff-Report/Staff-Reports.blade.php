@@ -70,17 +70,15 @@
         <div class="tab-pane fade show active " id="Roster-&-Hours-Reports" role="tabpanel"
             aria-labelledby="flightsTab-tab">
             <div class="card my-2">
-                <form id="rosterHoursReport">
+                <form id="FilterReportForm">
                     <div class="card-body py-3 px-5">
                         <div class="row justify-content-center">
                             <h4 class="text-muted">Filter Criteria</h4>
                             <hr class="m-0">
                             <div class="col mx-4 mt-4 ">
                                 <label class="mb-0 w-60px ms-2">Airline</label>
-                                <select class="input rounded h-25px" id="airline_id">
-                                    <option selected disabled value="">
-                                        Select Airline
-                                    </option>
+                                <select class="input rounded h-25px multiselect" id="airline_id" name="airline_ids[]" multiple >
+
                                     @foreach ($airlines as $airline)
 
                                         <option value="{{ $airline->id }}">
@@ -88,14 +86,13 @@
                                         </option>
                                     @endforeach
                                 </select>
+
                             </div>
 
                             <div class="col mx-4 mt-4  ">
                                 <label class="mb-0 w-60px ms-2">Airport</label>
-                                <select class="input  rounded h-25px" id="airport_id">
-                                    <option selected disabled value="">
-                                        Select Airport
-                                    </option>
+                                <select class="input rounded h-25px" data-control="select2"  id="airport_id" >
+                                    <option disabled selected>Select Airport</option>
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}">
                                             {{ $airport->iata_code }}
@@ -105,10 +102,8 @@
                             </div>
                             <div class="col mx-4 mt-4  ">
                                 <label class="w-60px ms-2">SLA</label>
-                                <select class="input rounded h-25px" id="sla_service_id">
-                                    <option selected disabled value="">
-                                        Select SLA
-                                    </option>
+                                <select class="input rounded h-25px multiselect" id="sla_service_id" name="sla_service_id[]" multiple>
+
                                     @foreach ($sla_services as $service)
                                         <option value="{{ $service->id }}">
                                             {{ $service->abbr }}
@@ -116,16 +111,19 @@
                                     @endforeach
                                 </select>
                             </div>
+
                             <div class="col mx-4 mt-4  ">
-                                <div>
-                                    <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Report Type</label>
-                                </div>
-                                <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                                    <select class="input  rounded h-25px ms-2  ">
-                                    </select>
-                                </div>
+                                <label class="mb-0 w-60px ms-2">Department</label>
+                                <select class="input rounded h-25px" data-control="select2"  id="department_id" >
+                                    <option disabled selected>Select Department</option>
+                                    @foreach ($departments as $department)
+                                        <option value="{{ $department->id }}">
+                                            {{ $department->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
                             </div>
+
                             <div class="col mx-4 mt-4  ">
                                 <div>
                                     <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
@@ -150,24 +148,25 @@
                                     <label class=" fs-7 my-0 ms-lg-9">From</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                                    <input class="datepicker  input  rounded h-25px ms-2  ">
+                                    <input class="form-check-input w-17px h-15px mt-1-3" id="from_checkbox" type="checkbox">
+                                    <input class="datepicker  input  rounded h-25px ms-2" id="from_date">
                                 </div>
                             </div>
                             <div class="col mx-4 mt-4   ">
                                 <label class="my-0 ms-2">To </label>
-                                <input class="datepicker input  rounded h-25px" id="input4">
+                                <input class="datepicker input  rounded h-25px" id="to_date">
                             </div>
                             <div class="col mx-4 mt-4  ">
                                 <div>
                                     <label class=" fs-7 my-0 ms-lg-9">Year</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                                    <select class="input  rounded h-25px ms-2  ">
-                                        <option value="flight1">2023</option>
-                                        <option value="flight2">2022</option>
-                                        <option value="flight3">2021</option>
+                                    <input class="form-check-input w-17px h-15px mt-1-3" id="year_checkbox" type="checkbox">
+                                    <select class="input  rounded h-25px ms-2" id="year" >
+                                        <option disabled selected>Select Year</option>
+                                        <option value="2023">2023</option>
+                                        <option value="2024">2024</option>
+                                        <option value="2025">2025</option>
                                     </select>
                                 </div>
                             </div>
@@ -176,11 +175,21 @@
                                     <label class=" fs-7 my-0 ms-lg-9">Month</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                                    <select class="input  rounded h-25px ms-2  ">
-                                        <option value="flight1">Jan</option>
-                                        <option value="flight2">Feb</option>
-                                        <option value="flight3">Mar</option>
+                                    <input class="form-check-input w-17px h-15px mt-1-3" id="month_checkbox" type="checkbox">
+                                    <select class="input  rounded h-25px ms-2  " data-control="select2" id="month">
+                                        <option disabled selected>Select Month</option>
+                                        <option value="01">January</option>
+                                        <option value="02">February</option>
+                                        <option value="03">March</option>
+                                        <option value="04">April</option>
+                                        <option value="05">May</option>
+                                        <option value="06">June</option>
+                                        <option value="07">July</option>
+                                        <option value="08">August</option>
+                                        <option value="09">September</option>
+                                        <option value="10">October</option>
+                                        <option value="11">November</option>
+                                        <option value="12">December</option>
                                     </select>
                                 </div>
                             </div>
@@ -194,11 +203,12 @@
                                     <label class=" fs-7 my-0 ms-lg-9">Period</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                                    <select class="input  rounded h-25px ms-2  ">
-                                        <option>Yearly</option>
-                                        <option>Monthly</option>
-                                        <option>Daily</option>
+                                    <input class="form-check-input w-17px h-15px mt-1-3" id="period_checkbox" type="checkbox">
+                                    <select class="input  rounded h-25px ms-2" id="period">
+                                        <option disabled selected>Select</option>
+                                        <option>By Month</option>
+                                        <option>1 to 15 Days</option>
+                                        <option>16 to 30 Days</option>
                                     </select>
                                 </div>
                             </div>
@@ -1181,8 +1191,8 @@
             @include('pages.apps.hr-module.Staff-Report.expiry_summary_reports')
         </div>
     </div>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
+{{--    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>--}}
+{{--    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>--}}
 
     @push('scripts')
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
@@ -1191,11 +1201,19 @@
                 $('.multiselect').multiselect({
                     columns: 1,
                     texts: {
-                        placeholder: 'Select Airlines', // Custom placeholder
-                        search: 'Search for airlines...'
+                        placeholder: 'Select',
+                        search: 'Search'
                     },
                     search: true, // Enable search
                     selectAll: true // Enable "Select All" option
+                });
+
+                $('#airport_id').select2({
+                    placeholder: "Select Airport",
+                });
+
+                $('#month').select2({
+                    placeholder: "Select Month",
                 });
             });
         </script>
@@ -1203,8 +1221,50 @@
 
 </x-default-layout>
 
+
+
 <script>
     $(document).ready(function() {
+
+        $('.form-check-input[type="checkbox"]').change(function () {
+            var fromChecked = $('#from_checkbox').is(':checked');
+
+
+
+            if (fromChecked) {
+                // Disable Year, Month, and Period fields
+                $('#year_checkbox, #month_checkbox, #period_checkbox').prop('disabled', true);
+                $('#year, #month, #period').prop('disabled', true);
+            } else {
+                // Enable Year, Month, and Period fields
+                $('#year_checkbox, #month_checkbox, #period_checkbox').prop('disabled', false);
+                $('#year, #month, #period').prop('disabled', false);
+            }
+        });
+
+        $('#FilterReportForm').submit(function (e) {
+            e.preventDefault();
+
+            var airline_id = $('#airline_id').val();
+            var airport_id = $('#airport_id').val();
+            var sla_service_id = $('#sla_service_id').val();
+            var department_id = $('#department_id').val();
+
+            var formData = {
+                airline_id: airline_id,
+                airport_id: airport_id,
+                sla_service_id: sla_service_id,
+                department_id: department_id
+            };
+
+
+            // Trigger data reload on tab click
+            loadDutiesData(formData);
+            loadTotalData(formData);
+
+        });
+
+
         // Roster Hours Report
         $('#rosterHoursReport').submit(function(event) {
             event.preventDefault(); // Prevent the form from submitting the default way

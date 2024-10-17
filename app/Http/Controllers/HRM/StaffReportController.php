@@ -4,6 +4,7 @@ namespace App\Http\Controllers\HRM;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\AirlineSlaService;
+use App\Models\Admin\Department;
 use App\Models\Admin\Flight;
 use App\Models\Admin\LicenseApproval;
 use App\Models\HRM\AttachLicense;
@@ -41,6 +42,11 @@ class StaffReportController extends Controller
 
         // Show Sla Service
         $sla_services = AirlineSlaService::all();
+
+        // Show Departments
+        $departments = Department::all();
+
+
 
         // Show All Services
         $services = Service::all();
@@ -99,7 +105,7 @@ class StaffReportController extends Controller
                 'airlines', 'sla_services', 'services','employeesWithLicensesToday',
                 'employeesWithLicenses7Days', 'employeesWithLicenses14Days',
                 'employeesWithLicenses30Days',
-                'employeesWithLicenses60Days', 'employeesWithLicenses90Days'));
+                'employeesWithLicenses60Days', 'employeesWithLicenses90Days','departments'));
     }
 
     public function updateLicenseDate(Request $request)
