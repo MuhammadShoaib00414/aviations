@@ -20,6 +20,7 @@
         "rappasoft/laravel-authentication-log": "^3.0",
         "spatie/laravel-activitylog": "^4.7",
         "spatie/laravel-permission": "^5.10",
+        "stevebauman/location": "^7.3",
         "symfony/dom-crawler": "^7.0",
         "webklex/laravel-imap": "^5.3",
         "yajra/laravel-datatables": "^10.0",

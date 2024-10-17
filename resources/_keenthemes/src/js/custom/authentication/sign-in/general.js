@@ -58,12 +58,17 @@ var KTSigninGeneral = function () {
 
                     axios.post(submitButton.closest('form').getAttribute('action'), new FormData(form)).then(function (response) {
                         if (response) {
-                            form.reset();
-                            if (response.data == "dashboard") {
+                            // form.reset();
+                            if (response.data.reply == 1) {
                                 window.location.href = '/dashboard';
-                            } else if(response.data == "failed"){
+                            } else if(response.data.reply == 2) {
+                                const redirectUrl = form.getAttribute('data-kt-redirect-url');
+                                if (redirectUrl) {
+                                    location.href = redirectUrl;
+                                }
+                            } else {
                                 Swal.fire({
-                                    text: "Validation failed.",
+                                    text: response.data.msg,
                                     icon: "error",
                                     buttonsStyling: false,
                                     confirmButtonText: "Ok, got it!",
@@ -71,12 +76,25 @@ var KTSigninGeneral = function () {
                                         confirmButton: "btn btn-primary"
                                     }
                                 });
-                            } else {
-                                const redirectUrl = form.getAttribute('data-kt-redirect-url');
-                                if (redirectUrl) {
-                                    location.href = redirectUrl;
-                                }
                             }
+                            // if (response.data == "dashboard") {
+                            //     window.location.href = '/dashboard';
+                            // } else if(response.data == "failed"){
+                            //     Swal.fire({
+                            //         text: "Validation failed.",
+                            //         icon: "error",
+                            //         buttonsStyling: false,
+                            //         confirmButtonText: "Ok, got it!",
+                            //         customClass: {
+                            //             confirmButton: "btn btn-primary"
+                            //         }
+                            //     });
+                            // } else {
+                            //     const redirectUrl = form.getAttribute('data-kt-redirect-url');
+                            //     if (redirectUrl) {
+                            //         location.href = redirectUrl;
+                            //     }
+                            // }
                         } else {
                             Swal.fire({
                                 text: "Sorry, the email or password is incorrect, please try again.",
