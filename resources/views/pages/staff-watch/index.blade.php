@@ -47,7 +47,7 @@
             .airline-option span.airline-option-icao {width: 27px;}
             span.airport-option-icao {width: 35px;}
             .modal-dialog {
-                min-width: 600px;
+                min-width: 1000px;
             }
 
             .modal-dialog-centered {
@@ -77,7 +77,7 @@
                 <div class="modal-header width-i darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        <span id="heading">Add New</span>
+                        <span id="heading">Assign/edit Staff</span>
                     </h5>
 
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
@@ -152,11 +152,7 @@
                         next: 'fas fa-chevron-right'
                     }
                 })
-            });
-
             
-
-        $(function() {
             $.contextMenu({
                 selector: '.context-menu-one',
                 callback: function(key, opt, e) {
@@ -188,6 +184,11 @@
                                             allowClear: $(this).data('allow-clear') === true
                                         });
                                     });
+                                    $('.dmyDatepicker').datetimepicker({
+                                        format:'d-M-Y',
+                                        timepicker:false
+                                    });
+                                    initDateTimePicker();
                                 },
                                 error: function(xhr, status, error) {
                                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
@@ -225,7 +226,7 @@
                     }
                 },
                 items: {
-                    "new": {name: "Add New", icon: "add"}
+                    "new": {name: "Assign/edit Staff", icon: "add"}
                 }
             });
 
@@ -233,6 +234,48 @@
                 console.log('clicked', this);
             })
         })
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Function to copy time
+            function copyTime(sourceClass, targetClass, _this) {
+                var sourceElement = _this.closest('.sla-info').querySelector(`#${sourceClass}`);
+                var targetElement = _this.closest('.sla-info').querySelector(`#${targetClass}`);
+                if (sourceElement && targetElement) {
+                    var sourceValue = sourceElement.value;
+                    if (sourceValue) {
+                        targetElement.value = sourceValue;
+                        console.log(`${targetClass} value set to: ${sourceValue}`);
+                    } else {
+                        console.log(`${sourceClass} is empty, nothing to copy`);
+                    }
+                } else {
+                    console.log(`Source or target element not found`);
+                }
+            }
+
+            // Event delegation for cloning and newly added elements
+            document.addEventListener('click', function(e) {
+                if (e.target.classList.contains('copy_sla_start_time')) {
+                    // Copy SLA Start Time to PLN Start Time
+                    copyTime('start_time_sla', 'start_time_pln', e.target);
+                }
+
+                if (e.target.classList.contains('copy_sla_release_time')) {
+                    // Copy SLA Release Time to PLN Release Time
+                    copyTime('release_time_sla', 'release_time_pln', e.target);
+                }
+
+                if (e.target.classList.contains('copy_act_start_time')) {
+                    // Copy PLN Start Time to ACT Start Time
+                    copyTime('start_time_pln', 'start_time_act', e.target);
+                }
+
+                if (e.target.classList.contains('copy_act_release_time')) {
+                    // Copy PLN Release Time to ACT Release Time
+                    copyTime('release_time_pln', 'release_time_act', e.target);
+                }
+            });
+        });
         </script>
     @endpush
 </x-fullscreen-layout>
