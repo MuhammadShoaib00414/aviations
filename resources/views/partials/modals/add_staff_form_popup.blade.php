@@ -1,9 +1,3 @@
-<style>
-.select2-container--bootstrap5 .select2-selection--multiple .select2-selection__rendered{
-    height: -webkit-fill-available;
-    overflow: auto;
-}
-</style>
 <div class="tab-pane text-center">    
     <label class="px-1">Flight:<b>{{ $flights[0]->flight_info }}</b></label>
     <label class="px-1" >STA:<b>{{ $flights[0]->scheduled_arrival_time }}</b></label>
@@ -18,7 +12,16 @@
         <input type="hidden" class="flight_scheduled_departure_time" value="{{$flights[0]->scheduled_departure_time}}">
         <input type="hidden" class="flight_id" value="{{$flight_id}}">
         
-
+        <div class="row">
+            <div class="col-sm-4 mt-2">
+            </div>
+            <div class="col-sm-4 mt-2 text-start">
+                <b class="no-padding staffTime h-6px">Start Time</b>
+            </div>
+            <div class="col-sm-4 mt-2 text-start">
+                <b class="no-padding staffTime h-6px">Release Time</b>
+            </div>
+        </div>
         @foreach ($flights as $flight)
         @php($times=calculate_flight_time($flights[0]->scheduled_departure_time, $flights[0]->scheduled_arrival_time, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time))
 
@@ -32,7 +35,7 @@
                 <div class="row mb-1">
                     <div class="col-12 p-0">
                         <div class="input-group align-items-style"> 
-                            <select class="form-select fs-8 h-25px input rounded employee_id" data-dep_release_time="{{ $flight->dep_release_time}}" data-dep_report_time="{{ $flight->dep_report_time}}" data-departure_service="{{$flight->departure_service}}" data-arrival_service="{{ $flight->arrival_service }}" data-service_id="{{ $flight->service_id }}" data-arr_report_time="{{ $flight->arr_report_time }}" data-arr_release_time="{{ $flight->arr_release_time }}" data-arr_report_type="{{ $flight->arr_report_type }}" data-arr_release_type="{{ $flight->arr_release_type }}" data-dep_report_type="{{ $flight->dep_report_type }}" data-dep_release_type="{{ $flight->dep_release_type }}" name="employee_id[]" data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+                            <select class="form-select fs-8 h-25px input rounded employee_id" data-close-on-select="false" data-dep_release_time="{{ $flight->dep_release_time}}" data-dep_report_time="{{ $flight->dep_report_time}}" data-departure_service="{{$flight->departure_service}}" data-arrival_service="{{ $flight->arrival_service }}" data-service_id="{{ $flight->service_id }}" data-arr_report_time="{{ $flight->arr_report_time }}" data-arr_release_time="{{ $flight->arr_release_time }}" data-arr_report_type="{{ $flight->arr_report_type }}" data-arr_release_type="{{ $flight->arr_release_type }}" data-dep_report_type="{{ $flight->dep_report_type }}" data-dep_release_type="{{ $flight->dep_release_type }}" name="employee_id[]" data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
                                 @foreach ($employees as $employee)
                                     <option value="{{ $employee->id }}">{{ $employee->name }}</option>
                                 @endforeach
@@ -43,25 +46,20 @@
             </div>
 
             <div class="col-sm-4 mt-2">
-
                 <div class="row mb-1">
-                    <div class="col-4 p-0">
-                        <b class="no-padding staffTime h-6px">Start Time
-                            <span class="label label-warning-slaStaff default-label-staff">SLA</span>
-                        </b>
+                    <div class="col-2 p-0">
+                        <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                     </div>
-                    <div class="col-8 p-0">
+                    <div class="col-10 p-0">
                         <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ $times['startTime'] }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
                     </div>
                 </div>
 
                 <div class="row mb-1">
-                    <div class="col-4 p-0">
-                        <b class="no-padding staffTime  h-6px">Start Time
-                            <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                        </b>
+                    <div class="col-2 p-0">
+                        <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
                     </div>
-                    <div class="col-8 p-0 d-flex">
+                    <div class="col-10 p-0 d-flex">
                         <div class="no-padding" style="width: 100%">
                             <input type="text" id="start_time_pln" name="start_time_pln[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                         </div>
@@ -81,12 +79,10 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-4 p-0">
-                        <b class="no-padding staffTime">Start Time
+                    <div class="col-2 p-0">
                             <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                        </b>
                     </div>
-                    <div class="col-8 p-0 d-flex">
+                    <div class="col-10 p-0 d-flex">
                         <div class="no-padding" style="width: 100%">
                             <input type="text" id="start_time_act" name="start_time_act[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                         </div>
@@ -105,25 +101,20 @@
                     </div>
                 </div>
             </div>
-
             <div class="col-sm-4 mt-2">
-                <div class="row mb-1">
-                    <div class="col-5 p-0">
-                        <b class="no-padding staffTime h-6px">Release Time
-                            <span class="label label-warning-slaStaff default-label-staff">SLA</span>
-                        </b>
+                <div class="row mb-2">
+                    <div class="col-2 p-0">
+                        <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                     </div>
-                    <div class="col-7 p-0">
+                    <div class="col-10 p-0">
                         <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ $times['endTime'] }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
                     </div>
                 </div>
                 <div class="row mb-1">
-                    <div class="col-5 p-0">
-                        <b class="no-padding staffTime h-6px">Release Time
-                            <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                        </b>
+                    <div class="col-2 p-0">
+                        <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
                     </div>
-                    <div class="col-7 p-0 d-flex">
+                    <div class="col-10 p-0 d-flex">
                         <div class="no-padding" style="width: 100%">
                             <input type="text" id="release_time_pln" name="release_time_pln[]" value="" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
                         </div>
@@ -144,12 +135,10 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-5 p-0">
-                        <b class="no-padding staffTime">Release Time
-                            <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                        </b>
+                    <div class="col-2 p-0">
+                        <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
                     </div>
-                    <div class="col-7 p-0 d-flex">
+                    <div class="col-10 p-0 d-flex">
                         <div class="no-padding" style="width: 100%">
                             <input type="text" id="release_time_act" name="release_time_act[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
                         </div>
@@ -179,11 +168,19 @@
 
 </div>
 
-
-<script>
-        
+    <script>
 
         $(document).ready(function () {
+            jQuery('.employee_id').on('change', function() {
+                const $select = $(this);
+                const numSelected = $select.select2('data').length;
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            });
+
             $('#saveReportButton').on('click', function (event) {
                 event.preventDefault();
                 var services = $('select[name="employee_id[]"]').map(function() {
@@ -192,21 +189,40 @@
                         employeeId = '';
                     }
                     return {
-                        service_id: $(this).data('service_id'),
+                        service_id       : $(this).data('service_id'),
                         departure_service: $(this).data('departure_service'),
-                        arrival_service: $(this).data('arrival_service'),
-                        dep_release_time: $(this).data('dep_release_time'),
-                        dep_report_time: $(this).data('dep_report_time'),
-                        arr_report_time: $(this).data('arr_report_time'),
-                        arr_release_time: $(this).data('arr_release_time'),
-                        arr_report_type: $(this).data('arr_report_type'),
-                        arr_release_type: $(this).data('arr_release_type'),
-                        dep_report_type: $(this).data('dep_report_type'),
-                        dep_release_type: $(this).data('dep_release_type'),
-                        employee_id:employeeId
+                        arrival_service  : $(this).data('arrival_service'),
+                        dep_release_time : $(this).data('dep_release_time'),
+                        dep_report_time  : $(this).data('dep_report_time'),
+                        arr_report_time  : $(this).data('arr_report_time'),
+                        arr_release_time : $(this).data('arr_release_time'),
+                        arr_report_type  : $(this).data('arr_report_type'),
+                        arr_release_type : $(this).data('arr_release_type'),
+                        dep_report_type  : $(this).data('dep_report_type'),
+                        dep_release_type : $(this).data('dep_release_type'),
+                        employee_id      : employeeId
                     };
                 }).get();
-       
+
+                var serviceTimes = [];
+                var totalElements = $('input[name="start_time_sla[]"]').length;
+                for (var i = 0; i < totalElements; i++) {
+                    var startTimeSla   = $('input[name="start_time_sla[]"]').eq(i).val();
+                    var startTimeAct   = $('input[name="start_time_act[]"]').eq(i).val();
+                    var startTimePln   = $('input[name="start_time_pln[]"]').eq(i).val();
+                    var releaseTimeSla = $('input[name="release_time_sla[]"]').eq(i).val();
+                    var releaseTimePln = $('input[name="release_time_pln[]"]').eq(i).val();
+                    var releaseTimeAct = $('input[name="release_time_act[]"]').eq(i).val();
+
+                    serviceTimes.push({
+                        startTimeSla   : startTimeSla,
+                        startTimeAct   : startTimeAct,
+                        startTimePln   : startTimePln,
+                        releaseTimeSla : releaseTimeSla,
+                        releaseTimePln : releaseTimePln,
+                        releaseTimeAct : releaseTimeAct,
+                    });
+                }
                 $('#loader').show()
                     $.ajax({
                         url: '{{ route('admin.assignEmployee') }}',
@@ -220,6 +236,7 @@
                             flight_scheduled_arrival_time   : $('.flight_scheduled_arrival_time').val(),
                             flight_scheduled_departure_time : $('.flight_scheduled_departure_time').val(),
                             services                        : services,
+                            serviceTimes                    : serviceTimes,
                         },
                         success: function (response) {
                             
