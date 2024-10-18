@@ -100,4 +100,14 @@ class Airline extends Model
     {
         return $this->hasMany(DelayCode::class);
     }
+
+    public function flights()
+    {
+        return $this->hasMany(Flight::class);
+    }
+
+    public function airport()
+    {
+        return $this->belongsTo(Airport::class, 'airport_id'); // Adjust foreign key if necessary
+    }
 }

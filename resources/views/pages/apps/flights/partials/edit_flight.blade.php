@@ -52,7 +52,7 @@
 </div>
 
 <div id="toggleInput" style="display:none;">
-    <div class="row justify-content-end">
+    <div class="row justify-content-end pe-lg-6">
 
         <div class="col-md-3 d-flex mt-4 ">
             <label class=" w-250px text-danger">New Flight Number</label>

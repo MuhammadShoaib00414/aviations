@@ -38,7 +38,7 @@
                 <div class="d-flex justify-content-end">
                     <a href="{{ url('staff.export') }}" data-bs-toggle="tooltip" data-bs-placement="top"
                         data-bs-original-title="{{ __('Export') }}" class="btn btn-sm btn-primary">
-                        <i class="ti ti-file-export"></i> Export Report
+                        <i class="ti ti-file-export"></i> Export
                     </a>
                     <a href="#" data-url="{{ url('staff.file.import') }}" data-ajax-popup="true"
                         data-title="{{ __('Import  Staff CSV File') }}" data-bs-toggle="tooltip" title=""

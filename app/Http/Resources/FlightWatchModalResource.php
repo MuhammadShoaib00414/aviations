@@ -72,7 +72,8 @@ class FlightWatchModalResource extends JsonResource
                 'iata' => $this->airline?->iata,
                 'icao' => $this->airline?->icao,
                 'callsign' => $this->airline?->callsign,
-                'flag_mvt_ldm' => $this->airline?->flag_mvt_ldm
+                'flag_mvt_ldm' => $this->airline?->flag_mvt_ldm,
+                'picture'   =>  $this->airline?->picture,
             ],
             'aircraft' => [
                 'id' => $this->aircraft?->id,

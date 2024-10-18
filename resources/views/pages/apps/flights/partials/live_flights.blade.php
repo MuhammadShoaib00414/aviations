@@ -1,9 +1,9 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-        <div class="w-100 h-lg-30px">
-            <div class="col-sm-1 w-125px ps-1 d-flex">
+        <div class="w-100 d-flex h-lg-30px ms-lg-7">
+            <div class="col-sm-1 w-115px ps-1 d-flex">
                 <input class=" border border-1 border-black mt-3 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox Live-selectAllCheckbox" flight-for="Live" type="checkbox" id="selectLiveAllCheckbox" aria-label="Select All">
-                <label style="margin-top: 1rem !important;font-size: 20px;margin: 0px;" for="selectLiveAllCheckbox">Select All</label>
+                <label class="mt-2" for="selectLiveAllCheckbox">Select All</label>
             </div>
             <div class="col-sm-4 ps-1 mt-2">
                 <button type="button" class="deleteBtn rounded fs-7 py-1 cancelFlightMultiple" action-from="Live">Cancel selected flights</button>
@@ -12,8 +12,8 @@
         </div>
     </div>
 
-    <div class="row mt-2">
-        <div class="col ms-0 searchCol">
+    <div class="row mt-2 pe-0">
+        <div class=" ms-7 col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                     <span class="path1"></span>
@@ -22,15 +22,15 @@
                 <input type="text" data-kt-docs-table-filter="search" id="live-flight-search" name="live-flight-search" class="input rounded py-2 w-250px ps-15" placeholder="Filter ">
             </div>
         </div>
-        <div class="col-sm-5 mt-1 m-t-1">
+        <div class="col-sm-5 mt-1 m-t-1 pe-lg-8">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
-                    Export Report
+                    Export
                 </button>
                 <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
@@ -200,7 +200,7 @@
                 data: function (d) {
                     d.flightsFor    =   "Live";
                     // d.filter_status = $('[name="filter_status"]').val();
-                    d.airline_id = $('[name="airline_id"]').val();
+                    d.airline_id = $('[name="airline_id"]').val()??"";
                     d.airport_id = $('[name="airport_id"]').val();
                     d.from_date = $('[name="from_date"]').val();
                     d.to_date = $('[name="to_date"]').val();

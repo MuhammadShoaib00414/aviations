@@ -161,7 +161,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/Flight-Number') }}" target="_blank" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('admin.admin-flight-number.index') }}" target="_blank" >
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -200,14 +200,14 @@
                             <span class="menu-title">Modules</span>
                         </a>
                     </div>
-                    <div class="menu-item pt-1">
+                    {{-- <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/public-holiday')}}" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
                             <span class="menu-title">Public Holiday</span>
                         </a>
-                    </div>
+                    </div> --}}
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Telephone-Directory')}}" target="_blank" >
                             <span class="menu-bullet ms-8">
@@ -216,20 +216,28 @@
                             <span class="menu-title">Telephone Directory</span>
                         </a>
                     </div>
-                    <div class="menu-item pt-1">
+                    {{-- <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('user-management/users')}}" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
                             <span class="menu-title">Users Admin</span>
                         </a>
-                    </div>
+                    </div> --}}
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}"  target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
                             <span class="menu-title">User Modules</span>
+                        </a>
+                    </div>
+                    <div class="menu-item pt-1">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Roles')}}"  target="_blank">
+                            <span class="menu-bullet ms-8">
+								<span class="bullet bullet-dot"></span>
+							</span>
+                            <span class="menu-title">Roles & Permissions</span>
                         </a>
                     </div>
                 </div>
@@ -322,7 +330,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('Staff-Turnover')}}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{url('Staff-Turnover')}}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -330,7 +338,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a target="blank" class="menu-link border border-light pe-2 rounded-0" href="{{ url('/hr/upload-staff') }}" >
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0" href="{{ url('/hr/upload-staff') }}" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -406,7 +414,7 @@
                     </div>
 
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Flight-Tracker')}}"  target="_blank" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{route('admin.flight-tracker.index')}}"  target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -561,7 +569,7 @@
                 </a>
             </div>
             <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Flight-Tracker')}}" target="_blank">
+                <a class="menu-link border border-light pe-2 rounded-0" href="{{route('admin.flight-tracker.index')}}" target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-globe"></i>
                     </span>
@@ -593,7 +601,7 @@
                 </a>
             </div>
             <div class="menu-item pt-1 pe-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('My-duties')}}"  target="_blank">
+                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/hr/my-duties')}}"  target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-tasks"></i>
                     </span>

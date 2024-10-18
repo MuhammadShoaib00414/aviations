@@ -16,7 +16,7 @@
             <div class="d-flex align-items-center position-relative my-1">
                 <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
+                        data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                         Add New Delay
                     </button>
@@ -24,14 +24,14 @@
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
-            <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+            <div class="d-flex justify-content-end exportBtns pe-9">
+                    <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
-                    Export Report
+                    Export
                 </button>
                 <div id="kt_datatable_export_menu"
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -95,32 +95,30 @@
     </div>
 
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-            <div class="col-sm-7 d-flex ps-4">
-                <input
-                    class=" border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px "
-                    type="checkbox" id="selectAllCheckbox" aria-label="Select All">
-                <p class="pt-5">Select All</p>
-                <button
-                    class="material-icons ms-4 text-danger fs-3 rounded  delete-selected-btn bg-transparent border-0 ">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="red"
-                        viewBox="0 0 24 24" stroke-width="1.5" stroke="white" class="w-6 h-6">
-                        <path stroke-linecap="round" stroke-linejoin="round"
-                            d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-                    </svg>
-                </button>
+        <div class="col-sm-7 d-flex ps-4">
+            <input class=" border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px " type="checkbox"
+                id="selectAllCheckbox" aria-label="Select All">
+            <p class="pt-5">Select All</p>
+            <button class="material-icons ms-4 text-danger fs-3 rounded  delete-selected-btn bg-transparent border-0 ">
+                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="red" viewBox="0 0 24 24"
+                    stroke-width="1.5" stroke="white" class="w-6 h-6">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+                </svg>
+            </button>
+        </div>
+        <div class="col-lg-5 col-sm-6 mt-5">
+            <div class="d-flex justify-content-end">
+                <label class="w-150px">Notification Group</label>
+                <select name="email_notification_group" class="w-150px input rounded h-30px ms-lg-2">
+                    <option value="" selected>Select</option>
+                    @foreach ($emailNotificationGroups as $group)
+                        <option value="{{ $group->id }}">{{ $group->group_name }}</option>
+                    @endforeach
+                </select>
+                <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-selected-btn">Apply</button>
             </div>
-            <div class="col-lg-5 col-sm-6 mt-5">
-                <div class="d-flex justify-content-end">
-                    <label class="w-150px">Notification Group</label>
-                    <select name="email_notification_group" class="w-150px input rounded h-30px ms-lg-2">
-                        <option value="" selected>Select</option>
-                        @foreach ($emailNotificationGroups as $group)
-                            <option value="{{ $group->id }}">{{ $group->group_name }}</option>
-                        @endforeach
-                    </select>
-                    <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-selected-btn">Apply</button>
-                </div>
-            </div>
+        </div>
     </div>
 
     <div class="data-table table-responsive align-middle">
@@ -156,9 +154,9 @@
                         Add New Delay
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
@@ -288,9 +286,9 @@
                         Update Delay
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                    aria-label="Close">
-                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                </button>
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
@@ -466,10 +464,10 @@
                     serverSide: true,
                     searching: false,
                     lengthChange: false,
-                    fixedHeader: true,  
-                    scrollX: true,  
+                    fixedHeader: true,
+                    scrollX: true,
                     fixedColumns: {
-                        leftColumns:3,
+                        leftColumns: 3,
                     },
                     ajax: {
                         url: "{{ route('admin.airline.delaycodes.index') }}",
@@ -631,21 +629,14 @@
                         },
                         success: function(data) {
                             var newGroupId = data.delay_code_group_id;
-                            delayTable.ajax.reload();
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Added Successfully',
-                                text: 'The data has been added successfully!',
-                            });
+                            setTimeout(function() {
+                                location.reload();
+                            }, 1000);
                             $('#addnewdelaymodal1').modal('hide');
                         },
                         error: function(xhr, status, error) {
-                            console.error(xhr.responseText);
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error',
-                                text: 'An error occurred. Please try again.',
-                            });
+                            console.error('Error create Delay Code:', error);
+                            toastr.error("Failed to create Delay Code.");
                         }
                     });
                 });
@@ -767,7 +758,7 @@
                             console.error(xhr.responseText);
                             alert(
                                 'An error occurred while processing your request. Please check the console for more details.'
-                                );
+                            );
                         }
                     });
                 });
@@ -809,7 +800,7 @@
                                 console.error(xhr.responseText);
                                 alert(
                                     'An error occurred while updating delay codes. Please check the console for more details.'
-                                    );
+                                );
                             }
                         });
                     } else {
@@ -842,7 +833,7 @@
                                 console.error(xhr.responseText);
                                 alert(
                                     'An error occurred while deleting delay codes. Please check the console for more details.'
-                                    );
+                                );
                             }
                         });
                     } else {
@@ -863,23 +854,19 @@
                                 _token: "{{ csrf_token() }}"
                             },
                             success: function(data) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Deleted Successfully',
-                                    text: 'The data has been Deleted successfully!',
-                                });
-                                delayTable.ajax.reload();
+                                // Operatortables.ajax.reload();
+                                setTimeout(function() {
+                                    location.reload();
+                                }, 1000);
                             },
                             error: function(xhr, status, error) {
-                                console.error(xhr.responseText);
-                                alert(
-                                    'An error occurred while deleting the delay code. Please check the console for more details.'
-                                    );
+                                console.error('Error deleting Delay Code:', error);
+                                toastr.error("Failed to delete Delay Code.");
                             }
                         });
                     }
                 })
             });
         </script>
-    @endpush 
+    @endpush
 </x-default-layout>

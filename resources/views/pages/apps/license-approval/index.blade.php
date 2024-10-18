@@ -69,13 +69,13 @@
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
-                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
-                    Export Report
+                    Export
                 </button>
                 <div id="kt_datatable_export_menu"
                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -434,10 +434,15 @@
                     });
 
                     var licenceapprovaltable = $('#licenceApprovalTable').DataTable(    {
-                        "processing": true,
-                        "serverSide": true,
-                        "ajax": "{{ url('/admin/licence-approval') }}",
-                        "pageLength": 500,
+                        processing: true,
+                        paging: true,
+                        pageLength: 500,
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 3,
+                        },
+                        ajax: "{{ url('/admin/licence-approval') }}",
                         "columns": [
                             {
                                 "data": "DT_RowIndex",
@@ -507,10 +512,18 @@
 
                     // Show Airline Type Index
                     var airlinetable = $('#airlineTable').DataTable({
-                        "processing": true,
-                        "serverSide": true,
-                        "ajax": "{{ url('/airline-index') }}",
-                        "pageLength": 500,
+                        processing: true,
+                        paging: true,
+                        pageLength: 500,
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 3,
+                        },
+
+                        ajax: "{{ url('/airline-index') }}",
+
+
                         "columns": [
                             {
                                 "data": "DT_RowIndex",
@@ -576,10 +589,18 @@
 
                     // Show Airport Type Index
                     var airporttable  = $('#airportTable').DataTable({
-                       "processing": true,
-                       "serverSide": true,
-                       "ajax": "{{ url('/airport-index') }}",
-                       "pageLength": 500,
+                        processing: true,
+                        paging: true,
+                        pageLength: 500,
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 3,
+                        },
+
+                       ajax: "{{ url('/airport-index') }}",
+
+
                        "columns": [
                            {
                                "data": "DT_RowIndex",
@@ -644,10 +665,17 @@
 
                     //Show otherTypeTable Index
                     var othertypetable = $('#otherTypeTable').DataTable({
-                        "processing": true,
-                        "serverSide": true,
-                        "ajax": "{{ url('/otherType-index') }}",
-                        "pageLength": 500,
+                        processing: true,
+                        paging: true,
+                        pageLength: 500,
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 3,
+                        },
+
+                        ajax: "{{ url('/otherType-index') }}",
+
                         "columns": [
                             {
                                 "data": "DT_RowIndex",
@@ -712,11 +740,16 @@
 
                     // Show GSRM Type Index
                     var gsrmtable = $('#gsrmTable').DataTable({
-                        "processing": true,
-                        "serverSide": true,
-                         "reload": true,
-                        "ajax": "{{ url('/gsrm-index') }}",
-                        "pageLength": 500,
+                        processing: true,
+                        paging: true,
+                        pageLength: 500,
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 3,
+                        },
+                        ajax: "{{ url('/gsrm-index') }}",
+
                         "columns": [
                             {
                                 "data": "DT_RowIndex",
@@ -878,28 +911,11 @@
                                 $('#serviceCheckBox').prop('checked', false);
                                 $('#notificationCheckBox').prop('checked', false);
 
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Success',
-                                    text: 'License approval ' + (id ? 'updated' : 'saved') + ' successfully',
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
 
                                 $('#addNewLicenseModal').modal('hide');
-                                $('#licenceApprovalTable').DataTable().ajax.reload();
-                                $('#airlineTable').DataTable().ajax.reload();
-                                $('#airportTable').DataTable().ajax.reload();
-                                $('#otherTypeTable').DataTable().ajax.reload();
-                                $('#gsrmTable').DataTable().ajax.reload();
-                            },
-                            error: function(xhr, status, error) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: 'Failed to ' + (id ? 'update' : 'save') + ' license approval'
-                                });
+                                location.reload();
                             }
+
                         });
                     });
 
@@ -1013,30 +1029,10 @@
                                 $('#edit_serviceCheckBox').prop('checked', false);
                                 $('#edit_notificationCheckBox').prop('checked', false);
 
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Success',
-                                    text: 'License approval ' + (id ? 'updated' : 'saved') + ' successfully',
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
-
                                 $('#editLicenseModal').modal('hide');
-                                $('#licenceApprovalTable').DataTable().ajax.reload();
-                                $('#airlineTable').DataTable().ajax.reload();
-                                $('#airportTable').DataTable().ajax.reload();
-                                $('#otherTypeTable').DataTable().ajax.reload();
-                                $('#gsrmTable').DataTable().ajax.reload();
                             },
-                            error: function(xhr, status, error) {
-                                Swal.fire({
-                                    icon:
-                                    'error',
-                                    title: 'Error',
-                                    text: 'Failed to ' + (id ? 'update' : 'save') + ' license approval',
-                                });
-                            }
                         });
+                        location.reload();
                   });
 
 
@@ -1062,37 +1058,9 @@
                                 headers: {
                                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                                 },
-                                success: function (response) {
-                                    Swal.fire({
-                                        icon: 'success',
-                                        title: 'Success',
-                                        text: 'License approval deleted successfully.',
-                                        showConfirmButton: false,
-                                        timer: 1500
-                                    });
-                                    // Reload the main table and other relevant tables if they exist
-                                    $('#licenceApprovalTable').DataTable().ajax.reload();
-                                    if ($('#airlineTable').length) {
-                                        $('#airlineTable').DataTable().ajax.reload();
-                                    }
-                                    if ($('#airportTable').length) {
-                                        $('#airportTable').DataTable().ajax.reload();
-                                    }
-                                    if ($('#otherTypeTable').length) {
-                                        $('#otherTypeTable').DataTable().ajax.reload();
-                                    }
-                                    if ($('#gsrmTable').length) {
-                                        $('#gsrmTable').DataTable().ajax.reload();
-                                    }
-                                },
-                                error: function (xhr, status, error) {
-                                    Swal.fire({
-                                        icon: 'error',
-                                        title: 'Error',
-                                        text: 'Failed to delete license approval: ' + error
-                                    });
-                                }
+
                             });
+                            location.reload();
                         }
                     });
                 });

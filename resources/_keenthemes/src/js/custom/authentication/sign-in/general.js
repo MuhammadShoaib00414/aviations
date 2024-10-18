@@ -59,9 +59,23 @@ var KTSigninGeneral = function () {
                     axios.post(submitButton.closest('form').getAttribute('action'), new FormData(form)).then(function (response) {
                         if (response) {
                             form.reset();
-                            const redirectUrl = form.getAttribute('data-kt-redirect-url');
-                            if (redirectUrl) {
-                                location.href = redirectUrl;
+                            if (response.data == "dashboard") {
+                                window.location.href = '/dashboard';
+                            } else if(response.data == "failed"){
+                                Swal.fire({
+                                    text: "Validation failed.",
+                                    icon: "error",
+                                    buttonsStyling: false,
+                                    confirmButtonText: "Ok, got it!",
+                                    customClass: {
+                                        confirmButton: "btn btn-primary"
+                                    }
+                                });
+                            } else {
+                                const redirectUrl = form.getAttribute('data-kt-redirect-url');
+                                if (redirectUrl) {
+                                    location.href = redirectUrl;
+                                }
                             }
                         } else {
                             Swal.fire({

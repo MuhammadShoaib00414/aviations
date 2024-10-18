@@ -755,7 +755,8 @@
                                         <option value="" selected disabled>Airline</option>
                                         @foreach ($airlines as $airline)
                                             <option value="{{ $airline->id }}">
-                                                {{ $airline->iata . ' - ' . $airline->icao . ' - ' . $airline->name }}</option>
+                                                {{ $airline->iata . ' - ' . $airline->icao . ' - ' . $airline->name }}
+                                            </option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -821,7 +822,10 @@
                             alt="Icon">
                         Add Engine
                     </h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <button type="button" class="close w-30px rounded-circle  deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
                 </div>
                 <div class="modal-body">
                     <div class="row">
@@ -882,13 +886,13 @@
                             </i>
                             Bulk Change
                         </button>
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
 
                         <div id="kt_datatable_export_menu"
@@ -964,7 +968,7 @@
                         <i class="fas fa-chevron-right"></i>
                     </button>
                 </div>
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
                     id="kt_table_aircraft_registration">
                     <thead class="text-center">
                         <tr>
@@ -1037,13 +1041,13 @@
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
 
                         <div id="kt_datatable_export_menu"
@@ -1111,7 +1115,7 @@
                 </div>
             </div>
             <div class="table-responsive">
-                <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle"
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
                     id="engineTable">
                     <thead class="text-center">
                         <tr>
@@ -1493,7 +1497,7 @@
                 const frowStarts = document.getElementById('f_row_starts').value;
                 const frowEnd = document.getElementById('f_row_end').value;
                 const fseatLetters = Array.from(document.querySelectorAll('#firstclass input.h-25px')).map(input => input
-                .value);
+                    .value);
                 // const fseatLetters = document.getElementById('f_seat_letters').value;
                 const femptyRows = document.getElementById('f_empty_rows').value;
                 const femptySeats = document.getElementById('f_empty_seats').value;
@@ -1837,7 +1841,9 @@
                     $.ajax({
                         url: '/aircraft/delete/' + id,
                         type: 'POST',
-                        data: { '_method': 'DELETE' },
+                        data: {
+                            '_method': 'DELETE'
+                        },
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },

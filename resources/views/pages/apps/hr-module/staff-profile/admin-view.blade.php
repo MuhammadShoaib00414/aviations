@@ -685,7 +685,7 @@
                                     <div class="data-table table-responsive align-middle">
 
                                         <table
-                                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                                            class="table tableStandard table-bordered border-dark mt-0 align-middle">
                                             <thead class="text-center">
                                                 <tr>
                                                     <th colspan="">No</th>
@@ -819,14 +819,14 @@
                                             </div>
                                         </div>
                                         <div class="col-sm-5 mt-1 m-t-1">
-                                            <div class="d-flex justify-content-end exportBtns">
-                                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                            <div class="d-flex justify-content-end exportBtns pe-9">
+                                                <button type="button" class="btn btn-primary btn-sm  me-5"
                                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                                     <i class="ki-duotone ki-exit-down fs-2">
                                                         <span class="path1"></span>
                                                         <span class="path2"></span>
                                                     </i>
-                                                    Export Report
+                                                    Export
                                                 </button>
                                                 <div id="kt_datatable_export_menu"
                                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -901,7 +901,7 @@
                                     </div>
                                     <div class="data-table table-responsive align-middle">
                                         <table
-                                            class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                            class="table tableStandard table-bordered border-dark mt-2 align-middle">
                                             <thead class="text-center">
                                                 <tr>
                                                     <th colspan="">Year</th>
@@ -1021,14 +1021,14 @@
                                             </div>
                                         </div>
                                         <div class="col-sm-5 mt-1 m-t-1">
-                                            <div class="d-flex justify-content-end exportBtns">
-                                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                                            <div class="d-flex justify-content-end exportBtns pe-9">
+                                                <button type="button" class="btn btn-primary btn-sm  me-5"
                                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                                     <i class="ki-duotone ki-exit-down fs-2">
                                                         <span class="path1"></span>
                                                         <span class="path2"></span>
                                                     </i>
-                                                    Export Report
+                                                    Export
                                                 </button>
                                                 <div id="kt_datatable_export_menu"
                                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -1103,7 +1103,7 @@
                                     </div>
                                     <div class="data-table table-responsive align-middle">
                                         <table
-                                            class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                                            class="table tableStandard table-bordered border-dark mt-0 align-middle">
                                             <thead class="text-center">
                                                 <tr>
                                                     <th colspan="">Year</th>
@@ -1144,7 +1144,7 @@
                                 </div>
                                 <div class="tab-pane fade" id="assets" role="tabpanel"
                                     aria-labelledby="flightsTab-tab">
-                                    <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                                    <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                                         <thead class="text-center">
                                             <tr>
                                                 <th>No</th>
@@ -1383,14 +1383,14 @@
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
-                            <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-3"
+                            <div class="d-flex justify-content-end exportBtns pe-9">
+                                <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-down fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
-                                    Export Report
+                                    Export
                                 </button>
                                 <div id="kt_datatable_export_menu"
                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -1768,7 +1768,7 @@
                 </div>
                 <div class="tab-pane fade " id="services" role="tabpanel" aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                        <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
                             <div class="btn-group btn-group-sx p-0 mt-2" role="group" aria-label="Basic example">
                                 <button type="button" class="editBtn rounded-start rounded-end">Edit All</button>
                             </div>
@@ -2433,7 +2433,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                        <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
                             <thead class="text-center">
                                 <tr>
                                     <th>No</th>
@@ -2911,7 +2911,7 @@
                 <div class="tab-pane fade " id="modulespermissions" role="tabpanel"
                     aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive align-middle">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+                        <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="">
                                 <tr>
                                     <th colspan="2">Preferences</th>
@@ -2966,7 +2966,7 @@
                             <button type="button" class="blueBtn ">Save</button>
                             <button type="button" class="deleteBtn ">Cancel</button>
                         </div>
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                        <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
                             <thead class="">
                                 <tr>
                                     <th colspan="5">Admin</th>
@@ -3262,14 +3262,14 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm  me-3"
+                                    <div class="d-flex justify-content-end exportBtns pe-9">
+                                        <button type="button" class="btn btn-primary btn-sm  me-5"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-down fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
                                             </i>
-                                            Export Report
+                                            Export
                                         </button>
                                         <div id="kt_datatable_export_menu"
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -3339,7 +3339,7 @@
                             </div>
                             <div class="data-table table-responsive align-middle">
                                 <table
-                                    class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                    class="table tableStandard table-bordered border-dark mt-2 align-middle">
                                     <thead class="">
                                         <tr>
                                             <th class="px-5" nowrap="nowrap">Flight Number</th>
@@ -3440,14 +3440,14 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm  me-3"
+                                    <div class="d-flex justify-content-end exportBtns pe-9">
+                                        <button type="button" class="btn btn-primary btn-sm  me-5"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-down fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
                                             </i>
-                                            Export Report
+                                            Export
                                         </button>
                                         <div id="kt_datatable_export_menu"
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -3517,7 +3517,7 @@
                             </div>
                             <div class="data-table table-responsive align-middle">
                                 <table
-                                    class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                    class="table tableStandard table-bordered border-dark mt-2 align-middle">
                                     <thead class="">
                                         <tr>
                                             <th colspan="">No</th>
@@ -3570,14 +3570,14 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm  me-3"
+                                    <div class="d-flex justify-content-end exportBtns pe-9">
+                                        <button type="button" class="btn btn-primary btn-sm  me-5"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-exit-down fs-2">
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
                                             </i>
-                                            Export Report
+                                            Export
                                         </button>
                                         <div id="kt_datatable_export_menu"
                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -3647,7 +3647,7 @@
                             </div>
                             <div class="data-table table-responsive align-middle">
                                 <table
-                                    class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                                    class="table tableStandard table-bordered border-dark mt-2 align-middle">
                                     <thead class="">
                                         <tr>
                                             <th colspan="">Total Office Duties</th>
@@ -3711,7 +3711,7 @@
 
                     </div>
                     <div class="data-table table-responsive align-middle">
-                        <table class="table tableStandard table-bordered table-hover border-dark mt-2 align-middle">
+                        <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
                             <thead class="">
                                 <tr>
                                     <th>No</th>

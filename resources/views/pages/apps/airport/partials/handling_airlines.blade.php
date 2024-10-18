@@ -41,13 +41,13 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
     </div>
     <div class="col-sm-5 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+            <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-down fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                Export Report
+                Export
             </button>
             <div id="kt_datatable_export_menu"
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -150,7 +150,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
                     {
                         data: 'DT_RowIndex', searchable: false, sortable: true, class: 'fw-bold p-0',width: '15px',
                     },
-                    { data: 'name', class:'text-start text-nowrap',searchable: true,sortable: true },
+                    { data: 'name', class:'text-start text-nowrap h-35px',searchable: true,sortable: true },
 
                      @foreach($h_airports as $h_airport)
                 @if(isset($h_airport->airportTerminals) && count($h_airport->airportTerminals))

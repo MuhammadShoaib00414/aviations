@@ -94,13 +94,13 @@
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
                         <div id="kt_datatable_export_menu"
                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -173,11 +173,11 @@
                         <thead class="text-center">
                             <tr class="align-middle">
 
-                                <th class="px-5 align-middle text-center w-1" nowrap="nowrap" rowspan="2">No.</th>
+                                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
-                                <th class="px-5 text-success" nowrap="nowrap" rowspan="2">Read & Sign</th>
+                                <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
@@ -196,18 +196,18 @@
                                 <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
                             </tr>
                             <tr>
-                                <td class="px-5">Datetime
-                                </td>
-                                <td class="px-5">User
-                                </td>
-                                <td class="px-5">Datetime
-                                </td>
-                                <td class="px-5">User
-                                </td>
-                                <td class="px-5">Datetime
-                                </td>
-                                <td class="px-5">User
-                                </td>
+                                <th class="px-5">Datetime
+                                </th>
+                                <th class="px-5">User
+                                </th>
+                                <th class="px-5">Datetime
+                                </th>
+                                <th class="px-5">User
+                                </th>
+                                <th class="px-5">Datetime
+                                </th>
+                                <th class="px-5">User
+                                </th>
                             </tr>
                         </thead>
                     </table>
@@ -228,13 +228,13 @@
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
                         <div id="kt_datatable_export_menu"
                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -471,8 +471,8 @@
                     processing: true,
                     serverSide: true,
                     searching: true,
-                    fixedHeader: true,  
-                    scrollX: true,  
+                    fixedHeader: true,
+                    scrollX: true,
                     fixedColumns: {
                         leftColumns:4,
                     },

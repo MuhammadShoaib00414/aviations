@@ -37,13 +37,13 @@
     </div>
     <div class="col-sm-5 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+            <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-down fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                Export Report
+                Export
             </button>
             <div id="kt_datatable_export_menu"
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -94,40 +94,40 @@
                         <th nowrap="nowrap" rowspan="2">Actions</th>
                     </tr>
                     <tr>
-                        <td nowrap="nowrap" class="px-5">Staff Req
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Staff Min
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Report
+                        <th nowrap="nowrap" class="px-5">Staff Req
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Staff Min
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Report
                             Time
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Release Time</td>
-                        <td nowrap="nowrap"> &nbsp;Duration
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Staff Req
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Staff Min
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Report
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Release Time</th>
+                        <th nowrap="nowrap"> &nbsp;Duration
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Staff Req
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Staff Min
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Report
                             Time
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Release Time</td>
-                        <td nowrap="nowrap"> &nbsp;Duration
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Staff Req
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Staff Min
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Report
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Release Time</th>
+                        <th nowrap="nowrap"> &nbsp;Duration
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Staff Req
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Staff Min
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Report
                             Time
-                        </td>
-                        <td nowrap="nowrap" class="px-5">Release Time</td>
-                        <td nowrap="nowrap"> &nbsp;Duration
-                        </td>
-                        <td nowrap="nowrap" class="px-5">
-                            From</td>
-                        <td nowrap="nowrap">To
-                        </td>
+                        </th>
+                        <th nowrap="nowrap" class="px-5">Release Time</th>
+                        <th nowrap="nowrap"> &nbsp;Duration
+                        </th>
+                        <th nowrap="nowrap" class="px-5">
+                            From</th>
+                        <th nowrap="nowrap">To
+                        </th>
                     </tr>
                 </thead>
                 <tbody>
@@ -172,13 +172,13 @@
                     { data: 'abbr', class: 'text-nowrap text-start' },
                     { data: 'name', class: 'text-nowrap  text-start' },
                     {
-                                data: 'include_all_stations',
-                                render: function(data) {
-                                    return data ?
-                                        '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"></path></svg>' :
-                                        '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-x-lg text-danger h-15px w-15px" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path></svg>';
-                                }
-                            },
+                        data: 'include_all_stations',
+                        render: function(data) {
+                            return data ?
+                                '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16"><path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"></path></svg>' :
+                                '<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"class="bi bi-x-lg text-danger h-15px w-15px" viewBox="0 0 16 16"><path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z"></path></svg>';
+                        }
+                    },
                     { data: 'turn_staff_req' },
                     { data: 'turn_staff_min' },
                     {
@@ -187,7 +187,10 @@
                             if (row.turn_report_time === null) {
                                 return null;
                             } else {
-                                var arrivalStatus = row.turn_report_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+                                var arrivalStatus = "";
+                                if(row.turn_report_type !== null){
+                                    arrivalStatus   =   row.turn_report_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">'+row.turn_report_type+'</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">'+row.turn_report_type+'</span>';
+                                }
 
                                 return row.turn_report_time + '<br>' + arrivalStatus;
                             }
@@ -199,7 +202,10 @@
                             if (row.turn_release_time === null) {
                                 return null;
                             } else {
-                                var arrivalStatus = row.turn_release_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+                                var arrivalStatus = "";
+                                if(row.turn_release_type !== null){
+                                    arrivalStatus = row.turn_release_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">'+row.turn_release_type+'</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">'+row.turn_release_type+'</span>';
+                                }
 
                                 return row.turn_release_time + '<br>' + arrivalStatus;
                             }
@@ -214,7 +220,10 @@
                             if (row.arr_report_time === null) {
                                 return null;
                             } else {
-                                var arrivalStatus = row.arr_report_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+                                var arrivalStatus = "";
+                                if(row.arr_report_type !== null){
+                                    arrivalStatus = row.arr_report_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">'+row.arr_report_type+'</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">'+row.arr_report_type+'</span>';
+                                }
 
                                 return row.arr_report_time + '<br>' + arrivalStatus;
                             }
@@ -226,7 +235,10 @@
                             if (row.arr_release_time === null) {
                                 return null;
                             } else {
-                                var arrivalStatus = row.arr_release_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+                                var arrivalStatus = "";
+                                if(row.arr_release_type !== null){
+                                    arrivalStatus = row.arr_release_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">'+row.arr_release_type+'</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">'+row.arr_release_type+'</span>';
+                                }
 
                                 return row.arr_release_time + '<br>' + arrivalStatus;
                             }
@@ -241,7 +253,10 @@
                             if (row.dep_report_time === null) {
                                 return null;
                             } else {
-                                var arrivalStatus = row.dep_report_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+                                var arrivalStatus = "";
+                                if(row.dep_report_type !== null){
+                                    arrivalStatus = row.dep_report_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">'+row.dep_report_type+'</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">'+row.dep_report_type+'</span>';
+                                }
 
                                 return row.dep_report_time + '<br>' + arrivalStatus;
                             }
@@ -253,7 +268,10 @@
                             if (row.dep_release_time === null) {
                                 return null;
                             } else {
-                                var arrivalStatus = row.dep_release_time_check === 1 ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">Before Departure</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">After Departure</span>';
+                                var arrivalStatus = "";
+                                if(row.dep_release_type !== null){
+                                    arrivalStatus = row.dep_release_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">'+row.dep_release_type+'</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">'+row.dep_release_type+'</span>';
+                                }
 
                                 return row.dep_release_time + '<br>' + arrivalStatus;
                             }

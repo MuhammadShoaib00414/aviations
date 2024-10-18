@@ -1,0 +1,36 @@
+<?php
+
+namespace App\Traits;
+
+use Illuminate\Support\Carbon;
+
+trait FlightCalculations
+{
+    protected function calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time)
+    {
+        if ($dep_report_type == 'Before Departure') {
+            $scheduled_departure_time = Carbon::parse($scheduled_departure_time)->subMinutes($dep_report_time);
+        } elseif ($dep_report_type == 'After Departure') {
+            $scheduled_departure_time = Carbon::parse($scheduled_departure_time)->addMinutes($dep_report_time);
+        }
+
+        if ($dep_release_type == 'Before Departure') {
+            $scheduled_arrival_time   = Carbon::parse($scheduled_arrival_time)->subMinutes($dep_release_time);
+        } elseif ($dep_release_type == 'After Departure') {
+            $scheduled_arrival_time   = Carbon::parse($scheduled_arrival_time)->addMinutes($dep_release_time);
+        }
+
+        if ($arr_report_type == 'Before Arrival') {
+            $scheduled_departure_time = Carbon::parse($scheduled_departure_time)->subMinutes($arr_report_time);
+        } elseif ($arr_report_type == 'After Arrival') {
+            $scheduled_departure_time = Carbon::parse($scheduled_departure_time)->addMinutes($arr_report_time);
+        }
+
+        if ($arr_release_type == 'Before Arrival') {
+            $scheduled_arrival_time   = Carbon::parse($scheduled_arrival_time)->subMinutes($arr_release_time);
+        } elseif ($arr_release_type == 'After Arrival') {
+            $scheduled_arrival_time   = Carbon::parse($scheduled_arrival_time)->addMinutes($arr_release_time);
+        }
+        return ['startTime' => $scheduled_departure_time, 'endTime' => $scheduled_arrival_time];
+    }
+}

@@ -7,9 +7,8 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#" class="w-200px">Leave Management</a></li>
+                <li><a href="#" >HR</a></li>
+                <li><a href="#" class="w-200px secondStep">Leave Management</a></li>
             </ul>
         </div>
     </div>
@@ -124,7 +123,7 @@
                 <div class="tab-pane fade show active " id="pendingLeaves" role="tabpanel"
                      aria-labelledby="flightsTab-tab">
                     <div class="data-table table-responsive  mt-3">
-                        <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                        <table class="table table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                             <tr>
                                 <th class="align-middle px-5">No</th>
@@ -412,7 +411,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="data-table table-responsive">
-                            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                            <table class="table table-bordered border-dark mt-0 align-middle">
                                 <thead class="text-center">
                                 <tr>
                                     <th class="align-middle px-5">No</th>
@@ -420,7 +419,7 @@
                                     <th class="align-middle px-5">Station</th>
                                     <th class="align-middle px-5">Position</th>
                                     <th class="align-middle px-5">Reason</th>
-                                    <th class="align-middle px-5">Leave Type</th>
+                                    <th class="align-middle px-5 text-nowrap">Leave Type</th>
                                     {{-- <th class="align-middle px-5">Remark</th> --}}
                                     <th class="align-middle px-5">Notes</th>
                                     <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
@@ -453,7 +452,7 @@
                     </div>
                     <div class="modal-body">
                         <div class="data-table table-responsive">
-                            <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                            <table class="table table-bordered border-dark mt-0 align-middle">
                                 <thead class="text-center">
                                 <tr>
                                     <th class="align-middle px-5">No</th>
@@ -461,7 +460,7 @@
                                     <th class="align-middle px-5">Station</th>
                                     <th class="align-middle px-5">Position</th>
                                     <th class="align-middle px-5">Reason</th>
-                                    <th class="align-middle px-5">Leave Type</th>
+                                    <th class="align-middle px-5 text-nowrap">Leave Type</th>
                                     <th class="align-middle px-5">Notes</th>
                                     <th class="align-middle px-5">Remarks</th>
                                     <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
@@ -478,7 +477,7 @@
 
         <div class="tab-pane fade" id="OverrideLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -603,7 +602,7 @@
                         <div class="modal-body">
 
                             <div class="data-table table-responsive">
-                                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                                <table class="table table-bordered border-dark mt-0 align-middle">
                                     <thead class="text-center">
                                     <tr>
                                         <th class="align-middle px-5">No</th>
@@ -652,7 +651,7 @@
         </div>
         <div class="tab-pane fade " id="In-LineLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -738,7 +737,7 @@
         </div>
         <div class="tab-pane fade " id="ApprovedLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -919,7 +918,7 @@
                         <div class="modal-body">
 
                             <div class="data-table table-responsive">
-                                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                                <table class="table table-bordered border-dark mt-0 align-middle">
                                     <thead class="text-center">
                                     <tr>
                                         <th class="align-middle px-5">No</th>
@@ -968,7 +967,7 @@
         </div>
         <div class="tab-pane fade " id="DeclinedLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -1136,7 +1135,7 @@
                         <div class="modal-body">
 
                             <div class="data-table table-responsive">
-                                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                                <table class="table table-bordered border-dark mt-0 align-middle">
                                     <thead class="text-center">
                                     <tr>
                                         <th class="align-middle px-5">No</th>
@@ -1185,7 +1184,7 @@
         </div>
         <div class="tab-pane fade " id="CancelledLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -1262,7 +1261,7 @@
                         <div class="modal-body">
 
                             <div class="data-table table-responsive">
-                                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                                <table class="table table-bordered border-dark mt-0 align-middle">
                                     <thead class="text-center">
                                     <tr>
                                         <th class="align-middle px-5">No</th>
@@ -1311,7 +1310,7 @@
         </div>
         <div class="tab-pane fade " id="VoidLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>
@@ -1403,7 +1402,7 @@
                         <div class="modal-body">
 
                             <div class="data-table table-responsive">
-                                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                                <table class="table table-bordered border-dark mt-0 align-middle">
                                     <thead class="text-center">
                                     <tr>
                                         <th class="align-middle px-5">No</th>
@@ -1452,7 +1451,7 @@
         </div>
         <div class="tab-pane fade " id="AllLeaves" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive  mt-3">
-                <table class="table table-bordered table-hover border-dark mt-0 align-middle">
+                <table class="table table-bordered border-dark mt-0 align-middle">
                     <thead class="text-center">
                     <tr>
                         <th class="align-middle px-5">No</th>

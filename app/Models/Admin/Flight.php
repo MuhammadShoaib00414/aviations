@@ -157,6 +157,7 @@ class Flight extends Model
         'codeshares',
         'codeshares_iata',
         'is_processed',
+        'etd_sta'
     ];
 
 
@@ -223,7 +224,6 @@ class Flight extends Model
     {
         return $this->belongsTo(Airline::class, 'airline_id');
     }
-
 
     public function sector_ldm()
     {

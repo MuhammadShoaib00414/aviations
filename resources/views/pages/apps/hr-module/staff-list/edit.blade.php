@@ -29,15 +29,14 @@
         }
     </style>
     @section('title')
-        Edit Staff
+    Edit Staff
     @endsection
 
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#">Home</a></li>
-                <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Edit Staff</a></li>
+                <li><a href="#" >HR</a></li>
+                <li><a href="#" class="secondStep">Edit Staff</a></li>
             </ul>
         </div>
     </div>
@@ -50,8 +49,8 @@
         }
     </style>
     <?php
-    
-    ?>
+
+      ?>
     <div class="row">
         <div class="col-xl-12 mt-4">
             @include('pages.apps.hr-module.staff-list.profile.employee-header')
@@ -65,8 +64,8 @@
                         </a>
                     </li>
                     <li class="nav-item-inner ms-2" role="presentation">
-                        <a role="tab" aria-selected="false" data-bs-toggle="tab"
-                            tabindex="-1"class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                        <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
                             href="#details">
                             {{ __('Details') }}
                             <span class="underline"></span>
@@ -80,6 +79,7 @@
                             <span class="underline"></span>
                         </a>
                     </li>
+
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
                             class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
@@ -87,6 +87,7 @@
                             {{ __('Days Off') }}
                             <span class="underline"></span>
                         </a>
+                                   
                     </li>
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
@@ -99,7 +100,8 @@
 
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
-                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"href="#request_leave">
+                            class="nav-link subNav rounded-0 p-1 fs-6 mt-2  text-dark border-0 position-relative"
+                            href="#request_leave">
                             {{ __('Request Leave') }}
                             <span class="underline"></span>
                         </a>
@@ -155,78 +157,84 @@
                     </div>
                     <div class="tab-pane fade" id="not_available_for_work">
                         @include('pages.apps.hr-module.staff-list.profile.not_work_days', [
-                            'employeenotavailability' => $employeenotavailability,
-                        ])
+    'employeenotavailability' => $employeenotavailability,
+])
                     </div>
+
                     <div class="tab-pane fade" id="daysOff">
+                        {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
+                        @csrf
+                        @php
+                            $offDays = $day_off?->off_days ?? []; // If $day_off is null, $offDays will be an empty array.
+                        @endphp
+
+
+
                         <div class="card-body">
-                            <div class="row">
-                                <div class="col-lg-2 col-sm-6 fw-bolder">
-                                    Days
-                                </div>
-                            </div>
-                            <div class="row mt-4">
-                                <div class="col-lg-1 col-sm-6">
-                                    Monday
-                                </div>
-                                <div class="col-1">
-                                    <input type="checkbox" class="h-15px w-15px">
-                                </div>
-                            </div>
-                            <div class="row mt-4">
-                                <div class="col-lg-1 col-sm-6">
-                                    Tuesday
-                                </div>
-                                <div class="col-1">
-                                    <input type="checkbox" class="h-15px w-15px">
-                                </div>
-                            </div>
-                            <div class="row mt-4">
 
-                                <div class="col-lg-1 col-sm-6">
-                                    Wednesday
-                                </div>
-                                <div class="col-1">
-                                    <input type="checkbox" class="h-15px w-15px">
-                                </div>
-                            </div>
-                            <div class="row mt-4">
+                           <div class="row">
+                               <div class="col-lg-2 col-sm-6 fw-bolder">Days</div>
+                           </div>
 
-                                <div class="col-lg-1 col-sm-6">
-                                    Thursday
-                                </div>
-                                <div class="col-1">
-                                    <input type="checkbox" class="h-15px w-15px">
-                                </div>
-                            </div>
-                            <div class="row mt-4">
+                           <div class="row mt-4">
+                               <div class="col-lg-2 col-sm-6">Monday</div>
+                               <div class="col-1">
+                                   <input type="checkbox" name="days[]" value="Monday" class="h-15px w-15px"
+                                       {{ in_array('Monday', $offDays) ? 'checked' : '' }}>
+                               </div>
+                           </div>
 
-                                <div class="col-lg-1 col-sm-6">
-                                    Friday
-                                </div>
-                                <div class="col-1">
-                                    <input type="checkbox" class="h-15px w-15px">
-                                </div>
-                            </div>
-                            <div class="row mt-4">
+                           <div class="row mt-4">
+                               <div class="col-lg-2 col-sm-6">Tuesday</div>
+                               <div class="col-1">
+                                   <input type="checkbox" name="days[]" value="Tuesday" class="h-15px w-15px"
+                                       {{ in_array('Tuesday', $offDays) ? 'checked' : '' }}>
+                               </div>
+                           </div>
 
-                                <div class="col-lg-1 col-sm-6">
-                                    Saturday
-                                </div>
-                                <div class="col-1">
-                                    <input type="checkbox" class="h-15px w-15px">
-                                </div>
-                            </div>
-                            <div class="row mt-4">
+                           <div class="row mt-4">
+                               <div class="col-lg-2 col-sm-6">Wednesday</div>
+                               <div class="col-1">
+                                   <input type="checkbox" name="days[]" value="Wednesday" class="h-15px w-15px"
+                                       {{ in_array('Wednesday', $offDays) ? 'checked' : '' }}>
+                               </div>
+                           </div>
 
-                                <div class="col-lg-1 col-sm-6">
-                                    Sunday
-                                </div>
-                                <div class="col-1">
-                                    <input type="checkbox" class="h-15px w-15px">
-                                </div>
-                            </div>
-                        </div>
+                           <div class="row mt-4">
+                               <div class="col-lg-2 col-sm-6">Friday</div>
+                               <div class="col-1">
+                                   <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
+                                       {{ in_array('Friday', $offDays) ? 'checked' : '' }}>
+                               </div>
+                           </div>
+
+                           <div class="row mt-4">
+                               <div class="col-lg-2 col-sm-6">Saturday</div>
+                               <div class="col-1">
+                                   <input type="checkbox" name="days[]" value="Saturday" class="h-15px w-15px"
+                                       {{ in_array('Saturday', $offDays) ? 'checked' : '' }}>
+                               </div>
+                           </div>
+
+                           <div class="row mt-4">
+                               <div class="col-lg-2 col-sm-6">Sunday</div>
+                               <div class="col-1">
+                                   <input type="checkbox" name="days[]" value="Sunday" class="h-15px w-15px"
+                                       {{ in_array('Sunday', $offDays) ? 'checked' : '' }}>
+                               </div>
+                           </div>
+
+                           <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
+                           <input type="hidden" name="employee_id" id="employee_id" value="{{ $userDetail->id }}">
+                           <input type="hidden" name="user_profile" value="day_off">
+
+                           <div class="col-lg-12 text-end">
+                               <input type="submit" value="{{ __('Save Changes') }}" class="submitButton" style="width: 8rem !important">
+                           </div>
+
+                       </div>
+
+                        </form>
                     </div>
                     <div class="tab-pane fade" id="my_leave_information">
                         @include('pages.apps.hr-module.staff-list.profile.my_leave_information')
@@ -251,9 +259,7 @@
                     </div>
 
                     <div class="tab-pane fade" id="assets">
-                        @include('pages.apps.hr-module.staff-list.profile.assets', [
-                            'assets' => $assets,
-                        ])
+                        @include('pages.apps.hr-module.staff-list.profile.assets', ['assets' => $assets])
                     </div>
                     <div class="tab-pane fade" id="useradd-2">
                         <div class="card-body">

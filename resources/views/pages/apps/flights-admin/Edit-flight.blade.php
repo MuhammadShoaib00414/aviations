@@ -64,7 +64,7 @@
                 </div>
             </div>
             <div id="toggleInput" >
-                <div class="row justify-content-end">
+                <div class="row justify-content-end pe-lg-6">
                     <div class="col-md-3 d-flex mt-4 ">
                         <label class=" w-250px text-danger">New Flight Number</label>
                         <div class="input-group">

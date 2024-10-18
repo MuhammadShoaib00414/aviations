@@ -9,23 +9,23 @@
     <div class="tab-content">
         <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
-                <div class="col ms-0 searchCol ">
-                    <div class="d-flex align-items-center position-relative my-1">
+                <div class="col searchCol ">
+                    <div class="d-flex align-items-center position-relative">
                         <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search ">
+                        <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search" fdprocessedid="1ijwd">
                     </div>
                 </div>
-                <div class="col-sm-5 mt-1 m-t-1">
+                <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                            <i class="ki-solid ki-exit-down fs-2">
+                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
+                            <i class="ki-duotone ki-exit-down fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            Export Report
+                            Export
                         </button>
                         <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
                             <div class="menu-item px-3">
@@ -43,8 +43,8 @@
                         </div>
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                <i class="ki-solid ki-filter fs-2">
+                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="6e9sr">
+                                <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
@@ -60,6 +60,7 @@
                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
                                             <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
                                             </select>
@@ -82,17 +83,17 @@
 
     </div>
 </div>
-<div class="data-table table-responsive align-middle">
+<div class="data-table table-responsive align-middle tableStandard">
     <table class="table  mt-4 align-middle" id="approvedstaff">
         <thead class="text-center">
             <tr class="align-middle">
                 <th class="align-middle text-center" scope="col">No.</th>
-                <th scope="col">Profile</th>
-                <th scope="col">First Name</th>
-                <th scope="col">Last Name</th>
-                <th scope="col">Station</th>
+                <th scope="col" class="text-nowrap px-3">Profile</th>
+                <th scope="col" class="text-nowrap px-3">First Name</th>
+                <th scope="col" class="text-nowrap px-3">Last Name</th>
+                <th scope="col" class="text-nowrap px-3">Station</th>
                 @foreach($staffapproservices as $k => $staffapproservice)
-                <th scope="col">{{ $staffapproservice->abbr }}</th>
+                <th scope="col" class="text-nowrap px-3">{{ $staffapproservice->abbr }}</th>
                 @endforeach
             </tr>
         </thead>
@@ -123,7 +124,7 @@
                     //     // $airportId = $staffSla->airport_id ?? null;
                     //     // $iataCode = $airportId ? ($airportData[(int)$airportId] ?? 'N/A') : 'N/A';
                     //     $iataCode = $staffSla->iata_code;
-                        
+
                     // } else {
                         // $iataCode = 'N/A';
                     // }
@@ -135,13 +136,16 @@
                             ->pluck('service_id')->toArray();
                     @endphp
                     @foreach($staffapproservices AS $staffapproservice)
-                        <td class="text-center">
+
                             @if(in_array($staffapproservice->id,$staffSlas))
+                            <td class="text-center text-success">
                                 ✔
+                            </td>
                             @else
+                            <td class="text-center text-danger">
                                 ✖
+                            </td>
                             @endif
-                        </td>
                     @endforeach
 
             </tr>

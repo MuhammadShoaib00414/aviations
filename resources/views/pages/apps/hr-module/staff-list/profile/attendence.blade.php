@@ -1,6 +1,6 @@
 <div class="card-body pt-2">
     <div class="data-table table-responsive align-middle">
-        <table class="table tableStandard table-bordered table-hover border-dark mt-0 align-middle">
+        <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
             <thead class="text-center">
             <tr>
                 <th class="text-nowrap">No</th>
@@ -61,7 +61,7 @@
                                      ? \Carbon\Carbon::parse($roster->actual_time_in)->diff(\Carbon\Carbon::parse($roster->actual_time_out))->format('%H hours %I minutes')
                                      : '-';
                             @endphp
-                            {{ $slaService->abbr }}
+                            {{ $slaService->abbr ?? '-' }}
                         </td>
                         <td>{{ date('H:i', strtotime($roster->time_in)) }}</td>
                         <td>{{ $roster->actual_time_in ? date('H:i', strtotime($roster->actual_time_in)) : '-' }}</td>

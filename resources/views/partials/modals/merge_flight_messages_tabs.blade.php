@@ -53,8 +53,8 @@
                 <a class="nav-link" data-bs-toggle="tab" href="#m_kt_tab_pane_16" aria-selected="false" role="tab" tabindex="-1" id="sod_tab">SOD</a>
             </li>
         </ul>
-    
-        
+
+
             <div class="tab-pane fade" id="m_kt_tab_pane_1" role="tabpanel">
                 {{--PRL--}}
                 @forelse($flight_messages->where('message_type','PRL') as $message)
@@ -110,13 +110,13 @@
                 {{--MVT--}}
                 <div class="row mt-3">
                     <div class="col">
-                        <div class="upperHead">
+                        <div class="upperHead d-flex">
                             <div class="square1 mt-1"></div> &nbsp;- Departure
                         </div>
                         <div id="departure-msg">
                             @forelse($flight_messages->whereIn('message_type',['MVT','MVA'])->where('is_arrival',0) as $mvt_message)
                                 <div class="departureBody p-3 mb-2" style="position: relative;">
-                                   
+
                                     <label style="position: absolute; right: 10px;">
                                         <input type="checkbox" class="compyMsg" value="{{$mvt_message['id']}}" name="copy_msg_ids[]">
                                     </label>
@@ -131,7 +131,7 @@
                         </div>
                     </div>
                     <div class="col">
-                        <div class="upperHead">
+                        <div class="upperHead d-flex">
                             <div class="square2 mt-1"></div>&nbsp; - Arrival
                         </div>
                         <div id="arrival-msg">
@@ -372,7 +372,7 @@
                 @empty
                     <div class=" mt-2 acdm-body p-3 mb-2">No ACDM data available</div>
                 @endforelse
-          
+
         </div>
     </div>
 </div>

@@ -42,16 +42,6 @@ td.g-row {
 .flight_watch_container td.b-row {
     background: #d5ffbe;
 }
-@media (min-width: 768px) {
-    .col-sm-5 {
-        width: 41.66666667%;
-    }
-}
-@media (min-width: 768px) {
-    .col-sm-7 {
-        width: 58.33333333%;
-    }
-}
 .nav-line-tabs .nav-item:first-child .nav-link {
     margin-left: 0.5rem !important;
 }
@@ -81,14 +71,6 @@ h3#m_arrv_airport {
     color: #032e66 !important;
     font-size: 1.39rem;
     margin-top: 4px;
-}
-th.table-heading-bag {
-    text-align: center;
-    background: #686868;
-    padding: 3px !important;
-    font-weight: 700;
-    font-size: 16px;
-    border: 5px solid transparent !important;
 }
 span.label.bg-color-blue {
     font-size: 0.6rem;
@@ -261,12 +243,6 @@ tr.ops-body.odd {
 .StaffCol {
     border-bottom: 1px solid lightgray;
 }
-.staffForm {
-    margin: 0px !important;
-}
-.staffBtns {
-    text-align: end !important;
-}
 .nextBtn {
     background-color: #3378b9 !important;
     border: 1px solid #3378b9;
@@ -309,9 +285,6 @@ th.table-heading {
     background-color: #b6d8fe;
     min-height: 100px;
     font-size: 0.8rem;
-}
-.upperHead {
-    display: flex;
 }
 .square1 {
     background-color: #cef3d2;
@@ -416,10 +389,15 @@ td {
 .airlineDetailsTable th {
     font-size: 0.9rem;
     text-align: center !important;
-    font-weight: 500 !important;
+    font-weight: bold !important;
     color: black;
     width: 61px;
+    background: #7dd7ff !important;
     padding: 0;
+    border: 1px solid #ddd !important;
+}
+table.dataTable thead tr>.dtfc-fixed-left{
+    background: #7dd7ff !important;
     border: 1px solid #ddd !important;
 }
 .tableStandard tr,
@@ -441,14 +419,14 @@ td {
     background-color: green;
     border-color: green;
 }
-.btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not(
-        .border-hover
-    ):not(.border-active):not(.btn-flush):not(.btn-icon).btn-sm,
 .btn-group-sm
     > .btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not(
         .border-hover
-    ):not(.border-active):not(.btn-flush):not(.btn-icon) {
-    padding: calc(0.55rem + 1px) calc(1.25rem + 1px);
+    ):not(.border-active):not(.btn-flush):not(.btn-icon),
+.btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not(
+        .border-hover
+    ):not(.border-active):not(.btn-flush):not(.btn-icon).btn-sm {
+    padding: calc(0.5rem + 1px) calc(0.55rem + 1px);
 }
 #handlingairport a,
 #tabstaffloc a {
@@ -536,6 +514,7 @@ textarea:valid ~ label {
     background-color: #ffffff;
     padding: 0rem;
     color: #032e66;
+    height: 7px;
 }
 .input-group select.input {
     height: 24px;
@@ -599,7 +578,7 @@ textarea:valid ~ label {
     font-family: inherit;
     display: inline-block;
     width: 6.5em;
-    height: 2.6em;
+    height: 35px;
     background-color: #2e4362 !important;
     line-height: 0.5em;
     margin: 5px;
@@ -624,6 +603,10 @@ textarea:valid ~ label {
 .submitButton-yellow {
     background-color: rgb(240, 160, 11) !important;
     border: 2px solid rgb(240, 160, 11) !important;
+}
+.submitButton-orange {
+    background-color: #ff6c00 !important;
+    border: 2px solid #ff6c00 !important;
 }
 ::-webkit-scrollbar {
     width: 6px;
@@ -660,10 +643,6 @@ textarea:valid ~ label {
 .popupNav .nav-item .nav-link {
     margin: 0rem 0.4rem !important;
 }
-.table-primary {
-    --bs-table-bg: #ffff !important;
-    --bs-table-striped-bg: #bfe2ff4d !important;
-}
 input[type="file"]::file-selector-button {
     background-color: #2e4362 !important  ;
     color: #fff;
@@ -696,7 +675,7 @@ input[type="file"]::file-selector-button {
         margin-top: 5px !important;
     }
     .steps a {
-        width: 100px !important;
+        width: 108px !important;
     }
     .steps [aria-current] {
         width: 125px !important;
@@ -825,30 +804,21 @@ input[type="file"]::file-selector-button {
 [data-kt-app-layout="dark-sidebar"] .app-sidebar {
     background-color: #2e4362 !important;
 }
-    .app-sidebar
-    .menu
-    > .menu-item
-    .menu-link.active {
+.app-sidebar .menu > .menu-item .menu-link.active {
     background-color: #7a7ebb9e;
 }
-    .app-sidebar
-    .menu
-    > .menu-item
-    .menu-link
-    .menu-title {
+.app-sidebar .menu > .menu-item .menu-link .menu-title {
     color: #ffffff !important;
 }
-    .app-sidebar
-    .menu
-    > .menu-item
-    .menu-sub
-    .menu-item
-    .menu-link
-    .menu-title {
+.app-sidebar .menu > .menu-item .menu-sub .menu-item .menu-link .menu-title {
     color: #d2d3d5 !important;
     font-size: 0.9rem;
 }
-[data-kt-app-layout=dark-sidebar] .app-sidebar .menu > .menu-item .menu-heading {
+[data-kt-app-layout="dark-sidebar"]
+    .app-sidebar
+    .menu
+    > .menu-item
+    .menu-heading {
     color: #ffff !important;
 }
 :root,
@@ -895,57 +865,66 @@ input[type="file"]::file-selector-button {
 table.table-responsive {
     display: inline-table;
 }
-.w-115px{
+.w-115px {
     width: 115px !important;
 }
-.BlueBg{
+.BlueBg {
     background-color: #2e4362 !important;
 }
-.w-1{
+.w-1 {
     width: 5% !important;
 }
 .select2-container--bootstrap5 .select2-dropdown .select2-results__option {
     padding: 0.25rem 0.5rem !important;
 }
-.select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) {
+.select2-container--bootstrap5
+    .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) {
     min-height: 25px !important;
     padding-top: 0rem !important;
     padding-bottom: 0rem !important  ;
 }
-.select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-selection_choice .select2-selectionchoice_display {
+.select2-container--bootstrap5
+    .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg)
+    .select2-selection_choice
+    .select2-selectionchoice_display {
     font-size: 0.8rem !important;
 }
-.select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-selection__choice .select2-selection__choice__display {
+.select2-container--bootstrap5
+    .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg)
+    .select2-selection__choice
+    .select2-selection__choice__display {
     font-size: 0.8rem !important;
 }
 .select2-container--bootstrap5 .select2-dropdown .select2-results__option {
-    padding: 0.25rem 0.5rem !important;
+    padding: 0.25rem 0.5rem !important;
 }
-.ms-options-wrap{
+.ms-options-wrap {
     width: 100%;
 }
-.subTab{
+.subTab {
     background-color: #cde7ff;
     background: #00abf1 !important;
     color: white !important;
     border-top: 3px solid #00abf1 !important;
 }
-.subTabb{
+.subTabb {
     background: #d8f4ff !important;
     color: white !important;
     border-top: 3px solid #d8f4ff !important;
 }
-.dtfh-floatingparenthead{
+.dtfh-floatingparenthead {
     top: 72px !important;
 }
 .dataTables_scrollBody thead {
     visibility: collapse;
 }
 table.dataTable thead > tr > th.sorting {
-    text-align: center;
+    font-weight: bold;
     border: 1px solid #ddd !important;
+    background: #7dd7ff !important;
 }
-.ms-options-wrap > button:focus, .ms-options-wrap > button {
+.ms-options-wrap > button:focus,
+.ms-options-wrap > button {
     border: 1px solid #032e66 !important;
     background-color: transparent !important;
     padding: 1px 20px 0px 5px !important;
@@ -957,9 +936,65 @@ table.dataTable thead > tr > th.sorting {
     border-radius: 0.2rem;
     font-size: 0.65rem !important;
 }
-.bgLightYellow{
-    background: #fff9cf !important;
+.bgLightGrey {
+    background: #f4f6fc !important;
 }
-.bgLightBlue{
-    background: #90cdff59 !important;
+.bgLightBlue {
+    background: #d7edff !important;
+    font-weight: bold !important;
+}
+.bgLightYellow {
+    background: #fff9cfa3 !important;
+}
+.removeIcon {
+    width: 23px;
+    height: 23px;
+    stroke-width: 1.5;
+    fill: none;
+    stroke: #f0a00b;
+    transition: fill 0.3s ease, stroke 0.3s ease;
+}
+.button:active .removeIcon {
+    fill: #f0a00b;
+    stroke: #c8e6c9;
+}
+.w-285px {
+    width: 285px;
+}
+.w-17px {
+    width: 17px;
+}
+.w-170px {
+    width: 170px;
+}
+table.dataTable td,
+table.dataTable th {
+    box-sizing: inherit !important;
+}
+table.dataTable th {
+    background: #7dd7ff !important;
+    border: 1px solid #ddd !important;
+    font-weight: bold
+}
+.even {
+    background: #e5f7ff !important;
+}
+.odd {
+    background: #fff !important;
+}
+table.dataTable tbody tr > .dtfc-fixed-left,
+table.dataTable tbody tr > .dtfc-fixed-right {
+    background-color: inherit !important;
+}
+table.dataTable.table-striped > tbody > tr.odd > * {
+    box-shadow: none;
+}
+.tableStandard tr:nth-child(even) {
+    /* background: #e5f7ff !important; */
+}
+.tableStandard tr:nth-child(odd) {
+    /* background: #ffff !important; */
+}
+.labelFont {
+    font-size: 11px;
 }

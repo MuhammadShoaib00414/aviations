@@ -25,6 +25,18 @@
     </div>
 </div>
 
+
+<div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
+    <div class="w-100 d-flex ">
+        <div class="col-sm-1 w-125px ps-1 d-flex">
+            <input class="border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+            <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
+        </div>
+        <div class="col-sm-4 ps-1 mt-4">
+            <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected flight numbers</button>
+        </div>
+    </div>
+</div>
 <div class="row">
     <div class="col searchCol">
         <div class="d-flex align-items-center position-relative my-1">
@@ -35,13 +47,13 @@
     </div>
     <div class="col-sm-5 mt-1 m-t-1">
         <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+            <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-solid ki-exit-down fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                Export Report
+                            Export
             </button>
             <div id="kt_datatable_export_menu"
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -104,24 +116,12 @@
     </div>
 </div>
 
-<div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
-    <div class="w-100 d-flex ">
-        <div class="col-sm-1 w-125px ps-1 d-flex">
-            <input class="border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-            <label style="margin-top: 2.1rem !important;font-size: 20px;margin: 0px;" for="selectAllFNCheckbox">Select All</label>
-        </div>
-        <div class="col-sm-4 ps-1 mt-4">
-            <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected flight numbers</button>
-        </div>
-    </div>
-</div>
-
 
 <div class="table-responsive">
     <table class="table mt-4 align-middle" id="kt_table_flightNum">
         <thead class="text-center">
             <tr class="align-middle">
-                <th class="px-5" scope="col">Sel</th>
+                <th class="px-0" scope="col">Sel</th>
                 <th class="px-5" class="align-middle text-center" scope="col">No.</th>
                 <th class="px-5" scope="col">Airline</th>
                 <th class="px-5" scope="col">Flight Number</th>
@@ -312,12 +312,12 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                         type: "GET",
                     },
                     columns: [
-                        { data: 'sel',class:'w-12', searchable: false, sortable: false },
+                        { data: 'sel',class:'w-1', searchable: false, sortable: false },
                         {
                             data: 'DT_RowIndex',
                             searchable: false,
                             // sortable: false,
-                            class: 'fw-bold w-12'
+                            class: 'fw-bold w-1'
                         },
                         {
                             data: 'airline_name',
@@ -449,7 +449,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                                     toastr.error("", data.message, '');
                                 } else {
                                     toastr.success("", data.message, '');
-                                    FlightNumberTable.DataTable().ajax.reload();
+                                    FlightNumberTable.ajax.reload();
                                 }
                             },
                             error: function(xhr, status, error) {
