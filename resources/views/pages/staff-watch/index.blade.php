@@ -216,6 +216,11 @@
                                 success: function(data) {
                                     $("#addNewStaffFormBody").html(data);
                                     $("#addNewStaffModalMain").modal('show');
+                                    $('.dmyDatepicker').datetimepicker({
+                                        format:'d-M-Y',
+                                        timepicker:false
+                                    });
+                                    initDateTimePicker();
                                 },
                                 error: function(xhr, status, error) {
                                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
