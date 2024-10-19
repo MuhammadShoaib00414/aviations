@@ -23,7 +23,12 @@
         $(document).ready(function () {
             $('#saveReportButton').on('click', function (event) {
                 event.preventDefault();
-                var services = $('input[name="service_id[]"]:checked').map(function() {
+                var services = $('input[name="service_id[]"]').map(function() {
+                    if ($(this).is(':checked')) {
+                        var ischecked= 1;
+                    } else {
+                        var ischecked= 0;
+                    }
                     return {
                         service_id               : $(this).data('service_id'),
                         departure_service        : $(this).data('departure_service'),
@@ -41,8 +46,30 @@
                         dep_report_type          : $(this).data('dep_report_type'),
                         dep_release_type         : $(this).data('dep_release_type'),
                         employee_id              : $(this).data('employee_id'),
+                        ischecked                : ischecked,
                     };
                 }).get();
+
+
+                var serviceTimes = [];
+                var totalElements = $('input[name="start_time_sla[]"]').length;
+                for (var i = 0; i < totalElements; i++) {
+                    var startTimeSla   = $('input[name="start_time_sla[]"]').eq(i).val();
+                    var startTimeAct   = $('input[name="start_time_act[]"]').eq(i).val();
+                    var startTimePln   = $('input[name="start_time_pln[]"]').eq(i).val();
+                    var releaseTimeSla = $('input[name="release_time_sla[]"]').eq(i).val();
+                    var releaseTimePln = $('input[name="release_time_pln[]"]').eq(i).val();
+                    var releaseTimeAct = $('input[name="release_time_act[]"]').eq(i).val();
+
+                    serviceTimes.push({
+                        startTimeSla   : startTimeSla,
+                        startTimeAct   : startTimeAct,
+                        startTimePln   : startTimePln,
+                        releaseTimeSla : releaseTimeSla,
+                        releaseTimePln : releaseTimePln,
+                        releaseTimeAct : releaseTimeAct,
+                    });
+                }
 
                 $('#loader').show()
                     $.ajax({
@@ -53,6 +80,7 @@
                             airport_id                      : $('#airport').find(":selected").val(),
                             date                            : $('.dateFilter').val(),
                             services                        : services,
+                            serviceTimes                    : serviceTimes,
                         },
                         success: function (response) {
                             

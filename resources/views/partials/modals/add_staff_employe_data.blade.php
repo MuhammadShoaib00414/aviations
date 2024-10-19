@@ -16,6 +16,8 @@
     </div>
 </div>
 @foreach ($flights as $key =>$row)
+    @php($times=calculate_flight_time($flights[0]->scheduled_departure_time, $flights[0]->scheduled_arrival_time, $row->arr_report_type, $row->arr_release_type, $row->dep_report_type, $row->dep_release_type, $row->dep_release_time, $row->dep_report_time, $row->arr_report_time, $row->arr_release_time))
+
     @php($total_staff_reqs = $row->arr_staff_req??0 + $row->dep_staff_req??0)  
     @for($i = 1; $i <= $total_staff_reqs; $i++) 
     <div class="row sla-info">
@@ -30,7 +32,7 @@
                     <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                 </div>
                 <div class="col-10 p-0">
-                    <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="11" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
+                    <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ $times['startTime'] }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
                 </div>
             </div>
 
@@ -86,7 +88,7 @@
                     <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                 </div>
                 <div class="col-10 p-0">
-                    <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="22" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                    <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ $times['endTime'] }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
                 </div>
             </div>
             <div class="row mb-1">
