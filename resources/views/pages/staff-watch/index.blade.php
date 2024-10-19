@@ -216,6 +216,14 @@
                                 success: function(data) {
                                     $("#addNewStaffFormBody").html(data);
                                     $("#addNewStaffModalMain").modal('show');
+                                    $('select[data-control="select2"]').each(function() {
+                                        $(this).select2({
+                                            dropdownParent: $('.addNewStaffModalMain'),
+                                            closeOnSelect: $(this).data('close-on-select') === true,
+                                            placeholder: $(this).data('placeholder'),
+                                            allowClear: $(this).data('allow-clear') === true
+                                        });
+                                    });
                                     $('.dmyDatepicker').datetimepicker({
                                         format:'d-M-Y',
                                         timepicker:false
