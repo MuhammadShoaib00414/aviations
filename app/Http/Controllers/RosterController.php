@@ -921,24 +921,33 @@ class RosterController extends Controller
 
                     $sla_time_in      = $timeIn->format('j-M-y H:i');
                     $sla_time_out     = $timeOut->format('j-M-y H:i');
-                    $start_time_act   = Carbon::parse($startTimeAct)->format('j-M-y H:i');
-                    $release_time_act = Carbon::parse($releaseTimeAct)->format('j-M-y H:i');
-                    $start_time_pln   = Carbon::parse($startTimePln)->format('j-M-y H:i');
-                    $release_time_pln = Carbon::parse($releaseTimePln)->format('j-M-y H:i');
-                    RosterServiceClient::where('date', $formattedDate)
-                                        ->where('roster_id', $roster->id)
-                                        ->where('employee_id', $employee_id)
-                                        ->update(['is_active' => 0]);
+                    
+                    if($startTimeAct){
+                        $start_time_act   = Carbon::parse($startTimeAct)->format('j-M-y H:i');
+                    }
+                    if($releaseTimeAct){
+                        $release_time_act = Carbon::parse($releaseTimeAct)->format('j-M-y H:i');
+                    }
+                    if($startTimePln){
+                        $start_time_pln   = Carbon::parse($startTimePln)->format('j-M-y H:i');
+                    }
+                    if($releaseTimePln){
+                        $release_time_pln = Carbon::parse($releaseTimePln)->format('j-M-y H:i');
+                    }
+                    // RosterServiceClient::where('date', $formattedDate)
+                    //                     ->where('roster_id', $roster->id)
+                    //                     ->where('employee_id', $employee_id)
+                    //                     ->update(['is_active' => 0]);
                     RosterServiceClient::create([
                         'roster_id'           => $roster->id,
                         'roster_service_id'   => $rosterService->id,
                         'employee_id'         => $employee_id,
                         'is_active'           => 1,
                         'date'                => $formattedDate,
-                        'time_in'             => $start_time_pln,
-                        'time_out'            => $release_time_pln,
-                        'actual_time_in'      => $start_time_act,
-                        'actual_time_out'     => $release_time_act,
+                        'time_in'             => $start_time_pln?? Null,
+                        'time_out'            => $release_time_pln?? Null,
+                        'actual_time_in'      => $start_time_act?? Null,
+                        'actual_time_out'     => $release_time_act??Null,
                         'dep_service'         => $departure_service ?? 0,
                         'arr_service'         => $arrival_service ?? 0,
                         'turn_around_service' => 0,
