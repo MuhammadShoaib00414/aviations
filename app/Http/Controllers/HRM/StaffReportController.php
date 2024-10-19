@@ -141,100 +141,433 @@ class StaffReportController extends Controller
     }
 
     // Roster Hours Report
+//    public function getRosterHoursReport(Request $request)
+//    {
+//
+//         dd($request->all());
+//
+//
+//
+//        // Fetch data from RosterServiceClient, Roster, and related tables
+////        $rosters = RosterServiceClient::with(['roster.airport', 'rosterService', 'employee'])
+////            ->whereHas('roster', function ($query) use ($request) {
+////                if ($request->airline_id) {
+////                    // Check if the airline_id JSON field contains the requested airline_id
+////                    $query->whereJsonContains('airline_id', $request->airline_id);
+////                }
+////                if ($request->airport_id) {
+////                    $query->where('airport_id', $request->airport_id);
+////                }
+////            })
+////
+////
+////
+////
+//////            ->whereHas('rosterService', function ($query) use ($request) {
+//////                if ($request->sla_service_id) {
+//////                    $query->where('service_id', $request->sla_service_id);
+//////                }
+//////            })
+////            ->get();
+//
+//        $rosters = RosterServiceClient::with(['roster.airport', 'rosterService', 'employee'])
+//            ->whereHas('roster', function ($query) use ($request) {
+//                // Filter by airline IDs if provided
+//                if (!empty($request->airline_ids) && is_array($request->airline_ids)) {
+//                    foreach ($request->airline_ids as $airline_id) {
+//                        $query->orWhereJsonContains('airline_id', $airline_id);
+//                    }
+//                }
+//
+//                // Filter by airport_id if provided
+////                if (!is_null($request->airport_id)) {
+////                    $query->where('airport_id', $request->airport_id);
+////                }
+//            })
+//        ->whereBetween('date', [
+//            Carbon::parse($request->from_date),
+//            Carbon::parse($request->to_date),
+//        ])
+//        ->whereMonth('date', $request->month)
+//        ->whereYear('date', $request->year)
+//
+//
+//
+//        ->get();
+//
+//        dd($rosters);
+//
+//        // Apply date, year, month, and period filters only if they are not null
+////        if (!is_null($request->from_date) && !is_null($request->to_date)) {
+////            $rosters->whereBetween('date', [
+////                Carbon::parse($request->from_date),
+////                Carbon::parse($request->to_date),
+////            ]);
+////        }
+////
+////        if (!is_null($request->year)) {
+////            $rosters->whereYear('roster_date', $request->year);
+////        }
+////
+////        if (!is_null($request->month)) {
+////            $rosters->whereMonth('roster_date', $request->month);
+////        }
+////
+////        if (!is_null($request->period)) {
+////            if ($request->period == '1-15') {
+////                $rosters->whereDay('roster_date', '<=', 15);
+////            } elseif ($request->period == '16-30') {
+////                $rosters->whereDay('roster_date', '>=', 16);
+////            }
+////        }
+//
+//        // Fetch the data
+////        $rosters = $rosters->get();
+//
+//
+//
+//
+//        // Prepare the data to send as a response
+//        $data = $rosters->map(function ($roster) {
+//
+//            $airline_id = json_decode($roster->roster->airline_id);
+//
+//            // Airline Logo
+//            $airline = Airline::where('id', $airline_id)->first();
+//            $airline_logo_url = asset('storage/airline_img/' . $airline->picture);
+//
+//            // Flight Number
+//            $flight = Flight::where('id', $roster->rosterService->flight_id)->first();
+//            $flight_number = $flight->flight_info;
+//
+//            // Show Sector
+//            $arrival_airport = Airport::where('id', $flight->arrival_airport_id)->first();
+//            $departure_airport = Airport::where('id', $flight->departure_airport_id)->first();
+//
+//            // Sector
+//            $sector = $departure_airport->iata_code . ' - ' . $arrival_airport->iata_code;
+//
+//
+//            // Service Type
+//            $service_id = $roster->rosterService->service_id;
+//            $slaService = AirlineSlaService::where('id', $service_id)->first();
+//            if ($slaService->turnaround_service == 1) {
+//                $service_type = 'Turnaround';
+//            } elseif ($slaService->departure_service == 1) {
+//                $service_type = 'Departure';
+//            } elseif ($slaService->arrival_service == 1) {
+//                $service_type = 'Arrival';
+//            }
+//
+//            // std or atd show
+//            $std = $flight->std ? date('d-m-y H:i', strtotime($flight->std)) : '-';
+//            $atd = $flight->atd ? date('d-m-y H:i', strtotime($flight->atd)) : '-';
+//
+//            // staff number
+//            $employee = Employee::where('id', $roster->employee_id)->first();
+//            $staff_number = $employee->employee_id;
+//
+//            // Get Position
+//             $position = Position::where('id', $employee->designation_id)->first();
+//             $position_name = $position->name ?? '-';
+//
+//
+//            return [
+//                'airline_logo' => $airline_logo_url,
+//                'flight_number' => $flight_number ?? '-',
+//                'sector' => $sector ?? '-',
+//                'service_type' => $service_type ?? '-',
+//                'std_type' => 'STD',
+//                'std_date_time' => $std,
+//                'atd_type' => 'ATD',
+//                'atd_date_time' => $atd,
+//                'staff_number' => $staff_number ?? '-',
+//                'first_name' => $employee->first_name ?? '-',
+//                'last_name' => $employee->last_name ?? '-',
+//                'position' => $position_name,
+//                'base' => $roster->roster->airport->iata_code ?? '-',
+//                'service' => $slaService->abbr ?? '-',
+//                'start_date_time' => $roster->time_in ?? '-',
+//                'actual_start_date_time' => $roster->actual_time_in ?? '-',
+//                'release_date_time' => $roster->time_out ?? '-',
+//                'actual_release_date_time' => $roster->actual_time_out ?? '-',
+//            ];
+//        });
+//
+//        return response()->json(['data' => $data]);
+//    }
+
     public function getRosterHoursReport(Request $request)
     {
+        // Retrieve the parameters from the request
+        $airline_id = $request->airline_id;
+        $airport_id = $request->airport_id;
+        $sla_service_id = $request->sla_service_id;
 
-        // Fetch data from RosterServiceClient, Roster, and related tables
-        $rosters = RosterServiceClient::with(['roster.airport', 'rosterService', 'employee'])
-            ->whereHas('roster', function ($query) use ($request) {
-                if ($request->airline_id) {
-                    // Check if the airline_id JSON field contains the requested airline_id
-                    $query->whereJsonContains('airline_id', $request->airline_id);
+        if ($airline_id && $airport_id && $sla_service_id) {
+            // For Sla Service
+            $slaServiceId = [];
+
+            // Get SLAs based on the request parameters
+            $airlineSla = Sla::where('airport_id', $airport_id)
+                ->whereIn('airline_id', $airline_id)  // Assuming it's an array or list
+                ->whereIn('service_id', $sla_service_id)  // Assuming it's an array or list
+                ->get();
+
+            foreach ($airlineSla as $sla) {
+                $slaService = AirlineSlaService::where('airline_sla_id', $sla->id)->first();
+                if ($slaService) {
+                    $slaServiceId[] = $slaService->id;
                 }
-                if ($request->airport_id) {
-                    $query->where('airport_id', $request->airport_id);
-                }
-            })
-
-
-//            ->whereHas('rosterService', function ($query) use ($request) {
-//                if ($request->sla_service_id) {
-//                    $query->where('service_id', $request->sla_service_id);
-//                }
-//            })
-            ->get();
-
-
-
-        // Prepare the data to send as a response
-        $data = $rosters->map(function ($roster) {
-
-            $airline_id = json_decode($roster->roster->airline_id);
-
-            // Airline Logo
-            $airline = Airline::where('id', $airline_id)->first();
-            $airline_logo_url = asset('storage/airline_img/' . $airline->picture);
-
-            // Flight Number
-            $flight = Flight::where('id', $roster->rosterService->flight_id)->first();
-            $flight_number = $flight->flight_info;
-
-            // Show Sector
-            $arrival_airport = Airport::where('id', $flight->arrival_airport_id)->first();
-            $departure_airport = Airport::where('id', $flight->departure_airport_id)->first();
-
-            // Sector
-            $sector = $departure_airport->iata_code . ' - ' . $arrival_airport->iata_code;
-
-
-            // Service Type
-            $service_id = $roster->rosterService->service_id;
-            $slaService = AirlineSlaService::where('id', $service_id)->first();
-            if ($slaService->turnaround_service == 1) {
-                $service_type = 'Turnaround';
-            } elseif ($slaService->departure_service == 1) {
-                $service_type = 'Departure';
-            } elseif ($slaService->arrival_service == 1) {
-                $service_type = 'Arrival';
             }
 
-            // std or atd show
-            $std = $flight->std ? date('d-m-y H:i', strtotime($flight->std)) : '-';
-            $atd = $flight->atd ? date('d-m-y H:i', strtotime($flight->atd)) : '-';
+            // Filter roster services based on SLA services
+            $rosterServices = RosterService::where('flight_id', '!=', -1)
+                ->where('service_id', '!=', -1)
+                ->whereIn('service_id', $slaServiceId)
+                ->get();
 
-            // staff number
-            $employee = Employee::where('id', $roster->employee_id)->first();
-            $staff_number = $employee->employee_id;
+            $data = [];
 
-            // Get Position
-             $position = Position::where('id', $employee->designation_id)->first();
-             $position_name = $position->name ?? '-';
+            foreach ($rosterServices as $rosterService) {
+                $rosterServiceEmployee = RosterServiceClient::where('roster_service_id', $rosterService->id)
+                    ->where('is_active', 1)
+                    ->when($request->from_date && $request->to_date, function ($query) use ($request) {
+                        $query->whereBetween('date', [
+                            Carbon::parse($request->from_date),
+                            Carbon::parse($request->to_date),
+                        ]);
+                    })
+                    ->when($request->month, function ($query) use ($request) {
+                        $query->whereMonth('date', $request->month);
+                    })
+                    ->when($request->year, function ($query) use ($request) {
+                        $query->whereYear('date', $request->year);
+                    })
+                    ->when($request->period, function ($query) use ($request) {
+                        if ($request->period === '1-15') {
+                            $query->whereDay('date', '<=', 15);
+                        } elseif ($request->period === '16-30') {
+                            $query->whereDay('date', '>=', 16);
+                        }
+                    })
+                    ->first();
 
 
-            return [
-                'airline_logo' => $airline_logo_url,
-                'flight_number' => $flight_number ?? '-',
-                'sector' => $sector ?? '-',
-                'service_type' => $service_type ?? '-',
-                'std_type' => 'STD',
-                'std_date_time' => $std,
-                'atd_type' => 'ATD',
-                'atd_date_time' => $atd,
-                'staff_number' => $staff_number ?? '-',
-                'first_name' => $employee->first_name ?? '-',
-                'last_name' => $employee->last_name ?? '-',
-                'position' => $position_name,
-                'base' => $roster->roster->airport->iata_code ?? '-',
-                'service' => $slaService->abbr ?? '-',
-                'start_date_time' => $roster->time_in ?? '-',
-                'actual_start_date_time' => $roster->actual_time_in ?? '-',
-                'release_date_time' => $roster->time_out ?? '-',
-                'actual_release_date_time' => $roster->actual_time_out ?? '-',
-            ];
-        });
+                if ($rosterServiceEmployee) {
+                    $roster = Roster::where('id', $rosterServiceEmployee->roster_id)->first();
+//                    dd($roster);
+//                    $airline = Airline::where('id', $roster->airline_id)->first();
+//                    $airline_logo_url = $airline ? asset('storage/airline_img/' . $airline->picture) : null;
+//                    dd($airline_logo_url);
 
-        return response()->json(['data' => $data]);
+                    $flight = Flight::where('id', $rosterService->flight_id)->first();
+//                    dd($flight);
+                    $flight_number = $flight->flight_info ?? '-';
+
+                    $airline = Airline::where('id', $flight->airline_id)->first();
+
+                    $airline_logo_url = $airline ? asset('storage/airline_img/' . $airline->picture) : null;
+
+
+                    // Sector details
+                    $arrival_airport = Airport::where('id', $flight->arrival_airport_id)->first();
+                    $departure_airport = Airport::where('id', $flight->departure_airport_id)->first();
+                    $sector = $departure_airport ? $departure_airport->iata_code : '-' . ' - ' . ($arrival_airport ? $arrival_airport->iata_code : '-');
+
+                    // Service Type
+                    $service_id = $rosterService->service_id;
+                    $slaService = AirlineSlaService::where('id', $service_id)->first();
+                    if ($slaService) {
+                        if ($slaService->turnaround_service == 1) {
+                            $service_type = 'Turnaround';
+                        } elseif ($slaService->departure_service == 1) {
+                            $service_type = 'Departure';
+                        } elseif ($slaService->arrival_service == 1) {
+                            $service_type = 'Arrival';
+                        } else {
+                            $service_type = '-';
+                        }
+                    } else {
+                        $service_type = '-';
+                    }
+
+                    // STD and ATD
+                    $std = $flight && $flight->std ? date('d-m-y H:i', strtotime($flight->std)) : '-';
+                    $atd = $flight && $flight->atd ? date('d-m-y H:i', strtotime($flight->atd)) : '-';
+
+                    // Employee Information
+                    $employee = Employee::where('id', $rosterServiceEmployee->employee_id)->first();
+                    $staff_number = $employee->employee_id ?? '-';
+                    $position = Position::where('id', $employee->designation_id)->first();
+                    $position_name = $position->name ?? '-';
+
+                    // Total Hours Calculation
+
+                    $start = Carbon::parse($rosterServiceEmployee->time_in);
+                    $end = Carbon::parse($rosterServiceEmployee->time_out);
+                    $actual_start = Carbon::parse($rosterServiceEmployee->actual_time_in);
+                    $actual_end = Carbon::parse($rosterServiceEmployee->actual_time_out);
+
+                    $totalHours = $start->diffInHours($end);
+
+                    $totalActualHours = $actual_start->diffInHours($actual_end);
+
+
+
+                    $data[] = [
+                        'airline_logo' => $airline_logo_url,
+                        'flight_number' => $flight_number,
+                        'sector' => $sector,
+                        'service_type' => $service_type,
+                        'std_type' => 'STD',
+                        'std_date_time' => $std,
+                        'atd_type' => 'ATD',
+                        'atd_date_time' => $atd,
+                        'staff_number' => $staff_number,
+                        'first_name' => $employee->first_name ?? '-',
+                        'last_name' => $employee->last_name ?? '-',
+                        'position' => $position_name,
+                        'base' => $roster->airport->iata_code ?? '-',
+                        'service' => $slaService->abbr ?? '-',
+                        'start_date_time' => $rosterServiceEmployee->time_in ?? '-',
+                        'actual_start_date_time' => $rosterServiceEmployee->actual_time_in ?? '-',
+                        'release_date_time' => $rosterServiceEmployee->time_out ?? '-',
+                        'actual_release_date_time' => $rosterServiceEmployee->actual_time_out ?? '-',
+                        'total_hours' => $totalHours,
+                        'total_actual_hours' => $totalActualHours,
+                    ];
+                }
+            }
+
+            return response()->json(['data' => $data]);
+
+        } else {
+            // If airline_id, airport_id, and sla_service_id are not provided
+            $rosters = RosterServiceClient::with(['roster.airport', 'rosterService', 'employee'])
+                ->whereHas('roster', function ($query) use ($request) {
+                    $query->where('type', 1);  // Assuming type '1' is the correct filter
+
+                    // Filter by airline IDs if provided
+                    if (!empty($request->airline_ids) && is_array($request->airline_ids)) {
+                        foreach ($request->airline_ids as $airline_id) {
+                            $query->orWhereJsonContains('airline_id', $airline_id);
+                        }
+                    }
+
+                    // Filter by airport_id if provided
+                    if (!is_null($request->airport_id)) {
+                        $query->where('airport_id', $request->airport_id);
+                    }
+                })
+                ->when($request->from_date && $request->to_date, function ($query) use ($request) {
+                    $query->whereBetween('date', [
+                        Carbon::parse($request->from_date),
+                        Carbon::parse($request->to_date),
+                    ]);
+                })
+                ->when($request->month, function ($query) use ($request) {
+                    $query->whereMonth('date', $request->month);
+                })
+                ->when($request->year, function ($query) use ($request) {
+                    $query->whereYear('date', $request->year);
+                })
+                ->when($request->period, function ($query) use ($request) {
+                    if ($request->period === '1-15') {
+                        $query->whereDay('date', '<=', 15);
+                    } elseif ($request->period === '16-30') {
+                        $query->whereDay('date', '>=', 16);
+                    }
+                })
+                ->get();
+
+            // Prepare the data to send as a response
+            $data = $rosters->map(function ($roster) {
+                $airline_id = json_decode($roster->roster->airline_id);
+
+                // Airline Logo
+                $airline = Airline::where('id', $airline_id)->first();
+                $airline_logo_url = $airline ? asset('storage/airline_img/' . $airline->picture) : null;
+
+                // Flight Number and Sector Information
+                $flight = Flight::where('id', $roster->rosterService->flight_id)->first();
+                if ($flight) {
+                    $flight_number = $flight->flight_info;
+
+                    // Sector details
+                    $arrival_airport = Airport::where('id', $flight->arrival_airport_id)->first();
+                    $departure_airport = Airport::where('id', $flight->departure_airport_id)->first();
+                    $sector = $departure_airport->iata_code . ' - ' . $arrival_airport->iata_code;
+
+                    // Service Type
+                    $service_id = $roster->rosterService->service_id;
+                    $slaService = AirlineSlaService::where('id', $service_id)->first();
+                    if ($slaService->turnaround_service == 1) {
+                        $service_type = 'Turnaround';
+                    } elseif ($slaService->departure_service == 1) {
+                        $service_type = 'Departure';
+                    } elseif ($slaService->arrival_service == 1) {
+                        $service_type = 'Arrival';
+                    }
+
+                    // STD and ATD
+                    $std = $flight->std ? date('d-m-y H:i', strtotime($flight->std)) : '-';
+                    $atd = $flight->atd ? date('d-m-y H:i', strtotime($flight->atd)) : '-';
+                } else {
+                    $flight_number = '-';
+                    $sector = '-';
+                    $service_type = '-';
+                    $std = '-';
+                    $atd = '-';
+                }
+
+                // Employee Information
+                $employee = Employee::where('id', $roster->employee_id)->first();
+                $staff_number = $employee->employee_id ?? '-';
+                $position = Position::where('id', $employee->designation_id)->first();
+                $position_name = $position->name ?? '-';
+
+                // Total Hours Calculation
+
+                $start = Carbon::parse($roster->time_in);
+                $end = Carbon::parse($roster->time_out);
+                $actual_start = Carbon::parse($roster->actual_time_in);
+                $actual_end = Carbon::parse($roster->actual_time_out);
+
+                $totalHours = $start->diffInHours($end);
+
+                $totalActualHours = $actual_start->diffInHours($actual_end);
+
+                return [
+                    'airline_logo' => $airline_logo_url,
+                    'flight_number' => $flight_number ?? '-',
+                    'sector' => $sector ?? '-',
+                    'service_type' => $service_type ?? '-',
+                    'std_type' => 'STD',
+                    'std_date_time' => $std,
+                    'atd_type' => 'ATD',
+                    'atd_date_time' => $atd,
+                    'staff_number' => $staff_number ?? '-',
+                    'first_name' => $employee->first_name ?? '-',
+                    'last_name' => $employee->last_name ?? '-',
+                    'position' => $position_name,
+                    'base' => $roster->roster->airport->iata_code ?? '-',
+                    'service' => $slaService->abbr ?? '-',
+                    'start_date_time' => $roster->time_in ?? '-',
+                    'actual_start_date_time' => $roster->actual_time_in ?? '-',
+                    'release_date_time' => $roster->time_out ?? '-',
+                    'actual_release_date_time' => $roster->actual_time_out ?? '-',
+                    'total_hours' => $totalHours,
+                    'total_actual_hours' => $totalActualHours,
+
+                ];
+            });
+
+            return response()->json(['data' => $data]);
+        }
     }
+
+
 
     // Export Roster Report
 
@@ -500,8 +833,36 @@ class StaffReportController extends Controller
 
     public function getbyStaffReport(Request $request)
     {
+
         $rosterServiceClients = RosterServiceClient::with(['employee', 'rosterService'])
-            ->where('is_active', 1)->get();
+            ->where('is_active', 1)
+            ->when($request->from_date && $request->to_date, function ($query) use ($request) {
+                $query->whereBetween('date', [
+                    Carbon::parse($request->from_date),
+                    Carbon::parse($request->to_date),
+                ]);
+            })
+
+            ->when($request->year, function ($query) use ($request) {
+                $query->whereYear('date', $request->year);
+            })
+
+            // Apply month filter, if provided
+            ->when($request->month, function ($query) use ($request) {
+                $query->whereMonth('date', $request->month);
+            })
+
+            // Apply period filter if provided (within the month)
+            ->when($request->period, function ($query) use ($request) {
+                if ($request->period === '1-15') {
+                    $query->whereDay('date', '<=', 15);
+                } elseif ($request->period === '16-30') {
+                    $query->whereDay('date', '>=', 16);
+                }
+            })
+            ->get();
+
+
 
         // Get unique employee IDs from the roster service clients
         $uniqueEmployeeIds = $rosterServiceClients->pluck('employee_id')->unique();
@@ -720,14 +1081,50 @@ class StaffReportController extends Controller
 
 
     // Office Duty Report
-    public function getOfficeDutyReport()
+    public function getOfficeDutyReport(Request $request)
     {
         $officeRosterType = '2';
+//        $rosterServiceClients = RosterServiceClient::with(['employee', 'rosterService'])
+//            ->whereHas('roster', function ($query) use ($officeRosterType) {
+//                $query->where('type', '=', $officeRosterType);
+//                $query->where('status', '=', '1');
+//            })->get();
+
         $rosterServiceClients = RosterServiceClient::with(['employee', 'rosterService'])
             ->whereHas('roster', function ($query) use ($officeRosterType) {
                 $query->where('type', '=', $officeRosterType);
                 $query->where('status', '=', '1');
-            })->get();
+            })
+
+            ->when($request->from_date && $request->to_date, function ($query) use ($request) {
+                $query->whereBetween('date', [
+                    Carbon::parse($request->from_date),
+                    Carbon::parse($request->to_date),
+                ]);
+            })
+
+            ->when($request->year, function ($query) use ($request) {
+                $query->whereYear('date', $request->year);
+            })
+
+            // Apply month filter, if provided
+            ->when($request->month, function ($query) use ($request) {
+                $query->whereMonth('date', $request->month);
+            })
+
+            // Apply period filter if provided (within the month)
+            ->when($request->period, function ($query) use ($request) {
+                if ($request->period === '1-15') {
+                    $query->whereDay('date', '<=', 15);
+                } elseif ($request->period === '16-30') {
+                    $query->whereDay('date', '>=', 16);
+                }
+            })
+
+            ->get();
+
+
+
 
 
 
@@ -807,15 +1204,13 @@ class StaffReportController extends Controller
             $query->where('is_active', 1);
         }])
             ->where('flight_id', '!=', -1)
-            ->whereHas('rosterServiceClients', function ($query) {
-                $query->where('is_active', 1);
-            })
             ->get();
+
 
         // Initialize array to hold data by unique airlines
         $airlineData = [];
 
-        $rosterService->map(function ($rosterService) use (&$airlineData) {
+        $rosterService->map(function ($rosterService) use (&$airlineData, $request) {
             $flight = $rosterService->flight;
             $airline = Airline::where('id', $flight->airline_id)->first();
 
@@ -832,7 +1227,37 @@ class StaffReportController extends Controller
             $actualHours = 0;
 
             // Get the roster service clients for the current roster
-            $rosterServiceClients = RosterServiceClient::where('roster_service_id', $rosterService->id)->get();
+            $rosterServiceClients = RosterServiceClient::where('roster_service_id', $rosterService->id)
+                ->where('is_active', 1)
+                ->when($request->from_date && $request->to_date, function ($query) use ($request) {
+                    $query->whereBetween('date', [
+                        Carbon::parse($request->from_date),
+                        Carbon::parse($request->to_date),
+                    ]);
+                })
+                ->when($request->month, function ($query) use ($request) {
+                    $query->whereMonth('date', $request->month);
+                })
+                ->when($request->year, function ($query) use ($request) {
+                    $query->whereYear('date', $request->year);
+                })
+                ->when($request->period, function ($query) use ($request) {
+                    if ($request->period === '1-15') {
+                        $query->whereDay('date', '<=', 15);
+                    } elseif ($request->period === '16-30') {
+                        $query->whereDay('date', '>=', 16);
+                    }
+                })
+                ->get();
+
+//            if ($rosterServiceClients->isEmpty()) {
+//                dd('No roster service clients found for this period.');
+//            } else {
+//                dd($rosterServiceClients);
+//            }
+
+
+
 
             foreach ($rosterServiceClients as $rosterServiceClient) {
                 // Calculate planned hours
@@ -886,17 +1311,66 @@ class StaffReportController extends Controller
     // Get Flight Report
     public function getFlightReport(Request $request)
     {
+
         $index = 1;
 
         // Retrieve all flights with active roster service clients
+//        $flights = RosterService::with(['flight', 'rosterServiceClients' => function ($query) {
+//            $query->where('is_active', 1);
+//        }])
+//            ->where('flight_id', '!=', -1)
+//            ->whereHas('rosterServiceClients', function ($query) {
+//                $query->where('is_active', 1);
+//            })
+//            ->get();
+
+
         $flights = RosterService::with(['flight', 'rosterServiceClients' => function ($query) {
+            // Only select active clients related to the roster service
             $query->where('is_active', 1);
         }])
             ->where('flight_id', '!=', -1)
-            ->whereHas('rosterServiceClients', function ($query) {
-                $query->where('is_active', 1);
+            ->whereHas('rosterServiceClients', function ($query) use ($request) {
+                $query->where('is_active', 1)
+
+                    // Apply date range filter if both from_date and to_date are provided
+                    ->when($request->from_date && $request->to_date, function ($query) use ($request) {
+                        $query->whereBetween('date', [
+                            Carbon::parse($request->from_date),
+                            Carbon::parse($request->to_date),
+                        ]);
+                    })
+
+                    // Apply month filter if provided
+                    ->when($request->month, function ($query) use ($request) {
+                        $query->whereMonth('date', $request->month);
+                    })
+
+                    // Apply year filter if provided
+                    ->when($request->year, function ($query) use ($request) {
+                        $query->whereYear('date', $request->year);
+                    })
+
+                    // Apply period filter if provided
+                    ->when($request->period, function ($query) use ($request) {
+                        if ($request->period === '1-15') {
+                            $query->whereDay('date', '<=', 15);
+                        } elseif ($request->period === '16-30') {
+                            $query->whereDay('date', '>=', 16);
+                        }
+                    });
+
+                // Group the results by year, month, and period
+                $query->selectRaw('YEAR(date) as year, MONTH(date) as month,
+                      CASE
+                        WHEN DAY(date) <= 15 THEN "1-15"
+                        ELSE "16-30"
+                      END as period')
+                    ->groupBy('year', 'month', 'period');
             })
             ->get();
+
+
 
         $uniqueFlightIds = $flights->pluck('flight_id')->unique();
 
@@ -963,15 +1437,63 @@ class StaffReportController extends Controller
     // Get Flight Report by Date
     public function getFlightByDate(Request $request)
     {
+//        dd($request->all());
+
         $index = 1;
+//        $flights = RosterService::with(['flight', 'rosterServiceClients' => function ($query) {
+//            $query->where('is_active', 1);
+//        }])
+//            ->where('flight_id', '!=', -1)
+//            ->whereHas('rosterServiceClients', function ($query) {
+//                $query->where('is_active', 1);
+//            })
+//            ->get();
+
         $flights = RosterService::with(['flight', 'rosterServiceClients' => function ($query) {
             $query->where('is_active', 1);
         }])
             ->where('flight_id', '!=', -1)
-            ->whereHas('rosterServiceClients', function ($query) {
-                $query->where('is_active', 1);
+            ->whereHas('rosterServiceClients', function ($query) use ($request) {
+                $query->where('is_active', 1)
+
+                    // Apply date range filter if from_date and to_date are provided
+                    ->when($request->from_date && $request->to_date, function ($query) use ($request) {
+                        $query->whereBetween('date', [
+                            Carbon::parse($request->from_date),
+                            Carbon::parse($request->to_date),
+                        ]);
+                    })
+
+                    // Apply month filter if provided
+                    ->when($request->month, function ($query) use ($request) {
+                        $query->whereMonth('date', $request->month);
+                    })
+
+                    // Apply year filter if provided
+                    ->when($request->year, function ($query) use ($request) {
+                        $query->whereYear('date', $request->year);
+                    })
+
+                    // Apply period filter if provided
+                    ->when($request->period, function ($query) use ($request) {
+                        if ($request->period === '1-15') {
+                            $query->whereDay('date', '<=', 15);
+                        } elseif ($request->period === '16-30') {
+                            $query->whereDay('date', '>=', 16);
+                        }
+                    });
+
+                // Grouping the results by year, month, and period
+                $query->selectRaw('YEAR(date) as year, MONTH(date) as month,
+                      CASE
+                        WHEN DAY(date) <= 15 THEN "1-15"
+                        ELSE "16-30"
+                      END as period')
+                    ->groupBy('year', 'month', 'period');
             })
             ->get();
+
+
 
 
         $uniqueFlightIds = $flights->pluck('flight_id')->unique();
