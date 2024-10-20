@@ -298,10 +298,13 @@ class StaffWatchController extends Controller
                 if($loop_count > $staff_count){
                     $loop_count = $loop_count- $staff_count;
                 }
-                $service_type       = 'departure_service';
+                $service_type       = 'Departure';
                 if($arrival_count > 0) {
-                    $service_type       = 'arrival_service';
+                    $service_type       = 'Arrival';
                 }
+                $displayArrivalTime =Carbon::parse($sla_flight->scheduled_arrival_time)->format('d H:i');
+                $displayDepartureTime =Carbon::parse($sla_flight->scheduled_departure_time)->format('d H:i');
+                
 
                 for($i = 1; $i <= $loop_count; $i++) {
                     $jsonData[] = [
@@ -309,11 +312,11 @@ class StaffWatchController extends Controller
                         'end_date'      => [(string)$arrivalTime->year, $arrivalTime->month - 1, (string)$arrivalTime->day, (string)$arrivalTime->hour, $arrivalTime->minute, 0],
                         "group"         => "<a data-pos='2' data-sla='{$sla_flight->abbr}' target='_blank' class='color-red'>{$sla_flight->abbr}</a>",
                         'className'     => $sla_flight->abbr,
-                        'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip'   >
+                        'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip' style='padding: 0px 10px;'  >
                                                 <div class='col-sm-12 flightStandard dep'>
-                                                    <span class='staff_watch_box_left'>{$sla_flight->abbr}</span>
-                                                    <span class='staff_watch_box_center_empty'></span>
-                                                    <span class='staff_watch_box_right'>{$sla_flight->flight_info}</span>
+                                                    <span>{$sla_flight->abbr}</span>
+                                                    <span class='text-center '><span>{$service_type}</span><br>STA:<b> {$displayArrivalTime}</b>&nbsp;&nbsp;STD:<b>{$displayDepartureTime}</b></span>
+                                                    <span >{$sla_flight->flight_info}</span>
                                                 </div>
                                             </div>"
                     ];

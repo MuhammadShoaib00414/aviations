@@ -1,7 +1,7 @@
 <div class="tab-pane text-center">    
     <label class="px-1">Flight:<b>{{ $flights[0]->flight_info }}</b></label>
-    <label class="px-1" >STA:<b>{{ $flights[0]->scheduled_arrival_time }}</b></label>
-    <label class="px-1" >STD:<b>{{ $flights[0]->scheduled_departure_time }}</b></label>
+    <label class="px-1" >STA:<b> {{ \Carbon\Carbon::parse($flights[0]->scheduled_arrival_time)->format('d H:i') }}</b></label>
+    <label class="px-1" >STD:<b>{{ \Carbon\Carbon::parse($flights[0]->scheduled_departure_time)->format('d H:i') }}</b></label>
     <label class="px-1" >Service Type:<b>@if($flights[0]->arr_staff_req??0 > 0) Arrival @else Departure @endif</b></label>
     <label class="px-1">Airport:<b>{{ $airport_name }}</b></label>
     <hr>
