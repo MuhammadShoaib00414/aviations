@@ -298,9 +298,9 @@ class StaffWatchController extends Controller
                 if($loop_count > $staff_count){
                     $loop_count = $loop_count- $staff_count;
                 }
-                $service_type       = 'Departure';
+                $service_type       = 'Dep';
                 if($arrival_count > 0) {
-                    $service_type       = 'Arrival';
+                    $service_type       = 'Arr';
                 }
                 $displayArrivalTime =Carbon::parse($sla_flight->scheduled_arrival_time)->format('d H:i');
                 $displayDepartureTime =Carbon::parse($sla_flight->scheduled_departure_time)->format('d H:i');
