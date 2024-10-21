@@ -313,25 +313,38 @@ class StaffWatchController extends Controller
                 if($loop_count > $staff_count){
                     $loop_count = $loop_count- $staff_count;
                 }
-                $service_type       = 'Dep';
-                if($arrival_count > 0) {
-                    $service_type       = 'Arr';
-                }
-                $displayArrivalTime =Carbon::parse($sla_flight->scheduled_arrival_time)->format('d H:i');
-                $displayDepartureTime =Carbon::parse($sla_flight->scheduled_departure_time)->format('d H:i');
-                
+                $displayArrivalTime = Carbon::parse($sla_flight->scheduled_arrival_time)->format('d H:i');
+                $displayDepartureTime = Carbon::parse($sla_flight->scheduled_departure_time)->format('d H:i');
+                $minutesDifference = $arrivalTime->diffInMinutes($departureTime);
 
+                $displayStdSta = "STD:<b>{$displayDepartureTime}</b>";
+                $service_type       = 'DEP';
+                if ($arrival_count > 0) {
+                    $service_type       = 'ARR';
+                    $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
+                }
+               
+               
+               
+                $display='';
+                if($minutesDifference > 45){
+                    $display="<span>{$sla_flight->abbr}</span>
+                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>";   
+                }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
+                    $display = "<span>{$sla_flight->abbr}</span>
+                            <span class='text-center'><span>{$service_type}</span></span>";
+                }
+
+               
                 for($i = 1; $i <= $loop_count; $i++) {
                     $jsonData[] = [
                         'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
                         'end_date'      => [(string)$arrivalTime->year, $arrivalTime->month - 1, (string)$arrivalTime->day, (string)$arrivalTime->hour, $arrivalTime->minute, 0],
                         "group"         => "<a data-pos='2' data-sla='{$sla_flight->abbr}' target='_blank' class='color-red'>{$sla_flight->abbr}</a>",
                         'className'     => $sla_flight->abbr,
-                        'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip' >
-                                                <div class='col-sm-12 flightStandard dep'>
-                                                    <span>{$sla_flight->abbr}</span>
-                                                    <span class='text-center'><span>{$service_type}</span></span>
-                                                    
+                        'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip'>
+                                                <div class='col-sm-12 flightStandard dep' style='padding: 0px 5px;'>
+                                                    {$display}
                                                     <span >{$sla_flight->flight_info}</span>
                                                 </div>
                                             </div>"
