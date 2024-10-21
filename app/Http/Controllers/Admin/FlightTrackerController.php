@@ -20,10 +20,8 @@ class FlightTrackerController extends Controller
     {
         $airlines = Airline::select('id','name','iata','icao')->where('active', 'Y')->get();
         $airports = Airport::select('id','name','iata_code','icao_code')->where('status','Active')->where('handling_airport',1)->get();
-        $flight_numbers         =   FlightNumber::with('departureAirport')->with('arrivalAirport')
-            // ->where('airline_id', $airline_id)
-            ->get();
-        return view('pages.apps.flight-tracker.index',compact('airlines','airports','flight_numbers'));
+       
+        return view('pages.apps.flight-tracker.index',compact('airlines','airports'));
     }
 
     public function flightMessages(Request $request)
@@ -884,9 +882,7 @@ class FlightTrackerController extends Controller
     {
         $airlines = Airline::select('id','name','iata','icao')->where('active', 'Y')->get();
         $airports = Airport::select('id','name','iata_code','icao_code')->where('status','Active')->where('handling_airport',1)->get();
-        $flight_numbers         =   FlightNumber::with('departureAirport')->with('arrivalAirport')
-            // ->where('airline_id', $airline_id)
-            ->get();
+       
 
         $flight_id          = $id;
         $flightSchedules    = Flight::with(
@@ -1004,7 +1000,7 @@ class FlightTrackerController extends Controller
         } elseif (in_array($flightSchedules->arrival_airport_id, $h_airports)) {
             $tab = "arrival";
         }
-        return view('pages.apps.flight-tracker.detail', compact('airlines','airports','flight_numbers','flight_details', 'flight_messages', 'flight_delays', 'tab'));
+        return view('pages.apps.flight-tracker.detail', compact('airlines','airports','flight_details', 'flight_messages', 'flight_delays', 'tab'));
 
         // $flight_id  =   $id;
         // return view('pages.apps.flight-tracker.detail',compact('airlines','airports','flight_id'));
@@ -1064,5 +1060,115 @@ class FlightTrackerController extends Controller
         $jsonData['success']    =   true;
 
         return response()->json($jsonData);
+    }
+
+    public function flightTrackerHistoryFlightMessages(Request $request)
+    {
+        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+
+        $currentDate  = Carbon::now();
+        $endDate = $currentDate->endOfDay();
+        $startDate = $endDate->copy()->subDays(30)->startOfDay();
+
+        $master_id             =   $request->get('id');
+
+        $airline_id         = $request->get('airline');
+        $airport_id         = $request->get('airport');
+        $flight_messages    = [];
+
+        $flightSchedules    = Flight::with('departureAirport', 'arrivalAirport', 'aircraft', 'aircraft.aircraftType:id,icao')
+            ->where('master_id',$master_id)->where('status', '!=', 'Remove')
+            ->whereBetween('flight_datetime', [$startDate, $endDate])
+            ->where(function ($query) use ($h_airports) {
+                $query->where(function ($q) use ($h_airports) {
+                    $q->whereIn('departure_airport_id', $h_airports)
+                        ->whereNotNull('std');
+                })
+                    ->orWhere(function ($q) use ($h_airports) {
+                        $q->whereIn('arrival_airport_id', $h_airports)
+                            ->whereNotNull('sta');
+                    });
+            })
+            ->orderby('flight_datetime','DESC')
+            ->get();
+
+        foreach ($flightSchedules as $schedule) {
+
+            $flightDatetime = Carbon::parse($schedule->flight_datetime);
+            $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
+            $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
+            $flight_info    = $schedule->flight_info;
+
+            $temp_airline   = substr($flight_info, 0, 2);
+
+            /// change EZ code to U2, Because flight_info EZY2197 / U22197 belong to EasyJet
+            /// although EZ is the code of Evergreen International Airlines and Sun Air of Scandinavia
+            if ($temp_airline === 'EZ' || $temp_airline === 'EJ') {
+                $temp_airline = 'U2';
+            }
+
+            if ($airline_id > 0) {
+                $airline = Airline::where('iata', $temp_airline)->whereIn('id', $airline_id)->where('active', 'Y')->first();
+            } else {
+                $airline = Airline::where('iata', $temp_airline)->where('active', 'Y')->first();
+            }
+
+            if (empty($airline)) {
+                continue;
+            }
+
+            $airline_picture        = $airline_name = '';
+            if ($airline) {
+                $airline_picture    = $airline->picture ?? '';
+                $airline_name       = $airline->name ?? '';
+            }
+
+            $sta                    = formatTimestamps($schedule->sta);
+            $eta                    = formatTimestamps($schedule->eta);
+            $ata                    = formatTimestamps($schedule->ata);
+            $pta                    = formatTimestamps($schedule->pta);
+            $std                    = formatTimestamps($schedule->std);
+            $etd                    = formatTimestamps($schedule->etd);
+            $atd                    = formatTimestamps($schedule->atd);
+            $ptd                    = formatTimestamps($schedule->ptd);
+
+            // Flight Messages format
+            $message_type_count = Messages::select('message_type', 'is_arrival', DB::raw('COUNT(*) as count'))
+                ->groupBy('message_type', 'is_arrival')
+                ->where('flight_id', $schedule->id)
+                ->get();
+
+            $departureAirport   = $schedule->departureAirport?->iata_code ?? '';
+            $arrivalAirport     = $schedule->arrivalAirport->iata_code ?? '';
+
+            $flight_messages[]  = [
+                'flight_id'             => $schedule->id,
+                'logo'                  => $airline_picture,
+                'fltflt_no'             => $flight_info,
+                'adep'                  => $departureAirport,
+                'ades'                  => $arrivalAirport,
+                'departure_date'        => formatTimestamps($departureTime),
+                'arrival_date'          => formatTimestamps($arrivalTime),
+                "message_type_count"    => $message_type_count,
+                'eta'                   => $eta,
+                'sta'                   => $sta,
+                'pta'                   => $pta,
+                'ata'                   => $ata,
+                'etd'                   => $etd,
+                'std'                   => $std,
+                'ptd'                   => $ptd,
+                'atd'                   => $atd,
+            ];
+        }
+        return response()->json($flight_messages);
+    }
+
+    public function flightNumbersByAirline(Request $request)
+    {
+        $flight_numbers     =   [];
+        if (!empty($request->airline_ids)) {
+            $flight_numbers     =   FlightNumber::with('departureAirport','arrivalAirport')->whereIn('airline_id',$request->airline_ids)->get();
+            return response()->json($flight_numbers, 200, ['Content-Type' => 'application/json']);
+        }
     }
 }
