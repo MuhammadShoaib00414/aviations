@@ -91,14 +91,14 @@
     </div>
 
     @php
-        $airline_id = request()->input('airline_id');
-        $airlineIds = explode('-', $airline_id);
+        $airline_id = request()->input('airline_id')??"";
+        $airlineIds = !empty($airline_id)?explode('-', $airline_id):[];
 
         $airport_id = request()->input('airport_id');
-        $airportIds = explode('-', $airport_id);
+        $airportIds = !empty($airport_id)?explode('-', $airport_id):[];
 
         $flight_no = request()->input('flight_no');
-        $flightNos = explode('-', $flight_no);
+        $flightNos = !empty($flight_no)?explode('-', $flight_no):[];
 
         $startDate = request()->input('start_date')??date("Y-m-d");
         $endDate = request()->input('end_date')??date("Y-m-d");
@@ -976,7 +976,7 @@
                 async function loadFlights() {
                     try {
                         var flight_no = "{{$flight_no}}";
-                        flight_no = flight_no.split('-')??"";
+                        flight_no = flight_no != ""?flight_no.split('-'):"";
 
                         if($('select[name="flight_no"]').val() != ""){
                             flight_no = $('select[name="flight_no"]').val();
