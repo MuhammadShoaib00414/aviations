@@ -131,10 +131,17 @@ class StaffWatchController extends Controller
                             $roster_service      = $roster_service->rosterService;
                             $service             = $roster_service->slaService;
                             $roster_flight       = $roster_service->flight;
-                            $carbonDateIn        = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->sla_time_in);
+
+                            if($roster_service_data->time_in && $roster_service_data->time_out ){
+                                $carbonDateIn        = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->time_in);
+                                $carbonDateOut       = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->time_out);
+                            }else {
+                                $carbonDateIn        = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->sla_time_in);
+                                $carbonDateOut       = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->sla_time_out);
+                            }
+
                             $flight_start        = $carbonDateIn->format('Y-m-d H:i:s');
                             $flight_start        = Carbon::parse($flight_start);
-                            $carbonDateOut       = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->sla_time_out);
                             $flight_end          = $carbonDateOut->format('Y-m-d H:i:s');
                             $flight_end          = Carbon::parse($flight_end);
                             $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time)->format('d H:i');
