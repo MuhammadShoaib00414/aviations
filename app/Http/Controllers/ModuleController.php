@@ -1,0 +1,289 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\DataTables\AircraftDataTable;
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\MasterAircraftType;
+use Illuminate\Http\Request;
+use App\Models\Admin\Airline;
+use App\Models\FixedPermission;
+use App\Models\Module;
+use Yajra\DataTables\Facades\DataTables;
+
+class ModuleController extends Controller
+{
+    public function index(Request $request)
+    {
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+        if ($request->ajax()) {
+            $data = Module::leftJoin('modules as parent', 'modules.parent_id', '=', 'parent.id')
+                ->select('modules.*', 'parent.name as parent_name') // Select parent name
+                ->orderBy('modules.id')
+                ->get();
+
+
+            return DataTables::of($data)
+                ->addColumn('hidden', function ($row) {
+                    return $row->hidden_menu ? 'Yes' : 'No';
+                })
+                ->make(true);
+        }
+
+        return view('pages.apps.modules.index');
+    }
+
+
+    public function save(Request $request)
+    {
+        try {
+            // Validate incoming request data
+            $validatedData = $request->validate([
+                'name' => 'required|string',
+                'parent_id' => 'nullable|integer|exists:modules,id', // Ensure parent_id references a valid module
+                'subname' => 'nullable|string',
+                'permission_name' => 'nullable|string',
+                'icon' => 'nullable|string',
+                'hidden_menu' => 'nullable|boolean',
+                'new_tab' => 'nullable|boolean',
+                'quick_links' => 'nullable|boolean',
+            ]);
+
+            // Check if we're updating an existing module or creating a new one
+            $module = $request->id ? Module::find($request->id) : new Module();
+
+            // Set the module attributes
+            $module->name = $validatedData['name'];
+            $module->parent_id = $validatedData['parent_id'] ?? 0; // Defaults to 0 if no parent is selected
+            $module->subname = $validatedData['subname'];
+            $module->permission_name = $validatedData['permission_name'];
+            $module->icon = $validatedData['icon'];
+            $module->hidden_menu = $validatedData['hidden_menu'] ?? 0;
+            $module->new_tab = $validatedData['new_tab'] ?? 0;
+            $module->quick_links = $validatedData['quick_links'] ?? 0;
+
+            // Save the module to the database
+            $module->save();
+
+            // Handle permissions
+            $permission = \DB::table('permissions')
+                ->where('name', $validatedData['name'])
+                ->first();
+
+            // Get parent_id from the newly created/updated module
+            $parent_id = Module::find($module->id)->parent_id;
+
+            if (!$permission) {
+                // Insert new permission if it doesn't exist
+                \DB::table('permissions')->insert([
+                    'name' => $validatedData['name'], // Use module name as permission name
+                    'guard_name' => 'web', // Assuming 'web' as the guard name
+                    'module_id' => $parent_id, // Use parent module name as parent group, if exists
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+
+            // Redirect back with success message
+            return redirect()->back()->with('success', 'Module ' . ($request->id ? 'updated' : 'created') . ' successfully');
+        } catch (\Exception $e) {
+            // Log the error for debugging purposes
+            \Log::error('Error in saving module: ' . $e->getMessage());
+
+            // Redirect back with error message
+            return redirect()->back()->with('error', 'An error occurred while saving the module. Please try again.');
+        }
+    }
+
+
+
+
+    public function edit($id)
+    {
+        $module = Module::find($id);
+        $parent_modules = Module::all(); // Assuming you want all modules as parent options
+
+        if ($module) {
+            return response()->json([
+                'module' => $module,
+                'parent_modules' => $parent_modules,
+            ]);
+        }
+
+        return response()->json(['error' => 'Module not found'], 404);
+    }
+
+
+    public function update(Request $request, $id)
+    {
+        try {
+            $validatedData = $request->validate([
+                'name' => 'required|string',
+                'subname' => 'nullable|string', // Add subname validation
+                'link' => 'nullable|string', // Add link validation
+                'icon' => 'nullable|string', // Add icon validation
+                'hidden' => 'boolean', // For hidden status
+                'new_tab' => 'boolean', // For new tab status
+                'quick_links' => 'boolean', // For quick links
+                'parent_id' => 'nullable|exists:modules,id' // Validate parent module ID
+            ]);
+
+            $module = Module::findOrFail($id);
+
+            $module->name = $validatedData['name'];
+            $module->subname = $validatedData['subname']; // Update subname
+
+            $module->icon = $validatedData['icon']; // Update icon
+            $module->hidden_menu = $validatedData['hidden']; // Update hidden status
+            $module->new_tab = $validatedData['new_tab']; // Update new tab status
+            $module->quick_links = $validatedData['quick_links']; // Update quick links
+            $module->parent_id = $validatedData['parent_id']; // Update parent ID
+
+            $module->save();
+
+            return response()->json(['success' => 'Module successfully updated']);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Internal server error'], 500);
+        }
+    }
+
+
+
+    public function delete(Request $request, $id)
+    {
+        try {
+            $module = Module::findOrFail($id);
+            $module->delete(); // This will soft delete the record
+
+            return redirect()->back()->with('success', 'Module successfully deleted.');
+
+
+        } catch (\Exception $e) {
+            return redirect()->back()->with('error', 'Module not found!');
+        }
+    }
+
+    public function getPermissionsByModuleId($moduleId)
+    {
+        $permissions = FixedPermission::get();
+           
+
+        return response()->json($permissions);
+    }
+
+
+    public function permissionsstore(Request $request)
+    {
+        // dd($request->all());
+        $request->validate([
+            'name' => 'required|string|max:255'
+        ]);
+
+        try {
+            // Save the new permission
+            $data = \DB::table('permissions')->insert([
+                'name' => $request->name,
+                'guard_name' => 'web',
+                'module_id' => $request->parent_id, // Use the passed module ID
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
+
+            return response()->json(['data' => $request->parent_id, 'success' => true, 'message' => 'Permission added successfully']);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false, 'message' => 'Failed to add permission']);
+        }
+    }
+
+    // Fetch permissions for a specific module
+    // public function fetchPermissions($moduleId)
+    // {
+    //     $permissions = \DB::table('permissions')->where('module_id', $moduleId)->get();
+    //     return response()->json($permissions);
+    // }
+
+    // Save permission changes
+    public function savePermissions(Request $request)
+    {
+        $permissions = $request->permissions;
+    
+        foreach ($permissions as $permission) {
+            // Check if 'value' exists in the current permission array
+            if (!array_key_exists('value', $permission)) {
+                // Skip this permission if 'value' is not present
+                continue;
+            }
+    
+            // Check if a permission with the given module_id already exists
+            $existingPermission = \DB::table('permissions')
+                ->where('module_id', $permission['moduleId'])
+                ->first();
+    
+            if ($existingPermission) {
+                // If it exists, update the rights
+                \DB::table('permissions')
+                    ->where('module_id', $permission['moduleId'])
+                    ->update([
+                        'rights' => $permission['value'],  // Update the rights
+                        'updated_at' => now(),             // Optional: update timestamp
+                    ]);
+            } else {
+                $module = Module::findOrFail($permission['moduleId']);
+                // If it doesn't exist, insert a new record
+                \DB::table('permissions')->insert([
+                    'name' => $module->name,
+                    'guard_name' => 'web',
+                    'module_id' => $permission['moduleId'],
+                    'rights' => $permission['value'],
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+        }
+    
+        return redirect()->back()->with('success', 'Permissions saved successfully');
+    }
+    
+    // Delete permission
+    public function deletePermission($id)
+    {
+        // dd($id);
+        try {
+            $parent_id = \DB::table('permissions')->where('id', $id)->first();
+
+            \DB::table('permissions')->where('id', $id)->delete();
+            return response()->json(['success' => true, 'data' => $parent_id->module_id]);
+        } catch (\Exception $e) {
+            return response()->json(['success' => false]);
+        }
+    }
+    public function permissionsedit($id)
+    {
+        // Fetch permission by ID
+        $permission = FixedPermission::where('id', $id)->first();
+
+        // Return the permission details as JSON
+        return response()->json($permission);
+    }
+
+    public function permissionsupdate(Request $request, $id)
+    {
+        // dd($request->all(), $id);
+        // Validate the input
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        // Update the permission in the database
+        FixedPermission::where('id', $id)->update([
+            'name' => $request->name,
+            'updated_at' => now(),
+        ]);
+
+        return response()->json(['success' => true, 'message' => 'Permission updated successfully']);
+    }
+
+
+}
