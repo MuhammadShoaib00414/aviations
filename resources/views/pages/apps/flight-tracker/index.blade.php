@@ -140,7 +140,7 @@
                             <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
 
                             <select name="flight_no" multiple id="flight_no" class="multiselect">
-                               
+                                <option value="">Select</option>
                             </select>
 
                         </div>
