@@ -69,9 +69,10 @@
             <div class=" col-lg-1 col-xl-1 pe-0 my-2 col-sm-6 ">
                 <div class="input-group">
                     <select autocomplete="off" class="input rounded" data-close-on-select="false" id="airport">
+                        <option value="" selected disabled>Select Airport</option>
                         @foreach ($airports as $airport)
                             <option value="{{ $airport->id }}" class="airport-option" data-icao="{{ $airport->icao_code ?? 'X' }}" data-iata="{{ $airport->iata_code ?? 'X' }}">
-                                <span>{{ $airport->icao_code ?? 'X' }}</span> | <span>{{ $airport->iata_code ?? 'X' }}</span>
+                                 <span>{{ $airport->iata_code ?? 'X' }}</span> | <span>{{ $airport->icao_code ?? 'X' }}</span>
                             </option>
                         @endforeach
                     </select>
@@ -155,8 +156,8 @@
                 }
                 var $option = $(
                     '<div class="airport-option">' +
-                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span>' +
+                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
                     '</div>'
                 );
                 return $option;
