@@ -23,7 +23,7 @@
             </div>
         </div>
         @foreach ($flights as $flight)
-        @php($times=calculate_flight_time($flights[0]->scheduled_departure_time, $flights[0]->scheduled_arrival_time, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time))
+        @php($times=calculate_flight_time($flights[0]->scheduled_departure_time, $flights[0]->scheduled_arrival_time, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
 
         <div class="row sla-info">
             <div class="col-sm-4 mt-2">

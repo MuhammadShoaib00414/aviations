@@ -156,9 +156,9 @@ class StaffWatchController extends Controller
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
                                 'className' => $service->abbr,
                                 'content' => "<div class='row fw-flight-item'>
-                                        <div class='col-12 flightStandard dep' style='padding: 0px 10px;'>
+                                        <div class='col-12 flightStandard dep' >
                                             <span>{$service->abbr}</span>
-                                            <span class='text-center'><span>{$service_type}</span><br>STA:<b> {$displayArrivalTime}</b>&nbsp;&nbsp;STD:<b>{$displayDepartureTime}</b></span>
+                                            <span class='text-center'><span>{$service_type}</span></span>
                                             <span>{$roster_flight->flight_info}</span>
                                         </div>
                                     </div>"
@@ -205,6 +205,8 @@ class StaffWatchController extends Controller
                     'airline_sla_services.dep_report_time',    
                     'airline_sla_services.arr_release_time',
                     'airline_sla_services.arr_report_time',
+                    'airline_sla_services.arrival_service',
+                    'airline_sla_services.departure_service',
                     DB::raw('COALESCE(airline_sla_services.dep_staff_req, 0) as dep_staff_req'),
                     DB::raw('COALESCE(airline_sla_services.arr_staff_req, 0) as arr_staff_req'),
                     'flights.flight_info',
@@ -257,6 +259,8 @@ class StaffWatchController extends Controller
                 'airline_sla_services.dep_report_time',
                 'airline_sla_services.arr_release_time',
                 'airline_sla_services.arr_report_time',
+                'airline_sla_services.arrival_service',
+                'airline_sla_services.departure_service',
                 DB::raw('COALESCE(airline_sla_services.dep_staff_req, 0) as dep_staff_req'),
                 DB::raw('COALESCE(airline_sla_services.arr_staff_req, 0) as arr_staff_req'),
                 'flights.flight_info',
@@ -299,8 +303,7 @@ class StaffWatchController extends Controller
         $sla_flights = $departure_flights->unionAll($arrival_flights)->get();
         if($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
-
-                $scheduled_times =$this->calculateFlightTime($sla_flight->scheduled_departure_time, $sla_flight->scheduled_arrival_time, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time , $sla_flight->arr_release_time);
+                $scheduled_times =$this->calculateFlightTime($sla_flight->scheduled_departure_time, $sla_flight->scheduled_arrival_time, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time , $sla_flight->arr_release_time, $sla_flight->departure_service , $sla_flight->arrival_service);
                 $departureTime      = $scheduled_times['startTime'];
                 $arrivalTime        = $scheduled_times['endTime'];
                 $arrival_count      = $sla_flight->arr_staff_req ?? 0;
@@ -324,10 +327,11 @@ class StaffWatchController extends Controller
                         'end_date'      => [(string)$arrivalTime->year, $arrivalTime->month - 1, (string)$arrivalTime->day, (string)$arrivalTime->hour, $arrivalTime->minute, 0],
                         "group"         => "<a data-pos='2' data-sla='{$sla_flight->abbr}' target='_blank' class='color-red'>{$sla_flight->abbr}</a>",
                         'className'     => $sla_flight->abbr,
-                        'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip' style='padding: 0px 10px;'>
+                        'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip' >
                                                 <div class='col-sm-12 flightStandard dep'>
                                                     <span>{$sla_flight->abbr}</span>
-                                                    <span class='text-center'><span>{$service_type}</span><br>STA:<b> {$displayArrivalTime}</b>&nbsp;&nbsp;STD:<b>{$displayDepartureTime}</b></span>
+                                                    <span class='text-center'><span>{$service_type}</span></span>
+                                                    
                                                     <span >{$sla_flight->flight_info}</span>
                                                 </div>
                                             </div>"
@@ -471,30 +475,38 @@ class StaffWatchController extends Controller
         return view('partials.modals.add_staff_employe_data', compact('flights', 'employee_id'));
     }
 
-    protected function calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type , $dep_release_time, $dep_report_time,$arr_report_time , $arr_release_time)
+    protected function calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type , $dep_release_time, $dep_report_time,$arr_report_time , $arr_release_time, $departure_service ,$arrival_service)
     {
+        if ($departure_service ==1) {
+            $time= $scheduled_departure_time;
+        }
+        if ($arrival_service ==1) {
+            $time= $scheduled_arrival_time;
+        }
+        
+
         if($dep_report_type == 'Before Departure'){
-            $scheduled_departure_time = Carbon::parse($scheduled_departure_time)->subMinutes($dep_report_time);
+            $scheduled_departure_time = Carbon::parse($time)->subMinutes($dep_report_time);
         }elseif($dep_report_type == 'After Departure'){
-            $scheduled_departure_time = Carbon::parse($scheduled_departure_time)->addMinutes($dep_report_time);
+            $scheduled_departure_time = Carbon::parse($time)->addMinutes($dep_report_time);
         }
 
         if ($dep_release_type == 'Before Departure') {
-            $scheduled_arrival_time   = Carbon::parse($scheduled_arrival_time)->subMinutes($dep_release_time);
+            $scheduled_arrival_time   = Carbon::parse($time)->subMinutes($dep_release_time);
         } elseif ($dep_release_type == 'After Departure') {
-            $scheduled_arrival_time   = Carbon::parse($scheduled_arrival_time)->addMinutes($dep_release_time);
+            $scheduled_arrival_time   = Carbon::parse($time)->addMinutes($dep_release_time);
         }
 
         if ($arr_report_type == 'Before Arrival') {
-            $scheduled_departure_time = Carbon::parse($scheduled_departure_time)->subMinutes($arr_report_time);
+            $scheduled_departure_time = Carbon::parse($time)->subMinutes($arr_report_time);
         } elseif ($arr_report_type == 'After Arrival') {
-            $scheduled_departure_time = Carbon::parse($scheduled_departure_time)->addMinutes($arr_report_time);
+            $scheduled_departure_time = Carbon::parse($time)->addMinutes($arr_report_time);
         }
 
         if ($arr_release_type == 'Before Arrival') {
-            $scheduled_arrival_time   = Carbon::parse($scheduled_arrival_time)->subMinutes($arr_release_time);
+            $scheduled_arrival_time   = Carbon::parse($time)->subMinutes($arr_release_time);
         } elseif ($arr_release_type == 'After Arrival') {
-            $scheduled_arrival_time   = Carbon::parse($scheduled_arrival_time)->addMinutes($arr_release_time);
+            $scheduled_arrival_time   = Carbon::parse($time)->addMinutes($arr_release_time);
         }
         return ['startTime'=> $scheduled_departure_time, 'endTime'=> $scheduled_arrival_time];
     }

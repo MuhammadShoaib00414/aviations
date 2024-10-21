@@ -16,7 +16,7 @@
     </div>
 </div>
 @foreach ($flights as $key =>$row)
-    @php($times=calculate_flight_time($flights[0]->scheduled_departure_time, $flights[0]->scheduled_arrival_time, $row->arr_report_type, $row->arr_release_type, $row->dep_report_type, $row->dep_release_type, $row->dep_release_time, $row->dep_report_time, $row->arr_report_time, $row->arr_release_time))
+    @php($times=calculate_flight_time($flights[0]->scheduled_departure_time, $flights[0]->scheduled_arrival_time, $row->arr_report_type, $row->arr_release_type, $row->dep_report_type, $row->dep_release_type, $row->dep_release_time, $row->dep_report_time, $row->arr_report_time, $row->arr_release_time, $row->departure_service, $row->arrival_service))
 
     @php($total_staff_reqs = $row->arr_staff_req??0 + $row->dep_staff_req??0)  
     @for($i = 1; $i <= $total_staff_reqs; $i++) 
