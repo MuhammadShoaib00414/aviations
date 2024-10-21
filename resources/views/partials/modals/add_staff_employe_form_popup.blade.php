@@ -2,26 +2,18 @@
     <label>Employee:<b>{{ $employee_name??'' }}</b></label>
     <label class="float-end">Airport:<b>{{ $airport_name??'' }}</b></label>
     <form>
-    <div class="row">   
-        <div class="row">
-            @php($lastFlightInfo = null)
-            @foreach ($flights as $row)
-                @if($row->flight_info !== $lastFlightInfo)
-                    <hr class="m-3"><h1>{{ $row->flight_info }}</h1> 
-                    @php($lastFlightInfo = $row->flight_info)
-                @endif
-                @php($total_staff_reqs = $row->arr_staff_req??0 + $row->dep_staff_req??0)
-                @for($i = 1; $i <= $total_staff_reqs; $i++) 
-                    <div class="col-sm-3 d-flex justify-content-center align-items-center text-center ">
-                        <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $row->abbr }}</div>            
-                        <input type="checkbox" name="service_id[]" style="margin-top:5px; margin-left:9px; transform: scale(1.7);" data-employee_id="{{ $employee_id }}" data-scheduled_departure_time="{{$row->scheduled_departure_time}}" data-scheduled_arrival_time="{{$row->scheduled_arrival_time}}" data-flight_id="{{ $row->flight_id }}" data-airline_id="{{ $row->airline_id }}" data-service_id="{{ $row->service_id }}" data-dep_release_time="{{ $row->dep_release_time}}" data-dep_report_time="{{ $row->dep_report_time}}" data-departure_service="{{$row->departure_service??0}}" data-arrival_service="{{ $row->arrival_service??0 }}"  data-arr_report_time="{{ $row->arr_report_time }}" data-arr_release_time="{{ $row->arr_release_time }}" data-arr_report_type="{{ $row->arr_report_type }}" data-arr_release_type="{{ $row->arr_release_type }}" data-dep_report_type="{{ $row->dep_report_type }}" data-dep_release_type="{{ $row->dep_release_type }}">
-                    </div>
-                @endfor
+        <input type="hidden" class="employee_id" value="{{$employee_id}}">
+        <input type="hidden" class="employee_id" value="{{$employee_id}}">
+        <select class="form-select fs-8 h-25px input rounded flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+            <option value="" selected disabled>Select Flight</option>
+            @foreach ($flights as $flight)
+                <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }}</option>
             @endforeach
+        </select>
+        <div class="row flightData">
         </div>
-    </div>
-    <hr>
-    <button id="saveReportButton" type="submit" class="float-end submitButton manualCreatedMainSubmitBtn">Submit</button>
+        <hr>
+        <button id="saveReportButton" type="submit" class="float-end submitButton manualCreatedMainSubmitBtn">Submit</button>
     </form>
 </div>
 
@@ -31,7 +23,12 @@
         $(document).ready(function () {
             $('#saveReportButton').on('click', function (event) {
                 event.preventDefault();
-                var services = $('input[name="service_id[]"]:checked').map(function() {
+                var services = $('input[name="service_id[]"]').map(function() {
+                    if ($(this).is(':checked')) {
+                        var ischecked= 1;
+                    } else {
+                        var ischecked= 0;
+                    }
                     return {
                         service_id               : $(this).data('service_id'),
                         departure_service        : $(this).data('departure_service'),
@@ -49,8 +46,30 @@
                         dep_report_type          : $(this).data('dep_report_type'),
                         dep_release_type         : $(this).data('dep_release_type'),
                         employee_id              : $(this).data('employee_id'),
+                        ischecked                : ischecked,
                     };
                 }).get();
+
+
+                var serviceTimes = [];
+                var totalElements = $('input[name="start_time_sla[]"]').length;
+                for (var i = 0; i < totalElements; i++) {
+                    var startTimeSla   = $('input[name="start_time_sla[]"]').eq(i).val();
+                    var startTimeAct   = $('input[name="start_time_act[]"]').eq(i).val();
+                    var startTimePln   = $('input[name="start_time_pln[]"]').eq(i).val();
+                    var releaseTimeSla = $('input[name="release_time_sla[]"]').eq(i).val();
+                    var releaseTimePln = $('input[name="release_time_pln[]"]').eq(i).val();
+                    var releaseTimeAct = $('input[name="release_time_act[]"]').eq(i).val();
+
+                    serviceTimes.push({
+                        startTimeSla   : startTimeSla,
+                        startTimeAct   : startTimeAct,
+                        startTimePln   : startTimePln,
+                        releaseTimeSla : releaseTimeSla,
+                        releaseTimePln : releaseTimePln,
+                        releaseTimeAct : releaseTimeAct,
+                    });
+                }
 
                 $('#loader').show()
                     $.ajax({
@@ -61,6 +80,7 @@
                             airport_id                      : $('#airport').find(":selected").val(),
                             date                            : $('.dateFilter').val(),
                             services                        : services,
+                            serviceTimes                    : serviceTimes,
                         },
                         success: function (response) {
                             
@@ -91,5 +111,51 @@
                         }
                     });
             });
+
+
+            $('.flight').on('change', function () {
+                let flight_id      = $(this).val()
+                let date          = $('.dateFilter').val()
+                let airport_id    = $('#airport').find(":selected").val()
+                $.ajax({
+                    url: "{{url('api/staff-watch/add-new-employe-data')}}",
+                    method: 'GET',
+                    data: {
+                        'employee_id'    : $('.employee_id').val(),
+                        'date'           : date,
+                        'airport_id'     : airport_id,
+                        'flight_id'   : flight_id
+                    },
+                    success: function(data) {
+                        $(".flightData").html(data);
+                        $('.dmyDatepicker').datetimepicker({
+                            format:'d-M-Y',
+                            timepicker:false
+                        });
+                        initDateTimePicker();
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            });
+
+            function initDateTimePicker() {
+                    $(".datetimepicker-input").datetimepicker({
+                        format:'Y-m-d H:i',
+                        step: 5,
+                        closeOnDateSelect: true,
+                        onChangeDateTime: function(ct, $i) {
+                            var formattedDate = moment(ct).format("DD H:mm");
+                            if (formattedDate !== "Invalid date") {
+                                $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                            }
+                            $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                            $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                            $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                        }
+                    });
+                }
         });
     </script>

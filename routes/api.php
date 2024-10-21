@@ -25,6 +25,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::get('/flight-watch/airline-filter-changer', [FlightWatchController::class, 'airlineFilterChange'])->name('flight-watch.airlineFilterChange');
 
 Route::get('/staff-watch/add-new-employe-form-popup', [StaffWatchController::class, 'addNewEmployeFormPopup'])->name('addNewEmployeFormPopup');
+Route::get('/staff-watch/add-new-employe-data', [StaffWatchController::class, 'addNewEmployeData'])->name('addNewEmployeData');
 Route::get('/staff-watch/add-new-form-popup', [StaffWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
 Route::get('/staff-watch/ajax-get-range', [StaffWatchController::class, 'getTimelineData']);
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);

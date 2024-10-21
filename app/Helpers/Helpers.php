@@ -38,6 +38,20 @@ use App\Models\Admin\MessagesLog;
 use Illuminate\Support\Facades\Artisan;
 use App\Models\Admin\CrawlerHistory;
 use Illuminate\Support\Facades\Cache;
+use App\Traits\FlightCalculations;
+
+if (!function_exists('calculate_flight_time')) {
+    function calculate_flight_time($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time) {
+        // Create a new instance of a class that uses the trait
+        $classWithTrait = new class {
+            use FlightCalculations;
+            public function getFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time) {
+                return $this->calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time);
+            }
+        };
+        return $classWithTrait->getFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time);
+    }
+}
 
 if (!function_exists('theme')) {
     function theme()
