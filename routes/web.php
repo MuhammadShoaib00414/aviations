@@ -663,12 +663,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
         Route::view('/flight-tracker-html', 'pages.apps.flight-tracker.index_html');
         Route::view('/flight-tracker-history', 'pages.apps.flight-tracker.flighttracker');
-        Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('flight-tracker.index');
-        Route::get('flight-tracker-data', [FlightTrackerController::class, 'flightTrackerData'])->name('flight-tracker.flightTrackerData');
-        Route::get('ft-flight-messages', [FlightTrackerController::class, 'flightMessages'])->name('flight-tracker.flightMessages');
 
-        Route::get('flight-tracker-history/{id?}', [FlightTrackerController::class, 'flightTrackerHistory'])->name('flight-tracker.flightTrackerHistory');
-        Route::get('fth-flights', [FlightTrackerController::class, 'flightTrackerHistoryFlights'])->name('flight-tracker.flightTrackerHistoryFlights');
+        Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('flight-tracker.index');
+        
+        Route::get('flight-tracker-data',[FlightTrackerController::class,'flightTrackerData'])->name('flight-tracker.flightTrackerData');
+        Route::get('ft-flight-messages',[FlightTrackerController::class,'flightMessages'])->name('flight-tracker.flightMessages');
+        Route::get('ft-airline-flight-numbers',[FlightTrackerController::class,'flightNumbersByAirline'])->name('flight-tracker.flightNumbersByAirline');
+
+        Route::get('flight-tracker-history/{id?}',[FlightTrackerController::class,'flightTrackerHistory'])->name('flight-tracker.flightTrackerHistory');
+        Route::get('fth-flights',[FlightTrackerController::class,'flightTrackerHistoryFlights'])->name('flight-tracker.flightTrackerHistoryFlights');
+        Route::get('fth-flight-messages',[FlightTrackerController::class,'flightTrackerHistoryFlightMessages'])->name('flight-tracker.flightTrackerHistoryFlightMessages');
+
         //Flight Tracker End
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');

@@ -419,7 +419,7 @@
                                     <th class="align-middle px-5">Station</th>
                                     <th class="align-middle px-5">Position</th>
                                     <th class="align-middle px-5">Reason</th>
-                                    <th class="align-middle px-5">Leave Type</th>
+                                    <th class="align-middle px-5 text-nowrap">Leave Type</th>
                                     {{-- <th class="align-middle px-5">Remark</th> --}}
                                     <th class="align-middle px-5">Notes</th>
                                     <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
@@ -460,7 +460,7 @@
                                     <th class="align-middle px-5">Station</th>
                                     <th class="align-middle px-5">Position</th>
                                     <th class="align-middle px-5">Reason</th>
-                                    <th class="align-middle px-5">Leave Type</th>
+                                    <th class="align-middle px-5 text-nowrap">Leave Type</th>
                                     <th class="align-middle px-5">Notes</th>
                                     <th class="align-middle px-5">Remarks</th>
                                     <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>

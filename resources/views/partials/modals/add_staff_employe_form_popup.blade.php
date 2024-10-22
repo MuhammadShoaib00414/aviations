@@ -1,10 +1,10 @@
-<div class="tab-pane" style="width: 100%">    
-    <label>Employee:<b>{{ $employee_name??'' }}</b></label>
-    <label class="float-end">Airport:<b>{{ $airport_name??'' }}</b></label>
+<div class="tab-pane" style="width: 100%">
+    <label>Employee:<b> {{ $employee_name??'' }}</b></label>
+    <label class="float-end">Airport:<b> {{ $airport_name??'' }}</b></label>
     <form>
         <input type="hidden" class="employee_id" value="{{$employee_id}}">
         <input type="hidden" class="employee_id" value="{{$employee_id}}">
-        <select class="form-select fs-8 h-25px input rounded flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               
+        <select class="form-select fs-8 h-25px input rounded flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">
             <option value="" selected disabled>Select Flight</option>
             @foreach ($flights as $flight)
                 <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }}</option>
@@ -83,7 +83,7 @@
                             serviceTimes                    : serviceTimes,
                         },
                         success: function (response) {
-                            
+
                             // Handle success
                             $('#loader').hide();
 

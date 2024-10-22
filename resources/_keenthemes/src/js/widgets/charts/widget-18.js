@@ -1,5 +1,3 @@
-"use strict";
-
 // Class definition
 var KTChartsWidget18 = function () {
     var chart = {
@@ -127,7 +125,7 @@ var KTChartsWidget18 = function () {
                     }
                 }
             },
-            colors: [KTUtil.getCssVariableValue('--bs-primary'), KTUtil.getCssVariableValue('--bs-primary-light')],
+            colors: [KTUtil.getCssVariableValue('--bs-green'), KTUtil.getCssVariableValue('--bs-success-light')],
             grid: {
                 borderColor: borderColor,
                 strokeDashArray: 4,
@@ -303,7 +301,7 @@ var KTChartsWidget18_1 = function () {
                     }
                 }
             },
-            colors: [KTUtil.getCssVariableValue('--bs-primary'), KTUtil.getCssVariableValue('--bs-primary-light')],
+            colors: [KTUtil.getCssVariableValue('--bs-green'), KTUtil.getCssVariableValue('--bs-success-light')],
             grid: {
                 borderColor: borderColor,
                 strokeDashArray: 4,

@@ -56,10 +56,21 @@
                         @endphp
                         <tr>
                             <td style="padding: 3px 8px!important;">{{ $loop->iteration }}</td>
-                            <td style="padding: 3px 8px!important;" class="w-100 ps-0">
+                            <td style="padding:8px!important;" class="w-100 ps-0">
                                 <div class="row">
                                     <div class="col-2">
-                                        <div class="BlueBg text-light mb-1 rounded w-55px">
+                                        @if (isset($employee) && $employee->user && $employee->user->avatar)
+                                        <div class="staff-img d-flex align-items-start">
+                                            <img src="{{ $employee?->user?->avatar }}" height="55px"
+                                            class="align-self-start rounded">
+                                        </div>
+                                        @else
+                                        <div class="staff-img d-flex align-items-start">
+                                            <img src="/storage/uploads/avatar/avatar.png" height="55px"
+                                            class="align-self-start rounded">
+                                        </div>
+                                        @endif
+                                        <div class="BlueBg text-light mt-2 rounded w-55px">
                                             @php
                                                 $roster = $employeeRosters->first()->roster;
                                                 $airport_name = \App\Models\Admin\Airport::find($roster->airport_id);
@@ -67,53 +78,52 @@
 
                                             {{ $airport_name->iata_code ?? 'N/A' }}
                                         </div>
-                                        @if (isset($employee) && $employee->user && $employee->user->avatar)
-                                            <div class="staff-img d-flex align-items-start">
-                                                <img src="{{ $employee?->user?->avatar }}" height="55px"
-                                                    class="align-self-start rounded">
-                                            </div>
-                                        @else
-                                            <div class="staff-img d-flex align-items-start">
-                                                <img src="/storage/uploads/avatar/avatar.png" height="55px"
-                                                    class="align-self-start rounded">
-                                            </div>
-                                        @endif
+                                        <p class="mb-0 py-2 text-start"> @php
+                                            $positions = null;
+                                            if (!is_null($employee)) {
+                                                $positions = DB::table('positions')
+                                                    ->where('id', $employee->designation_id)
+                                                    ->first();
+                                            }
+                                        @endphp
+                                            {{ $positions->name ?? 'N/A' }}
+                                        </p>
                                     </div>
 
                                     <div class="col-10">
                                         <div class="row">
-                                            <div class="col-4 ps-2">
-                                                <div class="w-125px fs-5 text-start text-wrap">
-                                                    <p class="mb-0">{{ $employee?->first_name }} - {{ $employee?->last_name }}</p>
+                                            <div class="col-lg-5 col-sm-6 ps-2">
+                                                <div class="fs-8 text-start text-wrap">
+                                                    <p class="mb-0">{{ $employee?->first_name }} {{ $employee?->last_name }}</p>
                                                     Max Weekly:
-                                                    <div class="text-warning fw-bold">{{ $employee?->max_hours / 4 }}:00</div>
+                                                    <div class="text-warning fw-bold">{{ $employee?->max_hours / 4 }} Hrs</div>
                                                     Shifts:
                                                     <span class="text-warning fw-bold">3</span>
                                                 </div>
                                             </div>
-                                            <div class="col-8">
+                                            <div class="col-lg-7 col-sm-6">
                                                 <div class="d-flex flex-column align-items-center w-100">
                                                     <div class="d-flex">
-                                                        <div class="w-125px h-40px fs-5">
+                                                        <div class="w-125px h-40px fs-8">
                                                             Max Monthly:
                                                             <div class="text-warning fw-bold">{{ $employee?->max_hours }}:00
                                                             </div>
                                                         </div>
-                                                        <div class="w-75px h-40px fs-5">
+                                                        <div class="w-75px h-40px fs-8">
                                                             Actual:
                                                             <div class="text-warning fw-bold">00:00</div>
                                                         </div>
                                                     </div>
-                                                    <div class="d-flex align-items-center flex-column mt-3 w-200px">
+                                                    <div class="d-flex align-items-center flex-column mt-3 w-175px">
                                                         @php
                                                             $progressPercentage = min(10, ($employee?->max_hours / 100) * 4);
                                                         @endphp
                                                         <div
-                                                            class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-200px mt-auto mb-2">
+                                                            class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-175px mt-auto mb-2 fs-8">
                                                             <span>Monthly Progress</span>
                                                             <span>{{ $progressPercentage }}%</span>
                                                         </div>
-                                                        <div class="h-8px mx-3 w-200px bg-dark bg-opacity-50 rounded">
+                                                        <div class="h-8px mx-3 w-175px bg-dark bg-opacity-50 rounded">
                                                             <div class="bg-warning rounded h-8px" role="progressbar"
                                                                 style="width: {{ $progressPercentage }}%;"
                                                                 aria-valuenow="{{ $progressPercentage }}" aria-valuemin="0"
@@ -341,10 +351,10 @@
                                                     <td style="padding: 3px 8px!important;" class="text-nowrap">
                                                     {{ \Carbon\Carbon::parse($roster->time_in)->format('j-M-y H:i') }}
 
-                                                   
+
                                                 </td>
                                                     <td style="padding: 3px 8px!important;" class="text-nowrap">
-                                                  
+
                                                     {{ \Carbon\Carbon::parse($roster->time_out)->format('j-M-y H:i') }}
 
                                                 </td>
