@@ -156,7 +156,7 @@ class StaffWatchController extends Controller
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
                                 'className' => $service->abbr,
                                 'content' => "<div class='row fw-flight-item'>
-                                        <div class='col-12 flightStandard dep' style='padding: 0px 3px;'>
+                                        <div class='col-12 flightStandard dep'>
                                             <span>{$service->abbr}</span>
                                             <span class='text-center'><span>{$service_type}</span><br>STA:<b> {$displayArrivalTime}</b>&nbsp;&nbsp;STD:<b>{$displayDepartureTime}</b></span>
                                             <span>{$roster_flight->flight_info}</span>
