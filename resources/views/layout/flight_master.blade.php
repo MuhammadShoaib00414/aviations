@@ -78,6 +78,7 @@
         @endif
     @endforeach
     @stack('scripts')
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
     <script>
         document.addEventListener('livewire:load', () => {
             Livewire.on('success', (message) => {
@@ -101,6 +102,17 @@
                     customClass: {
                         confirmButton: 'btn btn-primary'
                     }
+                });
+            });
+            $(".modal .modal-content").draggable({
+                handle: ".modal-header"
+            });
+
+            // Reset modal position when it is opened
+            $('.modal').on('show.bs.modal', function () {
+                $(this).find('.modal-content').css({
+                    top: '',
+                    left: ''
                 });
             });
         });
