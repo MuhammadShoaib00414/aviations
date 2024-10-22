@@ -13,7 +13,7 @@
     </div>
     <div class="add-button  col-11  col-lg-3  text-md-start my-4">
         <a class="rounded border-0 py-3 px-5 px-lg-4 fw-medium my-3 text-dark bg-gray-200"
-            href="{{ url('Roles-Permissions') }}" target="_blank">
+            href="{{ url('roles-permissions') }}" target="_blank">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add New Role
         </a>
