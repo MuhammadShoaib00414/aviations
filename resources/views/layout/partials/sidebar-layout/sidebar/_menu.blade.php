@@ -193,7 +193,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Modules')}}" target="_blank" >
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('modules')}}" target="_blank" >
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
@@ -233,7 +233,7 @@
                         </a>
                     </div>
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Roles')}}"  target="_blank">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('roles')}}"  target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>

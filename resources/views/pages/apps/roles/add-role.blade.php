@@ -12,7 +12,7 @@
         }
     </style>
     @section('title')
-        Roles & Permissions
+    Roles & Permissions
     @endsection
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -30,7 +30,10 @@
     <div class="row">
         <div class="col-1">Name:</div>
         <div class="col-3"><input class="input rounded"></div>
+
+        <button class="submitButton" id="actionBtn">Add Role</button>
     </div>
+
     <hr>
     <h2 class="mt-3">
         Permissions
@@ -128,6 +131,105 @@
                 </tr>
             </thead>
             <tbody>
+                @foreach($rolesPermissions as $module)
+                    <tr>
+                        <!-- Module Name -->
+                        <td rowspan="{{ $module->children->count() > 0 ? $module->children->count() : 1 }}"
+                            style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:gray">
+                            <div class="d-flex justify-content-start ps-4 align-items-center">
+                                <div class="w-65px">{{ $module->name }}</div><br>
+                                <!-- <input type="checkbox" class="h-15px w-15px pe-2"> -->
+                                <!-- <div class="ps-2">Select All</div> -->
+                            </div>
+                        </td>
+
+                        <!-- Sub-modules (first entry) -->
+                        @if($module->children->isNotEmpty())
+                            <td rowspan="{{ $module->children->count() }}"
+                                style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray">
+                                <div class="d-flex">
+                                    <label class="bg-transparent w-115px">{{ $module->children->first()->name }}</label>
+                                     <input type="checkbox" class="h-15px w-15px pe-2">
+                                                                        <label class="bg-transparent ps-2">Select All</label>
+                                </div>
+                            </td>
+                        @else
+                            <td>No Sub-modules</td>
+                        @endif
+
+                        <!-- Sub-links -->
+                        <td>
+                            <div class="d-flex ps-3">
+                                <!-- <td>    </td> -->
+
+                            </div>
+                        </td>
+
+                        <!-- Permissions for the module -->
+                        <td>
+                            <div class="d-flex ps-3 justify-content-end">
+                                @if($module->permissions->isNotEmpty())
+                                    @foreach($module->permissions as $permission)
+                                        <div class="w-100px d-flex">
+                                            <!-- <input type="checkbox" class="h-15px w-15px"> -->
+                                            <!-- <label class="bg-transparent ps-2">{{ $permission->name }}</label> -->
+                                        </div>
+                                    @endforeach
+                                @else
+                                    <!-- <div class="w-100px d-flex">No Permissions</div> -->
+                                @endif
+                            </div>
+                        </td>
+                    </tr>
+
+                    <!-- Remaining Sub-modules -->
+                    @foreach($module->children->slice(1) as $subModule)
+                        <tr>
+                            <td>
+                                <div class="d-flex">
+                                    <input type="checkbox" class="h-15px w-15px pe-2">
+                                    <label class="bg-transparent w-115px">{{ $subModule->name }}</label>
+
+                                    <!-- <label class="bg-transparent ps-2">Select All</label> -->
+                                </div>
+                            </td>
+
+                            <!-- Sub-links -->
+                            <td>
+                                <div class="d-flex ps-3">
+                                    @if($subModule->permissions->isNotEmpty())
+                                        @foreach($subModule->permissions as $permission)
+                                            <div class="w-100px d-flex">
+                                                <input type="checkbox" class="h-15px w-15px">
+                                                <label class="bg-transparent ps-2">{{ $permission->name }}</label>
+                                            </div>
+                                        @endforeach
+                                    @else
+                                        <!-- <div class="w-100px d-flex">No Permissions</div> -->
+                                    @endif
+                                </div>
+                            </td>
+
+                            <!-- Permissions for each sub-module -->
+                            <!-- <td>
+                                                        <div class="d-flex ">
+                                                            @if($subModule->permissions->isNotEmpty())
+                                                                @foreach($subModule->permissions as $permission)
+                                                                    <div class="w-100px d-flex">
+                                                                        <input type="checkbox" class="h-15px w-15px">
+                                                                        <label class="bg-transparent ps-2">{{ $permission->rights }}</label>
+                                                                    </div>
+                                                                @endforeach
+                                                            @else
+                                                                <div class="w-100px d-flex">No Permissions</div>
+                                                            @endif
+                                                        </div>
+                                                    </td> -->
+                        </tr>
+                    @endforeach
+                @endforeach
+            </tbody>
+            <tbody style="display:none">
                 <tr>
                     <td rowspan="59"
                         style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:gray">
@@ -4125,7 +4227,8 @@
                     </td>
                 </tr>
                 <tr>
-                    <td rowspan="20" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray">
+                    <td rowspan="20"
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">Flight Tracker</div>
                             <input type="checkbox" class="h-15px w-15px pe-2">
@@ -4165,7 +4268,7 @@
                     <td>
                         <div class="d-flex ps-3 justify-content-end">
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
@@ -4194,7 +4297,7 @@
                             <div class="w-100px d-flex">
                             </div>
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
@@ -4615,7 +4718,8 @@
 
 
                 <tr>
-                    <td rowspan="4" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#ededed ">
+                    <td rowspan="4"
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#ededed ">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">Flight Schedule</div>
                             <input type="checkbox" class="h-15px w-15px pe-2">
@@ -4638,7 +4742,7 @@
                                     View </label>
                             </div>
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
@@ -4689,7 +4793,7 @@
                             <div class="w-100px d-flex">
                             </div>
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
@@ -4712,14 +4816,15 @@
                             <div class="w-100px d-flex">
                             </div>
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
                     </td>
                 </tr>
                 <tr>
-                    <td rowspan="13" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                    <td rowspan="13"
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">Flight Watch</div>
                             <input type="checkbox" class="h-15px w-15px pe-2">
@@ -4749,7 +4854,7 @@
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     Edit </label>
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
@@ -4845,7 +4950,7 @@
                             <div class="w-100px d-flex">
                             </div>
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
@@ -4892,7 +4997,7 @@
 
                             </div>
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                             <div class="w-100px d-flex">
@@ -4915,7 +5020,7 @@
                             <div class="w-100px d-flex">
                             </div>
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
@@ -4925,7 +5030,7 @@
                     <td>
                         <div class="d-flex ps-11">
                             <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
-                               Flight Details
+                                Flight Details
                             </label>
                         </div>
                     </td>
@@ -4968,7 +5073,7 @@
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     View </label>
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
@@ -4997,7 +5102,7 @@
                             <div class="w-100px d-flex">
                             </div>
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
@@ -5007,7 +5112,7 @@
                     <td>
                         <div class="d-flex ps-11">
                             <label class="bg-transparent ps-2 fs-9 align-middle mb-0">
-                             Departure
+                                Departure
                             </label>
                         </div>
                     </td>
@@ -5053,19 +5158,20 @@
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     View </label>
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     Edit </label>
                             </div>
                             <div class="w-100px d-flex">
-                          </div>
+                            </div>
                         </div>
                     </td>
                 </tr>
                 <tr>
-                    <td rowspan="2" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                    <td rowspan="2"
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">Turnaround Watch</div>
                             <input type="checkbox" class="h-15px w-15px pe-2">
@@ -5081,14 +5187,14 @@
                     <td>
                         <div class="d-flex ps-3 justify-content-end">
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     View </label>
                             </div>
                             <div class="w-100px d-flex">
-                             </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
@@ -5118,7 +5224,8 @@
                     </td>
                 </tr>
                 <tr>
-                    <td style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c !important">
+                    <td
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c !important">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">Monthly Statics</div>
                         </div>
@@ -5143,7 +5250,8 @@
                     </td>
                 </tr>
                 <tr>
-                    <td style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#ededed !important">
+                    <td
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#ededed !important">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">OPS Report</div>
                         </div>
@@ -5168,7 +5276,8 @@
                     </td>
                 </tr>
                 <tr>
-                    <td rowspan="4" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c !important">
+                    <td rowspan="4"
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c !important">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">Pax Report</div>
                             <input type="checkbox" class="h-15px w-15px pe-2">
@@ -5272,7 +5381,8 @@
                     </td>
                 </tr>
                 <tr>
-                    <td style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                    <td
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">PAX Detailed Report</div>
                         </div>
@@ -5297,7 +5407,8 @@
                     </td>
                 </tr>
                 <tr>
-                    <td style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                    <td
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">PTS Report</div>
                         </div>
@@ -5322,7 +5433,8 @@
                     </td>
                 </tr>
                 <tr>
-                    <td rowspan="2" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                    <td rowspan="2"
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">Pax Transfer Report</div>
                             <input type="checkbox" class="h-15px w-15px pe-2">
@@ -5338,14 +5450,14 @@
                     <td>
                         <div class="d-flex ps-3 justify-content-end">
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     View </label>
                             </div>
                             <div class="w-100px d-flex">
-                             </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
@@ -5361,21 +5473,22 @@
                     <td>
                         <div class="d-flex ps-3 justify-content-end">
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     View </label>
                             </div>
                             <div class="w-100px d-flex">
-                             </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
                     </td>
                 </tr>
                 <tr>
-                    <td rowspan="4" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c !important">
+                    <td rowspan="4"
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c !important">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">OTP</div>
                             <input type="checkbox" class="h-15px w-15px pe-2">
@@ -5410,7 +5523,7 @@
                         <div class="d-flex ps-3">
                             <input type="checkbox" class="h-15px w-15px">
                             <label class="bg-transparent ps-2 fw-bold">
-                               Network</label>
+                                Network</label>
                         </div>
                     </td>
                     <td>
@@ -5418,7 +5531,7 @@
                             <div class="w-100px d-flex">
                             </div>
                             <div class="w-100px d-flex">
-                          </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                             <div class="w-100px d-flex">
@@ -5475,7 +5588,8 @@
                     </td>
                 </tr>
                 <tr>
-                    <td rowspan="2" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
+                    <td rowspan="2"
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray !important">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">SCM Report</div>
                             <input type="checkbox" class="h-15px w-15px pe-2">
@@ -5495,7 +5609,7 @@
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     Create </label>
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
@@ -5505,7 +5619,7 @@
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     Edit </label>
-                             </div>
+                            </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
@@ -5538,7 +5652,8 @@
                     </td>
                 </tr>
                 <tr>
-                    <td rowspan="4" style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c ">
+                    <td rowspan="4"
+                        style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:#6e6c6c ">
                         <div class="d-flex justify-content-start align-items-center">
                             <div class="w-115px">ULD Reports</div>
                             <input type="checkbox" class="h-15px w-15px pe-2">
@@ -5561,7 +5676,7 @@
                                     View </label>
                             </div>
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
@@ -5577,12 +5692,12 @@
                     <td>
                         <div class="d-flex ps-3 justify-content-end">
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                                 <input type="checkbox" class="h-15px w-15px">
                                 <label class="bg-transparent ps-2">
                                     View
-                                     </label>
+                                </label>
                             </div>
                             <div class="w-100px d-flex">
 
@@ -5609,7 +5724,7 @@
                                     View </label>
                             </div>
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
@@ -5632,7 +5747,7 @@
                                     View </label>
                             </div>
                             <div class="w-100px d-flex">
-                           </div>
+                            </div>
                             <div class="w-100px d-flex">
                             </div>
                         </div>
@@ -5642,3 +5757,8 @@
         </table>
     </div>
 </x-default-layout>
+<style>
+    .m_title {
+        text-transform: capitalize;
+    }
+</style>
