@@ -49,7 +49,12 @@
             .modal-dialog {
                 min-width: 700px;
             }
-
+            .w-110px {
+    width: 110px;
+}
+            .w-130px {
+    width: 130px;
+}
             .modal-dialog-centered {
             display: flex;
             justify-content: center;
