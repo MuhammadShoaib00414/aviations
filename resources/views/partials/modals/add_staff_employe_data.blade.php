@@ -9,10 +9,10 @@
     <div class="col-sm-2 mt-2">
     </div>
     <div class="col-sm-5 mt-2">
-        <p class="staffTime h-6px w-90px text-end fw-bold">Start Time</p>
+        <p class="staffTime h-6px w-110px text-end fw-bold">Start Time</p>
     </div>
     <div class="col-sm-5 mt-2">
-        <p class="staffTime h-6px w-100px text-end fw-bold ps-3">Release Time</p>
+        <p class="staffTime h-6px w-130px text-end fw-bold ps-3">Release Time</p>
     </div>
 </div>
 @foreach ($flights as $key =>$row)
