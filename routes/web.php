@@ -274,6 +274,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Office Duty Report
         Route::get('/get-office-duty-data', [StaffReportController::class, 'getOfficeDutyReport']);
 
+        // Get Flight by Airline
+        Route::get('get-flights-by-airline', [StaffReportController::class, 'getFlightsByAirline']);
+
+
 
 
 

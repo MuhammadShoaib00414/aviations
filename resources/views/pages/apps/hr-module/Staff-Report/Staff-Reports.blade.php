@@ -129,11 +129,9 @@
                                     <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                                    <select class="input  rounded h-25px ms-2  ">
-                                        <option value="airline1">Flight Number 1</option>
-                                        <option value="airline2">Flight Number 2</option>
-                                        <option value="airline3">Flight Number 3</option>
+                                    <input class="form-check-input w-17px h-15px mt-1-3" id="flightcheckbox" type="checkbox">
+                                    <select class="input rounded h-25px ms-2 multiselect flight_multiselect" id="flight_id" name="flight_id[]" multiple>
+
                                     </select>
                                 </div>
                             </div>
@@ -319,7 +317,7 @@
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Staff Number</th>
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">First Name</th>
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Last Name</th>
-                                    <th class="px-5 align-middle" rowspan="2">Postion</th>
+                                    <th class="px-5 align-middle" rowspan="2">Department</th>
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Base</th>
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Service</th>
                                     <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Start Date Time</th>
@@ -665,7 +663,7 @@
                                     <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Staff No</th>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">First Name</th>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Last Name</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Postion</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Department</th>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="3">Cost Crnter</th>
                                     <th class="px-5 align-middle" rowspan="3" nowrap="nowrap">Company</th>
                                     <th class="px-5 align-middle" rowspan="3">Base</th>
@@ -829,7 +827,7 @@
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Staff No</th>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">First Name</th>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Last Name</th>
-                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Postion</th>
+                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Department</th>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Cost Crnter</th>
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Company</th>
                                     <th class="px-5 align-middle" rowspan="2">Base</th>
@@ -1208,13 +1206,55 @@
                     selectAll: true // Enable "Select All" option
                 });
 
+
+
                 $('#airport_id').select2({
                     placeholder: "Select Airport",
                 });
 
+
                 $('#month').select2({
                     placeholder: "Select Month",
                 });
+
+                $(document).on("change","#airline_id",function(){
+                    var airline_ids = $(this).val();
+                    var request;
+                    var requestData = {
+                        type: "GET",
+                        dataType: "JSON",
+                        url: baseUrl + "/get-flights-by-airline",
+                        data: {"airline_ids":airline_ids}
+                    };
+
+                    request = $.ajax(requestData);
+                    request.done(function(response) {
+                        if (response && response.length) {
+                            $('#flight_id').empty();
+
+                            response.forEach(function (flight) {
+                                let airportDetail = (flight.departure_airport?.iata_code || '') +
+                                    ' - ' +
+                                    (flight.arrival_airport?.iata_code || '');
+                                let flightInfo = flight.flight_info.substring(2);
+
+                                let option = $('<option>', {
+                                    value: flight.id,
+                                    text: flightInfo + ' ' + airportDetail,
+                                    selected: flight.isSelected // Optional: Check if flight is pre-selected
+                                });
+
+                                $('#flight_id').append(option);
+                            });
+
+                            $('#flight_id').multiselect('reload');
+                        }
+                    });
+                    request.fail(function(jqXHR, textStatus) {
+                        console.log(textStatus);
+                    });
+                });
+
             });
         </script>
     @endpush
@@ -1254,6 +1294,8 @@
         });
 
 
+
+
         // Submit the form on button click
         $('#FilterReportForm').submit(function (e) {
             e.preventDefault();
@@ -1262,6 +1304,7 @@
             var airport_id = $('#airport_id').val();
             var sla_service_id = $('#sla_service_id').val();
             var department_id = $('#department_id').val();
+            var flight_id = $('#flightcheckbox').is(':checked') ? $('#flight_id').val() : null;
             var from_date = $('#from_checkbox').is(':checked') ? $('#from_date').val() : null;
             var to_date = $('#from_checkbox').is(':checked') ? $('#to_date').val() : null;
             var year = $('#year_checkbox').is(':checked') ? $('#year').val() : null;
@@ -1273,6 +1316,7 @@
                 airport_id: airport_id,
                 sla_service_id: sla_service_id,
                 department_id: department_id,
+                flight_id: flight_id,
                 from_date: from_date,
                 to_date: to_date,
                 year: year,
@@ -1280,14 +1324,32 @@
                 period: period
             };
 
+            async function loadReports() {
+                try {
+                    // Call each function and wait for them to complete
+                    await Promise.all([
+                        loadHoursReport(formData),
+                        loadByStaffReport(formData),
+                        loadOfficeDutiesReport(formData),
+                        loadAirlineReport(formData),
+                        loadFlightReport(formData),
+                        loadFlightDateReport(formData)
+                    ]);
+                } catch (error) {
+                    console.error("Error loading reports:", error);
+                }
+            }
 
-            // Trigger data reload on tab click
-            loadHoursReport(formData);
-            loadByStaffReport(formData);
-            loadOfficeDutiesReport(formData);
-            loadAirlineReport(formData);
-            loadFlightReport(formData);
-            loadFlightDateReport(formData);
+
+                    // Trigger data reload on tab click
+            // loadHoursReport(formData);
+            // loadByStaffReport(formData);
+            // loadOfficeDutiesReport(formData);
+            // loadAirlineReport(formData);
+            // loadFlightReport(formData);
+            // loadFlightDateReport(formData);
+
+            loadReports();
 
 
         });
@@ -1574,8 +1636,8 @@
                 }
 
                 $('#byStaffTable').DataTable({
-                        // processing: true,
-                        // searching: true,
+                        processing: true,
+                        searching: true,
                         paging: true,
                         pageLength: 500,
                         lengthMenu: [
@@ -1648,7 +1710,11 @@
                             },
                             {
                                 "data": "total_hours"
+                            },
+                            {
+                                "data": "total_office_hours"
                             }
+
                         ]
                     });
 
