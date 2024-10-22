@@ -9,32 +9,56 @@ use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\FixedPermission;
 use App\Models\Module;
+use App\Models\Permissions;
 use Yajra\DataTables\Facades\DataTables;
 
 class ModuleController extends Controller
 {
+    // public function index(Request $request)
+    // {
+    //     addJavascriptFile('assets/js/custom/lodash.min.js');
+    //     addJavascriptFile('assets/js/custom/crud.js');
+
+    //     if ($request->ajax()) {
+    //         $data = Module::leftJoin('modules as parent', 'modules.parent_id', '=', 'parent.id')
+    //             ->select('modules.*', 'parent.name as parent_name') // Select parent name
+    //             ->orderBy('modules.id')
+    //             ->get();
+
+
+    //         return DataTables::of($data)
+    //             ->addColumn('hidden', function ($row) {
+    //                 return $row->hidden_menu ? 'Yes' : 'No';
+    //             })
+    //             ->make(true);
+    //     }
+
+    //     return view('pages.apps.modules.index');
+    // }
     public function index(Request $request)
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
-
+    
         if ($request->ajax()) {
             $data = Module::leftJoin('modules as parent', 'modules.parent_id', '=', 'parent.id')
-                ->select('modules.*', 'parent.name as parent_name') // Select parent name
+                ->leftJoin('permissions', 'modules.id', '=', 'permissions.module_id') // Join permissions table
+                ->leftJoin('fixed_permissions', 'permissions.name', '=', 'fixed_permissions.name') // Join fixed_permissions table
+                ->select('modules.*', 'parent.name as parent_name', \DB::raw('GROUP_CONCAT(DISTINCT fixed_permissions.name SEPARATOR " | ") as permissions')) // Group permissions
+                ->groupBy('modules.id') // Group by module ID to avoid duplicates
                 ->orderBy('modules.id')
                 ->get();
-
-
+    
             return DataTables::of($data)
                 ->addColumn('hidden', function ($row) {
                     return $row->hidden_menu ? 'Yes' : 'No';
                 })
                 ->make(true);
         }
-
+    
         return view('pages.apps.modules.index');
     }
-
+    
 
     public function save(Request $request)
     {
@@ -167,8 +191,8 @@ class ModuleController extends Controller
 
     public function getPermissionsByModuleId($moduleId)
     {
-        $permissions = FixedPermission::get();
-           
+        $permissions  = \DB::table('permissions')->where('module_id', $moduleId)->get();
+        //    dd( $permissions ); 
 
         return response()->json($permissions);
     }
@@ -207,30 +231,36 @@ class ModuleController extends Controller
     // Save permission changes
     public function savePermissions(Request $request)
     {
+       
         $permissions = $request->permissions;
-    
+
+        Permissions::where('module_id', $permissions[0]['moduleId'])->delete();
+        // dd( $permissions[0]['moduleId']);
         foreach ($permissions as $permission) {
+            // Permissions::where('id', $permission['moduleId'])->delete();
             // Check if 'value' exists in the current permission array
             if (!array_key_exists('value', $permission)) {
                 // Skip this permission if 'value' is not present
                 continue;
             }
-    
+            // Permissions::where('id', $permission['moduleId'])->delete();
             // Check if a permission with the given module_id already exists
             $existingPermission = \DB::table('permissions')
-                ->where('module_id', $permission['moduleId'])
+                ->where('module_id', $permission['id'])
                 ->first();
-    
             if ($existingPermission) {
-                // If it exists, update the rights
                 \DB::table('permissions')
-                    ->where('module_id', $permission['moduleId'])
+                    ->where('module_id', $permission['id'])
                     ->update([
                         'rights' => $permission['value'],  // Update the rights
                         'updated_at' => now(),             // Optional: update timestamp
                     ]);
             } else {
-                $module = Module::findOrFail($permission['moduleId']);
+
+                // Permissions::where('id', $permission['moduleId'])->delete();
+              
+                $module = FixedPermission::findOrFail($permission['id']);
+           
                 // If it doesn't exist, insert a new record
                 \DB::table('permissions')->insert([
                     'name' => $module->name,

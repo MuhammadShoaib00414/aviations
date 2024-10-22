@@ -60,6 +60,7 @@ use App\Http\Controllers\HRM\StaffReportController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
 
 use App\Http\Controllers\Admin\AdminFlightNumberController;
+use App\Http\Controllers\RolesPermissionsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -478,22 +479,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::put('/modules/update/{id}', [ModuleController::class, 'update'])->name('modules.update');
         Route::delete('/modules/delete/{id}', [ModuleController::class, 'delete'])->name('modules.delete');
 
+        // permissons
         Route::post('/permissions/store', [ModuleController::class, 'permissionsstore'])->name('permissions.store');
         Route::get('/permissions/{moduleId}', [ModuleController::class, 'getPermissionsByModuleId'])->name('permissions.getPermissionsByModuleId');
-
-
         // Route::get('/permissions/{moduleId}', [ModuleController::class, 'fetchPermissions']);
         Route::post('/permissions/save', [ModuleController::class, 'savePermissions']);
         Route::delete('/permissions/delete/{id}', [ModuleController::class, 'deletePermission']);
+        Route::get('/permissions/edit/{id}', [ModuleController::class, 'permissionsedit']);
+        Route::put('/permissions/update/{id}', [ModuleController::class, 'permissionsupdate']);
+        
 
+        // roles
+        Route::get('/roles', [RolesPermissionsController::class, 'index'])->name('roles.index');
+        Route::get('/roles-permissions', [RolesPermissionsController::class, 'create'])->name('roles-permissions.create');
+    
 
-        // Route to fetch permission details
-Route::get('/permissions/edit/{id}', [ModuleController::class, 'permissionsedit']);
-
-// Route to update permission
-Route::put('/permissions/update/{id}', [ModuleController::class, 'permissionsupdate']);
-
-        // Route to display the form
 
 
         //Master Aircraft Type
@@ -545,11 +545,6 @@ Route::put('/permissions/update/{id}', [ModuleController::class, 'permissionsupd
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
 
         //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
-
-
-
-        Route::view('/Roles', 'pages.apps.roles.index');
-        Route::view('/Roles-Permissions', 'pages.apps.roles.add-role');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/payroll-hours', 'pages.apps.hr-module.payroll.payroll-hours-report');
         Route::view('/By-station', 'pages.apps.occ.punctuality.by-station');

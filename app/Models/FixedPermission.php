@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class FixedPermission extends Model
 {
     use HasFactory, SoftDeletes;
-    
+    protected $table='fixed_permissions';
 
     protected $fillable = ['name'];  // Make name fillable
 }

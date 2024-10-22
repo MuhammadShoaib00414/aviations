@@ -1,4 +1,22 @@
 <x-default-layout>
+    @push('styles')
+        <style>
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            .tableStandard td,
+            #tabgeneral td,
+            .airlineDetailsTable td {
+                text-align: center !important;
+            }
+        </style>
+        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+    @endpush
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -549,7 +567,7 @@
 
                         <div class="col-sm-12 d-flex mt-4">
                             <div class="input-group">
-                                <input type="hidden" id="permission_name" class="input rounded" placeholder="" readonly>
+                                <input type="hidden" id="permission_name" class="input rounded" placeholder="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
@@ -558,13 +576,53 @@
                                 <input type="text" id="subname" class="input rounded" placeholder="">
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                        <!-- <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Icon</label>
                             <div class="input-group">
                                 <input required="" type="text" id="iconInput" autocomplete="off" class="input rounded"
                                     value="">
                             </div>
+                        </div> -->
+
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-175px">Icon</label>
+                            <div class="input-group">
+                                <select id="iconInput" class="input rounded multiselect h-20px">
+                                    <option value="">Select an icon</option>
+                                    <option value="fa fa-user">fa fa-user</option>
+                                    <option value="fa fa-lock">fa fa-lock</option>
+                                    <option value="fa fa-home">fa fa-home</option>
+                                    <option value="fa fa-envelope">fa fa-envelope</option>
+                                    <option value="fa fa-phone">fa fa-phone</option>
+                                    <option value="fa fa-globe">fa fa-globe</option>
+                                    <option value="fa fa-heart">fa fa-heart</option>
+                                    <option value="fa fa-camera">fa fa-camera</option>
+                                    <option value="fa fa-car">fa fa-car</option>
+                                    <option value="fa fa-cloud">fa fa-cloud</option>
+                                    <option value="fa fa-credit-card">fa fa-credit-card</option>
+                                    <option value="fa fa-desktop">fa fa-desktop</option>
+                                    <option value="fa fa-download">fa fa-download</option>
+                                    <option value="fa fa-edit">fa fa-edit</option>
+                                    <option value="fa fa-eye">fa fa-eye</option>
+                                    <option value="fa fa-flag">fa fa-flag</option>
+                                    <option value="fa fa-folder">fa fa-folder</option>
+                                    <option value="fa fa-gift">fa fa-gift</option>
+                                    <option value="fa fa-key">fa fa-key</option>
+                                    <option value="fa fa-leaf">fa fa-leaf</option>
+                                    <option value="fa fa-lightbulb">fa fa-lightbulb</option>
+                                    <option value="fa fa-lock">fa fa-lock</option>
+                                    <option value="fa fa-map">fa fa-map</option>
+                                    <option value="fa fa-microphone">fa fa-microphone</option>
+                                    <option value="fa fa-music">fa fa-music</option>
+                                    <option value="fa fa-paper-plane">fa fa-paper-plane</option>
+                                    <option value="fa fa-paw">fa fa-paw</option>
+                                    <option value="fa fa-pencil">fa fa-pencil</option>
+                                    <option value="fa fa-play">fa fa-play</option>
+                                    <option value="fa fa-plus">fa fa-plus</option>
+                                </select>
+                            </div>
                         </div>
+
                         <div class="col-sm-12 d-flex mt-3">
                             <label class="w-125px">Hidden Menu</label>
                             <div class="input-group form-check">
@@ -652,6 +710,7 @@
                                     value="">
                             </div>
                         </div>
+
                         <div class="col-sm-12 d-flex mt-3">
                             <label class="w-125px">Hidden</label>
                             <div class="input-group form-check">
@@ -797,12 +856,28 @@
             </div>
         </div>
     </div>
-
-
-
-
     @push('scripts')
+        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+            $(document).ready(function () {
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,  // Enable search
+                    selectAll: false,  // Disable 'Select All' option
+                    enableFiltering: true,  // Enable search filter
+                    maxHeight: 200,  // Limit the dropdown height
+                    onChange: function (option, checked) {
+                        // Deselect all other options if one is selected
+                        $('.multiselect option').not(option).prop('selected', false);
+                        $('.multiselect').multiselect('refresh');
+                    }
+                });
+            });
+
             $('#savePermission').on('click', function (e) {
                 e.preventDefault();
                 var moduleId = $('#moduleIds').val(); // Get the stored module ID
@@ -822,7 +897,7 @@
                         parent_id: moduleId // Send the module ID along with the permission name
                     },
                     success: function (response) {
-                        console.log('response', response.data);
+
                         populatePermissionData(response.data)
                         if (response.success) {
                             // alert('Permission added successfully!');
@@ -840,49 +915,113 @@
                 });
             });
 
+            // // Function to populate permissions table dynamically
+            // function populatePermissionData(moduleId) {
+
+            //     $.ajax({
+            //         url: '/permissions/' + moduleId,
+            //         method: 'GET',
+            //         success: function (response) {
+            //             console.log('response response', response);
+            //             var tbody = $('#editPermissions tbody');
+            //             tbody.empty(); // Clear existing rows
+            //             // Dynamically generate table row with the correct radio buttons checked
+            //             response.forEach(function (permission, index) {
+            //                 console.log('response permission', permission);
+            //                 var checkedAll = permission.rights === 'All' ? 'checked' : '';
+            //                 var checkedDept = permission.rights === 'Dept' ? 'checked' : '';
+            //                 var checkedNone = permission.rights === 'None' ? 'checked' : '';
+            //                 var row = `<tr>
+            //                                                     <td>${permission.name}</td>
+            //                                                    <td><input type="radio" name="permission_${permission.id}" value="all" ${checkedAll}></td>
+            //                                         <td><input type="radio" name="permission_${permission.id}" value="dept" ${checkedDept}></td>
+            //                                         <td><input type="radio" name="permission_${permission.id}" value="none" ${checkedNone}></td>
+            //                                                     <td>
+            //                                                         <button class="editBtn editBtns" data-permission-id="${permission.id}">Edit</button>
+            //                                                         <button class="deleteBtn deleteBtns d-none" data-permission-id="${permission.id}">Delete</button>
+            //                                                     </td>
+            //                                                 </tr>`;
+            //                 tbody.append(row);
+            //             });
+            //         }
+            //     });
+            // }
+
+            // function editPermissions(id) {
+
+            // }
+            // $('#editPermissions').on('show.bs.modal', function (event) {
+            //     var moduleId = $(event.relatedTarget).data('module-id'); // Get the module ID from the button
+            //     $('#moduleIds').val(moduleId)
+            //     $('#moduleIdforupdate').val(moduleId)
+
+            //     populatePermissionData(moduleId);
+
+            // });
+
+            // When the edit permissions modal is shown
+            $('#editPermissions').on('show.bs.modal', function (event) {
+                var moduleId = $(event.relatedTarget).data('module-id'); // Get the module ID from the button
+                $('#moduleIds').val(moduleId);
+                $('#moduleIdforupdate').val(moduleId);
+
+                // Populate permissions for the given module ID
+                populatePermissionData(moduleId);
+            });
+
             // Function to populate permissions table dynamically
             function populatePermissionData(moduleId) {
-                console.log('populatePermissionData final 123', moduleId);
                 $.ajax({
-                    url: '/permissions/' + moduleId,
+                    url: '/permissions/' + moduleId,  // Fetch permissions for the specific module ID
                     method: 'GET',
                     success: function (response) {
-                       
+                        console.log('response:', response);
                         var tbody = $('#editPermissions tbody');
                         tbody.empty(); // Clear existing rows
-                        // Dynamically generate table row with the correct radio buttons checked
-                        response.forEach(function (permission, index) {
-                            console.log('response', permission.rights);
-                            var checkedAll = permission.rights === 'All' ? 'checked' : '';
-                            var checkedDept = permission.rights === 'Dept' ? 'checked' : '';
-                            var checkedNone = permission.rights === 'None' ? 'checked' : '';
-                            var row = `<tr>
-                                                                <td>${permission.name}</td>
-                                                               <td><input type="radio" name="permission_${permission.id}" value="all" ${checkedAll}></td>
-                                                    <td><input type="radio" name="permission_${permission.id}" value="dept" ${checkedDept}></td>
-                                                    <td><input type="radio" name="permission_${permission.id}" value="none" ${checkedNone}></td>
-                                                                <td>
-                                                                    <button class="editBtn editBtns" data-permission-id="${permission.id}">Edit</button>
-                                                                    <button class="deleteBtn deleteBtns d-none" data-permission-id="${permission.id}">Delete</button>
-                                                                </td>
-                                                            </tr>`;
+
+                        // Assuming response returns all permissions, map each permission to the module's rights
+                        var permissionsList = [
+                            { name: 'view', id: 1 },
+                            { name: 'create', id: 2 },
+                            { name: 'edit', id: 3 },
+                            { name: 'update', id: 4 },
+                            { name: 'delete', id: 5 }
+                        ];
+
+                        // Iterate over each fixed permission and match it with the module-specific rights
+                        permissionsList.forEach(function (fixedPermission) {
+                            // Find the corresponding permission in the response (if any)
+                            var modulePermission = response.find(function (p) {
+                                return p.name === fixedPermission.name;
+                            });
+
+                            // Determine which radio should be checked
+                            var checkedAll = modulePermission && modulePermission.rights === 'All' ? 'checked' : '';
+                            var checkedDept = modulePermission && modulePermission.rights === 'Dept' ? 'checked' : '';
+                            var checkedNone = modulePermission && modulePermission.rights === 'None' ? 'checked' : '';
+
+                            // Dynamically generate table rows with pre-checked radio buttons based on the module's rights
+                            var row = `
+                                                        <tr>
+                                                            <td>${fixedPermission.name}</td>
+                                                            <td><input type="radio" name="permission_${fixedPermission.id}" value="all" ${checkedAll}></td>
+                                                            <td><input type="radio" name="permission_${fixedPermission.id}" value="dept" ${checkedDept}></td>
+                                                            <td><input type="radio" name="permission_${fixedPermission.id}" value="none" ${checkedNone}></td>
+                                                            <td>
+                                                                <button class="editBtn editBtns" data-permission-id="${fixedPermission.id}">Edit</button>
+                                                                <button class="deleteBtn deleteBtns d-none" data-permission-id="${fixedPermission.id}">Delete</button>
+                                                            </td>
+                                                        </tr>`;
+
                             tbody.append(row);
                         });
+                    },
+                    error: function () {
+                        alert('An error occurred while fetching permissions.');
                     }
                 });
             }
 
-            function editPermissions(id) {
-
-            }
-            $('#editPermissions').on('show.bs.modal', function (event) {
-                var moduleId = $(event.relatedTarget).data('module-id'); // Get the module ID from the button
-                $('#moduleIds').val(moduleId)
-                $('#moduleIdforupdate').val(moduleId)
-                console.log('data', moduleId);
-                populatePermissionData(moduleId);
-
-            });
 
 
             // Function to save permission changes
@@ -1003,7 +1142,7 @@
                         if (response.success) {
                             // Close modal and reload permission data
                             $('#editpermission').modal('hide');
-                            populatePermissionData($('#moduleIds').val()); // Reload data
+                            populatePermissionData(permissionId); // Reload data
                         } else {
                             alert('Failed to update permission.');
                         }
@@ -1048,9 +1187,9 @@
                             "render": function (data, type, row) {
                                 if (data == 1) {
                                     return `<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
-                                                                                                                                                                                        class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
-                                                                                                                                                                                        <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"></path>
-                                                                                                                                                                                    </svg>`;
+                                                                                                                                                                                                                            class="bi bi-check-lg text-success h-15px w-15px" viewBox="0 0 16 16">
+                                                                                                                                                                                                                            <path d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z"></path>
+                                                                                                                                                                                                                        </svg>`;
                                 } else {
                                     return ''; // Return an empty string if hidden_menu is false (no icon)
                                 }
@@ -1071,14 +1210,20 @@
                         },
 
                         // Permissions column showing View | Create | Edit | Delete | Read and Sign
+                        // {
+                        //     "data": null,
+                        //     "class": "text-center text-nowrap",
+                        //     "orderable": false,
+                        //     "searchable": false,
+                        //     "render": function (data, type, row) {
+                        //         return 'View | Create | Edit | Delete | Read and Sign';  // Static permission string
+                        //     }
+                        // },
                         {
-                            "data": null,
-                            "class": "text-center text-nowrap",
+                            "data": "permissions",
+                            "class": "text-center text-nowrap m_title",
                             "orderable": false,
                             "searchable": false,
-                            "render": function (data, type, row) {
-                                return 'View | Create | Edit | Delete | Read and Sign';  // Static permission string
-                            }
                         },
 
                         // Action buttons for Edit, Edit Permissions, and Delete
@@ -1092,11 +1237,11 @@
                                 var editPermBtnId = 'editPermBtn_' + row.id;
                                 var deleteBtnId = 'deleteBtn_' + row.id;
                                 return `
-                                                                                                                                                                                        <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                                                                                                                                                                            <button id="${editBtnId}" class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#editNewModule" onclick="editModule(${row.id})">Edit</button>
-                                                                                                                                                                                            <button id="${editPermBtnId}" class="greenBtn" data-module-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editPermissions" onclick="editPermissions(${row.id})">Edit Permissions</button>
-                                                                                                                                                                                            <button id="${deleteBtnId}" class="deleteBtn rounded-end" onclick="deleteModule(${row.id})">Delete</button>
-                                                                                                                                                                                        </div>`;
+                                                                                                                                                                                                                            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                                                                                                                                                                                                                                <button id="${editBtnId}" class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#editNewModule" onclick="editModule(${row.id})">Edit</button>
+                                                                                                                                                                                                                                <button id="${editPermBtnId}" class="greenBtn" data-module-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editPermissions" onclick="editPermissions(${row.id})">Edit Permissions</button>
+                                                                                                                                                                                                                                <button id="${deleteBtnId}" class="deleteBtn rounded-end" onclick="deleteModule(${row.id})">Delete</button>
+                                                                                                                                                                                                                            </div>`;
                             }
                         }
                     ]
@@ -1177,8 +1322,8 @@
                             console.log('parentModule', parentModule.name);
                             $('#parentmoduleInputsss').append(
                                 `<option value="${parentModule.id}" ${parentModule.id == data.module.parent_id ? 'selected' : ''}>
-                                                                                                                                            ${parentModule.name}
-                                                                                                                                        </option>`
+                                                                                                                                                                                ${parentModule.name}
+                                                                                                                                                                            </option>`
                             );
                         });
 
@@ -1198,13 +1343,25 @@
             // Add the generateSubname function if it doesn't exist
             function generateSubname(name) {
                 // Convert name to lowercase and replace spaces with hyphens
-                return name.toLowerCase().replace(/\s+/g, '-'); // Replace spaces with hyphens
+                return name.toLowerCase().replace(/\s+/g, ' '); // Replace spaces with hyphens
             }
 
             $('#nameInput').on('input', function () {
                 var nameInput = $(this).val();  // Get the value of the name input
                 var subname = generateSubname(nameInput); // Generate subname from the input
                 $('#permission_name').val(subname);  // Set the subname field with the generated value
+            });
+            $('#nameInput').on('input', function () {
+                var nameInput = $(this).val();  // Get the value of the name input
+                var subname = generateSubname(nameInput); // Generate subname from the input
+                $('#subname').val(subname);  // Set the subname field with the generated value
+            });
+
+
+            $('#moduleName').on('input', function () {
+                var nameInput = $(this).val();  // Get the value of the name input
+                var subname = generateSubname(nameInput); // Generate subname from the input
+                $('#subnames').val(subname);  // Set the subname field with the generated value
             });
 
             $(document).ready(function () {
@@ -1301,3 +1458,8 @@
         </script>
     @endpush
 </x-default-layout>
+<style>
+    td.text-center.text-nowrap.m_title {
+    text-transform: capitalize;
+}
+</style>

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Spatie\Permission\Contracts\Permission;
 
 class Module extends Model
 {
@@ -20,7 +21,8 @@ class Module extends Model
         'icon',
         'hidden_menu',
         'new_tab',
-        'quick_links'
+        'quick_links',
+        'is_subname'
     ];
     protected $dates = ['deleted_at'];
 
@@ -39,4 +41,12 @@ class Module extends Model
     {
         return $this->hasMany(Module::class, 'parent_id');
     }
+
+
+    public function permissions()
+    {
+        return $this->hasMany(Permissions::class, 'module_id');
+    }
+
+    
 }
