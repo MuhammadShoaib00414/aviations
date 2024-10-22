@@ -140,6 +140,7 @@ class Flight extends Model
         'created_at',
         'scrapper_failed',
         'sdt_three_hours',
+        'sdt_one_hour',
         'note_1',
         'note_2',
         'status',
