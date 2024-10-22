@@ -44,91 +44,93 @@ class TwoFactorController extends Controller
 
         $user = \App\Models\User::where('email', $request->email)->first();
         if ($user && Hash::check($request->password, $user->password)) {
-            try {
-                $userAgent = $request->header('User-Agent');
-                $currentOs = php_uname('s');
-                $ip = $request->ip();
-                
-                $location   =   [];
-                if($ip == '127.0.0.1') {
-                    $location   =   Location::get("205.164.156.89");
-                } else {
-                    $location   =   Location::get($ip);
-                }
-                $deviceToken = Cookie::get('device_token');
+            Auth::login($user);
+            $reply  =   1; // For redirect dashboard
+            // try {
+            //     $userAgent = $request->header('User-Agent');
+            //     $currentOs = php_uname('s');
+            //     $ip = $request->ip();
 
-                if (!$deviceToken) {
-                    // Generate a new device token and store it in the cookie
-                    $deviceToken = Str::uuid();
-                    Cookie::queue('device_token', $deviceToken, 60 * 24 * 60); // Valid for 60 days
-                }
+            //     $location   =   [];
+            //     if($ip == '127.0.0.1') {
+            //         $location   =   Location::get("205.164.156.89");
+            //     } else {
+            //         $location   =   Location::get($ip);
+            //     }
+            //     $deviceToken = Cookie::get('device_token');
 
-                //macaddress is Cookie field
-                $existingLog = UserDevicesDetails::where('user_id', $user->id)
-                    ->where('macaddress', $deviceToken)
-                    ->where('ip_address', $ip)
-                    ->where('expire_at', '>', now())
-                    ->orderBy('id','DESC')
-                    ->first();
-               
-                if ($existingLog) {
-                    Auth::login($user);
-                    $reply  =   1; // For redirect dashboard
-                } else {
-                    $twoFactorCode = random_int(100000, 999999);
-                    $data   =   [
-                        'user_id' => $user->id,
-                        'two_factor_code' => $twoFactorCode,
-                        'ip_address' => $ip,
-                        'type' => 'web', // or determine the type based on your app logic
-                        'browser' => $userAgent,
-                        'macaddress' => $deviceToken,
-                        'os' => $currentOs, //Remaining
-                        'expire_at' => now()->addMonths(2), // Set the expiration time
-    
-                    ];
+            //     if (!$deviceToken) {
+            //         // Generate a new device token and store it in the cookie
+            //         $deviceToken = Str::uuid();
+            //         Cookie::queue('device_token', $deviceToken, 60 * 24 * 60); // Valid for 60 days
+            //     }
 
-                    if (!empty($location)) {
-                        $data['ip']         =   $location->ip;
-                        $data['city']       =   $location->cityName??null;
-                        $data['region']     =   $location->regionName??null;
-                        $data['country_name']    =   $location->countryName??null;
-                        $data['country']    =   $location->currencyCode??null;
-                        $data['country_currency_code'] = $location->currencyCode ?? null;
-                        $data['country_currency_symbol'] = $location->currencyCode ?? null;
-                        $data['continent_name'] = $location->timezone ?? null;
-                        $data['timezone'] = $location->timezone ?? null;
-                        $data['postal']     =   $location->zipCode;
-                        $data['latitude']   =   $location->latitude??null;
-                        $data['longitude']   =   $location->longitude??null;
-                        // 'country_flag' => $details->country_flag['unicode'] ?? null,
-                        // 'country_flag_emoji' => $details->country_flag['emoji'] ?? null,
-                        // 'continent_code' => $details->continent['code'] ?? null,
-                        // 'org' => $details->org,
-                        // 'is_eu' => $details->is_eu,
-                    }
-                    UserDevicesDetails::create($data);
-        
-                    // Send the 2FA code to the user's email
-                    Mail::to($user->email)->send(new \App\Mail\TwoFactorCodeMail($twoFactorCode, $user));
-        
-                    // Store user ID in the session for 2FA verification
-                    $request->session()->put('two_factor_user_id', $user->id);
-                    
-                    $reply  =   2; //redirect to 2fa page
+            //     //macaddress is Cookie field
+            //     $existingLog = UserDevicesDetails::where('user_id', $user->id)
+            //         ->where('macaddress', $deviceToken)
+            //         ->where('ip_address', $ip)
+            //         ->where('expire_at', '>', now())
+            //         ->orderBy('id','DESC')
+            //         ->first();
 
-                    // return redirect()->route('2fa.verify');
-                }
+            //     if ($existingLog) {
+            //         Auth::login($user);
+            //         $reply  =   1; // For redirect dashboard
+            //     } else {
+            //         $twoFactorCode = random_int(100000, 999999);
+            //         $data   =   [
+            //             'user_id' => $user->id,
+            //             'two_factor_code' => $twoFactorCode,
+            //             'ip_address' => $ip,
+            //             'type' => 'web', // or determine the type based on your app logic
+            //             'browser' => $userAgent,
+            //             'macaddress' => $deviceToken,
+            //             'os' => $currentOs, //Remaining
+            //             'expire_at' => now()->addMonths(2), // Set the expiration time
 
-            } catch (RequestException $e) {
-                $msg    =   $e->getMessage();
-                \Log::info('Two factor: '.$e->getMessage());
-            }
+            //         ];
+
+            //         if (!empty($location)) {
+            //             $data['ip']         =   $location->ip;
+            //             $data['city']       =   $location->cityName??null;
+            //             $data['region']     =   $location->regionName??null;
+            //             $data['country_name']    =   $location->countryName??null;
+            //             $data['country']    =   $location->currencyCode??null;
+            //             $data['country_currency_code'] = $location->currencyCode ?? null;
+            //             $data['country_currency_symbol'] = $location->currencyCode ?? null;
+            //             $data['continent_name'] = $location->timezone ?? null;
+            //             $data['timezone'] = $location->timezone ?? null;
+            //             $data['postal']     =   $location->zipCode;
+            //             $data['latitude']   =   $location->latitude??null;
+            //             $data['longitude']   =   $location->longitude??null;
+            //             // 'country_flag' => $details->country_flag['unicode'] ?? null,
+            //             // 'country_flag_emoji' => $details->country_flag['emoji'] ?? null,
+            //             // 'continent_code' => $details->continent['code'] ?? null,
+            //             // 'org' => $details->org,
+            //             // 'is_eu' => $details->is_eu,
+            //         }
+            //         UserDevicesDetails::create($data);
+
+            //         // Send the 2FA code to the user's email
+            //         Mail::to($user->email)->send(new \App\Mail\TwoFactorCodeMail($twoFactorCode, $user));
+
+            //         // Store user ID in the session for 2FA verification
+            //         $request->session()->put('two_factor_user_id', $user->id);
+
+            //         $reply  =   2; //redirect to 2fa page
+
+            //         // return redirect()->route('2fa.verify');
+            //     }
+
+            // } catch (RequestException $e) {
+            //     $msg    =   $e->getMessage();
+            //     \Log::info('Two factor: '.$e->getMessage());
+            // }
 
         } else {
             $msg    =   "Invalid login credentials.";
         }
-        
+
         $response   =   [
             "reply" =>  $reply,
             "msg"   =>  $msg
@@ -138,7 +140,7 @@ class TwoFactorController extends Controller
         // Return error if login credentials are invalid
         // return redirect()->back()->withErrors(['email' => 'Invalid login credentials.']);
     }
-    
+
 
     public function verify(Request $request)
     {
@@ -153,7 +155,7 @@ class TwoFactorController extends Controller
         if (!$user) {
             return back()->withErrors(['two_factor_code' => 'User session not found.']);
         }
-        
+
         $expiresAt = \Carbon\Carbon::parse($userLogs->expire_at);
         if ($userLogs->two_factor_code === $request->two_factor_code && $expiresAt->isFuture()) {
             Auth::login($user);

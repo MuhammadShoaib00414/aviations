@@ -59,9 +59,9 @@
             @if($flightId != -1)
             <tr>
                 <td>{{ $i++ }}</td>
-                <td>
-                    <div class="row">
-                        <div class="col-4">
+                <td >
+                    <div class="row py-2">
+                        <div class="col-lg-4 col-sm-12">
                             <!-- Airline Picture and Flight Information -->
                             <div class="staff-img d-flex align-items-start mb-2">
                                 @if ($airline_pic && $airline_pic->picture)
@@ -92,36 +92,36 @@
                             @endif
 
                         </div>
-                        <div class="col-8">
+                        <div class="col-lg-8 col-sm-12">
                             <!-- Service Information -->
                             <div class="d-flex align-items-center w-100">
-                                <div class="w-125px fs-6 text-start">Station:</div>
+                                <div class="w-125px fs-8 text-start">Station:</div>
                                 <div class="bg-warning text-light py-1 rounded me-2 w-75">
                                     {{ $airport_name->iata_code ?? 'N/A' }}
                                 </div>
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
-                                <div class="w-125px fs-6 text-start">Service Type:</div>
+                                <div class="w-125px fs-8 text-start">Service Type:</div>
                                 <div class="darkbluebg text-light py-1 rounded me-2 w-75">
                                     {{ $service?->arrival_service == 1 ? 'ARRIVAL' : 'DEPARTURE' }}
                                 </div>
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
-                                <div class="w-100px fs-6 text-start">STA/PTA:</div>
+                                <div class="w-100px fs-8 text-start">STA/PTA:</div>
                                 <div class="darkbluebg text-light py-1 rounded me-2 ms-1 w-55px">
                                     {{ $service?->arrival_service == 1 ? 'STA' : 'STD' }}
                                 </div>
-                                <div class="text-warning fs-5">
+                                <div class="text-warning fs-8">
                                     {{ $flightsArrivalTime->format('d M y H:i') }}
                                 </div>
                             </div>
                             <div class="d-flex align-items-center w-100 mt-4">
-                                <div class="w-80px fs-6 text-start">Staff Req:</div>
-                                <div class="w-30px text-warning fs-6 text-start">{{ $totalStaffReq }}</div>
-                                <div class="w-40px fs-6 text-start">Min:</div>
-                                <div class="w-50px text-warning fs-6 text-start">{{ $totalStaffMin }}</div>
-                                <div class="w-40px fs-6 text-start">Act:</div>
-                                <div class="w-50px text-warning fs-6 text-start">{{ $totalStaffAct }}</div>
+                                <div class="w-80px fs-8 text-start">Staff Req:</div>
+                                <div class="w-30px text-warning fs-8 text-start">{{ $totalStaffReq }}</div>
+                                <div class="w-40px fs-8 text-start">Min:</div>
+                                <div class="w-50px text-warning fs-8 text-start">{{ $totalStaffMin }}</div>
+                                <div class="w-40px fs-8 text-start">Act:</div>
+                                <div class="w-50px text-warning fs-8 text-start">{{ $totalStaffAct }}</div>
                             </div>
 
                         </div>
@@ -234,7 +234,7 @@
                                                                     <div
                                                                         class="bg-warning text-light py-1 rounded w-40px me-2">
                                                                         {{ $airport_name->iata_code ?? 'N/A' }}</div>
-                                                                    <div class="fs-6 w-150px text-start mx-2 text-nowrap ">
+                                                                    <div class="fs-8 w-150px text-start mx-2 text-nowrap ">
                                                                         {{ $employee?->first_name }}
                                                                         {{ $employee?->last_name }}</div>
                                                                     <div

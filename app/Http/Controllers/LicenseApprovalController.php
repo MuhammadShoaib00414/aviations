@@ -69,9 +69,9 @@ class LicenseApprovalController extends Controller
             $licenseApproval->notification = $request->notification ? true : false;
             $licenseApproval->save();
 
-            return redirect()->back()->with('success', 'License store successfully');
+            return redirect()->back()->with('success', 'License successfully created');
         } catch (\Exception $e) {
-           return redirect()->back()->with('error', 'License store failed');
+           return redirect()->back()->with('error', 'License creation failed');
         }
     }
 

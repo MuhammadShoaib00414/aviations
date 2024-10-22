@@ -156,7 +156,7 @@ class StaffWatchController extends Controller
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
                                 'className' => $service->abbr,
                                 'content' => "<div class='row fw-flight-item'>
-                                        <div class='col-12 flightStandard dep' style='padding: 0px 10px;'>
+                                        <div class='col-12 flightStandard dep' style='padding: 0px 3px;'>
                                             <span>{$service->abbr}</span>
                                             <span class='text-center'><span>{$service_type}</span><br>STA:<b> {$displayArrivalTime}</b>&nbsp;&nbsp;STD:<b>{$displayDepartureTime}</b></span>
                                             <span>{$roster_flight->flight_info}</span>
@@ -187,11 +187,11 @@ class StaffWatchController extends Controller
         $rosterDate = Carbon::createFromFormat('d-M-y', $startDate->format('d-M-y'));
         $rosterEndDate=$rosterDate->addDay();
         $rosterEndDate = $rosterEndDate->format('d-M-y');
-        
+
         $rosterDateStart = Carbon::createFromFormat('d-M-y', $startDate->format('d-M-y'));
         $rosterStartDate= $rosterDateStart->subDay();
         $rosterStartDate = $rosterStartDate->format('d-M-y');
-        
+
         $departure_flights = DB::table('airline_sla_services')
                 ->select(
                     'airline_sla_services.id as service_id',
@@ -202,7 +202,7 @@ class StaffWatchController extends Controller
                     'airline_sla_services.dep_report_type',
                     'airline_sla_services.dep_release_type',
                     'airline_sla_services.dep_release_time',
-                    'airline_sla_services.dep_report_time',    
+                    'airline_sla_services.dep_report_time',
                     'airline_sla_services.arr_release_time',
                     'airline_sla_services.arr_report_time',
                     DB::raw('COALESCE(airline_sla_services.dep_staff_req, 0) as dep_staff_req'),
@@ -213,7 +213,7 @@ class StaffWatchController extends Controller
                     'flights.scheduled_arrival_time',
                     'flights.scheduled_departure_time',
                     'available_staff.staff_count'
-  
+
                 )
                 ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
                 ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -222,7 +222,7 @@ class StaffWatchController extends Controller
                     (SELECT roster_services.flight_id, roster_services.service_id, COUNT(*) as staff_count
                     FROM roster_services
                     JOIN roster_service_employee ON roster_service_employee.roster_service_id = roster_services.id
-                    WHERE roster_service_employee.date BETWEEN "' . $rosterStartDate . '" AND "' . $rosterEndDate . '" 
+                    WHERE roster_service_employee.date BETWEEN "' . $rosterStartDate . '" AND "' . $rosterEndDate . '"
                     GROUP BY roster_services.flight_id, roster_services.service_id
                     ) as available_staff'
                     ),
@@ -294,7 +294,7 @@ class StaffWatchController extends Controller
                     ->whereBetween('roster_service_employee.date', [$rosterStartDate, $rosterEndDate])
                     ->whereRaw('COALESCE(airline_sla_services.dep_staff_req, 0) + COALESCE(airline_sla_services.arr_staff_req, 0) <= available_staff.staff_count')
                     ->groupBy('roster_services.flight_id', 'roster_services.service_id');
-                
+
                 });
         $sla_flights = $departure_flights->unionAll($arrival_flights)->get();
         if($sla_flights) {
@@ -316,7 +316,7 @@ class StaffWatchController extends Controller
                 }
                 $displayArrivalTime =Carbon::parse($sla_flight->scheduled_arrival_time)->format('d H:i');
                 $displayDepartureTime =Carbon::parse($sla_flight->scheduled_departure_time)->format('d H:i');
-                
+
 
                 for($i = 1; $i <= $loop_count; $i++) {
                     $jsonData[] = [
@@ -324,7 +324,7 @@ class StaffWatchController extends Controller
                         'end_date'      => [(string)$arrivalTime->year, $arrivalTime->month - 1, (string)$arrivalTime->day, (string)$arrivalTime->hour, $arrivalTime->minute, 0],
                         "group"         => "<a data-pos='2' data-sla='{$sla_flight->abbr}' target='_blank' class='color-red'>{$sla_flight->abbr}</a>",
                         'className'     => $sla_flight->abbr,
-                        'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip' style='padding: 0px 10px;'>
+                        'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip' style='padding: 0px 3px;'>
                                                 <div class='col-sm-12 flightStandard dep'>
                                                     <span>{$sla_flight->abbr}</span>
                                                     <span class='text-center'><span>{$service_type}</span><br>STA:<b> {$displayArrivalTime}</b>&nbsp;&nbsp;STD:<b>{$displayDepartureTime}</b></span>
@@ -355,7 +355,7 @@ class StaffWatchController extends Controller
         $flight_id    = $validated['flight_id'];
         $airport_id   = $validated['airport_id'];
         $airport_name = $request->airport_name;
-        
+
         $firstQuery = DB::table('flights')
                         ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
                         ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
@@ -377,15 +377,15 @@ class StaffWatchController extends Controller
                         ->whereNull('flights.deleted_at');
 
         $flights = $firstQuery->unionAll($secondQuery)->get();
-                            
+
         $employees = Employee::with('user')
                             ->whereHas('user', function ($query) use ($airport_id) {$query->where('airport_id', $airport_id);})
                             ->get();
         return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id'));
 
     }
-    
-    
+
+
     public function addNewEmployeFormPopup(Request $request)
     {
         $validated = $request->validate([

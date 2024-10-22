@@ -192,7 +192,7 @@
                         <!--end::Value-->
                         <!--begin::Progress-->
                         <div class="progress h-6px  min-w-200px me-3 bg-light-success">
-                            <div class="progress-bar bg-success" role="progressbar" style="width: 80%"
+                            <div class="progress-bar bg-green" role="progressbar" style="width: 80%"
                                 aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
                         <!--end::Progress-->
@@ -404,7 +404,7 @@
                                         <!--begin::Label-->
                                         <div class="d-flex fs-6 fw-semibold align-items-center">
                                             <!--begin::Bullet-->
-                                            <div class="bullet bg-success me-3"
+                                            <div class="bullet bg-green me-3"
                                                 style="border-radius: 3px;width: 12px;height: 12px"></div>
                                             <!--end::Bullet-->
 
@@ -421,7 +421,7 @@
                                         <!--begin::Label-->
                                         <div class="d-flex fs-6 fw-semibold align-items-center my-4">
                                             <!--begin::Bullet-->
-                                            <div class="bullet bg-primary me-3"
+                                            <div class="bullet bg-blue me-3"
                                                 style="border-radius: 3px;width: 12px;height: 12px"></div>
                                             <!--end::Bullet-->
 
@@ -522,7 +522,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-success">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-green" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -541,7 +541,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
-                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-blue" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -580,7 +580,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-danger">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                        <div class="progress-bar bg-pink" role="progressbar" style="width: 87%"
                                             aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -625,7 +625,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-success">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-green" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -644,7 +644,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
-                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-blue" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -683,7 +683,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-danger">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                        <div class="progress-bar bg-pink" role="progressbar" style="width: 87%"
                                             aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -728,7 +728,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-success">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-green" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -747,7 +747,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
-                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-blue" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -786,7 +786,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-danger">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                        <div class="progress-bar bg-pink" role="progressbar" style="width: 87%"
                                             aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -830,7 +830,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-success">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-green" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -849,7 +849,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
-                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-blue" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -888,7 +888,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-danger">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                        <div class="progress-bar bg-pink" role="progressbar" style="width: 87%"
                                             aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -933,7 +933,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-success">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-green" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -952,7 +952,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
-                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-blue" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -991,7 +991,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-danger">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                        <div class="progress-bar bg-pink" role="progressbar" style="width: 87%"
                                             aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1051,7 +1051,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-success">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-green" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1070,7 +1070,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
-                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-blue" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1109,7 +1109,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-danger">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                        <div class="progress-bar bg-pink" role="progressbar" style="width: 87%"
                                             aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1154,7 +1154,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-success">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-green" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1173,7 +1173,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
-                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-blue" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1212,7 +1212,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-danger">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                        <div class="progress-bar bg-pink" role="progressbar" style="width: 87%"
                                             aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1257,7 +1257,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-success">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-green" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1276,7 +1276,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
-                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-blue" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1315,7 +1315,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-danger">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                        <div class="progress-bar bg-pink" role="progressbar" style="width: 87%"
                                             aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1359,7 +1359,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-success">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-green" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1378,7 +1378,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
-                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-blue" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1417,7 +1417,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-danger">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                        <div class="progress-bar bg-pink" role="progressbar" style="width: 87%"
                                             aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1462,7 +1462,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-success">
-                                        <div class="progress-bar bg-success" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-green" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1481,7 +1481,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-bg-warning">
-                                        <div class="progress-bar bg-warning" role="progressbar" style="width: 65%"
+                                        <div class="progress-bar bg-blue" role="progressbar" style="width: 65%"
                                             aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -1520,7 +1520,7 @@
                                 </span>
                                 <div class="w-75px">
                                     <div class="progress h-6px w-100 me-3 bg-light-danger">
-                                        <div class="progress-bar bg-danger" role="progressbar" style="width: 87%"
+                                        <div class="progress-bar bg-pink" role="progressbar" style="width: 87%"
                                             aria-valuenow="87" aria-valuemin="0" aria-valuemax="100"></div>
                                     </div>
                                 </div>
@@ -2642,7 +2642,7 @@
                         <!--end::Value-->
                         <!--begin::Progress-->
                         <div class="progress h-6px  min-w-150px me-3 bg-light-success">
-                            <div class="progress-bar bg-success" role="progressbar" style="width: 70%"
+                            <div class="progress-bar bg-green" role="progressbar" style="width: 70%"
                                 aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
                         <!--end::Progress-->
