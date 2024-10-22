@@ -146,20 +146,36 @@ class StaffWatchController extends Controller
                             $flight_end          = Carbon::parse($flight_end);
                             $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time)->format('d H:i');
                             $displayDepartureTime= Carbon::parse($roster_flight->scheduled_departure_time)->format('d H:i');
-                            $service_type        = 'Dep';
+                            $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
+                            $displayStdSta = "STD:<b>{$displayDepartureTime}</b>";
+                            $service_type        = 'DEP';
+                            
                             if ($roster_service_data->arr_service > 0) {
-                                $service_type    = 'Arr';
+                                $service_type    = 'ARR';
+                                $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
                             }
+
+                            $display = '';
+                            if ($minutesDifference > 45) {
+                                $display = "<span>{$service->abbr}</span>
+                                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>";
+                            } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
+                                $display = "<span>{$service->abbr}</span>
+                                            <span class='text-center'><span>{$service_type}</span></span>";
+                            }
+
+
+
+
+
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
                                 'className' => $service->abbr,
                                 'content' => "<div class='row fw-flight-item'>
-
-                                        <div class='col-12 flightStandard dep' >
-                                            <span>{$service->abbr}</span>
-                                            <span class='text-center'><span>{$service_type}</span></span>
+                                        <div class='col-12 flightStandard dep' style='padding: 0px 5px;'>
+                                            {$display}
                                             <span>{$roster_flight->flight_info}</span>
                                         </div>
                                     </div>"
@@ -179,7 +195,7 @@ class StaffWatchController extends Controller
                     'className'     => "unassigned",
                     'content'       => "<div id='employee-{$employee->id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-one' onclick='openModal({$employee->id})'>
                                     <div class='col-12 flightStandard'>
-                                        <span class='staff_watch_box_center_100'>Unassigned Staff</span>
+                                        <span class='staff_watch_box_center_100'>Unassigned</span>
                                     </div>
                                 </div>"
                 ];
