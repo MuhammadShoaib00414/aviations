@@ -4777,9 +4777,9 @@ if (!function_exists('decimalToTime')) {
     if (!function_exists('updateFlightData12AM')) {
         function updateFlightData12AM() {
             set_time_limit(1200);
-            $currentDate = Carbon::now()->subDay();
-            $startDate = $currentDate->startOfDay();
-            $endDate = $currentDate->endOfDay();
+            $currentDate = Carbon::yesterday();
+            $startDate = $currentDate->copy()->startOfDay();  // 2024-10-21 00:00:00
+            $endDate = $currentDate->copy()->endOfDay();
             $flights = Flight::where('is_processed','<>', 2)
                 ->whereNotNull('airline_id')
                 ->whereNull('ata')
