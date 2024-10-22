@@ -26,7 +26,8 @@
         .mt-1-3 {
             margin-top: 0.35rem
         }
-        .card{
+
+        .card {
             --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
     </style>
@@ -169,13 +170,13 @@
                     </div>
                 </div>
                 <div class="col mx-4 mt-4   ">
-                    <label class="my-0 ms-2" >To </label>
+                    <label class="my-0 ms-2">To </label>
                     <input class="datepicker input  rounded h-25px" id="input4">
                 </div>
                 <div class="col mx-4 mt-4   ">
                     <div class=" d-flex align-items-center">
                         <input type="checkbox" class="h-15px w-17px mt-8">
-                        <label class="bg-transparent fs-3 mt-8">
+                        <label class="bg-transparent fs-3 mt-6">
                             Include SSR </label>
 
                     </div>
@@ -186,11 +187,70 @@
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
                 <div class="d-flex justify-content-end pe-6">
-                    <button type="submit" class="submitButton mx-0 submitButton-orange me-6">
+                    <button type="submit" class="submitButton d-flex justify-content-between align-items-center mx-0 submitButton-orange me-6 w-100px">
                         Reset
+                        <div class="icon-box bg-white rounded-circle p-1 d-flex justify-content-center align-items-center">
+                            <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-20px h-20px" viewBox="0 0 512.000000 512.000000"
+                            preserveAspectRatio="xMidYMid meet">
+
+                           <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                           fill="#000000" stroke="none">
+                           <path d="M3795 4479 c-128 -30 -196 -167 -150 -299 8 -23 15 -44 15 -47 0 -2
+                           -26 14 -57 35 -207 139 -488 245 -763 288 -139 22 -419 22 -557 1 -419 -66
+                           -777 -245 -1072 -537 -560 -553 -725 -1392 -415 -2117 266 -622 841 -1059
+                           1513 -1148 126 -17 353 -19 471 -5 771 96 1400 625 1621 1363 60 203 97 527
+                           69 611 -16 48 -63 102 -111 127 -70 35 -180 20 -237 -34 -50 -46 -65 -94 -73
+                           -233 -14 -222 -59 -396 -155 -589 -205 -413 -580 -699 -1054 -801 -121 -27
+                           -439 -27 -560 0 -474 102 -849 387 -1054 801 -108 218 -156 422 -156 665 0
+                           709 476 1299 1179 1461 129 30 405 37 542 14 183 -30 344 -86 496 -171 l66
+                           -37 -29 -12 c-75 -31 -131 -128 -122 -209 8 -65 50 -130 106 -163 l47 -28 350
+                           -3 c417 -4 436 -2 505 68 39 38 50 58 61 104 l13 58 -122 367 c-105 317 -127
+                           372 -156 404 -53 58 -135 83 -211 66z"/>
+                           </g>
+                           </svg>
+                        </div>
                     </button>
-                    <button type="submit" class="submitButton mx-0">
+                    <button type="submit" class="submitButton d-flex justify-content-between align-items-center mx-0 w-100px">
                         Generate
+                        <div class="icon-box bg-white rounded-circle p-1  d-flex justify-content-center align-items-center ms-2">
+                            <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-20px h-20px" viewBox="0 0 512.000000 512.000000"
+                            preserveAspectRatio="xMidYMid meet">
+
+                           <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                           fill="#000000" stroke="none">
+                           <path d="M2341 4784 c-219 -59 -361 -251 -361 -489 0 -64 -5 -90 -22 -125 -21
+                           -41 -34 -51 -143 -108 -66 -35 -152 -86 -192 -113 -40 -27 -92 -54 -117 -61
+                           -44 -12 -47 -11 -148 40 -164 81 -250 97 -377 67 -152 -36 -250 -120 -353
+                           -302 -103 -182 -111 -204 -116 -315 -3 -79 0 -110 17 -167 40 -130 112 -212
+                           283 -316 18 -11 42 -34 53 -51 20 -30 21 -43 21 -287 -1 -243 -2 -257 -22
+                           -284 -11 -15 -35 -37 -53 -48 -172 -107 -242 -186 -282 -316 -28 -94 -24 -239
+                           10 -314 52 -117 156 -286 208 -338 99 -100 243 -155 374 -143 80 7 120 21 244
+                           82 94 47 97 48 141 36 25 -7 77 -34 117 -61 40 -27 126 -78 192 -113 109 -57
+                           122 -67 143 -108 17 -35 22 -61 22 -125 0 -240 143 -432 365 -490 81 -21 349
+                           -21 430 0 222 58 365 250 365 490 0 64 5 90 23 125 20 41 33 51 140 107 65 34
+                           151 85 192 112 41 28 94 56 119 63 45 12 48 11 138 -35 120 -60 166 -76 247
+                           -83 131 -12 275 43 374 143 52 52 156 221 208 338 34 75 38 220 10 314 -40
+                           130 -112 212 -283 316 -18 11 -42 34 -53 51 -20 30 -21 43 -21 287 1 243 2
+                           257 22 284 11 15 35 37 53 48 172 107 242 186 282 316 17 57 20 88 17 167 -5
+                           111 -13 133 -115 314 -103 182 -202 267 -354 303 -127 30 -213 14 -377 -67
+                           -101 -51 -104 -52 -148 -40 -25 7 -78 35 -119 63 -41 27 -127 78 -192 112
+                           -107 56 -120 66 -140 107 -18 35 -23 61 -23 125 0 240 -143 432 -365 490 -79
+                           20 -357 20 -434 -1z m838 -1213 c17 -13 38 -36 47 -53 15 -30 63 -318 64 -384
+                           0 -50 -40 -115 -87 -140 -49 -26 -359 -71 -416 -60 -20 4 -52 21 -71 39 -55
+                           52 -65 124 -27 195 10 19 8 22 -16 29 -16 4 -73 7 -128 6 -179 -2 -331 -69
+                           -454 -198 -70 -74 -128 -172 -156 -265 -9 -31 -19 -109 -22 -178 -5 -103 -9
+                           -129 -27 -155 -59 -87 -190 -93 -255 -12 -36 47 -44 91 -38 209 10 186 59 336
+                           156 484 238 362 697 527 1100 395 75 -24 90 -22 91 14 0 20 52 75 85 89 42 20
+                           116 12 154 -15z m230 -791 c46 -13 99 -65 111 -110 39 -138 -22 -428 -124
+                           -598 -105 -173 -233 -290 -411 -377 -157 -77 -255 -99 -430 -98 -137 0 -198
+                           11 -341 58 -18 6 -24 1 -33 -27 -21 -63 -86 -108 -154 -108 -44 0 -107 38
+                           -130 77 -18 31 -66 313 -67 391 0 47 34 106 76 133 42 26 328 73 405 66 111
+                           -9 176 -126 125 -224 l-16 -33 27 -7 c16 -4 73 -7 128 -6 363 3 635 293 635
+                           674 0 111 26 156 107 185 47 16 50 16 92 4z"/>
+                           </g>
+                           </svg>
+
+                        </div>
                     </button>
                 </div>
             </div>
@@ -209,7 +269,7 @@
         </div>
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns pe-9">
-                    <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm  me-6 w-100px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
@@ -235,7 +295,7 @@
                 </div>
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm w-100px" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-filter fs-2">
                             <span class="path1"></span>
@@ -418,9 +478,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -440,45 +500,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -525,9 +585,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -547,45 +607,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -632,9 +692,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -654,45 +714,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -739,9 +799,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -761,45 +821,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -846,9 +906,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -868,45 +928,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -953,9 +1013,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -975,45 +1035,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -1060,9 +1120,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -1082,45 +1142,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -1167,9 +1227,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -1189,45 +1249,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -1274,9 +1334,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -1296,45 +1356,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -1381,9 +1441,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -1403,45 +1463,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -1488,9 +1548,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -1510,45 +1570,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -1595,9 +1655,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -1617,45 +1677,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -1702,9 +1762,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -1724,45 +1784,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -1809,9 +1869,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -1831,45 +1891,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -1916,9 +1976,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -1938,45 +1998,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -2023,9 +2083,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -2045,45 +2105,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -2130,9 +2190,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -2152,45 +2212,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -2237,9 +2297,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -2259,45 +2319,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -2344,9 +2404,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -2366,45 +2426,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
                 <tr>
                     <td class="text-nowrap">
@@ -2451,9 +2511,9 @@
                     </td>
                 </tr>
                 <tr>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         2024-05-16</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DUS BA-939</td>
                     <td>
                         LHR</td>
@@ -2473,45 +2533,45 @@
                         09:47</td>
                     <td>
                         11:03</td>
-                    <td  class="text-nowrap">
+                    <td class="text-nowrap">
                         DL UNKNOWN</td>
                     <td>
                         131</td>
                     <td>
-                       1	 </td>
+                        1 </td>
                     <td>
-                      173	 </td>
+                        173 </td>
                     <td>
-                      1 </td>
+                        1 </td>
                     <td>
-                      1274 </td>
+                        1274 </td>
                     <td>
-                     1758 </td>
+                        1758 </td>
                     <td>
-                    20 </td>
+                        20 </td>
                     <td>
-                    12 </td>
+                        12 </td>
                     <td>
-                    3 </td>
+                        3 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                   1 </td>
+                        1 </td>
                     <td>
-                  1 </td>
+                        1 </td>
                     <td>
                         1
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>
-                     </td>
+                    </td>
                     <td>1
-                     </td>
+                    </td>
                 </tr>
             </tbody>
         </table>

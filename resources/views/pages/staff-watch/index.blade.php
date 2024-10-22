@@ -32,7 +32,7 @@
             .mh-21px {max-height:21px!important;}
             .lightBlueBtn {background:#075aaa!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
             .redBtn {background:#eb2226!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
-            .greenBtn {background:rgb(12, 175, 85)!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
+            .greenBtn {background:rgb(12, 175, 85)!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;font-size:0.65rem!important;}
             .yellowBtn {background:rgb(240, 160, 11)!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
             .dataTables_wrapper .dataTables_scrollHeadInner {width: 100% !important;}
             .dataTables_wrapper .dataTables_scrollHead {background-color: #fff;}
@@ -49,7 +49,12 @@
             .modal-dialog {
                 min-width: 700px;
             }
-
+            .w-110px {
+    width: 110px;
+}
+            .w-130px {
+    width: 130px;
+}
             .modal-dialog-centered {
             display: flex;
             justify-content: center;
@@ -58,6 +63,9 @@
             .width-i{
                 width: inherit;
             }
+            .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
+    height: 11px !important;
+}
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -152,7 +160,7 @@
                         next: 'fas fa-chevron-right'
                     }
                 })
-            
+
             $.contextMenu({
                 selector: '.context-menu-one',
                 callback: function(key, opt, e) {

@@ -780,11 +780,11 @@
                 datasets: [{
                     label: 'SF(Departures),%',
                     data: [12, 77, 3, 66, 28, 55, 7],
-                    backgroundColor: "#2e4362"
+                    backgroundColor: "#3279f5 "
                 }, {
                     label: 'SF(Arrivals),%',
                     data: [30, 89, 5, 92, 20, 3, 10],
-                    backgroundColor: "#00abf1"
+                    backgroundColor: "#24b29a "
                 }]
             }
         });
@@ -798,11 +798,11 @@
                 datasets: [{
                     label: 'PAX (Departures)',
                     data: [9000, 5000, 8050, 7000, 9500, 1500, 4500],
-                    backgroundColor: "#2e4362"
+                    backgroundColor: "#3279f5"
                 }, {
                     label: 'PAX (Arrivals)',
                     data: [5600, 7500, 4566, 6000, 8000, 2500, 3000],
-                    backgroundColor: "#00abf1"
+                    backgroundColor: "#24b29a"
                 }]
             }
         });
