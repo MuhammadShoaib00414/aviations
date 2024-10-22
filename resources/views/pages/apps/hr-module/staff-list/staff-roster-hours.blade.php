@@ -506,13 +506,17 @@
             if ($.fn.DataTable.isDataTable('#rosterTable')) {
                 $('#rosterTable').DataTable().destroy(); // Destroy previous instance if it exists
             }
-
             $('#rosterTable').DataTable({
                     processing: true,
                     searching: true,
                     paging: true,
                     pageLength: 500,
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 3
+                    },
                     ajax: {
                         url: '/get-profile-roster-duties',
                         type: 'GET',

@@ -262,8 +262,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/hr/update-license-date', [StaffReportController::class, 'updateLicenseDate'])->name('updateLicenseDate');
 
         // Roster Hour Report
-        Route::post('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
-
+//        Route::post('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
+        Route::get('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
         //Export Roster Report
         Route::get('/export-report', [StaffReportController::class, 'getExportRosterReport']);
 
@@ -275,6 +275,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Office Duty Report
         Route::get('/get-office-duty-data', [StaffReportController::class, 'getOfficeDutyReport']);
+
+        // Get Flight by Airline
+        Route::get('get-flights-by-airline', [StaffReportController::class, 'getFlightsByAirline']);
+
 
 
 
