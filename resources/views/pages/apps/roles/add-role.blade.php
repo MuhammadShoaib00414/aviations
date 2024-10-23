@@ -131,6 +131,7 @@
                 </tr>
             </thead>
             <tbody>
+                {{-- @dd($rolesPermissions); --}}
                 @foreach($rolesPermissions as $module)
                     <tr>
                         <!-- Module Name -->
@@ -147,11 +148,13 @@
                         @if($module->children->isNotEmpty())
                             <td rowspan="{{ $module->children->count() }}"
                                 style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:lightgray">
+                               @foreach($module->children as $c_module)
                                 <div class="d-flex">
-                                    <label class="bg-transparent w-115px">{{ $module->children->first()->name }}</label>
+                                    <label class="bg-transparent w-115px">{{ $c_module->name }}</label>
                                      <input type="checkbox" class="h-15px w-15px pe-2">
                                                                         <label class="bg-transparent ps-2">Select All</label>
                                 </div>
+                                @endforeach
                             </td>
                         @else
                             <td>No Sub-modules</td>
