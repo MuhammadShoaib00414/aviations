@@ -890,7 +890,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton w-100px">Save Changes</button>
+                    <button class="submitButton submitButton-green w-100px">Save Changes</button>
                 </div>
             </div>
         </div>
@@ -1044,7 +1044,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton w-100px">Save Changes</button>
+                    <button class="submitButton submitButton-green w-100px">Save Changes</button>
                 </div>
             </div>
         </div>
@@ -1076,7 +1076,7 @@
                 <div class="modal-footer pt-0">
                     <button class="submitButton-red submitButton" data-bs-target="#editPermissions"
                         data-bs-toggle="modal">Back</button>
-                    <button class="submitButton ">Save</button>
+                    <button class="submitButton submitButton-green">Save</button>
                 </div>
             </div>
         </div>

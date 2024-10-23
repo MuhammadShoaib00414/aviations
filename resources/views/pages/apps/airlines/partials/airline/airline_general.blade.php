@@ -102,7 +102,7 @@
         <input type="hidden" name="icao" id="icao_save_data" value="">
         <input type="hidden" name="iata" id="iata_save_data" value="">
         <input type="hidden" name="callsign" id="callsign_save_data" value="">
-        <button type="submit" create="" id="btnGeneral" class="submitButton mt-4 w-100px">Save Changes</button>
+        <button type="submit" create="" id="btnGeneral" class="submitButton submitButton-green mt-4 w-100px">Save Changes</button>
 
     </div>
 </form>

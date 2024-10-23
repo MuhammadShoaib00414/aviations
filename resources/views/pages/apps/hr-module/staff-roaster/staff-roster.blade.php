@@ -912,7 +912,7 @@
                                                 </div>
 
                                                 <div class="modal-footer pt-0">
-                                                    <button type="button" class="submitButton w-100px"
+                                                    <button type="button" class="submitButton submitButton-green w-100px"
                                                         id="submitCondition">Save Changes</button>
                                                 </div>
                                             </form>

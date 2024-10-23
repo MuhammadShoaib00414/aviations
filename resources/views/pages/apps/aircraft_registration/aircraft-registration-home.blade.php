@@ -804,7 +804,7 @@
 
                 <div class="modal-footer pt-0">
                     <div class=" d-flex ">
-                        <button class="submitButton" onclick="">Save</button>
+                        <button class="submitButton submitButton-green" onclick="">Save</button>
                     </div>
                 </div>
             </div>
@@ -842,7 +842,7 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
-                        <button class="btn btn-primary addEngine">Save</button>
+                        <button class="submitButton submitButton-green addEngine">Save</button>
                     </div>
                 </div>
             </div>

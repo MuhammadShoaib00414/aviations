@@ -266,7 +266,7 @@
 
 
                     <input name="ticket_id" type="hidden" value="{{ $id }}">
-                    <button class="submitButton w-100px" type="submit" id="btnsla">Save Changes</button>
+                    <button class="submitButton submitButton-green w-100px" type="submit" id="btnsla">Save Changes</button>
                 </form>
         </div>
     </div>
@@ -350,7 +350,7 @@
     fileInput.addEventListener('change', function (event) {
         const file = event.target.files[0];
         if (file) {
-            imageSaved = false; 
+            imageSaved = false;
             const reader = new FileReader();
             reader.onload = function (e) {
                 openModalWithCropper(e.target.result);
@@ -369,7 +369,7 @@
             logoPreview.src = dataURL;
             logoPreview.style.display = 'block';
 
-            imageSaved = true; 
+            imageSaved = true;
             $('#imageEditorModal').modal('hide');
 
             canvas.toBlob(function (blob) {

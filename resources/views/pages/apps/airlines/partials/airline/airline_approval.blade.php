@@ -130,7 +130,7 @@
             </div>
             <div class="modal-footer pt-0">
 
-                <button type="button" class="submitButton float-end" id="attachlicenseBtn">Save</button>
+                <button type="button" class="submitButton submitButton-green float-end" id="attachlicenseBtn">Save</button>
 
             </div>
         </div>

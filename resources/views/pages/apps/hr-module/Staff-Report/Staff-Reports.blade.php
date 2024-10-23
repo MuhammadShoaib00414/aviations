@@ -75,8 +75,8 @@
                         <div class="row justify-content-center">
                             <h4 class="text-muted">Filter Criteria</h4>
                             <hr class="m-0">
-                            <div class="col mx-4 mt-4 ">
-                                <label class="mb-0 w-60px ms-2">Airline</label>
+                            <div class="col-lg-3 col-sm-6 mt-4 ">
+                                <label class="mb-0 ms-2">Airline</label>
                                 <select class="input rounded h-25px multiselect" id="airline_id" name="airline_ids[]" multiple >
 
                                     @foreach ($airlines as $airline)
@@ -89,19 +89,19 @@
 
                             </div>
 
-                            <div class="col mx-4 mt-4  ">
-                                <label class="mb-0 w-60px ms-2">Airport</label>
+                            <div class="col-lg-2 col-sm-6 mt-4  ">
+                                <label class="mb-0 ms-2">Airport</label>
                                 <select class="input rounded h-25px" data-control="select2"  id="airport_id" >
                                     <option disabled selected>Select Airport</option>
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}">
-                                            {{ $airport->iata_code }}
+                                            {{ $airport->iata_code }} | {{ $airport->icao_code }}
                                         </option>
                                     @endforeach
                                 </select>
                             </div>
-                            <div class="col mx-4 mt-4  ">
-                                <label class="w-60px ms-2">SLA</label>
+                            <div class="col-lg-2 col-sm-6 mt-4  ">
+                                <label class="mb-0 ms-2">SLA</label>
                                 <select class="input rounded h-25px multiselect" id="sla_service_id" name="sla_service_id[]" multiple>
 
                                     @foreach ($services as $service)
@@ -112,8 +112,8 @@
                                 </select>
                             </div>
 
-                            <div class="col mx-4 mt-4  ">
-                                <label class="mb-0 w-60px ms-2">Department</label>
+                            <div class="col-lg-3 col-sm-6 mt-4  ">
+                                <label class="mb-0 ms-2">Department</label>
                                 <select class="input rounded h-25px" data-control="select2"  id="department_id" >
                                     <option disabled selected>Select Department</option>
                                     @foreach ($departments as $department)
@@ -124,12 +124,12 @@
                                 </select>
                             </div>
 
-                            <div class="col mx-4 mt-4  ">
+                            <div class="col-lg-2 col-sm-6 mt-4  ">
                                 <div>
                                     <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" id="flightcheckbox" type="checkbox">
+                                    <input class="form-check-input w-17px h-15px mt-1-3 me-2" id="flightcheckbox" type="checkbox">
                                     <select class="input rounded h-25px ms-2 multiselect flight_multiselect" id="flight_id" name="flight_id[]" multiple>
 
                                     </select>
@@ -137,11 +137,11 @@
                             </div>
                         </div>
                         <div class="row justify-content-center">
-                            <div class="col mx-4 mt-2 d-flex justify-content-end align-items-center">
+                            <div class="col-lg-2 col-sm-6 mt-2 d-flex justify-content-end align-items-center">
                                 <label class="mt-6 mb-0">Export & Allocation Report</label>
                                 <input type="checkbox" class="input h-15px w-15px mt-6">
                             </div>
-                            <div class="col mx-4 mt-4 ">
+                            <div class="col-lg-2 col-sm-6 mt-4 ">
                                 <div>
                                     <label class=" fs-7 my-0 ms-lg-9">From</label>
                                 </div>
@@ -150,11 +150,11 @@
                                     <input class="datepicker  input  rounded h-25px ms-2" id="from_date">
                                 </div>
                             </div>
-                            <div class="col mx-4 mt-4   ">
+                            <div class="col-lg-2 col-sm-6 mt-4   ">
                                 <label class="my-0 ms-2">To </label>
                                 <input class="datepicker input  rounded h-25px" id="to_date">
                             </div>
-                            <div class="col mx-4 mt-4  ">
+                            <div class="col-lg-2 col-sm-6 mt-4  ">
                                 <div>
                                     <label class=" fs-7 my-0 ms-lg-9">Year</label>
                                 </div>
@@ -168,9 +168,9 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col mx-4 mt-4  ">
+                            <div class="col-lg-2 col-sm-6 mt-4  ">
                                 <div>
-                                    <label class=" fs-7 my-0 ms-lg-9">Month</label>
+                                    <label class=" fs-7 my-0 ms-2">Month</label>
                                 </div>
                                 <div class="d-flex">
 
@@ -191,9 +191,9 @@
                                     </select>
                                 </div>
                             </div>
-                            <div class="col mx-4 mt-4   ">
+                            <div class="col-lg-2 col-sm-6 mt-4   ">
                                 <div>
-                                    <label class=" fs-7 my-0 ms-lg-9">Period</label>
+                                    <label class=" fs-7 my-0 ms-2">Period</label>
                                 </div>
                                 <div class="d-flex">
 

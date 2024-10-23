@@ -779,7 +779,7 @@
                 </div>
                 <input type="hidden" id="moduleIdforupdate" name="moduleId" value="">
                 <div class="modal-footer pt-0">
-                    <button id="savePermissionsBtn" class="submitButton w-100px">Save Changes</button>
+                    <button id="savePermissionsBtn" class="submitButton submitButton-green w-100px">Save Changes</button>
                 </div>
             </div>
         </div>
@@ -809,7 +809,7 @@
                             </div>
                         </div>
                     </div>
-                
+
                     <input type="hidden" id="moduleIds" name="moduleId" value="">
                     <div class="modal-footer pt-0">
                         <button class="submitButton-red submitButton" data-bs-target="#editPermissions"

@@ -1318,7 +1318,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton w-100px">Save Changes</button>
+                    <button class="submitButton submitButton-green w-100px">Save Changes</button>
                 </div>
             </div>
         </div>
@@ -1378,7 +1378,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton w-100px">Save Changes</button>
+                    <button class="submitButton submitButton-green w-100px">Save Changes</button>
                 </div>
             </div>
         </div>
@@ -1444,7 +1444,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton w-100px">Save Changes</button>
+                    <button class="submitButton submitButton-green w-100px">Save Changes</button>
                 </div>
             </div>
         </div>
@@ -1503,7 +1503,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton w-100px">Save Changes</button>
+                    <button class="submitButton submitButton-green w-100px">Save Changes</button>
                 </div>
             </div>
         </div>

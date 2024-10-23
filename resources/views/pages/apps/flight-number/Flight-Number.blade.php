@@ -506,7 +506,7 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <div class=" d-flex mt-4">
-                        <button class="submitButton w-100px">Save Changes</button>
+                        <button class="submitButton submitButton-green w-100px">Save Changes</button>
                         <!-- <button type="button" aria-hidden="true" class="submitButton submitButton-red" data-bs-dismiss="modal" aria-label="Close">Back</button> -->
                     </div>
                 </div>

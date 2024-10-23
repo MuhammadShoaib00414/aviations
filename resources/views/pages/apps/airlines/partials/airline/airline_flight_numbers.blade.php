@@ -232,7 +232,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="submit" class="submitButton">Save</button>
+                    <button type="submit" class="submitButton submitButton-green">Save</button>
                 </div>
             </form>
         </div>

@@ -298,7 +298,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" id="saveNewGroupBtn" class="submitButton">Save</button>
+                <button type="button" id="saveNewGroupBtn" class="submitButton submitButton-green">Save</button>
             </div>
         </div>
     </div>

@@ -484,7 +484,7 @@
                                                             <button type="button"
                                                                 class="submitButton submitButton-red"
                                                                 data-bs-dismiss="modal">Back</button>
-                                                            <button type="submit" class="submitButton">Save</button>
+                                                            <button type="submit" class="submitButton submitButton-green">Save</button>
                                                         </div>
                                                     </form>
                                                 </div>

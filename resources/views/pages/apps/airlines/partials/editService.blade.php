@@ -8,7 +8,7 @@
     @endsection
 
     @push('styles')
-        
+
     @endpush
 
     <div class="card p-5">
@@ -328,13 +328,13 @@
                 </div>
             </form>
 
-            <button class="submitButton w-100px" type="button" id="btnsla">Save Changes</button>
+            <button class="submitButton submitButton-green w-100px" type="button" id="btnsla">Save Changes</button>
 
         </div>
     </div>
 
     @push('scripts')
-       
+
         <script>
             $(".kt_datepicker_8").flatpickr({
                 enableTime: true,

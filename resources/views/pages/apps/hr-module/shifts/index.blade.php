@@ -188,7 +188,7 @@
                         </div>
                     </div>
                     <div class="modal-footer pt-0">
-                        <button type="button" class="submitButton" id="submitShift">Save</button>
+                        <button type="button" class="submitButton submitButton-green" id="submitShift">Save</button>
                     </div>
                 </form>
                 <div id="response-message" class="alert d-none"></div>

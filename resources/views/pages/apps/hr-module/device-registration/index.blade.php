@@ -28,7 +28,7 @@
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add New Device
                 </button>
-        
+
             </div>
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
@@ -88,13 +88,13 @@
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
                                             <select class="form-select form-select-sm form-select-solid" name="filter_status"
                                                 id="filter_status">
-        
+
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
                                             </select>
                                         </div>
                                     </section>
-        
+
                                     <div class="d-flex justify-content-end">
                                         <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
                                             data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
@@ -216,13 +216,13 @@
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
                                             <select class="form-select form-select-sm form-select-solid" name="filter_status"
                                                 id="filter_status">
-        
+
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
                                             </select>
                                         </div>
                                     </section>
-        
+
                                     <div class="d-flex justify-content-end">
                                         <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
                                             data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
@@ -329,7 +329,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="button" class="submitButton">Save</button>
+                    <button type="button" class="submitButton submitButton-green">Save</button>
                 </div>
             </div>
         </div>

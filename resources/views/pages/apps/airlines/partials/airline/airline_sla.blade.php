@@ -590,7 +590,7 @@
                 </div>
             </div>
             <div class="modal-footer pt-0">
-                <button class="submitButton" type="button" id="btnservice_airport">Save</button>
+                <button class="submitButton submitButton-green" type="button" id="btnservice_airport">Save</button>
 
             </div>
         </div>
@@ -764,7 +764,7 @@
                 <div class="modal-footer pt-0">
                     <button type="button" class="submitButton submitButton-red w-100px" data-bs-dismiss="modal"
                         aria-label="Close">Back</button>
-                    <button type="submit" class="submitButton w-100px">Save</button>
+                    <button type="submit" class="submitButton submitButton-green w-100px">Save</button>
                 </div>
             </form>
         </div>
@@ -790,7 +790,7 @@
                 <div class="modal-footer pt-0">
                     <button type="button" class="submitButton submitButton-red w-100px" data-bs-dismiss="modal"
                         aria-label="Close">Back</button>
-                    <button type="submit" class="submitButton w-100px">Save</button>
+                    <button type="submit" class="submitButton submitButton-green w-100px">Save</button>
                 </div>
             </form>
         </div>

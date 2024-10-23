@@ -529,7 +529,7 @@
                         </div>
                         <div class="d-flex flex-stack">
                             <div class="d-flex">
-                                <button class="submitButton w-100px ms-0" onclick="trc_save()">Save Changes</button>
+                                <button class="submitButton submitButton-green w-100px ms-0" onclick="trc_save()">Save Changes</button>
                             </div>
                         </div>
                     </div>

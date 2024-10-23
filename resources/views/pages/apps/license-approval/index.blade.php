@@ -323,7 +323,7 @@
                         </form>
                     </div>
                     <div class="modal-footer pt-0">
-                        <button type="button" class="submitButton" id="submitlicenseform">Save</button>
+                        <button type="button" class="submitButton submitButton-green" id="submitlicenseform">Save</button>
                     </div>
                 </div>
             </div>

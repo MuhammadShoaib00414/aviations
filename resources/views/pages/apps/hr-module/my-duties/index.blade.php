@@ -426,7 +426,7 @@
                         </div>
                     </div>
                     <div class="modal-footer pt-0">
-                        <button class="submitButton storeRosterBtn w-100px">Save Changes</button>
+                        <button class="submitButton submitButton-green storeRosterBtn w-100px">Save Changes</button>
                     </div>
                 </form>
             </div>
