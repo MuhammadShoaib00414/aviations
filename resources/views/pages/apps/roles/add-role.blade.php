@@ -130,7 +130,7 @@
                     </th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody style="display:none">
                 {{-- @dd($rolesPermissions); --}}
                 @foreach($rolesPermissions as $module)
                     <tr>
@@ -232,7 +232,7 @@
                     @endforeach
                 @endforeach
             </tbody>
-            <tbody style="display:none">
+            <tbody >
                 <tr>
                     <td rowspan="59"
                         style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:gray">
