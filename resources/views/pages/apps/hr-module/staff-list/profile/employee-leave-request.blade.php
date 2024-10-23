@@ -335,7 +335,7 @@
                                         <label for="remark">{{ __('Remark') }}</label>
                                         <input type="hidden" name="changeStatus" id="changeStatus" value="changeStatus">
                                         <textarea id="remark" name="remark" class="form-control" rows="4"></textarea>
-                                        <button type="button" class="submitButton h-25px" id="save-change-btn">Save</button>
+                                        <button type="button" class="submitButton submitButton-green h-25px" id="save-change-btn">Save</button>
                                     </div>
 
                                 </div>

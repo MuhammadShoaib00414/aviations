@@ -708,7 +708,7 @@
                                             <button type="button" class="btn btn-primary btn-sm  me-3"
                                                 data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                                 fdprocessedid="bectcv">
-                                                <i class="ki-duotone ki-exit-down fs-2">
+                                                <i class="ki-duotone ki-exit-up fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
                                                 </i>
@@ -912,7 +912,7 @@
                                                 </div>
 
                                                 <div class="modal-footer pt-0">
-                                                    <button type="button" class="submitButton w-100px"
+                                                    <button type="button" class="submitButton submitButton-green w-100px"
                                                         id="submitCondition">Save Changes</button>
                                                 </div>
                                             </form>

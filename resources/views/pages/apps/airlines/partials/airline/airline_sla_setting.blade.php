@@ -171,7 +171,7 @@
                     </table>
                 </div>
             </form>
-            <button class="submitButton w-100px" type="button" id="btnsla">Save Changes</button>
+            <button class="submitButton submitButton-green w-100px" type="button" id="btnsla">Save Changes</button>
         </div>
     </div>
     <div class="modal fade" id="slaType" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"

@@ -81,7 +81,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" class="submitButton">Save Changes</button>
+                        <button type="submit" class="submitButton submitButton-green">Save Changes</button>
                     </div>
                 </form>
             </div>

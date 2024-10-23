@@ -23,11 +23,23 @@ use Illuminate\Http\Request;
 use Carbon\Carbon;
 use Yajra\DataTables\Facades\DataTables;
 use App\Models\Employee;
-use DB,Auth;
+use DB;
+use Auth;
 
 class AirlineController extends Controller
 {
- 
+
+    public function __construct()
+    {
+        // $this->middleware('auth');
+
+        // Middleware to restrict access based on permissions
+        // $this->middleware('permission:airline-create')->only(['create', 'store']);
+        // $this->middleware('permission:airline-view')->only('index');
+        // $this->middleware('permission:airline-edit')->only(['edit', 'update']);
+        // $this->middleware('permission:airline-delete')->only('destroy');
+    }
+
     public function index(Request $request)
     {
         // $s = Service::query()

@@ -35,7 +35,7 @@
         <div class="col-sm-5 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="lihj86">
-                    <i class="ki-duotone ki-exit-down fs-2">
+                    <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
@@ -169,7 +169,7 @@
                     </div>
                     <div class="modal-footer pt-0">
                         <div class="d-flex">
-                            <button type="submit" class="submitButton w-100px">Save Changes</button>
+                            <button type="submit" class="submitButton submitButton-green w-100px">Save Changes</button>
                         </div>
                     </div>
                 </form>

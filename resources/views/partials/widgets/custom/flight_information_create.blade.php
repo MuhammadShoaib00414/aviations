@@ -429,7 +429,7 @@
                                         <input type="text"  autocomplete="off" class="input rounded mb-1 border border-dark fs-8 border-opacity-50 h-25px">
                                     </div>
                                     <div class="col ps-2 mt-4 justify-content-end d-flex">
-                                        <button class="h-20px w-50px submitButton-green submitButton" id="addRowBtn">Add</button>
+                                        <button class="h-20px w-50px submitButton" id="addRowBtn">Add</button>
                                         <button class="h-20px w-65px mx-0 submitButton-red submitButton" id="removeButton">Remove</button>
                                     </div>
                                 </div>

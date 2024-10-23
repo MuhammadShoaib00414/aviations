@@ -115,7 +115,7 @@
                             <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
 
                             <select name="flight_no" multiple id="flight_no" class="multiselect">
-                               
+
                             </select>
 
                         </div>
@@ -153,7 +153,7 @@
     <hr>
 
     <div class="row detailHtmlContent">
-        
+
         <div class="col-lg-8 col-sm-6">
             <div class="container m-0 ps-0">
                 <div class="row mt-4">
@@ -173,7 +173,7 @@
                         <h1 class="flights-trckers-12">{{ $flight_details['departure_airport']['iata_code'] }} &nbsp;&nbsp;&nbsp;</h1>
                         <P><B>{{ $flight_details['departure_airport']['city'] }},
                         {{ $flight_details['departure_airport']['country']['name'] }}</B><br>{{ $flight_details['departure_airport']['name'] }}
-                            <br><b>STD:</b> 
+                            <br><b>STD:</b>
                             @if (isset($flight_details['flight']['std']['time']) and
                                     !empty($flight_details['flight']['std']['time']) and
                                     $flight_details['flight']['std']['time'] != '--')
@@ -182,7 +182,7 @@
                             @endif
                         </P>
                         <P class="mb-0">
-                            <b>ATD:</b> 
+                            <b>ATD:</b>
                             @if (isset($flight_details['flight']['atd']['time']) and
                                     !empty($flight_details['flight']['atd']['time']) and
                                     $flight_details['flight']['atd']['time'] != '--')
@@ -200,7 +200,7 @@
                             {{ $flight_details['arrival_airport']['iata_code'] }}</h1>
                         <P><B>{{ $flight_details['arrival_airport']['city'] }},
                         {{ $flight_details['arrival_airport']['country']['name'] }}</B><br>{{ $flight_details['arrival_airport']['name'] }}
-                            <br> <b>STA:</b> 
+                            <br> <b>STA:</b>
                             @if (isset($flight_details['flight']['sta']['time']) and
                                     !empty($flight_details['flight']['sta']['time']) and
                                     $flight_details['flight']['sta']['time'] != '--')
@@ -208,7 +208,7 @@
                                 <span style="font-weight: lighter; color: #000">{{ $flight_details['flight']['sta']['date'] }}</span>
                             @endif
                         </P>
-                        <P class="mb-0"> <b>ETA:</b> 
+                        <P class="mb-0"> <b>ETA:</b>
                             @if (isset($flight_details['flight']['eta']['time']) and
                                     !empty($flight_details['flight']['eta']['time']) and
                                     $flight_details['flight']['eta']['time'] != '--')
@@ -274,7 +274,7 @@
             <li class="nav-item-inner" role="presentation" >
                 <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 " {!! check_msg_available($flight_messages, 'CPM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_8" data-bs-toggle="tab" tabindex="-1" id="cpm_tab">CPM</a>
             </li>
-            
+
             <li class="nav-item-inner" role="presentation" >
                 <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 " {!! check_msg_available($flight_messages, 'PSM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_10" data-bs-toggle="tab" tabindex="-1" id="psm_tab">PSM</a>
             </li>
@@ -333,7 +333,7 @@
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                            <i class="ki-duotone ki-exit-down fs-2">
+                            <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
@@ -437,7 +437,7 @@
                     </tbody>
                 </table>
             </div>
-            
+
         </div>
         {{-- FLIGHTS--}}
 
@@ -458,7 +458,7 @@
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                            <i class="ki-duotone ki-exit-down fs-2">
+                            <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
@@ -1210,7 +1210,7 @@
     @push('scripts')
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
-            
+
             jQuery(document).ready(function() {
                 var baseUrl = "{{ asset('') }}";
                 $(document).on("change","#airline_id",function(){
@@ -1229,8 +1229,8 @@
                             $('#flight_no').empty();
 
                             response.forEach(function (flight) {
-                                let airportDetail = (flight.departure_airport?.iata_code || '') + 
-                                                    ' - ' + 
+                                let airportDetail = (flight.departure_airport?.iata_code || '') +
+                                                    ' - ' +
                                                     (flight.arrival_airport?.iata_code || '');
                                 let flightInfo = flight.flight_info.substring(2);
 
@@ -1253,7 +1253,7 @@
 
                 $(document).on('submit','#searchForm',function(e){
                     e.preventDefault();
-                    
+
                     var airline_id = $('select[name="airline_id"]').val()??[],
                     airport_id = $('select[name="airport_id"]').val()??[],
                     flight_no = $('select[name="flight_no"]').val()??[],
@@ -1422,10 +1422,10 @@
                         }
                     }
                 ];
-              
+
                 async function loadFlights() {
                     try {
-                      
+
                         var requestData = {
                             type: "GET",
                             dataType: "JSON",
@@ -1465,7 +1465,7 @@
                             $('#searchFlights').on('keyup', function() {
                                 table_1.search($('#searchFlights').val()).draw();
                             });
-                            
+
                             $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
                                 $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust().fixedHeader.adjust();
                             });
@@ -1479,7 +1479,7 @@
                         flightMessages();
                     }
                 }
-                
+
                 function flightMessages(){
                     var requestData = {
                         type: "GET",
