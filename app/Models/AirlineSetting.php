@@ -15,6 +15,11 @@ class AirlineSetting extends Model
     protected $fillable = [
         'airline_id', 
         'description',
+        'delay_tol',
+        'flight_numbers',
+        'delay_codes',
+        'airport_id',
+        'flight_auto_created_by'
     ];
 
     public function airline()

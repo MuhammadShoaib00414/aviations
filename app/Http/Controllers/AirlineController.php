@@ -27,7 +27,7 @@ use DB,Auth;
 
 class AirlineController extends Controller
 {
-
+ 
     public function index(Request $request)
     {
         // $s = Service::query()
