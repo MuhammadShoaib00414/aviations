@@ -48,7 +48,7 @@
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-2" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-down fs-2">
+                    <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
@@ -426,7 +426,7 @@
                         </div>
                     </div>
                     <div class="modal-footer pt-0">
-                        <button class="submitButton storeRosterBtn w-100px">Save Changes</button>
+                        <button class="submitButton submitButton-green storeRosterBtn w-100px">Save Changes</button>
                     </div>
                 </form>
             </div>

@@ -166,7 +166,7 @@
                 </div>
             </div>
             <div class="mt-4">
-                <button class="submitButton w-100px">Save Changes</button>
+                <button class="submitButton submitButton-green w-100px">Save Changes</button>
             </div>
 
 

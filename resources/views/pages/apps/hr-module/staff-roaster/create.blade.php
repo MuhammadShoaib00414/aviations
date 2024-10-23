@@ -112,7 +112,7 @@
             </tbody>
         </table>
     </div>
-    <button type="submit" class="submitButton">Save</button>
+    <button type="submit" class="submitButton submitButton-green">Save</button>
 </form>
 
 @push('scripts')
