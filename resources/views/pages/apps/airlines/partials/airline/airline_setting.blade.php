@@ -1,142 +1,14 @@
 <x-default-layout>
-    <style>
-        #editor-preview-container {
-            display: flex;
-        }
-
-        #editor-container {
-            flex: 1;
-        }
-
-        #editor-preview {
-            flex: 1;
-            text-align: center;
-            padding-left: 20px;
-        }
-
-        #cropped-preview {
-            max-width: 100%;
-            border: 1px solid #ddd;
-            padding: 5px;
-        }
-
-        .button-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .button-container .btn {
-            margin: 5px;
-        }
-
-        #imageEditorModal .modal-dialog {
-            max-width: 900px;
-        }
-
-        #editor-container {
-            flex: 2;
-        }
-
-        #editor-preview {
-            flex: 1;
-            text-align: center;
-            margin-left: 20px;
-        }
-
-        #cropped-preview {
-            max-width: 100%;
-            border: 1px solid #ccc;
-            padding: 5px;
-        }
-
-        .button-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .button-container .btn {
-            min-width: 100px;
-            margin: 5px;
-        }
-    </style>
-    <style>
-        #editor-preview-container {
-            display: flex;
-        }
-
-        #editor-container {
-            flex: 1;
-        }
-
-        #editor-preview {
-            flex: 1;
-            text-align: center;
-            padding-left: 20px;
-        }
-
-        #cropped-preview {
-            max-width: 100%;
-            border: 1px solid #ddd;
-            padding: 5px;
-        }
-
-        .button-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        .button-container .btn {
-            margin: 5px;
-        }
-
-        #imageEditorModal .modal-dialog {
-            max-width: 900px;
-        }
-
-        #editor-container {
-            flex: 2;
-        }
-
-        #editor-preview {
-            flex: 1;
-            text-align: center;
-            margin-left: 20px;
-        }
-
-        #cropped-preview {
-            max-width: 100%;
-            border: 1px solid #ccc;
-            padding: 5px;
-        }
-
-        .button-container {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-            margin-top: 20px;
-        }
-
-        .button-container .btn {
-            min-width: 100px;
-            margin: 5px;
-        }
-    </style>
 
     @section('title')
     Airline Setting
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
 
     <div class="d-flex align-items-start">
-
-
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
@@ -146,327 +18,213 @@
         </div>
     </div>
 
-
-
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
-
-    <div class="card p-5">
-        <div class="tabLowerTrc1 rounded p-1">
-            <form id="settingsForm" enctype="multipart/form-data" method="POST"
-                action="{{ route('admin.airline-settings.store') }}">
-                <form id="settingsForm" enctype="multipart/form-data" method="POST"
-                    action="{{ route('admin.airline-settings.store') }}">
-                    @csrf
-                    @php
-                        $id = Request::segment(2);
-                    @endphp
-
-                    <div class="d-flex content-center mb-3">
-                        <label class="w-175px">Logo</label>
-                        <input style="width:20%" id="logo-input" name="logo" type="file" class="input rounded">
-                    </div>
-                    <div class="d-flex content-center">
-                        <label class="w-175px">Logo Preview</label>
-                        <img id="logo-preview" src="" alt="Logo Preview" style="max-width: 150px; display: none;">
-                    </div>
-                    <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog"
-                        aria-labelledby="imageEditorModalLabel" aria-hidden="true">
-                        <div class="modal-dialog modal-lg">
-                            <div class="modal-content">
-                                <div class="modal-header darkbluebg text-white py-0 px-2">
-                                    <h5 class="modal-title fs-6 text-white fw-light" id="imageEditorModalLabel">
-                                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
-                                            height="35px">
-                                        Edit Image
-                                    </h5>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
-                                        data-bs-dismiss="modal" aria-label="Close">
-                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                    </button>
-                                </div>
-                                <div class="modal-body"
-                                    style="display: flex; justify-content: space-between; align-items: center;">
-                                    <div id="editor-container" style="flex: 2;">
-                                        <img id="image-to-edit" src="" alt="Image to Edit" style="max-width: 100%;">
-                                    </div>
-                                    <div id="editor-preview" style="flex: 1; text-align: center; margin-left: 20px;">
-                                        <img id="cropped-preview" src="" alt="Cropped Image Preview"
-                                            style="max-width: 100%; border: 1px solid #ccc;">
-                                    </div>
-                                </div>
-                                <div class="modal-footer py-3">
-                                    <div class="button-container">
-                                        <div class="row">
-                                            <div class="col-9">
-                                                <button class="submitButton w-100px" type="button" id="zoom-in">Zoom
-                                                    In</button>
-                                                <button class="submitButton w-100px" type="button" id="move-up">Move
-                                                    Up</button>
-
-                                                <button class="submitButton w-100px" type="button" id="move-right">Move
-                                                    Right</button>
-                                                <button class="submitButton w-100px" type="button"
-                                                    id="rotate-right">Rotate Right</button>
-
-                                                <button class="submitButton w-100px" type="button" id="scale-x">Flip
-                                                    Horizontal</button>
-                                                <button class="submitButton w-100px" type="button" id="zoom-out">Zoom
-                                                    Out</button>
-                                                <button class="submitButton w-100px" type="button" id="move-down">Move
-                                                    Down</button>
-
-                                                <button class="submitButton w-100px" type="button" id="move-left">Move
-                                                    Left</button>
-                                                <button class="submitButton w-100px" type="button"
-                                                    id="rotate-left">Rotate Left</button>
-                                                <button class="submitButton w-100px" type="button" id="scale-y">Flip
-                                                    Vertical</button>
-                                            </div>
-                                            <div class="col-3">
-                                                <button class="submitButton submitButton-red" type="button"
-                                                    id="reset">Reset</button>
-                                                <button class="submitButton submitButton-green w-90px" type="button"
-                                                    id="save-button">Save Image</button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <link href="{{asset('multiselect/jquery.multiselect.css')}}" rel="stylesheet" />
 
 
-
-                    <div class="col-lg-2 col-sm-6">
-                        @php
-                            $id = request('id');
-
-                            $GLOBALS['airline'] = $airline->where('id', $id)->first();
-
-                            $imagePath = $GLOBALS['airline']
-                                ? asset('storage/airline_img/' . $GLOBALS['airline']->picture)
-                                : null;
-                        @endphp
-
-
-                        @if ($imagePath)
-                            <img class="logo-img w-125px" src="{{ $imagePath }}" alt="">
-                        @endif
-                    </div>
-                    <div class="form-group">
-                        <label for="description">Description:</label>
-                        <textarea class="form-control" id="description" name="description"
-                            rows="4">{{ $airlineSetting->description ?? '' }}</textarea>
-                    </div>
+    <ul class="nav nav-tabs nav-line-tabs" id="airport-filter" role="tablist" style="border-bottom: none;">
+        <div class="d-flex w-50">
+            @foreach ($handling_airports as $index => $handling_airport)
+            <span role="presentation" class="mr-3 nav-item-inner">
+                <a role="tab" aria-selected="{{ $index == 0 ? 'true' : 'false' }}" href="javascript:void(0)"
+                    class="nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2 text-dark border-0 position-relative text-center filter-anchor airport-tab ms-2 {{ $index == 0 ? 'active' : '' }}"
+                    data-airport-id="{{ $handling_airport->id }}" data-airline-id="{{ $airline->id }}"
+                    id="airport-tab-{{ $handling_airport->id }}">
+                    {{ $handling_airport->iata_code }}
+                    <span class="underline"></span>
+                </a>
+            </span>
+            @endforeach
+        </div>
+    </ul>
 
 
-                    <input name="ticket_id" type="hidden" value="{{ $id }}">
+    <div class="tab-content mt-4" id="airport-fields">
+        <div class="airport-form">
+            <div class="form-group mb-3">
+                <label for="delay-tolerance">Delay Tolerance (In Minutes)</label>
+                <input type="number" class="form-control" id="delay-tolerance" placeholder="Enter delay tolerance">
+            </div>
+            <div class="form-group mb-3">
+                <label for="flight-no-not-parse">Flight No not to parse (Flight numbers)</label>
+                <select class="form-control" id="flight-no-not-parse" multiple="multiple"></select>
+            </div>
+
+            <div class="form-group mb-3">
+                <label for="delay-codes">Delay Codes</label>
+                <select class="form-control" id="delay-codes">
+                    <option value="Alpha">Alpha</option>
+                    <option value="Numeric">Numeric</option>
+                </select>
+            </div>
+            <div class="form-group mb-3">
+                <label for="delay-codes">Flight auto created by</label>
+                <select class="form-control" id="flight_auto_created_by" name="flight_auto_created_by"
+                    multiple="multiple">
+                    <option value="MVT">MVT</option>
+                    <option value="LDM">LDM</option>
+                    <option value="CPM">CPM</option>
+                    <option value="PSM">PSM</option>
+                    <option value="PTM">PTM</option>
+                    <option value="PAL">PAL</option>
+                    <option value="CAL">CAL</option>
+                </select>
+            </div>
 
 
-                    <input name="ticket_id" type="hidden" value="{{ $id }}">
-                    <button class="submitButton submitButton-green w-100px" type="submit" id="btnsla">Save Changes</button>
-                </form>
+            <!-- Save Changes Button -->
+            <button id="save-changes" class="btn btn-primary">Save Changes</button>
         </div>
     </div>
-
-
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
+    @push('scripts')
 
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/js/select2.min.js"></script>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css">
-    <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
+    <!-- <script src="{{ asset('vendor/flasher/flasher.min.js') }}"></script> -->
+    <script src="https://cdn.jsdelivr.net/npm/@flasher/flasher@1.1.1/dist/flasher.min.js"></script>
+    <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+
+
+
+
     <script>
-  document.addEventListener('DOMContentLoaded', function () {
-    const fileInput = document.getElementById('logo-input');
-    const logoPreview = document.getElementById('logo-preview');
-    const imageToEdit = document.getElementById('image-to-edit');
-    const saveButton = document.getElementById('save-button');
-    const croppedPreview = document.getElementById('cropped-preview');
-    let cropper;
-    let imageSaved = false;
+    $(document).ready(function() {
 
-    logoPreview.style.display = 'none';
+        // Initialize Select2 for flight numbers (with tags)
+        $('#flight-no-not-parse').select2({
+            tags: true, // Enable tagging
+            tokenSeparators: [',', ' '], // Allow comma and space as separators
+            placeholder: 'Enter flight numbers',
+            width: '100%'
+        });
 
-    function openModalWithCropper(imageSrc) {
-        imageToEdit.src = imageSrc;
-        $('#imageEditorModal').modal('show');
-        $('#imageEditorModal').on('shown.bs.modal', function () {
-            if (cropper) {
-                cropper.destroy();
-            }
-            cropper = new Cropper(imageToEdit, {
-                aspectRatio: NaN, // Allows free aspect ratio
-                viewMode: 1,
-                autoCropArea: 1, // Start with the entire image covered
-                scalable: true,
-                zoomable: true,
-                movable: true,
-                rotatable: true,
-                responsive: true,
-                ready: function () {
-                    const containerData = cropper.getContainerData();
-                    const cropBoxData = cropper.getCropBoxData();
-                    const imageData = cropper.getImageData();
+        $('#flight_auto_created_by').multiselect({
+            columns: 1,
+            texts: {
+                placeholder: 'Select',
+                search: 'Search'
+            },
+            search: true,
+            selectAll: true
+        });
 
-                    // Set the crop box to cover the entire image
-                    cropper.setCropBoxData({
-                        left: 0,
-                        top: 0,
-                        width: imageData.width,
-                        height: imageData.height
-                    });
+        // Automatically trigger click event on the first tab to make it active by default
+        var firstAirportTab = $('.airport-tab').first();
+        firstAirportTab.addClass('active'); // Mark the first tab as active
+        var firstAirportId = firstAirportTab.data('airport-id');
+        var firstAirlineId = firstAirportTab.data('airline-id');
 
-                    cropper.setCanvasData({
-                        left: 0,
-                        top: 0,
-                        width: containerData.width,
-                        height: containerData.height
-                    });
+        // Fetch data for the first airport by default on page load
+        fetchAirportFields(firstAirportId, firstAirlineId);
+
+        // Handle the click event on airport tabs
+        $('.airport-tab').on('click', function() {
+            // Remove active class from all tabs
+            $('.airport-tab').removeClass('active');
+
+            // Add active class to the clicked tab
+            $(this).addClass('active');
+
+            var airportId = $(this).data('airport-id');
+            var airlineId = $(this).data('airline-id');
+
+            // Fetch data from the backend for the selected tab (airport)
+            fetchAirportFields(airportId, airlineId);
+        });
+
+        // Fetch the fields from the database for the selected airport and airline
+        function fetchAirportFields(airportId, airlineId) {
+            $.ajax({
+                url: '/get-airport-settings', // Update this URL as needed for your route
+                type: 'GET',
+                data: {
+                    airport_id: airportId,
+                    airline_id: airlineId
                 },
-                crop: function () {
-                    updatePreview();
+                success: function(response) {
+                    // Populate the fields with the data from the server
+                    $('#delay-tolerance').val(response.delay_tolerance);
+
+                    // Split flight_numbers into an array
+                    var flightNumbersArray = response.flight_numbers ? response.flight_numbers
+                        .split(',') : [];
+
+                    // Clear existing tags and add new ones for flight numbers
+                    $('#flight-no-not-parse').empty();
+                    flightNumbersArray.forEach(function(flightNumber) {
+                        var newOption = new Option(flightNumber, flightNumber, true, true);
+                        $('#flight-no-not-parse').append(newOption).trigger('change');
+                    });
+
+                    $('#delay-codes').val(response.delay_codes);
+
+                    // Populate the 'Flight auto created by' field
+                    if (response.flight_auto_created_by) {
+                        var autoCreatedByArray = response.flight_auto_created_by.split(',');
+                        $('#flight_auto_created_by').val(autoCreatedByArray).multiselect(
+                        'reload'); // Update the multi-select with saved values
+                    } else {
+                        $('#flight_auto_created_by').val([]).multiselect(
+                        'reload'); // Clear if no data
+                    }
+                },
+
+                error: function(xhr) {
+                    console.error("Error fetching airport fields:", xhr.responseText);
                 }
             });
-
-            // Reattach event listeners to cropper controls
-            attachCropperEventListeners();
-        });
-    }
-
-    function updatePreview() {
-        if (cropper) {
-            const canvas = cropper.getCroppedCanvas({
-                width: 150,
-                height: 150
-            });
-            const dataURL = canvas.toDataURL('image/png');
-            croppedPreview.src = dataURL;
         }
-    }
 
-    fileInput.addEventListener('change', function (event) {
-        const file = event.target.files[0];
-        if (file) {
-            imageSaved = false;
-            const reader = new FileReader();
-            reader.onload = function (e) {
-                openModalWithCropper(e.target.result);
-            };
-            reader.readAsDataURL(file);
-        }
-    });
+        // Handle the form submission (Save Changes)
+        $('#save-changes').on('click', function() {
+            var airportId = $('.airport-tab.active').data('airport-id');
+            var airlineId = $('.airport-tab.active').data('airline-id');
 
-    saveButton.addEventListener('click', function () {
-        if (cropper) {
-            const canvas = cropper.getCroppedCanvas({
-                width: 800,
-                height: 800
-            });
-            const dataURL = canvas.toDataURL('image/png');
-            logoPreview.src = dataURL;
-            logoPreview.style.display = 'block';
+            var delayTolerance = $('#delay-tolerance').val();
+            var flightNumbers = $('#flight-no-not-parse').val();
+            var delayCodes = $('#delay-codes').val();
+            var flightAutoCreatedBy = $('#flight_auto_created_by').val(); // New field
 
-            imageSaved = true;
-            $('#imageEditorModal').modal('hide');
+            var flightNumbersString = flightNumbers.join(',');
 
-            canvas.toBlob(function (blob) {
-                const editedFile = new File([blob], fileInput.files[0].name, {
-                    type: 'image/png'
-                });
-
-                const dataTransfer = new DataTransfer();
-                dataTransfer.items.add(editedFile);
-                fileInput.files = dataTransfer.files;
-            });
-
-            cropper.destroy();
-            cropper = null;
-        }
-    });
-
-    function attachCropperEventListeners() {
-        document.getElementById('rotate-left').addEventListener('click', function () {
-            if (cropper) cropper.rotate(-90);
-        });
-
-        document.getElementById('rotate-right').addEventListener('click', function () {
-            if (cropper) cropper.rotate(90);
-        });
-
-        document.getElementById('zoom-in').addEventListener('click', function () {
-            if (cropper) cropper.zoom(0.1);
-        });
-
-        document.getElementById('zoom-out').addEventListener('click', function () {
-            if (cropper) cropper.zoom(-0.1);
-        });
-
-        document.getElementById('move-left').addEventListener('click', function () {
-            if (cropper) cropper.move(-10, 0);
-        });
-
-        document.getElementById('move-right').addEventListener('click', function () {
-            if (cropper) cropper.move(10, 0);
-        });
-
-        document.getElementById('move-up').addEventListener('click', function () {
-            if (cropper) cropper.move(0, -10);
-        });
-
-        document.getElementById('move-down').addEventListener('click', function () {
-            if (cropper) cropper.move(0, 10);
-        });
-
-        document.getElementById('scale-x').addEventListener('click', function () {
-            if (cropper) {
-                const scaleX = cropper.getData().scaleX * -1;
-                cropper.scaleX(scaleX);
+            if (!airportId || !airlineId || !delayTolerance || !flightNumbersString || !delayCodes || !
+                flightAutoCreatedBy) {
+                alert('Please fill in all fields.');
+                return;
             }
-        });
 
-        document.getElementById('scale-y').addEventListener('click', function () {
-            if (cropper) {
-                const scaleY = cropper.getData().scaleY * -1;
-                cropper.scaleY(scaleY);
-            }
-        });
-
-        document.getElementById('reset').addEventListener('click', function () {
-            if (cropper) cropper.reset();
-        });
-    }
-
-    $('#imageEditorModal').on('hidden.bs.modal', function () {
-        if (cropper) {
-            cropper.destroy();
-            cropper = null;
-        }
-
-        if (!imageSaved) {
-            // Clear the file input if the image was not saved
-            fileInput.value = '';
-            logoPreview.style.display = 'none';
-        }
-    });
-
-    // Initially attach event listeners when the script runs
-    attachCropperEventListeners();
-});
-
-
-
-    </script>
-
-    <script>
-        $(document).ready(function () {
-            $('.close').click(function () {
-                $('#imageEditorModal').modal('hide');
+            // Make an AJAX request to save the data
+            $.ajax({
+                url: '/save-airport-fields',
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    airport_id: airportId,
+                    airline_id: airlineId,
+                    delay_tolerance: delayTolerance,
+                    flight_numbers: flightNumbersString,
+                    delay_codes: delayCodes,
+                    flight_auto_created_by: flightAutoCreatedBy.join(
+                    ','), // Convert to comma-separated string
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $.get('/get-flash-message', function(flasherHtml) {
+                            $('#flash-message-container').html(flasherHtml);
+                        });
+                    }
+                },
+                error: function(xhr) {
+                    console.error("Error saving changes:", xhr.responseText);
+                    alert('Error saving changes.');
+                }
             });
         });
 
+
+    });
     </script>
+    @endpush
 
 </x-default-layout>

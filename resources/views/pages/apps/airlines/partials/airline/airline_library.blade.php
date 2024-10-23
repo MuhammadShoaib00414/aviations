@@ -301,8 +301,8 @@
             </li>
             @foreach ($folders ?? [] as $folder)
                 @if ($folder->parent_id === null)
-                    <li class="nav-item-inner mt-3" role="presentation">
-                        <a class=" nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
+                    <li class="nav-item-inner mt-3" role="presentation"  >
+                        <a class=" nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" style="margin-top: 1px"
                             role="tab" data-bs-toggle="tab" data-folder-id="{{ $folder->id }}">
                             {{ $folder->name }}
                             <span class="underline"></span>
@@ -669,7 +669,7 @@
                     </div>
                     <div class="col-12 d-flex mt-3">
                         <label for="timeLimit"class="w-150px">Time Limit:</label>
-                        <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit">
+                        <input  class="input rounded target-time-limit" id="timeLimit">
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
@@ -1178,52 +1178,31 @@
                 success: function(response) {
                     console.log(response);
 
-                    // Hide the modals and refresh the table
+                    // Hide the modal after successful save
                     $('#addnewlibrarymodal').modal('hide');
-                    // $('#readAndsignModal').modal('hide');
-                    // $('.modal-backdrop').remove();
-                    // Airline_LibraryTable.ajax.reload();
-                    Swal.fire({
-                        icon: 'success',
-                        title: response.message,
-                        confirmButtonText: 'OK'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            // Ensure DataTable is correctly reloaded
-                            if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
-                                $('#kt_table_airline_library2').DataTable().ajax.reload(null,
-                                    false); // Reload DataTable
-                            } else {
-                                console.error('DataTable not initialized');
-                            }
-                            // **Refresh the Read & Sign table**
-                            ReadAndSignTable.ajax.reload(null, false); // Reload "Read & Sign" table
-                            ReadAndSignTableStaff.ajax.reload(null,
-                                false); // Reload "Read & Sign Staff" table
+
+                        flasher.success(response.message); 
+                        if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
+                            $('#kt_table_airline_library2').DataTable().ajax.reload(null, false); 
                         }
-                    });
 
-                    // Handling selected locations
-                    var selectedLocationText = [];
-                    response.library.library_locations.forEach(function(location) {
-                        $('#location' + location.location_id).prop('checked', true);
-                        selectedLocationText.push(location.iata_code + '-' + location.icao_code);
-                    });
-
-                    // Update the display text above the dropdown
-                    $('#selectedLocations').val(selectedLocationText.join(', ')); // Use .val() for input fields
-
-                    // Handling the folder field
-                    $('#folder_id').val(response.library.folder_id).trigger('change');
+                        ReadAndSignTable.ajax.reload(null, false); 
+                        ReadAndSignTableStaff.ajax.reload(null, false); 
+                   
                 },
 
-                error: function() {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error occurred.',
-                        confirmButtonText: 'OK',
-                    });
-                },
+                error: function(xhr) {
+                    // Default error message
+                    var errorMessage = 'Error occurred while saving the library.';
+                    
+                    // If there's a specific error message from the server
+                    if (xhr.responseJSON && xhr.responseJSON.error) {
+                        errorMessage = xhr.responseJSON.error;
+                    }
+
+                    // Display error message using Flasher
+                    flasher.error(errorMessage); 
+                }
             });
         }
 
@@ -1897,7 +1876,7 @@
             console.log('Description:', description);
             var airlineId = document.getElementById('airline_id').value; // Assuming you have airline_id in your form
 
-            $.ajax({
+                $.ajax({
                 type: 'POST',
                 url: "{{ route('admin.airline.airline_folder_save') }}",
                 data: {
@@ -1911,56 +1890,66 @@
                 },
                 success: function(response) {
                     console.log(response);
+                        flasher.success(response.message); 
 
-                    if (response && response.folder) {
-                        // Get the select element where the folder should be added
                         var folderSelect = document.getElementById('folder_id');
 
-                        // Create a new option element for the newly created folder
                         var newOption = document.createElement('option');
-                        newOption.value = response.folder.id; // The ID of the newly created folder
-                        newOption.text = response.folder.name; // The name of the newly created folder
+                        newOption.value = response.folder.id; 
+                        newOption.text = response.folder.name; 
 
-                        // Append the new folder to the select dropdown
                         folderSelect.appendChild(newOption);
 
-                        // Optionally, you can select the newly added option
                         folderSelect.value = response.folder.id;
+
+                        if (!parent_id) { 
+                            var folderTabs = document.getElementById('folder-tabs'); 
+
+                            var newFolder = document.createElement('li');
+                            newFolder.classList.add('nav-item-inner');
+                            newFolder.setAttribute('role', 'presentation');
+
+                            var newFolderLink = document.createElement('a');
+                            newFolderLink.classList.add('nav-link', 'top-button', 'pt-0', 'pb-1', 'px-2', 'fs-6', 'subTab', 'ms-1', 'text-dark', 'rounded', 'border-0');
+                            newFolderLink.setAttribute('role', 'tab');
+                            newFolderLink.setAttribute('data-bs-toggle', 'tab');
+                            newFolderLink.setAttribute('data-folder-id', response.folder.id); 
+                            newFolderLink.innerText = response.folder.name; 
+
+                            var underlineSpan = document.createElement('span');
+                            underlineSpan.classList.add('underline');
+                            newFolderLink.appendChild(underlineSpan);
+
+                            newFolder.appendChild(newFolderLink);
+
+                            folderTabs.appendChild(newFolder);
+                        }
+
+                        $('#Create-Folder2').modal('hide');
+
+                        document.getElementById('folder_name').value = '';
+                        document.getElementById('parent_id').value = '';
+                        document.getElementById('description').value = '';
+                
+                },
+                error: function(xhr) {
+                    var errorMessage = 'Error occurred while saving the folder.';
+
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMessage = xhr.responseJSON.message;
                     }
 
-                    // Show success message using Swal
-                    Swal.fire({
-                        icon: 'success',
-                        title: response.message,
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-
-                    // Close the "Create Folder" modal only
-                    $('#Create-Folder2').modal('hide');
-
-                    // Clear input fields in the Create Folder modal
-                    document.getElementById('folder_name').value = '';
-                    document.getElementById('parent_id').value = '';
-                    document.getElementById('description').value = '';
-                    console.log(description);
-                },
-                error: function() {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error occurred.',
-                        text: 'Failed to add folder.',
-                    });
-                },
+                    flasher.error(errorMessage); 
+                }
             });
-        }
+
+}
     </script>
     <script>
         document.getElementById('openCreateFolderModal').addEventListener('click', function() {
-            // Keep the 'Add New Item in Library' modal open
+
             $('#addnewlibrarymodal').modal('show');
 
-            // Open the 'Create Folder' modal
             $('#Create-Folder2').modal('show');
         });
     </script>
