@@ -137,10 +137,10 @@
                             </div>
                         </div>
                         <div class="row justify-content-center">
-                            <div class="col-lg-2 col-sm-6 mt-2 d-flex justify-content-end align-items-center">
+                            {{-- <div class="col-lg-2 col-sm-6 mt-2 d-flex justify-content-end align-items-center">
                                 <label class="mt-6 mb-0">Export & Allocation Report</label>
                                 <input type="checkbox" class="input h-15px w-15px mt-6">
-                            </div>
+                            </div> --}}
                             <div class="col-lg-2 col-sm-6 mt-4 ">
                                 <div>
                                     <label class=" fs-7 my-0 ms-lg-9">From</label>
@@ -360,7 +360,7 @@
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-down fs-2">
+                                    <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -477,7 +477,7 @@
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-down fs-2">
+                                    <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -585,7 +585,7 @@
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-down fs-2">
+                                    <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -749,7 +749,7 @@
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-down fs-2">
+                                    <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -875,7 +875,7 @@
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-down fs-2">
+                                    <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -981,7 +981,7 @@
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-down fs-2">
+                                    <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -1086,7 +1086,7 @@
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-down fs-2">
+                                    <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>

@@ -50,7 +50,7 @@
 
     </div>
     <div class="d-flex justify-content-end w-50">
-        <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-green float-end w-100px pt-4 ps-3">SLA
+        <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-info float-end w-100px pt-3 ps-3">SLA
             Settings</a>
     </div>
 </ul>
