@@ -135,9 +135,9 @@
                 <input type="hidden" id="employeeId">
                 <input type="hidden" id="fieldType">
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary" id="saveDate">Save changes</button>
+            <div class="modal-footer pt-2">
+                <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="submitButton submitButton-green w-100px" id="saveDate">Save changes</button>
             </div>
         </div>
     </div>
@@ -192,7 +192,7 @@
             var selectedDate = $('#selectedDate').val();
             var licenseId = $('#licenseId').val();
             var employeeId = $('#employeeId').val();
-            var fieldType = $('#fieldType').val(); 
+            var fieldType = $('#fieldType').val();
             var status = $('#statusField').val();
 
             if (selectedDate) {
@@ -210,24 +210,24 @@
                     success: function(response) {
                         console.log('Success:', response);
 
-                       
+
                         $('#datePickerModal').modal('hide');
 
-                        
+
                         toastr.success('Record updated successfully!');
 
-                        
-                        var targetSpan = $('.clickable-na[data-license-id="' + licenseId + '"][data-employee-id="' + employeeId + '"][data-field="' + fieldType + '"]');
-                        targetSpan.text(selectedDate); 
 
-                       
+                        var targetSpan = $('.clickable-na[data-license-id="' + licenseId + '"][data-employee-id="' + employeeId + '"][data-field="' + fieldType + '"]');
+                        targetSpan.text(selectedDate);
+
+
                         if (fieldType === 'dex') {
-                            var dexDate = new Date(selectedDate); 
-                            var currentDate = new Date(); 
+                            var dexDate = new Date(selectedDate);
+                            var currentDate = new Date();
 
                             var statusDiv = $('td').find('.clickable-na[data-license-id="' + licenseId + '"][data-employee-id="' + employeeId + '"][data-field="dex"]').closest('td').next('td'); // Get the status cell
 
-                         
+
                             if (dexDate < currentDate) {
                                 statusDiv.html('<div class="bg-danger text-light text-center rounded w-75px fs-8 me-2">Expired</div>');
                             } else {
@@ -236,8 +236,8 @@
                         }
                     },
                     error: function(xhr, status, error) {
-                        console.error('Error:', error); 
-                        console.log(xhr.responseText); 
+                        console.error('Error:', error);
+                        console.log(xhr.responseText);
                     }
                 });
             }

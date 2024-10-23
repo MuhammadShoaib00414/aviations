@@ -68,7 +68,7 @@
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-down fs-2">
+                            <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
@@ -165,7 +165,7 @@
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-down fs-2">
+                            <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
@@ -779,7 +779,7 @@
                 </div>
                 <input type="hidden" id="moduleIdforupdate" name="moduleId" value="">
                 <div class="modal-footer pt-0">
-                    <button id="savePermissionsBtn" class="submitButton w-100px">Save Changes</button>
+                    <button id="savePermissionsBtn" class="submitButton submitButton-green w-100px">Save Changes</button>
                 </div>
             </div>
         </div>
@@ -809,7 +809,7 @@
                             </div>
                         </div>
                     </div>
-                
+
                     <input type="hidden" id="moduleIds" name="moduleId" value="">
                     <div class="modal-footer pt-0">
                         <button class="submitButton-red submitButton" data-bs-target="#editPermissions"

@@ -428,7 +428,8 @@ table.dataTable thead tr>.dtfc-fixed-left{
 .btn:not(.btn-outline):not(.btn-dashed):not(.btn-bordered):not(
         .border-hover
     ):not(.border-active):not(.btn-flush):not(.btn-icon).btn-sm {
-    padding: calc(0.5rem + 1px) calc(0.55rem + 1px);
+    padding: calc(0.5rem + -1px) calc(0.55rem + 1px);
+    height: 30px;
 }
 #handlingairport a,
 #tabstaffloc a {
@@ -515,7 +516,7 @@ textarea:valid ~ label {
     background-color: #ffffff;
     padding: 0rem;
     color: #032e66;
-    height: 4px;
+    height: 5px;
 }
 .input-group select.input {
     height: 24px;
@@ -579,7 +580,7 @@ textarea:valid ~ label {
     font-family: inherit;
     display: inline-block;
     width: 6.5em;
-    height: 35px;
+    height: 30px;
     background-color: #2e4362 !important;
     line-height: 0.5em;
     margin: 5px;
@@ -610,8 +611,8 @@ textarea:valid ~ label {
     border: 2px solid #ff6c00 !important;
 }
 .submitButton-info {
-    background-color:#6ab8db  !important;
-    border: 2px solid #6ab8db  !important;
+    background-color:#3279f5  !important;
+    border: 2px solid #3279f5  !important;
 }
 ::-webkit-scrollbar {
     width: 6px;

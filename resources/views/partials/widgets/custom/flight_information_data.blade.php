@@ -224,7 +224,7 @@
             </div>
         </div>
 
-        
+
 
         <div class="modal fade" id="adddelaycode" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
             aria-modal="true">
@@ -646,7 +646,7 @@
                                     $flight_delays_count = count($flight_delays);
                                 @endphp
                                 <div class="col ps-2 mt-4 justify-content-end d-flex">
-                                    <button class="h-20px w-50px submitButton-green submitButton"
+                                    <button class="h-20px w-50px submitButton"
                                         id="addRowBtn">Add</button>
                                     <button
                                         class="h-20px w-65px mx-0 submitButton-red submitButton removeButton">Remove</button>
@@ -3984,10 +3984,10 @@
     <div class="tab-pane staffTabContent" id="staffTab">
 
     </div>
-    
 
- 
-    
+
+
+
     <div class="clearfix"></div>
 
 
@@ -4152,7 +4152,7 @@
             }
         });
 
-     
+
         $('#add_aircraft_registration').on('click', function() {
             var aircraft_type_id = $('#aircraft_type_id').val();
             var name = $('#name').val();
@@ -4458,9 +4458,9 @@
     }
     function disableMultiselectOption() {
         var multiselect = $('.multiselect');
-        
+
         multiselect.find('option[disabled]').each(function() {
-            
+
             const $option = $(this);
             const optionValue = $option.val();
             var multiselectContainer = multiselect.next('.ms-options-wrap').find('input[type="checkbox"]');
@@ -4468,7 +4468,7 @@
             multiselectContainer.each(function() {
                 const $checkbox = $(this);
                 if ($checkbox.val() == optionValue) {
-                    $checkbox.prop('disabled', true); 
+                    $checkbox.prop('disabled', true);
                 }
             });
         });

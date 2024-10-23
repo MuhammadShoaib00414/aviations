@@ -252,7 +252,7 @@
                             <button type="button" class="submitButton submitButton-green w-100px">Add
                                 Flights</button>
                             <button type="button" class="submitButton ">Add all</button>
-                            <button id="saveReportButton" class="submitButton w-100px">Save Changes</button>
+                            <button id="saveReportButton" class="submitButton submitButton-green w-100px">Save Changes</button>
                             {{-- <button type="button" class="submitButton w-100px" id="saveReportButton">Save Changes</button> --}}
 
                         </div>

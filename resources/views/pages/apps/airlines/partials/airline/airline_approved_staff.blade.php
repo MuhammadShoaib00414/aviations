@@ -1,6 +1,6 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="add-button px-1 ms-2 col-lg-4 d-flex">
-        <select type="text" class="border-0 w-100 h-35px bg-opacity-10 bg-primary">
+        <select type="text" class="border-0 w-100 h-30px bg-opacity-10 bg-primary">
             <option>None Selected</option>
         </select>
         <button type="button" class="btn btn-primary btn-sm text-nowrap">Authorize
@@ -21,7 +21,7 @@
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
-                            <i class="ki-duotone ki-exit-down fs-2">
+                            <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>

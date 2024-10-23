@@ -229,7 +229,7 @@
                            <input type="hidden" name="user_profile" value="day_off">
 
                            <div class="col-lg-12 text-end">
-                               <input type="submit" value="{{ __('Save Changes') }}" class="submitButton" style="width: 8rem !important">
+                               <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green" style="width: 8rem !important">
                            </div>
 
                        </div>
@@ -304,7 +304,7 @@
                             </div>
 
                             <div class="modal-footer pr-0">
-                                {{ Form::submit(__('Save Changes'), ['class' => 'btn  btn-primary']) }}
+                                {{ Form::submit(__('Save Changes'), ['class' => ' submitButton submitButton-green w-100px']) }}
                             </div>
                             {{ Form::close() }}
                         </div>

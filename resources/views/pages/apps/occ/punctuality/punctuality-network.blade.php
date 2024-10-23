@@ -359,7 +359,7 @@
                                 <button type="button" class="btn btn-primary btn-sm  me-5"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                     fdprocessedid="5ztvpj">
-                                    <i class="ki-duotone ki-exit-down fs-2">
+                                    <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -525,7 +525,7 @@
                     <div class="d-flex justify-content-end exportBtns pe-9">
                         <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
-                            <i class="ki-solid ki-exit-down fs-2">
+                            <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
@@ -551,7 +551,7 @@
                         <div data-kt-docs-table-toolbar="base">
                             <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
                                 data-kt-menu-placement="bottom-end">
-                                <i class="ki-solid ki-filter fs-2">
+                                <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>

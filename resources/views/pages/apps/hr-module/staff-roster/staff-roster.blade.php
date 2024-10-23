@@ -206,7 +206,7 @@
                             <button type="button" class="submitButton submitButton-green w-100px">Add
                                 Flights</button>
                             <button type="button" class="submitButton ">Add all</button>
-                            <button type="button" class="submitButton w-100px">Save Changes</button>
+                            <button type="button" class="submitButton submitButton-green w-100px">Save Changes</button>
                         </div>
                     </div>
                 </div>

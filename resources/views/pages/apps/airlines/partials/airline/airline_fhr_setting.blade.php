@@ -18,8 +18,8 @@
 
     <div class="card p-5">
         <div class="tabLowerTrc1 rounded p-1">
-        
-            <button class="submitButton w-100px" type="button" id="btnsla">Save Changes</button>
+
+            <button class="submitButton submitButton-green w-100px" type="button" id="btnsla">Save Changes</button>
         </div>
     </div>
 </x-default-layout>

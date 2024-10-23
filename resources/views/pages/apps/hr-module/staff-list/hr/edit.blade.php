@@ -209,7 +209,7 @@
                             </div>
 
                             <div class="modal-footer pr-0">
-                                {{ Form::submit(__('Save Changes'), ['class' => 'btn  btn-primary']) }}
+                                {{ Form::submit(__('Save Changes'), ['class' => 'submitButton submitButton-green w-100px']) }}
                             </div>
                             {{ Form::close() }}
                         </div>
