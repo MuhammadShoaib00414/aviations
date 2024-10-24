@@ -17,9 +17,6 @@
         .permission-bg {
             background-color: #cfe2f3; /* Slightly different light blue for permissions */
         }
-        .permission-checkbox {
-            margin-right: 10px; /* Adjust spacing between checkboxes */
-        }
     </style>
     @section('title')
     Roles & Permissions
@@ -140,12 +137,12 @@
                 @foreach($permissionsByModule as $module => $subModules)
                     @foreach($subModules as $subModule => $permissions)
                         @php
-                            $subModuleName = ucwords(str_replace('-', ' ', $subModule));
+                            $subModuleName = ucwords(str_replace(['/', '-'], ' ', $subModule));
                             $permissionActions = []; 
                         @endphp
                         <tr>
                             <!-- Module Name -->
-                            @if ($loop->first)
+                            @if ($loop->first) <!-- Only show the module name for the first sub-module -->
                                 <td rowspan="{{ count($subModules) }}"
                                     style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:gray">
                                     <div class="d-flex justify-content-start ps-4 align-items-center">
@@ -161,22 +158,27 @@
                                 </div>
                             </td>
     
-                            <!-- Permissions -->
-                            <td style="background-color: #cfe2f3;">
-                                @foreach($permissions as $permission)
-                                    @php
-                                        $content = explode('.', $permission->name);
-                                        $action = ucfirst($content[1] ?? ''); 
-                                        $permissionActions[] = $action; 
-                                    @endphp
-                                @endforeach
-                                
-                                {{-- Display permissions in a single line --}}
-                                <div class="d-flex align-items-center">
-                                    @foreach($permissionActions as $action)
-                                        <div class="pe-2">
-                                            <input type="checkbox" class="h-15px w-15px">
-                                            <label class="bg-transparent ps-2">{{ $action }}</label>
+                            <!-- Permissions and Select All -->
+                            <td style="background-color: #cfe2f3;"> <!-- Slightly different light blue for permissions -->
+                                <div class="d-flex align-items-center" id="sub-module-{{ $loop->parent->index }}-{{ $loop->index }}">
+                                    
+                                    <!-- Select All Checkbox -->
+                                    <div class="pe-5 me-5">
+                                        <input type="checkbox" class="select-all" id="select-all-{{ $loop->parent->index }}-{{ $loop->index }}"
+                                               data-target="#sub-module-{{ $loop->parent->index }}-{{ $loop->index }} input[type=checkbox]">
+                                        <label class="bg-transparent ps-2" for="select-all-{{ $loop->parent->index }}-{{ $loop->index }}">Select All</label>
+                                    </div>
+    
+                                    <!-- Permission Checkboxes -->
+                                    @foreach($permissions as $permission)
+                                        @php
+                                            $content = explode('.', $permission->name);
+                                            $action = ucfirst($content[1] ?? ''); 
+                                            $permissionActions[] = $action; 
+                                        @endphp
+                                        <div class="pe-2 permission-checkbox">
+                                            <input type="checkbox" class="permission-checkbox" id="permission-{{ $loop->parent->index }}-{{ $loop->index }}-{{ $loop->iteration }}">
+                                            <label class="bg-transparent ps-2" for="permission-{{ $loop->parent->index }}-{{ $loop->index }}-{{ $loop->iteration }}">{{ $action }}</label>
                                         </div>
                                     @endforeach
                                 </div>
@@ -186,11 +188,23 @@
                 @endforeach
             </tbody>
         </table>
-    </div>    
-          
+    </div>
+         
 </x-default-layout>
 <style>
     .m_title {
         text-transform: capitalize;
     }
 </style>
+
+
+    
+<script>
+    // jQuery to handle the Select All functionality
+    $(document).ready(function() {
+        $('.select-all').change(function() {
+            const target = $(this).data('target');
+            $(target).prop('checked', this.checked);
+        });
+    });
+</script>
