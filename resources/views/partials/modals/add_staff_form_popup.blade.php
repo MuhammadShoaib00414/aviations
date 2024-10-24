@@ -27,7 +27,7 @@
         </div>
         @foreach ($flights as $flight)
         @php($times=calculate_flight_time($flights[0]->scheduled_departure_time, $flights[0]->scheduled_arrival_time, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
-        @php($rosterServices=getRosterServices($roster->id,$flight_id,$flight->service_id))
+        @php($rosterServices=getRosterServices($roster->id??0,$flight_id,$flight->service_id))
         @php($total_staff_reqs=$flight->dep_staff_req??0 + $flight->arr_staff_req??0 )
 
         @for($i = 0; $i < $total_staff_reqs; $i++)
