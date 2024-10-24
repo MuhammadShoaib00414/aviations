@@ -552,7 +552,6 @@ textarea:valid ~ label {
     fill: #c91508;
     stroke: #f7d1cf;
 }
-
 .flatpickr-calendar {
     width: 70px !important;
     font-size: 0.9rem !important;
@@ -973,6 +972,12 @@ table.dataTable thead > tr > th.sorting {
 .w-170px {
     width: 170px;
 }
+.w-22px {
+    width: 22px;
+}
+.h-22px {
+    height: 22px;
+}
 table.dataTable td,
 table.dataTable th {
     box-sizing: inherit !important;
@@ -1011,7 +1016,6 @@ table.dataTable.table-striped > tbody > tr.odd > * {
 --bs-blue: #3279f5 ;
 --bs-pink: #ff4181;
 }
-
 .bg-green{
 background-color:#24b29a;
 }
@@ -1021,4 +1025,14 @@ background-color:#3279f5;
 .bg-pink{
 background-color:#ff4181;
 }
-
+.ki-duotone, .ki-outline, .ki-solid {
+    color: white !important;
+}
+i.bi, i[class^=fonticon-], i[class*=" fonticon-"], i[class^=fa-], i[class*=" fa-"], i[class^=la-], i[class*=" la-"] {
+    color:White !important;
+    line-height: 0;
+    font-size: 1.3rem;
+}
+.fa-file-plus::before {
+    content: "\f319";
+}

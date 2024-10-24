@@ -103,20 +103,20 @@
                                     <div class="button-container">
                                         <div class="row">
                                             <div class="col-9">
-                                                <button class="submitButton w-100px" type="button" id="zoom-in">Zoom In</button>
-                                                <button class="submitButton w-100px" type="button" id="move-up">Move Up</button>
-                                                <button class="submitButton w-100px" type="button" id="move-right">Move Right</button>
-                                                <button class="submitButton w-100px" type="button" id="rotate-right">Rotate Right</button>
-                                                <button class="submitButton w-100px" type="button" id="scale-x">Flip Horizontal</button>
-                                                <button class="submitButton w-100px" type="button" id="zoom-out">Zoom Out</button>
-                                                <button class="submitButton w-100px" type="button" id="move-down">Move Down</button>
-                                                <button class="submitButton w-100px" type="button" id="move-left">Move Left</button>
-                                                <button class="submitButton w-100px" type="button" id="rotate-left">Rotate Left</button>
-                                                <button class="submitButton w-100px" type="button" id="scale-y">Flip Vertical</button>
+                                                <button class="submitButton w-95px" type="button" id="zoom-in">Zoom In</button>
+                                                <button class="submitButton w-95px" type="button" id="move-up">Move Up</button>
+                                                <button class="submitButton w-95px" type="button" id="move-right">Move Right</button>
+                                                <button class="submitButton w-95px" type="button" id="rotate-right">Rotate Right</button>
+                                                <button class="submitButton w-95px text-nowrap" type="button" id="scale-x">Flip Horizontal</button>
+                                                <button class="submitButton w-95px" type="button" id="zoom-out">Zoom Out</button>
+                                                <button class="submitButton w-95px" type="button" id="move-down">Move Down</button>
+                                                <button class="submitButton w-95px" type="button" id="move-left">Move Left</button>
+                                                <button class="submitButton w-95px" type="button" id="rotate-left">Rotate Left</button>
+                                                <button class="submitButton w-95px" type="button" id="scale-y">Flip Vertical</button>
                                             </div>
-                                            <div class="col-3">
-                                                <button class="submitButton submitButton-red" type="button" id="reset">Reset</button>
-                                                <button class="submitButton submitButton-green w-90px" type="button" id="save-button">Save Image</button>
+                                            <div class="col-3 d-flex">
+                                                <button class="submitButton submitButton-red ms-0" type="button" id="reset">Reset</button>
+                                                <button class="submitButton submitButton-green w-90px me-0" type="button" id="save-button">Save Image</button>
                                             </div>
                                         </div>
                                     </div>
