@@ -19,6 +19,7 @@ class Messages extends Model
         'subject',
         'source',
         'received_datetime',
+        'comment',
     ];
 
     public function flight()
