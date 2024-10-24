@@ -184,13 +184,13 @@
                     <div class="col-md-6">
                         <div class="form-group">
                             {{ Form::label('start_dates', __('Start Date'), ['class' => 'col-form-label pb-0']) }}
-                            {{ Form::text('start_dates', null, ['class' => 'input rounded h-25px d_week datepickers current_date', 'autocomplete' => 'off', 'id' => 'start_dates']) }}
+                            {{ Form::text('start_dates', null, ['class' => 'input rounded h-25px d_week datetimepicker-input current_date', 'autocomplete' => 'off', 'id' => 'start_dates']) }}
                         </div>
                     </div>
                     <div class="col-md-6">
                         <div class="form-group">
                             {{ Form::label('end_dates', __('End Date'), ['class' => 'col-form-label pb-0']) }}
-                            {{ Form::text('end_dates', null, ['class' => 'input rounded h-25px d_week datepickers current_date', 'autocomplete' => 'off', 'id' => 'end_dates']) }}
+                            {{ Form::text('end_dates', null, ['class' => 'input rounded h-25px d_week datetimepicker-input current_date', 'autocomplete' => 'off', 'id' => 'end_dates']) }}
                         </div>
                     </div>
                 </div>
@@ -201,14 +201,10 @@
                             <input type="text" id="total_days_show" class="input rounded h-25px" readonly>
                         </div>
                     </div>
-
-
-
-
                     <div class="col-md-12">
                         <div class="form-group">
                             {{ Form::label('Leave Reason', __('Leave Reason'), ['class' => 'col-form-label pb-0']) }}
-                            <textarea name="leave_reason" class="input rounded" id="" cols="30" rows="3"></textarea>
+                            <textarea name="leave_reason" class="input rounded" cols="30" rows="3"></textarea>
                         </div>
                     </div>
                 </div>
@@ -222,18 +218,18 @@
         {{ Form::close() }}
     </div>
 </div>
-@push('script')
+
 <script>
     $(document).ready(function() {
+        // Trigger change for employee_id
         setTimeout(() => {
             var employee_id = $('#employee_id').val();
             if (employee_id) {
                 $('#employee_id').trigger('change');
             }
         }, 100);
-    });
 
-    $(document).ready(function() {
+        // Set current date for datepickers
         var now = new Date();
         var month = (now.getMonth() + 1);
         var day = now.getDate();
@@ -242,54 +238,45 @@
         var today = now.getFullYear() + '-' + month + '-' + day;
         $('.current_date').val(today);
 
-        $('.datepickers').datepicker({
-            changeYear: true,
-            yearRange: "1900:2030",
-            dateFormat: "yy-mm-dd",
-            onSelect: function(dateText, inst) {
-                if (inst.id === "start_dates") {
-                    var startDate = $(this).val();
-                    $("#end_dates").datepicker("option", "minDate", startDate);
+        // Initialize datetimepicker
+        $('.datetimepicker-input').datetimepicker({
+            format: 'Y-m-d', // Format adjusted for the datetimepicker library
+            timepicker:false,
+            onSelectDate: function(current_date) {
+                if ($(this).attr('id') === "start_dates") {
+                    $("#end_dates").datetimepicker("option", "minDate", current_date);
                     calculateTotalDays();
-                } else if (inst.id === "end_dates") {
+                } else if ($(this).attr('id') === "end_dates") {
                     calculateTotalDays();
                 }
             }
         });
 
-        $('#start_dates').val(today);
+        $('#start_dates').val(today); // Set start date to today's date
 
+        // Calculate total days function
         function calculateTotalDays() {
             var startDate = $('#start_dates').val();
             var endDate = $('#end_dates').val();
-
-            console.log("Start Date: ", startDate);
-            console.log("End Date: ", endDate);
 
             if (startDate && endDate) {
                 var start = new Date(startDate);
                 var end = new Date(endDate);
 
-                console.log("Parsed Start Date: ", start);
-                console.log("Parsed End Date: ", end);
-
                 if (!isNaN(start) && !isNaN(end) && end >= start) {
                     var timeDiff = end - start;
                     var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1; // Include end date
-
-                    console.log("Total Days: ", daysDiff);
-
                     $('#total_days_show').val(daysDiff);
                 } else {
-                    $('#total_days_show').val('');
+                    $('#total_days_show').val(''); // Reset if invalid dates
                 }
             } else {
-                $('#total_days_show').val('');
+                $('#total_days_show').val(''); // Reset if dates are not filled
             }
         }
 
-        $('#start_dates, #end_dates').on('change', function() {
-            calculateTotalDays();
-        });
-    </script>
-@endpush
+        // Trigger total days calculation when dates change
+        $('#start_dates, #end_dates').on('change', calculateTotalDays);
+    });
+</script>
+

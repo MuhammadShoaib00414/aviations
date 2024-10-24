@@ -22,6 +22,7 @@ use App\Models\HRM\RosterServiceClient;
 use App\Models\HRM\Service;
 use App\Models\Admin\Sla;
 use App\Models\HRM\StaffBreak;
+use App\Models\HRM\User;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
@@ -29,9 +30,35 @@ use Carbon\Carbon;
 
 class StaffReportController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $hrm_employees = Employee::with(['position', 'department', 'user.airport'])->get();
+//        if($request->exp_airport_id){
+//
+//            $userIds = \App\Models\User::where('airport_id', $request->exp_airport_id)->pluck('id');
+//            $hrm_employees = Employee::with(['position', 'department', 'user.airport'])
+//                ->whereIn('user_id', $userIds)
+//                ->get();
+//        }else{
+//            $hrm_employees = Employee::with(['position', 'department', 'user.airport'])->get();
+//        }
+
+        if ($request->ajax()) {
+            // Fetch filtered employees
+            $userIds = \App\Models\User::where('airport_id', $request->exp_airport_id)->pluck('id');
+            $hrm_employees = Employee::with(['position', 'department', 'user.airport'])
+                ->whereIn('user_id', $userIds)
+                ->get();
+            $license_approvals = LicenseApproval::all();
+
+            return response()->json([
+                'hrm_employees' => $hrm_employees,
+                'license_approvals' => $license_approvals
+            ]);
+        }else{
+            $hrm_employees = Employee::with(['position', 'department', 'user.airport'])->get();
+        }
+
+
 
         $license_approvals = LicenseApproval::all();
 

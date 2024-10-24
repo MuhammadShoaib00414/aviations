@@ -1,0 +1,76 @@
+  public function airline_service(Request $request)
+    {
+        addJavascriptFile('assets/js/custom/lodash.min.js');
+        addJavascriptFile('assets/js/custom/crud.js');
+
+        if ($request->ajax()) {
+            $instance = Airline::query()->orderBy('name', 'asc');
+
+            if ($request->has('filter_status')) {
+                $instance->whereActive($request->get('filter_status'));
+            } else {
+                $instance->whereActive('Y');
+            }
+
+
+            $services = Service::all();
+
+            return DataTables::of($instance)
+                ->addIndexColumn()
+                ->addColumn('picture', function ($row) {
+                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
+                    return '<div class="btn-group btn-group-sm my-2" role="group">
+                                <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '"><img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/></a>
+                            </div>';
+                })
+                ->editColumn('name', function ($row) {
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
+                })
+                ->editColumn('icao', function ($row) {
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+                })
+                ->editColumn('iata', function ($row) {
+                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+                })
+
+
+
+                ->addColumn('sla', function ($row) use ($services) {
+                    $slaData = [];
+
+                    // Assuming $row has a relationship named 'airlineSlas'
+                    $airlineSlas = $row->airlineSlas;
+
+
+                    // Loop through the $services array
+                    foreach ($services as $service) {
+                        // Check if the current service is assigned to the current row's airlineSlas
+                        $serviceAssigned = $airlineSlas->contains('service_id', $service->id);
+
+                        // Determine whether the checkbox should be checked or not
+                        $isChecked = $serviceAssigned ? 'checked' : '';
+
+                        // Build an array with HTML checkboxes, styled with inline CSS
+                        // $checkboxStyle = 'width: 18px; height: 18px; border: 2px solid #3498db; border-radius: 4px; display: inline-block; position: relative;';
+                        $checkedStyle = $serviceAssigned ? 'background-color: #3498db; border: 2px solid #3498db;' : '';
+                        $disabledStyle = 'opacity: 0.6; cursor: not-allowed;';
+
+                        $slaData[] = '<div class="checkbox-container"><input class="disableInput" type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" aria-disabled="true" disabled></div>';
+                    }
+
+                    // Return the array of checkboxes for the 'sla' column
+                    return $slaData;
+                })
+
+
+
+
+                ->filterColumn('country', function ($query, $keyword) {
+                    $query->whereHas("country", function ($q) use ($keyword) {
+                        $q->where("name", $keyword);
+                    });
+                })
+                ->rawColumns(['picture', 'name', 'icao', 'iata', 'sla'])
+                ->make(true);
+        }
+    }
