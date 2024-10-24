@@ -47,6 +47,7 @@ class Flight extends Model
         'ptd',
         'etd',
         'atd',
+        'update_atd',
         'abn',
         'etot',
         'arrival_date',
@@ -55,6 +56,7 @@ class Flight extends Model
         'eta',
         'tdn',
         'ata',
+        'update_ata',
         'rtr',
         'fr',
         'frb',
@@ -158,7 +160,8 @@ class Flight extends Model
         'codeshares',
         'codeshares_iata',
         'is_processed',
-        'etd_sta'
+        'etd_sta',
+        'comment',
     ];
 
 

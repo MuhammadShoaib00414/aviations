@@ -355,7 +355,7 @@
                                             </div>
                                         </td>
                                         <td class="g-row">
-                                            {{ $flight_details['flight']['atd']['day_time'] ?? '--' }}
+                                            <span style="color:{{$flight_details['flight']['update_atd']?'blue':''}}">{{ $flight_details['flight']['atd']['day_time'] ?? '--' }}</span>
                                         </td>
                                         <td class="y-row text-start ps-2">
                                             <div class="d-flex h-10px">
@@ -364,7 +364,8 @@
                                             </div>
                                         </td>
                                         <td class="g-row">
-                                            {{ $flight_details['flight']['ata']['day_time'] ?? '--' }}
+                                            
+                                            <span style="color:{{$flight_details['flight']['update_ata']?'blue':''}}">{{ $flight_details['flight']['ata']['day_time'] ?? '--' }}</span>
                                         </td>
                                     </tr>
                                     <tr>
