@@ -118,9 +118,9 @@
                 <input type="hidden" id="employeeId">
                 <input type="hidden" id="fieldType">
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-                <button type="button" class="btn btn-primary" id="saveDate">Save changes</button>
+            <div class="modal-footer pt-2">
+                <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Close</button>
+                <button type="button" class="submitButton submitButton-green w-100px" id="saveDate">Save changes</button>
             </div>
         </div>
     </div>

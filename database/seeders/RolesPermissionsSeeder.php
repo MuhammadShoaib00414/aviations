@@ -2,10 +2,10 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use App\Models\User;
 
 class RolesPermissionsSeeder extends Seeder
 {
@@ -14,59 +14,52 @@ class RolesPermissionsSeeder extends Seeder
      */
     public function run(): void
     {
+        // Define abilities for permissions
         $abilities = [
             'read',
             'write',
             'create',
         ];
 
+        // Define nested permissions for "Super Admin"
         $permissions_by_role = [
-            'administrator' => [
-                'user management',
-                'content management',
-                'financial management',
-                'reporting',
-                'payroll',
-                'disputes management',
-                'api controls',
-                'database management',
-                'repository management',
-            ],
-            'developer' => [
-                'api controls',
-                'database management',
-                'repository management',
-            ],
-            'analyst' => [
-                'content management',
-                'financial management',
-                'reporting',
-                'payroll',
-            ],
-            'support' => [
-                'reporting',
-            ],
-            'trial' => [
+            'super admin' => [
+                'admin' => [
+                    'Airline' => [
+                        'Airline/Operators',
+                        'Airline Info',
+                        'Airline Services',
+                        'Airline Handling Airports',
+                    ],
+                ],
             ],
         ];
 
-        foreach ($permissions_by_role['administrator'] as $permission) {
-            foreach ($abilities as $ability) {
-                Permission::create(['name' => $ability . ' ' . $permission]);
-            }
-        }
+        $full_permissions_list = [];
 
+        // Loop through the roles and permissions
         foreach ($permissions_by_role as $role => $permissions) {
-            $full_permissions_list = [];
-            foreach ($abilities as $ability) {
-                foreach ($permissions as $permission) {
-                    $full_permissions_list[] = $ability . ' ' . $permission;
+            foreach ($permissions as $admin_category => $admin_permissions) {
+                // Check if the permission contains a sub-permission structure
+                if (is_array($admin_permissions)) {
+                    foreach ($admin_permissions as $category => $sub_permissions) {
+                        foreach ($sub_permissions as $sub_permission) {
+                            foreach ($abilities as $ability) {
+                                $permission_name = $ability . ' ' . $sub_permission;
+                                Permission::firstOrCreate(['name' => $permission_name]);
+                                $full_permissions_list[] = $permission_name;
+                            }
+                        }
+                    }
                 }
             }
-            Role::create(['name' => $role])->syncPermissions($full_permissions_list);
+
+            // Create the "Super Admin" role and sync all permissions
+            $role_instance = Role::firstOrCreate(['name' => $role]);
+            $role_instance->syncPermissions($full_permissions_list);
         }
 
-        User::find(1)->assignRole('administrator');
-        User::find(2)->assignRole('developer');
+        // Assign the "Super Admin" role to a user (adjust user ID as necessary)
+        User::find(11)->assignRole('super admin');
     }
 }

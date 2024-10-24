@@ -239,7 +239,7 @@
                                         <div class="d-flex justify-content-end exportBtns">
                                             <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                                                 data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                                                <i class="ki-duotone ki-exit-down fs-2">
+                                                <i class="ki-duotone ki-exit-up fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
                                                 </i>
@@ -345,7 +345,7 @@
                                 </div>
                             </div>
                         {{-- All Flights End --}}
-                        
+
                         {{-- Departure Begin --}}
                             <div class="tab-pane fade show  bg-color-white  w-100" id="departureTab">
                                 <div class="row">
@@ -364,7 +364,7 @@
                                         <div class="d-flex justify-content-end exportBtns">
                                             <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                                                 data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                                                <i class="ki-duotone ki-exit-down fs-2">
+                                                <i class="ki-duotone ki-exit-up fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
                                                 </i>
@@ -489,7 +489,7 @@
                                         <div class="d-flex justify-content-end exportBtns">
                                             <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                                                 data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                                                <i class="ki-duotone ki-exit-down fs-2">
+                                                <i class="ki-duotone ki-exit-up fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
                                                 </i>
@@ -596,7 +596,7 @@
                             </div>
                         {{-- Arrival End --}}
 
-                        
+
                     </div>
                 </div>
 
@@ -617,7 +617,7 @@
                             <div class="d-flex justify-content-end exportBtns pe-9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-down fs-2">
+                                    <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -742,7 +742,7 @@
         <script>
             jQuery(document).ready(function() {
                 var baseUrl = "{{ asset('') }}";
-                
+
                 $(document).on("change","#airline_id",function(){
                     var airline_ids = $(this).val();
                     var request;
@@ -759,8 +759,8 @@
                             var flight_no = "{{$flight_no}}";
                             let flightNumbers = flight_no.split('-');
                             response.forEach(function (flight) {
-                                let airportDetail = (flight.departure_airport?.iata_code || '') + 
-                                                    ' - ' + 
+                                let airportDetail = (flight.departure_airport?.iata_code || '') +
+                                                    ' - ' +
                                                     (flight.arrival_airport?.iata_code || '');
                                 let flightInfo = flight.flight_info.substring(2);
                                 let isSelected = flightNumbers.includes(flight.id.toString());
@@ -799,8 +799,8 @@
                             var flight_no = "{{$flight_no}}";
                             let flightNumbers = flight_no.split('-');
                             response.forEach(function (flight) {
-                                let airportDetail = (flight.departure_airport?.iata_code || '') + 
-                                                    ' - ' + 
+                                let airportDetail = (flight.departure_airport?.iata_code || '') +
+                                                    ' - ' +
                                                     (flight.arrival_airport?.iata_code || '');
                                 let flightInfo = flight.flight_info.substring(2);
                                 let isSelected = flightNumbers.includes(flight.id.toString());
@@ -1011,7 +1011,7 @@
                                 fixedHeader: true,
                                 scrollX: true,
                                 enableExport: true,
-                                // dom: 'lfrtip',                                
+                                // dom: 'lfrtip',
                                 // dom: 't<"bottom"ilp>',
                                 // buttons: [
                                 //     'copy', 'csv', 'excel', 'pdf', 'print'
@@ -1042,7 +1042,7 @@
                                 fixedHeader: true,
                                 scrollX: true,
                                 enableExport: true,
-                                // dom: 'lfrtip',                                
+                                // dom: 'lfrtip',
                                 // dom: 't<"bottom"ilp>',
                                 // buttons: [
                                 //     'copy', 'csv', 'excel', 'pdf', 'print'
@@ -1073,7 +1073,7 @@
                                 fixedHeader: true,
                                 scrollX: true,
                                 enableExport: true,
-                                // dom: 'lfrtip',                                
+                                // dom: 'lfrtip',
                                 // dom: 't<"bottom"ilp>',
                                 // buttons: [
                                 //     'copy', 'csv', 'excel', 'pdf', 'print'
@@ -1134,7 +1134,7 @@
                             fixedHeader: true,
                             scrollX: true,
                             enableExport: true,
-                            // dom: 'lfrtip',                                
+                            // dom: 'lfrtip',
                             // dom: 't<"bottom"ilp>',
                             // buttons: [
                             //     'copy', 'csv', 'excel', 'pdf', 'print'

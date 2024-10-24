@@ -86,14 +86,14 @@
         @if ($loop->last || $availability->days !== $employeenotavailability[$loop->index + 1]->days)
 </div>
 </div>
-@endif  
+@endif
 @endforeach
 
 <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
 <input type="hidden" name="staff_id" id="staff_id" value="{{ $userDetail->id }}">
 <input type="hidden" name="user_profile" value="not_work_availability">
 <div class="col-lg-12 text-end">
-    <input type="submit" value="{{ __('Save Changes') }}" class="submitButton" style="width: 8rem !important">
+    <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green" style="width: 8rem !important">
 </div>
 </div>
 
