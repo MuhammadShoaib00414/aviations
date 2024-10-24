@@ -4,7 +4,7 @@
     @endsection
     @push('styles')
         <style>
-            .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 80px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.25rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
+            .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 47px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.25rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
             .showAddFlightFields{display:flex !important;}
             table.dataTable tbody td.td-alignment{text-align: center;vertical-align: middle;padding: 0;}
             .td-flt-no{width: 35px;margin: 0 auto;display: flex;align-items: flex-start;justify-content: flex-start;}
@@ -32,7 +32,7 @@
             .mh-21px {max-height:21px!important;}
             .lightBlueBtn {background:#075aaa!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
             .redBtn {background:#eb2226!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
-            .greenBtn {background:rgb(12, 175, 85)!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
+            .greenBtn {background:rgb(12, 175, 85)!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;font-size:0.65rem!important;}
             .yellowBtn {background:rgb(240, 160, 11)!important;color: var(--bs-primary-inverse) !important;padding: 2px 4px 2px 4px !important;border-radius: 0.2rem;font-size:0.65rem!important;}
             .dataTables_wrapper .dataTables_scrollHeadInner {width: 100% !important;}
             .dataTables_wrapper .dataTables_scrollHead {background-color: #fff;}
@@ -49,7 +49,12 @@
             .modal-dialog {
                 min-width: 700px;
             }
-
+            .w-110px {
+    width: 110px;
+}
+            .w-130px {
+    width: 130px;
+}
             .modal-dialog-centered {
             display: flex;
             justify-content: center;
@@ -58,6 +63,9 @@
             .width-i{
                 width: inherit;
             }
+            .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
+    height: 11px !important;
+}
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -152,7 +160,7 @@
                         next: 'fas fa-chevron-right'
                     }
                 })
-            
+
             $.contextMenu({
                 selector: '.context-menu-one',
                 callback: function(key, opt, e) {
@@ -171,7 +179,8 @@
                                 data: {
                                     'flight_id'    : flight_id,
                                     'airport_id'   : airport_id,
-                                    'airport_name' : airport_name
+                                    'airport_name' : airport_name,
+                                    'date'         : date
                                 },
                                 success: function(data) {
                                     $("#addNewStaffFormBody").html(data);

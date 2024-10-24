@@ -17,6 +17,10 @@
                 font-weight: 500;
             }*/
 
+            .highlighted-row {
+                background-color: #ffff00 !important;
+            }
+
             .input:focus~label,
             input:valid~label,
             select:valid~label,
@@ -111,17 +115,7 @@
                             <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
 
                             <select name="flight_no" multiple id="flight_no" class="multiselect">
-                                @if(isset($flight_numbers) && count($flight_numbers) > 0)
-                                    @foreach ($flight_numbers as $flight_number)
-                                        @php
-                                            $airport_detail = $flight_number->departureAirport?->iata_code ?? null;
-                                            $airport_detail .= ' - ' . $flight_number->arrivalAirport?->iata_code ?? null;
-                                            $flight_info = substr($flight_number->flight_info, 2);
-                                        @endphp
-                                        <option value="{{ $flight_number->id }}">
-                                            {{ $flight_info . ' ' . $airport_detail }}</option>
-                                    @endforeach
-                                @endif
+
                             </select>
 
                         </div>
@@ -159,7 +153,7 @@
     <hr>
 
     <div class="row detailHtmlContent">
-        
+
         <div class="col-lg-8 col-sm-6">
             <div class="container m-0 ps-0">
                 <div class="row mt-4">
@@ -179,7 +173,7 @@
                         <h1 class="flights-trckers-12">{{ $flight_details['departure_airport']['iata_code'] }} &nbsp;&nbsp;&nbsp;</h1>
                         <P><B>{{ $flight_details['departure_airport']['city'] }},
                         {{ $flight_details['departure_airport']['country']['name'] }}</B><br>{{ $flight_details['departure_airport']['name'] }}
-                            <br><b>STD:</b> 
+                            <br><b>STD:</b>
                             @if (isset($flight_details['flight']['std']['time']) and
                                     !empty($flight_details['flight']['std']['time']) and
                                     $flight_details['flight']['std']['time'] != '--')
@@ -188,7 +182,7 @@
                             @endif
                         </P>
                         <P class="mb-0">
-                            <b>ATD:</b> 
+                            <b>ATD:</b>
                             @if (isset($flight_details['flight']['atd']['time']) and
                                     !empty($flight_details['flight']['atd']['time']) and
                                     $flight_details['flight']['atd']['time'] != '--')
@@ -206,7 +200,7 @@
                             {{ $flight_details['arrival_airport']['iata_code'] }}</h1>
                         <P><B>{{ $flight_details['arrival_airport']['city'] }},
                         {{ $flight_details['arrival_airport']['country']['name'] }}</B><br>{{ $flight_details['arrival_airport']['name'] }}
-                            <br> <b>STA:</b> 
+                            <br> <b>STA:</b>
                             @if (isset($flight_details['flight']['sta']['time']) and
                                     !empty($flight_details['flight']['sta']['time']) and
                                     $flight_details['flight']['sta']['time'] != '--')
@@ -214,7 +208,7 @@
                                 <span style="font-weight: lighter; color: #000">{{ $flight_details['flight']['sta']['date'] }}</span>
                             @endif
                         </P>
-                        <P class="mb-0"> <b>ETA:</b> 
+                        <P class="mb-0"> <b>ETA:</b>
                             @if (isset($flight_details['flight']['eta']['time']) and
                                     !empty($flight_details['flight']['eta']['time']) and
                                     $flight_details['flight']['eta']['time'] != '--')
@@ -235,13 +229,12 @@
         <ul class="nav nav-tabs nav-line-tabs flights-trckers-20 " role="tablist">
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="true" href="#tabactype" data-bs-toggle="tab"
-                class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  ">
+                class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                     Flight
                 </a>
             </li>
             <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  "
-                    role="tab" aria-selected="false" href="#tabmess" data-bs-toggle="tab" tabindex="-1">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" role="tab" aria-selected="false" href="#tabmess" data-bs-toggle="tab" tabindex="-1">
                     Flight Messages
                 </a>
             </li>
@@ -281,7 +274,7 @@
             <li class="nav-item-inner" role="presentation" >
                 <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 " {!! check_msg_available($flight_messages, 'CPM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_8" data-bs-toggle="tab" tabindex="-1" id="cpm_tab">CPM</a>
             </li>
-            
+
             <li class="nav-item-inner" role="presentation" >
                 <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 " {!! check_msg_available($flight_messages, 'PSM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_10" data-bs-toggle="tab" tabindex="-1" id="psm_tab">PSM</a>
             </li>
@@ -340,7 +333,7 @@
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                            <i class="ki-duotone ki-exit-down fs-2">
+                            <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
@@ -444,13 +437,118 @@
                     </tbody>
                 </table>
             </div>
-            
+
         </div>
         {{-- FLIGHTS--}}
 
         {{-- FLIGHT MESSAGES --}}
         <div class="tab-pane fade " id="tabmess" role="tabpanel" aria-labelledby="flightsTab-tab">
-            ............
+            <div class="row">
+                <div class="col searchCol">
+                    <div class="d-flex align-items-center position-relative mt-2 mb-0">
+                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        <input type="text" id="searchMessages" data-kt-docs-table-filter="search"
+                            name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search" fdprocessedid="v4yw7m">
+                    </div>
+                </div>
+                <div class="col-sm-5 mt-1 mb-0">
+                    <div class="d-flex justify-content-end exportBtns">
+                        <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
+                            <i class="ki-duotone ki-exit-up fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Export
+                        </button>
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <a class="menu-link px-3" data-kt-export="copy" id="flight_arrival_copy">Copy to
+                                    clipboard</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a class="menu-link px-3" data-kt-export="excel" id="flight_arrival_excel">Export as
+                                    Excel</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a class="menu-link px-3" data-kt-export="csv" id="flight_arrival_csv">Export as
+                                    CSV</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a class="menu-link px-3" data-kt-export="pdf" id="flight_arrival_pdf">Export as
+                                    PDF</a>
+                            </div>
+                        </div>
+                        <div id="kt_datatable_export_buttons" class="d-none"></div>
+                        <div data-kt-docs-table-toolbar="base">
+                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end" fdprocessedid="zvnjzn">
+                                <i class="ki-duotone ki-filter fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Filters
+                            </button>
+                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                id="kt-toolbar-filter">
+                                <div class="px-7 py-5">
+                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                </div>
+                                <div class="separator border-gray-200"></div>
+                                <div class="px-7 py-5">
+                                    <section class="mb-10">
+                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                        <div class="d-flex flex-column flex-wrap fw-semibold">
+                                            <select class="form-select form-select-sm form-select-solid"
+                                                name="filter_status" id="filter_status">
+                                                <option selected="" value="Y">Online</option>
+                                                <option value="N">Offline</option>&gt;
+                                            </select>
+                                        </div>
+                                    </section>
+
+                                    <div class="d-flex justify-content-end">
+                                        <button
+                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="reset">Reset</button>
+                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="filter">Apply</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-sm  dataTable tableStandard border-top" id="flightMessages" role="grid">
+                    <thead class="text-center">
+                        <tr>
+                            <th class="text-center align-middle px-3 text-nowrap">Airline
+                            </th>
+                            <th class="text-center align-middle px-3 text-nowrap">Flt No
+                            </th>
+                            <th class="text-center align-middle px-3 text-nowrap">ADEP
+                            </th>
+                            <th class="text-center align-middle px-3 text-nowrap">DEP Time</th>
+                            <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                            <th class="text-center align-middle px-3 text-nowrap">ARR Time</th>
+                            <th class="text-center align-middle px-3 text-nowrap">Messages</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+
+                    </tbody>
+                </table>
+            </div>
         </div>
         {{-- FLIGHT MESSAGES --}}
 
@@ -1112,10 +1210,50 @@
     @push('scripts')
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
+
             jQuery(document).ready(function() {
+                var baseUrl = "{{ asset('') }}";
+                $(document).on("change","#airline_id",function(){
+                    var airline_ids = $(this).val();
+                    var request;
+                    var requestData = {
+                        type: "GET",
+                        dataType: "JSON",
+                        url: baseUrl + "ft-airline-flight-numbers",
+                        data: {"airline_ids":airline_ids}
+                    };
+
+                    request = $.ajax(requestData);
+                    request.done(function(response) {
+                        if (response && response.length) {
+                            $('#flight_no').empty();
+
+                            response.forEach(function (flight) {
+                                let airportDetail = (flight.departure_airport?.iata_code || '') +
+                                                    ' - ' +
+                                                    (flight.arrival_airport?.iata_code || '');
+                                let flightInfo = flight.flight_info.substring(2);
+
+                                let option = $('<option>', {
+                                    value: flight.id,
+                                    text: flightInfo + ' ' + airportDetail,
+                                    selected: flight.isSelected // Optional: Check if flight is pre-selected
+                                });
+
+                                $('#flight_no').append(option);
+                            });
+
+                            $('#flight_no').multiselect('reload');
+                        }
+                    });
+                    request.fail(function(jqXHR, textStatus) {
+                        console.log(textStatus);
+                    });
+                });
+
                 $(document).on('submit','#searchForm',function(e){
                     e.preventDefault();
-                    
+
                     var airline_id = $('select[name="airline_id"]').val()??[],
                     airport_id = $('select[name="airport_id"]').val()??[],
                     flight_no = $('select[name="flight_no"]').val()??[],
@@ -1141,12 +1279,11 @@
                     window.location.href = targetUrl;
                 });
 
-
                 $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
                     $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust().fixedHeader.adjust();
                 });
-                var baseUrl = "{{ asset('') }}";
                 var id   =   "{{$flight_details['flight']['master_id']}}";
+                var flightId   =   "{{$flight_details['flight']['id']}}";
 
                 loadFlights()
 
@@ -1285,10 +1422,10 @@
                         }
                     }
                 ];
-              
+
                 async function loadFlights() {
                     try {
-                      
+
                         var requestData = {
                             type: "GET",
                             dataType: "JSON",
@@ -1303,6 +1440,11 @@
                             table_1.destroy();
                             var table_1 = $('#all_flights').DataTable({
                                 "data": data.flights,
+                                createdRow: function(row, data) {
+                                    if (data.flight_id == flightId) {
+                                        $(row).addClass('highlighted-row');
+                                    }
+                                },
                                 "bPaginate": true,
                                 lengthChange: true,
                                 fixedHeader: true,
@@ -1323,7 +1465,7 @@
                             $('#searchFlights').on('keyup', function() {
                                 table_1.search($('#searchFlights').val()).draw();
                             });
-                            
+
                             $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
                                 $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust().fixedHeader.adjust();
                             });
@@ -1334,10 +1476,171 @@
                         toastr.error("Request failed: " + error.statusText, "Error!");
                     } finally {
                         //Call Messages
-                        // flightMessages(filter);
+                        flightMessages();
                     }
                 }
-       
+
+                function flightMessages(){
+                    var requestData = {
+                        type: "GET",
+                        dataType: "JSON",
+                        url: baseUrl + "fth-flight-messages",
+                        data: {id:id}
+                    };
+
+                    request = $.ajax(requestData);
+
+                    request.done(function(responseData) {
+                        if ($.fn.DataTable.isDataTable('#flightMessages')) {
+                            $('#flightMessages').DataTable().destroy();
+                        }
+                        var baseUrl = "{{ asset('') }}";
+
+                        var table = $('#flightMessages').DataTable({
+                             "data": responseData,
+                                "bPaginate": true,
+                                lengthChange: true,
+                                fixedHeader: true,
+                                scrollX: true,
+                                enableExport: true,
+                                fixedColumns: {
+                                    leftColumns:2,
+                                },
+                                paging: true,
+                                pageLength: 500,
+                                processing: true,
+                                serverSide: false,
+                                searching: true,
+                                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                            columns: [
+                                {
+                                    "data": null,
+                                    "title": "Airline",
+                                    className: "p-2 text-center",
+                                    "render": function(data) {
+                                        var url = baseUrl + "storage/airline_img/" + data.logo;
+                                        return "<img class='ops-airline-logo w-60px mt-n1' src='" + url +
+                                            "' alt='Airline Logo'/>";
+                                    }
+                                },
+                                {
+                                    "data": "fltflt_no",
+                                    "title": "Flt No",
+                                    className: "text-start text-nowrap p-2"
+                                },
+                                {
+                                    "data": "adep",
+                                    "title": "ADEP",
+                                    className: "p-2"
+                                },
+                                {
+                                    "data": null,
+                                    "title": "DEP Time",
+                                    className: "text-start text-nowrap p-2",
+                                    "render": function(data) {
+                                        if (data.atd != null && data.atd.day_time != '--') {
+                                            return 'ATD  ' + data.atd.day_time;
+                                        } else if (data.etd != null && data.etd.day_time != '--') {
+                                            return 'ETD  ' + data.etd.day_time;
+                                        } else if (data.ptd != null && data.ptd.day_time != '--') {
+                                            return 'PTD  ' + data.ptd.day_time;
+                                        } else {
+                                            return "";
+                                        }
+                                    }
+                                },
+                                {
+                                    "data": "ades",
+                                    "title": "ADES",
+                                    className: "p-2"
+                                },
+                                {
+                                    "data": null,
+                                    "title": "ARR Time",
+                                    className: "text-start text-nowrap p-2",
+                                    "render": function(data) {
+                                        if (data.ata != null && data.ata.day_time != '--') {
+                                            return 'ATA  ' + data.ata.day_time;
+                                        } else if (data.eta != null && data.eta.day_time != '--') {
+                                            return 'ETA  '+ data.eta.day_time;
+                                        } else if (data.pta != null && data.pta.day_time != '--') {
+                                            return 'PTA  ' + data.pta.day_time;
+                                        } else {
+                                            return "";
+                                        }
+                                    }
+                                },
+                                {
+                                    "data": "message_type_count",
+                                    "title": "Messages",
+                                    className: "p-2 w-50 text-start text-nowrap",
+                                    "render": function(data) {
+                                        if (Array.isArray(data)) {
+                                            var messageTypes = data.map(function(item) {
+                                                if (item.message_type == 'MVT' && item.is_arrival ==
+                                                    0) {
+                                                    return " <span class='py-2 label bg-color-green'>MVT D <span class='badge badge-primary rounded-pill'>" +
+                                                        item.count + "</span></span>";
+                                                } else if (item.message_type == 'MVT' && item
+                                                    .is_arrival == 1) {
+                                                    return " <span class='py-2 label bg-color-blue'>MVT A <span class='badge badge-primary rounded-pill'>" +
+                                                        item.count + "</span></span>";
+                                                } else if (item.message_type == 'PSM') {
+                                                    return " <span class='py-2 label bg-color-yellow'>" +
+                                                        item.message_type +
+                                                        " <span class='badge badge-primary rounded-pill'>" +
+                                                        item.count + "</span></span>";
+                                                } else if (item.message_type == 'PSM') {
+                                                    return " <span class='py-2 label bg-color-yellow'>" +
+                                                        item.message_type +
+                                                        " <span class='badge badge-primary rounded-pill'>" +
+                                                        item.count + "</span></span>";
+                                                } else if (item.message_type == 'PTM') {
+                                                    return " <span class='py-2 label bg-color-pink'>" +
+                                                        item.message_type +
+                                                        " <span class='badge badge-primary rounded-pill'>" +
+                                                        item.count + "</span></span>";
+                                                } else if (item.message_type == 'TPM') {
+                                                    return " <span class='py-2 label bg-color-grayDark'>" +
+                                                        item.message_type +
+                                                        " <span class='badge badge-primary rounded-pill'>" +
+                                                        item.count + "</span></span>";
+                                                } else if (item.message_type == 'LDM') {
+                                                    return " <span class='py-2 label bg-color-red'>" +
+                                                        item.message_type +
+                                                        " <span class='badge badge-primary rounded-pill'>" +
+                                                        item.count + "</span></span>";
+                                                } else {
+                                                    return " <span class='py-2 label bg-color-purple'>" +
+                                                        item.message_type +
+                                                        " <span class='badge badge-primary rounded-pill'>" +
+                                                        item.count + "</span></span>";
+                                                }
+                                            }).join('  '); // Join message types with commas
+                                            return messageTypes;
+                                        } else {
+                                            return "no data available"; // Return the data as is if it's not an array
+                                        }
+                                    }
+                                },
+                            ],
+                            createdRow: function(row, data) {
+                                if (data.flight_id == flightId) {
+                                    $(row).addClass('highlighted-row');
+                                }
+                            }
+                        });
+                        $('#searchMessages').on('keyup', function() {
+                            table.search($('#searchMessages').val()).draw();
+                        });
+                    });
+                    request.fail(function(jqXHR, textStatus) {
+                        showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+                    });
+                    request.always(function() {
+                        // loading.delay(2000).fadeOut(500);
+                    });
+                }
 
                 $('.multiselect').multiselect({
                     columns: 1,

@@ -446,7 +446,7 @@
             <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
             <div class="col-lg-12 text-end">
                 <input type="button" id="validateAndSubmitBtn" value="{{ __('Save Changes') }}"
-                    class="submitButton" style="width: 8rem !important">
+                    class="submitButton submitButton-green" style="width: 8rem !important">
             </div>
         </div>
         </form>

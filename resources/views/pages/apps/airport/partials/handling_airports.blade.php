@@ -29,7 +29,7 @@
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
-                <i class="ki-duotone ki-exit-down fs-2">
+                <i class="ki-duotone ki-exit-up fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
@@ -139,7 +139,7 @@
                             <div class="input-group">
                                 <input type="text" name="terminals[]" autocomplete="off" class="input rounded terminals" value="">
                             </div>
-                            <button class="button border-0 bg-transparent px-0 removeTerminal" fdprocessedid="mxun6">
+                            <button class="button border-0 bg-transparent px-0 removeTerminal ps-2" fdprocessedid="mxun6">
                                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
                                 </svg>
@@ -147,7 +147,7 @@
 
                         </div>
                     </div>
-                    <a href="javascript:void(0)" class="button ms-1 border-0 bg-transparent addMoreTerminal float-end" fdprocessedid="r7bcqs">
+                    <a href="javascript:void(0)" class="button border-0 bg-transparent addMoreTerminal float-end h-25px w-25px" fdprocessedid="r7bcqs" style="padding-left: 0.05g rem">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
                             <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
                             <path d="M8 12H16" stroke-width="1.5"></path>
@@ -156,7 +156,7 @@
                     </a>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit" class="submitButton w-100px">Save Changes</button>
+                    <button type="submit" class="submitButton submitButton-green w-100px">Save Changes</button>
                 </div>
             </div>
         </form>

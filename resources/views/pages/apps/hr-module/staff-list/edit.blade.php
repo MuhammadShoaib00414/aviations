@@ -35,7 +35,7 @@
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#" aria-current="page">HR</a></li>
+                <li><a href="#" >HR</a></li>
                 <li><a href="#" class="secondStep">Edit Staff</a></li>
             </ul>
         </div>
@@ -177,7 +177,7 @@
                            </div>
 
                            <div class="row mt-4">
-                               <div class="col-lg-1 col-sm-6">Monday</div>
+                               <div class="col-lg-2 col-sm-6">Monday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Monday" class="h-15px w-15px"
                                        {{ in_array('Monday', $offDays) ? 'checked' : '' }}>
@@ -185,7 +185,7 @@
                            </div>
 
                            <div class="row mt-4">
-                               <div class="col-lg-1 col-sm-6">Tuesday</div>
+                               <div class="col-lg-2 col-sm-6">Tuesday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Tuesday" class="h-15px w-15px"
                                        {{ in_array('Tuesday', $offDays) ? 'checked' : '' }}>
@@ -193,7 +193,7 @@
                            </div>
 
                            <div class="row mt-4">
-                               <div class="col-lg-1 col-sm-6">Wednesday</div>
+                               <div class="col-lg-2 col-sm-6">Wednesday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Wednesday" class="h-15px w-15px"
                                        {{ in_array('Wednesday', $offDays) ? 'checked' : '' }}>
@@ -201,7 +201,7 @@
                            </div>
 
                            <div class="row mt-4">
-                               <div class="col-lg-1 col-sm-6">Friday</div>
+                               <div class="col-lg-2 col-sm-6">Friday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
                                        {{ in_array('Friday', $offDays) ? 'checked' : '' }}>
@@ -209,7 +209,7 @@
                            </div>
 
                            <div class="row mt-4">
-                               <div class="col-lg-1 col-sm-6">Saturday</div>
+                               <div class="col-lg-2 col-sm-6">Saturday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Saturday" class="h-15px w-15px"
                                        {{ in_array('Saturday', $offDays) ? 'checked' : '' }}>
@@ -217,7 +217,7 @@
                            </div>
 
                            <div class="row mt-4">
-                               <div class="col-lg-1 col-sm-6">Sunday</div>
+                               <div class="col-lg-2 col-sm-6">Sunday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Sunday" class="h-15px w-15px"
                                        {{ in_array('Sunday', $offDays) ? 'checked' : '' }}>
@@ -229,7 +229,7 @@
                            <input type="hidden" name="user_profile" value="day_off">
 
                            <div class="col-lg-12 text-end">
-                               <input type="submit" value="{{ __('Save Changes') }}" class="submitButton" style="width: 8rem !important">
+                               <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green" style="width: 8rem !important">
                            </div>
 
                        </div>
@@ -304,7 +304,7 @@
                             </div>
 
                             <div class="modal-footer pr-0">
-                                {{ Form::submit(__('Save Changes'), ['class' => 'btn  btn-primary']) }}
+                                {{ Form::submit(__('Save Changes'), ['class' => ' submitButton submitButton-green w-100px']) }}
                             </div>
                             {{ Form::close() }}
                         </div>
@@ -317,7 +317,5 @@
 
 </x-default-layout>
 @push('script-page')
-
-    <script type="text/javascript">
-    </script>
+    <script type="text/javascript"></script>
 @endpush

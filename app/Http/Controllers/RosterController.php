@@ -880,11 +880,14 @@ class RosterController extends Controller
                     'airport_license' => 1,
                     'airline_license' => 1,
                     'status' => 1,
-                    'type' => 'Manual Roster',
+                    'type' => 1,
                     'created_at' => now(),
                     'updated_at' => now(),
                 ]);
             }
+            $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
+            RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
+
             foreach ($services as $key => $service) {
                 $employee_ids = $service['employee_id'];
                 $service_id = $service['service_id'];
@@ -914,7 +917,7 @@ class RosterController extends Controller
                         'updated_at' => now(),
                     ]);
 
-                    $scheduled_times  = $this->calculateFlightTime($flight_scheduled_departure_time, $flight_scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time);
+                    $scheduled_times  = $this->calculateFlightTime($flight_scheduled_departure_time, $flight_scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service);
                     $timeIn           = $scheduled_times['startTime'];
                     $timeOut          = $scheduled_times['endTime'];
                     $formattedDate    = $timeIn->format('j-M-y');
@@ -937,10 +940,6 @@ class RosterController extends Controller
                     if($releaseTimePln){
                         $release_time_pln = Carbon::parse($releaseTimePln)->format('j-M-y H:i');
                     }
-                    // RosterServiceClient::where('date', $formattedDate)
-                    //                     ->where('roster_id', $roster->id)
-                    //                     ->where('employee_id', $employee_id)
-                    //                     ->update(['is_active' => 0]);
                     RosterServiceClient::create([
                         'roster_id'           => $roster->id,
                         'roster_service_id'   => $rosterService->id,
@@ -1048,7 +1047,7 @@ class RosterController extends Controller
                         'updated_at' => now(),
                     ]);
 
-                    $scheduled_times  = $this->calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time);
+                    $scheduled_times  = $this->calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service);
                     $timeIn           = $scheduled_times['startTime'];
                     $timeOut          = $scheduled_times['endTime'];
                     $formattedDate    = $timeIn->format('j-M-y');

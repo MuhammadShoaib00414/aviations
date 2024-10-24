@@ -6,7 +6,7 @@
 
     @section('breadcrumbs')
     @endsection
-    
+
     @push('styles')
     {{-- <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"> --}}
@@ -330,7 +330,7 @@
                 </div>
             </form>
 
-            <button class="submitButton w-100px" type="button" id="btnsla">Save Changes</button>
+            <button class="submitButton submitButton-green w-100px" type="button" id="btnsla">Save Changes</button>
 
         </div>
     </div>
@@ -405,7 +405,7 @@
                         error: function (error) {
                             console.error("Error:", error);
                             toastr.error('An error occurred while processing your request. Please try again. ' + (error.responseJSON ? error.responseJSON.message : ''));
-                          
+
                         }
                     });
                 });

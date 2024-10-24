@@ -148,7 +148,7 @@
                 <div class="d-flex justify-content-end exportBtns pe-9">
                     <button type="button" class="btn btn-primary btn-sm mb-0  me-3" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end" fdprocessedid="9raz7">
-                        <i class="ki-duotone ki-exit-down fs-2">
+                        <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>

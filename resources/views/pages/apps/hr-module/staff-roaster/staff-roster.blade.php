@@ -7,6 +7,7 @@
             textarea:valid~label {
                 transform: translateY(0%) scale(0.8);
             }
+
             .tableStandard td,
             #tabgeneral td,
             .airlineDetailsTable td {
@@ -123,10 +124,49 @@
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6">
-                            <div class="" role="group" aria-label="Basic example">
-                                <button type="button" class="submitButton" id="generateReportButton">Generate</button>
-                                <button type="button" class="submitButton submitButton-green">Save</button>
-                                <button type="button" class="submitButton submitButton-red">Reset</button>
+                            <div class="d-flex g-2" role="group" aria-label="Basic example">
+                                <button type="button"
+                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-100px"
+                                    id="generateReportButton">Generate
+                                    <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
+
+                                        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
+                                        <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
+                                        40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
+                                        -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
+                                        20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
+                                        45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
+                                        -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
+                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z"></path>
+                                        <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
+                                        49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
+                                        -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
+                                        96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
+                                        -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
+                                        24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
+                                        -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
+                                        115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
+                                        <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
+                                        -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
+                                        -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
+                                        -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
+                                        202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
+                                        105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
+                                        154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
+                                        -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
+                                        -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
+                                        23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
+                                        </g>
+                                        </svg>
+                                   </button>
+                                <button type="button"
+                                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-100px">Save
+                                    <i class="fa-save fa-solid"></i>
+                                </button>
+                                <button type="button"
+                                    class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-100px">Reset
+                                    <i class="fa-refresh  fa-solid"></i>
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -178,14 +218,14 @@
                             <label class="w-150px mt-1">Max Hours</label>
                             <div class="input-group">
                                 <input required type="text" name="max_hours" autocomplete="off"
-                                    class="input rounded w-200px h-25px" id="max_hours"  value="4">
+                                    class="input rounded w-200px h-25px" id="max_hours" value="4">
                             </div>
                         </div>
                         <div class="col-lg-3 col-sm-6 d-flex">
                             <label class="w-150px mt-1">Min Hours</label>
                             <div class="input-group">
                                 <input required type="text" name="min_hours" autocomplete="off"
-                                    class="input rounded w-200px h-25px" id="min_hours"  value="3">
+                                    class="input rounded w-200px h-25px" id="min_hours" value="3">
                             </div>
                         </div>
 
@@ -193,7 +233,7 @@
                             <label class="w-200px mt-1">Min Rest Time</label>
                             <div class="input-group">
                                 <input required type="text" name="min_res_time" autocomplete="off"
-                                    class="input rounded w-200px h-25px" id="min_res_time"  value="10.5">
+                                    class="input rounded w-200px h-25px" id="min_res_time" value="10.5">
                             </div>
                         </div>
                     </div>
@@ -244,14 +284,65 @@
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-6 d-flex">
-                            <div class="mt-n2" role="group" aria-label="Basic example">
-                                <button type="button" class="submitButton submitButton-yellow w-100px">Load
-                                    Flights</button>
-                                <button type="button" class="submitButton submitButton-green w-100px">Add
-                                    Flights</button>
-                                <button type="button" class="submitButton ">Add all</button>
-                                <button id="saveReportButton" class="submitButton w-100px">Save Changes</button>
-                                {{-- <button type="button" class="submitButton w-100px" id="saveReportButton">Save Changes</button> --}}
+                            <div class="mt-n2 d-flex" role="group" aria-label="Basic example">
+                                <button type="button"
+                                    class="submitButton h-30px submitButton-info w-90px d-flex justify-content-between align-items-center ps-3">Load
+                                    Flights
+                                    {{-- <div
+                                        class="icon-box bg-white rounded-circle p-1  d-flex justify-content-center align-items-center ms-1">
+                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-15px h-15px"  viewBox="0 0 512.000000 512.000000"
+                                        preserveAspectRatio="xMidYMid meet">
+
+                                       <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                                       fill="#000000" stroke="none">
+                                       <path d="M2525 5105 c-225 -49 -410 -234 -461 -462 -21 -96 -15 -240 15 -334
+                                       81 -255 349 -434 622 -415 153 10 267 59 378 162 129 119 193 263 194 439 1
+                                       118 -13 183 -60 284 -49 104 -168 224 -273 275 -128 62 -279 81 -415 51z"/>
+                                       <path d="M1051 4424 c-90 -30 -162 -77 -228 -147 -106 -112 -153 -228 -153
+                                       -379 0 -169 48 -286 165 -403 112 -113 236 -165 392 -165 158 0 286 53 399
+                                       166 112 111 164 238 164 397 0 156 -52 280 -165 392 -117 118 -234 165 -405
+                                       165 -75 0 -111 -6 -169 -26z"/>
+                                       <path d="M4028 4136 c-48 -13 -62 -21 -111 -65 -99 -89 -100 -259 -2 -356 57
+                                       -58 117 -79 203 -73 135 10 231 113 232 248 0 166 -162 291 -322 246z"/>
+                                       <path d="M511 2959 c-197 -35 -375 -225 -400 -429 -27 -212 55 -386 243 -513
+                                       104 -70 297 -89 428 -43 149 53 281 191 323 340 20 68 22 212 5 277 -30 110
+                                       -127 239 -229 303 -95 60 -247 87 -370 65z"/>
+                                       <path d="M4584 2736 c-188 -87 -238 -331 -99 -484 20 -23 62 -54 93 -69 76
+                                       -37 182 -39 257 -5 248 113 238 461 -17 567 -59 24 -172 20 -234 -9z"/>
+                                       <path d="M1094 1465 c-191 -60 -324 -241 -324 -440 0 -129 48 -241 141 -330
+                                       103 -98 244 -145 377 -125 118 18 179 48 262 129 247 242 148 651 -186 765
+                                       -57 19 -209 20 -270 1z"/>
+                                       <path d="M3968 1357 c-150 -63 -234 -194 -226 -351 6 -131 82 -244 204 -306
+                                       37 -18 69 -25 134 -28 118 -5 183 19 266 102 83 83 107 148 102 266 -5 97 -27
+                                       154 -91 226 -90 102 -265 143 -389 91z"/>
+                                       <path d="M2565 806 c-75 -19 -132 -52 -192 -112 -232 -232 -102 -630 225 -686
+                                       130 -22 256 19 352 115 81 80 120 173 120 282 0 268 -247 465 -505 401z"/>
+                                       </g>
+                                       </svg>
+                                    </div> --}}
+                                </button>
+                                <button type="button"
+                                    class="submitButton h-30px submitButton w-100px d-flex justify-content-between align-items-center">Add
+                                    Flight
+                                    <i class="ki-duotone ki-plus-circle fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                </button>
+                                <button type="button"
+                                    class="submitButton h-30px w-85px d-flex justify-content-between align-items-center">Add
+                                    all
+                                    <i class="ki-duotone ki-plus-circle fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                </button>
+                                <button id="saveReportButton"
+                                    class="submitButton h-30px submitButton-green w-125px d-flex justify-content-between align-items-center text-nowrap">Save
+                                    Changes
+                                    <i class="fa-save fa-solid"></i>
+                                </button>
+                                {{-- <button type="button" class="submitButton h-30px w-100px" id="saveReportButton">Save Changes</button> --}}
 
                             </div>
                         </div>
@@ -499,7 +590,7 @@
                                             <button type="button" class="btn btn-primary btn-sm  me-3"
                                                 data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                                 fdprocessedid="bectcv">
-                                                <i class="ki-duotone ki-exit-down fs-2">
+                                                <i class="ki-duotone ki-exit-up fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
                                                 </i>
@@ -703,7 +794,8 @@
                                                 </div>
 
                                                 <div class="modal-footer pt-0">
-                                                    <button type="button" class="submitButton w-100px"
+                                                    <button type="button"
+                                                        class="submitButton submitButton-green w-100px"
                                                         id="submitCondition">Save Changes</button>
                                                 </div>
                                             </form>

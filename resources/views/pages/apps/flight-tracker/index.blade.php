@@ -91,17 +91,17 @@
     </div>
 
     @php
-        $airline_id = request()->input('airline_id');
-        $airlineIds = explode('-', $airline_id);
+        $airline_id = request()->input('airline_id')??"";
+        $airlineIds = !empty($airline_id)?explode('-', $airline_id):[];
 
         $airport_id = request()->input('airport_id');
-        $airportIds = explode('-', $airport_id);
+        $airportIds = !empty($airport_id)?explode('-', $airport_id):[];
 
         $flight_no = request()->input('flight_no');
-        $flightNos = explode('-', $flight_no);
+        $flightNos = !empty($flight_no)?explode('-', $flight_no):[];
 
-        $startDate = request()->input('start_date')??"";
-        $endDate = request()->input('end_date')??"";
+        $startDate = request()->input('start_date')??date("Y-m-d");
+        $endDate = request()->input('end_date')??date("Y-m-d");
     @endphp
 
     <div class="card my-2">
@@ -140,17 +140,7 @@
                             <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
 
                             <select name="flight_no" multiple id="flight_no" class="multiselect">
-                                @if(isset($flight_numbers) && count($flight_numbers) > 0)
-                                    @foreach ($flight_numbers as $flight_number)
-                                        @php
-                                            $airport_detail = $flight_number->departureAirport?->iata_code ?? null;
-                                            $airport_detail .= ' - ' . $flight_number->arrivalAirport?->iata_code ?? null;
-                                            $flight_info = substr($flight_number->flight_info, 2);
-                                        @endphp
-                                        <option {{in_array($flight_number->id, $flightNos)}} value="{{ $flight_number->id }}">
-                                            {{ $flight_info . ' ' . $airport_detail }}</option>
-                                    @endforeach
-                                @endif
+                                <option value="">Select</option>
                             </select>
 
                         </div>
@@ -249,7 +239,7 @@
                                         <div class="d-flex justify-content-end exportBtns">
                                             <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                                                 data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                                                <i class="ki-duotone ki-exit-down fs-2">
+                                                <i class="ki-duotone ki-exit-up fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
                                                 </i>
@@ -355,7 +345,7 @@
                                 </div>
                             </div>
                         {{-- All Flights End --}}
-                        
+
                         {{-- Departure Begin --}}
                             <div class="tab-pane fade show  bg-color-white  w-100" id="departureTab">
                                 <div class="row">
@@ -374,7 +364,7 @@
                                         <div class="d-flex justify-content-end exportBtns">
                                             <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                                                 data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                                                <i class="ki-duotone ki-exit-down fs-2">
+                                                <i class="ki-duotone ki-exit-up fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
                                                 </i>
@@ -499,7 +489,7 @@
                                         <div class="d-flex justify-content-end exportBtns">
                                             <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
                                                 data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
-                                                <i class="ki-duotone ki-exit-down fs-2">
+                                                <i class="ki-duotone ki-exit-up fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
                                                 </i>
@@ -606,7 +596,7 @@
                             </div>
                         {{-- Arrival End --}}
 
-                        
+
                     </div>
                 </div>
 
@@ -627,7 +617,7 @@
                             <div class="d-flex justify-content-end exportBtns pe-9">
                                 <button type="button" class="btn btn-primary btn-sm  me-3"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-exit-down fs-2">
+                                    <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -751,11 +741,90 @@
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
             jQuery(document).ready(function() {
+                var baseUrl = "{{ asset('') }}";
+
+                $(document).on("change","#airline_id",function(){
+                    var airline_ids = $(this).val();
+                    var request;
+                    var requestData = {
+                        type: "GET",
+                        dataType: "JSON",
+                        url: baseUrl + "ft-airline-flight-numbers",
+                        data: {"airline_ids":airline_ids}
+                    };
+                    request = $.ajax(requestData);
+                    request.done(function(response) {
+                        if (response && response.length) {
+                            $('#flight_no').empty();
+                            var flight_no = "{{$flight_no}}";
+                            let flightNumbers = flight_no.split('-');
+                            response.forEach(function (flight) {
+                                let airportDetail = (flight.departure_airport?.iata_code || '') +
+                                                    ' - ' +
+                                                    (flight.arrival_airport?.iata_code || '');
+                                let flightInfo = flight.flight_info.substring(2);
+                                let isSelected = flightNumbers.includes(flight.id.toString());
+                                let option = $('<option>', {
+                                    value: flight.id,
+                                    text: flightInfo + ' ' + airportDetail,
+                                    selected: isSelected
+                                });
+
+                                $('#flight_no').append(option);
+                            });
+
+                            $('#flight_no').multiselect('reload');
+                        }
+                    });
+                    request.fail(function(jqXHR, textStatus) {
+                        console.log(textStatus);
+                    });
+                });
+
+                loadFilter()
+
+                function loadFilter(){
+                    var airline_ids = {!! json_encode($airlineIds) !!};
+                    var request;
+                    var requestData = {
+                        type: "GET",
+                        dataType: "JSON",
+                        url: baseUrl + "ft-airline-flight-numbers",
+                        data: {"airline_ids":airline_ids}
+                    };
+                    request = $.ajax(requestData);
+                    request.done(function(response) {
+                        if (response && response.length) {
+                            $('#flight_no').empty();
+                            var flight_no = "{{$flight_no}}";
+                            let flightNumbers = flight_no.split('-');
+                            response.forEach(function (flight) {
+                                let airportDetail = (flight.departure_airport?.iata_code || '') +
+                                                    ' - ' +
+                                                    (flight.arrival_airport?.iata_code || '');
+                                let flightInfo = flight.flight_info.substring(2);
+                                let isSelected = flightNumbers.includes(flight.id.toString());
+                                let option = $('<option>', {
+                                    value: flight.id,
+                                    text: flightInfo + ' ' + airportDetail,
+                                    selected: isSelected
+                                });
+
+                                $('#flight_no').append(option);
+                            });
+
+                            $('#flight_no').multiselect('reload');
+                        }
+                    });
+                    request.fail(function(jqXHR, textStatus) {
+                        console.log(textStatus);
+                    });
+                }
+
                 $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
                     $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust().fixedHeader.adjust();
                 });
 
-                var baseUrl = "{{ asset('') }}";
 
                 $(document).on('submit','#searchForm',function(){
                     loadFlights();
@@ -906,10 +975,17 @@
 
                 async function loadFlights() {
                     try {
+                        var flight_no = "{{$flight_no}}";
+                        flight_no = flight_no != ""?flight_no.split('-'):"";
+
+                        if($('select[name="flight_no"]').val() != ""){
+                            flight_no = $('select[name="flight_no"]').val();
+                        }
+
                         var filter = {
                             airline_id: $('select[name="airline_id"]').val()??"",
                             airport_id: $('select[name="airport_id"]').val()??"",
-                            flight_no: $('select[name="flight_no"]').val()??"",
+                            flight_no: flight_no,
                             start_date: $('input[name="start_date"]').val()??"",
                             end_date:   $('input[name="end_date"]').val()??"",
                         };
@@ -935,7 +1011,7 @@
                                 fixedHeader: true,
                                 scrollX: true,
                                 enableExport: true,
-                                // dom: 'lfrtip',                                
+                                // dom: 'lfrtip',
                                 // dom: 't<"bottom"ilp>',
                                 // buttons: [
                                 //     'copy', 'csv', 'excel', 'pdf', 'print'
@@ -966,7 +1042,7 @@
                                 fixedHeader: true,
                                 scrollX: true,
                                 enableExport: true,
-                                // dom: 'lfrtip',                                
+                                // dom: 'lfrtip',
                                 // dom: 't<"bottom"ilp>',
                                 // buttons: [
                                 //     'copy', 'csv', 'excel', 'pdf', 'print'
@@ -997,7 +1073,7 @@
                                 fixedHeader: true,
                                 scrollX: true,
                                 enableExport: true,
-                                // dom: 'lfrtip',                                
+                                // dom: 'lfrtip',
                                 // dom: 't<"bottom"ilp>',
                                 // buttons: [
                                 //     'copy', 'csv', 'excel', 'pdf', 'print'
@@ -1058,7 +1134,7 @@
                             fixedHeader: true,
                             scrollX: true,
                             enableExport: true,
-                            // dom: 'lfrtip',                                
+                            // dom: 'lfrtip',
                             // dom: 't<"bottom"ilp>',
                             // buttons: [
                             //     'copy', 'csv', 'excel', 'pdf', 'print'

@@ -77,7 +77,7 @@
                                 <div class="d-flex justify-content-end exportBtns">
                                     <button type="button" class="btn btn-primary btn-sm  me-5"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-down fs-2">
+                                        <i class="ki-duotone ki-exit-up fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
@@ -212,7 +212,7 @@
                                 <div class="d-flex justify-content-end exportBtns">
                                     <button type="button" class="btn btn-primary btn-sm  me-5"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-down fs-2">
+                                        <i class="ki-duotone ki-exit-up fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
@@ -347,7 +347,7 @@
                                 <div class="d-flex justify-content-end exportBtns">
                                     <button type="button" class="btn btn-primary btn-sm  me-5"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-down fs-2">
+                                        <i class="ki-duotone ki-exit-up fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
@@ -505,7 +505,7 @@
                                 <div class="d-flex justify-content-end exportBtns">
                                     <button type="button" class="btn btn-primary btn-sm  me-5"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-down fs-2">
+                                        <i class="ki-duotone ki-exit-up fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>

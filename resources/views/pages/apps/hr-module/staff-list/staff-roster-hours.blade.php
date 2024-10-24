@@ -139,7 +139,7 @@
                                 <div class="d-flex justify-content-end exportBtns pe-9">
                                     <button type="button" class="btn btn-primary btn-sm  me-3"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-down fs-2">
+                                        <i class="ki-duotone ki-exit-up fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
@@ -251,7 +251,7 @@
                                 <div class="d-flex justify-content-end exportBtns pe-9">
                                     <button type="button" class="btn btn-primary btn-sm  me-3"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-down fs-2">
+                                        <i class="ki-duotone ki-exit-up fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
@@ -367,7 +367,7 @@
                                 <div class="d-flex justify-content-end exportBtns pe-9">
                                     <button type="button" class="btn btn-primary btn-sm  me-3"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                        <i class="ki-duotone ki-exit-down fs-2">
+                                        <i class="ki-duotone ki-exit-up fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
@@ -506,13 +506,17 @@
             if ($.fn.DataTable.isDataTable('#rosterTable')) {
                 $('#rosterTable').DataTable().destroy(); // Destroy previous instance if it exists
             }
-
             $('#rosterTable').DataTable({
                     processing: true,
                     searching: true,
                     paging: true,
                     pageLength: 500,
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 3
+                    },
                     ajax: {
                         url: '/get-profile-roster-duties',
                         type: 'GET',

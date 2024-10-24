@@ -377,7 +377,7 @@
                                         <label for="remark">{{ __('Remark') }}</label>
                                         <input type="hidden" name="changeStatus" id="changeStatus" value="changeStatus">
                                         <textarea id="remark" name="remark" class="form-control" rows="4"></textarea>
-                                        <button type="button" class="submitButton h-25px" id="save-change-btn">Save</button>
+                                        <button type="button" class="submitButton submitButton-green h-25px" id="save-change-btn">Save</button>
                                     </div>
 
                                 </div>
@@ -419,7 +419,7 @@
                                     <th class="align-middle px-5">Station</th>
                                     <th class="align-middle px-5">Position</th>
                                     <th class="align-middle px-5">Reason</th>
-                                    <th class="align-middle px-5">Leave Type</th>
+                                    <th class="align-middle px-5 text-nowrap">Leave Type</th>
                                     {{-- <th class="align-middle px-5">Remark</th> --}}
                                     <th class="align-middle px-5">Notes</th>
                                     <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>
@@ -460,7 +460,7 @@
                                     <th class="align-middle px-5">Station</th>
                                     <th class="align-middle px-5">Position</th>
                                     <th class="align-middle px-5">Reason</th>
-                                    <th class="align-middle px-5">Leave Type</th>
+                                    <th class="align-middle px-5 text-nowrap">Leave Type</th>
                                     <th class="align-middle px-5">Notes</th>
                                     <th class="align-middle px-5">Remarks</th>
                                     <th class="align-middle px-5" nowrap="nowrap">Reviewed at</th>

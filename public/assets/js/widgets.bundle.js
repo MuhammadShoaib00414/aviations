@@ -3392,8 +3392,6 @@ KTUtil.onDOMContentLoaded(function () {
     KTChartsWidget17.init();
 });
 
-"use strict";
-
 // Class definition
 var KTChartsWidget18 = function () {
     var chart = {
@@ -3521,7 +3519,7 @@ var KTChartsWidget18 = function () {
                     }
                 }
             },
-            colors: [KTUtil.getCssVariableValue('--bs-primary'), KTUtil.getCssVariableValue('--bs-primary-light')],
+            colors: [KTUtil.getCssVariableValue('--bs-green'), KTUtil.getCssVariableValue('--bs-success-light')],
             grid: {
                 borderColor: borderColor,
                 strokeDashArray: 4,
@@ -3697,7 +3695,7 @@ var KTChartsWidget18_1 = function () {
                     }
                 }
             },
-            colors: [KTUtil.getCssVariableValue('--bs-primary'), KTUtil.getCssVariableValue('--bs-primary-light')],
+            colors: [KTUtil.getCssVariableValue('--bs-green'), KTUtil.getCssVariableValue('--bs-success-light')],
             grid: {
                 borderColor: borderColor,
                 strokeDashArray: 4,
@@ -13938,7 +13936,7 @@ var KTChartsWidget38 = function () {
                     }
                 }
             },
-            colors: [KTUtil.getCssVariableValue('--bs-success'), KTUtil.getCssVariableValue('--bs-success-light')],
+            colors: [KTUtil.getCssVariableValue('--bs-green'), KTUtil.getCssVariableValue('--bs-success-light')],
             grid: {
                 borderColor: borderColor,
                 strokeDashArray: 5,
@@ -14296,7 +14294,7 @@ var KTChartsWidget38_1 = function () {
                     }
                 }
             },
-            colors: [KTUtil.getCssVariableValue('--bs-warning'), KTUtil.getCssVariableValue('--bs-warning-light')],
+            colors: [KTUtil.getCssVariableValue('--bs-blue'), KTUtil.getCssVariableValue('--bs-warning-light')],
             grid: {
                 borderColor: borderColor,
                 strokeDashArray: 4,
@@ -14475,7 +14473,7 @@ var KTChartsWidget38_3 = function () {
                     }
                 }
             },
-            colors: [KTUtil.getCssVariableValue('--bs-danger'), KTUtil.getCssVariableValue('--bs-danger-light')],
+            colors: [KTUtil.getCssVariableValue('--bs-pink'), KTUtil.getCssVariableValue('--bs-danger-light')],
             grid: {
                 borderColor: borderColor,
                 strokeDashArray: 4,

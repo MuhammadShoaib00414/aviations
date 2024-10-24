@@ -30,7 +30,7 @@
                                     {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                 </button>
                             </span>
-                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1" type="submit"
+                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
                                 value="submit">Submit</button>
                         </div>
                     </form>
@@ -79,7 +79,7 @@
     </div>
     <div class="row align-items-center align-self-center">
         <div class="col d-flex justify-content-center align-items-center">
-            <select id="timeline_range" name="timeline_range" class="form-control shadow-none w-115px px-2 border-0 border-top-0">
+            <select id="timeline_range" name="timeline_range" class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
                 <option value="12">12 Hours View</option>
                 <option value="16">16 Hours View</option>
                 <option value="24" selected>24 Hours View</option>
@@ -316,7 +316,7 @@
                     }
                 });
 
-                
+
             //Flight Information End
 
 
@@ -558,7 +558,7 @@
                 return response.text();
             }).then(htmlContent => {
                 jQuery(".staffTabContent").html(htmlContent);
-               
+
                 $('.flighInfoHtmlContent select[data-control="select2"]').select2();
                 $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
                 $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
@@ -657,7 +657,7 @@
             let formattedEndDate = formatDateString(end_date);
             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
             timeline.redraw();
-            
+
 
             var request, loading = $("#loading-fleetwatch-data");
             var requestData = {
@@ -758,10 +758,10 @@
                 const data = await $.ajax(requestData);
 
                 if (typeof data.success !== "undefined") {
-                  
+
 
                     var flightTables = data.flightTables;
-                    
+
                     var table_1 = $('#departure_all').DataTable();
                     table_1.destroy();
                     var table_1 = $('#departure_all').DataTable({
@@ -890,7 +890,7 @@
                                     }
                                 }
                             },
-                            
+
                             {
                                 "data": "ades",
                                 "title": "ADES",
@@ -1062,7 +1062,7 @@
                                     }
                                 }
                             },
-                            
+
                             {
                                 "data": "ades",
                                 "title": "ADES",
@@ -1234,7 +1234,7 @@
                                     }
                                 }
                             },
-                            
+
                             {
                                 "data": "ades",
                                 "title": "ADES",
@@ -1280,7 +1280,7 @@
                     toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
                 }
 
-               
+
             } catch (error) {
                 toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
             } finally {
@@ -1297,7 +1297,7 @@
                 start_visible_date = moment(timeObj.start),
                 end_visible_date = moment(timeObj.end),
                 todays_date = moment(now);
-                
+
             // var date = $(".dateFilter").val();
 
             // let start_date = date + " 00:00:00";

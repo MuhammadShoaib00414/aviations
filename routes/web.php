@@ -72,7 +72,9 @@ use App\Http\Controllers\RolesPermissionsController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
+Route::get('/get-flash-message', function () {
+    return Flasher::render();
+});
 Route::get('/clear-cache', function () {
 
     Artisan::call('config:clear');
@@ -262,8 +264,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/hr/update-license-date', [StaffReportController::class, 'updateLicenseDate'])->name('updateLicenseDate');
 
         // Roster Hour Report
-        Route::post('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
-
+//        Route::post('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
+        Route::get('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
         //Export Roster Report
         Route::get('/export-report', [StaffReportController::class, 'getExportRosterReport']);
 
@@ -275,6 +277,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Office Duty Report
         Route::get('/get-office-duty-data', [StaffReportController::class, 'getOfficeDutyReport']);
+
+        // Get Flight by Airline
+        Route::get('get-flights-by-airline', [StaffReportController::class, 'getFlightsByAirline']);
+
 
 
 
@@ -340,7 +346,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 
-        Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
+        Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index'); 
         Route::post('/admin/airlines/general/update', [AirlineController::class, 'generalupdate'])->name('airline.generalupdate');
         Route::get('/admin/airline/info', [AirlineController::class, 'airline_info'])->name('airline-info.index');
         Route::get('/admin/airline/sla', [AirlineController::class, 'sla'])->name('airline-sla.index');
@@ -379,6 +385,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         })->name('admin.airline-settings.index');*/
         Route::get('/airline_setting/{id}', [AirlineSettingController::class, 'edit'])->name('airline-settings.edit');
         Route::post('/airline-settings', [AirlineSettingController::class, 'store'])->name('airline-settings.store');
+        Route::get('/fetch-airport-fields', [AirlineSettingController::class, 'fetchAirportFields']);
+        Route::post('/save-airport-fields', [AirlineSettingController::class, 'saveAirportFields']);
+        Route::get('/get-airport-settings', [AirlineSettingController::class, 'getAirportSettings']);
 
 
         Route::get('/sla_setting', function () {
@@ -663,12 +672,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
         Route::view('/flight-tracker-html', 'pages.apps.flight-tracker.index_html');
         Route::view('/flight-tracker-history', 'pages.apps.flight-tracker.flighttracker');
-        Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('flight-tracker.index');
-        Route::get('flight-tracker-data', [FlightTrackerController::class, 'flightTrackerData'])->name('flight-tracker.flightTrackerData');
-        Route::get('ft-flight-messages', [FlightTrackerController::class, 'flightMessages'])->name('flight-tracker.flightMessages');
 
-        Route::get('flight-tracker-history/{id?}', [FlightTrackerController::class, 'flightTrackerHistory'])->name('flight-tracker.flightTrackerHistory');
-        Route::get('fth-flights', [FlightTrackerController::class, 'flightTrackerHistoryFlights'])->name('flight-tracker.flightTrackerHistoryFlights');
+        Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('flight-tracker.index');
+        
+        Route::get('flight-tracker-data',[FlightTrackerController::class,'flightTrackerData'])->name('flight-tracker.flightTrackerData');
+        Route::get('ft-flight-messages',[FlightTrackerController::class,'flightMessages'])->name('flight-tracker.flightMessages');
+        Route::get('ft-airline-flight-numbers',[FlightTrackerController::class,'flightNumbersByAirline'])->name('flight-tracker.flightNumbersByAirline');
+
+        Route::get('flight-tracker-history/{id?}',[FlightTrackerController::class,'flightTrackerHistory'])->name('flight-tracker.flightTrackerHistory');
+        Route::get('fth-flights',[FlightTrackerController::class,'flightTrackerHistoryFlights'])->name('flight-tracker.flightTrackerHistoryFlights');
+        Route::get('fth-flight-messages',[FlightTrackerController::class,'flightTrackerHistoryFlightMessages'])->name('flight-tracker.flightTrackerHistoryFlightMessages');
+
         //Flight Tracker End
 
         // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
@@ -1656,3 +1670,4 @@ Route::get('test_flight', function () {
 Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
 });
+ 
