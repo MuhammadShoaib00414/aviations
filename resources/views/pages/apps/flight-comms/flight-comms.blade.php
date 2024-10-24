@@ -798,16 +798,16 @@
                         <div class="m-demo__preview m-demo__preview--btn">
                             <div class="input-group input-group-sm mb-3 flightCommsDateContainer">
 
-                                <span style="height: 28px!important" class="input-group-text rounded-start darkBlueBtn h-35px border border-dark">
+                                <span class="input-group-text rounded-start darkBlueBtn h-30px border border-dark">
                                     <button id="btn_prev_date" class="btn fw-bold p-0" type="button">
                                         {!! getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light') !!}
                                     </button>
                                 </span>
 
-                                <input class="form-control py-0 px-1  dateFilter" id="input_date"
-                                    name="go_to_date" value="{{!empty(\Request::get('date'))?\Request::get('date'):date('d-M-Y')}}" style="margin:0px;text-align: center;height: 28px;font-size: 14px;" type="text">
+                                <input class="form-control py-0 px-1 h-30px dateFilter" id="input_date"
+                                    name="go_to_date" value="{{!empty(\Request::get('date'))?\Request::get('date'):date('d-M-Y')}}" style="margin:0px;text-align: center;font-size: 14px;" type="text">
 
-                                <span style="height: 28px!important" class="input-group-text rounded-end darkBlueBtn h-35px  border border-dark">
+                                <span class="input-group-text rounded-end darkBlueBtn h-30px  border border-dark">
                                     <button id="btn_next_date" class="btn fw-bold p-0" type="button">
                                         {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                     </button>
