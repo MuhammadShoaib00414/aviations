@@ -32,6 +32,7 @@ use App\Models\Admin\FlightSequences;
 use GuzzleHttp\Client;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Symfony\Component\DomCrawler\Crawler;
+use App\Models\HRM\RosterService;
 use App\libraries\PNLMessageParser;
 use App\Models\Admin\FlightNumber;
 use App\Models\Admin\MessagesLog;
@@ -50,6 +51,23 @@ if (!function_exists('calculate_flight_time')) {
             }
         };
         return $classWithTrait->getFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service);
+    }
+}
+
+if (!function_exists('getRosterServices')) {
+    function getRosterServices($roster, $flight_id, $service_id)
+    {
+        $rosterService = RosterService::with('rosterEmployees')->whereHas('rosterEmployees', function ($query) {
+                            $query->where('is_active', 1);
+                        })
+                        ->where('roster_id', $roster)
+                        ->where('flight_id', $flight_id)
+                        ->where('service_id', $service_id)
+                        ->get();
+
+        $rosterService = json_decode($rosterService);
+        return $rosterService;
+
     }
 }
 

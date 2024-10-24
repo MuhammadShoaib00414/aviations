@@ -1,9 +1,13 @@
 <hr class="m-3">
 <div class="tab-pane text-center">
     <label class="px-1">Flight:<b>{{ $flights[0]->flight_info }}</b></label>
-    <label class="px-1" >STA:<b> {{ \Carbon\Carbon::parse($flights[0]->scheduled_arrival_time)->format('d H:i') }}</b></label>
-    <label class="px-1" >STD:<b>{{ \Carbon\Carbon::parse($flights[0]->scheduled_departure_time)->format('d H:i') }}</b></label>
-    <label class="px-1" >Service Type:<b>@if($flights[0]->arr_staff_req??0 > 0) Arrival @else Departure @endif</b></label>
+    @if($flights[0]->arr_staff_req??0 > 0)
+        <label class="px-1" >STA:<b> {{ \Carbon\Carbon::parse($flights[0]->scheduled_arrival_time)->format('d H:i') }}</b></label>
+        <label class="px-1" ><b> Arrival</b></label>
+    @else
+        <label class="px-1" >STD:<b>{{ \Carbon\Carbon::parse($flights[0]->scheduled_departure_time)->format('d H:i') }}</b></label>
+        <label class="px-1" ><b>Departure </b></label>
+    @endif
 </div>
     <div class="row">
     <div class="col-sm-2 mt-2">
@@ -32,7 +36,7 @@
                     <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                 </div>
                 <div class=" col-8 p-0">
-                    <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ $times['startTime'] }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
+                    <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ \Carbon\Carbon::create($times['startTime'])->format('Y-m-d H:i') }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
                 </div>
             </div>
 
@@ -88,7 +92,7 @@
                     <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                 </div>
                 <div class=" col-8 p-0">
-                    <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ $times['endTime'] }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                    <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ \Carbon\Carbon::create($times['endTime'])->format('Y-m-d H:i') }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
                 </div>
             </div>
             <div class="row mb-1 justify-content-end">
