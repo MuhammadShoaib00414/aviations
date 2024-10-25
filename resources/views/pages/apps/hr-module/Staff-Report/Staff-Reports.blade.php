@@ -199,7 +199,6 @@
 
                                     <select class="input  rounded h-25px ms-2" id="period">
                                         <option disabled selected>Select</option>
-                                        <option value="month">By Month</option>
                                         <option value="1-15">1 to 15 Days</option>
                                         <option value="16-30">16 to 30 Days</option>
                                     </select>
@@ -1300,33 +1299,24 @@
         $('#FilterReportForm').submit(function (e) {
             e.preventDefault();
 
-            var airline_id = $('#airline_id').val();
-            var airport_id = $('#airport_id').val();
-            var sla_service_id = $('#sla_service_id').val();
-            var department_id = $('#department_id').val();
-            var flight_id = $('#flightcheckbox').is(':checked') ? $('#flight_id').val() : null;
-            var from_date = $('#from_checkbox').is(':checked') ? $('#from_date').val() : null;
-            var to_date = $('#from_checkbox').is(':checked') ? $('#to_date').val() : null;
-            var year = $('#year_checkbox').is(':checked') ? $('#year').val() : null;
-            var month = $('#month_checkbox').is(':checked') ? $('#month').val() : null;
-            var period =$('#period_checkbox').is(':checked') ? $('#period').val() : null;
-
+            // Collect form data with conditional checks for checkboxes
             var formData = {
-                airline_id: airline_id,
-                airport_id: airport_id,
-                sla_service_id: sla_service_id,
-                department_id: department_id,
-                flight_id: flight_id,
-                from_date: from_date,
-                to_date: to_date,
-                year: year,
-                month: month,
-                period: period
+                airline_id: $('#airline_id').val(),
+                airport_id: $('#airport_id').val(),
+                sla_service_id: $('#sla_service_id').val(),
+                department_id: $('#department_id').val(),
+                flight_id: $('#flightcheckbox').is(':checked') ? $('#flight_id').val() : null,
+                from_date: $('#from_checkbox').is(':checked') ? $('#from_date').val() : null,
+                to_date: $('#from_checkbox').is(':checked') ? $('#to_date').val() : null,
+                year: $('#year_checkbox').is(':checked') ? $('#year').val() : null,
+                month: $('#month_checkbox').is(':checked') ? $('#month').val() : null,
+                period: $('#period_checkbox').is(':checked') ? $('#period').val() : null
             };
 
+            // Define async function to handle loading all reports
             async function loadReports() {
                 try {
-                    // Call each function and wait for them to complete
+                    // Run all report loading functions in parallel
                     await Promise.all([
                         loadHoursReport(formData),
                         loadByStaffReport(formData),
@@ -1340,19 +1330,40 @@
                 }
             }
 
-
-                    // Trigger data reload on tab click
-            // loadHoursReport(formData);
-            // loadByStaffReport(formData);
-            // loadOfficeDutiesReport(formData);
-            // loadAirlineReport(formData);
-            // loadFlightReport(formData);
-            // loadFlightDateReport(formData);
-
+            // Call loadReports to fetch data for all tabs
             loadReports();
-
-
         });
+
+
+        $('.tab-selector').click(function () {
+            let tab = $(this).data('tab');
+            let formData = { /* gather relevant data here as done above */ };
+
+            switch (tab) {
+                case 'hoursReport':
+                    loadHoursReport(formData);
+                    break;
+                case 'byStaffReport':
+                    loadByStaffReport(formData);
+                    break;
+                case 'officeDutiesReport':
+                    loadOfficeDutiesReport(formData);
+                    break;
+                case 'airlineReport':
+                    loadAirlineReport(formData);
+                    break;
+                case 'flightReport':
+                    loadFlightReport(formData);
+                    break;
+                case 'flightDateReport':
+                    loadFlightDateReport(formData);
+                    break;
+                default:
+                    console.log("Invalid tab selected");
+                    break;
+            }
+        });
+
 
 
         // Load Roster Hours Report
