@@ -156,8 +156,8 @@
                             </div>
                             <div class="col">
                                 <input type="text"
-                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name=""
-                                    value="123">
+                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="iata_form" id="iata_form"
+                                    value="{{ $airline_code->iata_form }}">
                             </div>
                             <div class="col">
                                 <input type="text"

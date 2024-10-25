@@ -102,6 +102,7 @@
         <input type="hidden" name="icao" id="icao_save_data" value="">
         <input type="hidden" name="iata" id="iata_save_data" value="">
         <input type="hidden" name="callsign" id="callsign_save_data" value="">
+        <input type="hidden" name="iata_form" id="iata_form_save_data" value="">
         <button type="submit" create="" id="btnGeneral" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save Changes <i class="fa-save fa-solid"></i></button>
 
     </div>
@@ -145,10 +146,12 @@
                 var icao_data = $('#icao_data').val();
                 var iata_data = $('#iata_data').val();
                 var callsign_data = $('#callsign_data').val();
+                var iata_form = $('#iata_form').val();
 
                 $('#icao_save_data').val(icao_data);
                 $('#iata_save_data').val(iata_data);
                 $('#callsign_save_data').val(callsign_data);
+                $('#iata_form_save_data').val(iata_form);
                 $('#btnGeneral').prop('disabled', true).text('Saving...');
                 var formData = new FormData(this);
 
@@ -159,13 +162,15 @@
                     contentType: false,
                     processData: false,
                     success: function(response) {
-                        $('#btnGeneral').text('Edit Details');
-                        toastr.success("", "Airline updated successfully.", '');
-                        $('#btnGeneral').prop('disabled', false);
+                        if (response.success) {
+                            $.get('/get-flash-message', function(flasherHtml) {
+                                $('#flash-message-container').html(flasherHtml);
+                            });
+                        }
                     },
-                    error: function(error) {
-                        $('#btnGeneral').prop('disabled', false).text('Edit Details');
-                        alert('Error updating details. Please try again.');
+                    error: function(xhr) {
+                        console.error("Error saving changes:", xhr.responseText);
+                        alert('Error saving changes.');
                     }
                 });
             });
