@@ -36,50 +36,51 @@
     <div class="navigation mt-1">
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
             <li class="nav-item-inner px-0" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                    href="{{ url('departments') }}">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
+                {{ Request::is('departments') ? 'active' : '' }}"
+                   href="{{ url('departments') }}">
                     Department
                 </a>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                    href="{{ url('department-organisation') }}">
+                   href="{{ url('department-organisation') }}">
                     Organization
                 </a>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                    href="{{ url('department-positions') }}">
+                   href="{{ url('department-positions') }}">
                     Positions
                 </a>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                    href="{{ url('leave-hierarchy') }}">
+                   href="{{ url('leave-hierarchy') }}">
                     Leave Hierarchy
                 </a>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                    href="{{ url('leave-type') }}">
+                   href="{{ url('leave-type') }}">
                     Leave Type
                 </a>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                    href="{{ url('public-holiday') }}">
+                   href="{{ url('public-holiday') }}">
                     Public Holiday
                 </a>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                    href="{{ url('Shifts') }}">
+                   href="{{ url('Shifts') }}">
                     Shifts
                 </a>
             </li>
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                    href="{{ url('Device-registration') }}">
+                   href="{{ url('Device-registration') }}">
                     Device Registration
                 </a>
             </li>
@@ -1780,5 +1781,16 @@
                 }
             });
         </script>
+
+{{--            <script>--}}
+{{--                $(document).ready(function() {--}}
+{{--                    var currentUrl = window.location.href;--}}
+{{--                    $('.nav-link').each(function() {--}}
+{{--                        if (this.href === currentUrl) {--}}
+{{--                            $(this).addClass('active');--}}
+{{--                        }--}}
+{{--                    });--}}
+{{--                });--}}
+{{--            </script>--}}
     @endpush
 </x-default-layout>
