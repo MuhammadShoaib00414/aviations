@@ -179,7 +179,8 @@
                                 data: {
                                     'flight_id'    : flight_id,
                                     'airport_id'   : airport_id,
-                                    'airport_name' : airport_name
+                                    'airport_name' : airport_name,
+                                    'date'         : date
                                 },
                                 success: function(data) {
                                     $("#addNewStaffFormBody").html(data);

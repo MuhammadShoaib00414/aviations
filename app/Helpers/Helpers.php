@@ -32,6 +32,7 @@ use App\Models\Admin\FlightSequences;
 use GuzzleHttp\Client;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Symfony\Component\DomCrawler\Crawler;
+use App\Models\HRM\RosterService;
 use App\libraries\PNLMessageParser;
 use App\Models\Admin\FlightNumber;
 use App\Models\Admin\MessagesLog;
@@ -50,6 +51,23 @@ if (!function_exists('calculate_flight_time')) {
             }
         };
         return $classWithTrait->getFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service);
+    }
+}
+
+if (!function_exists('getRosterServices')) {
+    function getRosterServices($roster, $flight_id, $service_id)
+    {
+        $rosterService = RosterService::with('rosterEmployees')->whereHas('rosterEmployees', function ($query) {
+                            $query->where('is_active', 1);
+                        })
+                        ->where('roster_id', $roster)
+                        ->where('flight_id', $flight_id)
+                        ->where('service_id', $service_id)
+                        ->get();
+
+        $rosterService = json_decode($rosterService);
+        return $rosterService;
+
     }
 }
 
@@ -4776,7 +4794,7 @@ if (!function_exists('decimalToTime')) {
 
     if (!function_exists('updateFlightData12AM')) {
         function updateFlightData12AM() {
-            set_time_limit(1200);
+            set_time_limit(3600);
             $currentDate = Carbon::yesterday();
             $startDate = $currentDate->copy()->startOfDay();  // 2024-10-21 00:00:00
             $endDate = $currentDate->copy()->endOfDay();
@@ -4817,6 +4835,7 @@ if (!function_exists('decimalToTime')) {
                                 if (!empty($flight_data) && !empty($flight_data['actual_out']) and ($flight_q->atd === "" || $flight_q->atd === null)) {
                                     $atd = Carbon::parse($flight_data['actual_out'])->toDateTimeString();
                                     $update_data['atd'] = $atd;
+                                    $update_data['update_atd'] = 1;
 
                                     $history_data['atd'] = $atd;
                                     $history_data['old_atd'] = $flight_q->atd;
@@ -4825,6 +4844,7 @@ if (!function_exists('decimalToTime')) {
                                 if (!empty($flight_data) && !empty($flight_data['actual_in']) and ($flight_q->ata === "" || $flight_q->ata === null)) {
                                     $ata = Carbon::parse($flight_data['actual_in'])->toDateTimeString();
                                     $update_data['ata'] = $ata;
+                                    $update_data['update_ata'] = 1;
 
                                     $history_data['ata'] = $ata;
                                     $history_data['old_ata'] = $flight_q->ata;
@@ -4832,7 +4852,7 @@ if (!function_exists('decimalToTime')) {
 
 
                                 $flight_q->update($update_data);
-                                Log::info('Update 12 AM' . $flight_q->id);
+                                Log::info('Update 12 AM ' . $flight_q->id);
                                 $flight_q->update(['is_processed' => 2]);
 
                                 if ($history_data) {
@@ -6867,9 +6887,51 @@ if (!function_exists('decimalToTime')) {
 
     if (!function_exists('flightSequenceByFlightNumber')) {
         function flightSequenceByFlightNumber($date){
-            $parseDate  =   Carbon::parse($date);
-            $startDate  =   $parseDate->copy()->startOfDay()->subDay(1);
-            $endDate    =   $parseDate->copy()->endOfDay()->addDays(1);
+            $parseDate  = Carbon::parse($date);
+            $startDate  = $parseDate->copy()->startOfDay()->subDay(1);
+            $endDate    = $parseDate->copy()->endOfDay()->addDays(1);
+
+            $d_flights = Flight::select(
+                DB::raw('ANY_VALUE(id) as id'),
+                'flight_info',
+                DB::raw('ANY_VALUE(airline_id) as airline_id'),
+                DB::raw('ANY_VALUE(departure_airport_id) as departure_airport_id'),
+                DB::raw('ANY_VALUE(arrival_airport_id) as arrival_airport_id'),
+                'flight_datetime',
+                DB::raw('COUNT(*) as duplicate_count')
+            )
+            ->whereBetween('flight_datetime', [$startDate, $endDate])
+            ->groupBy('flight_info', 'flight_datetime')
+            ->having('duplicate_count', '>', 1)
+            ->orderBy('id', 'ASC')
+            ->get();
+
+            if ($d_flights->isNotEmpty()) {
+                foreach ($d_flights as $flight) {
+                    echo $flight->flight_info .' == '.$flight->flight_datetime.' == ' . $flight->duplicate_count;
+                    echo "<br>";
+                    $duplicate_flights  =   Flight::where('flight_info',$flight->flight_info)->where('flight_datetime', $flight->flight_datetime)->where('id','<>',$flight->id)->get();
+                    if (isset($duplicate_flights) && count($duplicate_flights) > 0) {
+                        foreach ($duplicate_flights as $key => $duplicate_flight) {
+                            if (($duplicate_flight->departure_airport_id == $flight->departure_airport_id) && ($duplicate_flight->arrival_airport_id == $flight->arrival_airport_id)) {
+                                Messages::where('flight_id',$duplicate_flight->id)->update([
+                                    'flight_id' =>  $flight->id,
+                                    'comment'   =>  "Flight id changed ".$duplicate_flight->id." to ".$duplicate_flight->id
+                                ]);
+
+                                FlightSequences::where('flight_id',$duplicate_flight->id)->delete();
+                                $duplicate_flight->update([
+                                    "comment"   =>  "Delete duplicate ".$flight->id
+                                ]);
+                                $duplicate_flight->delete();
+                                Log::info($flight->flight_info.' delete duplicate '.$duplicate_flight->id);
+                            }
+                        }
+                    }
+                }
+            }
+
+
             $airlines = Flight::select('airline_id')
                 ->whereBetween('flight_datetime', [$startDate, $endDate])
                 // ->where('airline_id',49 )

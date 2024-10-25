@@ -136,7 +136,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row justify-content-center">
+                        <div class="row justify-content-start">
                             {{-- <div class="col-lg-2 col-sm-6 mt-2 d-flex justify-content-end align-items-center">
                                 <label class="mt-6 mb-0">Export & Allocation Report</label>
                                 <input type="checkbox" class="input h-15px w-15px mt-6">
