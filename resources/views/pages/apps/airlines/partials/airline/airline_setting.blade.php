@@ -82,7 +82,7 @@
 
 
             <!-- Save Changes Button -->
-            <button id="save-changes" class="submitButton submitButton-green w-100px ms-0">Save Changes</button>
+            <button id="save-changes" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save Changes <i class="fa-save fa-solid"></i></button>
         </div>
     </div>
     @push('scripts')

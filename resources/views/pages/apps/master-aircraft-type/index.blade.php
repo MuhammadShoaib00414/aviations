@@ -197,7 +197,7 @@
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
 
-                        <button class="submitButton" id="actionBtn" onclick="Aircrafttype_save()">Add</button>
+                        <button id="actionBtn" onclick="Aircrafttype_save()" class="submitButton h-30px submitButton-green w-100px text-nowrap px-1">Save Changes</button>
                     </div>
                 </div>
             </div>
@@ -283,7 +283,7 @@
                     $(this).find('input').val('');
                     $('#editAircraftTypeId').val('');
                     $("#modalLable").text("Add Master Aircraft Type");
-                    $("#actionBtn").text("Add");
+                    $("#actionBtn").text("Save");
                     $("#addMasterAircraftTypeModal").modal('show');
                 });
             });
@@ -306,7 +306,7 @@
                         $('#ccmMinInput').val(response.min_ccm);
                         $('#ccmPolicyInput').val(response.policy_ccm);
                         $("#modalLable").text("Edit Master Aircraft Type")
-                        $("#actionBtn").text("Update");
+                        $("#actionBtn").text("Save Changes");
 
                         $('#addMasterAircraftTypeModal').modal('show');
 

@@ -165,7 +165,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="submitButton w-125px" id="submitFormBtn">{{ $submitButtonLabel }}</button>
+                <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center" id="submitFormBtn">{{ $submitButtonLabel }} <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>
@@ -228,7 +228,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button class="submitButton" id="editemailbtn">Update</button>
+                <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1" id="editemailbtn">Save Changes<i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>

@@ -386,7 +386,7 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
-                        <button class="submitButton" id="actionBtn" onclick="Aircrafttype_save()">Add</button>
+                        <button class="submitButton submitButton-green w-100px" id="actionBtn" onclick="Aircrafttype_save()">Save</button>
                     </div>
                 </div>
             </div>
@@ -540,7 +540,7 @@
 
                 $(document).on('click', '#addAircraftType', function(e) {
                     $("#modalLable").text("Add Aircraft Type");
-                    $("#actionBtn").text("Add");
+                    $("#actionBtn").text("Save");
                     $("#addAircraftTypeModal").modal('show');
                 });
 
@@ -684,7 +684,7 @@
                         $('#mtow').val(response.mtow);
                         $('#landing_weight').val(response.landing_weight);
                         $("#modalLable").text("Edit Aircraft Type")
-                        $("#actionBtn").text("Update");
+                        $("#actionBtn").text("Save Changes");
 
                         $('#addAircraftTypeModal').modal('show');
                     },

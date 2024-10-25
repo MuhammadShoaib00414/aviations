@@ -33,8 +33,8 @@ div.timeline-axis-text {
     white-space: nowrap;
 }
 div.timeline-event {
-    background-color: #819ef0;
-    border-color: #819ef0;
+    background-color: #3558be;
+    border-color: #3558be;
     box-sizing: border-box;
     color: #1a1a1a;
     display: inline-block;
@@ -788,7 +788,7 @@ div.diversionBox {
 }
 .unassigned,
 div.timeline-frame div.unassigned {
-    background: #3378b9 !important;
+    background: green !important;
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -867,7 +867,7 @@ div.timeline-frame div.TRC-T {
 div.timeline-frame div.GATE,
 div.timeline-frame div.GATE2,
 div.timeline-frame div.GATE3 {
-    background: rgb(253, 126, 20);
+    background: #009bc8;
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -879,7 +879,7 @@ div.timeline-frame div.TKTG {
 }
 .TRC,
 div.timeline-frame div.TRC {
-    background: rgb(255, 65, 129);
+    background: rgb(41 91 1);
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -891,7 +891,7 @@ div.timeline-frame div.WOUT {
 }
 .LOFO,
 div.timeline-frame div.LOFO {
-    background: #bc00ff;
+    background: #660095;
     border-width: 0 !important;
     padding: 0 !important;
 }

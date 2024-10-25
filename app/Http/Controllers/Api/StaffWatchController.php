@@ -149,7 +149,7 @@ class StaffWatchController extends Controller
                             $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
                             $displayStdSta = "STD:<b>{$displayDepartureTime}</b>";
                             $service_type        = 'DEP';
-                            
+
                             if ($roster_service_data->arr_service > 0) {
                                 $service_type    = 'ARR';
                                 $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
@@ -343,20 +343,20 @@ class StaffWatchController extends Controller
                     $service_type       = 'ARR';
                     $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
                 }
-               
-               
-               
+
+
+
                 $display='';
                 if($minutesDifference > 45){
                     $display="<span>{$sla_flight->abbr}</span>
-                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>";   
+                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>";
                 }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
                     $display = "<span>{$sla_flight->abbr}</span>
                             <span class='text-center'><span>{$service_type}</span></span>";
                 }
 
 
-               
+
                 for($i = 1; $i <= $loop_count; $i++) {
                     $jsonData[] = [
                         'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
@@ -528,7 +528,7 @@ class StaffWatchController extends Controller
         if ($arrival_service ==1) {
             $time= $scheduled_arrival_time;
         }
-        
+
 
         if($dep_report_type == 'Before Departure'){
             $scheduled_departure_time = Carbon::parse($time)->subMinutes($dep_report_time);
