@@ -133,16 +133,16 @@ class StaffWatchController extends Controller
                             $roster_flight       = $roster_service->flight;
 
                             if($roster_service_data->time_in && $roster_service_data->time_out ){
-                                $carbonDateIn        = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->time_in);
-                                $carbonDateOut       = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->time_out);
+                                $carbonDateIn        =  Carbon::parse($roster_service_data->time_in);
+                                $carbonDateOut       =  Carbon::parse($roster_service_data->time_out);
                             }else {
-                                $carbonDateIn        = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->sla_time_in);
-                                $carbonDateOut       = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->sla_time_out);
+                                $carbonDateIn        =  Carbon::parse($roster_service_data->sla_time_in);
+                                $carbonDateOut       =  Carbon::parse($roster_service_data->sla_time_out);
                             }
 
-                            $flight_start        = $carbonDateIn->format('Y-m-d H:i:s');
+                            $flight_start        = Carbon::parse($carbonDateIn);
                             $flight_start        = Carbon::parse($flight_start);
-                            $flight_end          = $carbonDateOut->format('Y-m-d H:i:s');
+                            $flight_end          = Carbon::parse($carbonDateOut);
                             $flight_end          = Carbon::parse($flight_end);
                             $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time)->format('d H:i');
                             $displayDepartureTime= Carbon::parse($roster_flight->scheduled_departure_time)->format('d H:i');
