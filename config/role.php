@@ -2,10 +2,12 @@
 
 return [
     'modules' => [
-        'airline', 
-        'airline-operators', 
-        'airline-info', 
-        'airline-services', 
-        'airline-handling-airports',
+        'admin' => [
+            'airline', 
+            'airline/operators', 
+            'airline/info', 
+            'airline/services', 
+            'airline/handling-airports',
+        ]
     ]
 ];
