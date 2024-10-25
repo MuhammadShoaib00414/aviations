@@ -1052,24 +1052,24 @@ class RosterController extends Controller
                     $timeOut          = $scheduled_times['endTime'];
                     $formattedDate    = $timeIn->format('j-M-y');
 
-                    $sla_time_in      = $timeIn->format('j-M-y H:i');
-                    $sla_time_out     = $timeOut->format('j-M-y H:i');
+                    $sla_time_in      = $timeIn->format('Y-m-d H:i');
+                    $sla_time_out     = $timeOut->format('Y-m-d H:i');
                     $start_time_act   = null;
                     $release_time_act = null;
                     $start_time_pln   = null;
                     $release_time_pln = null;
 
                     if ($startTimeAct) {
-                        $start_time_act   = Carbon::parse($startTimeAct)->format('j-M-y H:i');
+                        $start_time_act   = Carbon::parse($startTimeAct)->format('Y-m-d H:i');
                     }
                     if ($releaseTimeAct) {
-                        $release_time_act = Carbon::parse($releaseTimeAct)->format('j-M-y H:i');
+                        $release_time_act = Carbon::parse($releaseTimeAct)->format('Y-m-d H:i');
                     }
                     if ($startTimePln) {
-                        $start_time_pln   = Carbon::parse($startTimePln)->format('j-M-y H:i');
+                        $start_time_pln   = Carbon::parse($startTimePln)->format('Y-m-d H:i');
                     }
                     if ($releaseTimePln) {
-                        $release_time_pln = Carbon::parse($releaseTimePln)->format('j-M-y H:i');
+                        $release_time_pln = Carbon::parse($releaseTimePln)->format('Y-m-d H:i');
                     }
 
                     RosterServiceClient::create([
