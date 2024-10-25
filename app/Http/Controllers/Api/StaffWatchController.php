@@ -155,17 +155,15 @@ class StaffWatchController extends Controller
                                 $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
                             }
 
-                            $display = '';
+                            $display = "<span>{$roster_flight->flight_info}<br><span>{$service->abbr}</span></span>";
                             if ($minutesDifference > 45) {
                                 $display = "<span>{$service->abbr}</span>
-                                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>";
+                                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>
+                                            <span>{$roster_flight->flight_info}</span>";
                             } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
-                                $display = "<span>{$service->abbr}</span>
+                                $display = "<span>{$roster_flight->flight_info}<br><span>{$service->abbr}</span></span>
                                             <span class='text-center'><span>{$service_type}</span></span>";
                             }
-
-
-
 
 
                             $jsonData[] = [
@@ -176,7 +174,6 @@ class StaffWatchController extends Controller
                                 'content' => "<div class='row fw-flight-item'>
                                         <div class='col-12 flightStandard dep' style='padding: 0px 5px;'>
                                             {$display}
-                                            <span>{$roster_flight->flight_info}</span>
                                         </div>
                                     </div>"
                             ];
@@ -346,12 +343,13 @@ class StaffWatchController extends Controller
 
 
 
-                $display='';
+                $display="<span >{$sla_flight->flight_info}<br><span>{$sla_flight->abbr}</span></span>";
                 if($minutesDifference > 45){
                     $display="<span>{$sla_flight->abbr}</span>
-                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>";
+                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>
+                            <span>{$sla_flight->flight_info}</span>";
                 }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
-                    $display = "<span>{$sla_flight->abbr}</span>
+                    $display = "<span >{$sla_flight->flight_info}<br><span>{$sla_flight->abbr}</span></span>
                             <span class='text-center'><span>{$service_type}</span></span>";
                 }
 
@@ -367,7 +365,6 @@ class StaffWatchController extends Controller
                         'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip'>
                                                 <div class='col-sm-12 flightStandard dep' style='padding: 0px 5px;'>
                                                     {$display}
-                                                    <span >{$sla_flight->flight_info}</span>
                                                 </div>
                                             </div>"
                     ];
