@@ -25,5 +25,11 @@ class AirlineSetting extends Model
     public function airline()
     {
         return $this->belongsTo(Airline::class, 'airline_id');
+
     }
+    public function cabins()
+{
+    return $this->hasMany(AirlineCabin::class, 'airline_setting_id');
+}
+
 }
