@@ -18,7 +18,6 @@
         #serviceSettingEditModal .ms-options-wrap .ms-options {
             min-width:170px!important;
         }
-
     </style>
 @endpush
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
@@ -189,7 +188,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button id="addServicesBtn" type="button" class="submitButton w-100px">Add Services</button>
+                    <button id="addServicesBtn" type="button" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                 </div>
             </form>
         </div>
@@ -273,7 +272,7 @@
                                         </div>
                                     </div>
                                     <div class="col d-flex justify-content-end">
-                                        <button class="submitButton submitButton-green serviceSetting" type="button">Setting</button>
+                                        <button class="submitButton submitButton-info serviceSetting" type="button">Setting</button>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -374,7 +373,7 @@
                                         </div>
                                     </div>
                                     <div class="col d-flex justify-content-end">
-                                        <button class="submitButton submitButton-green serviceSetting" type="button">Setting</button>
+                                        <button class="submitButton submitButton-info serviceSetting" type="button">Setting</button>
                                     </div>
                                 </div>
                                 <div class="row">
@@ -474,7 +473,7 @@
                                         </div>
                                     </div>
                                     <div class="col d-flex justify-content-end">
-                                        <button class="submitButton submitButton-green serviceSetting" type="button">Setting</button>
+                                        <button class="submitButton submitButton-info serviceSetting" type="button">Setting</button>
                                     </div>
                                 </div>
                                 <!-- Turnaround Services Details -->
@@ -590,7 +589,7 @@
                 </div>
             </div>
             <div class="modal-footer pt-0">
-                <button class="submitButton submitButton-green" type="button" id="btnservice_airport">Save</button>
+                <button class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1" type="button" id="btnservice_airport">Save Changes<i class="fa-save fa-solid"></i></button>
 
             </div>
         </div>
@@ -619,7 +618,7 @@
                         <div class="col-12 ps-0">
                             <div class=" d-flex">
                                 <input class="h-15px w-15px form-check-input" type="radio" name="type" id="ac_type" value="A/C Type">
-                                <label class="serviceHeading fs-5 bg-transparent mt-1" for="ac_type">A/C Type</label>
+                                <label class="serviceHeading fs-5 bg-transparent mt-1 h-100" for="ac_type">A/C Type</label>
                             </div>
                         </div>
                     </div>
@@ -671,7 +670,7 @@
                         <div class="col-12 ps-0">
                             <div class=" d-flex">
                                 <input class="h-15px w-15px form-check-input" type="radio" name="type" id="body_type" value="Body Type">
-                                <label class="serviceHeading fs-5 bg-transparent mt-1"
+                                <label class="serviceHeading fs-5 bg-transparent mt-1 h-100"
                                     for="body_type">Body Type</label>
                             </div>
                         </div>
@@ -718,7 +717,7 @@
                         <div class="col-3 px-0 mt-2">
                             <div class=" d-flex">
                                 <input class="h-15px w-15px form-check-input" type="radio" name="type" id="booked_load" value="Booked Load">
-                                <label class="serviceHeading fs-5 bg-transparent mt-1" for="booked_load">Booked Load</label>
+                                <label class="serviceHeading fs-5 bg-transparent mt-1 h-100" for="booked_load">Booked Load</label>
                             </div>
                         </div>
                     </div>
@@ -762,9 +761,9 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="button" class="submitButton submitButton-red w-100px" data-bs-dismiss="modal"
-                        aria-label="Close">Back</button>
-                    <button type="submit" class="submitButton submitButton-green w-100px">Save</button>
+                    <button type="button" class="submitButton submitButton-red d-flex justify-content-between align-items-center" data-bs-dismiss="modal"
+                        aria-label="Close"><i class="fa-arrow-left fa-solid"></i> Back</button>
+                    <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                 </div>
             </form>
         </div>
@@ -788,9 +787,9 @@
                 <div class="modal-body py-2 ps-10" id="serviceSettingEditModalBody">
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="button" class="submitButton submitButton-red w-100px" data-bs-dismiss="modal"
-                        aria-label="Close">Back</button>
-                    <button type="submit" class="submitButton submitButton-green w-100px">Save</button>
+                    <button type="button" class="submitButton submitButton-red d-flex justify-content-between align-items-center" data-bs-dismiss="modal"
+                        aria-label="Close"><i class="fa-arrow-left fa-solid"></i> Back</button>
+                    <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                 </div>
             </form>
         </div>

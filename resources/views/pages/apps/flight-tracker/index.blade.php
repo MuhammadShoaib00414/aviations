@@ -166,12 +166,12 @@
             <div class="card-footer p-3">
                 <div class="row justify-content-end pe-lg-3">
                     <div class="col-lg-1 col-md-6 mt-1 px-1">
-                        <button type="button" class="resetSearchForm submitButton mx-0 submitButton-orange">
+                        <button type="button" class="resetSearchForm submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-100px">
                             Reset
                         </button>
                     </div>
                     <div class="col-lg-1 col-md-6 mt-1 px-1">
-                        <button type="submit" class="submitButton mx-0">
+                        <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-100px">
                             Generate
                         </button>
                     </div>
