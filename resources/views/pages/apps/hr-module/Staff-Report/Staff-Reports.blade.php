@@ -136,7 +136,7 @@
                                 </div>
                             </div>
                         </div>
-                        <div class="row justify-content-center">
+                        <div class="row justify-content-start">
                             {{-- <div class="col-lg-2 col-sm-6 mt-2 d-flex justify-content-end align-items-center">
                                 <label class="mt-6 mb-0">Export & Allocation Report</label>
                                 <input type="checkbox" class="input h-15px w-15px mt-6">
@@ -217,12 +217,12 @@
                     <div class="card-footer p-3">
                         <div class="row justify-content-end pe-6">
                           <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
-                                <button type="submit" class="submitButton mx-0 submitButton-orange">
+                                <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-100px">
                                     Reset
                                 </button>
                             </div>
                             <div class="col-lg-1 col-sm-6 mt-1 px-1">
-                                <button type="submit" class="submitButton mx-0">
+                                <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-100px">
                                     Generate
                                 </button>
                             </div>

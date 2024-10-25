@@ -718,8 +718,9 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <div class="col-sm-8 d-flex mt-4 justify-content-end">
-                        <button type="button" class="submitButton w-100px" onclick="Aircraftreg_save()">Save Change
-                        </button>
+                        <button type="button" onclick="Aircraftreg_save()"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save
+                            Change<i class="fa-save fa-solid"></i></button>
                     </div>
 
                 </div>
@@ -791,9 +792,9 @@
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class=" w-225px">Flexi Config
+                                <label class=" w-125px">Flexi Config
                                 </label>
-                                <div class="form-check form-switch">
+                                <div class="form-check form-switch ms-4">
                                     <input class="form-check-input " id="f_flexi_config" type="checkbox"
                                         role="switch" id="flexSwitchCheckDefault">
                                 </div>
@@ -804,7 +805,9 @@
 
                 <div class="modal-footer pt-0">
                     <div class=" d-flex ">
-                        <button class="submitButton submitButton-green" onclick="">Save</button>
+                        <button
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
             </div>
@@ -842,7 +845,9 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
-                        <button class="submitButton submitButton-green addEngine">Save</button>
+                        <button
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center addEngine">Save
+                            <i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
             </div>
@@ -1115,8 +1120,7 @@
                 </div>
             </div>
             <div class="table-responsive">
-                <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
-                    id="engineTable">
+                <table class="table tableStandard table-bordered border-dark mt-0 align-middle" id="engineTable">
                     <thead class="text-center">
                         <tr>
                             <th rowspan="2" class="px-5 align-middle">Id</th>

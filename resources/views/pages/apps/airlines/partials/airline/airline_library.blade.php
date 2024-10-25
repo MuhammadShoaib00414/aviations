@@ -296,7 +296,6 @@
                 <a role="tab" aria-selected="true" id="all-folder" data-bs-toggle="tab"
                     class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0">
                     All
-                    <span class="underline"></span>
                 </a>
             </li>
             @foreach ($folders ?? [] as $folder)
@@ -305,7 +304,6 @@
                         <a class=" nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" style="margin-top: 1px"
                             role="tab" data-bs-toggle="tab" data-folder-id="{{ $folder->id }}">
                             {{ $folder->name }}
-                            <span class="underline"></span>
                         </a>
                     </li>
                 @endif
@@ -626,7 +624,7 @@
             </div>
             <input type="hidden" id="assigned_by" value="{{ Auth::user()->id }}">
             <div class="modal-footer pt-0">
-                <button class="submitButton" onclick="library_save()">Add</button>
+                <button  class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center" onclick="library_save()">Save <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>
@@ -737,7 +735,7 @@
                 </div>
             </div>
             <div class="modal-footer pt-0">
-                <button class="submitButton w-100px" onclick="folder_save()">Add Folder</button>
+                <button onclick="folder_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>
@@ -1181,27 +1179,27 @@
                     // Hide the modal after successful save
                     $('#addnewlibrarymodal').modal('hide');
 
-                        flasher.success(response.message); 
+                        flasher.success(response.message);
                         if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
-                            $('#kt_table_airline_library2').DataTable().ajax.reload(null, false); 
+                            $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
                         }
 
-                        ReadAndSignTable.ajax.reload(null, false); 
-                        ReadAndSignTableStaff.ajax.reload(null, false); 
-                   
+                        ReadAndSignTable.ajax.reload(null, false);
+                        ReadAndSignTableStaff.ajax.reload(null, false);
+
                 },
 
                 error: function(xhr) {
                     // Default error message
                     var errorMessage = 'Error occurred while saving the library.';
-                    
+
                     // If there's a specific error message from the server
                     if (xhr.responseJSON && xhr.responseJSON.error) {
                         errorMessage = xhr.responseJSON.error;
                     }
 
                     // Display error message using Flasher
-                    flasher.error(errorMessage); 
+                    flasher.error(errorMessage);
                 }
             });
         }
@@ -1890,20 +1888,20 @@
                 },
                 success: function(response) {
                     console.log(response);
-                        flasher.success(response.message); 
+                        flasher.success(response.message);
 
                         var folderSelect = document.getElementById('folder_id');
 
                         var newOption = document.createElement('option');
-                        newOption.value = response.folder.id; 
-                        newOption.text = response.folder.name; 
+                        newOption.value = response.folder.id;
+                        newOption.text = response.folder.name;
 
                         folderSelect.appendChild(newOption);
 
                         folderSelect.value = response.folder.id;
 
-                        if (!parent_id) { 
-                            var folderTabs = document.getElementById('folder-tabs'); 
+                        if (!parent_id) {
+                            var folderTabs = document.getElementById('folder-tabs');
 
                             var newFolder = document.createElement('li');
                             newFolder.classList.add('nav-item-inner');
@@ -1913,8 +1911,8 @@
                             newFolderLink.classList.add('nav-link', 'top-button', 'pt-0', 'pb-1', 'px-2', 'fs-6', 'subTab', 'ms-1', 'text-dark', 'rounded', 'border-0');
                             newFolderLink.setAttribute('role', 'tab');
                             newFolderLink.setAttribute('data-bs-toggle', 'tab');
-                            newFolderLink.setAttribute('data-folder-id', response.folder.id); 
-                            newFolderLink.innerText = response.folder.name; 
+                            newFolderLink.setAttribute('data-folder-id', response.folder.id);
+                            newFolderLink.innerText = response.folder.name;
 
                             var underlineSpan = document.createElement('span');
                             underlineSpan.classList.add('underline');
@@ -1930,7 +1928,7 @@
                         document.getElementById('folder_name').value = '';
                         document.getElementById('parent_id').value = '';
                         document.getElementById('description').value = '';
-                
+
                 },
                 error: function(xhr) {
                     var errorMessage = 'Error occurred while saving the folder.';
@@ -1939,7 +1937,7 @@
                         errorMessage = xhr.responseJSON.message;
                     }
 
-                    flasher.error(errorMessage); 
+                    flasher.error(errorMessage);
                 }
             });
 

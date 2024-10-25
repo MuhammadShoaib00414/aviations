@@ -30,7 +30,7 @@
                                     {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                 </button>
                             </span>
-                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1" type="submit"
+                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
                                 value="submit">Submit</button>
                         </div>
                     </form>

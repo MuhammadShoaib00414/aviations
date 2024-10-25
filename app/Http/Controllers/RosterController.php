@@ -880,11 +880,14 @@ class RosterController extends Controller
                     'airport_license' => 1,
                     'airline_license' => 1,
                     'status' => 1,
-                    'type' => 'Manual Roster',
+                    'type' => 1,
                     'created_at' => now(),
                     'updated_at' => now(),
                 ]);
             }
+            $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
+            RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
+
             foreach ($services as $key => $service) {
                 $employee_ids = $service['employee_id'];
                 $service_id = $service['service_id'];
@@ -937,10 +940,6 @@ class RosterController extends Controller
                     if($releaseTimePln){
                         $release_time_pln = Carbon::parse($releaseTimePln)->format('j-M-y H:i');
                     }
-                    // RosterServiceClient::where('date', $formattedDate)
-                    //                     ->where('roster_id', $roster->id)
-                    //                     ->where('employee_id', $employee_id)
-                    //                     ->update(['is_active' => 0]);
                     RosterServiceClient::create([
                         'roster_id'           => $roster->id,
                         'roster_service_id'   => $rosterService->id,

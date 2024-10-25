@@ -19,7 +19,7 @@
     <div class="card p-5">
         <div class="tabLowerTrc1 rounded p-1">
 
-            <button class="submitButton submitButton-green w-100px" type="button" id="btnsla">Save Changes</button>
+            <button type="button" id="btnsla" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save Changes <i class="fa-save fa-solid"></i></button>
         </div>
     </div>
 </x-default-layout>

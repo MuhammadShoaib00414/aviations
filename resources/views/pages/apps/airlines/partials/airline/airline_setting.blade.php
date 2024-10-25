@@ -18,7 +18,6 @@
         </div>
     </div>
 
-    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0/dist/css/select2.min.css" rel="stylesheet" />
     <link href="{{asset('multiselect/jquery.multiselect.css')}}" rel="stylesheet" />
 
@@ -26,13 +25,12 @@
     <ul class="nav nav-tabs nav-line-tabs" id="airport-filter" role="tablist" style="border-bottom: none;">
         <div class="d-flex w-50">
             @foreach ($handling_airports as $index => $handling_airport)
-            <span role="presentation" class="mr-3 nav-item-inner">
+            <span role="presentation" class="mr-3 nav-item-inner ms-1">
                 <a role="tab" aria-selected="{{ $index == 0 ? 'true' : 'false' }}" href="javascript:void(0)"
-                    class="nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2 text-dark border-0 position-relative text-center filter-anchor airport-tab ms-2 {{ $index == 0 ? 'active' : '' }}"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0  filter-anchor airport-tab {{ $index == 0 ? 'active' : '' }}"
                     data-airport-id="{{ $handling_airport->id }}" data-airline-id="{{ $airline->id }}"
                     id="airport-tab-{{ $handling_airport->id }}">
                     {{ $handling_airport->iata_code }}
-                    <span class="underline"></span>
                 </a>
             </span>
             @endforeach
@@ -41,36 +39,46 @@
 
 
     <div class="tab-content mt-4" id="airport-fields">
-        <div class="airport-form">
-            <div class="form-group mb-3">
-                <label for="delay-tolerance">Delay Tolerance (In Minutes)</label>
-                <input type="number" class="form-control" id="delay-tolerance" placeholder="Enter delay tolerance">
-            </div>
-            <div class="form-group mb-3">
-                <label for="flight-no-not-parse">Flight No not to parse (Flight numbers)</label>
-                <select class="form-control" id="flight-no-not-parse" multiple="multiple"></select>
+        <div class="airport-form ">
+            <div class="row">
+                <div class="col-lg-3 col-sm-6">
+                    <div class="form-group mb-3">
+                        <label for="delay-tolerance">Delay Tolerance (In Minutes)</label>
+                        <input type="number" class="input rounded h-25px" id="delay-tolerance" placeholder="Enter delay tolerance">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6">
+                    <div class="form-group mb-3">
+                        <label for="flight-no-not-parse">Flight No not to parse (Flight numbers)</label>
+                        <select class="input rounded h-25px" id="flight-no-not-parse" multiple="multiple"></select>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6">
+                    <div class="form-group mb-3">
+                        <label for="delay-codes">Delay Codes</label>
+                        <select class="input rounded h-25px" id="delay-codes">
+                            <option value="Alpha">Alpha</option>
+                            <option value="Numeric">Numeric</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6">
+                    <div class="form-group mb-3">
+                        <label for="delay-codes">Flight auto created by</label>
+                        <select class="input rounded h-25px" id="flight_auto_created_by" name="flight_auto_created_by"
+                            multiple="multiple">
+                            <option value="MVT">MVT</option>
+                            <option value="LDM">LDM</option>
+                            <option value="CPM">CPM</option>
+                            <option value="PSM">PSM</option>
+                            <option value="PTM">PTM</option>
+                            <option value="PAL">PAL</option>
+                            <option value="CAL">CAL</option>
+                        </select>
+                    </div>
+                </div>
             </div>
 
-            <div class="form-group mb-3">
-                <label for="delay-codes">Delay Codes</label>
-                <select class="form-control" id="delay-codes">
-                    <option value="Alpha">Alpha</option>
-                    <option value="Numeric">Numeric</option>
-                </select>
-            </div>
-            <div class="form-group mb-3">
-                <label for="delay-codes">Flight auto created by</label>
-                <select class="form-control" id="flight_auto_created_by" name="flight_auto_created_by"
-                    multiple="multiple">
-                    <option value="MVT">MVT</option>
-                    <option value="LDM">LDM</option>
-                    <option value="CPM">CPM</option>
-                    <option value="PSM">PSM</option>
-                    <option value="PTM">PTM</option>
-                    <option value="PAL">PAL</option>
-                    <option value="CAL">CAL</option>
-                </select>
-            </div>
 
             <div class="data-table table-responsive align-middle">
     <!-- First Class Section -->
@@ -238,7 +246,7 @@
 
 
             <!-- Save Changes Button -->
-            <button id="save-changes" class="btn btn-primary">Save Changes</button>
+            <button id="save-changes" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save Changes <i class="fa-save fa-solid"></i></button>
         </div>
     </div>
     @push('scripts')
