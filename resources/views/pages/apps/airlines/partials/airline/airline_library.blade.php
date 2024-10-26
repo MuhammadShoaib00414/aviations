@@ -624,7 +624,7 @@
             </div>
             <input type="hidden" id="assigned_by" value="{{ Auth::user()->id }}">
             <div class="modal-footer pt-0">
-                <button class="submitButton" onclick="library_save()">Add</button>
+                <button  class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center" onclick="library_save()">Save <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>
@@ -735,7 +735,7 @@
                 </div>
             </div>
             <div class="modal-footer pt-0">
-                <button class="submitButton w-100px" onclick="folder_save()">Add Folder</button>
+                <button onclick="folder_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>

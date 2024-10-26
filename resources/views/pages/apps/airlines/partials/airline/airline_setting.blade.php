@@ -80,9 +80,256 @@
             </div>
 
 
+            <div class="data-table table-responsive align-middle">
+
+                <!-- First Class Section -->
+                <h4>
+                    <label>
+                        <input type="checkbox" name="first_class_enabled" class="cabin-checkbox" id="firstClassCheckbox"
+                            {{ isset($cabins['First Class']) ? 'checked' : '' }}>
+                        First Class
+                    </label>
+                </h4>
+                <table class="table align-middle w-100 tableStandard">
+                    <thead class="text-center">
+                        <tr>
+                            <th class="px-5" nowrap="nowrap">Category</th>
+                            <th class="px-5">Symbol</th>
+                            <th class="px-5">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="firstClassRows">
+                        @if(isset($cabins['First Class']))
+                        @foreach($cabins['First Class'] as $cabin)
+                        <tr class="dynamicRow">
+                            <td>
+                                <select name="category_first_class[]" autocomplete="off" class="input rounded h-25px">
+                                    <option value="">Not Applicable</option>
+                                    <option value="L/H" {{ $cabin->category == 'L/H' ? 'selected' : '' }}>Long Haul</option>
+                                    <option value="S/H" {{ $cabin->category == 'S/H' ? 'selected' : '' }}>Short Haul</option>
+                                    <option value="M/H" {{ $cabin->category == 'M/H' ? 'selected' : '' }}>Mid Haul</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" name="symbol_first_class[]" class="input rounded h-25px" value="{{ $cabin->symbol }}">
+                            </td>
+                            <td>
+                                <button class="button bg-transparent border-0 addRow" data-class="firstClassRows" type="button">+</button>
+                                <button class="button bg-transparent border-0 removeRow" type="button">-</button>
+                            </td>
+                        </tr>
+                        @endforeach
+                        @else
+                        <!-- Default empty row -->
+                        <tr class="dynamicRow">
+                            <td>
+                                <select name="category_first_class[]" autocomplete="off" class="input rounded h-25px">
+                                    <option value="">Not Applicable</option>
+                                    <option value="L/H">Long Haul</option>
+                                    <option value="S/H">Short Haul</option>
+                                    <option value="M/H">Mid Haul</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" name="symbol_first_class[]" class="input rounded h-25px">
+                            </td>
+                            <td>
+                                <button class="button bg-transparent border-0 addRow" data-class="firstClassRows" type="button">+</button>
+                                <button class="button bg-transparent border-0 removeRow" type="button">-</button>
+                            </td>
+                        </tr>
+                        @endif
+                    </tbody>
+                </table>
+
+                <!-- Business Class Section -->
+                <h4>
+                    <label>
+                        <input type="checkbox" name="business_class_enabled" class="cabin-checkbox" id="businessClassCheckbox"
+                            {{ isset($cabins['Business Class']) ? 'checked' : '' }}>
+                        Business Class
+                    </label>
+                </h4>
+                <table class="table align-middle w-100 tableStandard">
+                    <thead class="text-center">
+                        <tr>
+                            <th class="px-5" nowrap="nowrap">Category</th>
+                            <th class="px-5">Symbol</th>
+                            <th class="px-5">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="businessClassRows">
+                        @if(isset($cabins['Business Class']))
+                        @foreach($cabins['Business Class'] as $cabin)
+                        <tr class="dynamicRow">
+                            <td>
+                                <select name="category_business_class[]" autocomplete="off" class="input rounded h-25px">
+                                    <option value="">Not Applicable</option>
+                                    <option value="L/H" {{ $cabin->category == 'L/H' ? 'selected' : '' }}>Long Haul</option>
+                                    <option value="S/H" {{ $cabin->category == 'S/H' ? 'selected' : '' }}>Short Haul</option>
+                                    <option value="M/H" {{ $cabin->category == 'M/H' ? 'selected' : '' }}>Mid Haul</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" name="symbol_business_class[]" class="input rounded h-25px" value="{{ $cabin->symbol }}">
+                            </td>
+                            <td>
+                                <button class="button bg-transparent border-0 addRow" data-class="businessClassRows" type="button">+</button>
+                                <button class="button bg-transparent border-0 removeRow" type="button">-</button>
+                            </td>
+                        </tr>
+                        @endforeach
+                        @else
+                        <!-- Default empty row -->
+                        <tr class="dynamicRow">
+                            <td>
+                                <select name="category_business_class[]" autocomplete="off" class="input rounded h-25px">
+                                    <option value="">Not Applicable</option>
+                                    <option value="L/H">Long Haul</option>
+                                    <option value="S/H">Short Haul</option>
+                                    <option value="M/H">Mid Haul</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" name="symbol_business_class[]" class="input rounded h-25px">
+                            </td>
+                            <td>
+                                <button class="button bg-transparent border-0 addRow" data-class="businessClassRows" type="button">+</button>
+                                <button class="button bg-transparent border-0 removeRow" type="button">-</button>
+                            </td>
+                        </tr>
+                        @endif
+                    </tbody>
+                </table>
+
+                <!-- Economy Class Section -->
+                <h4>
+                    <label>
+                        <input type="checkbox" name="economy_class_enabled" class="cabin-checkbox" id="economyClassCheckbox"
+                            {{ isset($cabins['Economy Class']) ? 'checked' : '' }}>
+                        Economy Class
+                    </label>
+                </h4>
+                <table class="table align-middle w-100 tableStandard">
+                    <thead class="text-center">
+                        <tr>
+                            <th class="px-5" nowrap="nowrap">Category</th>
+                            <th class="px-5">Symbol</th>
+                            <th class="px-5">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="economyClassRows">
+                        @if(isset($cabins['Economy Class']))
+                        @foreach($cabins['Economy Class'] as $cabin)
+                        <tr class="dynamicRow">
+                            <td>
+                                <select name="category_economy_class[]" autocomplete="off" class="input rounded h-25px">
+                                    <option value="">Not Applicable</option>
+                                    <option value="L/H" {{ $cabin->category == 'L/H' ? 'selected' : '' }}>Long Haul</option>
+                                    <option value="S/H" {{ $cabin->category == 'S/H' ? 'selected' : '' }}>Short Haul</option>
+                                    <option value="M/H" {{ $cabin->category == 'M/H' ? 'selected' : '' }}>Mid Haul</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" name="symbol_economy_class[]" class="input rounded h-25px" value="{{ $cabin->symbol }}">
+                            </td>
+                            <td>
+                                <button class="button bg-transparent border-0 addRow" data-class="economyClassRows" type="button">+</button>
+                                <button class="button bg-transparent border-0 removeRow" type="button">-</button>
+                            </td>
+                        </tr>
+                        @endforeach
+                        @else
+                        <!-- Default empty row -->
+                        <tr class="dynamicRow">
+                            <td>
+                                <select name="category_economy_class[]" autocomplete="off" class="input rounded h-25px">
+                                    <option value="">Not Applicable</option>
+                                    <option value="L/H">Long Haul</option>
+                                    <option value="S/H">Short Haul</option>
+                                    <option value="M/H">Mid Haul</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" name="symbol_economy_class[]" class="input rounded h-25px">
+                            </td>
+                            <td>
+                                <button class="button bg-transparent border-0 addRow" data-class="economyClassRows" type="button">+</button>
+                                <button class="button bg-transparent border-0 removeRow" type="button">-</button>
+                            </td>
+                        </tr>
+                        @endif
+                    </tbody>
+                </table>
+
+                <!-- Premium Economy Class Section -->
+                <h4>
+                    <label>
+                        <input type="checkbox" name="premium_economy_enabled" class="cabin-checkbox" id="premiumEconomyCheckbox"
+                            {{ isset($cabins['Premium Economy']) ? 'checked' : '' }}>
+                        Premium Economy
+                    </label>
+                </h4>
+                <table class="table align-middle w-100 tableStandard">
+                    <thead class="text-center">
+                        <tr>
+                            <th class="px-5" nowrap="nowrap">Category</th>
+                            <th class="px-5">Symbol</th>
+                            <th class="px-5">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="premiumEconomyRows">
+                        @if(isset($cabins['Premium Economy']))
+                        @foreach($cabins['Premium Economy'] as $cabin)
+                        <tr class="dynamicRow">
+                            <td>
+                                <select name="category_premium_economy[]" autocomplete="off" class="input rounded h-25px">
+                                    <option value="">Not Applicable</option>
+                                    <option value="L/H" {{ $cabin->category == 'L/H' ? 'selected' : '' }}>Long Haul</option>
+                                    <option value="S/H" {{ $cabin->category == 'S/H' ? 'selected' : '' }}>Short Haul</option>
+                                    <option value="M/H" {{ $cabin->category == 'M/H' ? 'selected' : '' }}>Mid Haul</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" name="symbol_premium_economy[]" class="input rounded h-25px" value="{{ $cabin->symbol }}">
+                            </td>
+                            <td>
+                                <button class="button bg-transparent border-0 addRow" data-class="premiumEconomyRows" type="button">+</button>
+                                <button class="button bg-transparent border-0 removeRow" type="button">-</button>
+                            </td>
+                        </tr>
+                        @endforeach
+                        @else
+                        <!-- Default empty row -->
+                        <tr class="dynamicRow">
+                            <td>
+                                <select name="category_premium_economy[]" autocomplete="off" class="input rounded h-25px">
+                                    <option value="">Not Applicable</option>
+                                    <option value="L/H">Long Haul</option>
+                                    <option value="S/H">Short Haul</option>
+                                    <option value="M/H">Mid Haul</option>
+                                </select>
+                            </td>
+                            <td>
+                                <input type="text" name="symbol_premium_economy[]" class="input rounded h-25px">
+                            </td>
+                            <td>
+                                <button class="button bg-transparent border-0 addRow" data-class="premiumEconomyRows" type="button">+</button>
+                                <button class="button bg-transparent border-0 removeRow" type="button">-</button>
+                            </td>
+                        </tr>
+                        @endif
+                    </tbody>
+                </table>
+
+            </div>
+
+
+
+
 
             <!-- Save Changes Button -->
-            <button id="save-changes" class="submitButton submitButton-green w-100px ms-0">Save Changes</button>
+            <button id="save-changes" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save Changes <i class="fa-save fa-solid"></i></button>
         </div>
     </div>
     @push('scripts')
@@ -97,142 +344,306 @@
 
 
     <script>
-    $(document).ready(function() {
+        $(document).ready(function() {
 
-        // Initialize Select2 for flight numbers (with tags)
-        $('#flight-no-not-parse').select2({
-            tags: true, // Enable tagging
-            tokenSeparators: [',', ' '], // Allow comma and space as separators
-            placeholder: 'Enter flight numbers',
-            width: '100%'
-        });
-
-        $('#flight_auto_created_by').multiselect({
-            columns: 1,
-            texts: {
-                placeholder: 'Select',
-                search: 'Search'
-            },
-            search: true,
-            selectAll: true
-        });
-
-        // Automatically trigger click event on the first tab to make it active by default
-        var firstAirportTab = $('.airport-tab').first();
-        firstAirportTab.addClass('active'); // Mark the first tab as active
-        var firstAirportId = firstAirportTab.data('airport-id');
-        var firstAirlineId = firstAirportTab.data('airline-id');
-
-        // Fetch data for the first airport by default on page load
-        fetchAirportFields(firstAirportId, firstAirlineId);
-
-        // Handle the click event on airport tabs
-        $('.airport-tab').on('click', function() {
-            // Remove active class from all tabs
-            $('.airport-tab').removeClass('active');
-
-            // Add active class to the clicked tab
-            $(this).addClass('active');
-
-            var airportId = $(this).data('airport-id');
-            var airlineId = $(this).data('airline-id');
-
-            // Fetch data from the backend for the selected tab (airport)
-            fetchAirportFields(airportId, airlineId);
-        });
-
-        // Fetch the fields from the database for the selected airport and airline
-        function fetchAirportFields(airportId, airlineId) {
-            $.ajax({
-                url: '/get-airport-settings', // Update this URL as needed for your route
-                type: 'GET',
-                data: {
-                    airport_id: airportId,
-                    airline_id: airlineId
-                },
-                success: function(response) {
-                    // Populate the fields with the data from the server
-                    $('#delay-tolerance').val(response.delay_tolerance);
-
-                    // Split flight_numbers into an array
-                    var flightNumbersArray = response.flight_numbers ? response.flight_numbers
-                        .split(',') : [];
-
-                    // Clear existing tags and add new ones for flight numbers
-                    $('#flight-no-not-parse').empty();
-                    flightNumbersArray.forEach(function(flightNumber) {
-                        var newOption = new Option(flightNumber, flightNumber, true, true);
-                        $('#flight-no-not-parse').append(newOption).trigger('change');
-                    });
-
-                    $('#delay-codes').val(response.delay_codes);
-
-                    // Populate the 'Flight auto created by' field
-                    if (response.flight_auto_created_by) {
-                        var autoCreatedByArray = response.flight_auto_created_by.split(',');
-                        $('#flight_auto_created_by').val(autoCreatedByArray).multiselect(
-                        'reload'); // Update the multi-select with saved values
-                    } else {
-                        $('#flight_auto_created_by').val([]).multiselect(
-                        'reload'); // Clear if no data
-                    }
-                },
-
-                error: function(xhr) {
-                    console.error("Error fetching airport fields:", xhr.responseText);
-                }
+            // Initialize Select2 for flight numbers (with tags)
+            $('#flight-no-not-parse').select2({
+                tags: true, // Enable tagging
+                tokenSeparators: [',', ' '], // Allow comma and space as separators
+                placeholder: 'Enter flight numbers',
+                width: '100%'
             });
-        }
 
-        // Handle the form submission (Save Changes)
-        $('#save-changes').on('click', function() {
-            var airportId = $('.airport-tab.active').data('airport-id');
-            var airlineId = $('.airport-tab.active').data('airline-id');
+            $('#flight_auto_created_by').multiselect({
+                columns: 1,
+                texts: {
+                    placeholder: 'Select',
+                    search: 'Search'
+                },
+                search: true,
+                selectAll: true
+            });
 
-            var delayTolerance = $('#delay-tolerance').val();
-            var flightNumbers = $('#flight-no-not-parse').val();
-            var delayCodes = $('#delay-codes').val();
-            var flightAutoCreatedBy = $('#flight_auto_created_by').val(); // New field
+            // Automatically trigger click event on the first tab to make it active by default
+            var firstAirportTab = $('.airport-tab').first();
+            firstAirportTab.addClass('active'); // Mark the first tab as active
+            var firstAirportId = firstAirportTab.data('airport-id');
+            var firstAirlineId = firstAirportTab.data('airline-id');
 
-            var flightNumbersString = flightNumbers.join(',');
+            // Fetch data for the first airport by default on page load
+            fetchAirportFields(firstAirportId, firstAirlineId);
 
-            if (!airportId || !airlineId || !delayTolerance || !flightNumbersString || !delayCodes || !
-                flightAutoCreatedBy) {
-                alert('Please fill in all fields.');
-                return;
+            // Handle the click event on airport tabs
+            $('.airport-tab').on('click', function() {
+                // Remove active class from all tabs
+                $('.airport-tab').removeClass('active');
+
+                // Add active class to the clicked tab
+                $(this).addClass('active');
+
+                var airportId = $(this).data('airport-id');
+                var airlineId = $(this).data('airline-id');
+
+                // Fetch data from the backend for the selected tab (airport)
+                fetchAirportFields(airportId, airlineId);
+            });
+
+            // Fetch the fields from the database for the selected airport and airline
+            // Fetch the fields from the database for the selected airport and airline
+            function fetchAirportFields(airportId, airlineId) {
+                $.ajax({
+                    url: '/get-airport-settings', // Update this URL as needed for your route
+                    type: 'GET',
+                    data: {
+                        airport_id: airportId,
+                        airline_id: airlineId
+                    },
+                    success: function(response) {
+                        // Populate the fields with the data from the server
+                        $('#delay-tolerance').val(response.delay_tolerance);
+                        $('#delay-codes').val(response.delay_codes);
+
+                        // Split flight_numbers into an array
+                        var flightNumbersArray = response.flight_numbers ? response.flight_numbers.split(',') : [];
+                        $('#flight-no-not-parse').empty();
+                        flightNumbersArray.forEach(function(flightNumber) {
+                            var newOption = new Option(flightNumber, flightNumber, true, true);
+                            $('#flight-no-not-parse').append(newOption).trigger('change');
+                        });
+
+                        // Set 'Flight auto created by' field
+                        var autoCreatedByArray = response.flight_auto_created_by ? response.flight_auto_created_by.split(',') : [];
+                        $('#flight_auto_created_by').val(autoCreatedByArray).multiselect('reload');
+
+                        // Populate cabins data
+                        populateCabins(response.cabins);
+                    },
+                    error: function(xhr) {
+                        console.error("Error fetching airport fields:", xhr.responseText);
+                    }
+                });
             }
 
-            // Make an AJAX request to save the data
-            $.ajax({
-                url: '/save-airport-fields',
-                type: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    airport_id: airportId,
-                    airline_id: airlineId,
-                    delay_tolerance: delayTolerance,
-                    flight_numbers: flightNumbersString,
-                    delay_codes: delayCodes,
-                    flight_auto_created_by: flightAutoCreatedBy.join(
-                    ','), // Convert to comma-separated string
-                },
-                success: function(response) {
-                    if (response.success) {
-                        $.get('/get-flash-message', function(flasherHtml) {
-                            $('#flash-message-container').html(flasherHtml);
+            function populateCabins(cabins) {
+                console.log("Cabin Data:", cabins); // Debugging line to confirm the cabin structure
+
+                // Set checkboxes for each cabin type based on available data
+                $('#firstClassCheckbox').prop('checked', !!cabins['First Class'] && cabins['First Class'].length > 0);
+                $('#businessClassCheckbox').prop('checked', !!cabins['Business Class'] && cabins['Business Class'].length > 0);
+                $('#economyClassCheckbox').prop('checked', !!cabins['Economy Class'] && cabins['Economy Class'].length > 0);
+                $('#premiumEconomyCheckbox').prop('checked', !!cabins['Premium Economy'] && cabins['Premium Economy'].length > 0);
+
+                const cabinTypes = {
+                    "First Class": "firstClassRows",
+                    "Business Class": "businessClassRows",
+                    "Economy Class": "economyClassRows",
+                    "Premium Economy": "premiumEconomyRows"
+                };
+
+                // Loop through each cabin type and populate data if available
+                Object.keys(cabinTypes).forEach(cabinType => {
+                    const rowsContainer = `#${cabinTypes[cabinType]}`;
+                    const cabinData = cabins[cabinType] || [];
+
+                    // Clear any existing rows in the respective cabin type
+                    $(rowsContainer).empty();
+
+                    if (cabinData.length > 0) {
+                        cabinData.forEach(cabin => {
+                            // Create a new row with selected category and symbol
+                            let rowHtml = `
+                    <tr class="dynamicRow">
+                        <td>
+                            <select name="category_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
+                                <option value="">Not Applicable</option>
+                                <option value="L/H" ${cabin.category === 'L/H' ? 'selected' : ''}>Long Haul</option>
+                                <option value="S/H" ${cabin.category === 'S/H' ? 'selected' : ''}>Short Haul</option>
+                                <option value="M/H" ${cabin.category === 'M/H' ? 'selected' : ''}>Mid Haul</option>
+                            </select>
+                        </td>
+                        <td>
+                            <input type="text" name="symbol_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px" value="${cabin.symbol}">
+                        </td>
+                        <td>
+                            <button class="button bg-transparent border-0 addRow" data-class="${cabinTypes[cabinType]}" type="button">+</button>
+                            <button class="button bg-transparent border-0 removeRow" type="button">-</button>
+                        </td>
+                    </tr>`;
+
+                            // Append the row to the respective cabin class
+                            $(rowsContainer).append(rowHtml);
                         });
+                    } else {
+                        // If no cabin data, add a blank row
+                        $(rowsContainer).append(`
+                <tr class="dynamicRow">
+                    <td>
+                        <select name="category_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
+                            <option value="">Not Applicable</option>
+                            <option value="L/H">Long Haul</option>
+                            <option value="S/H">Short Haul</option>
+                            <option value="M/H">Mid Haul</option>
+                        </select>
+                    </td>
+                    <td>
+                        <input type="text" name="symbol_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
+                    </td>
+                    <td>
+                        <button class="button bg-transparent border-0 addRow" data-class="${cabinTypes[cabinType]}" type="button">+</button>
+                        <button class="button bg-transparent border-0 removeRow" type="button">-</button>
+                    </td>
+                </tr>
+            `);
                     }
-                },
-                error: function(xhr) {
-                    console.error("Error saving changes:", xhr.responseText);
-                    alert('Error saving changes.');
-                }
+                });
+            }
+
+
+
+
+            // Handle the form submission (Save Changes)
+            $('#save-changes').on('click', function() {
+                var airportId = $('.airport-tab.active').data('airport-id');
+                var airlineId = $('.airport-tab.active').data('airline-id');
+
+                // Main fields
+                var delayTolerance = $('#delay-tolerance').val();
+                var flightNumbers = $('#flight-no-not-parse').val();
+                var delayCodes = $('#delay-codes').val();
+                var flightAutoCreatedBy = $('#flight_auto_created_by').val();
+
+                // Collecting cabin data
+                var categoryFirstClass = $('select[name="category_first_class[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+                var symbolFirstClass = $('input[name="symbol_first_class[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+
+                var categoryBusinessClass = $('select[name="category_business_class[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+                var symbolBusinessClass = $('input[name="symbol_business_class[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+
+                var categoryEconomyClass = $('select[name="category_economy_class[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+                var symbolEconomyClass = $('input[name="symbol_economy_class[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+
+                var categoryPremiumEconomy = $('select[name="category_premium_economy[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+                var symbolPremiumEconomy = $('input[name="symbol_premium_economy[]"]').map(function() {
+                    return $(this).val();
+                }).get();
+
+                // AJAX request
+                $.ajax({
+                    url: '/save-airport-fields',
+                    type: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        airport_id: airportId,
+                        airline_id: airlineId,
+                        delay_tolerance: delayTolerance,
+                        flight_numbers: flightNumbers.join(','),
+                        delay_codes: delayCodes,
+                        flight_auto_created_by: flightAutoCreatedBy.join(','),
+
+                        // Cabin data
+                        category_first_class: categoryFirstClass,
+                        symbol_first_class: symbolFirstClass,
+                        category_business_class: categoryBusinessClass,
+                        symbol_business_class: symbolBusinessClass,
+                        category_economy_class: categoryEconomyClass,
+                        symbol_economy_class: symbolEconomyClass,
+                        category_premium_economy: categoryPremiumEconomy,
+                        symbol_premium_economy: symbolPremiumEconomy
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            $.get('/get-flash-message', function(flasherHtml) {
+                                $('#flash-message-container').html(flasherHtml);
+                            });
+                        }
+                    },
+                    error: function(xhr) {
+                        console.error("Error saving changes:", xhr.responseText);
+                        alert('Error saving changes.');
+                    }
+                });
+            });
+
+
+
+
+        });
+    </script>
+
+    <script>
+        $(document).ready(function() {
+            function initializePickers(row) {
+                row.find('.calenderdate').datetimepicker({
+                    format: 'Y-m-d',
+                    timepicker: false,
+                    datepicker: true,
+                    todayButton: true
+                });
+
+
+                row.find(".fromField").flatpickr({
+                    enableTime: true,
+                    noCalendar: true,
+                    dateFormat: "H:i",
+                    time_24hr: true
+                });
+                row.find(".toField").flatpickr({
+                    enableTime: true,
+                    noCalendar: true,
+                    dateFormat: "H:i",
+                    time_24hr: true
+                });
+            }
+
+
+            initializePickers($('.dynamicRow:first'));
+
+
+            $(document).ready(function() {
+                // Handle the add row functionality
+                $(document).on('click', '.addRow', function() {
+                    var cabinClass = $(this).data('class'); // Get the cabin class (e.g., firstClassRows)
+                    var clonedRow = $('#' + cabinClass + ' .dynamicRow:first').clone(); // Clone the first row
+                    clonedRow.find('input').val(''); // Clear the input values
+                    clonedRow.find('select').prop('selectedIndex', 0); // Reset the dropdown
+                    $('#' + cabinClass).append(clonedRow); // Append the cloned row to the respective cabin
+                });
+
+                // Handle the remove row functionality
+                $(document).on('click', '.removeRow', function() {
+                    if ($(this).closest('tbody').find('.dynamicRow').length > 1) {
+                        $(this).closest('.dynamicRow').remove(); // Remove the row if there's more than one
+                    }
+                });
+            });
+
+
+            $(document).on('change', '#dynamicRows .shiftDropdown', function() {
+                var selectedOption = $(this).find('option:selected');
+                var startTime = selectedOption.data('start');
+                var endTime = selectedOption.data('end');
+                var row = $(this).closest('.dynamicRow');
+                row.find('.fromField').val(startTime);
+                row.find('.toField').val(endTime);
             });
         });
-
-
-    });
     </script>
+
+
     @endpush
 
 </x-default-layout>

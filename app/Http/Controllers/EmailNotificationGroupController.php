@@ -12,12 +12,12 @@ class EmailNotificationGroupController extends Controller
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
-    
+
         $modalId = 'addNewEmailGroup';
         $modalLabel = 'toddlersLabel';
         $modalTitle = 'Add New Email Group';
         $groupNameLabel = 'Group Name';
-        $submitButtonLabel = 'Add Notification';
+        $submitButtonLabel = 'Save';
 
         if ($request->ajax()) {
             $data = EmailNotificationGroup::query();
@@ -77,14 +77,14 @@ class EmailNotificationGroupController extends Controller
     public function update(Request $request, $id)
     {
         $emailNotificationGroup = EmailNotificationGroup::find($id);
-    
+
         if (!$emailNotificationGroup) {
             return response()->json([
                 'status' => 'error',
                 'message' => 'Email notification group not found.',
             ], 404);
         }
-    
+
         $emailNotificationGroup->update([
             'group_name' => $request->input('group_name'),
             'email_addresses' => $request->input('email_addresses'),
@@ -98,7 +98,7 @@ class EmailNotificationGroupController extends Controller
             'message' => 'Email notification group updated successfully.',
         ]);
     }
-    
+
 
     public function destroy($id)
     {
@@ -122,7 +122,7 @@ class EmailNotificationGroupController extends Controller
     public function edit($id)
     {
         $emailNotificationGroup = EmailNotificationGroup::find($id);
-    
+
         if ($emailNotificationGroup) {
             return response()->json([
                 'status' => 'success',
@@ -135,5 +135,5 @@ class EmailNotificationGroupController extends Controller
             ], 404);
         }
     }
-    
+
 }

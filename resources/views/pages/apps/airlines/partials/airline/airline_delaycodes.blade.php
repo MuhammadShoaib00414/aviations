@@ -267,8 +267,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="submitButton float-end" id="add-btn"
-                    data-dismiss="modal">Add</button>
+                <button type="button" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center" id="add-btn"
+                    data-dismiss="modal">Save <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>
