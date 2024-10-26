@@ -126,7 +126,7 @@
                         <div class="col-lg-3 col-sm-6">
                             <div class="d-flex g-2" role="group" aria-label="Basic example">
                                 <button type="button"
-                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-100px"
+                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px"
                                     id="generateReportButton">Generate
                                     <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
 
@@ -324,7 +324,7 @@
                                 <button type="button"
                                     class="submitButton h-30px submitButton w-100px d-flex justify-content-between align-items-center">Add
                                     Flight
-                                    <i class="ki-duotone ki-plus-circle fs-2">
+                                    <i class="ki-duotone ki-plus-circle fs-2 text-white">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -332,7 +332,7 @@
                                 <button type="button"
                                     class="submitButton h-30px w-85px d-flex justify-content-between align-items-center">Add
                                     all
-                                    <i class="ki-duotone ki-plus-circle fs-2">
+                                    <i class="ki-duotone ki-plus-circle fs-2 text-white">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -512,66 +512,83 @@
                             </div>
 
                             <div class="tab-pane fade" id="Query">
-                                <div class="row px-3 mt-4">
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Staff</label>
-                                        <div class="input-group">
-                                            <select autocomplete="off" class="input rounded h-25px">
-                                                <option>SELECT</option>
-                                            </select>
+                                <div class="card my-2">
+                                    <div class="card-body py-3 px-5">
+                                        <div class="row justify-content-center">
+                                            <h4 class="text-muted">Filter Criteria</h4>
+                                            <hr class="m-0">
                                         </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Condition</label>
-                                        <div class="input-group d-flex">
-                                            <select autocomplete="off" class="input rounded h-25px">
-                                                <option>SELECT</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">SLA</label>
-                                        <div class="input-group">
-                                            <select autocomplete="off" class="input rounded h-25px">
-                                                <option>SELECT</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row px-3 mt-4">
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Airline</label>
-                                        <div class="input-group">
-                                            <select autocomplete="off" class="input rounded h-25px">
-                                                <option>SELECT</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Shift</label>
-                                        <div class="input-group">
-                                            <select autocomplete="off" class="input rounded h-25px">
-                                                <option>SELECT</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Start</label>
-                                        <div class="input-group">
-                                            <input required="" name="text" autocomplete="off"
-                                                class="input rounded h-25px datetimepicker-input" value="">
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">End</label>
-                                        <div class="input-group">
-                                            <input required="" name="text" autocomplete="off"
-                                                class="input rounded h-25px datetimepicker-input" value="">
-                                        </div>
-                                    </div>
+                                        <div class="row px-3 mt-4">
+                                            <div class="col-lg-2 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">Staff</label>
+                                                <div class="input-group">
+                                                    <select autocomplete="off" class="input rounded h-25px">
+                                                        <option>SELECT</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">Condition</label>
+                                                <div class="input-group d-flex">
+                                                    <select autocomplete="off" class="input rounded h-25px">
+                                                        <option>SELECT</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-1 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">SLA</label>
+                                                <div class="input-group">
+                                                    <select autocomplete="off" class="input rounded h-25px">
+                                                        <option>SELECT</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">Airline</label>
+                                                <div class="input-group">
+                                                    <select autocomplete="off" class="input rounded h-25px">
+                                                        <option>SELECT</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-1 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">Shift</label>
+                                                <div class="input-group">
+                                                    <select autocomplete="off" class="input rounded h-25px">
+                                                        <option>SELECT</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">Start</label>
+                                                <div class="input-group">
+                                                    <input required="" name="text" autocomplete="off"
+                                                        class="input rounded h-25px datetimepicker-input" value="">
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">End</label>
+                                                <div class="input-group">
+                                                    <input required="" name="text" autocomplete="off"
+                                                        class="input rounded h-25px datetimepicker-input" value="">
+                                                </div>
+                                            </div>
 
+                                        </div>
+                                    </div>
+                                    <div class="card-footer p-3">
+                                        <div class="col-sm-12 mt-1 ">
+                                            <div class="d-flex justify-content-end pe-6">
+                                                <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6" fdprocessedid="458r2i">
+                                                    Reset
+                                                    <i class="fa-refresh fa-solid"></i> </button>
+                                                <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px" fdprocessedid="2st0k">
+                                                    Search <i class="fa-search fa-solid"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <button type="button" class="submitButton mt-2">Search</button>
                                 <div class="row mt-2">
                                     <div class="col searchCol ">
                                         <div class="d-flex align-items-center position-relative">
@@ -585,16 +602,16 @@
                                                 fdprocessedid="ol4mhp">
                                         </div>
                                     </div>
-                                    <div class="col-sm-5 mt-1 ">
+                                    <div class="col-sm-5 mt-1 pe-lg-14">
                                         <div class="d-flex justify-content-end exportBtns">
-                                            <button type="button" class="btn btn-primary btn-sm  me-3"
+                                            <button type="button" class="btn btn-primary btn-sm me-6 w-95px"
                                                 data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                                 fdprocessedid="bectcv">
                                                 <i class="ki-duotone ki-exit-up fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
                                                 </i>
-                                                Export Report
+                                                Export
                                             </button>
                                             <div id="kt_datatable_export_menu"
                                                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -619,7 +636,7 @@
                                             </div>
                                             <div id="kt_datatable_export_buttons" class="d-none"></div>
                                             <div data-kt-docs-table-toolbar="base">
-                                                <button type="button" class="btn btn-primary btn-sm"
+                                                <button type="button" class="btn btn-primary btn-sm w-95px"
                                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                                     fdprocessedid="84tfr">
                                                     <i class="ki-duotone ki-filter fs-2">
@@ -704,7 +721,7 @@
                                                     <td>{{ $employee->actual_time_out }} </td>
                                                     <td>
                                                         <div class="btn-group btn-group-sm" role="group">
-                                                            <button class="editBtn rounded-start">Edit</button>
+                                                            <button class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#EditQuery">Edit</button>
                                                             <button class="deleteBtn rounded-end">Delete</button>
                                                         </div>
                                                     </td>
@@ -741,7 +758,7 @@
                                                     </td>
                                                     <td>
                                                         <div class="btn-group btn-group-sm" role="group">
-                                                            <button class="editBtn rounded-start"
+                                                            <button class="editBtn rounded-start editCondition"
                                                                 data-id="{{ $condition->id }}"
                                                                 data-name="{{ $condition->name }}"
                                                                 data-bs-toggle="modal"
@@ -794,9 +811,7 @@
                                                 </div>
 
                                                 <div class="modal-footer pt-0">
-                                                    <button type="button"
-                                                        class="submitButton submitButton-green w-100px"
-                                                        id="submitCondition">Save Changes</button>
+                                                    <button type="button" id="submitCondition" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                                                 </div>
                                             </form>
                                             <div id="response-message" class="alert d-none"></div>
@@ -808,6 +823,78 @@
                         </div>
                     </div>
 
+                </div>
+            </div>
+            <div class="modal fade" id="EditQuery" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content bg-light">
+                            <div class="modal-header darkbluebg text-white px-2 py-0">
+                                <h5 class="modal-title fs-6 text-white fw-bold">
+                                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                    Add New Airline
+                                </h5>
+                                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                </button>
+                            </div>
+                            <div class="modal-body py-2">
+                                <div class="row">
+                                    <div class="col-sm-12 d-flex mt-5">
+                                        <label class="w-175px">Staff</label>
+                                        <div class="input-group">
+                                            <input required="" type="text" autocomplete="off" class="input rounded"
+                                                value="">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 d-flex mt-5">
+                                        <label class="w-175px">Condition</label>
+                                        <div class="input-group">
+                                            <input required="" type="text" autocomplete="off" class="input rounded"
+                                                value="">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 d-flex mt-5">
+                                        <label class="w-175px">SLA</label>
+                                        <div class="input-group">
+                                            <input required="" type="text" autocomplete="off" class="input rounded"
+                                                value="">
+                                        </div>
+                                    </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">Airline</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">Shift</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">Start</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">End</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer pt-0">
+                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                            </div>
+                    </div>
                 </div>
             </div>
             {{-- @dd($selectedRoster); --}}
@@ -906,8 +993,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit" class="submitButton w-100px" fdprocessedid="a6vxlh">Save
-                        Changes</button>
+                    <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1 w-115px">Save Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -1236,7 +1322,7 @@
 
 
                 // Handle edit button click
-                $('.editBtn').on('click', function() {
+                $('.editCondition').on('click', function() {
                     var conditionId = $(this).data('id');
                     var conditionName = $(this).data('name');
 
