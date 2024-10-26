@@ -920,7 +920,7 @@ class RosterController extends Controller
                     $scheduled_times  = $this->calculateFlightTime($flight_scheduled_departure_time, $flight_scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service);
                     $timeIn           = $scheduled_times['startTime'];
                     $timeOut          = $scheduled_times['endTime'];
-                    $formattedDate    = $timeIn->format('j-M-y');
+                    $formattedDate    = $timeIn->format('Y-m-d');
 
                     $sla_time_in      = $timeIn->format('Y-m-d H:i');
                     $sla_time_out     = $timeOut->format('Y-m-d H:i');
@@ -1050,7 +1050,7 @@ class RosterController extends Controller
                     $scheduled_times  = $this->calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service);
                     $timeIn           = $scheduled_times['startTime'];
                     $timeOut          = $scheduled_times['endTime'];
-                    $formattedDate    = $timeIn->format('j-M-y');
+                    $formattedDate    = $timeIn->format('Y-m-d');
 
                     $sla_time_in      = $timeIn->format('Y-m-d H:i');
                     $sla_time_out     = $timeOut->format('Y-m-d H:i');
