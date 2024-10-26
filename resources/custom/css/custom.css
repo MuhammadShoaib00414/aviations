@@ -1025,7 +1025,7 @@ background-color:#3279f5;
 .bg-pink{
 background-color:#ff4181;
 }
-.ki-duotone, .ki-outline, .ki-solid {
+.ki-outline, .ki-solid {
     color: white !important;
 }
 i.bi, i[class^=fonticon-], i[class*=" fonticon-"], i[class^=fa-], i[class*=" fa-"], i[class^=la-], i[class*=" la-"] {
