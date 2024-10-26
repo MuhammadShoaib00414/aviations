@@ -850,7 +850,6 @@ class RosterController extends Controller
                 'date' => 'required|date',
                 'airline_id' => 'required|integer',
                 'flight_id' => 'required|integer',
-                'services' => 'required|array',
             ]);
             $date = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
             $airport_id = $request->airport_id;
@@ -858,8 +857,6 @@ class RosterController extends Controller
             $flight_id = $request->flight_id;
             $services = $request->services;
             $serviceTimes= $request->serviceTimes;
-            $flight_scheduled_arrival_time = $request->flight_scheduled_arrival_time;
-            $flight_scheduled_departure_time = $request->flight_scheduled_departure_time;
 
             $roster = Roster::whereDate('from', $date)
                 ->whereDate('to', $date)
@@ -887,81 +884,70 @@ class RosterController extends Controller
             }
             $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
             RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
+            if($services){
+                foreach ($services as $key => $service) {
+                    $employee_id = $service['employee_id'];
+                    $service_id = $service['service_id'];
+                    $departure_service = $service['departure_service'];
+                    $arrival_service   = $service['arrival_service'];
 
-            foreach ($services as $key => $service) {
-                $employee_ids = $service['employee_id'];
-                $service_id = $service['service_id'];
-                $departure_service = $service['departure_service'];
-                $arrival_service   = $service['arrival_service'];
-                $dep_report_time   = $service['dep_report_time'];
-                $dep_release_time  = $service['dep_release_time'];
-                $arr_report_time   = $service['arr_report_time'];
-                $arr_release_time  = $service['arr_release_time'];
-                $arr_report_type   = $service['arr_report_type'];
-                $arr_release_type  = $service['arr_release_type'];
-                $dep_report_type   = $service['dep_report_type'];
-                $dep_release_type  = $service['dep_release_type'];
+                    $startTimeSla      = $serviceTimes[$key]['startTimeSla'];
+                    $releaseTimeSla    = $serviceTimes[$key]['releaseTimeSla'];
+                    $startTimePln      = $serviceTimes[$key]['startTimePln'];
+                    $releaseTimePln    = $serviceTimes[$key]['releaseTimePln'];
+                    $startTimeAct      = $serviceTimes[$key]['startTimeAct'];
+                    $releaseTimeAct    = $serviceTimes[$key]['releaseTimeAct'];
 
-                $startTimePln      = $serviceTimes[$key]['startTimePln'];
-                $releaseTimePln    = $serviceTimes[$key]['releaseTimePln'];
-                $startTimeAct      = $serviceTimes[$key]['startTimeAct'];
-                $releaseTimeAct    = $serviceTimes[$key]['releaseTimeAct'];
+                    if($employee_id ){
+                        $rosterService = RosterService::create([
+                            'roster_id' => $roster->id,
+                            'flight_id' => $flight_id,
+                            'service_id' => $service_id,
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]);
+                        $formattedDate    = Carbon::parse($startTimeSla)->format('Y-m-d');
 
-                if($employee_ids ){
-                foreach ($employee_ids as $employee_id) {
-                    $rosterService = RosterService::create([
-                        'roster_id' => $roster->id,
-                        'flight_id' => $flight_id,
-                        'service_id' => $service_id,
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ]);
-
-                    $scheduled_times  = $this->calculateFlightTime($flight_scheduled_departure_time, $flight_scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service);
-                    $timeIn           = $scheduled_times['startTime'];
-                    $timeOut          = $scheduled_times['endTime'];
-                    $formattedDate    = $timeIn->format('Y-m-d');
-
-                    $sla_time_in      = $timeIn->format('Y-m-d H:i');
-                    $sla_time_out     = $timeOut->format('Y-m-d H:i');
-                    $start_time_act   = null;
-                    $release_time_act = null;
-                    $start_time_pln   = null;
-                    $release_time_pln = null;
-                    if($startTimeAct){
-                        $start_time_act   = Carbon::parse($startTimeAct)->format('Y-m-d H:i');
+                        $sla_time_in      = Carbon::parse($startTimeSla)->format('Y-m-d H:i');
+                        $sla_time_out     = Carbon::parse($releaseTimeSla)->format('Y-m-d H:i');
+                        $start_time_act   = null;
+                        $release_time_act = null;
+                        $start_time_pln   = null;
+                        $release_time_pln = null;
+                        if($startTimeAct){
+                            $start_time_act   = Carbon::parse($startTimeAct)->format('Y-m-d H:i');
+                        }
+                        if($releaseTimeAct){
+                            $release_time_act = Carbon::parse($releaseTimeAct)->format('Y-m-d H:i');
+                        }
+                        if($startTimePln){
+                            $start_time_pln   = Carbon::parse($startTimePln)->format('Y-m-d H:i');
+                        }
+                        if($releaseTimePln){
+                            $release_time_pln = Carbon::parse($releaseTimePln)->format('Y-m-d H:i');
+                        }
+                        RosterServiceClient::create([
+                            'roster_id'           => $roster->id,
+                            'roster_service_id'   => $rosterService->id,
+                            'employee_id'         => $employee_id,
+                            'is_active'           => 1,
+                            'date'                => $formattedDate,
+                            'time_in'             => $start_time_pln?? Null,
+                            'time_out'            => $release_time_pln?? Null,
+                            'actual_time_in'      => $start_time_act?? Null,
+                            'actual_time_out'     => $release_time_act??Null,
+                            'dep_service'         => $departure_service ?? 0,
+                            'arr_service'         => $arrival_service ?? 0,
+                            'turn_around_service' => 0,
+                            'last_modified_by_id' => Auth::user()->id,
+                            'user_ip'             => request()->ip(),
+                            'sla_time_in'         => $sla_time_in,
+                            'sla_time_out'        => $sla_time_out,
+                            'user_id'             => Auth::user()->id,
+                            'created_at'          => now(),
+                            'updated_at'          => now(),
+                        ]);
                     }
-                    if($releaseTimeAct){
-                        $release_time_act = Carbon::parse($releaseTimeAct)->format('Y-m-d H:i');
-                    }
-                    if($startTimePln){
-                        $start_time_pln   = Carbon::parse($startTimePln)->format('Y-m-d H:i');
-                    }
-                    if($releaseTimePln){
-                        $release_time_pln = Carbon::parse($releaseTimePln)->format('Y-m-d H:i');
-                    }
-                    RosterServiceClient::create([
-                        'roster_id'           => $roster->id,
-                        'roster_service_id'   => $rosterService->id,
-                        'employee_id'         => $employee_id,
-                        'is_active'           => 1,
-                        'date'                => $formattedDate,
-                        'time_in'             => $start_time_pln?? Null,
-                        'time_out'            => $release_time_pln?? Null,
-                        'actual_time_in'      => $start_time_act?? Null,
-                        'actual_time_out'     => $release_time_act??Null,
-                        'dep_service'         => $departure_service ?? 0,
-                        'arr_service'         => $arrival_service ?? 0,
-                        'turn_around_service' => 0,
-                        'last_modified_by_id' => Auth::user()->id,
-                        'user_ip'             => request()->ip(),
-                        'sla_time_in'         => $sla_time_in,
-                        'sla_time_out'        => $sla_time_out,
-                        'user_id'             => Auth::user()->id,
-                        'created_at'          => now(),
-                        'updated_at'          => now(),
-                    ]);
-                }
                 }
             }
             DB::commit();
