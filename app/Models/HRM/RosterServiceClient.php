@@ -77,6 +77,10 @@ class RosterServiceClient extends Model
     {
         return $this->belongsTo(RosterService::class, 'roster_service_id');
     }
-
+    
+    public function getEmployee()
+    {
+        return $this->belongsTo(Employee::class, 'employee_id', 'id');
+    }
 
 }

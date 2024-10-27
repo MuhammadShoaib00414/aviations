@@ -64,7 +64,7 @@
                             <div class="input-group align-items-style">
                                 <input type="hidden" name="employee_id[]" value="{{ $rosterService->roster_employees->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service_id }}">
                                 <button class="rounded deleteBtn removeRow mb-1">X</button>&nbsp;
-                                <label>{{ $rosterService->roster_employees->employee->name }}</label>
+                                <label>{{ $rosterService->roster_employees->get_employee->name }}</label>
                             </div>
                         </div>
                     </div>
