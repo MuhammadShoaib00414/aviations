@@ -39,10 +39,11 @@
 
                         <div class="form-group">
                             <div class="col-sm-12" style="text-align: right;">
-                                <button type="submit" class="submitButton" id="auto_create_entry_main">
-                                    <span class="indicator-label">Submit</span>
+                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center" id="auto_create_entry_main">
+                                    <span class="indicator-label">Save</span>
                                     <span class="indicator-progress">Please wait...
                                     <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                                    <i class="fa-save fa-solid"></i>
                                 </button>
                             </div>
                         </div>
@@ -211,10 +212,11 @@
 
 
                     <div class="col-md-12"  style="text-align: right;">
-                        <button type="submit" class="submitButton manualCreatedMainSubmitBtn">
-                            <span class="indicator-label ">Submit</span>
+                        <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn">
+                            <span class="indicator-label ">Save</span>
                             <span class="indicator-progress">Please wait...
                             <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
+                            <i class="fa-save fa-solid"></i>
                         </button>
                     </div>
 

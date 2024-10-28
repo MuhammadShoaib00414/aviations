@@ -212,7 +212,7 @@
             <div class="modal-footer">
                 <button type="button" class="submitButton submitButton-red"
                         data-bs-dismiss="modal">{{ __('Close') }}</button>
-                <input type="submit" value="{{ __('Create') }}" class="submitButton">
+                <input type="submit" value="{{ __('Create') }}" class="submitButton submitButton-green">
             </div>
         </div>
         {{ Form::close() }}

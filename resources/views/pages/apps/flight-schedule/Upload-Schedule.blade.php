@@ -64,7 +64,12 @@
                 </div>
             </div>
             <div class="col-sm-8 d-flex mt-4">
-                <button type="submit" class="submitButton">Upload</button>
+                <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0 " fdprocessedid="4sttes">
+                    Upload <i class="ki-duotone ki-exit-up fs-2 text-white">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                </button>
             </div>
         </div>
     </form>

@@ -19,9 +19,8 @@
             </a>
         </li>
         <div class="col-lg-10 col-md-9 d-flex justify-content-end align-items-end">
-            <button class="submitButton-green submitButton w-100px">Save
-                Changes</button>
-            <button class="submitButton-yellow submitButton mt-5 me-2 float-end">Reset</button>
+            <button class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" >Reset <i class="fa-refresh  fa-solid"></i></button>
+            <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
         </div>
     </ul>
     <div class="tab-content">
@@ -429,7 +428,7 @@
                                         <input type="text"  autocomplete="off" class="input rounded mb-1 border border-dark fs-8 border-opacity-50 h-25px">
                                     </div>
                                     <div class="col ps-2 mt-4 justify-content-end d-flex">
-                                        <button class="h-20px w-50px submitButton" id="addRowBtn">Add</button>
+                                        <button class="h-20px w-50px submitButton submitButton-info" id="addRowBtn">Add</button>
                                         <button class="h-20px w-65px mx-0 submitButton-red submitButton" id="removeButton">Remove</button>
                                     </div>
                                 </div>
@@ -1606,19 +1605,17 @@
                 </div>
             </div>
             <div class="row pt-5">
-                <div class="col-sm-5 ps-lg-5">
+                <div class="col ps-lg-5">
                     <label for="note_1" class="ps-2 w-100px fw-semibold table-heading-conf mb-0">Notes - 1</label>
                     <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50">
                 </div>
-                <div class="col-sm-5 pe-1 ps-lg-0">
+                <div class="col pe-1 ps-lg-0">
                     <label for="note_2" class="ps-2 w-100px fw-semibold table-heading-conf mb-0">Notes - 2</label>
                     <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50">
                 </div>
-                <div class="col col-lg-2 col-sm-12 pt-1 d-flex justify-content-end align-items-end">
-                    <button class="submitButton-green submitButton saveFlightNotes me-2 w-125px">Save
-                        Changes</button>
-                    <button
-                        class="submitButton-yellow submitButton resetFlightNotes w-90px mx-0 mt-5 float-end">Reset</button>
+                <div class="col col-lg-3 col-sm-12 pt-1 d-flex justify-content-end align-items-end">
+                    <button class="resetFlightNotes submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" >Reset <i class="fa-refresh  fa-solid"></i></button>
+                    <button class="saveFlightNotes submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
             <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
@@ -1902,10 +1899,9 @@
                     <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50"
                         value="">
                 </div>
-                <div class="col col-lg-2 col-sm-6 mt-3 pt-1 d-flex justify-content-end align-items-end"><button
-                        class="submitButton-green submitButton me-2 w-125px">Save
-                        Changes</button>
-                    <button class="submitButton-yellow submitButton w-90px mx-0 mt-5 float-end">Reset</button>
+                <div class="col col-lg-2 col-sm-6 mt-3 pt-1 d-flex justify-content-end align-items-end">
+                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                    <button class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" >Reset <i class="fa-refresh  fa-solid"></i></button>
                 </div>
             </div>
             <div class="row w-100 m-0 pt-3" id="cancel_flight_div">
@@ -2008,7 +2004,7 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Add</button>
+                            <button type="submit" class="submitButton ">Add</button>
                             <button type="button" aria-hidden="true" class="submitButton submitButton-red"
                                 data-bs-dismiss="modal" aria-label="Close">Back</button>
                         </div>
@@ -2471,10 +2467,10 @@
 
             <div class="modal-footer py-1">
                 <div class=" d-flex">
+                    <button type="button" aria-hidden="true" class="submitButton "
+                    data-bs-dismiss="modal" aria-label="Close">Close</button>
                     <button type="submit" id="removeFlight"
-                        class="submitButton lh-lg text-center">Remove</button>
-                    <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                        data-bs-dismiss="modal" aria-label="Close">Back</button>
+                        class="submitButton lh-lg text-center submitButton-red">Remove</button>
                 </div>
             </div>
         </div>
@@ -2533,9 +2529,9 @@
                 </div>
                 <div class="modal-footer py-1">
                     <div class=" d-flex mt-4">
-                        <button type="submit" id="cancelFlight" class="submitButton">Confirm</button>
-                        <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        <button type="button" aria-hidden="true" class="submitButton "
+                        data-bs-dismiss="modal" aria-label="Close">Close</button>
+                        <button type="submit" id="cancelFlight" class="submitButton submitButton-red">Confirm</button>
                     </div>
                 </div>
             </form>

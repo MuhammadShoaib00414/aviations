@@ -82,8 +82,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex">
-                            <button type="submit" id="removeFlight" class="submitButton">Remove</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red" data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton " data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" id="removeFlight" class="submitButton submitButton-red">Remove</button>
                         </div>
                     </div>
                 </form>
@@ -141,8 +141,8 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex">
-                            <button type="submit" id="cancelFlight" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red" data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" aria-hidden="true" data-bs-dismiss="modal" aria-label="Close" class="submitButton">Close</button>
+                            <button type="button" id="cancelFlight" class="submitButton submitButton-red" >Confirm</button>
                         </div>
                     </div>
                 </form>

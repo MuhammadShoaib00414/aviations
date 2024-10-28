@@ -43,8 +43,8 @@
         </a>
     </li>
     <div class="col-lg-10 col-md-9 d-flex justify-content-end align-items-end">
-        <button type="button" class="submitButton-green submitButton w-100px" id="update_data_save">Save Changes</button>
-        <button class="submitButton-yellow submitButton mt-5 me-2 float-end" id="reset">Reset</button>
+        <button id="reset" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" >Reset <i class="fa-refresh  fa-solid"></i></button>
+        <button type="button" id="update_data_save" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
     </div>
 </ul>
 
@@ -252,7 +252,7 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button class="submitButton">Add</button>
+                            <button class="submitButton ">Add</button>
                             <button type="button" aria-hidden="true" class="submitButton submitButton-red"
                                 data-bs-dismiss="modal" aria-label="Close">Back</button>
                         </div>
@@ -646,7 +646,7 @@
                                     $flight_delays_count = count($flight_delays);
                                 @endphp
                                 <div class="col ps-2 mt-4 justify-content-end d-flex">
-                                    <button class="h-20px w-50px submitButton"
+                                    <button class="h-20px w-50px submitButton submitButton-info"
                                         id="addRowBtn">Add</button>
                                     <button
                                         class="h-20px w-65px mx-0 submitButton-red submitButton removeButton">Remove</button>
@@ -3948,23 +3948,21 @@
 
 
         <div class="row pt-5">
-            <div class="col-sm-5 ps-lg-5">
+            <div class="col ps-lg-5">
                 <label for="note_1" class="ps-2 w-100px fw-semibold table-heading-conf mb-0">Notes - 1</label>
                 <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50"
                     value="{{ $flight_details['flight']['note_1'] }}" id="note_1" name="note_1">
                 <div class="text-danger" id="error_note_1"></div>
             </div>
-            <div class="col-sm-5 pe-1 ps-lg-0">
+            <div class="col pe-1 ps-lg-0">
                 <label for="note_2" class="ps-2 w-100px fw-semibold table-heading-conf mb-0">Notes - 2</label>
                 <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50"
                     value="{{ $flight_details['flight']['note_2'] }}" id="note_2" name="note_2">
                 <div class="text-danger" id="error_note_2"></div>
             </div>
-            <div class="col col-lg-2 col-sm-12 pt-1 d-flex justify-content-end align-items-end">
-                <button class="submitButton-green submitButton saveFlightNotes me-2 w-125px">Save
-                    Changes</button>
-                <button
-                    class="submitButton-yellow submitButton resetFlightNotes w-90px mx-0 mt-5 float-end">Reset</button>
+            <div class="col col-lg-3 col-sm-12 pt-1 d-flex justify-content-end align-items-end">
+                <button class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 ">Reset <i class="fa-refresh  fa-solid"></i></button>
+                <button class="saveFlightNotes submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1 w-115px">Save Changes<i class="fa-save fa-solid"></i></button>
             </div>
         </div>
 

@@ -212,181 +212,181 @@
                                     <tr>
                                         <td>Aircraft Registration</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>Aircraft Types</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>Airline</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>Airport</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>Department</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>Organisaion</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>Users Admin</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>Flight Numbers</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>Delay Codes</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>Flights</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>Email Notification</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                     <tr>
                                         <td>Airline Service</td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">View</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Create</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Edit</span></td>
                                         <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded" id="exampleCheck1"><span
+                                                class="form-check-input rounded-0 h-15px w-15px" style="border-radius:3px !important" id="exampleCheck1"><span
                                                 class="ms-2">Delete</span></td>
                                     </tr>
                                 </tbody>
