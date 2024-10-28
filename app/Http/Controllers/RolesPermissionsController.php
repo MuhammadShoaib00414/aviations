@@ -98,6 +98,7 @@ class RolesPermissionsController extends Controller
     private function permissionsByModule(){
         
         $modules = Config::get('role.modules'); // List of modules
+        // dd($modules);
         $permissionsByModule = [];
         foreach ($modules as $module => $permissions) {
             foreach($permissions as $subModule)

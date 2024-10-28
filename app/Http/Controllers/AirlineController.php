@@ -34,10 +34,10 @@ class AirlineController extends Controller
         // $this->middleware('auth');
 
         // Middleware to restrict access based on permissions
-        $this->middleware('permission:airline-create')->only(['create', 'store']);
-        $this->middleware('permission:airline-view')->only('index');
-        $this->middleware('permission:airline-edit')->only(['edit', 'update']);
-        $this->middleware('permission:airline-delete')->only('destroy');
+        $this->middleware('permission:airline.create')->only(['create', 'store']);
+        $this->middleware('permission:airline.view')->only('index');
+        $this->middleware('permission:airline.edit')->only(['edit', 'update']);
+        $this->middleware('permission:airline.delete')->only('destroy');
     }
 
     public function index(Request $request)
