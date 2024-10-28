@@ -22,19 +22,19 @@
     <div class="navigation mb-0 mt-4">
         <ul class="nav nav-tabs nav-line-tabs mb-4" role="tablist">
             <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="true" href="#Active" data-bs-toggle="tab" class="active nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0" id="activeFlightSchedule">
+                <a role="tab" aria-selected="true" href="#Active" data-bs-toggle="tab" class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" id="activeFlightSchedule">
                     Active
                 </a>
             </li>
 
             <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0" role="tab" aria-selected="false" href="#handlingAirport" data-bs-toggle="tab" tabindex="-1">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" role="tab" aria-selected="false" href="#handlingAirport" data-bs-toggle="tab" tabindex="-1">
                     DUS
                 </a>
             </li>
 
             <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button py-0 px-2 fs-6 mt-2  border-top border-4 bg-body-secondary ms-1 text-dark rounded-0" role="tab" aria-selected="false" href="#Deleted" data-bs-toggle="tab" tabindex="-1">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" role="tab" aria-selected="false" href="#Deleted" data-bs-toggle="tab" tabindex="-1">
                     DELETED
                 </a>
             </li>
@@ -81,7 +81,7 @@
                         </div>
                     </div>
                     <div class="modal-footer">
-                        <button type="submit" class="submitButton submitButton-green">Save Changes</button>
+                        <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                     </div>
                 </form>
             </div>

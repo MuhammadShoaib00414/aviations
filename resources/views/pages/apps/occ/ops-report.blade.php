@@ -259,14 +259,12 @@
         </div>
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
-                <div class="d-flex justify-content-end pe-6">
-                    <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6">
+                <div class="d-flex justify-content-end pe-4">
+                    <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" fdprocessedid="vg8z6f">
                         Reset
                         <i class="fa-refresh  fa-solid"></i> </button>
-                    <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px">
-                        Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
-                            viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
-                            preserveAspectRatio="xMidYMid meet">
+                    <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px" fdprocessedid="8uokhd">
+                        Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
 
                             <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
                                 <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
