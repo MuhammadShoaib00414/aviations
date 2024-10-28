@@ -6,7 +6,8 @@
                 Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
             </h4>
         </div>
-        <div class="row justify-content-end rounded" style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+        <div class="row justify-content-end rounded"
+            style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
 
             <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
                 <div class="upperDateCol mt-1">
@@ -18,15 +19,17 @@
                                 </button>
                             </span>
 
-                            <input class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter" value="{{date('d-M-Y')}}" style="margin:0px;text-align: center;" type="text">
+                            <input
+                                class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
+                                value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
 
                             <span class="input-group-text rounded-end nextBtn">
                                 <button id="btn_next_date" class="btn fw-bold p-0" type="button">
                                     {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                 </button>
                             </span>
-                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1" type="submit"
-                                    value="submit">Submit</button>
+                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
+                                value="submit">Submit</button>
                         </div>
                     </form>
                 </div>
@@ -36,7 +39,7 @@
                     <div class="d-flex gap-4 justify-content-center flex-grow-1">
                         @foreach ($dates as $date)
                             <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date' : '' }}"
-                                 style="background-color: #C1DCFF;border-radius:5px; border:1px solid #3378b9;">
+                                style="background-color: #C1DCFF;border-radius:5px; border:1px solid #3378b9;">
                                 <a href="#" class="custom_date_selector" id="{{ $date }}">
                                     <p class="m-0 p-0 fw-bold">{{ $date }}</p>
                                 </a>
@@ -47,10 +50,13 @@
             </div>
             <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
                 <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
+                        data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
-                            <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
-                                <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
+                            <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}"
+                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
+                                <span>{{ $airline->icao }}</span> |
+                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
                             </option>
                         @endforeach
                     </select>
@@ -62,8 +68,11 @@
                     <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
                         <option value="" selected disabled>Select Airport</option>
                         @foreach ($airports as $airport)
-                            <option value="{{ $airport->id }}" class="airport-option" data-icao="{{ $airport->icao_code ?? 'X' }}" data-iata="{{ $airport->iata_code ?? 'X' }}">
-                                 <span>{{ $airport->iata_code ?? 'X' }}</span> | <span>{{ $airport->icao_code ?? 'X' }}</span>
+                            <option value="{{ $airport->id }}" class="airport-option"
+                                data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                <span>{{ $airport->icao_code ?? 'X' }}</span>
                             </option>
                         @endforeach
                     </select>
@@ -75,7 +84,8 @@
     </div>
     <div class="row align-items-center align-self-center">
         <div class="col d-flex justify-content-center align-items-center">
-            <select id="timeline_range" name="timeline_range" class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
+            <select id="timeline_range" name="timeline_range"
+                class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
                 <option value="12">12 Hours View</option>
                 <option value="16">16 Hours View</option>
                 <option value="24" selected>24 Hours View</option>
@@ -85,6 +95,29 @@
     <div id="fleetwatch_message_block" style="clear: both"></div>
     <div id="timeline-container">
         <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
+    </div>
+    <div class="col-sm-12 d-flex justify-content-center">
+        <span class="color_item flight_color w-50px ADMN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ADMN</span>
+        <span class="color_item flight_color w-50px CKIN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CKIN</span>
+        <span class="color_item flight_color w-50px GATE h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GATE</span>
+        <span class="color_item flight_color w-50px TRC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TRC</span>
+        <span class="color_item flight_color w-50px LOFO h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LOFO</span>
+        <span class="color_item flight_color w-50px SPVR h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SPVR</span>
+        <span class="color_item flight_color w-50px SECS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECS</span>
+        <span class="color_item flight_color w-50px TKTG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TKTG</span>
+        <span class="color_item flight_color w-50px TURN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TURN</span>
+        <span class="color_item flight_color w-50px LDCL h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LDCL</span>
+        <span class="color_item flight_color w-50px DOCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">DOCC</span>
+        <span class="color_item flight_color w-50px AUX h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">AUX</span>
+        <span class="color_item flight_color w-50px MAAS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">MAAS</span>
+        <span class="color_item flight_color w-50px SECG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECG</span>
+        <span class="color_item flight_color w-50px CSD h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CSD</span>
+        <span class="color_item flight_color w-50px FDOC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">FDOC</span>
+        <span class="color_item flight_color w-50px OCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">OCC</span>
+        {{-- <span class="color_item flight_color w-50px GHBG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GHBG</span> --}}
+        <span class="color_item flight_color w-50px ASVC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ASVC</span>
+        <span class="color_item flight_color w-50px WOUT h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">WOUT</span>
+        <span class="color_item flight_color w-50px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center" style="background-color: #3558be">OTHER</span>
     </div>
     <div class="clearfix"></div>
     <hr class="my-3">
@@ -97,7 +130,11 @@
             return randLetter + Date.now();
         }
 
-        $.ajaxSetup({headers: {'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')}});
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
         var flight_with_icao = null;
 
         $(function() {
@@ -110,27 +147,27 @@
             });
 
             $('.datetimepicker').datetimepicker({
-                format:'Y-m-d',
-                timepicker:false
+                format: 'Y-m-d',
+                timepicker: false
             });
 
             var utcMoment = moment.utc();
 
             $('.dateFilter').datetimepicker({
-                format:'d-M-Y',
-                timepicker:false
+                format: 'd-M-Y',
+                timepicker: false
             });
 
             var inputDate = $(".dateFilter").val();
 
             $('#airline').select2({
-                dropdownAutoWidth : true,
+                dropdownAutoWidth: true,
                 templateResult: formatAirlineOption,
                 templateSelection: formatAirlineOption
             });
 
             $('#airport').select2({
-                dropdownAutoWidth : true,
+                dropdownAutoWidth: true,
                 templateResult: formatAirportOption,
                 templateSelection: formatAirportOption,
                 minimumResultsForSearch: -1
@@ -156,8 +193,8 @@
                 }
                 var $option = $(
                     '<div class="airport-option">' +
-                        '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                        '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
                     '</div>'
                 );
                 return $option;
@@ -174,24 +211,24 @@
             });
 
             jQuery('#airline').on('change', function() {
-                var inputDate   = $(".dateFilter").val();
-                var airlines    = jQuery(this).val();
-                var airport     = jQuery('#airport').val();
+                var inputDate = $(".dateFilter").val();
+                var airlines = jQuery(this).val();
+                var airport = jQuery('#airport').val();
                 customMethod(inputDate, airlines, airport)
             });
 
             jQuery('#airport').on('change', function() {
-                var inputDate   = $(".dateFilter").val();
-                var airport     = jQuery(this).val();
-                var airlines    = jQuery('#airline').val();
+                var inputDate = $(".dateFilter").val();
+                var airport = jQuery(this).val();
+                var airlines = jQuery('#airline').val();
                 customMethod(inputDate, airlines, airport);
             });
 
             jQuery('#go_to_date_form').on('submit', function(e) {
                 e.preventDefault();
                 var inputDate = $(".dateFilter").val();
-                var airlines    = jQuery('#airline').val();
-                var airport     = jQuery('#airport').val();
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
                 customMethod(inputDate, airlines, airport);
             });
 
@@ -201,8 +238,8 @@
                 var currentDate = new Date(selected_date);
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                var airlines    = jQuery('#airline').val();
-                var airport     = jQuery('#airport').val();
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
                 customMethod(formatedDate, airlines, airport);
             })
 
@@ -212,8 +249,8 @@
                 formatedDate = formatDate(currentDate)
 
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                var airlines    = jQuery('#airline').val();
-                var airport     = jQuery('#airport').val();
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
                 customMethod(formatedDate, airlines, airport);
             })
 
@@ -222,8 +259,8 @@
                 currentDate.setDate(currentDate.getDate() - 1);
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-                var airlines    = jQuery('#airline').val();
-                var airport     = jQuery('#airport').val();
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
                 customMethod(formatedDate, airlines, airport);
             });
         });
@@ -257,10 +294,10 @@
             let start_date = date + " 00:00:00";
             let end_date = date + " 23:59:59";
 
-            if(staff_timeline_range === 12) {
+            if (staff_timeline_range === 12) {
                 start_date = date + " 00:00:00";
                 end_date = date + " 11:59:59";
-            }else if(staff_timeline_range === 16){
+            } else if (staff_timeline_range === 16) {
                 start_date = date + " 00:00:00";
                 end_date = date + " 15:59:59";
             }
@@ -308,10 +345,10 @@
         }
 
         function _date_format(dateString) {
-            const date  = new Date(dateString);
-            const year  = date.getFullYear();
+            const date = new Date(dateString);
+            const year = date.getFullYear();
             const month = String(date.getMonth() + 1).padStart(2, '0');
-            const day   = String(date.getDate()).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
             return `${year}-${month}-${day}`;
         }
 
@@ -339,24 +376,24 @@
         }
 
         $(function() {
-            $('#timeline_range').on('change', function () {
+            $('#timeline_range').on('change', function() {
                 var timelineRangeValueNew = parseInt($(this).val());
                 timeline_range = timelineRangeValueNew;
                 document.cookie = "staff_timelineRange=" + timelineRangeValueNew + ";path=/";
 
-                let start_date  = _date_format(timeline.start);
-                let end_date    = _date_format(timeline.end);
+                let start_date = _date_format(timeline.start);
+                let end_date = _date_format(timeline.end);
 
-                if(timelineRangeValueNew === 12) {
-                    timeline.setScale(3,30);
+                if (timelineRangeValueNew === 12) {
+                    timeline.setScale(3, 30);
                     start_date = start_date + " 00:00:00";
                     end_date = end_date + " 11:59:59";
-                }else if(timelineRangeValueNew === 16){
-                    timeline.setScale(3,30);
+                } else if (timelineRangeValueNew === 16) {
+                    timeline.setScale(3, 30);
                     start_date = start_date + " 00:00:00";
                     end_date = end_date + " 15:59:59";
-                }else if(timelineRangeValueNew === 24){
-                    timeline.setScale(4,1);
+                } else if (timelineRangeValueNew === 24) {
+                    timeline.setScale(4, 1);
                     start_date = start_date + " 00:00:00";
                     end_date = end_date + " 23:59:59";
                 }

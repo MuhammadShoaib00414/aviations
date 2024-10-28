@@ -147,6 +147,8 @@ class FlightWatchModalResource extends JsonResource
                 'tobt'                   => formatTimestamps($this->tobt),
                 'eibt'                   => formatTimestamps($this->eibt),
                 'tsat'                   => formatTimestamps($this->tsat),
+                'update_atd'    =>  $this->update_atd??0,
+                'update_ata'    =>  $this->update_ata??0,
                 'pax_mvt_total'         => $this->pax_mvt_total ?? '-',
                 'pax_mvt_inf'           => $this->pax_mvt_inf ?? '-',
                 'pax_total'             => ($this->pax_mvt_total + $this->pax_mvt_inf ?? '-'),

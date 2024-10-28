@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Admin\Airline;
 use App\Models\Admin\ContactGeneral;
 use App\Models\Admin\General;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
@@ -39,12 +40,13 @@ class GeneralController extends Controller
                 $airline->icao = $request->input('icao');
                 $airline->iata = $request->input('iata');
                 $airline->callsign = $request->input('callsign');
+                $airline->iata_form = $request->input('iata_form');
                 $airline->country_id = $request->input('country_id');
                 // $airline->commenced = date('Y-m-d H:i:s', strtotime($request->input('commenced')));
                 // $airline->founded = date('Y-m-d H:i:s', strtotime($request->input('founded')));
 
-                $airline->commenced = $request->input('commenced')??null;
-                $airline->founded = $request->input('founded')??null;
+                $airline->commenced = $request->input('commenced') ?? null;
+                $airline->founded = $request->input('founded') ?? null;
 
                 $airline->hubs = $request->input('hubs');
                 $airline->name = $request->input('group_name');
@@ -66,32 +68,8 @@ class GeneralController extends Controller
                     $airline->picture = $logoFilename;
                 }
                 $airline->save();
-
-                // $count = count($request->phone_no);
-
-                // if ($count > 0) {
-                //     ContactGeneral::where('airline_id', $airline->id)->delete();
-
-                //     for ($i = 0; $i < $count; $i++) {
-                //         if (isset($request->phone_no[$i]) && !empty($request->phone_no[$i])) {
-                //             // Log::info('Department Name: ' . $request->name_department[$i]);
-
-                //             // echo $request->name_department[$i];die;
-                //             $contact = new ContactGeneral;
-                //             $contact->airline_id = $airline->id;
-                //             $contact->phone_no = $request->phone_no[$i] ?? '';
-                //             // $contact->name_department = $request->name_department[$i] ?? '';
-                //             $contact->name_department = isset($request->name_department[$i]) ? $request->name_department[$i] : '';
-                //             $contact->email = $request->email[$i] ?? '';
-                //             $contact->sita = $request->sita[$i] ?? '';
-                //             $contact->save();
-                //         }
-                //     }
-                // }
-                echo json_encode($ar = ["msg" => true]);
-                // $request->session()->flash('success', 'Update successful');
-
-                // return redirect()->back();
+                Flasher::addSuccess('Airline Successfully Updated.');
+                return response()->json(['success' => true]);
             }
         } catch (\Exception $e) {
             Log::error('Error during update: ' . $e->getMessage());

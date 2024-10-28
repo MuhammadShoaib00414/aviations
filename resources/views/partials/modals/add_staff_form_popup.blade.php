@@ -1,8 +1,12 @@
 <div class="tab-pane text-center">
     <label class="px-1">Flight:<b>{{ $flights[0]->flight_info }}</b></label>
-    <label class="px-1" >STA:<b> {{ \Carbon\Carbon::parse($flights[0]->scheduled_arrival_time)->format('d H:i') }}</b></label>
-    <label class="px-1" >STD:<b>{{ \Carbon\Carbon::parse($flights[0]->scheduled_departure_time)->format('d H:i') }}</b></label>
-    <label class="px-1" >Service Type:<b>@if($flights[0]->arr_staff_req??0 > 0) Arrival @else Departure @endif</b></label>
+    @if($flights[0]->arr_staff_req??0 > 0)
+        <label class="px-1" >STA:<b> {{ \Carbon\Carbon::parse($flights[0]->scheduled_arrival_time)->format('d H:i') }}</b></label>
+        <label class="px-1" ><b> Arrival</b></label>
+    @else
+        <label class="px-1" >STD:<b>{{ \Carbon\Carbon::parse($flights[0]->scheduled_departure_time)->format('d H:i') }}</b></label>
+        <label class="px-1" ><b>Departure </b></label>
+    @endif
     <label class="px-1">Airport:<b>{{ $airport_name }}</b></label>
     <hr>
     <form>
@@ -11,6 +15,31 @@
         <input type="hidden" class="flight_scheduled_departure_time" value="{{$flights[0]->scheduled_departure_time}}">
         <input type="hidden" class="flight_id" value="{{$flight_id}}">
 
+        <div class="row">
+        @foreach ($flights as $key => $flight)
+            @php($times=calculate_flight_time($flights[0]->scheduled_departure_time, $flights[0]->scheduled_arrival_time, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
+            <div class="col-sm-3 mt-2">
+                <div class="row mb-2">
+                    <div class="col-10 p-0">
+                        <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $flight->abbr }} -{{ $flight->dep_staff_req??0 + $flight->arr_staff_req??0 }}</div>
+                    </div>
+                </div>
+                <div class="row mb-1">
+                    <div class="col-10 p-0">
+                        <div class="input-group align-items-style">
+                            <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-end_time="{{$times['endTime']}}" data-start_time="{{$times['startTime']}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
+                                @foreach ($employees as $employee)
+                                    <option value="{{ $employee->id }}" >{{ $employee->name }}</option>
+                                @endforeach
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        @endforeach
+        </div>
+
+        <hr>
         <div class="row px-3">
             <div class="col-sm-4 mt-2">
             </div>
@@ -21,147 +50,146 @@
                 <b class="staffTime h-6px ps-5">Release Time</b>
             </div>
         </div>
-        @foreach ($flights as $flight)
-        @php($times=calculate_flight_time($flights[0]->scheduled_departure_time, $flights[0]->scheduled_arrival_time, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
-
-        <div class="row sla-info px-3 mt-1">
-            <div class="col-sm-4 mt-2">
-                <div class="row mb-2">
-                    <div class="col-10 p-0">
-                        <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $flight->abbr }} - {{($flight->arr_staff_req ??'')}} {{($flight->dep_staff_req ??'')}} </div>
+        @php($rosterServices=getRosterServices($roster->id??0,$flight_id))
+        @foreach ($rosterServices as $rosterService)
+            <div class="row sla-info px-3 mt-1 dynamic-row">
+                <div class="col-sm-4 mt-2">
+                    <div class="row mb-2">
+                        <div class="col-10 p-0">
+                            <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $rosterService->sla_service->abbr??'' }} </div>
+                        </div>
                     </div>
-                </div>
-                <div class="row mb-1">
-                    <div class="col-10 p-0">
-                        <div class="input-group align-items-style">
-                            <select class="form-select fs-8 h-25px input rounded employee_id" data-close-on-select="false" data-dep_release_time="{{ $flight->dep_release_time}}" data-dep_report_time="{{ $flight->dep_report_time}}" data-departure_service="{{$flight->departure_service}}" data-arrival_service="{{ $flight->arrival_service }}" data-service_id="{{ $flight->service_id }}" data-arr_report_time="{{ $flight->arr_report_time }}" data-arr_release_time="{{ $flight->arr_release_time }}" data-arr_report_type="{{ $flight->arr_report_type }}" data-arr_release_type="{{ $flight->arr_release_type }}" data-dep_report_type="{{ $flight->dep_report_type }}" data-dep_release_type="{{ $flight->dep_release_type }}" name="employee_id[]" data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
-                                @foreach ($employees as $employee)
-                                    <option value="{{ $employee->id }}">{{ $employee->name }}</option>
-                                @endforeach
-                            </select>
+                    <div class="row mb-1">
+                        <div class="col-10 p-0">
+                            <div class="input-group align-items-style">
+                                <input type="hidden" name="employee_id[]" value="{{ $rosterService->roster_employees->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service_id }}">
+                                <button class="rounded deleteBtn removeRow mb-1">X</button>&nbsp;
+                                <label>{{ $rosterService->roster_employees->get_employee->name }}</label>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
 
-            <div class="col-sm-4 mt-2">
-                <div class="row mb-1">
-                    <div class="col-2 p-0">
-                        <span class="label label-warning-slaStaff default-label-staff">SLA</span>
-                    </div>
-                    <div class="col-9 p-0">
-                        <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ $times['startTime'] }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
-                    </div>
-                </div>
-
-                <div class="row my-2">
-                    <div class="col-2 p-0">
-                        <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                    </div>
-                    <div class="col-9 p-0 d-flex">
-                        <div class="no-padding" style="width: 100%">
-                            <input type="text" id="start_time_pln" name="start_time_pln[]" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                <div class="col-sm-4 mt-2">
+                    <div class="row mb-1">
+                        <div class="col-2 p-0">
+                            <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
-                        <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke-width="1.5"
-                                stroke="currentColor"
-                                class="w-6 h-6 h-20px copy_sla_start_time">
-                                <path stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                </path>
-                            </svg>
-                        </a>
+                        <div class="col-9 p-0">
+                            <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ $rosterService->roster_employees->sla_time_in }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
+                        </div>
+                    </div>
+
+                    <div class="row my-2">
+                        <div class="col-2 p-0">
+                            <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
+                        </div>
+                        <div class="col-9 p-0 d-flex">
+                            <div class="no-padding" style="width: 100%">
+                                <input type="text" id="start_time_pln" name="start_time_pln[]" value="{{ $rosterService->roster_employees->actual_time_in??'' }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                            </div>
+                            <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="w-6 h-6 h-20px copy_sla_start_time">
+                                    <path stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-2 p-0">
+                                <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
+                        </div>
+                        <div class="col-9 p-0 d-flex">
+                            <div class="no-padding" style="width: 100%">
+                                <input type="text" id="start_time_act" name="start_time_act[]" value="{{ $rosterService->roster_employees->actual_time_in??'' }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                            </div>
+                            <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_start_time">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    fill="none" viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="w-6 h-6 h-20px copy_act_start_time">
+                                    <path stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
                     </div>
                 </div>
-                <div class="row">
-                    <div class="col-2 p-0">
+                <div class="col-sm-4 mt-2">
+                    <div class="row mb-1 justify-content-end">
+                        <div class="col-2 p-0">
+                            <span class="label label-warning-slaStaff default-label-staff">SLA</span>
+                        </div>
+                        <div class="col-9 p-0">
+                            <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ $rosterService->roster_employees->sla_time_out }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                        </div>
+                    </div>
+                    <div class="row my-2 justify-content-end">
+                        <div class="col-2 p-0">
+                            <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
+                        </div>
+                        <div class="col-9 p-0 d-flex">
+                            <div class="no-padding" style="width: 100%">
+                                <input type="text" id="release_time_pln" name="release_time_pln[]" value="{{ $rosterService->roster_employees->time_out??'' }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                            </div>
+                            <a id=""
+                                class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="w-6 h-6 h-20px copy_sla_release_time">
+                                    <path stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="row justify-content-end">
+                        <div class="col-2 p-0">
                             <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                    </div>
-                    <div class="col-9 p-0 d-flex">
-                        <div class="no-padding" style="width: 100%">
-                            <input type="text" id="start_time_act" name="start_time_act[]" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                         </div>
-                        <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_start_time">
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                fill="none" viewBox="0 0 24 24"
-                                stroke-width="1.5"
-                                stroke="currentColor"
-                                class="w-6 h-6 h-20px copy_act_start_time">
-                                <path stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                </path>
-                            </svg>
-                        </a>
+                        <div class="col-9 p-0 d-flex">
+                            <div class="no-padding" style="width: 100%">
+                                <input type="text" id="release_time_act" name="release_time_act[]"  value="{{ $rosterService->roster_employees->actual_time_out??'' }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                            </div>
+                            <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_release_time">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke-width="1.5"
+                                    stroke="currentColor"
+                                    class="w-6 h-6 h-20px copy_act_release_time">
+                                    <path stroke-linecap="round"
+                                        stroke-linejoin="round"
+                                        d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                    </path>
+                                </svg>
+                            </a>
+                        </div>
                     </div>
                 </div>
             </div>
-            <div class="col-sm-4 mt-2">
-                <div class="row mb-1 justify-content-end">
-                    <div class="col-2 p-0">
-                        <span class="label label-warning-slaStaff default-label-staff">SLA</span>
-                    </div>
-                    <div class="col-9 p-0">
-                        <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ $times['endTime'] }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
-                    </div>
-                </div>
-                <div class="row my-2 justify-content-end">
-                    <div class="col-2 p-0">
-                        <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
-                    </div>
-                    <div class="col-9 p-0 d-flex">
-                        <div class="no-padding" style="width: 100%">
-                            <input type="text" id="release_time_pln" name="release_time_pln[]" value="" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
-                        </div>
-                        <a id=""
-                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke-width="1.5"
-                                stroke="currentColor"
-                                class="w-6 h-6 h-20px copy_sla_release_time">
-                                <path stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                </path>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-                <div class="row justify-content-end">
-                    <div class="col-2 p-0">
-                        <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
-                    </div>
-                    <div class="col-9 p-0 d-flex">
-                        <div class="no-padding" style="width: 100%">
-                            <input type="text" id="release_time_act" name="release_time_act[]" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
-                        </div>
-                        <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_release_time">
-                            <svg xmlns="http://www.w3.org/2000/svg"
-                                fill="none"
-                                viewBox="0 0 24 24"
-                                stroke-width="1.5"
-                                stroke="currentColor"
-                                class="w-6 h-6 h-20px copy_act_release_time">
-                                <path stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                </path>
-                            </svg>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-
         @endforeach
-    <hr>
-    <button id="saveReportButton" type="submit" class="float-end submitButton manualCreatedMainSubmitBtn">Submit</button>
+
+        <div id="addNewService">
+        </div>
+        <hr>
+        <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn">Submit <i class="fa-save fa-solid"></i></button>
     </form>
 
 </div>
@@ -180,7 +208,197 @@
                     left: ''
                 });
             });
-            jQuery('.employee_id').on('change', function() {
+
+
+            function initDateTimePicker() {
+                $(".datetimepicker-input").datetimepicker({
+                    format:'Y-m-d H:i',
+                    step: 5,
+                    closeOnDateSelect: true,
+                    onChangeDateTime: function(ct, $i) {
+                        var formattedDate = moment(ct).format("DD H:mm");
+                        if (formattedDate !== "Invalid date") {
+                            $(this).parent().find('.datetimepicker-view.active').focus().html(formattedDate).blur();
+                        }
+                        $(this).parent().find('.datetimepicker-view.active').css({'display':'flex','align-items':'center'});
+                        $(this).parent().find('.datetimepicker-view.active').removeClass('active');
+                        $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
+                    }
+                });
+            }
+            initDateTimePicker();
+
+            // Function to process all dropdowns and append rows based on selected values
+            function processDropdowns() {
+                // Clear the container where rows will be appended
+                $('#addNewService').empty();
+
+                // Iterate over each dropdown with class .add_employee_id
+                $('.add_employee_id').each(function() {
+                    var $dropdown = $(this);
+                    var abbr = $dropdown.data('abbr');
+                    var service_id = $dropdown.data('service_id');
+                    var departure_service = $dropdown.data('departure_service');
+                    var arrival_service = $dropdown.data('arrival_service');
+                    var start_time = $dropdown.data('start_time');
+                    var end_time = $dropdown.data('end_time');
+
+                    // Get the selected options for this dropdown
+                    var selectedOptions = $dropdown.find("option:selected");
+
+                    // Loop through each selected option and append rows accordingly
+                    selectedOptions.each(function() {
+                        var employee_id = $(this).val();
+                        var employee_name = $(this).text();
+
+                        let newRow = `<div class="row sla-info px-3 mt-1">
+                                <div class="col-sm-4 mt-2">
+                                    <div class="row mb-2">
+                                        <div class="col-10 p-0">
+                                            <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">` + abbr + `</div>
+                                        </div>
+                                    </div>
+                                    <div class="row mb-1">
+                                        <div class="col-10 p-0">
+                                            <div class="input-group align-items-style">
+                                                <input type="hidden" name="employee_id[]" value="` + employee_id + `" data-arrival_service="` + arrival_service + `" data-departure_service="` + departure_service + `" data-service_id="` + service_id + `">
+                                                <label>` + employee_name + `</label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            <div class="col-sm-4 mt-2">
+                                <div class="row mb-1">
+                                    <div class="col-2 p-0">
+                                        <span class="label label-warning-slaStaff default-label-staff">SLA</span>
+                                    </div>
+                                    <div class="col-9 p-0">
+                                        <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="`+start_time+`" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
+                                    </div>
+                                </div>
+
+                                <div class="row my-2">
+                                    <div class="col-2 p-0">
+                                        <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
+                                    </div>
+                                    <div class="col-9 p-0 d-flex">
+                                        <div class="no-padding" style="width: 100%">
+                                            <input type="text" id="start_time_pln" name="start_time_pln[]" value="" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                        </div>
+                                        <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke-width="1.5"
+                                                stroke="currentColor"
+                                                class="w-6 h-6 h-20px copy_sla_start_time">
+                                                <path stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                </path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-2 p-0">
+                                            <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
+                                    </div>
+                                    <div class="col-9 p-0 d-flex">
+                                        <div class="no-padding" style="width: 100%">
+                                            <input type="text" id="start_time_act" name="start_time_act[]" value="" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                        </div>
+                                        <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_start_time">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                fill="none" viewBox="0 0 24 24"
+                                                stroke-width="1.5"
+                                                stroke="currentColor"
+                                                class="w-6 h-6 h-20px copy_act_start_time">
+                                                <path stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                </path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-4 mt-2">
+                                <div class="row mb-1 justify-content-end">
+                                    <div class="col-2 p-0">
+                                        <span class="label label-warning-slaStaff default-label-staff">SLA</span>
+                                    </div>
+                                    <div class="col-9 p-0">
+                                        <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="`+end_time+`" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                                    </div>
+                                </div>
+                                <div class="row my-2 justify-content-end">
+                                    <div class="col-2 p-0">
+                                        <span class="label label-warning-PlnStaff default-label-staff">PLN</span>
+                                    </div>
+                                    <div class="col-9 p-0 d-flex">
+                                        <div class="no-padding" style="width: 100%">
+                                            <input type="text" id="release_time_pln" name="release_time_pln[]" value="" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                                        </div>
+                                        <a id=""
+                                            class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke-width="1.5"
+                                                stroke="currentColor"
+                                                class="w-6 h-6 h-20px copy_sla_release_time">
+                                                <path stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                </path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="row justify-content-end">
+                                    <div class="col-2 p-0">
+                                        <span class="label bg-primary label-warning-ActStaff default-label-staff">ACT</span>
+                                    </div>
+                                    <div class="col-9 p-0 d-flex">
+                                        <div class="no-padding" style="width: 100%">
+                                            <input type="text" id="release_time_act" name="release_time_act[]"  value="" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                                        </div>
+                                        <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_release_time">
+                                            <svg xmlns="http://www.w3.org/2000/svg"
+                                                fill="none"
+                                                viewBox="0 0 24 24"
+                                                stroke-width="1.5"
+                                                stroke="currentColor"
+                                                class="w-6 h-6 h-20px copy_act_release_time">
+                                                <path stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
+                                                </path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>`;
+
+                        // Append the new row to the main container
+                        $('#addNewService').append(newRow);
+                    });
+                });
+                $('.dmyDatepicker').datetimepicker({
+                    format:'d-M-Y',
+                    timepicker:false
+                });
+                initDateTimePicker();
+            }
+
+            // Attach the function to the change event of each dropdown
+            $('.add_employee_id').change(function() {
+                processDropdowns();
+            });
+
+            jQuery('.add_employee_id').on('change', function() {
                 const $select = $(this);
                 const numSelected = $select.select2('data').length;
                 if (numSelected > 0) {
@@ -190,26 +408,18 @@
                 }
             });
 
+            $(document).on('click', '.removeRow', function() {
+                $(this).closest('.dynamic-row').remove();
+            });
+
             $('#saveReportButton').on('click', function (event) {
                 event.preventDefault();
-                var services = $('select[name="employee_id[]"]').map(function() {
-                    var employeeId = $(this).val()
-                    if (!employeeId || employeeId.length === 0) {
-                        employeeId = '';
-                    }
+                var services = $('input[name="employee_id[]"]').map(function() {
                     return {
                         service_id       : $(this).data('service_id'),
                         departure_service: $(this).data('departure_service'),
                         arrival_service  : $(this).data('arrival_service'),
-                        dep_release_time : $(this).data('dep_release_time'),
-                        dep_report_time  : $(this).data('dep_report_time'),
-                        arr_report_time  : $(this).data('arr_report_time'),
-                        arr_release_time : $(this).data('arr_release_time'),
-                        arr_report_type  : $(this).data('arr_report_type'),
-                        arr_release_type : $(this).data('arr_release_type'),
-                        dep_report_type  : $(this).data('dep_report_type'),
-                        dep_release_type : $(this).data('dep_release_type'),
-                        employee_id      : employeeId
+                        employee_id      : $(this).val()
                     };
                 }).get();
 

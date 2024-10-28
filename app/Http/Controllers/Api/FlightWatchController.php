@@ -196,13 +196,21 @@ class FlightWatchController extends Controller
             $arrival_class          = '';
             $HAFirstLetter          = '';
 
+            $depBlueBlink           =   "";
+            $arrBlueBlink           =   "";
             if ($schedule->departureAirport?->handling_airport === 1) {
                 $departure_class    = 'handling_station';
                 $HAFirstLetter      = $departureAirport;
+                if ($schedule->flight?->update_atd || $schedule->flight?->update_ata) {
+                    $depBlueBlink  =   "<div class='spinner-grow text-primary' style='color:blue!important;width:8px!important;height:8px!important' role='status'><span class='visually-hidden'>Loading...</span></div> ";
+                }
             }
             if ($schedule->arrivalAirport?->handling_airport === 1) {
                 $arrival_class      = 'handling_station';
                 $HAFirstLetter      = $arrivalAirport;
+                if ($schedule->flight?->update_atd || $schedule->flight?->update_ata) {
+                    $arrBlueBlink  =   "<div class='spinner-grow text-primary' style='color:blue!important;width:8px!important;height:8px!important' role='status'><span class='visually-hidden'>Loading...</span></div> ";
+                }
             }
 
             $temp_airline = substr($flight_info, 0, 2);
@@ -512,6 +520,7 @@ class FlightWatchController extends Controller
                                 <div class="text-nowrap">' . $pax_tooltip . '<br>' . (!empty($total_bags) ? 'BAGS: ' . $total_bags . ' PCs' : '') . '</div>
                                 <!--PCL : 1WCHS | 1VIP | 1UMNR-->
                               </div>';
+
             $data[] = [
                 'start_date'    => $start_datetime,
                 'end_date'      => $end_datetime,
@@ -519,9 +528,9 @@ class FlightWatchController extends Controller
                 'className'     => $className,
                 'content'       => "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item context-menu-one' onclick='openModal({$schedule->flight->id}) ' data-bs-toggle='tooltip' data-bs-html='true' title='" . $tooltip_html . "'>
                                     <div class='col-sm-12 flightStandard'>
-                                        <span class='flight_number_box_left {$departure_class}'>$departureAirport</span>
+                                        <span class='flight_number_box_left {$departure_class}'>$depBlueBlink$departureAirport</span>
                                         <span class='flight_number_box_center'>$flight_info<br/><span class='flight_number_box_center_row_2'>{$aircraft_regisration}{$aircraft_type_icao}</span></span>
-                                        <span class='flight_number_box_right {$arrival_class}'>$arrivalAirport</span>
+                                        <span class='flight_number_box_right {$arrival_class}'>$arrBlueBlink$arrivalAirport</span>
                                     </div>
                                  </div>",
                 'std'           => formatTimestamps($schedule->flight?->std),
@@ -2447,6 +2456,7 @@ class FlightWatchController extends Controller
                 return null;
             });
         //Filters for listing flights end
+
         //Arrival Begin
             $arrival_flights = $flightSchedules;
 
@@ -3044,6 +3054,8 @@ class FlightWatchController extends Controller
                     // 'pax_w'             => $schedule->flight?->pax_w_actual,
                     // 'pax_y'             => $schedule->flight?->pax_y_actual,
                     // 'pax_inf'           => $schedule->flight?->pax_inf_actual,
+                    'update_atd'        =>  $schedule->flight?->update_atd,
+                    'update_ata'        =>  $schedule->flight?->update_ata,
                     'dep_time'          =>  $dep_time,
                     'arr_time'          =>  $arr_time,
                     'flt_info'          =>  $flt_info,
@@ -3662,6 +3674,8 @@ class FlightWatchController extends Controller
                     // 'pax_w'             => $schedule->flight?->pax_w_actual,
                     // 'pax_y'             => $schedule->flight?->pax_y_actual,
                     // 'pax_inf'           => $schedule->flight?->pax_inf_actual,
+                    'update_atd'        =>  $schedule->flight?->update_atd,
+                    'update_ata'        =>  $schedule->flight?->update_ata,
                     'dep_time'          =>  $dep_time,
                     'arr_time'          =>  $arr_time,
                     'flt_info'          =>  $flt_info,
@@ -4261,6 +4275,8 @@ class FlightWatchController extends Controller
                     // 'pax_w'             => $schedule->flight?->pax_w_actual,
                     // 'pax_y'             => $schedule->flight?->pax_y_actual,
                     // 'pax_inf'           => $schedule->flight?->pax_inf_actual,
+                    'update_atd'        =>  $schedule->flight?->update_atd,
+                    'update_ata'        =>  $schedule->flight?->update_ata,
                     'dep_time'          =>  $dep_time,
                     'arr_time'          =>  $arr_time,
                     'flt_info'          =>  $flt_info,
@@ -4408,12 +4424,14 @@ class FlightWatchController extends Controller
                 'pta',
                 'etd',
                 'atd',
+                'update_atd',
                 'abn',
                 'sta',
                 'pta',
                 'eta',
                 'tdn',
                 'ata',
+                'update_ata',
                 'etot',
                 'ptd',
                 'tsat',

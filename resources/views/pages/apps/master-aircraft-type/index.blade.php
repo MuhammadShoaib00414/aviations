@@ -30,7 +30,7 @@
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -60,7 +60,7 @@
                 </div>
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-filter fs-2">
                             <span class="path1"></span>
@@ -197,7 +197,7 @@
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
 
-                        <button class="submitButton" id="actionBtn" onclick="Aircrafttype_save()">Add</button>
+                        <button id="actionBtn" onclick="Aircrafttype_save()" class="submitButton h-30px submitButton-green w-100px text-nowrap px-1">Save Changes</button>
                     </div>
                 </div>
             </div>
@@ -283,7 +283,7 @@
                     $(this).find('input').val('');
                     $('#editAircraftTypeId').val('');
                     $("#modalLable").text("Add Master Aircraft Type");
-                    $("#actionBtn").text("Add");
+                    $("#actionBtn").text("Save");
                     $("#addMasterAircraftTypeModal").modal('show');
                 });
             });
@@ -306,7 +306,7 @@
                         $('#ccmMinInput').val(response.min_ccm);
                         $('#ccmPolicyInput').val(response.policy_ccm);
                         $("#modalLable").text("Edit Master Aircraft Type")
-                        $("#actionBtn").text("Update");
+                        $("#actionBtn").text("Save Changes");
 
                         $('#addMasterAircraftTypeModal').modal('show');
 

@@ -39,11 +39,11 @@
         <div class="col-xl-12">
 
             @include('pages.apps.hr-module.staff-list.profile.employee-header')
-            <div class="card">
+            <div class="card p-1">
 
                 <div class="row">
                     <div class="col-12">
-                        <div class="card-header card-body table-border-style">
+                        <div class="card-header card-body table-border-style p-1">
                             <div class="row">
                                 <div class="col">
                                     <button class="submitButton w-175px" id="attachLicenseBtn">Attach License Approval
@@ -148,7 +148,7 @@
                                             <td class="text-nowrap">{{date('d-M-Y H:i', strtotime($attachLicense->created_at))}}</td>
                                             <td class="text-nowrap">{{date('d-M-Y H:i', strtotime($attachLicense->updated_at))}}</td>
                                             <td>
-                                                <a class="text-danger text-nowrap" target="_blank"
+                                                <a class="text-danger text-nowrap"
                                                    href="{{ url('hr/attach-licenses/history', $attachLicense->id) }}">Show
                                                     History</a>
                                             </td>

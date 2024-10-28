@@ -134,7 +134,8 @@
             </div>
             <input type="hidden" id="assigned_by" value="{{ Auth::user()->id }}">
             <div class="col-sm-8 d-flex mt-4 ps-0">
-                <button class="submitButton w-50px" onclick="library_save()">Add</button>
+                <button onclick="library_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
+                </div>
             </div>
 
         </div>
@@ -213,7 +214,7 @@
                 const assignedBy = $('#assigned_by').val();
 
                 var selectedLocations = $("#locations").val();
-    
+
 
                 var id = $('#library_id').val();
                 var name = $('#name').val();

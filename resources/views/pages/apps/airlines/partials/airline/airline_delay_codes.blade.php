@@ -18,7 +18,7 @@
     </div>
     <div class="col-sm-3 mt-1 ">
         <div class="d-flex justify-content-end">
-            <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+            <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-up fs-2">
                     <span class="path1"></span>
                     <span class="path2"></span>
@@ -41,7 +41,7 @@
             </div>
             <div id="kt_datatable_export_buttons" class="d-none"></div>
             <div  data-kt-docs-table-toolbar="base">
-                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-filter fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
@@ -92,7 +92,7 @@
     <div class="col" style="/* padding-left: 60px; */display: inline-table;">
         <label>Notification Group</label>
         <select type="text" style="width: 70%;border: none;padding: 4px 4px 6px 4px;background: #eeeeff;"></select>
-        <button type="button" class="btn btn-primary btn-sm" style="color: white;padding: 5px 10px 5px 10px !important;border-radius:none;">Apply</button>
+        <button type="button" class="btn btn-primary btn-sm w-95px" style="color: white;padding: 5px 10px 5px 10px !important;border-radius:none;">Apply</button>
     </div>
 </div>
 <div class="delete-data fw-medium fs-5 mt-3 d-flex align-items-center dc-desk">

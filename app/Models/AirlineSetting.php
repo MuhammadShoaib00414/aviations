@@ -15,10 +15,21 @@ class AirlineSetting extends Model
     protected $fillable = [
         'airline_id', 
         'description',
+        'delay_tol',
+        'flight_numbers',
+        'delay_codes',
+        'airport_id',
+        'flight_auto_created_by'
     ];
 
     public function airline()
     {
         return $this->belongsTo(Airline::class, 'airline_id');
+
     }
+    public function cabins()
+{
+    return $this->hasMany(AirlineCabin::class, 'airline_setting_id');
+}
+
 }

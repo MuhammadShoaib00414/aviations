@@ -124,7 +124,7 @@ class StaffWatchController extends Controller
             // Roster Services
             if($rosters->count() > 0) {
                 foreach ($rosters as $roster) {
-                    $roster_services = RosterServiceClient::where('employee_id', $employee->id)->where('roster_id', $roster->id)->get();
+                    $roster_services = RosterServiceClient::where('employee_id', $employee->id)->where('is_active', 1)->where('roster_id', $roster->id)->get();
                     if($roster_services) {
                         foreach ($roster_services as $roster_service) {
                             $roster_service_data = $roster_service;
@@ -133,34 +133,47 @@ class StaffWatchController extends Controller
                             $roster_flight       = $roster_service->flight;
 
                             if($roster_service_data->time_in && $roster_service_data->time_out ){
-                                $carbonDateIn        = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->time_in);
-                                $carbonDateOut       = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->time_out);
+                                $carbonDateIn        =  Carbon::parse($roster_service_data->time_in);
+                                $carbonDateOut       =  Carbon::parse($roster_service_data->time_out);
                             }else {
-                                $carbonDateIn        = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->sla_time_in);
-                                $carbonDateOut       = Carbon::createFromFormat('d-M-y H:i', $roster_service_data->sla_time_out);
+                                $carbonDateIn        =  Carbon::parse($roster_service_data->sla_time_in);
+                                $carbonDateOut       =  Carbon::parse($roster_service_data->sla_time_out);
                             }
 
-                            $flight_start        = $carbonDateIn->format('Y-m-d H:i:s');
+                            $flight_start        = Carbon::parse($carbonDateIn);
                             $flight_start        = Carbon::parse($flight_start);
-                            $flight_end          = $carbonDateOut->format('Y-m-d H:i:s');
+                            $flight_end          = Carbon::parse($carbonDateOut);
                             $flight_end          = Carbon::parse($flight_end);
                             $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time)->format('d H:i');
                             $displayDepartureTime= Carbon::parse($roster_flight->scheduled_departure_time)->format('d H:i');
-                            $service_type        = 'Dep';
+                            $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
+                            $displayStdSta = "STD:<b>{$displayDepartureTime}</b>";
+                            $service_type        = 'DEP';
+
                             if ($roster_service_data->arr_service > 0) {
-                                $service_type    = 'Arr';
+                                $service_type    = 'ARR';
+                                $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
                             }
+
+                            $display = "<span>{$roster_flight->flight_info}<br><span>{$service->abbr}</span></span>";
+                            if ($minutesDifference > 45) {
+                                $display = "<span>{$service->abbr}</span>
+                                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>
+                                            <span>{$roster_flight->flight_info}</span>";
+                            } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
+                                $display = "<span>{$roster_flight->flight_info}<br><span>{$service->abbr}</span></span>
+                                            <span class='text-center'><span>{$service_type}</span></span>";
+                            }
+
+
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
                                 'className' => $service->abbr,
                                 'content' => "<div class='row fw-flight-item'>
-
-                                        <div class='col-12 flightStandard dep' >
-                                            <span>{$service->abbr}</span>
-                                            <span class='text-center'><span>{$service_type}</span></span>
-                                            <span>{$roster_flight->flight_info}</span>
+                                        <div class='col-12 flightStandard dep' style='padding: 0px 5px;'>
+                                            {$display}
                                         </div>
                                     </div>"
                             ];
@@ -179,7 +192,7 @@ class StaffWatchController extends Controller
                     'className'     => "unassigned",
                     'content'       => "<div id='employee-{$employee->id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-one' onclick='openModal({$employee->id})'>
                                     <div class='col-12 flightStandard'>
-                                        <span class='staff_watch_box_center_100'>Unassigned Staff</span>
+                                        <span class='staff_watch_box_center_100'>Unassigned</span>
                                     </div>
                                 </div>"
                 ];
@@ -187,11 +200,11 @@ class StaffWatchController extends Controller
         }
         $rosterDate = Carbon::createFromFormat('d-M-y', $startDate->format('d-M-y'));
         $rosterEndDate=$rosterDate->addDay();
-        $rosterEndDate = $rosterEndDate->format('d-M-y');
+        $rosterEndDate = $rosterEndDate->format('Y-m-d');
 
         $rosterDateStart = Carbon::createFromFormat('d-M-y', $startDate->format('d-M-y'));
         $rosterStartDate= $rosterDateStart->subDay();
-        $rosterStartDate = $rosterStartDate->format('d-M-y');
+        $rosterStartDate = $rosterStartDate->format('Y-m-d');
 
         $departure_flights = DB::table('airline_sla_services')
                 ->select(
@@ -221,11 +234,12 @@ class StaffWatchController extends Controller
                 ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
                 ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
                 ->leftJoin(
-                    DB::raw('
+                    DB::raw(
+                '
                     (SELECT roster_services.flight_id, roster_services.service_id, COUNT(*) as staff_count
                     FROM roster_services
                     JOIN roster_service_employee ON roster_service_employee.roster_service_id = roster_services.id
-                    WHERE roster_service_employee.date BETWEEN "' . $rosterStartDate . '" AND "' . $rosterEndDate . '"
+                    WHERE roster_service_employee.is_active =1 and roster_service_employee.date BETWEEN "' . $rosterStartDate . '" AND "' . $rosterEndDate . '"
                     GROUP BY roster_services.flight_id, roster_services.service_id
                     ) as available_staff'
                     ),
@@ -242,6 +256,7 @@ class StaffWatchController extends Controller
                 $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
                 ->from('roster_services')
                 ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
+                ->where('roster_service_employee.is_active' , 1)
                 ->whereBetween('roster_service_employee.date', [$rosterStartDate, $rosterEndDate])
                 ->whereRaw('COALESCE(airline_sla_services.dep_staff_req, 0) + COALESCE(airline_sla_services.arr_staff_req, 0) <= available_staff.staff_count')
                 ->groupBy('roster_services.flight_id', 'roster_services.service_id');
@@ -279,7 +294,7 @@ class StaffWatchController extends Controller
                 (SELECT roster_services.flight_id, roster_services.service_id, COUNT(*) as staff_count
                 FROM roster_services
                 JOIN roster_service_employee ON roster_service_employee.roster_service_id = roster_services.id
-                WHERE roster_service_employee.date BETWEEN "' . $rosterStartDate . '" AND "' . $rosterEndDate . '"
+                WHERE roster_service_employee.is_active = 1 and roster_service_employee.date BETWEEN "' . $rosterStartDate . '" AND "' . $rosterEndDate . '"
                 GROUP BY roster_services.flight_id, roster_services.service_id
                 ) as available_staff'
                 ),
@@ -296,6 +311,7 @@ class StaffWatchController extends Controller
                     $query->select(DB::raw('roster_services.flight_id, roster_services.service_id'))
                     ->from('roster_services')
                     ->join('roster_service_employee', 'roster_service_employee.roster_service_id', '=', 'roster_services.id')
+                    ->where('roster_service_employee.is_active' , 1)
                     ->whereBetween('roster_service_employee.date', [$rosterStartDate, $rosterEndDate])
                     ->whereRaw('COALESCE(airline_sla_services.dep_staff_req, 0) + COALESCE(airline_sla_services.arr_staff_req, 0) <= available_staff.staff_count')
                     ->groupBy('roster_services.flight_id', 'roster_services.service_id');
@@ -324,20 +340,21 @@ class StaffWatchController extends Controller
                     $service_type       = 'ARR';
                     $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
                 }
-               
-               
-               
-                $display='';
+
+
+
+                $display="<span >{$sla_flight->flight_info}<br><span>{$sla_flight->abbr}</span></span>";
                 if($minutesDifference > 45){
                     $display="<span>{$sla_flight->abbr}</span>
-                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>";   
+                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>
+                            <span>{$sla_flight->flight_info}</span>";
                 }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
-                    $display = "<span>{$sla_flight->abbr}</span>
+                    $display = "<span >{$sla_flight->flight_info}<br><span>{$sla_flight->abbr}</span></span>
                             <span class='text-center'><span>{$service_type}</span></span>";
                 }
 
 
-               
+
                 for($i = 1; $i <= $loop_count; $i++) {
                     $jsonData[] = [
                         'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
@@ -348,7 +365,6 @@ class StaffWatchController extends Controller
                         'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip'>
                                                 <div class='col-sm-12 flightStandard dep' style='padding: 0px 5px;'>
                                                     {$display}
-                                                    <span >{$sla_flight->flight_info}</span>
                                                 </div>
                                             </div>"
                     ];
@@ -370,11 +386,14 @@ class StaffWatchController extends Controller
         $validated = $request->validate([
             'flight_id'  => 'exists:flights,id',
             'airport_id' => 'required|exists:airports,id',
+            'date'       => 'required',
         ]);
 
         $flight_id    = $validated['flight_id'];
         $airport_id   = $validated['airport_id'];
         $airport_name = $request->airport_name;
+        $date         = $request->date;
+        $date         = Carbon::parse($date)->format('Y-m-d');
 
         $firstQuery = DB::table('flights')
                         ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -398,10 +417,17 @@ class StaffWatchController extends Controller
 
         $flights = $firstQuery->unionAll($secondQuery)->get();
 
+
+        $roster = Roster::where('rosters.airport_id', $airport_id)
+                            ->where('rosters.from', $date)
+                            ->where('rosters.to', $date)
+                            ->select('rosters.id')
+                            ->first();
+
         $employees = Employee::with('user')
                             ->whereHas('user', function ($query) use ($airport_id) {$query->where('airport_id', $airport_id);})
                             ->get();
-        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id'));
+        return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster'));
 
     }
 
@@ -499,7 +525,7 @@ class StaffWatchController extends Controller
         if ($arrival_service ==1) {
             $time= $scheduled_arrival_time;
         }
-        
+
 
         if($dep_report_type == 'Before Departure'){
             $scheduled_departure_time = Carbon::parse($time)->subMinutes($dep_report_time);

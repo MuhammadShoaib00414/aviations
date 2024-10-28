@@ -126,93 +126,46 @@
                         <div class="col-lg-3 col-sm-6">
                             <div class="d-flex g-2" role="group" aria-label="Basic example">
                                 <button type="button"
-                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-100px"
-                                    id="generateReportButton">Generate<div
-                                        class="icon-box bg-white rounded-circle p-1  d-flex justify-content-center align-items-center ms-2">
-                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-15px h-15px" viewBox="0 0 512.000000 512.000000"
-                                        preserveAspectRatio="xMidYMid meet">
+                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px"
+                                    id="generateReportButton">Generate
+                                    <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
 
-                                       <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                                       fill="#000000" stroke="none">
-                                       <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
-                                       40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
-                                       -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
-                                       20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
-                                       45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
-                                       -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                       293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z"/>
-                                       <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
-                                       49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
-                                       -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
-                                       96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
-                                       -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
-                                       24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
-                                       -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
-                                       115 -145 321 -181 364 -47 55 -115 77 -176 55z"/>
-                                       <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
-                                       -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
-                                       -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
-                                       -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
-                                       202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
-                                       105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
-                                       154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
-                                       -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
-                                       -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
-                                       23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"/>
-                                       </g>
-                                       </svg>
-
-                                    </div></button>
+                                        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
+                                        <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
+                                        40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
+                                        -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
+                                        20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
+                                        45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
+                                        -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
+                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z"></path>
+                                        <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
+                                        49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
+                                        -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
+                                        96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
+                                        -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
+                                        24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
+                                        -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
+                                        115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
+                                        <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
+                                        -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
+                                        -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
+                                        -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
+                                        202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
+                                        105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
+                                        154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
+                                        -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
+                                        -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
+                                        23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
+                                        </g>
+                                        </svg>
+                                   </button>
                                 <button type="button"
                                     class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-100px">Save
-                                    <div
-                                        class="icon-box bg-white rounded-circle p-1  d-flex justify-content-center align-items-center ms-2">
-                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-15px h-15px"
-                                            viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet">
-
-                                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                                                fill="#000000" stroke="none">
-                                                <path d="M521 4944 c-169 -45 -301 -180 -346 -351 -23 -86 -23 -3980 0 -4066
-                                   45 -173 178 -307 350 -352 52 -13 293 -15 2035 -15 2155 0 2025 -3 2142 56 71
-                                   36 159 123 197 193 65 122 61 10 61 1818 0 1387 -2 1649 -14 1676 -18 41
-                                   -1012 1033 -1049 1047 -19 7 -552 10 -1675 9 -1405 0 -1655 -2 -1701 -15z
-                                   m1081 -826 c3 -520 3 -523 26 -568 35 -72 75 -114 144 -151 l63 -34 725 0 725
-                                   0 51 27 c76 40 107 70 145 140 l34 63 3 523 3 522 127 0 127 0 433 -433 432
-                                   -432 -2 -1597 c-3 -1595 -3 -1597 -24 -1624 -49 -66 -58 -69 -265 -72 l-189
-                                   -3 0 588 c0 490 -3 598 -15 646 -45 173 -178 307 -350 352 -88 22 -2381 23
-                                   -2468 0 -173 -45 -307 -178 -352 -350 -13 -50 -15 -152 -15 -648 l0 -588 -189
-                                   3 c-207 3 -216 6 -265 72 l-21 27 -3 1952 c-1 1074 0 1966 3 1984 7 40 49 91
-                                   90 109 23 10 136 13 527 14 l497 0 3 -522z m1598 42 l0 -480 -640 0 -640 0 0
-                                   480 0 480 640 0 640 0 0 -480z m566 -2426 c15 -11 37 -33 48 -48 21 -27 21
-                                   -39 24 -617 l2 -589 -1280 0 -1280 0 0 574 c0 383 4 584 11 603 14 37 47 73
-                                   84 89 25 11 240 13 1197 11 1161 -2 1167 -2 1194 -23z" />
-                                            </g>
-                                        </svg>
-                                    </div>
+                                    <i class="fa-save fa-solid"></i>
                                 </button>
                                 <button type="button"
                                     class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-100px">Reset
-                                    <div
-                                        class="icon-box bg-white rounded-circle p-1 d-flex justify-content-center align-items-center">
-                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-15px h-15px"
-                                            viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet">
-
-                                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                                                fill="#000000" stroke="none">
-                                                <path d="M3795 4479 c-128 -30 -196 -167 -150 -299 8 -23 15 -44 15 -47 0 -2
-                                   -26 14 -57 35 -207 139 -488 245 -763 288 -139 22 -419 22 -557 1 -419 -66
-                                   -777 -245 -1072 -537 -560 -553 -725 -1392 -415 -2117 266 -622 841 -1059
-                                   1513 -1148 126 -17 353 -19 471 -5 771 96 1400 625 1621 1363 60 203 97 527
-                                   69 611 -16 48 -63 102 -111 127 -70 35 -180 20 -237 -34 -50 -46 -65 -94 -73
-                                   -233 -14 -222 -59 -396 -155 -589 -205 -413 -580 -699 -1054 -801 -121 -27
-                                   -439 -27 -560 0 -474 102 -849 387 -1054 801 -108 218 -156 422 -156 665 0
-                                   709 476 1299 1179 1461 129 30 405 37 542 14 183 -30 344 -86 496 -171 l66
-                                   -37 -29 -12 c-75 -31 -131 -128 -122 -209 8 -65 50 -130 106 -163 l47 -28 350
-                                   -3 c417 -4 436 -2 505 68 39 38 50 58 61 104 l13 58 -122 367 c-105 317 -127
-                                   372 -156 404 -53 58 -135 83 -211 66z"></path>
-                                            </g>
-                                        </svg>
-                                    </div>
+                                    <i class="fa-refresh  fa-solid"></i>
                                 </button>
                             </div>
                         </div>
@@ -369,96 +322,25 @@
                                     </div> --}}
                                 </button>
                                 <button type="button"
-                                    class="submitButton h-30px submitButton w-100px d-flex justify-content-between align-items-center px-1">Add
+                                    class="submitButton h-30px submitButton w-100px d-flex justify-content-between align-items-center">Add
                                     Flight
-                                    <div
-                                        class="icon-box bg-white rounded-circle p-1  d-flex justify-content-center align-items-center ms-1">
-                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-15px h-15px"
-                                            viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet">
-
-                                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                                                fill="#000000" stroke="none">
-                                                <path d="M2330 5110 c-494 -48 -950 -230 -1350 -538 -195 -150 -448 -432 -594
-                                   -662 -63 -99 -186 -351 -230 -471 -49 -134 -102 -340 -128 -499 -31 -195 -31
-                                   -565 0 -760 45 -276 116 -498 237 -745 132 -269 269 -460 489 -681 221 -220
-                                   412 -357 681 -489 247 -121 469 -192 745 -237 195 -31 565 -31 760 0 276 45
-                                   498 116 745 237 269 132 460 269 681 489 220 221 357 412 489 681 88 179 132
-                                   296 180 476 63 240 78 371 78 649 0 278 -15 409 -78 649 -48 180 -92 297 -180
-                                   476 -132 269 -269 460 -489 681 -221 220 -412 357 -681 489 -246 121 -474 193
-                                   -740 235 -147 23 -475 34 -615 20z m468 -401 c488 -53 934 -270 1288 -623 415
-                                   -415 634 -943 634 -1526 0 -583 -219 -1111 -634 -1526 -415 -415 -943 -634
-                                   -1526 -634 -583 0 -1111 219 -1526 634 -415 415 -634 943 -634 1526 0 583 219
-                                   1111 634 1526 349 349 800 569 1276 623 110 12 376 13 488 0z" />
-                                                <path d="M2515 3761 c-67 -17 -127 -74 -144 -138 -7 -24 -11 -190 -11 -440 l0
-                                   -403 -390 0 c-251 0 -408 -4 -442 -11 -65 -14 -129 -73 -148 -136 -27 -89 18
-                                   -191 102 -232 43 -20 56 -21 461 -21 l416 0 3 -422 c3 -407 4 -425 24 -463 11
-                                   -22 40 -53 63 -70 37 -26 51 -30 111 -30 60 0 74 4 111 30 23 17 52 48 63 70
-                                   20 38 21 56 24 463 l3 422 416 0 c405 0 418 1 461 21 84 41 129 143 102 232
-                                   -19 63 -83 122 -148 136 -34 7 -191 11 -442 11 l-390 0 0 403 c0 250 -4 416
-                                   -11 440 -11 43 -59 101 -98 121 -35 18 -99 26 -136 17z" />
-                                            </g>
-                                        </svg>
-                                    </div>
+                                    <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
                                 </button>
                                 <button type="button"
-                                    class="submitButton h-30px w-80px d-flex justify-content-between align-items-center px-1">Add
+                                    class="submitButton h-30px w-85px d-flex justify-content-between align-items-center">Add
                                     all
-                                    <div
-                                        class="icon-box bg-white rounded-circle p-1  d-flex justify-content-center align-items-center ms-1">
-                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-15px h-15px"
-                                            viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet">
-
-                                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                                                fill="#000000" stroke="none">
-                                                <path d="M2330 5110 c-494 -48 -950 -230 -1350 -538 -195 -150 -448 -432 -594
-                                   -662 -63 -99 -186 -351 -230 -471 -49 -134 -102 -340 -128 -499 -31 -195 -31
-                                   -565 0 -760 45 -276 116 -498 237 -745 132 -269 269 -460 489 -681 221 -220
-                                   412 -357 681 -489 247 -121 469 -192 745 -237 195 -31 565 -31 760 0 276 45
-                                   498 116 745 237 269 132 460 269 681 489 220 221 357 412 489 681 88 179 132
-                                   296 180 476 63 240 78 371 78 649 0 278 -15 409 -78 649 -48 180 -92 297 -180
-                                   476 -132 269 -269 460 -489 681 -221 220 -412 357 -681 489 -246 121 -474 193
-                                   -740 235 -147 23 -475 34 -615 20z m468 -401 c488 -53 934 -270 1288 -623 415
-                                   -415 634 -943 634 -1526 0 -583 -219 -1111 -634 -1526 -415 -415 -943 -634
-                                   -1526 -634 -583 0 -1111 219 -1526 634 -415 415 -634 943 -634 1526 0 583 219
-                                   1111 634 1526 349 349 800 569 1276 623 110 12 376 13 488 0z" />
-                                                <path d="M2515 3761 c-67 -17 -127 -74 -144 -138 -7 -24 -11 -190 -11 -440 l0
-                                   -403 -390 0 c-251 0 -408 -4 -442 -11 -65 -14 -129 -73 -148 -136 -27 -89 18
-                                   -191 102 -232 43 -20 56 -21 461 -21 l416 0 3 -422 c3 -407 4 -425 24 -463 11
-                                   -22 40 -53 63 -70 37 -26 51 -30 111 -30 60 0 74 4 111 30 23 17 52 48 63 70
-                                   20 38 21 56 24 463 l3 422 416 0 c405 0 418 1 461 21 84 41 129 143 102 232
-                                   -19 63 -83 122 -148 136 -34 7 -191 11 -442 11 l-390 0 0 403 c0 250 -4 416
-                                   -11 440 -11 43 -59 101 -98 121 -35 18 -99 26 -136 17z" />
-                                            </g>
-                                        </svg>
-                                    </div>
+                                    <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
                                 </button>
                                 <button id="saveReportButton"
                                     class="submitButton h-30px submitButton-green w-125px d-flex justify-content-between align-items-center text-nowrap">Save
                                     Changes
-                                    <div
-                                        class="icon-box bg-white rounded-circle p-1  d-flex justify-content-center align-items-center ms-1">
-                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-15px h-15px"
-                                            viewBox="0 0 512.000000 512.000000" preserveAspectRatio="xMidYMid meet">
-
-                                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                                                fill="#000000" stroke="none">
-                                                <path d="M521 4944 c-169 -45 -301 -180 -346 -351 -23 -86 -23 -3980 0 -4066
-                               45 -173 178 -307 350 -352 52 -13 293 -15 2035 -15 2155 0 2025 -3 2142 56 71
-                               36 159 123 197 193 65 122 61 10 61 1818 0 1387 -2 1649 -14 1676 -18 41
-                               -1012 1033 -1049 1047 -19 7 -552 10 -1675 9 -1405 0 -1655 -2 -1701 -15z
-                               m1081 -826 c3 -520 3 -523 26 -568 35 -72 75 -114 144 -151 l63 -34 725 0 725
-                               0 51 27 c76 40 107 70 145 140 l34 63 3 523 3 522 127 0 127 0 433 -433 432
-                               -432 -2 -1597 c-3 -1595 -3 -1597 -24 -1624 -49 -66 -58 -69 -265 -72 l-189
-                               -3 0 588 c0 490 -3 598 -15 646 -45 173 -178 307 -350 352 -88 22 -2381 23
-                               -2468 0 -173 -45 -307 -178 -352 -350 -13 -50 -15 -152 -15 -648 l0 -588 -189
-                               3 c-207 3 -216 6 -265 72 l-21 27 -3 1952 c-1 1074 0 1966 3 1984 7 40 49 91
-                               90 109 23 10 136 13 527 14 l497 0 3 -522z m1598 42 l0 -480 -640 0 -640 0 0
-                               480 0 480 640 0 640 0 0 -480z m566 -2426 c15 -11 37 -33 48 -48 21 -27 21
-                               -39 24 -617 l2 -589 -1280 0 -1280 0 0 574 c0 383 4 584 11 603 14 37 47 73
-                               84 89 25 11 240 13 1197 11 1161 -2 1167 -2 1194 -23z" />
-                                            </g>
-                                        </svg>
-                                    </div>
+                                    <i class="fa-save fa-solid"></i>
                                 </button>
                                 {{-- <button type="button" class="submitButton h-30px w-100px" id="saveReportButton">Save Changes</button> --}}
 
@@ -516,14 +398,14 @@
                             <span class="underline"></span>
                         </a>
                     </li>
-                    <li class="nav-item-inner ms-2" role="presentation">
-                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                            role="tab" aria-selected="false" href="#Create" data-bs-toggle="tab"
-                            tabindex="-1">
-                            Create
-                            <span class="underline"></span>
-                        </a>
-                    </li>
+{{--                    <li class="nav-item-inner ms-2" role="presentation">--}}
+{{--                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"--}}
+{{--                            role="tab" aria-selected="false" href="#Create" data-bs-toggle="tab"--}}
+{{--                            tabindex="-1">--}}
+{{--                            Create--}}
+{{--                            <span class="underline"></span>--}}
+{{--                        </a>--}}
+{{--                    </li>--}}
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
                             role="tab" aria-selected="false" href="#MultipleInput" data-bs-toggle="tab"
@@ -605,9 +487,9 @@
                             </table>
                         </div>
                     </div>
-                    <div class="tab-pane fade" id="Create" role="tabpanel" aria-labelledby="flightsTab-tab">
-                        @include('pages.apps.hr-module.staff-roaster.create')
-                    </div>
+{{--                    <div class="tab-pane fade" id="Create" role="tabpanel" aria-labelledby="flightsTab-tab">--}}
+{{--                        @include('pages.apps.hr-module.staff-roaster.create')--}}
+{{--                    </div>--}}
                     <div class="tab-pane fade  " id="MultipleInput" role="tabpanel"
                         aria-labelledby="flightsTab-tab">
                         <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
@@ -630,66 +512,83 @@
                             </div>
 
                             <div class="tab-pane fade" id="Query">
-                                <div class="row px-3 mt-4">
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Staff</label>
-                                        <div class="input-group">
-                                            <select autocomplete="off" class="input rounded h-25px">
-                                                <option>SELECT</option>
-                                            </select>
+                                <div class="card my-2">
+                                    <div class="card-body py-3 px-5">
+                                        <div class="row justify-content-center">
+                                            <h4 class="text-muted">Filter Criteria</h4>
+                                            <hr class="m-0">
                                         </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Condition</label>
-                                        <div class="input-group d-flex">
-                                            <select autocomplete="off" class="input rounded h-25px">
-                                                <option>SELECT</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">SLA</label>
-                                        <div class="input-group">
-                                            <select autocomplete="off" class="input rounded h-25px">
-                                                <option>SELECT</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row px-3 mt-4">
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Airline</label>
-                                        <div class="input-group">
-                                            <select autocomplete="off" class="input rounded h-25px">
-                                                <option>SELECT</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Shift</label>
-                                        <div class="input-group">
-                                            <select autocomplete="off" class="input rounded h-25px">
-                                                <option>SELECT</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Start</label>
-                                        <div class="input-group">
-                                            <input required="" name="text" autocomplete="off"
-                                                class="input rounded h-25px datetimepicker-input" value="">
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">End</label>
-                                        <div class="input-group">
-                                            <input required="" name="text" autocomplete="off"
-                                                class="input rounded h-25px datetimepicker-input" value="">
-                                        </div>
-                                    </div>
+                                        <div class="row px-3 mt-4">
+                                            <div class="col-lg-2 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">Staff</label>
+                                                <div class="input-group">
+                                                    <select autocomplete="off" class="input rounded h-25px">
+                                                        <option>SELECT</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">Condition</label>
+                                                <div class="input-group d-flex">
+                                                    <select autocomplete="off" class="input rounded h-25px">
+                                                        <option>SELECT</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-1 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">SLA</label>
+                                                <div class="input-group">
+                                                    <select autocomplete="off" class="input rounded h-25px">
+                                                        <option>SELECT</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">Airline</label>
+                                                <div class="input-group">
+                                                    <select autocomplete="off" class="input rounded h-25px">
+                                                        <option>SELECT</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-1 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">Shift</label>
+                                                <div class="input-group">
+                                                    <select autocomplete="off" class="input rounded h-25px">
+                                                        <option>SELECT</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">Start</label>
+                                                <div class="input-group">
+                                                    <input required="" name="text" autocomplete="off"
+                                                        class="input rounded h-25px datetimepicker-input" value="">
+                                                </div>
+                                            </div>
+                                            <div class="col-lg-2 col-sm-6">
+                                                <label class="mb-0 pe-1 w-75px">End</label>
+                                                <div class="input-group">
+                                                    <input required="" name="text" autocomplete="off"
+                                                        class="input rounded h-25px datetimepicker-input" value="">
+                                                </div>
+                                            </div>
 
+                                        </div>
+                                    </div>
+                                    <div class="card-footer p-3">
+                                        <div class="col-sm-12 mt-1 ">
+                                            <div class="d-flex justify-content-end pe-6">
+                                                <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6" fdprocessedid="458r2i">
+                                                    Reset
+                                                    <i class="fa-refresh fa-solid"></i> </button>
+                                                <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px" fdprocessedid="2st0k">
+                                                    Search <i class="fa-search fa-solid"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
-                                <button type="button" class="submitButton mt-2">Search</button>
                                 <div class="row mt-2">
                                     <div class="col searchCol ">
                                         <div class="d-flex align-items-center position-relative">
@@ -703,16 +602,16 @@
                                                 fdprocessedid="ol4mhp">
                                         </div>
                                     </div>
-                                    <div class="col-sm-5 mt-1 ">
+                                    <div class="col-sm-5 mt-1 pe-lg-14">
                                         <div class="d-flex justify-content-end exportBtns">
-                                            <button type="button" class="btn btn-primary btn-sm  me-3"
+                                            <button type="button" class="btn btn-primary btn-sm me-6 w-95px"
                                                 data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                                 fdprocessedid="bectcv">
                                                 <i class="ki-duotone ki-exit-up fs-2">
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
                                                 </i>
-                                                Export Report
+                                                Export
                                             </button>
                                             <div id="kt_datatable_export_menu"
                                                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
@@ -737,7 +636,7 @@
                                             </div>
                                             <div id="kt_datatable_export_buttons" class="d-none"></div>
                                             <div data-kt-docs-table-toolbar="base">
-                                                <button type="button" class="btn btn-primary btn-sm"
+                                                <button type="button" class="btn btn-primary btn-sm w-95px"
                                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
                                                     fdprocessedid="84tfr">
                                                     <i class="ki-duotone ki-filter fs-2">
@@ -822,7 +721,7 @@
                                                     <td>{{ $employee->actual_time_out }} </td>
                                                     <td>
                                                         <div class="btn-group btn-group-sm" role="group">
-                                                            <button class="editBtn rounded-start">Edit</button>
+                                                            <button class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#EditQuery">Edit</button>
                                                             <button class="deleteBtn rounded-end">Delete</button>
                                                         </div>
                                                     </td>
@@ -859,7 +758,7 @@
                                                     </td>
                                                     <td>
                                                         <div class="btn-group btn-group-sm" role="group">
-                                                            <button class="editBtn rounded-start"
+                                                            <button class="editBtn rounded-start editCondition"
                                                                 data-id="{{ $condition->id }}"
                                                                 data-name="{{ $condition->name }}"
                                                                 data-bs-toggle="modal"
@@ -912,8 +811,7 @@
                                                 </div>
 
                                                 <div class="modal-footer pt-0">
-                                                    <button type="button" class="submitButton submitButton-green w-100px"
-                                                        id="submitCondition">Save Changes</button>
+                                                    <button type="button" id="submitCondition" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                                                 </div>
                                             </form>
                                             <div id="response-message" class="alert d-none"></div>
@@ -925,6 +823,78 @@
                         </div>
                     </div>
 
+                </div>
+            </div>
+            <div class="modal fade" id="EditQuery" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content bg-light">
+                            <div class="modal-header darkbluebg text-white px-2 py-0">
+                                <h5 class="modal-title fs-6 text-white fw-bold">
+                                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                    Add New Airline
+                                </h5>
+                                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                </button>
+                            </div>
+                            <div class="modal-body py-2">
+                                <div class="row">
+                                    <div class="col-sm-12 d-flex mt-5">
+                                        <label class="w-175px">Staff</label>
+                                        <div class="input-group">
+                                            <input required="" type="text" autocomplete="off" class="input rounded"
+                                                value="">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 d-flex mt-5">
+                                        <label class="w-175px">Condition</label>
+                                        <div class="input-group">
+                                            <input required="" type="text" autocomplete="off" class="input rounded"
+                                                value="">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 d-flex mt-5">
+                                        <label class="w-175px">SLA</label>
+                                        <div class="input-group">
+                                            <input required="" type="text" autocomplete="off" class="input rounded"
+                                                value="">
+                                        </div>
+                                    </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">Airline</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">Shift</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">Start</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">End</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer pt-0">
+                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                            </div>
+                    </div>
                 </div>
             </div>
             {{-- @dd($selectedRoster); --}}
@@ -1023,8 +993,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit" class="submitButton w-100px" fdprocessedid="a6vxlh">Save
-                        Changes</button>
+                    <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1 w-115px">Save Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -1353,7 +1322,7 @@
 
 
                 // Handle edit button click
-                $('.editBtn').on('click', function() {
+                $('.editCondition').on('click', function() {
                     var conditionId = $(this).data('id');
                     var conditionName = $(this).data('name');
 

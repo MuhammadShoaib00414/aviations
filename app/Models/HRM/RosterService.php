@@ -67,4 +67,9 @@ class RosterService extends Model
     {
         return $this->belongsTo(AirlineSlaService::class, 'service_id', 'id');
     }
+
+    public function rosterEmployees()
+    {
+        return $this->hasOne(RosterServiceClient::class, 'roster_service_id', 'id');
+    }
 }

@@ -2,11 +2,15 @@
     @section('title')
         Airlines Details
     @endsection
-
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
     @push('styles')
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.css">
+
         <style>
             .steps [aria-current] {
                 display: flex;
@@ -49,9 +53,76 @@
                                 : null;
                         @endphp
 
-                        @if ($imagePath)
+                        <!-- @if ($imagePath)
                             <img class="logo-img w-125px" src="{{ $imagePath }}" alt="">
-                        @endif
+                        @endif -->
+                        <div class="my-3 d-flex justify-content-center align-items-center">
+                            <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
+                                @if ($imagePath)
+                                <img id="secondImagePreview" class="logo-img w-125px uploadBtn"
+                                    onclick="document.getElementById('secondFileInput').click();"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                    data-bs-custom-class="custom-tooltip"
+                                    data-bs-title="Click here to upload image"
+                                    src="{{ $imagePath }}" alt="Uploaded Image">
+                                @else
+                                <img id="secondImagePreview" class="logo-img w-125px uploadBtn"
+                                    onclick="document.getElementById('secondFileInput').click();"
+                                    data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                    data-bs-custom-class="custom-tooltip"
+                                    data-bs-title="Click here to upload image"
+                                    src="/path/to/default-image.png" alt="Default Image">
+                                @endif
+
+                                <input type="file" name="profile" id="secondFileInput" style="display: none;" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="imageEditorModalLabel" aria-hidden="true">
+                        <div class="modal-dialog modal-lg">
+                            <div class="modal-content">
+                                <div class="modal-header darkbluebg text-white py-0 px-2">
+                                    <h5 class="modal-title fs-6 text-white fw-light" id="imageEditorModalLabel">
+                                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                        Edit Image
+                                    </h5>
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                    </button>
+                                </div>
+                                <div class="modal-body" style="display: flex; justify-content: space-between; align-items: center;">
+                                    <div id="editor-container" style="flex: 2;">
+                                        <img id="image-to-edit" src="" alt="Image to Edit" style="max-width: 100%;">
+                                    </div>
+                                    <div id="editor-preview" style="flex: 1; text-align: center; margin-left: 20px;">
+                                        <img id="cropped-preview" src="" alt="Cropped Image Preview" style="max-width: 100%; border: 1px solid #ccc;">
+                                    </div>
+                                </div>
+                                <div class="modal-footer py-3">
+                                    <div class="button-container">
+                                        <div class="row">
+                                            <div class="col-9">
+                                                <button class="submitButton w-95px" type="button" id="zoom-in">Zoom In</button>
+                                                <button class="submitButton w-95px" type="button" id="move-up">Move Up</button>
+                                                <button class="submitButton w-95px" type="button" id="move-right">Move Right</button>
+                                                <button class="submitButton w-95px" type="button" id="rotate-right">Rotate Right</button>
+                                                <button class="submitButton w-95px text-nowrap" type="button" id="scale-x">Flip Horizontal</button>
+                                                <button class="submitButton w-95px" type="button" id="zoom-out">Zoom Out</button>
+                                                <button class="submitButton w-95px" type="button" id="move-down">Move Down</button>
+                                                <button class="submitButton w-95px" type="button" id="move-left">Move Left</button>
+                                                <button class="submitButton w-95px" type="button" id="rotate-left">Rotate Left</button>
+                                                <button class="submitButton w-95px" type="button" id="scale-y">Flip Vertical</button>
+                                            </div>
+                                            <div class="col-3 d-flex">
+                                                <button class="submitButton submitButton-red ms-0" type="button" id="reset">Reset</button>
+                                                <button class="submitButton submitButton-green w-90px me-0" type="button" id="save-button">Save Image</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
 
 
@@ -74,24 +145,24 @@
                         </div>
                         <div class="row">
                             <div class="col">
-                                <input type="text"
+                                {{-- <input type="text"
                                     class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="icao"
-                                    id="icao_data" maxlength="3" value="{{ $airline_code->icao }}">
+                                    id="icao_data" maxlength="3" value="{{ $airline_code->icao }}"> --}}
                             </div>
                             <div class="col">
-                                <input type="text"
+                                {{-- <input type="text"
                                     class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="iata"
-                                    id="iata_data" maxlength="4" value="{{ $airline_code->iata }}">
+                                    id="iata_data" maxlength="4" value="{{ $airline_code->iata }}"> --}}
                             </div>
                             <div class="col">
-                                <input type="text"
-                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name=""
-                                    value="123">
+                                {{-- <input type="text"
+                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="iata_form" id="iata_form"
+                                    value="{{ $airline_code->iata_form }}"> --}}
                             </div>
                             <div class="col">
-                                <input type="text"
+                                {{-- <input type="text"
                                     class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="callsign"
-                                    id="callsign_data" value="{{ $airline_code->callsign }}">
+                                    id="callsign_data" value="{{ $airline_code->callsign }}"> --}}
                             </div>
                         </div>
                     </div>
@@ -481,6 +552,8 @@
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+        <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script>
+
         {{-- <script type="text/javascript" src="https://cdn.datatables.net/fixedheader/3.3.2/js/dataTables.fixedHeader.min.js"></script> --}}
 
         <script>
@@ -505,6 +578,173 @@
 
                 activateTabBasedOnURL();
             });
+
+
+            document.addEventListener('DOMContentLoaded', function() {
+            const fileInput = document.getElementById('secondFileInput');
+            const imagePreview = document.getElementById('secondImagePreview');
+            const imageToEdit = document.getElementById('image-to-edit');
+            const saveButton = document.getElementById('save-button');
+            const croppedPreview = document.getElementById('cropped-preview');
+            let cropper;
+            let imageSaved = false;
+
+            function openModalWithCropper(imageSrc) {
+                imageToEdit.src = imageSrc;
+                $('#imageEditorModal').modal('show');
+                $('#imageEditorModal').on('shown.bs.modal', function() {
+                    if (cropper) {
+                        cropper.destroy();
+                    }
+                    cropper = new Cropper(imageToEdit, {
+                        aspectRatio: NaN,
+                        viewMode: 1,
+                        autoCropArea: 1,
+                        scalable: true,
+                        zoomable: true,
+                        movable: true,
+                        rotatable: true,
+                        responsive: true,
+                        crop: function() {
+                            updatePreview();
+                        }
+                    });
+
+                    attachButtonListeners();
+                });
+            }
+
+            function updatePreview() {
+                if (cropper) {
+                    const canvas = cropper.getCroppedCanvas({
+                        width: 150,
+                        height: 150
+                    });
+                    const dataURL = canvas.toDataURL('image/png');
+                    croppedPreview.src = dataURL;
+                }
+            }
+
+            fileInput.addEventListener('change', function(event) {
+                const file = event.target.files[0];
+                if (file) {
+                    imageSaved = false;
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        openModalWithCropper(e.target.result);
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            saveButton.addEventListener('click', function() {
+                if (cropper) {
+                    const canvas = cropper.getCroppedCanvas({
+                        width: 800,
+                        height: 800
+                    });
+                    canvas.toBlob(function(blob) {
+                        const formData = new FormData();
+                        formData.append('logo', blob, 'logo.png'); // Send the cropped image
+                        formData.append('airline_id', '{{ $id }}'); // Add the airline ID
+                        console.log('FormData: ', formData);
+
+                        fetch('{{ route("admin.airline-settings.store") }}', {
+                                method: 'POST',
+                                body: formData,
+                                headers: {
+                                    'X-CSRF-TOKEN': '{{ csrf_token() }}' // Include CSRF token
+                                }
+                            })
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.success) {
+                                    imagePreview.src = data.imagePath; // Update the image preview
+                                    imageSaved = true;
+                                    $('#imageEditorModal').modal('hide');
+                                    $.get('/get-flash-message', function(flasherHtml) {
+                                        $('#flash-message-container').html(flasherHtml); // Replace the flash message container content
+                                    });
+                                } else {
+                                    alert(data.error); // Show error if any
+                                }
+                            })
+                            .catch(error => {
+                                console.error('Error:', error);
+                            });
+
+                        cropper.destroy();
+                        cropper = null;
+                    });
+                }
+            });
+
+
+            function attachButtonListeners() {
+                // Event listeners for button functionalities
+                document.getElementById('rotate-left').addEventListener('click', function() {
+                    if (cropper) cropper.rotate(-90); // Rotate 90 degrees left
+                });
+
+                document.getElementById('rotate-right').addEventListener('click', function() {
+                    if (cropper) cropper.rotate(90); // Rotate 90 degrees right
+                });
+
+                document.getElementById('zoom-in').addEventListener('click', function() {
+                    if (cropper) cropper.zoom(0.1); // Zoom in
+                });
+
+                document.getElementById('zoom-out').addEventListener('click', function() {
+                    if (cropper) cropper.zoom(-0.1); // Zoom out
+                });
+
+                document.getElementById('move-left').addEventListener('click', function() {
+                    if (cropper) cropper.move(-10, 0); // Move left
+                });
+
+                document.getElementById('move-right').addEventListener('click', function() {
+                    if (cropper) cropper.move(10, 0); // Move right
+                });
+
+                document.getElementById('move-up').addEventListener('click', function() {
+                    if (cropper) cropper.move(0, -10); // Move up
+                });
+
+                document.getElementById('move-down').addEventListener('click', function() {
+                    if (cropper) cropper.move(0, 10); // Move down
+                });
+
+                document.getElementById('scale-x').addEventListener('click', function() {
+                    if (cropper) {
+                        const scaleX = cropper.getData().scaleX * -1;
+                        cropper.scaleX(scaleX); // Flip horizontally
+                    }
+                });
+
+                document.getElementById('scale-y').addEventListener('click', function() {
+                    if (cropper) {
+                        const scaleY = cropper.getData().scaleY * -1;
+                        cropper.scaleY(scaleY); // Flip vertically
+                    }
+                });
+
+                document.getElementById('reset').addEventListener('click', function() {
+                    if (cropper) cropper.reset(); // Reset to original state
+                });
+            }
+
+            $('#imageEditorModal').on('hidden.bs.modal', function() {
+                if (cropper) {
+                    cropper.destroy();
+                    cropper = null;
+                }
+
+                if (!imageSaved) {
+                    fileInput.value = '';
+                    imagePreview.src = '/path/to/default-image.png'; // Reset to default image if no save.
+                }
+            });
+        });
         </script>
     @endpush
 </x-default-layout>

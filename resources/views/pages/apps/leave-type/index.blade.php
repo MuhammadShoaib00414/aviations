@@ -26,7 +26,7 @@
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                            <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
+                            <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
@@ -52,7 +52,7 @@
                         </div>
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                                 data-kt-menu-placement="bottom-end">
                                 <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
@@ -175,19 +175,18 @@
                                                     <div class="col-sm-12 d-flex mt-4">
                                                         <label class="w-175px">Name</label>
                                                         <div class="input-group w-75">
-                                                            <input type="text" name="title" class="form-control" value="{{ $leavetype->title }}" placeholder="Enter Leave Type Name" required>
+                                                            <input type="text" name="title" class="input rounded" value="{{ $leavetype->title }}" placeholder="Enter Leave Type Name" required>
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-12 d-flex mt-4">
                                                         <label class="w-175px">Days Per Year</label>
                                                         <div class="input-group w-75">
-                                                            <input type="number" name="days" class="form-control" value="{{ $leavetype->days }}" placeholder="Enter Days / Year" min="0" required>
+                                                            <input type="number" name="days" class="input rounded" value="{{ $leavetype->days }}" placeholder="Enter Days / Year" min="0" required>
                                                         </div>
                                                     </div>
                                                 </div>
-                                                <div class="modal-footer">
-                                                    <button type="button" class="btn btn-secondary btn-sm" data-bs-dismiss="modal">Cancel</button>
-                                                    <button type="submit" class="btn btn-primary btn-sm">Update</button>
+                                                <div class="modal-footer px-0">
+                                                    <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                                                 </div>
                                             </form>
                                         </div>
@@ -239,8 +238,8 @@
                         </div>
 
                         <div class="modal-footer pt-2">
-                            <input type="button" value="Cancel" class="btn btn-light" data-bs-dismiss="modal">
-                            <input type="submit" value="{{ __('Create') }}" class="submitButton">
+                            <input type="submit" value="{{ __('Save') }}" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"></button>
+                        </div>
                         </div>
                     </div>
                 </div>
