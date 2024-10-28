@@ -494,229 +494,12 @@
                     </div>
                     <div class="tab-pane fade show " id="CreateMultiple">
                                 @include('pages.apps.hr-module.staff-roaster.multiple-inputs')
-                    </div>
-                    <div class="tab-pane fade" id="Query">
-                                <div class="row px-3 mt-4">
-                                    <div class="col-lg-3 col-sm-6 d-flex">
-                                        <label class="text-end pe-1 w-75px">Staff</label>
-                                        <div class="input-group">
-                                            <select autocomplete="off" class="input rounded h-25px">
-                                                <option>SELECT</option>
-                                            </select>
-                                        </div>
-                                        <div class="row px-3 mt-4">
-                                            <div class="col-lg-2 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">Staff</label>
-                                                <div class="input-group">
-                                                    <select autocomplete="off" class="input rounded h-25px">
-                                                        <option>SELECT</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-2 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">Condition</label>
-                                                <div class="input-group d-flex">
-                                                    <select autocomplete="off" class="input rounded h-25px">
-                                                        <option>SELECT</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-1 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">SLA</label>
-                                                <div class="input-group">
-                                                    <select autocomplete="off" class="input rounded h-25px">
-                                                        <option>SELECT</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-2 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">Airline</label>
-                                                <div class="input-group">
-                                                    <select autocomplete="off" class="input rounded h-25px">
-                                                        <option>SELECT</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-1 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">Shift</label>
-                                                <div class="input-group">
-                                                    <select autocomplete="off" class="input rounded h-25px">
-                                                        <option>SELECT</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-2 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">Start</label>
-                                                <div class="input-group">
-                                                    <input required="" name="text" autocomplete="off"
-                                                        class="input rounded h-25px datetimepicker-input" value="">
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-2 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">End</label>
-                                                <div class="input-group">
-                                                    <input required="" name="text" autocomplete="off"
-                                                        class="input rounded h-25px datetimepicker-input" value="">
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                    <div class="card-footer p-3">
-                                        <div class="col-sm-12 mt-1 ">
-                                            <div class="d-flex justify-content-end pe-6">
-                                                <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6" fdprocessedid="458r2i">
-                                                    Reset
-                                                    <i class="fa-refresh fa-solid"></i> </button>
-                                                <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px" fdprocessedid="2st0k">
-                                                    Search <i class="fa-search fa-solid"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row mt-2">
-                                    <div class="col searchCol ">
-                                        <div class="d-flex align-items-center position-relative">
-                                            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            <input type="text" data-kt-docs-table-filter="search"
-                                                id="airlineOperatorSearch" name="datatables-search"
-                                                class="input rounded py-2 w-250px ps-15" placeholder="Search"
-                                                fdprocessedid="ol4mhp">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-5 mt-1 pe-lg-14">
-                                        <div class="d-flex justify-content-end exportBtns">
-                                            <button type="button" class="btn btn-primary btn-sm me-6 w-95px"
-                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                                fdprocessedid="bectcv">
-                                                <i class="ki-duotone ki-exit-up fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                Export
-                                            </button>
-                                            <div id="kt_datatable_export_menu"
-                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                                data-kt-menu="true">
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                        data-kt-export="copy">Copy
-                                                        to clipboard</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                        data-kt-export="excel">Export as Excel</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                        data-kt-export="csv">Export as CSV</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                        data-kt-export="pdf">Export as PDF</a>
-                                                </div>
-                                            </div>
-                                            <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                            <div data-kt-docs-table-toolbar="base">
-                                                <button type="button" class="btn btn-primary btn-sm w-95px"
-                                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                                    fdprocessedid="84tfr">
-                                                    <i class="ki-duotone ki-filter fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                    </i>
-                                                    Filters
-                                                </button>
-                                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                    data-kt-menu="true" id="kt-toolbar-filter">
-                                                    <div class="px-7 py-5">
-                                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                                    </div>
-                                                    <div class="separator border-gray-200"></div>
-                                                    <div class="px-7 py-5">
-                                                        <section class="mb-10">
-                                                            <label
-                                                                class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                                <select
-                                                                    class="form-select form-select-sm form-select-solid"
-                                                                    name="filter_status" id="filter_status">
-
-                                                                    <option selected="" value="Y">Online
-                                                                    </option>
-                                                                    <option value="N">Offline</option>&gt;
-                                                                </select>
-                                                            </div>
-                                                        </section>
-
-                                                        <div class="d-flex justify-content-end">
-                                                            <button
-                                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                                data-kt-menu-dismiss="true"
-                                                                data-kt-docs-table-filter="reset">Reset</button>
-                                                            <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                                data-kt-menu-dismiss="true"
-                                                                data-kt-docs-table-filter="filter">Apply</button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="table-responsive">
-                                    <table class="table mt-1 tableStandard" id="">
-                                        <thead class="text-center">
-                                            <tr>
-                                                <th class="px-5 align-middle text-center w-1">No.</th>
-                                                <th class="px-5" scope="col">Staff</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">Station</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">Condition</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">Airline</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">Note</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">PLN-Start Date Time
-                                                </th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">ACT-Start Date Time
-                                                </th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">PLN-Release Date
-                                                    Time</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">ACT-Release Date
-                                                    Time</th>
-                                                <th class="px-5" scope="col">Actions</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach ($QueryTabData as $employee)
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>{{ $employee->first_name }} {{ $employee->last_name }}
-                                                    </td>
-                                                    <td>{{ $employee->airline_icao_code ?? 'N/A' }}</td>
-                                                    <td>{{ $employee->condition_name ?? 'N/A' }} </td>
-                                                    <td>{{ $employee->airline_iata_code . ' | ' . $employee->airline_iata_code }}
-                                                    </td>
-
-                                                    <td> {{ $employee->remark ?? 'N/A' }}</td>
-                                                    <td>{{ $employee->time_in }}</td>
-                                                    <td>{{ $employee->actual_time_in }} </td>
-                                                    <td>{{ $employee->time_out }}</td>
-                                                    <td>{{ $employee->actual_time_out }} </td>
-                                                    <td>
-                                                        <div class="btn-group btn-group-sm" role="group">
-                                                            <button class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#EditQuery">Edit</button>
-                                                            <button class="deleteBtn rounded-end">Delete</button>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
                             </div>
+
+                            <div class="tab-pane fade" id="Query">
+                                @include('pages.apps.hr-module.staff-roaster.query')
+                            </div>
+
                             <div class="tab-pane fade" id="Conditions">
                                 <div class="add-button col-11 col-lg-3 mt-2 text-md-start">
                                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium"
@@ -805,8 +588,6 @@
                                 </div>
 
                             </div>
-
-                   
 
                 </div>
             </div>
@@ -1262,46 +1043,10 @@
 
         <script>
             $(document).ready(function() {
-    // Initialize the DataTable with the route for loading conditions
-      // Initialize the DataTable with the route for loading conditions
-      var conditionsTable = $('#conditionsTable').DataTable({
-        ajax: {
-            url: '{{ route("hr.conditions.data") }}', // Route for loading conditions data
-            type: 'GET',
-            dataSrc: 'data' // DataTables expects the key 'data' for the array of items
-        },
-        pageLength: 500, 
-        lengthMenu: [ [10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"] ],
-        columns: [
-            { data: 'id', title: 'ID' },
-            { data: 'name', title: 'Name' },
-            {
-                data: null,
-                title: 'Actions',
-                render: function(data, type, row) {
-                    return `<button class="editBtn" data-id="${row.id}" data-name="${row.name}">Edit</button>
-                            <button class="deleteBtn">Delete</button>`;
-                }
-            }
-        ]
-    });
+                var conditionsTable = $('#conditionsTable').DataTable();
 
-    // Attach event listener for dynamically generated edit buttons
-    $(document).on('click', '.editBtn', function() {
-        var conditionId = $(this).data('id');
-        var conditionName = $(this).data('name');
-
-        // Populate the form fields in the modal with the data for the selected row
-        $('#condition_id').val(conditionId);
-        $('#condition_name').val(conditionName);
-
-        // Open the modal
-        $('#CreateCondition').modal('show');
-    });
-
-    // Handle form submission for adding/updating a condition
-    $('#submitCondition').on('click', function(e) {
-        e.preventDefault();
+                $('#submitCondition').on('click', function(e) {
+                    e.preventDefault();
 
         var conditionId = $('#condition_id').val();
         var url = conditionId ? "{{ route('hr.condition.update', '') }}/" + conditionId : "{{ route('hr.condition.store') }}";
@@ -1330,18 +1075,15 @@
                 $('#conditionForm')[0].reset();
                 $('#condition_id').val(''); // Clear the condition_id field
 
-                // Reload the DataTable with the latest data
-                conditionsTable.ajax.reload();
-
-              
-            },
-            error: function(xhr, status, error) {
-                // Handle error
-                toastr.error('An error occurred while saving the condition.');
-                console.log(xhr.responseText); // Log error for debugging
-            }
-        });
-    });
+                            // Reload the DataTable with new data
+                            conditionsTable.ajax.reload();
+                        },
+                        error: function(xhr, status, error) {
+                            // Handle error
+                            toastr.error('An error occurred while saving the condition.');
+                        }
+                    });
+                });
 
 
 

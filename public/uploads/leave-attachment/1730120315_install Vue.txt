@@ -1,0 +1,13 @@
+ ## Project setup
+
+Create Project
+vue create
+
+1)	npm install
+
+Compiles and hot-reloads for development
+
+2)npm run serve 
+
+3) For making Routing File
+

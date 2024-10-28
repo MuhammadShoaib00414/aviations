@@ -119,9 +119,9 @@
                     }
                 },
                 columns: [{
-                        data: 'DT_RowIndex',
+                        data: null,
                         searchable: false,
-                        sortable: true,
+                        orderable: false, // Prevent row number from affecting sorting
                         class: 'fw-bold p-0'
                     },
                     {
@@ -156,7 +156,8 @@
                     },
                     {
                         data: 'actions',
-                        class: 'text-center'
+                        class: 'text-center',
+                        orderable: false // Actions typically do not need sorting
                     }
                 ],
                 order: [
@@ -167,6 +168,12 @@
                     orderable: true,
                     type: 'alt-text',
                 }],
+                drawCallback: function(settings) {
+                    var table = this.api();
+                    table.column(0, { order: 'applied' }).nodes().each(function(cell, i) {
+                        cell.innerHTML = i + 1;
+                    });
+                }
             });
             // $.fn.dataTable.ext.order['alt-text'] = function(settings, colIndex) {
             //     return this.api()

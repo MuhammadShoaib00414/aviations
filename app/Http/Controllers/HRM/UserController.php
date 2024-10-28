@@ -254,10 +254,8 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
-
-
         $employee = Employee::where('email', $request->email)->first();
-        $id = $employee['id'];
+//        $id = $employee['id'];
         $userDetail = \Auth::user();
         $employeeUser = User::find($employee->user_id);
 
@@ -517,7 +515,7 @@ class UserController extends Controller
             $data = [
                 'off_days' => $request->days, // No need to use json_encode here
             ];
-            
+
             EmployeeOffDay::updateOrCreate(
                 ['employee_id' => $request->employee_id], // Condition to check if the record exists
                 $data // Data to update or insert
@@ -537,7 +535,8 @@ class UserController extends Controller
 
     }
 
-   
+
+
     public function editprofileuser(Request $request)
     {
         $userDetail = \Auth::user();
