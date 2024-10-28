@@ -7,12 +7,6 @@
             textarea:valid~label {
                 transform: translateY(0%) scale(0.8);
             }
-
-            .tableStandard td,
-            #tabgeneral td,
-            .airlineDetailsTable td {
-                text-align: center !important;
-            }
         </style>
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
@@ -66,7 +60,7 @@
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
@@ -92,7 +86,7 @@
                         </div>
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                                 data-kt-menu-placement="bottom-end">
                                 <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
@@ -163,7 +157,7 @@
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
+                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
@@ -189,7 +183,7 @@
                         </div>
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                                 data-kt-menu-placement="bottom-end">
                                 <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
@@ -565,7 +559,7 @@
                             </div>
                         </div>
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex">
                             <div class="input-group">
                                 <input type="hidden" id="permission_name" class="input rounded" placeholder="">
                             </div>
@@ -587,7 +581,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Icon</label>
                             <div class="input-group">
-                                <select id="iconInput" class="input rounded multiselect h-20px">
+                                <select id="iconInput" class="input rounded multiselect h-25px">
                                     <option value="">Select an icon</option>
                                     <option value="fa fa-user">fa fa-user</option>
                                     <option value="fa fa-lock">fa fa-lock</option>
@@ -648,7 +642,7 @@
                 </div>
                 <input type="hidden" id="editModuleId">
                 <div class="modal-footer pt-0">
-                    <button class="submitButton" id="actionBtn" onclick="Modules_save()">Add</button>
+                    <button id="actionBtn" onclick="Modules_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                 </div>
 
             </div>
@@ -691,7 +685,7 @@
                         </div>
 
 
-                        <div class="col-sm-12 d-flex mt-4">
+                        <div class="col-sm-12 d-flex ">
                             <div class="input-group">
                                 <input type="hidden" id="permission_name" class="input rounded" placeholder="" readonly>
                             </div>
@@ -736,7 +730,7 @@
                 </div>
                 <input type="hidden" id="moduleId" value="">
                 <div class="modal-footer pt-0">
-                    <button class="submitButton w-100px" id="UpdateModuleChanges">Update</button>
+                    <button id="UpdateModuleChanges" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -779,7 +773,7 @@
                 </div>
                 <input type="hidden" id="moduleIdforupdate" name="moduleId" value="">
                 <div class="modal-footer pt-0">
-                    <button id="savePermissionsBtn" class="submitButton submitButton-green w-100px">Save Changes</button>
+                    <button id="savePermissionsBtn" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -849,9 +843,8 @@
                 <!-- Hidden input to store the moduleId -->
                 <input type="hidden" id="moduleIdforupdate" name="moduleId" value="">
                 <div class="modal-footer pt-0">
-                    <button class="submitButton-red submitButton" data-bs-target="#editPermissions"
-                        data-bs-toggle="modal">Back</button>
-                    <button id="UpdatePermission" class="submitButton">Update</button>
+                    <button type="button" class="submitButton submitButton-red d-flex justify-content-between align-items-center" data-bs-target="#editPermissions" data-bs-toggle="modal"><i class="fa-arrow-left fa-solid"></i> Back</button>
+                    <button id="UpdatePermission" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -981,11 +974,11 @@
 
                         // Assuming response returns all permissions, map each permission to the module's rights
                         var permissionsList = [
-                            { name: 'view', id: 1 },
-                            { name: 'create', id: 2 },
-                            { name: 'edit', id: 3 },
-                            { name: 'update', id: 4 },
-                            { name: 'delete', id: 5 }
+                            { name: 'view', id: 1, class:'text-center' },
+                            { name: 'create', id: 2, class:'text-center' },
+                            { name: 'edit', id: 3, class:'text-center' },
+                            { name: 'update', id: 4, class:'text-center' },
+                            { name: 'delete', id: 5, class:'text-center' }
                         ];
 
                         // Iterate over each fixed permission and match it with the module-specific rights
@@ -1003,12 +996,12 @@
                             // Dynamically generate table rows with pre-checked radio buttons based on the module's rights
                             var row = `
                                                         <tr>
-                                                            <td>${fixedPermission.name}</td>
-                                                            <td><input type="radio" name="permission_${fixedPermission.id}" value="all" ${checkedAll}></td>
-                                                            <td><input type="radio" name="permission_${fixedPermission.id}" value="dept" ${checkedDept}></td>
-                                                            <td><input type="radio" name="permission_${fixedPermission.id}" value="none" ${checkedNone}></td>
-                                                            <td>
-                                                                <button class="editBtn editBtns" data-permission-id="${fixedPermission.id}">Edit</button>
+                                                            <td class="text-center">${fixedPermission.name}</td>
+                                                            <td class="text-center"><input type="radio" name="permission_${fixedPermission.id}" value="all" ${checkedAll}></td>
+                                                            <td class="text-center"><input type="radio" name="permission_${fixedPermission.id}" value="dept" ${checkedDept}></td>
+                                                            <td class="text-center"><input type="radio" name="permission_${fixedPermission.id}" value="none" ${checkedNone}></td>
+                                                            <td class="text-center">
+                                                                <button class="editBtn editBtns rounded" data-permission-id="${fixedPermission.id}">Edit</button>
                                                                 <button class="deleteBtn deleteBtns d-none" data-permission-id="${fixedPermission.id}">Delete</button>
                                                             </td>
                                                         </tr>`;
@@ -1178,12 +1171,12 @@
                     },
                     "columns": [
                         { "data": "id" },  // ID Column
-                        { "data": "name", "class": "text-center text-nowrap text-start" },  // Name Column
+                        { "data": "name", "class": "text-nowrap text-start" },  // Name Column
 
                         // Hidden Column with SVG checkmark if hidden_menu is true
                         {
                             "data": "hidden_menu",
-                            "class": "text-center text-nowrap text-start",
+                            "class": "text-nowrap text-start",
                             "render": function (data, type, row) {
                                 if (data == 1) {
                                     return `<svg xmlns="http://www.w3.org/2000/svg" fill="currentColor"
@@ -1199,7 +1192,7 @@
                         // Parent Module Column
                         {
                             "data": null,
-                            "class": "text-center text-nowrap text-start",
+                            "class": "text-nowrap text-start",
                             "render": function (data, type, row) {
                                 if (row.parent_id) {
                                     return row.parent_name || 'No Parent'; // Display parent name or 'No Parent'
@@ -1212,7 +1205,7 @@
                         // Permissions column showing View | Create | Edit | Delete | Read and Sign
                         // {
                         //     "data": null,
-                        //     "class": "text-center text-nowrap",
+                        //     "class": "text-nowrap",
                         //     "orderable": false,
                         //     "searchable": false,
                         //     "render": function (data, type, row) {
@@ -1221,7 +1214,7 @@
                         // },
                         {
                             "data": "permissions",
-                            "class": "text-center text-nowrap m_title",
+                            "class": "text-nowrap m_title",
                             "orderable": false,
                             "searchable": false,
                         },

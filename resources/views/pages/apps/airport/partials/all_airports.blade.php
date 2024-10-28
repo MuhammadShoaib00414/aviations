@@ -52,7 +52,7 @@
     </div>
     <div class="col-sm-5 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
-            <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
+            <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-up fs-2">
                     <span class="path1"></span>
@@ -78,7 +78,7 @@
             </div>
             <div id="kt_datatable_export_buttons" class="d-none"></div>
             <div data-kt-docs-table-toolbar="base">
-                <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-filter fs-2">
                         <span class="path1"></span>
@@ -153,7 +153,7 @@
 
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit" class="submitButton submitButton-green w-100px">Save Changes</button>
+                    <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </form>
         </div>

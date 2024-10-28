@@ -22,18 +22,43 @@ class RolesPermissionsSeeder extends Seeder
         ];
 
         // Define nested permissions for "Super Admin"
-        $permissions_by_role = [
-            'super admin' => [
-                'admin' => [
-                    'Airline' => [
-                        'Airline/Operators',
-                        'Airline Info',
-                        'Airline Services',
-                        'Airline Handling Airports',
+        $permission_arrays = [
+            // 'super admin' => [
+            //     'admin' => [
+            //         'Airline' => [
+            //             'Airline/Operators',
+            //             'Airline Info',
+            //             'Airline Services',
+            //             'Airline Handling Airports',
+            //         ],
+            //     ],
+            // ],
+            'Admin' =>  [
+                'Airline'   =>  [
+                    'Airline Operator'  =>  [
+                        'Create',
+                        'View',
+                        'Delete',
                     ],
+                    'Airline Info'  =>  [
+                        'View'
+                    ],
+                    'Airline Service'   =>  [
+                        'View'
+                    ]
                 ],
+                'Master Aircraft Type'  =>  [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ]
             ],
         ];
+
+        foreach ($permission_arrays as $key => $permission_arrays) {
+            // code...
+        }
 
         $full_permissions_list = [];
 

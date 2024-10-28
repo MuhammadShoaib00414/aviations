@@ -126,7 +126,7 @@
                         <div class="col-lg-3 col-sm-6">
                             <div class="d-flex g-2" role="group" aria-label="Basic example">
                                 <button type="button"
-                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-100px"
+                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px"
                                     id="generateReportButton">Generate
                                     <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
 
@@ -324,7 +324,7 @@
                                 <button type="button"
                                     class="submitButton h-30px submitButton w-100px d-flex justify-content-between align-items-center">Add
                                     Flight
-                                    <i class="ki-duotone ki-plus-circle fs-2">
+                                    <i class="ki-duotone ki-plus-circle fs-2 text-white">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -332,7 +332,7 @@
                                 <button type="button"
                                     class="submitButton h-30px w-85px d-flex justify-content-between align-items-center">Add
                                     all
-                                    <i class="ki-duotone ki-plus-circle fs-2">
+                                    <i class="ki-duotone ki-plus-circle fs-2 text-white">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
@@ -541,7 +541,7 @@
                                                     </td>
                                                     <td>
                                                         <div class="btn-group btn-group-sm" role="group">
-                                                            <button class="editBtn rounded-start"
+                                                            <button class="editBtn rounded-start editCondition"
                                                                 data-id="{{ $condition->id }}"
                                                                 data-name="{{ $condition->name }}"
                                                                 data-bs-toggle="modal"
@@ -594,9 +594,7 @@
                                                 </div>
 
                                                 <div class="modal-footer pt-0">
-                                                    <button type="button"
-                                                        class="submitButton submitButton-green w-100px"
-                                                        id="submitCondition">Save Changes</button>
+                                                    <button type="button" id="submitCondition" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                                                 </div>
                                             </form>
                                             <div id="response-message" class="alert d-none"></div>
@@ -608,6 +606,78 @@
                         </div>
                     </div>
 
+                </div>
+            </div>
+            <div class="modal fade" id="EditQuery" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
+                <div class="modal-dialog" role="document">
+                    <div class="modal-content bg-light">
+                            <div class="modal-header darkbluebg text-white px-2 py-0">
+                                <h5 class="modal-title fs-6 text-white fw-bold">
+                                    <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                    Add New Airline
+                                </h5>
+                                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                    aria-label="Close">
+                                    <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                </button>
+                            </div>
+                            <div class="modal-body py-2">
+                                <div class="row">
+                                    <div class="col-sm-12 d-flex mt-5">
+                                        <label class="w-175px">Staff</label>
+                                        <div class="input-group">
+                                            <input required="" type="text" autocomplete="off" class="input rounded"
+                                                value="">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 d-flex mt-5">
+                                        <label class="w-175px">Condition</label>
+                                        <div class="input-group">
+                                            <input required="" type="text" autocomplete="off" class="input rounded"
+                                                value="">
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-12 d-flex mt-5">
+                                        <label class="w-175px">SLA</label>
+                                        <div class="input-group">
+                                            <input required="" type="text" autocomplete="off" class="input rounded"
+                                                value="">
+                                        </div>
+                                    </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">Airline</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">Shift</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">Start</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-5">
+                                            <label class="w-175px">End</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                                    value="">
+                                            </div>
+                                        </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer pt-0">
+                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                            </div>
+                    </div>
                 </div>
             </div>
             {{-- @dd($selectedRoster); --}}
@@ -706,8 +776,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="submit" class="submitButton w-100px" fdprocessedid="a6vxlh">Save
-                        Changes</button>
+                    <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1 w-115px">Save Changes<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -1036,7 +1105,7 @@
 
 
                 // Handle edit button click
-                $('.editBtn').on('click', function() {
+                $('.editCondition').on('click', function() {
                     var conditionId = $(this).data('id');
                     var conditionName = $(this).data('name');
 

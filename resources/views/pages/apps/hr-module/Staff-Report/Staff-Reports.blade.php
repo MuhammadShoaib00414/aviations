@@ -32,14 +32,15 @@
         .mt-1-3 {
             margin-top: 0.35rem
         }
-        .card{
+
+        .card {
             --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
         }
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#" >HR</a></li>
+                <li><a href="#">HR</a></li>
                 <li><a href="#" class="secondStep">Staff Report</a></li>
             </ul>
         </div>
@@ -77,10 +78,10 @@
                             <hr class="m-0">
                             <div class="col-lg-3 col-sm-6 mt-4 ">
                                 <label class="mb-0 ms-2">Airline</label>
-                                <select class="input rounded h-25px multiselect" id="airline_id" name="airline_ids[]" multiple >
+                                <select class="input rounded h-25px multiselect" id="airline_id" name="airline_ids[]"
+                                    multiple>
 
                                     @foreach ($airlines as $airline)
-
                                         <option value="{{ $airline->id }}">
                                             {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
                                         </option>
@@ -91,7 +92,7 @@
 
                             <div class="col-lg-2 col-sm-6 mt-4  ">
                                 <label class="mb-0 ms-2">Airport</label>
-                                <select class="input rounded h-25px" data-control="select2"  id="airport_id" >
+                                <select class="input rounded h-25px" data-control="select2" id="airport_id">
                                     <option disabled selected>Select Airport</option>
                                     @foreach ($airports as $airport)
                                         <option value="{{ $airport->id }}">
@@ -102,7 +103,8 @@
                             </div>
                             <div class="col-lg-2 col-sm-6 mt-4  ">
                                 <label class="mb-0 ms-2">SLA</label>
-                                <select class="input rounded h-25px multiselect" id="sla_service_id" name="sla_service_id[]" multiple>
+                                <select class="input rounded h-25px multiselect" id="sla_service_id"
+                                    name="sla_service_id[]" multiple>
 
                                     @foreach ($services as $service)
                                         <option value="{{ $service->id }}">
@@ -114,7 +116,7 @@
 
                             <div class="col-lg-3 col-sm-6 mt-4  ">
                                 <label class="mb-0 ms-2">Department</label>
-                                <select class="input rounded h-25px" data-control="select2"  id="department_id" >
+                                <select class="input rounded h-25px" data-control="select2" id="department_id">
                                     <option disabled selected>Select Department</option>
                                     @foreach ($departments as $department)
                                         <option value="{{ $department->id }}">
@@ -129,8 +131,10 @@
                                     <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3 me-2" id="flightcheckbox" type="checkbox">
-                                    <select class="input rounded h-25px ms-2 multiselect flight_multiselect" id="flight_id" name="flight_id[]" multiple>
+                                    <input class="form-check-input w-17px h-15px mt-1-3 me-2" id="flightcheckbox"
+                                        type="checkbox">
+                                    <select class="input rounded h-25px ms-2 multiselect flight_multiselect"
+                                        id="flight_id" name="flight_id[]" multiple>
 
                                     </select>
                                 </div>
@@ -146,7 +150,8 @@
                                     <label class=" fs-7 my-0 ms-lg-9">From</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" id="from_checkbox" type="checkbox">
+                                    <input class="form-check-input w-17px h-15px mt-1-3" id="from_checkbox"
+                                        type="checkbox">
                                     <input class="datepicker  input  rounded h-25px ms-2" id="from_date">
                                 </div>
                             </div>
@@ -159,8 +164,9 @@
                                     <label class=" fs-7 my-0 ms-lg-9">Year</label>
                                 </div>
                                 <div class="d-flex">
-                                    <input class="form-check-input w-17px h-15px mt-1-3" id="year_checkbox" type="checkbox">
-                                    <select class="input  rounded h-25px ms-2" id="year" >
+                                    <input class="form-check-input w-17px h-15px mt-1-3" id="year_checkbox"
+                                        type="checkbox">
+                                    <select class="input  rounded h-25px ms-2" id="year">
                                         <option disabled selected>Select Year</option>
                                         <option value="2023">2023</option>
                                         <option value="2024">2024</option>
@@ -174,7 +180,8 @@
                                 </div>
                                 <div class="d-flex">
 
-                                    <select class="input  rounded h-25px ms-2  " data-control="select2" id="month">
+                                    <select class="input  rounded h-25px ms-2  " data-control="select2"
+                                        id="month">
                                         <option disabled selected>Select Month</option>
                                         <option value="01">January</option>
                                         <option value="02">February</option>
@@ -214,17 +221,50 @@
                         </div>
                     </div>
                     <div class="card-footer p-3">
-                        <div class="row justify-content-end pe-6">
-                          <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
-                                <button type="submit" class="submitButton mx-0 submitButton-orange">
-                                    Reset
-                                </button>
-                            </div>
-                            <div class="col-lg-1 col-sm-6 mt-1 px-1">
-                                <button type="submit" class="submitButton mx-0">
-                                    Generate
-                                </button>
-                            </div>
+                        <div class="d-flex justify-content-end pe-3">
+                            <button type="submit"
+                                class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5">
+                                Reset
+                                <i class="fa-refresh  fa-solid"></i> </button>
+                            <button type="submit"
+                                class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0">
+                                Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
+                                    viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
+                                    preserveAspectRatio="xMidYMid meet">
+
+                                    <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                                        fill="#ffff">
+                                        <path
+                                            d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
+                                                40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
+                                                -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
+                                                20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
+                                                45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
+                                                -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
+                                                293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
+                                        </path>
+                                        <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
+                                                49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
+                                                -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
+                                                96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
+                                                -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
+                                                24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
+                                                -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
+                                                115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
+                                        <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
+                                                -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
+                                                -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
+                                                -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
+                                                202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
+                                                105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
+                                                154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
+                                                -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
+                                                -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
+                                                23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z">
+                                        </path>
+                                    </g>
+                                </svg>
+                            </button>
                         </div>
                     </div>
                 </form>
@@ -304,7 +344,7 @@
                             class="table dataTable tableStandard table-bordered border-dark mt-0 align-middle">
                             <thead class="text-center">
                                 <tr>
-{{--                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th>--}}
+                                    {{--                                    <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">No</th> --}}
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Airline</th>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">Flight Number</th>
                                     <th class="px-5 align-middle" rowspan="2">Sector</th>
@@ -320,7 +360,8 @@
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Base</th>
                                     <th class="px-5 align-middle" nowrap="nowrap" rowspan="2">Service</th>
                                     <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Start Date Time</th>
-                                    <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Release Date Time</th>
+                                    <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Release Date Time
+                                    </th>
                                     <th class="px-5 align-middle" nowrap="nowrap" colspan="2">Total Duration</th>
                                 </tr>
                                 <tr>
@@ -357,7 +398,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-5"
+                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -387,7 +428,7 @@
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm"
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
@@ -474,7 +515,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-5"
+                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -504,7 +545,7 @@
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm"
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
@@ -582,7 +623,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-5"
+                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -612,7 +653,7 @@
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm"
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
@@ -686,7 +727,7 @@
                                         Actual Hours
                                     </th>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">
-                                       Operational
+                                        Operational
                                     </th>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">
                                         Duties
@@ -746,7 +787,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-5"
+                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -776,7 +817,7 @@
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm"
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
@@ -872,7 +913,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-5"
+                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -902,7 +943,7 @@
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm"
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
@@ -978,7 +1019,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-5"
+                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -1008,7 +1049,7 @@
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm"
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
@@ -1083,7 +1124,7 @@
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
                             <div class="d-flex justify-content-end exportBtns s9">
-                                <button type="button" class="btn btn-primary btn-sm  me-5"
+                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
@@ -1113,7 +1154,7 @@
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm"
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
@@ -1188,8 +1229,8 @@
             @include('pages.apps.hr-module.Staff-Report.expiry_summary_reports')
         </div>
     </div>
-{{--    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>--}}
-{{--    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>--}}
+    {{--    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script> --}}
+    {{--    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script> --}}
 
     @push('scripts')
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
@@ -1216,14 +1257,16 @@
                     placeholder: "Select Month",
                 });
 
-                $(document).on("change","#airline_id",function(){
+                $(document).on("change", "#airline_id", function() {
                     var airline_ids = $(this).val();
                     var request;
                     var requestData = {
                         type: "GET",
                         dataType: "JSON",
                         url: baseUrl + "/get-flights-by-airline",
-                        data: {"airline_ids":airline_ids}
+                        data: {
+                            "airline_ids": airline_ids
+                        }
                     };
 
                     request = $.ajax(requestData);
@@ -1231,8 +1274,9 @@
                         if (response && response.length) {
                             $('#flight_id').empty();
 
-                            response.forEach(function (flight) {
-                                let airportDetail = (flight.departure_airport?.iata_code || '') +
+                            response.forEach(function(flight) {
+                                let airportDetail = (flight.departure_airport?.iata_code ||
+                                    '') +
                                     ' - ' +
                                     (flight.arrival_airport?.iata_code || '');
                                 let flightInfo = flight.flight_info.substring(2);
@@ -1240,7 +1284,8 @@
                                 let option = $('<option>', {
                                     value: flight.id,
                                     text: flightInfo + ' ' + airportDetail,
-                                    selected: flight.isSelected // Optional: Check if flight is pre-selected
+                                    selected: flight
+                                        .isSelected // Optional: Check if flight is pre-selected
                                 });
 
                                 $('#flight_id').append(option);
@@ -1266,7 +1311,7 @@
     $(document).ready(function() {
 
         //  Field Disable
-        $('.form-check-input[type="checkbox"]').change(function () {
+        $('.form-check-input[type="checkbox"]').change(function() {
             var yearChecked = $('#year_checkbox').is(':checked');
             var monthChecked = $('#month_checkbox').is(':checked');
             var periodChecked = $('#period_checkbox').is(':checked');
@@ -1296,7 +1341,7 @@
 
 
         // Submit the form on button click
-        $('#FilterReportForm').submit(function (e) {
+        $('#FilterReportForm').submit(function(e) {
             e.preventDefault();
 
             // Collect form data with conditional checks for checkboxes
@@ -1335,9 +1380,10 @@
         });
 
 
-        $('.tab-selector').click(function () {
+        $('.tab-selector').click(function() {
             let tab = $(this).data('tab');
-            let formData = { /* gather relevant data here as done above */ };
+            let formData = {
+                /* gather relevant data here as done above */ };
 
             switch (tab) {
                 case 'hoursReport':
@@ -1380,7 +1426,10 @@
                 searching: true,
                 paging: true,
                 pageLength: 500,
-                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
@@ -1400,28 +1449,86 @@
                         data: 'airline_logo', // Specify the data source
                         name: 'airline_logo', // Name it accordingly
                         render: function(data) {
-                            return '<img src="' + data + '" class="w-80px" alt="Airline Logo">'; // Render the image
+                            return '<img src="' + data +
+                            '" class="w-80px" alt="Airline Logo">'; // Render the image
                         }
                     },
-                    { data: 'flight_number', name: 'flight_number' },
-                    { data: 'sector', name: 'sector' },
-                    { data: 'service_type', name: 'service_type' },
-                    { data: 'std_type', name: 'std_type' },
-                    { data: 'std_date_time', name: 'std_date_time' },
-                    { data: 'atd_type', name: 'atd_type' },
-                    { data: 'atd_date_time', name: 'atd_date_time' },
-                    { data: 'staff_number', name: 'staff_number' },
-                    { data: 'first_name', name: 'first_name' },
-                    { data: 'last_name', name: 'last_name' },
-                    { data: 'position', name: 'position' },
-                    { data: 'base', name: 'base' },
-                    { data: 'service', name: 'service' },
-                    { data: 'start_date_time', name: 'start_date_time' },
-                    { data: 'actual_start_date_time', name: 'actual_start_date_time' },
-                    { data: 'release_date_time', name: 'release_date_time' },
-                    { data: 'actual_release_date_time', name: 'actual_release_date_time' },
-                    { data:'total_hours', name:'total_hours'},
-                    {data:'total_actual_hours', name:'total_actual_hours'},
+                    {
+                        data: 'flight_number',
+                        name: 'flight_number'
+                    },
+                    {
+                        data: 'sector',
+                        name: 'sector'
+                    },
+                    {
+                        data: 'service_type',
+                        name: 'service_type'
+                    },
+                    {
+                        data: 'std_type',
+                        name: 'std_type'
+                    },
+                    {
+                        data: 'std_date_time',
+                        name: 'std_date_time'
+                    },
+                    {
+                        data: 'atd_type',
+                        name: 'atd_type'
+                    },
+                    {
+                        data: 'atd_date_time',
+                        name: 'atd_date_time'
+                    },
+                    {
+                        data: 'staff_number',
+                        name: 'staff_number'
+                    },
+                    {
+                        data: 'first_name',
+                        name: 'first_name'
+                    },
+                    {
+                        data: 'last_name',
+                        name: 'last_name'
+                    },
+                    {
+                        data: 'position',
+                        name: 'position'
+                    },
+                    {
+                        data: 'base',
+                        name: 'base'
+                    },
+                    {
+                        data: 'service',
+                        name: 'service'
+                    },
+                    {
+                        data: 'start_date_time',
+                        name: 'start_date_time'
+                    },
+                    {
+                        data: 'actual_start_date_time',
+                        name: 'actual_start_date_time'
+                    },
+                    {
+                        data: 'release_date_time',
+                        name: 'release_date_time'
+                    },
+                    {
+                        data: 'actual_release_date_time',
+                        name: 'actual_release_date_time'
+                    },
+                    {
+                        data: 'total_hours',
+                        name: 'total_hours'
+                    },
+                    {
+                        data: 'total_actual_hours',
+                        name: 'total_actual_hours'
+                    },
 
                 ],
 
@@ -1565,14 +1672,23 @@
                             console.error('Error fetching staff export data:', error);
                         }
                     },
-                    columns: [
-                        { "data": "flight_number" },
-                        { "data": "std" },
-                        { "data": "sta" },
-                            @foreach($services as $service)
-                        { "data": "{{ $service->abbr }}_staff" },
-                        { "data": "{{ $service->abbr }}_time_in" },
-                        { "data": "{{ $service->abbr }}_time_out" },
+                    columns: [{
+                            "data": "flight_number"
+                        },
+                        {
+                            "data": "std"
+                        },
+                        {
+                            "data": "sta"
+                        },
+                        @foreach ($services as $service)
+                            {
+                                "data": "{{ $service->abbr }}_staff"
+                            }, {
+                                "data": "{{ $service->abbr }}_time_in"
+                            }, {
+                                "data": "{{ $service->abbr }}_time_out"
+                            },
                         @endforeach
                     ],
                     columnDefs: [{
@@ -1640,197 +1756,198 @@
 
         // By Staff Report
         function loadByStaffReport(formData) {
-            $('a[href="#By-Staff"]').on('shown.bs.tab', function () {
+            $('a[href="#By-Staff"]').on('shown.bs.tab', function() {
 
                 if ($.fn.DataTable.isDataTable('#byStaffTable')) {
                     $('#byStaffTable').DataTable().destroy(); // Destroy previous instance if it exists
                 }
 
                 $('#byStaffTable').DataTable({
-                        processing: true,
-                        searching: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
 
-                        ajax: {
-                            url: '/get-staff-data',
-                            type: 'GET',
-                            data: formData,
+                    ajax: {
+                        url: '/get-staff-data',
+                        type: 'GET',
+                        data: formData,
 
-                            error: function (xhr, status, error) {
-                                console.error('Error fetching staff data:', error);
-                            }
-                        },
-                        "columns": [{
+                        error: function(xhr, status, error) {
+                            console.error('Error fetching staff data:', error);
+                        }
+                    },
+                    "columns": [{
                             "data": "no"
                         },
-                            {
-                                "data": "staff_no"
-                            },
-                            {
-                                "data": "first_name"
-                            },
-                            {
-                                "data": "last_name"
-                            },
-                            {
-                                "data": "position"
-                            },
-                            {
-                                "data": "cost_center"
-                            },
-                            {
-                                "data": "company"
-                            },
-                            {
-                                "data": "base"
-                            },
-                            {
-                                "data": "pf"
-                            },
-                            {
-                                "data": "planned_hours_with_overlap"
-                            },
-                            {
-                                "data": "planned_hours_without_overlap"
-                            },
-                            {
-                                "data": "actual_hours_with_overlap"
-                            },
-                            {
-                                "data": "actual_hours_without_overlap"
-                            },
-                            {
-                                "data": "roster_hours_planned_with_overlap"
-                            },
-                            {
-                                "data": "roster_hours_planned_without_overlap"
-                            },
-                            {
-                                "data": "roster_hours_actual_with_overlap"
-                            },
-                            {
-                                "data": "roster_hours_actual_without_overlap"
-                            },
-                            {
-                                "data": "office_breaks"
-                            },
-                            {
-                                "data": "total_hours"
-                            },
-                            {
-                                "data": "total_office_hours"
-                            }
+                        {
+                            "data": "staff_no"
+                        },
+                        {
+                            "data": "first_name"
+                        },
+                        {
+                            "data": "last_name"
+                        },
+                        {
+                            "data": "position"
+                        },
+                        {
+                            "data": "cost_center"
+                        },
+                        {
+                            "data": "company"
+                        },
+                        {
+                            "data": "base"
+                        },
+                        {
+                            "data": "pf"
+                        },
+                        {
+                            "data": "planned_hours_with_overlap"
+                        },
+                        {
+                            "data": "planned_hours_without_overlap"
+                        },
+                        {
+                            "data": "actual_hours_with_overlap"
+                        },
+                        {
+                            "data": "actual_hours_without_overlap"
+                        },
+                        {
+                            "data": "roster_hours_planned_with_overlap"
+                        },
+                        {
+                            "data": "roster_hours_planned_without_overlap"
+                        },
+                        {
+                            "data": "roster_hours_actual_with_overlap"
+                        },
+                        {
+                            "data": "roster_hours_actual_without_overlap"
+                        },
+                        {
+                            "data": "office_breaks"
+                        },
+                        {
+                            "data": "total_hours"
+                        },
+                        {
+                            "data": "total_office_hours"
+                        }
 
-                        ]
-                    });
+                    ]
+                });
 
             });
         }
 
         // By Office Duty Report
         function loadOfficeDutiesReport(formData) {
-            $('a[href="#Office-Duties"]').on('shown.bs.tab', function () {
+            $('a[href="#Office-Duties"]').on('shown.bs.tab', function() {
 
                 if ($.fn.DataTable.isDataTable('#officeDutyTable')) {
-                    $('#officeDutyTable').DataTable().destroy(); // Destroy previous instance if it exists
+                    $('#officeDutyTable').DataTable()
+                .destroy(); // Destroy previous instance if it exists
                 }
 
-                 $('#officeDutyTable').DataTable({
-                        processing: true,
-                        searching: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
-                        fixedColumns: {
-                            leftColumns: 4
-                        },
-                        ajax: {
-                            url: '/get-office-duty-data',
-                            type: 'GET',
-                            data: formData,
-                            dataType: 'json',
-                            error: function (xhr, status, error) {
-                                console.error('Error fetching office duty data:', error);
-                            }
-                        },
-                        columns: [{
+                $('#officeDutyTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
+                    ajax: {
+                        url: '/get-office-duty-data',
+                        type: 'GET',
+                        data: formData,
+                        dataType: 'json',
+                        error: function(xhr, status, error) {
+                            console.error('Error fetching office duty data:', error);
+                        }
+                    },
+                    columns: [{
                             data: 'no',
                             title: 'No'
                         },
-                            {
-                                data: 'staff_no',
-                                title: 'Staff No'
-                            },
-                            {
-                                data: 'first_name',
-                                title: 'First Name'
-                            },
-                            {
-                                data: 'last_name',
-                                title: 'Last Name'
-                            },
-                            {
-                                data: 'position',
-                                title: 'Position'
-                            },
-                            {
-                                data: 'cost_center',
-                                title: 'Cost Center'
-                            },
-                            {
-                                data: 'company',
-                                title: 'Company'
-                            },
-                            {
-                                data: 'base',
-                                title: 'Base'
-                            },
-                            {
-                                data: 'duty',
-                                title: 'Duty'
-                            },
-                            {
-                                data: 'planned_from',
-                                title: 'Planned From'
-                            },
-                            {
-                                data: 'planned_to',
-                                title: 'Planned To'
-                            },
-                            {
-                                data: 'planned_duration',
-                                title: 'PLN-Duration'
-                            },
-                            {
-                                data: 'actual_from',
-                                title: 'Actual From'
-                            },
-                            {
-                                data: 'actual_to',
-                                title: 'Actual To'
-                            },
-                            {
-                                data: 'actual_duration',
-                                title: 'ACT-Duration'
-                            },
-                            {
-                                data: 'remarks',
-                                title: 'Remarks'
-                            },
-                            {
-                                data: 'created_at',
-                                title: 'Created At'
-                            }
-                        ]
-                    });
+                        {
+                            data: 'staff_no',
+                            title: 'Staff No'
+                        },
+                        {
+                            data: 'first_name',
+                            title: 'First Name'
+                        },
+                        {
+                            data: 'last_name',
+                            title: 'Last Name'
+                        },
+                        {
+                            data: 'position',
+                            title: 'Position'
+                        },
+                        {
+                            data: 'cost_center',
+                            title: 'Cost Center'
+                        },
+                        {
+                            data: 'company',
+                            title: 'Company'
+                        },
+                        {
+                            data: 'base',
+                            title: 'Base'
+                        },
+                        {
+                            data: 'duty',
+                            title: 'Duty'
+                        },
+                        {
+                            data: 'planned_from',
+                            title: 'Planned From'
+                        },
+                        {
+                            data: 'planned_to',
+                            title: 'Planned To'
+                        },
+                        {
+                            data: 'planned_duration',
+                            title: 'PLN-Duration'
+                        },
+                        {
+                            data: 'actual_from',
+                            title: 'Actual From'
+                        },
+                        {
+                            data: 'actual_to',
+                            title: 'Actual To'
+                        },
+                        {
+                            data: 'actual_duration',
+                            title: 'ACT-Duration'
+                        },
+                        {
+                            data: 'remarks',
+                            title: 'Remarks'
+                        },
+                        {
+                            data: 'created_at',
+                            title: 'Created At'
+                        }
+                    ]
+                });
 
             });
         }
@@ -1838,55 +1955,56 @@
         // By Airline Report
 
         function loadAirlineReport(formData) {
-            $('a[href="#By-Airline"]').on('shown.bs.tab', function () {
+            $('a[href="#By-Airline"]').on('shown.bs.tab', function() {
 
                 if ($.fn.DataTable.isDataTable('#airlineDataTable')) {
-                    $('#airlineDataTable').DataTable().destroy(); // Destroy previous instance if it exists
+                    $('#airlineDataTable').DataTable()
+                .destroy(); // Destroy previous instance if it exists
                 }
 
-                    $('#airlineDataTable').DataTable({
-                        processing: true,
-                        searching: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
-                        ajax: {
-                            url: '/get-airline-data',
-                            type: 'GET',
-                            data: formData,
-                            dataType: 'json',
-                            error: function (xhr, status, error) {
-                                console.error('Error fetching airline data:', error);
-                            }
-                        },
-                        columns: [{
+                $('#airlineDataTable').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    ajax: {
+                        url: '/get-airline-data',
+                        type: 'GET',
+                        data: formData,
+                        dataType: 'json',
+                        error: function(xhr, status, error) {
+                            console.error('Error fetching airline data:', error);
+                        }
+                    },
+                    columns: [{
                             data: 'no',
                             title: 'No'
                         },
-                            {
-                                data: 'logo',
-                                title: 'Logo',
-                                render: function (data, type, row) {
-                                    return `<img class="ops-airline-logo w-70px" src="${data}" />`;
-                                }
-                            },
-                            {
-                                data: 'airline',
-                                title: 'Airline'
-                            },
-                            {
-                                data: 'planned_hours',
-                                title: 'Planned Hours'
-                            },
-                            {
-                                data: 'actual_hours',
-                                title: 'Actual Hours'
+                        {
+                            data: 'logo',
+                            title: 'Logo',
+                            render: function(data, type, row) {
+                                return `<img class="ops-airline-logo w-70px" src="${data}" />`;
                             }
-                        ]
-                    });
+                        },
+                        {
+                            data: 'airline',
+                            title: 'Airline'
+                        },
+                        {
+                            data: 'planned_hours',
+                            title: 'Planned Hours'
+                        },
+                        {
+                            data: 'actual_hours',
+                            title: 'Actual Hours'
+                        }
+                    ]
+                });
 
             });
 
@@ -1895,11 +2013,12 @@
         // By Flight
 
 
-        function loadFlightReport(formData){
-            $('a[href="#By-Flight"]').on('shown.bs.tab', function () {
+        function loadFlightReport(formData) {
+            $('a[href="#By-Flight"]').on('shown.bs.tab', function() {
 
                 if ($.fn.DataTable.isDataTable('#flightDataTable')) {
-                    $('#flightDataTable').DataTable().destroy(); // Destroy previous instance if it exists
+                    $('#flightDataTable').DataTable()
+                .destroy(); // Destroy previous instance if it exists
                 }
 
 
@@ -1908,7 +2027,10 @@
                     searching: true,
                     paging: true,
                     pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
                     ajax: {
                         url: '/get-flight-data',
                         type: 'GET',
@@ -1921,32 +2043,44 @@
                             console.error('Error fetching flight data:', error);
                         }
                     },
-                    columns: [
-                        { data: 'no', class: 'text-center' },
-                        { data: 'flight', class: 'text-center' },
-                        { data: 'planned_hours', class: 'text-center' },
-                        { data: 'actual_hours', class: 'text-center' }
+                    columns: [{
+                            data: 'no',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'flight',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'planned_hours',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'actual_hours',
+                            class: 'text-center'
+                        }
                     ]
                 });
 
 
                 // Search functionality for the flight table
-                $('#flightSearch').on('keyup', function () {
-                    flighttable.search(this.value).draw();  // Trigger the search
+                $('#flightSearch').on('keyup', function() {
+                    flighttable.search(this.value).draw(); // Trigger the search
                 });
 
-        });
+            });
 
         }
 
 
         // By Flight Date
-        function loadFlightDateReport(formData){
-          $('a[href="#By-Flight-Date"]').on('shown.bs.tab', function() {
-                 var byFlightDate;
+        function loadFlightDateReport(formData) {
+            $('a[href="#By-Flight-Date"]').on('shown.bs.tab', function() {
+                var byFlightDate;
 
                 if ($.fn.DataTable.isDataTable('#byFlightDateTable')) {
-                    $('#byFlightDateTable').DataTable().destroy(); // Destroy previous instance if it exists
+                    $('#byFlightDateTable').DataTable()
+                .destroy(); // Destroy previous instance if it exists
                 }
 
                 byFlightDate = $('#byFlightDateTable').DataTable({
@@ -2018,7 +2152,7 @@
 
 
 
-             });
+            });
         }
 
 

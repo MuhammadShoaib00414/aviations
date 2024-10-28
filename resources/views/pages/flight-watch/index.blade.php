@@ -35,7 +35,8 @@
     .tableStandard td, #tabgeneral td, .airlineDetailsTable td{padding: 3px 11px !important;}
     #flightMessagesTab_1 tr{height: 30px !important;}
     .row_fixed.fixed {position: fixed !important;top: 0 !important;left: 160px !important;z-index: 100 !important;}
-    .flight_number_box_right,.flight_number_box_left{width:25%!important;}
+    .flight_number_box_right,.flight_number_box_left{width:30%!important;}
+    .flight_number_box_center{width:40%!important}
     .airline-option, .airport-option {font-size: 11px;}
     .airline-option span, .airport-option span {display: inline-block;}
     .airline-option span.airline-option-iata {width: 20px;}

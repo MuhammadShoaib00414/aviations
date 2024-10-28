@@ -15,7 +15,7 @@ class AirlineSettingController extends Controller
     {
         $request->validate([
             'logo' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
-            'airline_id' => 'required|exists:airline,id',  
+            'airline_id' => 'required|exists:airline,id',
         ]);
 
         $airline = Airline::find($request->airline_id);
@@ -30,8 +30,8 @@ class AirlineSettingController extends Controller
 
             $file->move(public_path('storage/airline_img'), $filename);
 
-            $airline->picture = $filename;  
-            $airline->save(); 
+            $airline->picture = $filename;
+            $airline->save();
 
             session()->flash('success', 'Image uploaded successfully!');
 
@@ -72,19 +72,48 @@ class AirlineSettingController extends Controller
         ]);
     }
 
+    // public function saveAirportFields(Request $request)
+    // {
+    //     $validatedData = $request->validate([
+    //         'airport_id' => 'required|integer',
+    //         'airline_id' => 'required|integer',
+    //         'delay_tolerance' => 'required|string|max:50',
+    //         'flight_numbers' => 'required|string|max:255', 
+    //         'delay_codes' => 'required|string|max:50',
+    //         'flight_auto_created_by' => 'required|string|max:255',
+    //     ]);
+    //     // dd($request->all());
+
+    //     AirlineSetting::updateOrCreate(
+    //         [
+    //             'airline_id' => $validatedData['airline_id'],
+    //             'airport_id' => $validatedData['airport_id']
+    //         ],
+    //         [
+    //             'delay_tol' => $validatedData['delay_tolerance'],
+    //             'flight_numbers' => $validatedData['flight_numbers'],
+    //             'delay_codes' => $validatedData['delay_codes'],
+    //             'flight_auto_created_by' => $validatedData['flight_auto_created_by'], // Save the new field
+    //         ]
+    //     );
+
+    //     Flasher::addSuccess('Settings updated successfully!');
+
+    //     return response()->json(['success' => true]);
+    // }
     public function saveAirportFields(Request $request)
     {
         $validatedData = $request->validate([
             'airport_id' => 'required|integer',
             'airline_id' => 'required|integer',
             'delay_tolerance' => 'required|string|max:50',
-            'flight_numbers' => 'required|string|max:255', 
+            'flight_numbers' => 'required|string|max:255',
             'delay_codes' => 'required|string|max:50',
             'flight_auto_created_by' => 'required|string|max:255',
         ]);
-        // dd($request->all());
 
-        AirlineSetting::updateOrCreate(
+        // Update or create the main airline setting
+        $airlineSetting = AirlineSetting::updateOrCreate(
             [
                 'airline_id' => $validatedData['airline_id'],
                 'airport_id' => $validatedData['airport_id']
@@ -93,14 +122,40 @@ class AirlineSettingController extends Controller
                 'delay_tol' => $validatedData['delay_tolerance'],
                 'flight_numbers' => $validatedData['flight_numbers'],
                 'delay_codes' => $validatedData['delay_codes'],
-                'flight_auto_created_by' => $validatedData['flight_auto_created_by'], // Save the new field
+                'flight_auto_created_by' => $validatedData['flight_auto_created_by'],
             ]
         );
 
-        Flasher::addSuccess('Settings updated successfully!');
+        // Clear existing cabins for this airline setting to avoid duplicates
+        $airlineSetting->cabins()->delete();
 
+        // Define cabin types and save non-empty data
+        $cabinTypes = ['first_class', 'business_class', 'economy_class', 'premium_economy'];
+
+        foreach ($cabinTypes as $cabinType) {
+            $categories = $request->input("category_{$cabinType}", []);
+            $symbols = $request->input("symbol_{$cabinType}", []);
+
+            foreach ($categories as $index => $category) {
+                // Only insert if both category and symbol are provided
+                if (!empty($category) && isset($symbols[$index])) {
+                    $airlineSetting->cabins()->create([
+                        'cabin_type' => ucfirst(str_replace('_', ' ', $cabinType)),
+                        'category' => $category,
+                        'symbol' => $symbols[$index],
+                    ]);
+                }
+            }
+        }
+
+        Flasher::addSuccess('Settings and cabins updated successfully!');
         return response()->json(['success' => true]);
     }
+
+
+
+
+
 
 
     public function getAirportSettings(Request $request)
@@ -109,19 +164,34 @@ class AirlineSettingController extends Controller
             ->where('airport_id', $request->airport_id)
             ->first();
 
+        // Initialize an array to hold cabin data
+        $cabinData = [];
+
         if ($airlineSetting) {
+            // Fetch and organize cabin data by type
+            foreach (['First Class', 'Business Class', 'Economy Class', 'Premium Economy'] as $cabinType) {
+                $cabinData[$cabinType] = $airlineSetting->cabins()
+                    ->where('cabin_type', $cabinType)
+                    ->get(['category', 'symbol'])
+                    ->toArray();
+            }
+
+            // Return both main fields and cabins data in the response
             return response()->json([
                 'delay_tolerance' => $airlineSetting->delay_tol,
-                'flight_numbers' => $airlineSetting->flight_numbers, 
+                'flight_numbers' => $airlineSetting->flight_numbers,
                 'delay_codes' => $airlineSetting->delay_codes,
-                'flight_auto_created_by' => $airlineSetting->flight_auto_created_by 
+                'flight_auto_created_by' => $airlineSetting->flight_auto_created_by,
+                'cabins' => $cabinData // Include cabin data in the response
             ]);
         } else {
+            // If no airlineSetting is found, return empty fields
             return response()->json([
                 'delay_tolerance' => '',
                 'flight_numbers' => '',
                 'delay_codes' => '',
-                'flight_auto_created_by' => '' 
+                'flight_auto_created_by' => '',
+                'cabins' => [] // Include an empty cabins array
             ]);
         }
     }
