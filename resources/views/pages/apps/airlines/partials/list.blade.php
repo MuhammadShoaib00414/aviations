@@ -678,6 +678,17 @@
                     });
                 }
             });
+            $('#imageEditorModal').on('hidden.bs.modal', function() {
+                if (cropper) {
+                    cropper.destroy();
+                    cropper = null;
+                }
+
+                if (!imageSaved) {
+                    fileInput.value = '';
+                    imagePreview.src = originalImageSrc; // Reset to original image if no save
+                }
+            });
 
 
             function attachButtonListeners() {

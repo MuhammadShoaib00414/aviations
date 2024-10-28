@@ -9,10 +9,10 @@ class CreateAirlineCabinsTable extends Migration
     {
         Schema::create('airline_cabins', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('airline_setting_id'); // Foreign key to airline_settings
-            $table->string('cabin_type'); // E.g., 'First Class', 'Business Class'
-            $table->string('category')->nullable(); // E.g., 'Long Haul', 'Short Haul'
-            $table->string('symbol')->nullable(); // Cabin symbol, if any
+            $table->unsignedBigInteger('airline_setting_id'); 
+            $table->string('cabin_type'); 
+            $table->string('category')->nullable(); 
+            $table->string('symbol')->nullable(); 
             $table->timestamps();
 
             // Foreign key constraint
