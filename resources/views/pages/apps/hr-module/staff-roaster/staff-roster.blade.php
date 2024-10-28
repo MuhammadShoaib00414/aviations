@@ -1043,8 +1043,29 @@
 
         <script>
             $(document).ready(function() {
-                var conditionsTable = $('#conditionsTable').DataTable();
 
+                var conditionsTable = $('#conditionsTable').DataTable({
+                    ajax: {
+                        url: '{{ route("hr.conditions.data") }}', // Route for loading conditions data
+                        type: 'GET',
+                        dataSrc: 'data' // DataTables expects the key 'data' for the array of items
+                    },
+                    pageLength: 500, 
+                    lengthMenu: [ [10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"] ],
+                    columns: [
+                        { data: 'id', title: 'ID' },
+                        { data: 'name', title: 'Name' },
+                        {
+                            data: null,
+                            title: 'Actions',
+                            render: function(data, type, row) {
+                                return `<button class="editBtn" data-id="${row.id}" data-name="${row.name}">Edit</button>
+                                        <button class="deleteBtn">Delete</button>`;
+                            }
+                        }
+                    ]
+                });
+                
                 $('#submitCondition').on('click', function(e) {
                     e.preventDefault();
 
