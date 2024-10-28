@@ -200,11 +200,11 @@ class StaffWatchController extends Controller
         }
         $rosterDate = Carbon::createFromFormat('d-M-y', $startDate->format('d-M-y'));
         $rosterEndDate=$rosterDate->addDay();
-        $rosterEndDate = $rosterEndDate->format('d-M-y');
+        $rosterEndDate = $rosterEndDate->format('Y-m-d');
 
         $rosterDateStart = Carbon::createFromFormat('d-M-y', $startDate->format('d-M-y'));
         $rosterStartDate= $rosterDateStart->subDay();
-        $rosterStartDate = $rosterStartDate->format('d-M-y');
+        $rosterStartDate = $rosterStartDate->format('Y-m-d');
 
         $departure_flights = DB::table('airline_sla_services')
                 ->select(

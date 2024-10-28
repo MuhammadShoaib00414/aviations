@@ -145,24 +145,24 @@
                         </div>
                         <div class="row">
                             <div class="col">
-                                <input type="text"
+                                {{-- <input type="text"
                                     class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="icao"
-                                    id="icao_data" maxlength="3" value="{{ $airline_code->icao }}">
+                                    id="icao_data" maxlength="3" value="{{ $airline_code->icao }}"> --}}
                             </div>
                             <div class="col">
-                                <input type="text"
+                                {{-- <input type="text"
                                     class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="iata"
-                                    id="iata_data" maxlength="4" value="{{ $airline_code->iata }}">
+                                    id="iata_data" maxlength="4" value="{{ $airline_code->iata }}"> --}}
                             </div>
                             <div class="col">
-                                <input type="text"
+                                {{-- <input type="text"
                                     class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="iata_form" id="iata_form"
-                                    value="{{ $airline_code->iata_form }}">
+                                    value="{{ $airline_code->iata_form }}"> --}}
                             </div>
                             <div class="col">
-                                <input type="text"
+                                {{-- <input type="text"
                                     class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="callsign"
-                                    id="callsign_data" value="{{ $airline_code->callsign }}">
+                                    id="callsign_data" value="{{ $airline_code->callsign }}"> --}}
                             </div>
                         </div>
                     </div>

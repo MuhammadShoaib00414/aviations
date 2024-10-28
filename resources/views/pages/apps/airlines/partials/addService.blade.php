@@ -330,7 +330,7 @@
                 </div>
             </form>
 
-            <button class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1" type="button" id="btnsla">Save Changes <i class="fa-save fa-solid"></i></button>
+            <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap " type="button" id="btnsla">Save <i class="fa-save fa-solid"></i></button>
 
         </div>
     </div>

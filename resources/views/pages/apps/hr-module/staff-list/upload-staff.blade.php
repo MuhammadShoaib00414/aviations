@@ -7,7 +7,7 @@
     <div class="d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
-                <li><a href="#" >HR</a></li>
+                <li><a href="#">HR</a></li>
                 <li><a href="#" class="secondStep">Upload Staff</a></li>
             </ul>
         </div>
@@ -19,12 +19,19 @@
             <div class="col-sm-8 d-flex mt-4 ms-4">
                 <label class="w-175px">Excel File</label>
                 <div class="input-group me-6">
-                    <input id="file" name="file" type="file" accept=".xlsx, .xls" class="rounded input w-200px">
+                    <input id="file" name="file" type="file" accept=".xlsx, .xls"
+                        class="rounded input w-200px">
                 </div>
             </div>
 
             <div class="col-sm-8 d-flex mt-4">
-                <button class="submitButton uploadButton">Upload</button>
+                <button type="submit"
+                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0">
+                    Upload <i class="ki-duotone ki-exit-up text-white fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                </button>
             </div>
         </div>
     </form>
@@ -38,22 +45,22 @@
         </div>
         <table class="table align-middle tableStandard mt-4">
             <thead class="text-center">
-            <tr class="align-middle">
-                <th class="px-5 text-nowrap">Staff Number</th>
-                <th class="px-5 text-nowrap">First Name</th>
-                <th class="px-5 text-nowrap">Last Name</th>
-                <th class="px-5 text-nowrap">DOB</th>
-                <th class="px-5 text-nowrap">DOJ</th>
-                <th class="px-5 text-nowrap">Cost Center</th>
-                <th class="px-5 text-nowrap">Station</th>
-                <th class="px-5 text-nowrap">Email</th>
-                <th class="px-5 text-nowrap">Department</th>
-                <th class="px-5 text-nowrap">Position</th>
-                <th class="px-5 text-nowrap">Gender</th>
-            </tr>
+                <tr class="align-middle">
+                    <th class="px-5 text-nowrap">Staff Number</th>
+                    <th class="px-5 text-nowrap">First Name</th>
+                    <th class="px-5 text-nowrap">Last Name</th>
+                    <th class="px-5 text-nowrap">DOB</th>
+                    <th class="px-5 text-nowrap">DOJ</th>
+                    <th class="px-5 text-nowrap">Cost Center</th>
+                    <th class="px-5 text-nowrap">Station</th>
+                    <th class="px-5 text-nowrap">Email</th>
+                    <th class="px-5 text-nowrap">Department</th>
+                    <th class="px-5 text-nowrap">Position</th>
+                    <th class="px-5 text-nowrap">Gender</th>
+                </tr>
             </thead>
             <tbody id="staffTableBody">
-            <!-- Rows will be appended here -->
+                <!-- Rows will be appended here -->
             </tbody>
         </table>
     </div>
@@ -82,7 +89,8 @@
                 contentType: false,
                 processData: false,
                 headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content') // Add the CSRF token here
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
+                        'content') // Add the CSRF token here
                 },
                 success: function(response) {
                     // Clear the existing table rows

@@ -61,7 +61,7 @@
                  <i class="fa-refresh  fa-solid"></i>   </button>
                 </div>
                 <div class="col-lg-1 col-sm-6 mt-1 px-1">
-                    <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-100px">
+                    <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px">
                         Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
 
                                         <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
@@ -110,7 +110,7 @@
         </div>
         <div class="col-sm-5 mt-1 pe-lg-8">
             <div class="d-flex justify-content-end exportBtns pe-4">
-                <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                         data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -136,7 +136,7 @@
                 </div>
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                             data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-filter fs-2">
                             <span class="path1"></span>

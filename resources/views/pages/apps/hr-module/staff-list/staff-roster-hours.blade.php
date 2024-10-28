@@ -118,6 +118,8 @@
                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
                             role="tab" aria-selected="false" href="#yearly" data-bs-toggle="tab" tabindex="-1">
                             Yearly
+                            <span class="underline"></span>
+
                         </a>
                     </li>
                 </ul>
@@ -165,7 +167,7 @@
                                     </div>
                                     <div id="kt_datatable_export_buttons" class="d-none"></div>
                                     <div data-kt-docs-table-toolbar="base">
-                                        <button type="button" class="btn btn-primary btn-sm"
+                                        <button type="button" class="btn btn-primary btn-sm w-95px"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-filter fs-2">
                                                 <span class="path1"></span>
@@ -277,7 +279,7 @@
                                     </div>
                                     <div id="kt_datatable_export_buttons" class="d-none"></div>
                                     <div data-kt-docs-table-toolbar="base">
-                                        <button type="button" class="btn btn-primary btn-sm"
+                                        <button type="button" class="btn btn-primary btn-sm w-95px"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-filter fs-2">
                                                 <span class="path1"></span>
@@ -393,7 +395,7 @@
                                     </div>
                                     <div id="kt_datatable_export_buttons" class="d-none"></div>
                                     <div data-kt-docs-table-toolbar="base">
-                                        <button type="button" class="btn btn-primary btn-sm"
+                                        <button type="button" class="btn btn-primary btn-sm w-95px"
                                             data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                             <i class="ki-duotone ki-filter fs-2">
                                                 <span class="path1"></span>

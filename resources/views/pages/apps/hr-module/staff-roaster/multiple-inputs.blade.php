@@ -164,9 +164,7 @@
                 </div>
             </div>
             <div class="col-12 d-flex align-items-center justify-content-between mt-4">
-                <button class="submitButton addRow">
-                    Add
-                </button>
+                <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center ">Save <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>
