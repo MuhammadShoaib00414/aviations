@@ -828,11 +828,15 @@
                                 }
                             },
                             {
-                                "data": "dep_time",
+                                "data": null,
                                 "title": "DEP",
                                 className: "text-nowrap ",
                                 "render": function(data) {
-                                    return  "<div class='td-dep_time'>"+data+"</div>"
+                                    if(data.update_atd == 1){
+                                        return data.dep_time+" <div class='spinner-grow text-primary' style='color:blue!important;width:8px!important;height:8px!important' role='status'><span class='visually-hidden'>Loading...</span></div>";
+                                    } else {
+                                        return  "<div class='td-dep_time'>"+data.dep_time+"</div>"
+                                    }
                                 }
                             },
                             {
@@ -912,11 +916,15 @@
                                 }
                             },
                             {
-                                "data": "arr_time",
+                                "data": null,
                                 "title": "ARR",
                                 className: "text-nowrap ",
-                                "render": function(data, type, row) {
-                                    return  "<div class='td-arr_time'>"+data+"</div>"
+                                "render": function(data) {
+                                    if(data.update_ata == 1){
+                                        return data.arr_time+" <div class='spinner-grow text-primary' style='color:blue!important;width:8px!important;height:8px!important' role='status'><span class='visually-hidden'>Loading...</span></div>";
+                                    } else {
+                                        return  data.arr_time;
+                                    }
                                 }
                             },
                             {
@@ -1000,11 +1008,15 @@
                                 }
                             },
                             {
-                                "data": "dep_time",
+                                "data": null,
                                 "title": "DEP",
                                 className: "text-nowrap ",
                                 "render": function(data) {
-                                    return  "<div class='td-dep_time'>"+data+"</div>"
+                                    if(data.update_atd == 1){
+                                        return data.dep_time+" <div class='spinner-grow text-primary' style='color:blue!important;width:8px!important;height:8px!important' role='status'><span class='visually-hidden'>Loading...</span></div>";
+                                    } else {
+                                        return  "<div class='td-dep_time'>"+data.dep_time+"</div>"
+                                    }
                                 }
                             },
                             {
@@ -1084,11 +1096,15 @@
                                 }
                             },
                             {
-                                "data": "arr_time",
+                                "data": null,
                                 "title": "ARR",
                                 className: "text-nowrap ",
-                                "render": function(data, type, row) {
-                                    return  "<div class='td-arr_time'>"+data+"</div>"
+                                "render": function(data) {
+                                    if(data.update_ata == 1){
+                                        return data.arr_time+" <div class='spinner-grow text-primary' style='color:blue!important;width:8px!important;height:8px!important' role='status'><span class='visually-hidden'>Loading...</span></div>";
+                                    } else {
+                                        return  data.arr_time;
+                                    }
                                 }
                             },
                             {
@@ -1172,11 +1188,15 @@
                                 }
                             },
                             {
-                                "data": "dep_time",
+                                "data": null,
                                 "title": "DEP",
                                 className: "text-nowrap ",
                                 "render": function(data) {
-                                    return  "<div class='td-dep_time'>"+data+"</div>"
+                                    if(data.update_atd == 1){
+                                        return data.dep_time+" <div class='spinner-grow text-primary' style='color:blue!important;width:8px!important;height:8px!important' role='status'><span class='visually-hidden'>Loading...</span></div>";
+                                    } else {
+                                        return  "<div class='td-dep_time'>"+data.dep_time+"</div>"
+                                    }
                                 }
                             },
                             {
@@ -1255,12 +1275,17 @@
                                     }
                                 }
                             },
+                            
                             {
-                                "data": "arr_time",
+                                "data": null,
                                 "title": "ARR",
                                 className: "text-nowrap ",
-                                "render": function(data, type, row) {
-                                    return  "<div class='td-arr_time'>"+data+"</div>"
+                                "render": function(data) {
+                                    if(data.update_ata == 1){
+                                        return data.arr_time+" <div class='spinner-grow text-primary' style='color:blue!important;width:8px!important;height:8px!important' role='status'><span class='visually-hidden'>Loading...</span></div>";
+                                    } else {
+                                        return  data.arr_time;
+                                    }
                                 }
                             },
                             {
