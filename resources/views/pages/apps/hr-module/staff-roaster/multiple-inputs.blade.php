@@ -10,6 +10,22 @@
         <div class="row">
             <div class="col-12">
                 <div class="row px-3 mt-4">
+
+                    <div class="col-lg-2 col-sm-6 mt-4">
+                    <label class="pe-1 mb-0 w-75px">Airports</label>
+                    <div class="input-group">
+                        <select name="handling_airport" id="handling_airport" autocomplete="off"
+                            class="input rounded h-25px" onchange="loadEmployees(this.value)">
+                            <option value="">SELECT</option>
+                            @foreach ($handling_airlines as $handling_airline)
+                                <option value="{{ $handling_airline->id }}">
+                                    {{ $handling_airline->iata_code }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+    
+                </div>
                     <div class="col-lg-2 col-sm-6 mt-4">
                         <label class="pe-1 mb-0 w-75px">Staff</label>
                         <div class="input-group">
@@ -601,5 +617,24 @@
                 $('#CreateConditionMultiple').modal('show');
             });
         });
+
+        // $(document).ready(function() {
+        //     $('#dateSelect').select2({
+        //         placeholder: 'Select dates',
+        //         multiple: true,
+        //         width: 'resolve',
+        //         closeOnSelect: false,
+        //         templateSelection: function(selected) {
+        //             if (selected.length === 0) {
+        //                 return "Select dates"; 
+        //             } else if (selected.length === 1) {
+        //                 return `${selected[0].text || selected[0].id} selected`;
+        //             } else {
+        //                 return `${selected.length} dates selected`; 
+        //             }
+        //         }
+        //     });
+        // }); 
+
     </script>
 @endpush
