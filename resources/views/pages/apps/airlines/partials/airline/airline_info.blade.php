@@ -1,3 +1,4 @@
+
 <table class="table  dataTable no-footer mt-4 align-middle" id="kt_table_handling_airline_info">
     <thead>
         <tr>
@@ -45,11 +46,13 @@
             reportName: "Export Handling Airlines Infos",
             lengthChange: false,
             fixedHeader: true,
-            scrollX: true,
+            scrollX: false,
             fixedColumns: {
                 leftColumns: 3,
                 rightColumns: 1
             },
+            order: [[2, 'asc']],
+
             ajax: {
                 url: "{{ route('admin.airline-info.index') }}",
                 data: {

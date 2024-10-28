@@ -243,6 +243,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
 
         Route::post('/hr/edit-profile', [UserController::class, 'editprofile'])->name('update.account');
+        Route::post('picture', [UserController::class, 'updatePicture'])->name('update.picture');
         Route::post('/hr/edit-day-off', [UserController::class, 'editprofileDayOff'])->name('update.account.day-off');
         Route::post('/hr/edit-profile-user', [UserController::class, 'editprofileuser'])->name('update.accounts');
         Route::post('/hr/monthly/getdepartment', [ReportController::class, 'getdepartment'])->name('monthly.getdepartment');
@@ -296,6 +297,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Query Data Report
         Route::get('/querySearchReport', [RosterController::class, 'searchQueryReport'])->name('search.roster');
+        Route::get('/query/{id}/edit', [RosterController::class, 'editQueryReport'])->name('edit.query');
+        Route::post('/query/{id}', [RosterController::class, 'updateQueryData'])->name('query.update');
+        Route::delete('/query-delete/{id}', [RosterController::class, 'deleteQueryData'])->name('query.delete');
+
 
 
 
@@ -346,7 +351,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 
-        Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index'); 
+        Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
         Route::post('/admin/airlines/general/update', [AirlineController::class, 'generalupdate'])->name('airline.generalupdate');
         Route::get('/admin/airline/info', [AirlineController::class, 'airline_info'])->name('airline-info.index');
         Route::get('/admin/airline/sla', [AirlineController::class, 'sla'])->name('airline-sla.index');
@@ -496,12 +501,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/permissions/delete/{id}', [ModuleController::class, 'deletePermission']);
         Route::get('/permissions/edit/{id}', [ModuleController::class, 'permissionsedit']);
         Route::put('/permissions/update/{id}', [ModuleController::class, 'permissionsupdate']);
-        
+
 
         // roles
         Route::get('/roles', [RolesPermissionsController::class, 'index'])->name('roles.index');
         Route::get('/roles-permissions', [RolesPermissionsController::class, 'create'])->name('roles-permissions.create');
-    
+
 
 
 
@@ -674,7 +679,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/flight-tracker-history', 'pages.apps.flight-tracker.flighttracker');
 
         Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('flight-tracker.index');
-        
+
         Route::get('flight-tracker-data',[FlightTrackerController::class,'flightTrackerData'])->name('flight-tracker.flightTrackerData');
         Route::get('ft-flight-messages',[FlightTrackerController::class,'flightMessages'])->name('flight-tracker.flightMessages');
         Route::get('ft-airline-flight-numbers',[FlightTrackerController::class,'flightNumbersByAirline'])->name('flight-tracker.flightNumbersByAirline');
@@ -1670,4 +1675,3 @@ Route::get('test_flight', function () {
 Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
 });
- 
