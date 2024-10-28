@@ -4,6 +4,7 @@ namespace App\Http\Controllers\HRM;
 
 use App\Models\HRM\Attendance;
 use App\Models\HRM\Condition;
+use App\Models\HRM\Leave;
 use App\Models\HRM\Roster;
 use App\Models\HRM\Shift;
 use App\Models\LeaveApproval;
@@ -1845,21 +1846,42 @@ class StaffController extends Controller
                     ];
                 }
 
-                $onleave = $this->isOnLeaveDuringUserReport($from_date_leave, $to_date_leave, $employee);
-                if ($onleave) {
-                    $data[] = [
-                        'date' => $currentDate->format('d-M-Y'),
-                        'detail' => ' ',
-                        'airline' => ' ',
-                        'service' => ' ',
-                        'pln_start_datetime' => ' ',
-                        'act_start_datetime' => 'On Leave',  // Set this to "On Leave"
-                        'pln_release_datetime' => ' ',
-                        'act_release_datetime' => ' ',
-                        'break_time' => ' ',
-                        'rmks' => ' ',
-                    ];
+                $onLeaves = $this->isOnLeaveDuringUserReport($from_date_leave, $to_date_leave, $employee);
+
+                foreach ($onLeaves as $leave) {
+                    // Get the leave start and end dates
+                    $start_date = Carbon::parse($leave->start_date);
+                    $end_date = Carbon::parse($leave->end_date);
+
+                    // Loop through each day of the leave period
+                    for ($date = $start_date; $date->lte($end_date); $date->addDay()) {
+                        // Only add dates within the user-specified range
+                        if ($date->between(Carbon::parse($from_date_leave), Carbon::parse($to_date_leave))) {
+                            $formattedDate = $date->format('d-M-Y');
+
+                            // Check if this date already exists in $data to avoid duplicates
+                            if (!collect($data)->contains('date', $formattedDate)) {
+                                $data[] = [
+                                    'date' => $formattedDate,
+                                    'detail' => ' ',
+                                    'airline' => ' ',
+                                    'service' => ' ',
+                                    'pln_start_datetime' => ' ',
+                                    'act_start_datetime' => 'On Leave',
+                                    'pln_release_datetime' => ' ',
+                                    'act_release_datetime' => ' ',
+                                    'break_time' => ' ',
+                                    'rmks' => ' ',
+                                ];
+                            }
+                        }
+                    }
                 }
+
+
+
+
+
 
 
             }
@@ -1871,31 +1893,26 @@ class StaffController extends Controller
         return response()->json($data);
     }
 
+
     public function isOnLeaveDuringUserReport($from_date, $to_date, $employee)
     {
-        // Check if the employee is on leave during the date range
-        $onLeave = \DB::table('hrm_leaves')
-            ->where('employee_id', $employee->id)
+        $employee_id = $employee->id;
+
+        // Retrieve leave records that overlap with the specified date range
+        return Leave::where('employee_id', $employee_id)
             ->where('status', 'Approved')
             ->where(function ($query) use ($from_date, $to_date) {
-                $query->where(function ($subquery) use ($from_date, $to_date) {
-                    // Case 1: The leave fully covers the given date range
-                    $subquery->where('start_date', '<=', $from_date)
-                        ->where('end_date', '>=', $to_date);
-                })->orWhere(function ($subquery) use ($from_date, $to_date) {
-                    // Case 2: The leave starts before or within the date range and ends during or after the date range
-                    $subquery->whereBetween('start_date', [$from_date, $to_date])
-                        ->orWhereBetween('end_date', [$from_date, $to_date]);
-                })->orWhere(function ($subquery) use ($from_date, $to_date) {
-                    // Case 3: The leave starts before the date range and ends during or after the date range
-                    $subquery->where('start_date', '<=', $to_date)
-                        ->where('end_date', '>=', $from_date);
-                });
+                $query->whereBetween('start_date', [$from_date, $to_date])
+                    ->orWhereBetween('end_date', [$from_date, $to_date])
+                    ->orWhere(function ($subquery) use ($from_date, $to_date) {
+                        $subquery->where('start_date', '<=', $from_date)
+                            ->where('end_date', '>=', $to_date);
+                    });
             })
-            ->exists();
-        // dd($onLeave);
-        return $onLeave;
+            ->get();
     }
+
+
 
 
     // Total Roster Hours Report

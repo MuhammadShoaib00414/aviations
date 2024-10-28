@@ -568,6 +568,7 @@ class AirlineController extends Controller
                 ->rawColumns(['picture', 'name', 'icao', 'iata'])
                 ->make();
         }
+
     }
 
 
