@@ -2,11 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Role;
 use App\Models\Module;
 use App\Models\Permissions;
 use Illuminate\Http\Request;
 use App\Models\RolesPermission;
+use Illuminate\Validation\Rule;
+use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Config;
 use Spatie\Permission\Models\Permission;
 
@@ -16,13 +17,86 @@ class RolesPermissionsController extends Controller
     public function index()
     {
         // ::with('role', 'permission')->
-        $rolesPermissions = Permissions::get();
-        return view('pages.apps.roles.index', compact('rolesPermissions'));
+        $roles = Role::all();
+        return view('pages.apps.roles.index', compact('roles'));
     }
 
 
     public function create()
     {
+        $permissionsByModule = $this->permissionsByModule();
+        return view('pages.apps.roles.add-role', compact( 'permissionsByModule'));
+    }
+
+    // Store a new role-permission assignment
+    public function store(Request $request)
+    {
+        $request->validate([
+            'name' => 'required|unique:roles,name',
+        ]);
+
+        $role = Role::create(['name' => $request->input('name')]);
+        $role->syncPermissions($request->input('permissions'));
+        if($role)
+        {
+            return redirect()->back()->with('success', 'Role permission assigned successfully');
+        } else {
+            return redirect()->back()->with('success', 'Role not assigned something went wrong');
+        }
+    }
+    /**
+     * Show the form for editing the specified resource.
+     *
+     * @param  int  $id
+     * @return \Illuminate\Http\Response
+     */
+    public function edit($id)
+    {
+        $role = Role::find($id);
+        $permissionsByModule = $this->permissionsByModule();
+        return view('pages.apps.roles.edit',compact('role', 'permissionsByModule'));
+    }
+
+    // Update a role-permission assignment
+    public function update(Request $request, $id)
+    {
+        $request->validate([
+            'name' => [
+                'required',
+                'string',
+                Rule::unique('roles')->ignore($id),
+            ]
+        ]);
+    
+        $role = Role::findOrFail($id);
+        $role->update(['name' => $request->input('name')]);
+    
+        $syncStatus = $role->syncPermissions($request->input('permissions', [])); // Sync permissions
+    
+        return redirect()->back()->with(
+            'success', 
+            $syncStatus ? 'Role permission updated successfully' : 'Role not updated! Something went wrong'
+        );
+    }
+    
+
+    // Delete a role-permission assignment
+    public function destroy($id)
+    {
+        $role = Role::with('permissions')->find($id);
+
+        if ($role) {
+            if ($role->permissions) {
+                $role->revokePermissionTo($role->permissions);
+            }
+            $role->delete();
+        }
+
+        return redirect()->back()->with('success', 'Role permission deleted successfully');
+    }
+
+    private function permissionsByModule(){
+        
         $modules = Config::get('role.modules'); // List of modules
         $permissionsByModule = [];
         foreach ($modules as $module => $permissions) {
@@ -31,45 +105,6 @@ class RolesPermissionsController extends Controller
                 $permissionsByModule[$module][$subModule] = Permission::where('name', 'like', "{$subModule}.%")->get();
             }
         }
-        $rolesPermissions = Module::with('children', 'permissions')->where('parent_id', 0)->get();
-        
-// dd($rolesPermissions);
-    // return view('permissions.index', compact('modules'));
-        // $rolesPermissions = Permissions::get();
-        return view('pages.apps.roles.add-role', compact('rolesPermissions', 'permissionsByModule'));
-    }
-
-    // Store a new role-permission assignment
-    public function store(Request $request)
-    {
-        $request->validate([
-            'role_id' => 'required|exists:roles,id',
-            'permission_id' => 'required|exists:permissions,id',
-        ]);
-
-        Permissions::create($request->all());
-
-        return redirect()->back()->with('success', 'Role permission assigned successfully');
-    }
-
-    // Update a role-permission assignment
-    public function update(Request $request, Permissions $rolesPermission)
-    {
-        $request->validate([
-            'role_id' => 'required|exists:roles,id',
-            'permission_id' => 'required|exists:permissions,id',
-        ]);
-
-        $rolesPermission->update($request->all());
-
-        return redirect()->back()->with('success', 'Role permission updated successfully');
-    }
-
-    // Delete a role-permission assignment
-    public function destroy(Permissions $rolesPermission)
-    {
-        $rolesPermission->delete();
-
-        return redirect()->back()->with('success', 'Role permission deleted successfully');
+        return $permissionsByModule;
     }
 }

@@ -494,7 +494,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         
 
         // roles
-        Route::get('/roles', [RolesPermissionsController::class, 'index'])->name('roles.index');
+        Route::resource('roles', RolesPermissionsController::class);
         Route::get('/roles-permissions', [RolesPermissionsController::class, 'create'])->name('roles-permissions.create');
     
 
