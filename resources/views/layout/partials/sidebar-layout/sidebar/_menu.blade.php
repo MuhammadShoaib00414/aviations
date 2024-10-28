@@ -56,7 +56,6 @@
 					<span class="menu-arrow"></span>
 				</span>
                 <div class="menu-sub menu-sub-accordion">
-                    <!-- @can('airline.view') -->
                     <div class="menu-item pt-1">
                         <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.airlines.index') ? 'active' : '' }}" href="{{ route('admin.airlines.index') }}">
                             <span class="menu-bullet ms-8">
