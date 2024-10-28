@@ -413,7 +413,7 @@ class AirlineController extends Controller
         $airlineId = Airline::where('id', $id)->first(['id', 'name']);
         $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
         $airline = Airline::where('id', $id)->first();
-        // $airline_code = Airline::select('iata', 'icao', 'callsign' , 'iata_form')->where('id', $airline->id)->first();
+        $airline_code = Airline::select('iata', 'icao', 'callsign' , 'iata_form')->where('id', $airline->id)->first();
         $airline_name = Airline::select('name')->where('id', $airline->id)->first();
         $countries = Country::select('id', 'name')->get();
         $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
@@ -481,7 +481,7 @@ class AirlineController extends Controller
                 'airline_name' => $airline_name,
                 'emailNotificationGroups' => $emailNotificationGroups,
                 'delayCodeGroups' => $delayCodeGroups,
-                // 'airline_code' => $airline_code,
+                'airline_code' => $airline_code,
                 'countryid' => $countryid,
                 'countries' => $countries,
                 'contact_airline' => $contact_airline,
