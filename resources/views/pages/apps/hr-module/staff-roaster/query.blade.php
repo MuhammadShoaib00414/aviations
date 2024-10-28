@@ -334,8 +334,7 @@
             });
         });
 
-        var  queryDataTable;
-
+        // var queryDataTable = $('#queryTable').DataTable({});
         $(document).on('click', '#searchBtn', function () {
             const staff_field_id = $('#staff_field_id').val();
             const condition_field_id = $('#condition_field_id').val();
@@ -367,7 +366,7 @@
                         $('#queryTable').DataTable().clear().destroy();
                     }
 
-                   $queryDataTable =   $('#queryTable').DataTable({
+                   queryDataTable =   $('#queryTable').DataTable({
                         processing: true,
                         paging: true,
                         pageLength: 500,
@@ -496,10 +495,7 @@
                 },
                 success: function (response) {
                     $('#EditQuery').modal('hide');
-                    $('#queryTable').DataTable().ajax.reload();
-
-                    // Display success message
-                    alert(response.message);
+                    $("#searchBtn").click();
                 },
                 error: function () {
                     alert('Failed to update data. Please try again.');
