@@ -21,6 +21,10 @@
     @section('title')
         Staff Roster
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class="container-fluid">
         <div class="main-logo mt-6">
@@ -376,7 +380,7 @@
             <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel"
                 aria-labelledby="trainingsTab-tab">
 
-                <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+                <ul id="airlineTabList"  class="nav nav-tabs nav-line-tabs mb-3" role="tablist" >
                     @foreach ($handling_airlines as $handling_airline)
                         <li class="nav-item-inner ms-2" role="presentation">
                             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative"
@@ -390,31 +394,32 @@
                     @endforeach
                 </ul>
                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
-                    <li class="nav-item-inner ms-2" role="presentation">
-                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
-                            role="tab" aria-selected="false" href="#List" data-bs-toggle="tab"
-                            tabindex="-1">
-                            List
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-{{--                    <li class="nav-item-inner ms-2" role="presentation">--}}
-{{--                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"--}}
-{{--                            role="tab" aria-selected="false" href="#Create" data-bs-toggle="tab"--}}
-{{--                            tabindex="-1">--}}
-{{--                            Create--}}
-{{--                            <span class="underline"></span>--}}
-{{--                        </a>--}}
-{{--                    </li>--}}
-                    <li class="nav-item-inner ms-2" role="presentation">
-                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                            role="tab" aria-selected="false" href="#MultipleInput" data-bs-toggle="tab"
-                            tabindex="-1">
-                            Multiple Input
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                </ul>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative active"
+                        role="tab" aria-selected="true" href="#List" data-bs-toggle="tab">
+                        List
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative"
+                        role="tab" aria-selected="false" href="#CreateMultiple" data-bs-toggle="tab">
+                        Create
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative"
+                        role="tab" aria-selected="false" href="#Query" data-bs-toggle="tab">
+                        Query
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative"
+                        role="tab" aria-selected="false" href="#Conditions" data-bs-toggle="tab">
+                        Condition
+                    </a>
+                </li>
+            </ul>
+
                 <div class="tab-content">
                     <div class="tab-pane fade show active" id="List" role="tabpanel"
                         aria-labelledby="flightsTab-tab">
@@ -487,27 +492,7 @@
                             </table>
                         </div>
                     </div>
-{{--                    <div class="tab-pane fade" id="Create" role="tabpanel" aria-labelledby="flightsTab-tab">--}}
-{{--                        @include('pages.apps.hr-module.staff-roaster.create')--}}
-{{--                    </div>--}}
-                    <div class="tab-pane fade  " id="MultipleInput" role="tabpanel"
-                        aria-labelledby="flightsTab-tab">
-                        <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
-                            <li class="nav-item-inner" role="presentation"><a
-                                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0 active"
-                                    role="tab" data-bs-toggle="tab" href="#CreateMultiple" data-folder-id="9">
-                                    Create</a></li>
-                            <li class="nav-item-inner" role="presentation"><a
-                                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
-                                    role="tab" data-bs-toggle="tab" href="#Query" data-folder-id="9">
-                                    Query</a></li>
-                            <li class="nav-item-inner" role="presentation"><a
-                                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
-                                    role="tab" data-bs-toggle="tab" href="#Conditions" data-folder-id="9">
-                                    Condition</a></li>
-                        </ul>
-                        <div class="tab-content">
-                            <div class="tab-pane fade show active" id="CreateMultiple">
+                    <div class="tab-pane fade show " id="CreateMultiple">
                                 @include('pages.apps.hr-module.staff-roaster.multiple-inputs')
                             </div>
 
@@ -572,7 +557,7 @@
                                                 <div class="modal-header darkbluebg text-white px-2 py-0">
                                                     <h5 class="modal-title fs-6 text-white fw-bold" id="modalTitle">
                                                         Add
-                                                        New Condition</h5>
+                                                        New Conditionnn</h5>
                                                     <button type="button"
                                                         class="close w-30px rounded-circle deleteBtn"
                                                         data-bs-dismiss="modal" aria-label="Close">
@@ -603,8 +588,6 @@
                                 </div>
 
                             </div>
-                        </div>
-                    </div>
 
                 </div>
             </div>
@@ -1065,33 +1048,32 @@
                 $('#submitCondition').on('click', function(e) {
                     e.preventDefault();
 
-                    var conditionId = $('#condition_id').val();
-                    var url = conditionId ? "{{ route('hr.condition.update', '') }}/" + conditionId :
-                        "{{ route('hr.condition.store') }}";
-                    var type = conditionId ? 'PUT' : 'POST';
+        var conditionId = $('#condition_id').val();
+        var url = conditionId ? "{{ route('hr.condition.update', '') }}/" + conditionId : "{{ route('hr.condition.store') }}";
+        var type = conditionId ? 'PUT' : 'POST';
 
-                    // Get form data
-                    var formData = {
-                        '_token': $('input[name="_token"]').val(),
-                        'condition_name': $('#condition_name').val()
-                    };
+        // Get form data
+        var formData = {
+            '_token': $('input[name="_token"]').val(),
+            'condition_name': $('#condition_name').val()
+        };
 
-                    // AJAX request to submit form data
-                    $.ajax({
-                        url: url, // Laravel route
-                        type: type,
-                        data: formData,
-                        success: function(response) {
-                            // Hide the modal
-                            $('#CreateCondition').modal('hide');
+        // AJAX request to submit form data
+        $.ajax({
+            url: url,
+            type: type,
+            data: formData,
+            success: function(response) {
+                // Hide the modal
+                $('#CreateCondition').modal('hide');
 
-                            // Show success Toastr message
-                            toastr.success(conditionId ? 'Condition updated successfully!' :
-                                'Condition added successfully!');
+                $.get('/get-flash-message', function(flasherHtml) {
+                                $('#flash-message-container').html(flasherHtml);
+                            });
 
-                            // Optionally, reset the form after successful submission
-                            $('#conditionForm')[0].reset();
-                            $('#condition_id').val(''); // Clear the condition_id field
+                // Reset form after submission
+                $('#conditionForm')[0].reset();
+                $('#condition_id').val(''); // Clear the condition_id field
 
                             // Reload the DataTable with new data
                             conditionsTable.ajax.reload();
@@ -1104,34 +1086,35 @@
                 });
 
 
+
                 // Handle edit button click
-                $('.editCondition').on('click', function() {
-                    var conditionId = $(this).data('id');
-                    var conditionName = $(this).data('name');
+                // $('.editBtn').on('click', function() {
+                //     var conditionId = $(this).data('id');
+                //     var conditionName = $(this).data('name');
 
-                    // Populate modal with existing data
-                    $('#condition_id').val(conditionId);
-                    $('#condition_name').val(conditionName);
+                //     // Populate modal with existing data
+                //     $('#condition_id').val(conditionId);
+                //     $('#condition_name').val(conditionName);
 
-                    // Change modal title
-                    $('#modalTitle').text('Edit Condition');
+                //     // Change modal title
+                //     $('#modalTitle').text('Edit Condition');
 
-                    // Show the modal
-                    $('#CreateCondition').modal('show');
-                });
+                //     // Show the modal
+                //     $('#CreateCondition').modal('show');
+                // });
 
-                // Handle add button click
-                $('.addBtn').on('click', function() {
-                    // Reset modal for adding a new condition
-                    $('#conditionForm')[0].reset();
-                    $('#condition_id').val(''); // Clear the condition_id field
+                // // Handle add button click
+                // $('.addBtn').on('click', function() {
+                //     // Reset modal for adding a new condition
+                //     $('#conditionForm')[0].reset();
+                //     $('#condition_id').val(''); // Clear the condition_id field
 
-                    // Change modal title
-                    $('#modalTitle').text('Add New Condition');
+                //     // Change modal title
+                //     $('#modalTitle').text('Add New Condition');
 
-                    // Show the modal
-                    $('#CreateCondition').modal('show');
-                });
+                //     // Show the modal
+                //     $('#CreateCondition').modal('show');
+                // });
             });
         </script>
 
@@ -1169,6 +1152,8 @@
                     }
                 });
             }
+            document.getElementById("airlineTabList").style.display = "none";
+
         </script>
     @endpush
 </x-fullscreen-layout>

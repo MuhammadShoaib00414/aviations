@@ -27,7 +27,7 @@
             <div class="col-sm-8 d-flex mt-4">
                 <button type="submit"
                     class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0">
-                    Upload <i class="ki-duotone ki-exit-up fs-2">
+                    Upload <i class="ki-duotone ki-exit-up text-white fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>

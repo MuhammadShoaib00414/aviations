@@ -83,11 +83,11 @@
                                                         </div>
                                                     </td>
                                                     <td class="text-start text-nowrap">{{ $row->icao }} | {{ $row->iata }} | {{ $row->name }}</td>
-                                                    <td>
-                                                        <input type="checkbox" class="form-check-input row-checkbox" id="select-all-checkbox">
+                                                    <td class="text-center">
+                                                        <input type="checkbox" class="form-check-input row-checkbox h-15px w-15px rounded-0 my-1" id="select-all-checkbox" style="border-radius: 3px !important;">
                                                     </td>
                                                     @foreach ($services as $service)
-                                                        <td>
+                                                        <td class="text-center">
                                                             @php
                                                                 $isChecked = '';
                                                                 $isCheckedDisable = '';
@@ -100,13 +100,14 @@
                                                                 $isChecked = $serviceMarked ? 'checked' : '';
                                                             @endphp
                                                             <div class="checkbox-container">
-                                                                <input class="form-check-input single-checkbox {{ $isCheckedDisable ? '' : 'hidden' }}"
+                                                                <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox {{ $isCheckedDisable ? '' : 'hidden' }}"
                                                                     value=""
                                                                     data-airline-id="{{ $row->id }}"
                                                                     data-service-id="{{ $service->id }}"
                                                                     data-airport-id="{{ $userDetail->user->airport_id }}"
                                                                     data-user-id="{{ $userDetail->user->id }}"
-                                                                    type="checkbox" {{ $isChecked }}>
+                                                                    type="checkbox" {{ $isChecked }}
+                                                                    style="border-radius: 3px !important;">
                                                             </div>
                                                         </td>
                                                     @endforeach
@@ -119,7 +120,7 @@
 
                                 </div>
                                 <div class=" d-flex justify-content-end w-100">
-                                    <button type="button" class="blueBtn submitButton" id="submitSelection">Submit</button>
+                                    <button type="button" id="submitSelection" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                                 </div>
                         </div>
                     </div>

@@ -213,6 +213,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //Conditions
         Route::post('/conditions', [MainDepartmentController::class, 'condition_store'])->name('condition.store');
+        // In web.php
+        Route::get('/conditions-data', [MainDepartmentController::class, 'getConditionsData'])->name('conditions.data');
+
         Route::put('/conditions/update/{id}', [MainDepartmentController::class, 'condition_update'])->name('condition.update');
 
         // My Duties
