@@ -1,0 +1,90 @@
+@extends('layouts.master')
+@section('main-content')
+    <style>
+        .noselect {
+            -webkit-touch-callout: none;
+            -webkit-user-select: none;
+            -khtml-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .button {
+            cursor: pointer;
+            font-family: 'Libre Barcode 39 Text', cursive;
+            font-size: 40px;
+            background: none;
+            border: none;
+        }
+
+        /* General Print Styling */
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+                line-height: 1.2; /* Adjust line-height for better spacing */
+                font-size: 12px; /* Control font size to avoid excessive space */
+            }
+
+            .btn, .btn-danger {
+                display: none !important; /* Hide buttons on print */
+            }
+
+            .print-content {
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Remove padding and margins for tables, divs, and other block elements */
+            table {
+                margin: 0;
+                padding: 0;
+                border-collapse: collapse; /* Ensure no additional space in tables */
+                width: 100%;
+            }
+
+            td, th {
+                padding: 2px; /* Reduce padding within table cells */
+            }
+
+            /* Remove any extra spacing between divs */
+            div, h4, p {
+                margin: 0;
+                padding: 0;
+            }
+
+            /* Tighten space between blocks of content */
+            .receipt-section {
+                page-break-inside: avoid; /* Prevent page breaks inside important content */
+                margin-bottom: 0; /* No bottom margin */
+            }
+
+            /* Ensure all receipts stay on the same page */
+            .receipt-section {
+                page-break-after: avoid;
+            }
+        }
+    </style>
+
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Barcode+39+Text&display=swap" rel="stylesheet">
+
+    @foreach($awbs as $awb)
+
+        <div class="receipt-section">
+            @include('awbs.receipts.receipt_1')
+            @include('awbs.receipts.receipt_2')
+            @include('awbs.receipts.receipt_3')
+        </div>
+
+    @endforeach
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            window.onload = function () {
+                window.print();
+            };
+        });
+    </script>
+@endsection

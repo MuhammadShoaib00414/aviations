@@ -1,29 +1,23 @@
-<div class="row mt-4">
-    <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
-        <label class="w-60px">Airport</label>
-        <select class="input w-115px rounded h-25px">
-            <option value="airline1">FRA</option>
-            <option value="airline2">HAM</option>
-            <option value="airline3">DUS</option>
-            <option value="airline3">MUC</option>
-            <option value="airline3">STR</option>
-        </select>
+
+<form id="expirySummaryReportForm">
+    <div class="row mt-4">
+        <div class="col-lg-2 col-sm-6 mt-4 px-2  d-flex">
+            <label class="w-60px">Airport</label>
+            <select class="input w-115px rounded h-25px" name="exp_airport_id" id="exp_airport_id">
+                <option value="" disabled selected>Select Airport</option>
+                @foreach($airports as $airport)
+                    <option value="{{ $airport->id }}">{{ $airport->icao_code }}</option>
+                @endforeach
+            </select>
+        </div>
+
+        <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
+            <button type="submit" class="submitButton">
+                Submit
+            </button>
+        </div>
     </div>
-    <div class="col-lg-3 col-sm-6 mt-4 px-2  d-flex">
-        <input class="form-check-input w-15px h-15px mt-1-3" type="radio">
-        <label class="w-100px fs-5">Report Type</label>
-        <select class="input w-115px rounded h-25px">
-            <option value="airline1">Sector 1</option>
-            <option value="airline2">Sector 2</option>
-            <option value="airline3">Sector 3</option>
-        </select>
-    </div>
-    <div class="col-lg-1 col-sm-6 mt-1 d-flex justify-content-end">
-        <button type="submit" class="submitButton">
-            Submit
-        </button>
-    </div>
-</div>
+</form>
 
 <div class="table-responsive">
     <table class="table mt-4 tableStandard" id="expirySummaryTable">
@@ -42,11 +36,8 @@
             <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Min Hrs</th>
             <th class="px-5 align-middle" rowspan="2" nowrap="nowrap">Max Hrs</th>
             @foreach ($license_approvals as $licenseApproval)
-                <th class="px-5 align-middle" colspan="3" nowrap="nowrap">
-                    {{ $licenseApproval->name }}
-                </th>
+                <th class="px-5 align-middle" colspan="3" nowrap="nowrap">{{ $licenseApproval->name }}</th>
             @endforeach
-
         </tr>
         <tr>
             @foreach ($license_approvals as $licenseApproval)
@@ -59,55 +50,47 @@
         <tbody>
         @foreach ($hrm_employees as $employee)
             <tr>
-                <td>{{ $employee->id }}</td>
+                <td>{{ $loop->iteration }}</td>
                 <td>{{ $employee->first_name }}</td>
                 <td>{{ $employee->last_name }}</td>
-                <td>
-                    {{ $employee->user && $employee->user->airport ? $employee->user->airport->icao_code : 'N/A' }}
-                </td>
-
-                <td>{{ $employee->company }}</td>
-                <td>{{ $employee->department ? $employee->department->name : 'No Department' }}</td>
-                <td>{{ $employee->position ? $employee->position->name : 'No Position' }}</td>
-                <td>{{ $employee->staff_no }}</td>
+                <td>{{ $employee->user && $employee->user->airport ? $employee->user->airport->icao_code : 'N/A' }}</td>
+                <td>{{ $employee->company ?? '-' }}</td>
+                <td>{{ $employee->department ? $employee->department->name : '-' }}</td>
+                <td>{{ $employee->position ? $employee->position->name : '-' }}</td>
+                <td>{{ $employee->employee_id }}</td>
                 <td>{{ $employee->email }}</td>
-                <td>{{ $employee->company_doj ? \Carbon\Carbon::parse($employee->company_doj)->format('d M Y') : 'N/A' }}</td>
+                <td>{{ $employee->company_doj ? \Carbon\Carbon::parse($employee->company_doj)->format('d M Y') : '-' }}</td>
                 <td>{{ $employee->min_hours }}</td>
                 <td>{{ $employee->max_hours }}</td>
                 @foreach ($license_approvals as $licenseApproval)
                     @php
-                        // Find the attached license for this employee and license approval
                         $license = $employee->attachLicenses->firstWhere('license_id', $licenseApproval->id);
                         $dex = $license ? $license->dex : null;
-                        $currentDate = \Carbon\Carbon::now();
                     @endphp
-
-                        <!-- DOI Field (Make it clickable to open the modal) -->
-                    <!-- DOI Field (Only clickable if DOI exists) -->
+                        <!-- DOI Field -->
                     <td>
-                        @if (!$license || !$license->doi)
-                            <span class="text-center"></span>
-                        @else
+                        @if ($license && $license->doi)
                             <span class="clickable-na text-center" data-license-id="{{ $licenseApproval->id }}" data-employee-id="{{ $employee->id }}" data-field="doi">
-                        {{ \Carbon\Carbon::parse($license->doi)->format('d M Y') }}
-                    </span>
-                        @endif
-                    </td>
-
-                    <!-- DEX Field (Only clickable if DEX exists) -->
-                    <td>
-                        @if (!$license || !$license->dex)
-                            <span class="text-center">Un Assign</span>
+                                    {{ \Carbon\Carbon::parse($license->doi)->format('d M Y') }}
+                                </span>
                         @else
-                            <span class="clickable-na text-center" data-license-id="{{ $licenseApproval->id }}" data-employee-id="{{ $employee->id }}" data-field="dex">
-                        {{ \Carbon\Carbon::parse($license->dex)->format('d M Y') }}
-                    </span>
+                            <span class="text-center">-</span>
                         @endif
                     </td>
-
-                    <!-- Status Field (No changes needed for status field) -->
+                    <!-- DEX Field -->
+                    <td>
+                        @if ($license && $license->dex)
+                            <span class="clickable-na text-center" data-license-id="{{ $licenseApproval->id }}" data-employee-id="{{ $employee->id }}" data-field="dex">
+                                    {{ \Carbon\Carbon::parse($license->dex)->format('d M Y') }}
+                                </span>
+                        @else
+                            <span class="text-center">Un Assign</span>
+                        @endif
+                    </td>
+                    <!-- Status Field -->
                     <td>
                         @if (is_null($dex))
+                            <span class="text-center">-</span>
                         @elseif (\Carbon\Carbon::parse($dex)->lt(\Carbon\Carbon::now()))
                             <div class="bg-danger text-light text-center rounded w-75px fs-8 me-2">Expired</div>
                         @else
@@ -118,9 +101,9 @@
             </tr>
         @endforeach
         </tbody>
-
     </table>
 </div>
+
 <!-- Modal for Date Picker -->
 <div class="modal fade" id="datePickerModal" tabindex="-1" aria-labelledby="datePickerModalLabel" aria-hidden="true">
     <div class="modal-dialog">
@@ -148,23 +131,101 @@
     <script>
         $(document).ready(function() {
             $('#expirySummaryTable').DataTable({
-                "paging": true,
-                "searching": true,
-                "ordering": true,
-                "info": true,
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                 // fixedHeader: true,
                 // scrollX: true,
                 // fixedColumns: {
-                //     leftColumns: 2
+                //     leftColumns: 3
                 // }
             });
         });
+
+        $('#expirySummaryReportForm').submit(function (e) {
+            e.preventDefault();
+            var airportId = $('#exp_airport_id').val();
+
+            $.ajax({
+                url: '{{ url("/staff-reports") }}', // Server-side route
+                type: 'GET',
+                data: { exp_airport_id: airportId },
+                success: function(response) {
+                    // Clear existing table rows
+                    $('#expirySummaryTable tbody').empty();
+
+                    // Loop through the employees and append rows
+                    $.each(response.hrm_employees, function(index, employee) {
+                        var row = '<tr>' +
+                            '<td>' + (index + 1) + '</td>' +
+                            '<td>' + employee.first_name + '</td>' +
+                            '<td>' + employee.last_name + '</td>' +
+                            '<td>' + (employee.user && employee.user.airport ? employee.user.airport.icao_code : 'N/A') + '</td>' +
+                            '<td>' + (employee.company || '-') + '</td>' +
+                            '<td>' + (employee.department ? employee.department.name : '-') + '</td>' +
+                            '<td>' + (employee.position ? employee.position.name : '-') + '</td>' +
+                            '<td>' + employee.employee_id + '</td>' +
+                            '<td>' + employee.email + '</td>' +
+                            '<td>' + (employee.company_doj ? moment(employee.company_doj).format('D MMM YYYY') : '-') + '</td>' +
+                            '<td>' + employee.min_hours + '</td>' +
+                            '<td>' + employee.max_hours + '</td>';
+
+                        // Loop through license approvals
+                        $.each(response.license_approvals, function(index, licenseApproval) {
+                            var license = employee.attach_licenses ? employee.attach_licenses.find(lic => lic.license_id === licenseApproval.id) : null;
+                            var dex = license ? license.dex : null;
+
+                            // DOI Field
+                            row += '<td>' + (license && license.doi ? moment(license.doi).format('D MMM YYYY') : '-') + '</td>';
+
+                            // DEX Field
+                            row += '<td>';
+                            if (license && dex) {
+                                row += '<span class="clickable-na text-center" data-license-id="' + licenseApproval.id + '" data-employee-id="' + employee.id + '" data-field="dex">';
+                                row += moment(dex).format('D MMM YYYY') + '</span>';
+                            } else {
+                                row += '<span class="text-center">Un Assign</span>';
+                            }
+                            row += '</td>';
+
+                            // Status Field
+                            row += '<td>';
+                            if (!dex) {
+                                row += '<span class="text-center">-</span>';
+                            } else if (moment(dex).isBefore(moment())) {
+                                row += '<div class="bg-danger text-light text-center rounded w-75px fs-8 me-2">Expired</div>';
+                            } else {
+                                row += '<div class="greenBtn text-light text-center rounded w-75px fs-8 me-2">Valid</div>';
+                            }
+                            row += '</td>';
+                        });
+
+                        row += '</tr>';
+                        $('#expirySummaryTable tbody').append(row);
+                    });
+                },
+                error: function(xhr) {
+                    alert('Something went wrong! Please try again.');
+                }
+            });
+        });
+
+
+
+
         $(document).ready(function() {
             // Initialize date picker (using jQuery UI or Bootstrap Date Picker)
             // $('#selectedDate').datepicker({
             //     format: 'yyyy-mm-dd',
             //     autoclose: true,
             // });
+
+            $('#exp_airport_id').select2({
+
+            });
+
             $('#selectedDate').datetimepicker({
                 format: 'Y-m-d', // Only display Year-Month-Day
                 timepicker: false, // Disable time selection

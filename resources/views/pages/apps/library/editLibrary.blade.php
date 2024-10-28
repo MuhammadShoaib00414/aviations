@@ -126,7 +126,8 @@
                 value="{{ $library->readAndSign->first()->assigned_by ?? Auth::user()->id }}">
 
             <div class="col-sm-8 d-flex mt-4 ps-0">
-                <button class="submitButton w-80px" onclick="library_save()">Update</button>
+                <button onclick="library_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                </div>
             </div>
 
         </div>
