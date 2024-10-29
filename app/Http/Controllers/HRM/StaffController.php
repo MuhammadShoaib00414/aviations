@@ -4,6 +4,7 @@ namespace App\Http\Controllers\HRM;
 
 use App\Models\HRM\Attendance;
 use App\Models\HRM\Condition;
+use App\Models\HRM\Leave;
 use App\Models\HRM\Roster;
 use App\Models\HRM\Shift;
 use App\Models\LeaveApproval;
@@ -69,7 +70,7 @@ class StaffController extends Controller
     public function index()
     {
 
-        if (\Auth::user()->can('Manage Employee')) {
+        // if (\Auth::user()->can('Manage Employee')) {
             if (Auth::user()->type == 'employee') {
                 $employees = Employee::with('staffcompany')->where('user_id', '=', Auth::user()->id)->get();
             } else {
@@ -78,15 +79,15 @@ class StaffController extends Controller
             }
             // dd($employees[0]->user->avatar );
             return view('pages.apps.hr-module.staff-list.index', compact('employees'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function create()
     {
         // dd('sa');
-        if (\Auth::user()->can('Create Employee')) {
+        // if (\Auth::user()->can('Create Employee')) {
             $company_settings = Utility::settings();
             $documents = Document::where('created_by', \Auth::user()->id)->get();
             $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
@@ -105,15 +106,15 @@ class StaffController extends Controller
             $companies = Company::where('status', 1)->get();
 
             return view('pages.apps.hr-module.staff-list.create', compact('companies', 'leaveType', 'maxHour', 'minHours', 'users', 'airports', 'employees', 'employeesId', 'departments', 'designations', 'documents', 'branches', 'company_settings'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function store(Request $request)
     {
         // dd($request->all());
-        if (\Auth::user()->can('Create Employee')) {
+        // if (\Auth::user()->can('Create Employee')) {
             $validator = \Validator::make(
                 $request->all(),
                 [
@@ -325,9 +326,9 @@ class StaffController extends Controller
             }
             return redirect('/hr/staff')->with('success', __('Employee successfully created.'));
             // return redirect()->route('employee.index')->with('success', __('Employee successfully created.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function edit($id)
@@ -337,7 +338,7 @@ class StaffController extends Controller
         $id = Crypt::decrypt($id);
 
 
-        if (\Auth::user()->can('Edit Employee')) {
+        // if (\Auth::user()->can('Edit Employee')) {
             $documents = Document::where('created_by', \Auth::user()->id)->get();
             $branches = Branch::where('created_by', \Auth::user()->id)->get()->pluck('name', 'id');
             $departments = Department::get()->pluck('name', 'id');
@@ -522,9 +523,9 @@ class StaffController extends Controller
                 'finalApprovalDeclinedLeaves',
                 'day_off'
             ));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function modulepermission($id)
@@ -532,7 +533,7 @@ class StaffController extends Controller
 
         $id = Crypt::decrypt($id);
 
-        if (\Auth::user()->can('Edit Employee')) {
+        // if (\Auth::user()->can('Edit Employee')) {
             $documents = Document::where('created_by', \Auth::user()->creatorId())->get();
             $branches = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
             $departments = Department::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
@@ -559,9 +560,9 @@ class StaffController extends Controller
 
             // return view('assets.index', compact('assets'));
             return view('employee.module-permission', compact('airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function staffservice($id)
@@ -569,7 +570,7 @@ class StaffController extends Controller
 
         $id = Crypt::decrypt($id);
 
-        if (\Auth::user()->can('Edit Employee')) {
+        // if (\Auth::user()->can('Edit Employee')) {
             $documents = Document::where('created_by', \Auth::user()->creatorId())->get();
             $branches = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
             $departments = Department::get()->pluck('name', 'id');
@@ -601,9 +602,9 @@ class StaffController extends Controller
 
             // return view('assets.index', compact('assets'));
             return view('pages.apps.hr-module.staff-list.staff-services', compact('employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function storeStaffservice(Request $request)
@@ -661,7 +662,7 @@ class StaffController extends Controller
     {
 
 
-        if (\Auth::user()->can('Edit Employee')) {
+        // if (\Auth::user()->can('Edit Employee')) {
             $validator = \Validator::make(
                 $request->all(),
                 [
@@ -758,15 +759,15 @@ class StaffController extends Controller
             } else {
                 return redirect()->route('employee.show', \Illuminate\Support\Facades\Crypt::encrypt($employee->id))->with('success', __('Employee successfully updated.') . ((isset($result) && $result != 1) ? '<br> <span class="text-danger">' . $result . '</span>' : ''));
             }
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function destroy($id)
     {
 
-        if (Auth::user()->can('Delete Employee')) {
+        // if (Auth::user()->can('Delete Employee')) {
             $employee = Employee::findOrFail($id);
             $user = User::where('id', '=', $employee->user_id)->first();
             $emp_documents = EmployeeDocument::where('employee_id', $employee->employee_id)->get();
@@ -798,16 +799,16 @@ class StaffController extends Controller
             }
 
             return redirect('/hr/staff')->with('success', 'Employee successfully deleted.');
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
 
     public function show($id)
     {
 
-        if (\Auth::user()->can('Show Employee')) {
+        // if (\Auth::user()->can('Show Employee')) {
             try {
                 $empId = \Illuminate\Support\Facades\Crypt::decrypt($id);
             } catch (\RuntimeException $e) {
@@ -825,9 +826,9 @@ class StaffController extends Controller
             // $branch= Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
 
             return view('employee.show', compact('employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
 
@@ -1013,7 +1014,7 @@ class StaffController extends Controller
 
     public function profile(Request $request)
     {
-        if (\Auth::user()->can('Manage Employee Profile')) {
+        // if (\Auth::user()->can('Manage Employee Profile')) {
             $employees = Employee::where('created_by', \Auth::user()->creatorId())->with(['designation', 'user']);
             if (!empty($request->branch)) {
                 $employees->where('branch_id', $request->branch);
@@ -1036,15 +1037,15 @@ class StaffController extends Controller
             $designations->prepend('All', '');
 
             return view('employee.profile', compact('employees', 'departments', 'designations', 'brances'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
 
     public function profileShow($id)
     {
-        if (\Auth::user()->can('Show Employee Profile')) {
+        // if (\Auth::user()->can('Show Employee Profile')) {
             $empId = Crypt::decrypt($id);
             $documents = Document::where('created_by', \Auth::user()->creatorId())->get();
             $branches = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
@@ -1058,9 +1059,9 @@ class StaffController extends Controller
             $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
 
             return view('employee.show', compact('employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function lastLogin(Request $request)
@@ -1359,7 +1360,7 @@ class StaffController extends Controller
 
         $id = Crypt::decrypt($id);
 
-        if (\Auth::user()->can('Edit Employee')) {
+        // if (\Auth::user()->can('Edit Employee')) {
 
             $employee = Employee::find($id);
             $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
@@ -1372,9 +1373,9 @@ class StaffController extends Controller
             $readAndSigns = ReadAndSign::where('employee_id', $employee->id)->get();
 
             return view('pages.apps.hr-module.staff-list.staff-redesign', compact('userDetail', 'employee', 'employeesId', 'employeesReportingTo', 'readAndSigns'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function updateLastViewedReadSign(Request $request)
@@ -1398,7 +1399,7 @@ class StaffController extends Controller
 
         $id = Crypt::decrypt($id);
 
-        if (\Auth::user()->can('Edit Employee')) {
+        // if (\Auth::user()->can('Edit Employee')) {
             $employee = Employee::find($id);
             $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
             $userDetail = Employee::with('user', 'airports')->find($id);
@@ -1422,9 +1423,9 @@ class StaffController extends Controller
                     'attachLicenses'
                 )
             );
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
 
     }
 
@@ -1563,7 +1564,7 @@ class StaffController extends Controller
     {
         $id = Crypt::decrypt($id);
 
-        if (\Auth::user()->can('Edit Employee')) {
+        // if (\Auth::user()->can('Edit Employee')) {
             $employee = Employee::find($id);
             $employeesId = \Auth::user()->employeeIdFormat($employee->employee_id);
             $userDetail = Employee::with('user', 'airports')->find($id);
@@ -1590,9 +1591,9 @@ class StaffController extends Controller
                     'rosterEmployees'
                 )
             );
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
 
     }
 
@@ -1845,21 +1846,42 @@ class StaffController extends Controller
                     ];
                 }
 
-                $onleave = $this->isOnLeaveDuringUserReport($from_date_leave, $to_date_leave, $employee);
-                if ($onleave) {
-                    $data[] = [
-                        'date' => $currentDate->format('d-M-Y'),
-                        'detail' => ' ',
-                        'airline' => ' ',
-                        'service' => ' ',
-                        'pln_start_datetime' => ' ',
-                        'act_start_datetime' => 'On Leave',  // Set this to "On Leave"
-                        'pln_release_datetime' => ' ',
-                        'act_release_datetime' => ' ',
-                        'break_time' => ' ',
-                        'rmks' => ' ',
-                    ];
+                $onLeaves = $this->isOnLeaveDuringUserReport($from_date_leave, $to_date_leave, $employee);
+
+                foreach ($onLeaves as $leave) {
+                    // Get the leave start and end dates
+                    $start_date = Carbon::parse($leave->start_date);
+                    $end_date = Carbon::parse($leave->end_date);
+
+                    // Loop through each day of the leave period
+                    for ($date = $start_date; $date->lte($end_date); $date->addDay()) {
+                        // Only add dates within the user-specified range
+                        if ($date->between(Carbon::parse($from_date_leave), Carbon::parse($to_date_leave))) {
+                            $formattedDate = $date->format('d-M-Y');
+
+                            // Check if this date already exists in $data to avoid duplicates
+                            if (!collect($data)->contains('date', $formattedDate)) {
+                                $data[] = [
+                                    'date' => $formattedDate,
+                                    'detail' => ' ',
+                                    'airline' => ' ',
+                                    'service' => ' ',
+                                    'pln_start_datetime' => ' ',
+                                    'act_start_datetime' => 'On Leave',
+                                    'pln_release_datetime' => ' ',
+                                    'act_release_datetime' => ' ',
+                                    'break_time' => ' ',
+                                    'rmks' => ' ',
+                                ];
+                            }
+                        }
+                    }
                 }
+
+
+
+
+
 
 
             }
@@ -1871,31 +1893,26 @@ class StaffController extends Controller
         return response()->json($data);
     }
 
+
     public function isOnLeaveDuringUserReport($from_date, $to_date, $employee)
     {
-        // Check if the employee is on leave during the date range
-        $onLeave = \DB::table('hrm_leaves')
-            ->where('employee_id', $employee->id)
+        $employee_id = $employee->id;
+
+        // Retrieve leave records that overlap with the specified date range
+        return Leave::where('employee_id', $employee_id)
             ->where('status', 'Approved')
             ->where(function ($query) use ($from_date, $to_date) {
-                $query->where(function ($subquery) use ($from_date, $to_date) {
-                    // Case 1: The leave fully covers the given date range
-                    $subquery->where('start_date', '<=', $from_date)
-                        ->where('end_date', '>=', $to_date);
-                })->orWhere(function ($subquery) use ($from_date, $to_date) {
-                    // Case 2: The leave starts before or within the date range and ends during or after the date range
-                    $subquery->whereBetween('start_date', [$from_date, $to_date])
-                        ->orWhereBetween('end_date', [$from_date, $to_date]);
-                })->orWhere(function ($subquery) use ($from_date, $to_date) {
-                    // Case 3: The leave starts before the date range and ends during or after the date range
-                    $subquery->where('start_date', '<=', $to_date)
-                        ->where('end_date', '>=', $from_date);
-                });
+                $query->whereBetween('start_date', [$from_date, $to_date])
+                    ->orWhereBetween('end_date', [$from_date, $to_date])
+                    ->orWhere(function ($subquery) use ($from_date, $to_date) {
+                        $subquery->where('start_date', '<=', $from_date)
+                            ->where('end_date', '>=', $to_date);
+                    });
             })
-            ->exists();
-        // dd($onLeave);
-        return $onLeave;
+            ->get();
     }
+
+
 
 
     // Total Roster Hours Report

@@ -82,9 +82,7 @@
 
 
         <div class="col-md-12"  style="text-align: right;">
-            <button type="submit" class="submitButton mergeFlightSubmitBtn">
-                <span class="indicator-label ">Submit</span>
-            </button>
+            <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center mergeFlightSubmitBtn">Save <i class="fa-save fa-solid"></i> </button>
         </div>
 
     </div>

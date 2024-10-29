@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Module;
-use App\Models\RolesPermission;
 use App\Models\Role;
+use App\Models\Module;
 use App\Models\Permissions;
 use Illuminate\Http\Request;
+use App\Models\RolesPermission;
+use Illuminate\Support\Facades\Config;
+use Spatie\Permission\Models\Permission;
 
 class RolesPermissionsController extends Controller
 {
@@ -21,13 +23,20 @@ class RolesPermissionsController extends Controller
 
     public function create()
     {
-
+        $modules = Config::get('role.modules'); // List of modules
+        $permissionsByModule = [];
+        foreach ($modules as $module => $permissions) {
+            foreach($permissions as $subModule)
+            {  
+                $permissionsByModule[$module][$subModule] = Permission::where('name', 'like', "{$subModule}.%")->get();
+            }
+        }
         $rolesPermissions = Module::with('children', 'permissions')->where('parent_id', 0)->get();
         
 // dd($rolesPermissions);
     // return view('permissions.index', compact('modules'));
         // $rolesPermissions = Permissions::get();
-        return view('pages.apps.roles.add-role', compact('rolesPermissions'));
+        return view('pages.apps.roles.add-role', compact('rolesPermissions', 'permissionsByModule'));
     }
 
     // Store a new role-permission assignment

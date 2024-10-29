@@ -20,19 +20,19 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
         // Permissions
         $permissions = [
-            'Airline'    => ['create', 'view', 'edit', 'delete'],
-            'Airline Operators'    => ['create', 'view', 'edit', 'delete'],
-            'Airline Info' => ['create', 'view', 'edit', 'delete'],
-            'Airline Services' => ['create', 'view', 'edit', 'delete'],
-            'Airline Handling Airports' => ['create', 'view', 'edit', 'delete'],
+            'airline'    => ['create', 'view', 'edit', 'delete'],
+            'airline/operators'    => ['create', 'view', 'edit', 'delete'],
+            'airline/info' => ['create', 'view', 'edit', 'delete'],
+            'airline/services' => ['create', 'view', 'edit', 'delete'],
+            'airline/handling-airports' => ['create', 'view', 'edit', 'delete'],
         ];
 
         // assign permissions to user having role admin first created 
         foreach ($permissions as $module => $actions) {
             // Create a slug for the module name
-            $moduleSlug = Str::slug($module);
+            // $moduleSlug = Str::slug($module);
             foreach ($actions as $action) {
-                $permissionName = "{$moduleSlug}-{$action}";
+                $permissionName = "{$module}.{$action}";
                 $existingPermission = Permission::where('name', $permissionName)->first();
 
                 if (!$existingPermission) {

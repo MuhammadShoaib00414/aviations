@@ -94,25 +94,25 @@ class DepartmentController extends Controller
     {
         if (\Auth::user()->can('Edit Department')) {
             // if ($department->created_by == \Auth::user()->creatorId()) {
-                $validator = \Validator::make(
-                    $request->all(),
-                    [
-                        // 'branch_id' => 'required',
-                        'name' => 'required|max:20',
-                    ]
-                );
-                if ($validator->fails()) {
-                    $messages = $validator->getMessageBag();
+            $validator = \Validator::make(
+                $request->all(),
+                [
+                    // 'branch_id' => 'required',
+                    'name' => 'required|max:20',
+                ]
+            );
+            if ($validator->fails()) {
+                $messages = $validator->getMessageBag();
 
-                    return redirect()->back()->with('error', $messages->first());
-                }
+                return redirect()->back()->with('error', $messages->first());
+            }
 
-                // $department->branch_id = $request->branch_id;
-                $department->name      = $request->name;
-                $department->save();
+            // $department->branch_id = $request->branch_id;
+            $department->name      = $request->name;
+            $department->save();
 
-                return response()->json(['message' => 'Department successfully updated.']);
-                // return redirect()->route('department.index')->with('success', __('Department successfully updated.'));
+            return response()->json(['message' => 'Department successfully updated.']);
+            // return redirect()->route('department.index')->with('success', __('Department successfully updated.'));
 
         } else {
             return redirect()->back()->with('error', __('Permission denied.'));
@@ -140,12 +140,11 @@ class DepartmentController extends Controller
         // }
         $department = Department::findOrFail($id);
 
-            $department->delete();
+        $department->delete();
 
-            // return redirect()->route('hr.department.index')->with('success', __('Department successfully deleted'));
+        // return redirect()->route('hr.department.index')->with('success', __('Department successfully deleted'));
 
-            return response()->json(['success' => __('Department successfully deleted')]);
-
+        return response()->json(['success' => __('Department successfully deleted')]);
     }
 
     public function shift_index()
@@ -220,13 +219,20 @@ class DepartmentController extends Controller
             'user_name' => auth()->user()->name,
         ]);
 
+        session()->flash('success', 'Condition successfully added!');
 
         return response()->json([
             'id' => $condition->id,
             'name' => $condition->name,
-            'message' => 'Condition added successfully!'
+            'message' => 'Condition successfully added!'
         ]);
     }
+    public function getConditionsData()
+    {
+        $conditions = Condition::select('id', 'name')->get();
+        return response()->json(['data' => $conditions]);
+    }
+
 
     public function condition_update(Request $request, $id)
     {
@@ -239,6 +245,13 @@ class DepartmentController extends Controller
             'name' => $request->input('condition_name'),
         ]);
 
-        return response()->json(['message' => 'Condition updated successfully!']);
+        // return response()->json(['message' => 'Condition updated successfully!']);
+        session()->flash('success', 'Condition successfully updated!');
+
+        return response()->json([
+            'id' => $condition->id,
+            'name' => $condition->name,
+            'message' => 'Condition Successfully updated!'
+        ]);
     }
 }

@@ -213,6 +213,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //Conditions
         Route::post('/conditions', [MainDepartmentController::class, 'condition_store'])->name('condition.store');
+        // In web.php
+        Route::get('/conditions-data', [MainDepartmentController::class, 'getConditionsData'])->name('conditions.data');
+
         Route::put('/conditions/update/{id}', [MainDepartmentController::class, 'condition_update'])->name('condition.update');
 
         // My Duties
@@ -243,6 +246,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
 
         Route::post('/hr/edit-profile', [UserController::class, 'editprofile'])->name('update.account');
+        Route::post('picture', [UserController::class, 'updatePicture'])->name('update.picture');
         Route::post('/hr/edit-day-off', [UserController::class, 'editprofileDayOff'])->name('update.account.day-off');
         Route::post('/hr/edit-profile-user', [UserController::class, 'editprofileuser'])->name('update.accounts');
         Route::post('/hr/monthly/getdepartment', [ReportController::class, 'getdepartment'])->name('monthly.getdepartment');
@@ -296,6 +300,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Query Data Report
         Route::get('/querySearchReport', [RosterController::class, 'searchQueryReport'])->name('search.roster');
+        Route::get('/query/{id}/edit', [RosterController::class, 'editQueryReport'])->name('edit.query');
+        Route::post('/query/{id}', [RosterController::class, 'updateQueryData'])->name('query.update');
+        Route::delete('/query-delete/{id}', [RosterController::class, 'deleteQueryData'])->name('query.delete');
+
 
 
 
@@ -346,7 +354,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 
-        Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index'); 
+        Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
         Route::post('/admin/airlines/general/update', [AirlineController::class, 'generalupdate'])->name('airline.generalupdate');
         Route::get('/admin/airline/info', [AirlineController::class, 'airline_info'])->name('airline-info.index');
         Route::get('/admin/airline/sla', [AirlineController::class, 'sla'])->name('airline-sla.index');
@@ -496,12 +504,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/permissions/delete/{id}', [ModuleController::class, 'deletePermission']);
         Route::get('/permissions/edit/{id}', [ModuleController::class, 'permissionsedit']);
         Route::put('/permissions/update/{id}', [ModuleController::class, 'permissionsupdate']);
-        
+
 
         // roles
         Route::get('/roles', [RolesPermissionsController::class, 'index'])->name('roles.index');
         Route::get('/roles-permissions', [RolesPermissionsController::class, 'create'])->name('roles-permissions.create');
-    
+
 
 
 
@@ -674,7 +682,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/flight-tracker-history', 'pages.apps.flight-tracker.flighttracker');
 
         Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('flight-tracker.index');
-        
+
         Route::get('flight-tracker-data',[FlightTrackerController::class,'flightTrackerData'])->name('flight-tracker.flightTrackerData');
         Route::get('ft-flight-messages',[FlightTrackerController::class,'flightMessages'])->name('flight-tracker.flightMessages');
         Route::get('ft-airline-flight-numbers',[FlightTrackerController::class,'flightNumbersByAirline'])->name('flight-tracker.flightNumbersByAirline');
@@ -1670,4 +1678,139 @@ Route::get('test_flight', function () {
 Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
 });
- 
+
+Route::get('flightaware/{flight_id}', function ($flight_id) {
+    getFlightDataApi($flight_id);
+});
+
+Route::get('flightaware', function () {
+    updateFlightData12AM();
+});
+
+    use Spatie\Permission\Models\Permission;
+    use Spatie\Permission\Models\Role;
+    use App\Models\Module;
+
+Route::get('permissions',function(){
+
+    $permission_arrays = [
+        'Admin' =>  [
+            'Airline'   =>  [
+                'Airline Operator'  =>  [
+                    'Create',
+                    'View',
+                    'Delete',
+                ],
+                'Airline Info'  =>  [
+                    'View'
+                ],
+                'Airline Service'   =>  [
+                    'View'
+                ]
+            ],
+            'Master Aircraft Type'  =>  [
+                'Create',
+                'View',
+                'Edit',
+                'Delete',
+            ]
+        ],
+        'Finance'   =>  [
+            'Billing Report'    =>  [
+                'View'
+            ]
+        ]
+    ];
+
+    function insertPermission($permissionString){
+        echo $permissionString."<br>";
+        $permissionArray = explode('-', $permissionString);
+        if (count($permissionArray) > 0) {
+            if (count($permissionArray) == 1) {
+                $exist  =   Permission::where('name',$permissionArray[0])->first();
+                if (empty($exist)) {
+                    $module     =   Module::create([
+                        'parent_id' =>  0,
+                        'name'      =>  $permissionArray[0],
+                        'subname'   =>  $permissionArray[0],
+                    ]);
+                    Permission::create([
+                        'name'              =>  $permissionArray[0],
+                        'name_permission'   =>  Str::slug($permissionArray[0]),
+                        'guard_name'        =>  'web',
+                        'module_id'         =>  $module->id??null,
+                    ]);
+                }
+            } else {
+                $abilities = [
+                    'create',
+                    'view',
+                    'edit',
+                    'delete',
+                ];
+
+                $last       =   $permissionArray[count($permissionArray) - 1];
+                $secondLast =   $permissionArray[count($permissionArray) - 2];
+                if (in_array(strtolower($last), $abilities)) {
+                    $module     =   Module::where('name',$secondLast)->first();
+                    if (empty($module)) {
+                        $module     =   Module::create([
+                            'parent_id' =>  0,
+                            'name'      =>  $secondLast,
+                            'subname'   =>  $secondLast,
+                        ]);
+                    }
+                    Permission::create([
+                        'name'              =>  $secondLast.' '.$last,
+                        'name_permission'   =>  Str::slug($secondLast.' '.$last),
+                        'guard_name'        =>  'web',
+                        'module_id'         =>  $module->id??null,
+                    ]);
+                } else {
+                    $module     =   Module::where('name',$last)->first();
+                    if (empty($module)) {
+                        $p_module     =   Module::where('name',$secondLast)->first();
+                        $module     =   Module::create([
+                            'parent_id' =>  $p_module->id??0,
+                            'name'      =>  $last,
+                            'subname'   =>  $last,
+                        ]);
+                    }
+                    Permission::create([
+                        'name'              =>  $last,
+                        'name_permission'   =>  Str::slug($last),
+                        'guard_name'        =>  'web',
+                        'module_id'         =>  $module->id??null,
+                    ]);
+                }
+            }
+        }
+    }
+
+    function iteratePermissions($permissions, $prefix = '') {
+        foreach ($permissions as $key => $value) {
+            // Check if the value is an array
+            if (is_array($value)) {
+                // If the key is numeric, skip prefixing (for sequential arrays)
+                if (is_int($key)) {
+                    $permissionString   =   $prefix . '-' . $value;
+                    insertPermission($permissionString);
+                } else {
+                    // Print the current path for associative arrays
+                    $permissionString = $prefix ? $prefix . '-' . $key : $key;
+                    insertPermission($permissionString);
+                    // Recurse into the array
+                    iteratePermissions($value, $permissionString);
+                }
+            } else {
+                // Print non-array values directly
+                $permissionString   =   $prefix .'-'. $value;
+                insertPermission($permissionString);
+            }
+        }
+    }
+
+
+    // Call the function with your array
+    iteratePermissions($permission_arrays);
+});

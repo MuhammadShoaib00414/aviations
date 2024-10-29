@@ -14,8 +14,8 @@
     </div>
     <br>
     <div class="mb-3">
-        <button class="btn btn-primary" onclick="goBack()">
-            <i class="fas fa-arrow-left"></i> Back
+        <button class="submitButton submitButton-red" onclick="goBack()">
+            <i class="fas fa-arrow-left text-white"></i> Back
         </button>
     </div>
 
@@ -23,19 +23,19 @@
     <div class="table-responsive mt-4">
         <table class="table tableStandard">
             <thead>
-            <th>
+            <th class="text-nowrap">
                 Data Type
             </th>
-            <th>
+            <th class="text-nowrap">
                 Previous Values
             </th>
-            <th>
+            <th class="text-nowrap">
                 New Values
             </th>
-            <th>
+            <th class="text-nowrap">
                 Created / Updated By
             </th>
-            <th>
+            <th class="text-nowrap">
                 Date </th>
             </thead>
             <tbody>

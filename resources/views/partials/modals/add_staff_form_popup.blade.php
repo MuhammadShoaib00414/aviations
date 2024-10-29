@@ -189,7 +189,7 @@
         <div id="addNewService">
         </div>
         <hr>
-        <button id="saveReportButton" type="submit" class="float-end submitButton manualCreatedMainSubmitBtn">Submit</button>
+        <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn">Submit <i class="fa-save fa-solid"></i></button>
     </form>
 
 </div>
