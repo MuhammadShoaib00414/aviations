@@ -25,7 +25,7 @@ class RolesPermissionsController extends Controller
     public function create()
     {
         $permissionsByModule = $this->permissionsByModule();
-        return view('pages.apps.roles.add-role', compact( 'permissionsByModule'));
+        return view('pages.apps.roles.add-role', compact('permissionsByModule'));
     }
 
     // Store a new role-permission assignment
@@ -37,8 +37,7 @@ class RolesPermissionsController extends Controller
 
         $role = Role::create(['name' => $request->input('name')]);
         $role->syncPermissions($request->input('permissions'));
-        if($role)
-        {
+        if ($role) {
             return redirect()->back()->with('success', 'Role permission assigned successfully');
         } else {
             return redirect()->back()->with('success', 'Role not assigned something went wrong');
@@ -54,7 +53,7 @@ class RolesPermissionsController extends Controller
     {
         $role = Role::find($id);
         $permissionsByModule = $this->permissionsByModule();
-        return view('pages.apps.roles.edit',compact('role', 'permissionsByModule'));
+        return view('pages.apps.roles.edit', compact('role', 'permissionsByModule'));
     }
 
     // Update a role-permission assignment
@@ -67,18 +66,18 @@ class RolesPermissionsController extends Controller
                 Rule::unique('roles')->ignore($id),
             ]
         ]);
-    
+
         $role = Role::findOrFail($id);
         $role->update(['name' => $request->input('name')]);
-    
+
         $syncStatus = $role->syncPermissions($request->input('permissions', [])); // Sync permissions
-    
+
         return redirect()->back()->with(
-            'success', 
+            'success',
             $syncStatus ? 'Role permission updated successfully' : 'Role not updated! Something went wrong'
         );
     }
-    
+
 
     // Delete a role-permission assignment
     public function destroy($id)
@@ -95,17 +94,68 @@ class RolesPermissionsController extends Controller
         return redirect()->back()->with('success', 'Role permission deleted successfully');
     }
 
-    private function permissionsByModule(){
-        
-        $modules = Config::get('role.modules'); // List of modules
-        // dd($modules);
+    // private function permissionsByModule(){
+
+    //     $modules = Config::get('role.modules'); // List of modules
+    //     // dd($modules);
+    //     $permissionsByModule = [];
+    //     foreach ($modules as $module => $permissions) {
+    //         foreach($permissions as $subModule)
+    //         {  
+    //             $permissionsByModule[$module][$subModule] = Permission::where('name', 'like', "{$subModule}.%")->get();
+    //         }
+    //     }
+    //     return $permissionsByModule;
+    // }
+
+    private function permissionsByModule()
+    {
+        $modules = Module::with('childModules')->where('parent_id', 0)->get();
+
         $permissionsByModule = [];
-        foreach ($modules as $module => $permissions) {
-            foreach($permissions as $subModule)
-            {  
-                $permissionsByModule[$module][$subModule] = Permission::where('name', 'like', "{$subModule}.%")->get();
+        function buildModuleHierarchy($module)
+        {
+            $data = [
+                'id' => $module->id,
+                'name' => $module->name,
+                'permission_id' => $module->permission ? $module->permission->id : "",
+                'children' => [],
+            ];
+
+            foreach ($module->childModules as $child) {
+                $data['children'][] = buildModuleHierarchy($child);
             }
+
+            if (count($data['children']) < 1) {
+                if (isset($module->permissions) && count($module->permissions) > 0) {
+                    $actions = ['Create', 'View', 'Delete', 'Edit'];
+                    foreach ($module->permissions as $key => $permission) {
+                        if (preg_match('/\b(Create|View|Delete|Edit)$/', $permission->name, $matches)) {
+                            $data['children'][] = [
+                                'permission_id' => $permission->id,
+                                'name' => $permission->name,
+                                'display_name' => $matches[1]
+                            ];
+                        }
+                    }
+                }
+            }
+
+            return $data;
         }
+        foreach ($modules as $module) {
+            $permissionsByModule[] = buildModuleHierarchy($module);
+        }
+
+        // echo "<pre>";
+        // print_r($records);
+        // die();
+
+        //     echo "<pre>";
+        //     print_r($permissionsByModule);
+        // exit();    
         return $permissionsByModule;
+
+
     }
 }
