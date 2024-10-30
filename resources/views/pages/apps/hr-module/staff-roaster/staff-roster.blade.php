@@ -21,6 +21,10 @@
     @section('title')
         Staff Roster
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class="container-fluid">
         <div class="main-logo mt-6">
@@ -376,10 +380,10 @@
             <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel"
                 aria-labelledby="trainingsTab-tab">
 
-                <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+                <ul id="airlineTabList"  class="nav nav-tabs nav-line-tabs mb-3" role="tablist" >
                     @foreach ($handling_airlines as $handling_airline)
                         <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative"
+                            <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
                                 role="tab" aria-selected="false" href="javascript:void(0);"
                                 data-airport-id="{{ $handling_airline->id }}"
                                 onclick="loadEmployees({{ $handling_airline->id }})">
@@ -390,31 +394,36 @@
                     @endforeach
                 </ul>
                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
-                    <li class="nav-item-inner ms-2" role="presentation">
-                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative active"
-                            role="tab" aria-selected="false" href="#List" data-bs-toggle="tab"
-                            tabindex="-1">
-                            List
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-{{--                    <li class="nav-item-inner ms-2" role="presentation">--}}
-{{--                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"--}}
-{{--                            role="tab" aria-selected="false" href="#Create" data-bs-toggle="tab"--}}
-{{--                            tabindex="-1">--}}
-{{--                            Create--}}
-{{--                            <span class="underline"></span>--}}
-{{--                        </a>--}}
-{{--                    </li>--}}
-                    <li class="nav-item-inner ms-2" role="presentation">
-                        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                            role="tab" aria-selected="false" href="#MultipleInput" data-bs-toggle="tab"
-                            tabindex="-1">
-                            Multiple Input
-                            <span class="underline"></span>
-                        </a>
-                    </li>
-                </ul>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative active"
+                        role="tab" aria-selected="true" href="#List" data-bs-toggle="tab">
+                        List
+                   <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
+                        role="tab" aria-selected="false" href="#CreateMultiple" data-bs-toggle="tab">
+                        Create
+                   <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
+                        role="tab" aria-selected="false" href="#Query" data-bs-toggle="tab">
+                        Query
+                   <span class="underline"></span>
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
+                        role="tab" aria-selected="false" href="#Conditions" data-bs-toggle="tab">
+                        Condition
+                   <span class="underline"></span>
+                    </a>
+                </li>
+            </ul>
+
                 <div class="tab-content">
                     <div class="tab-pane fade show active" id="List" role="tabpanel"
                         aria-labelledby="flightsTab-tab">
@@ -487,249 +496,12 @@
                             </table>
                         </div>
                     </div>
-{{--                    <div class="tab-pane fade" id="Create" role="tabpanel" aria-labelledby="flightsTab-tab">--}}
-{{--                        @include('pages.apps.hr-module.staff-roaster.create')--}}
-{{--                    </div>--}}
-                    <div class="tab-pane fade  " id="MultipleInput" role="tabpanel"
-                        aria-labelledby="flightsTab-tab">
-                        <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist">
-                            <li class="nav-item-inner" role="presentation"><a
-                                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0 active"
-                                    role="tab" data-bs-toggle="tab" href="#CreateMultiple" data-folder-id="9">
-                                    Create</a></li>
-                            <li class="nav-item-inner" role="presentation"><a
-                                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
-                                    role="tab" data-bs-toggle="tab" href="#Query" data-folder-id="9">
-                                    Query</a></li>
-                            <li class="nav-item-inner" role="presentation"><a
-                                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
-                                    role="tab" data-bs-toggle="tab" href="#Conditions" data-folder-id="9">
-                                    Condition</a></li>
-                        </ul>
-                        <div class="tab-content">
-                            <div class="tab-pane fade show active" id="CreateMultiple">
+                    <div class="tab-pane fade show " id="CreateMultiple">
                                 @include('pages.apps.hr-module.staff-roaster.multiple-inputs')
                             </div>
 
                             <div class="tab-pane fade" id="Query">
-                                <div class="card my-2">
-                                    <div class="card-body py-3 px-5">
-                                        <div class="row justify-content-center">
-                                            <h4 class="text-muted">Filter Criteria</h4>
-                                            <hr class="m-0">
-                                        </div>
-                                        <div class="row px-3 mt-4">
-                                            <div class="col-lg-2 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">Staff</label>
-                                                <div class="input-group">
-                                                    <select autocomplete="off" class="input rounded h-25px">
-                                                        <option>SELECT</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-2 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">Condition</label>
-                                                <div class="input-group d-flex">
-                                                    <select autocomplete="off" class="input rounded h-25px">
-                                                        <option>SELECT</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-1 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">SLA</label>
-                                                <div class="input-group">
-                                                    <select autocomplete="off" class="input rounded h-25px">
-                                                        <option>SELECT</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-2 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">Airline</label>
-                                                <div class="input-group">
-                                                    <select autocomplete="off" class="input rounded h-25px">
-                                                        <option>SELECT</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-1 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">Shift</label>
-                                                <div class="input-group">
-                                                    <select autocomplete="off" class="input rounded h-25px">
-                                                        <option>SELECT</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-2 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">Start</label>
-                                                <div class="input-group">
-                                                    <input required="" name="text" autocomplete="off"
-                                                        class="input rounded h-25px datetimepicker-input" value="">
-                                                </div>
-                                            </div>
-                                            <div class="col-lg-2 col-sm-6">
-                                                <label class="mb-0 pe-1 w-75px">End</label>
-                                                <div class="input-group">
-                                                    <input required="" name="text" autocomplete="off"
-                                                        class="input rounded h-25px datetimepicker-input" value="">
-                                                </div>
-                                            </div>
-
-                                        </div>
-                                    </div>
-                                    <div class="card-footer p-3">
-                                        <div class="col-sm-12 mt-1 ">
-                                            <div class="d-flex justify-content-end pe-6">
-                                                <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6" fdprocessedid="458r2i">
-                                                    Reset
-                                                    <i class="fa-refresh fa-solid"></i> </button>
-                                                <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px" fdprocessedid="2st0k">
-                                                    Search <i class="fa-search fa-solid"></i>
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="row mt-2">
-                                    <div class="col searchCol ">
-                                        <div class="d-flex align-items-center position-relative">
-                                            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                            <input type="text" data-kt-docs-table-filter="search"
-                                                id="airlineOperatorSearch" name="datatables-search"
-                                                class="input rounded py-2 w-250px ps-15" placeholder="Search"
-                                                fdprocessedid="ol4mhp">
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-5 mt-1 pe-lg-14">
-                                        <div class="d-flex justify-content-end exportBtns">
-                                            <button type="button" class="btn btn-primary btn-sm me-6 w-95px"
-                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                                fdprocessedid="bectcv">
-                                                <i class="ki-duotone ki-exit-up fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                Export
-                                            </button>
-                                            <div id="kt_datatable_export_menu"
-                                                class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                                data-kt-menu="true">
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                        data-kt-export="copy">Copy
-                                                        to clipboard</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                        data-kt-export="excel">Export as Excel</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                        data-kt-export="csv">Export as CSV</a>
-                                                </div>
-                                                <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3"
-                                                        data-kt-export="pdf">Export as PDF</a>
-                                                </div>
-                                            </div>
-                                            <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                            <div data-kt-docs-table-toolbar="base">
-                                                <button type="button" class="btn btn-primary btn-sm w-95px"
-                                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
-                                                    fdprocessedid="84tfr">
-                                                    <i class="ki-duotone ki-filter fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                    </i>
-                                                    Filters
-                                                </button>
-                                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                    data-kt-menu="true" id="kt-toolbar-filter">
-                                                    <div class="px-7 py-5">
-                                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                                    </div>
-                                                    <div class="separator border-gray-200"></div>
-                                                    <div class="px-7 py-5">
-                                                        <section class="mb-10">
-                                                            <label
-                                                                class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                                <select
-                                                                    class="form-select form-select-sm form-select-solid"
-                                                                    name="filter_status" id="filter_status">
-
-                                                                    <option selected="" value="Y">Online
-                                                                    </option>
-                                                                    <option value="N">Offline</option>&gt;
-                                                                </select>
-                                                            </div>
-                                                        </section>
-
-                                                        <div class="d-flex justify-content-end">
-                                                            <button
-                                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                                data-kt-menu-dismiss="true"
-                                                                data-kt-docs-table-filter="reset">Reset</button>
-                                                            <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                                data-kt-menu-dismiss="true"
-                                                                data-kt-docs-table-filter="filter">Apply</button>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="table-responsive">
-                                    <table class="table mt-1 tableStandard" id="">
-                                        <thead class="text-center">
-                                            <tr>
-                                                <th class="px-5 align-middle text-center w-1">No.</th>
-                                                <th class="px-5" scope="col">Staff</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">Station</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">Condition</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">Airline</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">Note</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">PLN-Start Date Time
-                                                </th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">ACT-Start Date Time
-                                                </th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">PLN-Release Date
-                                                    Time</th>
-                                                <th class="px-5" scope="col" nowrap="nowrap">ACT-Release Date
-                                                    Time</th>
-                                                <th class="px-5" scope="col">Actions</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach ($QueryTabData as $employee)
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>{{ $employee->first_name }} {{ $employee->last_name }}
-                                                    </td>
-                                                    <td>{{ $employee->airline_icao_code ?? 'N/A' }}</td>
-                                                    <td>{{ $employee->condition_name ?? 'N/A' }} </td>
-                                                    <td>{{ $employee->airline_iata_code . ' | ' . $employee->airline_iata_code }}
-                                                    </td>
-
-                                                    <td> {{ $employee->remark ?? 'N/A' }}</td>
-                                                    <td>{{ $employee->time_in }}</td>
-                                                    <td>{{ $employee->actual_time_in }} </td>
-                                                    <td>{{ $employee->time_out }}</td>
-                                                    <td>{{ $employee->actual_time_out }} </td>
-                                                    <td>
-                                                        <div class="btn-group btn-group-sm" role="group">
-                                                            <button class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#EditQuery">Edit</button>
-                                                            <button class="deleteBtn rounded-end">Delete</button>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
-                                </div>
+                                @include('pages.apps.hr-module.staff-roaster.query')
                             </div>
 
                             <div class="tab-pane fade" id="Conditions">
@@ -789,7 +561,7 @@
                                                 <div class="modal-header darkbluebg text-white px-2 py-0">
                                                     <h5 class="modal-title fs-6 text-white fw-bold" id="modalTitle">
                                                         Add
-                                                        New Condition</h5>
+                                                        New Conditionnn</h5>
                                                     <button type="button"
                                                         class="close w-30px rounded-circle deleteBtn"
                                                         data-bs-dismiss="modal" aria-label="Close">
@@ -820,8 +592,6 @@
                                 </div>
 
                             </div>
-                        </div>
-                    </div>
 
                 </div>
             </div>
@@ -1277,38 +1047,58 @@
 
         <script>
             $(document).ready(function() {
-                var conditionsTable = $('#conditionsTable').DataTable();
+
+                var conditionsTable = $('#conditionsTable').DataTable({
+                    ajax: {
+                        url: '{{ route("hr.conditions.data") }}', // Route for loading conditions data
+                        type: 'GET',
+                        dataSrc: 'data' // DataTables expects the key 'data' for the array of items
+                    },
+                    pageLength: 500,
+                    lengthMenu: [ [10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"] ],
+                    columns: [
+                        { data: 'id', title: 'ID' },
+                        { data: 'name', title: 'Name',class:'text-start' },
+                        {
+                            data: null,
+                            title: 'Actions',
+                            render: function(data, type, row) {
+                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn rounded-start" data-id="${row.id}" data-name="${row.name}">Edit</button>
+                                        <button class="deleteBtn rounded-end">Delete</button></div>`;
+                            }
+                        }
+                    ]
+                });
 
                 $('#submitCondition').on('click', function(e) {
                     e.preventDefault();
 
-                    var conditionId = $('#condition_id').val();
-                    var url = conditionId ? "{{ route('hr.condition.update', '') }}/" + conditionId :
-                        "{{ route('hr.condition.store') }}";
-                    var type = conditionId ? 'PUT' : 'POST';
+        var conditionId = $('#condition_id').val();
+        var url = conditionId ? "{{ route('hr.condition.update', '') }}/" + conditionId : "{{ route('hr.condition.store') }}";
+        var type = conditionId ? 'PUT' : 'POST';
 
-                    // Get form data
-                    var formData = {
-                        '_token': $('input[name="_token"]').val(),
-                        'condition_name': $('#condition_name').val()
-                    };
+        // Get form data
+        var formData = {
+            '_token': $('input[name="_token"]').val(),
+            'condition_name': $('#condition_name').val()
+        };
 
-                    // AJAX request to submit form data
-                    $.ajax({
-                        url: url, // Laravel route
-                        type: type,
-                        data: formData,
-                        success: function(response) {
-                            // Hide the modal
-                            $('#CreateCondition').modal('hide');
+        // AJAX request to submit form data
+        $.ajax({
+            url: url,
+            type: type,
+            data: formData,
+            success: function(response) {
+                // Hide the modal
+                $('#CreateCondition').modal('hide');
 
-                            // Show success Toastr message
-                            toastr.success(conditionId ? 'Condition updated successfully!' :
-                                'Condition added successfully!');
+                $.get('/get-flash-message', function(flasherHtml) {
+                                $('#flash-message-container').html(flasherHtml);
+                            });
 
-                            // Optionally, reset the form after successful submission
-                            $('#conditionForm')[0].reset();
-                            $('#condition_id').val(''); // Clear the condition_id field
+                // Reset form after submission
+                $('#conditionForm')[0].reset();
+                $('#condition_id').val(''); // Clear the condition_id field
 
                             // Reload the DataTable with new data
                             conditionsTable.ajax.reload();
@@ -1321,34 +1111,35 @@
                 });
 
 
+
                 // Handle edit button click
-                $('.editCondition').on('click', function() {
-                    var conditionId = $(this).data('id');
-                    var conditionName = $(this).data('name');
+                // $('.editBtn').on('click', function() {
+                //     var conditionId = $(this).data('id');
+                //     var conditionName = $(this).data('name');
 
-                    // Populate modal with existing data
-                    $('#condition_id').val(conditionId);
-                    $('#condition_name').val(conditionName);
+                //     // Populate modal with existing data
+                //     $('#condition_id').val(conditionId);
+                //     $('#condition_name').val(conditionName);
 
-                    // Change modal title
-                    $('#modalTitle').text('Edit Condition');
+                //     // Change modal title
+                //     $('#modalTitle').text('Edit Condition');
 
-                    // Show the modal
-                    $('#CreateCondition').modal('show');
-                });
+                //     // Show the modal
+                //     $('#CreateCondition').modal('show');
+                // });
 
-                // Handle add button click
-                $('.addBtn').on('click', function() {
-                    // Reset modal for adding a new condition
-                    $('#conditionForm')[0].reset();
-                    $('#condition_id').val(''); // Clear the condition_id field
+                // // Handle add button click
+                // $('.addBtn').on('click', function() {
+                //     // Reset modal for adding a new condition
+                //     $('#conditionForm')[0].reset();
+                //     $('#condition_id').val(''); // Clear the condition_id field
 
-                    // Change modal title
-                    $('#modalTitle').text('Add New Condition');
+                //     // Change modal title
+                //     $('#modalTitle').text('Add New Condition');
 
-                    // Show the modal
-                    $('#CreateCondition').modal('show');
-                });
+                //     // Show the modal
+                //     $('#CreateCondition').modal('show');
+                // });
             });
         </script>
 
@@ -1386,6 +1177,8 @@
                     }
                 });
             }
+            document.getElementById("airlineTabList").style.display = "none";
+
         </script>
     @endpush
 </x-fullscreen-layout>

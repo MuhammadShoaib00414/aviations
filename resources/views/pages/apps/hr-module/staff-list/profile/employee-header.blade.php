@@ -155,8 +155,9 @@
 <div class="card">
     <div class="card-header pb-2 ps-5 pe-0">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
+
         @csrf
-        <div class="row pt-4">
+            <div class="row pt-4">
             <div class="col-lg-3 col-sm-6">
                 <div class="my-3 d-flex justify-content-center align-items-center">
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
@@ -356,6 +357,7 @@
 
             </ul>
         </div>
+
         {{Form::close()}}
     </div>
 
