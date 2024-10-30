@@ -383,7 +383,7 @@
                 <ul id="airlineTabList"  class="nav nav-tabs nav-line-tabs mb-3" role="tablist" >
                     @foreach ($handling_airlines as $handling_airline)
                         <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative"
+                            <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
                                 role="tab" aria-selected="false" href="javascript:void(0);"
                                 data-airport-id="{{ $handling_airline->id }}"
                                 onclick="loadEmployees({{ $handling_airline->id }})">
@@ -395,27 +395,31 @@
                 </ul>
                 <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
                 <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative active"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative active"
                         role="tab" aria-selected="true" href="#List" data-bs-toggle="tab">
                         List
+                   <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
                         role="tab" aria-selected="false" href="#CreateMultiple" data-bs-toggle="tab">
                         Create
+                   <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
                         role="tab" aria-selected="false" href="#Query" data-bs-toggle="tab">
                         Query
+                   <span class="underline"></span>
                     </a>
                 </li>
                 <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative"
+                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
                         role="tab" aria-selected="false" href="#Conditions" data-bs-toggle="tab">
                         Condition
+                   <span class="underline"></span>
                     </a>
                 </li>
             </ul>
@@ -1050,22 +1054,22 @@
                         type: 'GET',
                         dataSrc: 'data' // DataTables expects the key 'data' for the array of items
                     },
-                    pageLength: 500, 
+                    pageLength: 500,
                     lengthMenu: [ [10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"] ],
                     columns: [
                         { data: 'id', title: 'ID' },
-                        { data: 'name', title: 'Name' },
+                        { data: 'name', title: 'Name',class:'text-start' },
                         {
                             data: null,
                             title: 'Actions',
                             render: function(data, type, row) {
-                                return `<button class="editBtn" data-id="${row.id}" data-name="${row.name}">Edit</button>
-                                        <button class="deleteBtn">Delete</button>`;
+                                return `<div class="btn-group btn-group-sm" role="group"><button class="editBtn rounded-start" data-id="${row.id}" data-name="${row.name}">Edit</button>
+                                        <button class="deleteBtn rounded-end">Delete</button></div>`;
                             }
                         }
                     ]
                 });
-                
+
                 $('#submitCondition').on('click', function(e) {
                     e.preventDefault();
 

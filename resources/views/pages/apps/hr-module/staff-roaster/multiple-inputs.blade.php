@@ -7,167 +7,166 @@
 @endpush
 <div id="dynamicRowsMultiple">
     <div class="row data-row">
-        <div class="row">
-            <div class="col-12">
-                <div class="row px-3 mt-4">
+        <div class="row px-3">
 
-                    <div class="col-lg-2 col-sm-6 mt-4">
-                    <label class="pe-1 mb-0 w-75px">Airports</label>
-                    <div class="input-group">
-                        <select name="handling_airport" id="handling_airport" autocomplete="off"
-                            class="input rounded h-25px" onchange="loadEmployees(this.value)">
-                            <option value="">SELECT</option>
-                            @foreach ($handling_airlines as $handling_airline)
-                                <option value="{{ $handling_airline->id }}">
-                                    {{ $handling_airline->iata_code }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
-    
+            <div class="col-lg-2 col-sm-6 mt-3">
+                <label class="pe-1 mb-0 w-75px">Airports</label>
+                <div class="input-group">
+                    <select name="handling_airport" id="handling_airport" autocomplete="off" class="input rounded h-25px"
+                        onchange="loadEmployees(this.value)">
+                        <option value="">SELECT</option>
+                        @foreach ($handling_airlines as $handling_airline)
+                            <option value="{{ $handling_airline->id }}">
+                                {{ $handling_airline->icao_code }} | {{ $handling_airline->iata_code }}
+                            </option>
+                        @endforeach
+                    </select>
                 </div>
-                    <div class="col-lg-2 col-sm-6 mt-4">
-                        <label class="pe-1 mb-0 w-75px">Staff</label>
-                        <div class="input-group">
-                            <select name="employee_id[]" id="employeeSelect" autocomplete="off"
-                                class="input rounded h-25px">
-                                <option>SELECT</option>
 
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-lg-1 col-sm-6 mt-4">
-                        <div class="d-flex">
-                            <label class="pe-1 mb-0 w-75px">Condition</label>
-                            <div class="d-flex align-items-center mt-n2">
-                                <button class="button bg-transparent border-0" data-bs-toggle="modal"
-                                    data-bs-target="#CreateConditionMultiple">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                        <path
-                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                            stroke-width="1.5"></path>
-                                        <path d="M8 12H16" stroke-width="1.5"></path>
-                                        <path d="M12 16V8" stroke-width="1.5"></path>
-                                    </svg>
-                                </button>
+            </div>
+            <div class="col-lg-2 col-sm-6 mt-3">
+                <label class="pe-1 mb-0 w-75px">Staff</label>
+                <div class="input-group">
+                    <select name="employee_id[]" id="employeeSelect" autocomplete="off" class="input rounded">
+                        <option>SELECT</option>
 
-                            </div>
-                        </div>
-                        <div class="input-group d-flex">
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-2 col-sm-6 mt-3">
+                <div class="d-flex justify-content-between">
+                    <label class="pe-1 mb-0 w-75px">Condition</label>
+                    <div class="d-flex align-items-center mt-n2">
+                        <button class="button bg-transparent border-0 pe-0" data-bs-toggle="modal"
+                            data-bs-target="#CreateConditionMultiple">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                <path
+                                    d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                    stroke-width="1.5"></path>
+                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                <path d="M12 16V8" stroke-width="1.5"></path>
+                            </svg>
+                        </button>
 
-                            <select name="condition_id[]" autocomplete="off" class="input rounded h-25px w-170px">
-                                <option>SELECT</option>
-                                @foreach ($conditions as $condition)
-                                    <option value="{{ $condition->id }}">
-                                        {{ $condition->name }}
-                                    </option>
-                                @endforeach
-                            </select>
+                    </div>
+                </div>
+                <div class="input-group d-flex">
 
-                        </div>
-                    </div>
-                    <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 mb-0 w-75px">SLA</label>
-                        <div class="input-group">
-                            <select autocomplete="off" name="sla_id[]" class="input rounded h-25px">
-                                <option>SELECT</option>
-                                @foreach ($sla as $data)
-                                    <option value="{{ $data->id }}">{{ $data->abbr }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 mb-0 w-75px">RMKS</label>
-                        <div class="input-group">
-                            <input required="" type="text" name="remarks[]" autocomplete="off"
-                                class="input rounded h-25px" value="" id="name">
-                        </div>
-                    </div>
-                    <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 mb-0 w-75px">Airline</label>
-                        <div class="input-group">
-                            <select name="airline_id[]" autocomplete="off" class="input rounded h-25px">
-                                <option value="">SELECT</option>
-                                @foreach ($airlines as $airline)
-                                    <option value="{{ $airline->id }}">
-                                        {{ $airline->iata }} | {{ $airline->icao }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 mb-0 w-75px">Year</label>
-                        <div class="input-group">
-                            <select name="year" id="yearSelect" class="input rounded h-25px">
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 mb-0 w-75px">Month</label>
-                        <div class="input-group">
-                            <select name="month" id="monthSelect" class="input rounded h-25px">
-                                <option value="">SELECT</option>
-                                <option value="01">January</option>
-                                <option value="02">February</option>
-                                <option value="03">March</option>
-                                <option value="04">April</option>
-                                <option value="05">May</option>
-                                <option value="06">June</option>
-                                <option value="07">July</option>
-                                <option value="08">August</option>
-                                <option value="09">September</option>
-                                <option value="10">October</option>
-                                <option value="11">November</option>
-                                <option value="12">December</option>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 mb-0 w-75px">Date</label>
-                        <div class="input-group">
-                            <select name="dates[]" id="dateSelect" class="input rounded h-25px" multiple>
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 mb-0 w-75px">Shift</label>
-
-                        <div class="input-group">
-                            <select name="shift_id[]" autocomplete="off" class="input rounded h-25px shiftDropdown">
-                                <option value="" data-start="" data-end="">SELECT</option>
-                                @foreach ($shifts as $shift)
-                                    <option value="{{ $shift->id }}" data-start="{{ $shift->start_time }}"
-                                        data-end="{{ $shift->end_time }}">
-                                        {{ $shift->shift_name }}
-                                    </option>
-                                @endforeach
-                            </select>
-                        </div>
-                    </div>
-                    <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 mb-0 w-75px">Start</label>
-                        <div class="input-group">
-                            <input required="" type="text" name="time_in[]" autocomplete="off"
-                                class="input rounded h-25px fromField" value="">
-                        </div>
-                    </div>
-                    <div class="col-lg-1 col-sm-6 mt-4">
-                        <label class="pe-1 mb-0 w-75px">End</label>
-                        <div class="input-group">
-                            <input required="" type="text" name="time_out[]" autocomplete="off"
-                                class="input rounded h-25px toField" value="">
-                        </div>
-                    </div>
+                    <select name="condition_id[]" autocomplete="off" class="input rounded h-25px ">
+                        <option>SELECT</option>
+                        @foreach ($conditions as $condition)
+                            <option value="{{ $condition->id }}">
+                                {{ $condition->name }}
+                            </option>
+                        @endforeach
+                    </select>
 
                 </div>
             </div>
-            <div class="col-12 d-flex align-items-center justify-content-between mt-4">
-                <button class="submitButton addRow">
-                    Add
-                </button>
+            <div class="col-lg-1 col-sm-6 mt-3">
+                <label class="pe-1 mb-0 w-75px">SLA</label>
+                <div class="input-group">
+                    <select autocomplete="off" name="sla_id[]" class="input rounded h-25px">
+                        <option>SELECT</option>
+                        @foreach ($sla as $data)
+                            <option value="{{ $data->id }}">{{ $data->abbr }}</option>
+                        @endforeach
+                    </select>
+                </div>
             </div>
+            <div class="col-lg-1 col-sm-6 mt-3">
+                <label class="pe-1 mb-0 w-75px">RMKS</label>
+                <div class="input-group">
+                    <input required="" type="text" name="remarks[]" autocomplete="off"
+                        class="input rounded h-25px" value="" id="name">
+                </div>
+            </div>
+            <div class="col-lg-1 col-sm-6 mt-3">
+                <label class="pe-1 mb-0 w-75px">Airline</label>
+                <div class="input-group">
+                    <select name="airline_id[]" autocomplete="off" class="input rounded h-25px">
+                        <option value="">SELECT</option>
+                        @foreach ($airlines as $airline)
+                            <option value="{{ $airline->id }}">
+                                {{ $airline->iata }} | {{ $airline->icao }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-1 col-sm-6 mt-3">
+                <label class="pe-1 mb-0 w-75px">Year</label>
+                <div class="input-group">
+                    <select name="year" id="yearSelect" class="input rounded h-25px">
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-1 col-sm-6 mt-3">
+                <label class="pe-1 mb-0 w-75px">Month</label>
+                <div class="input-group">
+                    <select name="month" id="monthSelect" class="input rounded h-25px">
+                        <option value="">SELECT</option>
+                        <option value="01">January</option>
+                        <option value="02">February</option>
+                        <option value="03">March</option>
+                        <option value="04">April</option>
+                        <option value="05">May</option>
+                        <option value="06">June</option>
+                        <option value="07">July</option>
+                        <option value="08">August</option>
+                        <option value="09">September</option>
+                        <option value="10">October</option>
+                        <option value="11">November</option>
+                        <option value="12">December</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-1 col-sm-6 mt-3">
+                <label class="pe-1 mb-0 w-75px">Date</label>
+                <div class="input-group">
+                    <select name="dates[]" id="dateSelect" class="input rounded h-25px" multiple>
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-1 col-sm-6 mt-3">
+                <label class="pe-1 mb-0 w-75px">Shift</label>
+
+                <div class="input-group">
+                    <select name="shift_id[]" autocomplete="off" class="input rounded h-25px shiftDropdown">
+                        <option value="" data-start="" data-end="">SELECT</option>
+                        @foreach ($shifts as $shift)
+                            <option value="{{ $shift->id }}" data-start="{{ $shift->start_time }}"
+                                data-end="{{ $shift->end_time }}">
+                                {{ $shift->shift_name }}
+                            </option>
+                        @endforeach
+                    </select>
+                </div>
+            </div>
+            <div class="col-lg-1 col-sm-6 mt-3">
+                <label class="pe-1 mb-0 w-75px">Start</label>
+                <div class="input-group">
+                    <input required="" type="text" name="time_in[]" autocomplete="off"
+                        class="input rounded h-25px fromField" value="">
+                </div>
+            </div>
+            <div class="col-lg-1 col-sm-6 mt-3">
+                <label class="pe-1 mb-0 w-75px">End</label>
+                <div class="input-group">
+                    <input required="" type="text" name="time_out[]" autocomplete="off"
+                        class="input rounded h-25px toField" value="">
+                </div>
+            </div>
+            <div class="col-12 d-flex align-items-center justify-content-between mt-3">
+                <button
+                class="submitButton h-30px w-85px d-flex justify-content-between align-items-center addRow ms-0">Add
+                <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i>
+            </button>
+            </div>
+
         </div>
     </div>
 </div>
@@ -208,8 +207,8 @@
     <!-- Hidden Input Container to Submit Preview Data -->
     <div id="hiddenFieldsContainer"></div>
 
-    <button type="submit" class="submitButton submitButton-green mt-2" id="previewSubmit"
-        style="display: none;">Save</button>
+    <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center ms-0" id="previewSubmit"
+        style="display: none !important;">Save <i class="fa-save fa-solid"></i></button>
 </form>
 
 
@@ -220,22 +219,27 @@
             <form method="POST" id="conditionFormMultiple">
                 @csrf
                 <input type="hidden" id="condition_id_multiple" name="condition_id_multiple">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="modalTitleMultiple">Add New
-                        Condition (Multiple)</h5>
-                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">&times;</span>
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Add New Condition (Multiple)
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body">
-                    <label>Condition Name</label>
-                    <input required="" name="condition_name_multiple" id="condition_name_multiple" type="text"
-                        class="input rounded">
+                    <div class="row">
+                        <div class="col-12 d-flex">
+                            <label class="w-200px">Condition Name</label>
+                            <input required="" name="condition_name_multiple" id="condition_name_multiple" type="text"
+                                class="input rounded">
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="submitButton w-100px" id="submitConditionMultiple">Save
-                        Changes</button>
-                </div>
+                    <button type="button" id="submitConditionMultiple" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>               </div>
             </form>
         </div>
     </div>
@@ -620,15 +624,14 @@
         //         closeOnSelect: false,
         //         templateSelection: function(selected) {
         //             if (selected.length === 0) {
-        //                 return "Select dates"; 
+        //                 return "Select dates";
         //             } else if (selected.length === 1) {
         //                 return `${selected[0].text || selected[0].id} selected`;
         //             } else {
-        //                 return `${selected.length} dates selected`; 
+        //                 return `${selected.length} dates selected`;
         //             }
         //         }
         //     });
-        // }); 
-
+        // });
     </script>
 @endpush
