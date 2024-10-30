@@ -337,42 +337,35 @@
                 function updateDatePicker(offDays, leaveDays) {
                     $('#dateSelect').empty();
 
-                    var selectedMonth = $('#monthSelect').val();
-                    var selectedYear = $('#yearSelect').val();
-                    var daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
+                    const selectedMonth = $('#monthSelect').val();
+                    const selectedYear = $('#yearSelect').val();
+                    const daysInMonth = new Date(selectedYear, selectedMonth, 0).getDate();
 
-                    var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct',
-                        'Nov', 'Dec'
-                    ];
+                    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-                    for (var i = 1; i <= daysInMonth; i++) {
-                        var formattedDay = i < 10 ? '0' + i : i;
-                        var date = new Date(selectedYear, selectedMonth - 1, i);
-                        var dayOfWeek = date.toLocaleDateString('en-US', {
-                            weekday: 'long'
-                        });
-                        var monthName = monthNames[selectedMonth - 1];
-                        var displayDate =
-                            `${formattedDay} ${monthName}, ${dayOfWeek}`;
-                        var formattedDate = date.toISOString().split('T')[0]; // Format date as Y-m-d
+                    for (let i = 1; i <= daysInMonth; i++) {
+                        // Format day with leading zero if necessary
+                        const formattedDay = i < 10 ? '0' + i : i;
 
-                        console.log(`Date: ${formattedDate}, Day of Week: ${dayOfWeek}`);
+                        // Construct the date in YYYY-MM-DD format
+                        const formattedDate = `${selectedYear}-${selectedMonth}-${formattedDay}`;
 
+                        // Get the weekday name for display
+                        const date = new Date(formattedDate);
+                        const dayOfWeek = date.toLocaleDateString('en-US', { weekday: 'long' });
+                        const displayDate = `${formattedDay} ${monthNames[selectedMonth - 1]}, ${dayOfWeek}`;
+
+                        // Check if the day is in the offDays or leaveDays array
                         if (offDays.includes(dayOfWeek)) {
-                            console.log(`Off Day Found: ${displayDate}`);
-                            $('#dateSelect').append('<option disabled>' + displayDate +
-                                ' - Day Off</option>');
+                            $('#dateSelect').append(`<option disabled>${displayDate} - Day Off</option>`);
                         } else if (leaveDays.includes(formattedDate)) {
-                            console.log(`Leave Day Found: ${displayDate}`);
-                            $('#dateSelect').append('<option disabled>' + displayDate +
-                                ' - Leave Day</option>');
+                            $('#dateSelect').append(`<option disabled>${displayDate} - Leave Day</option>`);
                         } else {
-                            console.log(`Normal Day: ${displayDate}`);
-                            $('#dateSelect').append('<option value="' + formattedDay + '">' + displayDate +
-                                '</option>');
+                            $('#dateSelect').append(`<option value="${formattedDay}">${displayDate}</option>`);
                         }
                     }
 
+                    // Reinitialize Select2
                     $('#dateSelect').select2({
                         placeholder: 'Select dates',
                         multiple: true,
@@ -380,6 +373,7 @@
                         closeOnSelect: false
                     });
                 }
+
 
                 var hiddenFieldsContainer = $('#hiddenFieldsContainer');
 

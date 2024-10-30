@@ -165,12 +165,14 @@
                         if (response.success) {
                             $.get('/get-flash-message', function(flasherHtml) {
                                 $('#flash-message-container').html(flasherHtml);
+                                $('#btnGeneral').prop('disabled', false).text('Save Changes');
                             });
+                        } else {
+                            $('#btnGeneral').prop('disabled', false).text('Save Changes');
                         }
                     },
                     error: function(xhr) {
-                        console.error("Error saving changes:", xhr.responseText);
-                        alert('Error saving changes.');
+                        $('#btnGeneral').prop('disabled', false).text('Save Changes');
                     }
                 });
             });

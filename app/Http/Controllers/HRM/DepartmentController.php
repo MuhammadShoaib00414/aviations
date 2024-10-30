@@ -245,13 +245,13 @@ class DepartmentController extends Controller
             'name' => $request->input('condition_name'),
         ]);
 
-        // return response()->json(['message' => 'Condition updated successfully!']);
-        session()->flash('success', 'Condition successfully updated!');
+    // return response()->json(['message' => 'Condition updated successfully!']);
+    session()->flash('success', 'Condition successfully updated!');
 
-        return response()->json([
-            'id' => $condition->id,
-            'name' => $condition->name,
-            'message' => 'Condition Successfully updated!'
-        ]);
+    return response()->json([
+        'id' => $condition->id,
+        'name' => $condition->name,
+        'message' => 'Condition Successfully updated!'
+    ]);
     }
 }

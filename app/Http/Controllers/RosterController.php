@@ -1283,8 +1283,19 @@ class RosterController extends Controller
 
         // Convert leave periods to individual leave days
         $leaveDaysArray = [];
+        // foreach ($leaveDays as $leave) {
+        //     $start = new \DateTime($leave->start_date);
+        //     $end = new \DateTime($leave->end_date);
+
+        //     while ($start <= $end) {
+        //         $leaveDaysArray[] = $start->format('Y-m-d');
+        //         $start->modify('+1 day');
+        //     }
+        // }
         foreach ($leaveDays as $leave) {
             $start = new \DateTime($leave->start_date);
+            $start->setTime(0, 0); // Ensures midnight time
+
             $end = new \DateTime($leave->end_date);
 
             while ($start <= $end) {
@@ -1292,6 +1303,7 @@ class RosterController extends Controller
                 $start->modify('+1 day');
             }
         }
+
 
         // Fetch unavailable times from hrm_employee_not_availability table (using 'days' instead of 'day_of_week')
         $notAvailableTimes = DB::table('hrm_employee_not_availability')

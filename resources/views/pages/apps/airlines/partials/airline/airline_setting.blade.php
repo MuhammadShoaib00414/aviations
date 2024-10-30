@@ -77,6 +77,15 @@
                         </select>
                     </div>
                 </div>
+                <div class="col-lg-3 col-sm-6">
+                    <div class="form-group mb-3">
+                        <label for="delay-codes">Airline Operations Type</label>
+                        <select class="input rounded h-25px" id="airline_operations_type" name="airline_operations_type">
+                            <option value="turnaround">Turnaround</option>
+                            <option value="hub_operations">Hub Operations</option>
+                        </select>
+                    </div>
+                </div>
             </div>
 
 
@@ -410,6 +419,8 @@
                             var newOption = new Option(flightNumber, flightNumber, true, true);
                             $('#flight-no-not-parse').append(newOption).trigger('change');
                         });
+                        $('#airline_operations_type').val(response.airline_operations_type);
+
 
                         // Set 'Flight auto created by' field
                         var autoCreatedByArray = response.flight_auto_created_by ? response.flight_auto_created_by.split(',') : [];
@@ -510,6 +521,7 @@
                 var delayTolerance = $('#delay-tolerance').val();
                 var flightNumbers = $('#flight-no-not-parse').val();
                 var delayCodes = $('#delay-codes').val();
+                var airlineOperationsType = $('#airline_operations_type').val();
                 var flightAutoCreatedBy = $('#flight_auto_created_by').val();
 
                 // Collecting cabin data
@@ -552,6 +564,7 @@
                         delay_tolerance: delayTolerance,
                         flight_numbers: flightNumbers.join(','),
                         delay_codes: delayCodes,
+                        airline_operations_type: airlineOperationsType,
                         flight_auto_created_by: flightAutoCreatedBy.join(','),
 
                         // Cabin data
