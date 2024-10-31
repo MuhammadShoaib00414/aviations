@@ -39,7 +39,7 @@
 
                         <div class="form-group">
                             <div class="col-sm-12" style="text-align: right;">
-                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center" id="auto_create_entry_main">
+                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center float-end me-0" id="auto_create_entry_main">
                                     <span class="indicator-label">Save</span>
                                     <span class="indicator-progress">Please wait...
                                     <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>
@@ -212,7 +212,7 @@
 
 
                     <div class="col-md-12"  style="text-align: right;">
-                        <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn">
+                        <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn float-end me-0">
                             <span class="indicator-label ">Save</span>
                             <span class="indicator-progress">Please wait...
                             <span class="spinner-border spinner-border-sm align-middle ms-2"></span></span>

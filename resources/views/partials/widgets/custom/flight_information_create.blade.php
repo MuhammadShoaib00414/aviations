@@ -20,7 +20,7 @@
         </li>
         <div class="col-lg-10 col-md-9 d-flex justify-content-end align-items-end">
             <button class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" >Reset <i class="fa-refresh  fa-solid"></i></button>
-            <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+            <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
         </div>
     </ul>
     <div class="tab-content">
@@ -1615,7 +1615,7 @@
                 </div>
                 <div class="col col-lg-3 col-sm-12 pt-1 d-flex justify-content-end align-items-end">
                     <button class="resetFlightNotes submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" >Reset <i class="fa-refresh  fa-solid"></i></button>
-                    <button class="saveFlightNotes submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                    <button class="saveFlightNotes submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
             <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
@@ -1900,8 +1900,8 @@
                         value="">
                 </div>
                 <div class="col col-lg-2 col-sm-6 mt-3 pt-1 d-flex justify-content-end align-items-end">
-                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                     <button class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" >Reset <i class="fa-refresh  fa-solid"></i></button>
+                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
             <div class="row w-100 m-0 pt-3" id="cancel_flight_div">
