@@ -31,6 +31,8 @@
     Roles & Permissions
     @endsection
 
+    {{-- Recursive Helper Function to Render Children --}}
+
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -64,84 +66,46 @@
             <table class="table tableStandard table-striped table-sm mb-0">
                 <thead>
                     <tr>
-                        <th nowrap="nowrap" class="px-5" colspan="1">Module</th>
-                        <th nowrap="nowrap" class="px-5" colspan="1">Sub-modules</th>
-                        <th nowrap="nowrap" class="px-5" colspan="1">Sub-Links</th>
-                        <th nowrap="nowrap" class="px-5" colspan="1">Permissions</th>
+                        <th>Module</th>
+                        <th>Sub-modules</th>
+                        {{-- <th>Sub-Links</th>
+                        <th>Permissions</th> --}}
                     </tr>
                 </thead>
                 <tbody>
-                    {{-- Loop through modules --}}
+                <tr>
+                    <th rowspan="2">Admin</th>
+                    <td>Airline</td>
+                </tr>
+                <tr>
+                    <td>Master Aircraft Type</td>
+                </tr>
+
+                <tr>
+                    <th rowspan="2">Admin</th>
+                    <td>Airline</td>
+                </tr>
+                <tr>
+                    <td>Master Aircraft Type</td>
+                </tr>
+                    {{-- 
                     @foreach($permissionsByModule as $module)
+                        <tr>
+                            <td rowspan="{{$module['row_span']}}">{{$module['name']}}</td>
+                            @if(isset($module['children']) && count($module['children']) > 0)
+                                @foreach($module['children'] as $module1)
                                     <tr>
-                                        <td
-                                            style="border-right:1px solid lightgrey !important;padding-right:0px !important;background-color:gray">
-                                            <div class="d-flex justify-content-start ps-4 align-items-center">
-                                                <div class="w-65px">{{ $module['name'] }}</div>
-                                            </div>
-                                        </td>
-
-                                        <td style="background-color: #d1ecf1;">
-                                            @foreach($module['children'] as $subModule)
-                                                <div class="d-flex justify-content-between align-items-center">
-                                                    <label class="bg-transparent">{{ $subModule['name'] }}</label>
-                                                    <div>
-                                                        <input type="checkbox" class="select-all"
-                                                            id="select-all-{{ $loop->parent->index }}-{{ $loop->index }}"
-                                                            data-target="#sub-module-{{ $loop->parent->index }}-{{ $loop->index }} input[type=checkbox]">
-                                                        <label class="bg-transparent ps-2"
-                                                            for="select-all-{{ $loop->parent->index }}-{{ $loop->index }}">Select
-                                                            All</label>
-                                                    </div>
-                                                </div>
-                                            @endforeach
-                                        </td>
-
-                                        <td style="background-color: #d1ecf1;">
-                                            <div>
-                                                @foreach($module['children'] as $subModule)
-                                                    @foreach($subModule['children'] as $subLink)
-                                                        <div class="d-flex justify-content-between align-items-center">
-                                                            <label class="bg-transparent">{{ $subLink['name'] }}</label>
-
-                                                            <div>
-                                                                <input type="checkbox" name="permissions[]" value="{{ $subLink['id'] ?? '' }}"
-                                                                    class="bg-transparent ps-2">
-                                                            </div>
-                                                        </div>
-                                                    @endforeach
-                                                @endforeach
-                                            </div>
-                                        </td>
-
-                                        <td style="background-color: #cfe2f3;"> <!-- Slightly different light blue for permissions -->
-                                            <div class="d-flex align-items-center">
-                                                @foreach($module['children'] as $subModule)
-                                                        @if (isset($subModule['children']))
-                                                                @foreach($subModule['children'] as $subLink)
-                                                                        @if (isset($subLink['children']))
-                                                                                <div class="d-flex justify-content-between align-items-center"></div>
-                                                                                @foreach ($subLink['children'] as $permission)
-
-                                                                                  
-                                                                                    <div>
-                                                                                    <label class="bg-transparent">{{ $permission['display_name'] }}</label>
-                                                                                        <input type="checkbox" name="permissions[]"
-                                                                                            value="{{ $permission['permission_id'] ?? '' }}" class="bg-transparent ps-2">
-                                                                                    </div>
-
-                                                                                @endforeach
-                                                                            </div>
-                                                                        @endif
-                                                                @endforeach
-                                                        @endif
-                                                @endforeach
-                        </div>
-                        </td>
+                                        <td >{{$module1['name']}}</td>
+                                    </tr>
+                                @endforeach
+                            @else
+                                <td colspan="3"></td>
+                            @endif
                         </tr>
                     @endforeach
-        </tbody>
-        </table>
+                    --}}
+                </tbody>
+            </table>
         </div>
 
         <div class="row">
@@ -156,10 +120,10 @@
         </div>
     </form>
 
+
 </x-default-layout>
 
 <script>
-    // jQuery to handle the Select All functionality
     $(document).ready(function () {
         $('.select-all').change(function () {
             const target = $(this).data('target');

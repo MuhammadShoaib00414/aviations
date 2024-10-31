@@ -24,7 +24,56 @@ class RolesPermissionsController extends Controller
 
     public function create()
     {
-        $permissionsByModule = $this->permissionsByModule();
+    $modules = Module::with('childModules')->where('parent_id', 0)->get();
+        $permissionsByModule = [];
+
+        function buildModuleHierarchy($module) {
+            $data = [
+                'id' => $module->id,
+                'name' => $module->name,
+                'permission_id' => $module->permission ? $module->permission->id : "",
+                'children' => [],
+                'row_span' => 0,  // Initialize row span
+            ];
+
+            foreach ($module->childModules as $child) {
+                $childData = buildModuleHierarchy($child);
+                $data['children'][] = $childData;
+                $data['row_span'] += $childData['row_span']; // Accumulate child row spans
+            }
+
+            // If no children, check for permissions and add them
+            if (empty($data['children']) && isset($module->permissions) && count($module->permissions) > 0) {
+                $actions = ['Create', 'View', 'Delete', 'Edit'];
+                foreach ($module->permissions as $permission) {
+                    if (preg_match('/\b(Create|View|Delete|Edit)$/', $permission->name, $matches)) {
+                        $data['children'][] = [
+                            'permission_id' => $permission->id,
+                            'name' => $permission->name,
+                            'display_name' => $matches[1],
+                            // 'row_span' => 1  // Each permission counts as 1 row
+                        ];
+                        // $data['row_span']++;  // Increment row span for each permission
+                    }
+                }
+            }
+
+            // If no children and no permissions, set row span to 1 (for the module itself)
+            if ($data['row_span'] === 0) {
+                $data['row_span'] = 1;
+            }
+
+            return $data;
+        }
+
+        // Build the hierarchy and calculate row spans
+        foreach ($modules as $module) {
+            $permissionsByModule[] = buildModuleHierarchy($module);
+        }
+        // echo "<pre>";
+        // print_r($permissionsByModule);
+        // die();
+        // dd($permissionsByModule);
         return view('pages.apps.roles.add-role', compact('permissionsByModule'));
     }
 
@@ -147,15 +196,7 @@ class RolesPermissionsController extends Controller
             $permissionsByModule[] = buildModuleHierarchy($module);
         }
 
-        // echo "<pre>";
-        // print_r($records);
-        // die();
-
-        //     echo "<pre>";
-        //     print_r($permissionsByModule);
-        // exit();    
         return $permissionsByModule;
-
 
     }
 }
