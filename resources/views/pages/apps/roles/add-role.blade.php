@@ -68,42 +68,82 @@
                     <tr>
                         <th>Module</th>
                         <th>Sub-modules</th>
-                        {{-- <th>Sub-Links</th>
-                        <th>Permissions</th> --}}
+                        <th>Sub-Links</th>
+                        <th colspan="4">Permission</th>
+                        
                     </tr>
                 </thead>
                 <tbody>
-                <tr>
-                    <th rowspan="2">Admin</th>
-                    <td>Airline</td>
-                </tr>
-                <tr>
-                    <td>Master Aircraft Type</td>
-                </tr>
-
-                <tr>
-                    <th rowspan="2">Admin</th>
-                    <td>Airline</td>
-                </tr>
-                <tr>
-                    <td>Master Aircraft Type</td>
-                </tr>
-                    {{-- 
                     @foreach($permissionsByModule as $module)
+                        {{-- Module Row --}}
                         <tr>
-                            <td rowspan="{{$module['row_span']}}">{{$module['name']}}</td>
-                            @if(isset($module['children']) && count($module['children']) > 0)
-                                @foreach($module['children'] as $module1)
-                                    <tr>
-                                        <td >{{$module1['name']}}</td>
-                                    </tr>
+                            <td rowspan="{{ $module['row_span'] }}">{{ $module['name'] }}</td>
+                            
+                            {{-- Loop through Sub-modules --}}
+                            @foreach ($module['children'] as $subModuleIndex => $subModule)
+                                @if ($subModuleIndex > 0) <tr> @endif {{-- Start new row for each sub-module --}}
+                                
+                                {{-- Sub-module Name --}}
+                                <td rowspan="{{ $subModule['row_span'] }}">{{ $subModule['name'] }}</td>
+                                
+                                {{-- Sub-links and Permissions --}}
+                                @foreach ($subModule['children'] as $subLinkIndex => $subLink)
+                                    @if ($subLinkIndex > 0) <tr> @endif
+                                    
+                                    {{-- Sub-Link Name --}}
+                                    <td>{{ $subLink['name'] }}</td>
+
+
+                                    {{-- Permissions --}}
+                                    <td>
+                                        @if(isset($subLink['children']))
+                                            @foreach($subLink['children'] as $permission)
+                                                @if($permission['name'] == "Create")
+                                                    <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="c-permission-{{$permission['permission_id']}}">
+                                                    <label class="form-check-label" for="c-permission-{{$permission['permission_id']}}">Create</label>
+                                                @endif
+                                            @endforeach
+                                        @endif
+                                    </td>
+                                    <td>
+                                        @if(isset($subLink['children']))
+                                            @foreach($subLink['children'] as $permission)
+                                                @if($permission['name'] == "View")
+                                                    <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="v-permission-{{$permission['permission_id']}}">
+                                                    <label class="form-check-label" for="v-permission-{{$permission['permission_id']}}">View</label>
+                                                @endif
+                                            @endforeach
+                                        @endif
+                                    </td>
+                                    <td>
+                                        @if(isset($subLink['children']))
+                                            @foreach($subLink['children'] as $permission)
+                                                @if($permission['name'] == "Edit")
+                                                    <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="e-permission-{{$permission['permission_id']}}">
+                                                    <label class="form-check-label" for="e-permission-{{$permission['permission_id']}}">Edit</label>
+                                                @endif
+                                            @endforeach
+                                        @endif
+                                    </td>
+
+                                    <td>
+                                        @if(isset($subLink['children']))
+                                            @foreach($subLink['children'] as $permission)
+                                                @if($permission['name'] == "Delete")
+                                                    <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="d-permission-{{$permission['permission_id']}}">
+                                                    <label class="form-check-label" for="d-permission-{{$permission['permission_id']}}">Delete</label>
+                                                @endif
+                                            @endforeach
+                                        @endif
+                                    </td>
+
+                                    @if ($subLinkIndex > 0) </tr> @endif
                                 @endforeach
-                            @else
-                                <td colspan="3"></td>
-                            @endif
+
+                                @if ($subModuleIndex > 0) </tr> @endif
+                            @endforeach
                         </tr>
                     @endforeach
-                    --}}
                 </tbody>
             </table>
         </div>
