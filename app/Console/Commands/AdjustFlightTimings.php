@@ -32,6 +32,8 @@ class AdjustFlightTimings extends Command
         $flight = Flight::where(function($query) {
                     $query->whereNotNull('scheduled_arrival_time')
                         ->whereNotNull('scheduled_departure_time')
+                        ->whereNotNull('sta')
+                        ->whereNotNull('std')
                         ->whereRaw('scheduled_arrival_time < scheduled_departure_time');
                     })
                     ->first();
