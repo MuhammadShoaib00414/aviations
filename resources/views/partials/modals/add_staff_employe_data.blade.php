@@ -9,7 +9,28 @@
         <label class="px-1" ><b>Departure </b></label>
     @endif
 </div>
-    <div class="row">
+<div class="row">
+    @foreach ($flights as $flight)
+        @php($total_staff_reqs = $flight->arr_staff_req??0 + $flight->dep_staff_req??0)
+        @php($rosterServiceEmps=getRosterServices($roster_id??0, $flight->flight_id, 0,  $flight->service_id))
+        <div class="col-sm-3">
+                <div class="row">
+                    <div class="col-sm-12 mt-2 col-12 d-flex">
+                        <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $flight->abbr }} - {{ $total_staff_reqs }}</div>
+                    </div>
+                    <div class="col-sm-12 ">
+                    @foreach ($rosterServiceEmps as $rosterServiceEmp)
+                    
+                    <span class="label bg-primary label-warning-ActStaff default-label-staff">{{ $rosterServiceEmp->roster_employees->get_employee->name }} </span>
+                    <br>    
+                    @endforeach
+                    </div>
+                </div>
+        </div>
+    @endforeach
+</div>
+<hr class="m-3">
+<div class="row">
     <div class="col-sm-2 mt-2">
     </div>
     <div class="col-sm-5 mt-2">
@@ -21,9 +42,6 @@
 </div>
 @foreach ($flights as $key =>$row)
     @php($times=calculate_flight_time($flights[0]->scheduled_departure_time, $flights[0]->scheduled_arrival_time, $row->arr_report_type, $row->arr_release_type, $row->dep_report_type, $row->dep_release_type, $row->dep_release_time, $row->dep_report_time, $row->arr_report_time, $row->arr_release_time, $row->departure_service, $row->arrival_service))
-
-    @php($total_staff_reqs = $row->arr_staff_req??0 + $row->dep_staff_req??0)
-    @for($i = 1; $i <= $total_staff_reqs; $i++)
     <div class="row sla-info">
         <div class="col-sm-2 mt-2 col-12  d-flex justify-content-center align-items-center text-center">
             <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $row->abbr }}</div>
@@ -144,6 +162,6 @@
             </div>
         </div>
     </div>
-    @endfor
+    
 @endforeach
 
