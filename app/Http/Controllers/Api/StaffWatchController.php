@@ -144,8 +144,8 @@ class StaffWatchController extends Controller
                             $flight_start        = Carbon::parse($flight_start);
                             $flight_end          = Carbon::parse($carbonDateOut);
                             $flight_end          = Carbon::parse($flight_end);
-                            $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time)->format('d H:i');
-                            $displayDepartureTime= Carbon::parse($roster_flight->scheduled_departure_time)->format('d H:i');
+                            $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time??0)->format('d H:i');
+                            $displayDepartureTime= Carbon::parse($roster_flight->scheduled_departure_time ?? 0)->format('d H:i');
                             $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
                             $displayStdSta = "STD:<b>{$displayDepartureTime}</b>";
                             $service_type        = 'DEP';
@@ -321,8 +321,8 @@ class StaffWatchController extends Controller
         if($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
                 $scheduled_times =$this->calculateFlightTime($sla_flight->scheduled_departure_time, $sla_flight->scheduled_arrival_time, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time , $sla_flight->arr_release_time, $sla_flight->departure_service , $sla_flight->arrival_service);
-                $departureTime      = $scheduled_times['startTime'];
-                $arrivalTime        = $scheduled_times['endTime'];
+                $departureTime      = Carbon::parse($scheduled_times['startTime']);
+                $arrivalTime        = Carbon::parse($scheduled_times['endTime']);
                 $arrival_count      = $sla_flight->arr_staff_req ?? 0;
                 $departure_count    = $sla_flight->dep_staff_req ?? 0;
                 $staff_count        = $sla_flight->staff_count ?? 0;
