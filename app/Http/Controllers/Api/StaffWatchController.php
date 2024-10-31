@@ -155,13 +155,14 @@ class StaffWatchController extends Controller
                                 $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
                             }
                             $flight_info=$roster_flight->flight_info??'';
-                            $display = "<span>{$flight_info}<br><span>{$service->abbr}</span></span>";
+                            $abbr= $service->abbr??'';
+                            $display = "<span>{$flight_info}<br><span>{$abbr}</span></span>";
                             if ($minutesDifference > 45) {
-                                $display = "<span>{$service->abbr}</span>
+                                $display = "<span>{$abbr}</span>
                                             <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>
                                             <span>{$flight_info}</span>";
                             } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
-                                $display = "<span>{$flight_info}<br><span>{$service->abbr}</span></span>
+                                $display = "<span>{$flight_info}<br><span>{$abbr}</span></span>
                                             <span class='text-center'><span>{$service_type}</span></span>";
                             }
 
@@ -170,7 +171,7 @@ class StaffWatchController extends Controller
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
-                                'className' => $service->abbr,
+                                'className' => $abbr,
                                 'content' => "<div id='employee-{$employee->id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-one' onclick='openModal({$employee->id})'>
                                         <div class='col-12 flightStandard dep' style='padding: 0px 5px;'>
                                             {$display}
