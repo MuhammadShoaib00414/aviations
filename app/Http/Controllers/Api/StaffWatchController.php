@@ -171,7 +171,7 @@ class StaffWatchController extends Controller
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
                                 'className' => $service->abbr,
-                                'content' => "<div class='row fw-flight-item'>
+                                'content' => "<div id='employee-{$employee->id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-one' onclick='openModal({$employee->id})'>
                                         <div class='col-12 flightStandard dep' style='padding: 0px 5px;'>
                                             {$display}
                                         </div>
@@ -470,7 +470,14 @@ class StaffWatchController extends Controller
                         ->where('airline_sla_services.arr_staff_req', '>', 0);
         $flights = $firstQuery->unionAll($secondQuery)->orderBy('flight_info')->groupBy('flight_info', 'flight_id')->get();
 
-        return view('partials.modals.add_staff_employe_form_popup', compact('flights', 'employee_id','employee_name', 'airport_name'));
+        $date         = Carbon::parse($date)->format('Y-m-d');
+        $roster = Roster::where('rosters.airport_id', $airport_id)
+                        ->where('rosters.from', $date)
+                        ->where('rosters.to', $date)
+                        ->select('rosters.id')
+                        ->first();
+
+        return view('partials.modals.add_staff_employe_form_popup', compact('flights', 'employee_id','employee_name', 'airport_name', 'roster'));
     }
 
     public function addNewEmployeData(Request $request)
