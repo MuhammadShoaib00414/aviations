@@ -154,14 +154,14 @@ class StaffWatchController extends Controller
                                 $service_type    = 'ARR';
                                 $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
                             }
-
-                            $display = "<span>{$roster_flight->flight_info}<br><span>{$service->abbr}</span></span>";
+                            $flight_info=$roster_flight->flight_info??'';
+                            $display = "<span>{$flight_info}<br><span>{$service->abbr}</span></span>";
                             if ($minutesDifference > 45) {
                                 $display = "<span>{$service->abbr}</span>
                                             <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>
-                                            <span>{$roster_flight->flight_info}</span>";
+                                            <span>{$flight_info}</span>";
                             } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
-                                $display = "<span>{$roster_flight->flight_info}<br><span>{$service->abbr}</span></span>
+                                $display = "<span>{$flight_info}<br><span>{$service->abbr}</span></span>
                                             <span class='text-center'><span>{$service_type}</span></span>";
                             }
 
