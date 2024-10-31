@@ -1,6 +1,20 @@
 <div class="tab-pane" style="width: 100%">
     <label>Employee:<b> {{ $employee_name??'' }}</b></label>
     <label class="float-end">Airport:<b> {{ $airport_name??'' }}</b></label>
+    @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id ))
+    @if($rosterServices)
+        <hr>
+        <div class="row">
+            <label class="float-end"><b> Selected Services</b></label>
+            @foreach ($rosterServices as $rosterService)
+            <div class="col-sm-3 d-flex dynamic-row">
+                <div class="label-warning-PlnStaff text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3">{{ $rosterService->flight->flight_info }} - {{ $rosterService->sla_service->abbr }} </div>&nbsp;
+                <button class="rounded deleteBtn removeRow mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->roster_employees->id }}">X </button>
+            </div>
+            @endforeach
+        </div>
+    @endif
+    <hr>
     <form>
         <input type="hidden" class="employee_id" value="{{$employee_id}}">
         <input type="hidden" class="employee_id" value="{{$employee_id}}">
@@ -22,6 +36,41 @@
 
     <script>
         $(document).ready(function () {
+
+            $(document).on('click', '.removeRow', function() {
+                $.ajax({
+                        url: '{{ route('admin.removeEmployeeService') }}',
+                        type: 'POST',
+                        data: {
+                            _token : '{{ csrf_token() }}',
+                            id     : $(this).data('id')
+                        },
+                        success: function (response) {
+
+                            $(this).closest('.dynamic-row').remove();
+                            
+                                var inputDate = $(".dateFilter").val();
+                                var airlines    = jQuery('#airline').val();
+                                var airport     = jQuery('#airport').val();
+                                customMethod(inputDate, airlines, airport);
+                        },
+                        error: function (xhr) {
+                            // Handle error
+                            if (xhr.status === 422) {
+                                let errors = JSON.parse(xhr.responseText).errors;
+                                let errorMessage = '';
+                                for (let key in errors) {
+                                    errorMessage += errors[key].join('<br>');
+                                }
+                                $('#reportResult').html('<div class="alert alert-danger">' +
+                                    errorMessage + '</div>');
+                            } else {
+                                console.log(xhr.responseText);
+                                alert('An error occurred. Please try again.');
+                            }
+                        }
+                    });
+            });
             $('#saveReportButton').on('click', function (event) {
                 event.preventDefault();
                 var services = $('input[name="service_id[]"]').map(function() {
