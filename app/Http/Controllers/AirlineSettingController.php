@@ -71,36 +71,6 @@ class AirlineSettingController extends Controller
             'delay_codes' => $airlineSetting->delay_codes ?? '',
         ]);
     }
-
-    // public function saveAirportFields(Request $request)
-    // {
-    //     $validatedData = $request->validate([
-    //         'airport_id' => 'required|integer',
-    //         'airline_id' => 'required|integer',
-    //         'delay_tolerance' => 'required|string|max:50',
-    //         'flight_numbers' => 'required|string|max:255', 
-    //         'delay_codes' => 'required|string|max:50',
-    //         'flight_auto_created_by' => 'required|string|max:255',
-    //     ]);
-    //     // dd($request->all());
-
-    //     AirlineSetting::updateOrCreate(
-    //         [
-    //             'airline_id' => $validatedData['airline_id'],
-    //             'airport_id' => $validatedData['airport_id']
-    //         ],
-    //         [
-    //             'delay_tol' => $validatedData['delay_tolerance'],
-    //             'flight_numbers' => $validatedData['flight_numbers'],
-    //             'delay_codes' => $validatedData['delay_codes'],
-    //             'flight_auto_created_by' => $validatedData['flight_auto_created_by'], // Save the new field
-    //         ]
-    //     );
-
-    //     Flasher::addSuccess('Settings updated successfully!');
-
-    //     return response()->json(['success' => true]);
-    // }
     public function saveAirportFields(Request $request)
     {
         $validatedData = $request->validate([
@@ -109,8 +79,10 @@ class AirlineSettingController extends Controller
             'delay_tolerance' => 'required|string|max:50',
             'flight_numbers' => 'required|string|max:255',
             'delay_codes' => 'required|string|max:50',
+            'airline_operations_type' => 'required|string|max:50',
             'flight_auto_created_by' => 'required|string|max:255',
         ]);
+        // dd( $validatedData);
 
         // Update or create the main airline setting
         $airlineSetting = AirlineSetting::updateOrCreate(
@@ -122,6 +94,7 @@ class AirlineSettingController extends Controller
                 'delay_tol' => $validatedData['delay_tolerance'],
                 'flight_numbers' => $validatedData['flight_numbers'],
                 'delay_codes' => $validatedData['delay_codes'],
+                'airline_operations_type' => $validatedData['airline_operations_type'],
                 'flight_auto_created_by' => $validatedData['flight_auto_created_by'],
             ]
         );
@@ -182,6 +155,7 @@ class AirlineSettingController extends Controller
                 'flight_numbers' => $airlineSetting->flight_numbers,
                 'delay_codes' => $airlineSetting->delay_codes,
                 'flight_auto_created_by' => $airlineSetting->flight_auto_created_by,
+                'airline_operations_type' => $airlineSetting->airline_operations_type,
                 'cabins' => $cabinData // Include cabin data in the response
             ]);
         } else {
@@ -191,6 +165,7 @@ class AirlineSettingController extends Controller
                 'flight_numbers' => '',
                 'delay_codes' => '',
                 'flight_auto_created_by' => '',
+                'airline_operations_type' => '',
                 'cabins' => [] // Include an empty cabins array
             ]);
         }

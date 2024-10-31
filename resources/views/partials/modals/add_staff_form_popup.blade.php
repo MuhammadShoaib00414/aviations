@@ -63,8 +63,8 @@
                         <div class="col-10 p-0">
                             <div class="input-group align-items-style">
                                 <input type="hidden" name="employee_id[]" value="{{ $rosterService->roster_employees->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service_id }}">
-                                <button class="rounded deleteBtn removeRow mb-1">X</button>&nbsp;
-                                <label>{{ $rosterService->roster_employees->get_employee->name }}</label>
+                                <label>{{ $rosterService->roster_employees->get_employee->name }}</label>&nbsp;
+                                <button class="rounded deleteBtn removeRow mb-1 h-20px fs-9">X</button>
                             </div>
                         </div>
                     </div>
@@ -189,7 +189,7 @@
         <div id="addNewService">
         </div>
         <hr>
-        <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn">Submit <i class="fa-save fa-solid"></i></button>
+        <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn  float-end me-0">Save <i class="fa-save fa-solid"></i></button>
     </form>
 
 </div>

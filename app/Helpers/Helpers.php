@@ -106,14 +106,24 @@ if (!function_exists('calculate_flight_time')) {
 }
 
 if (!function_exists('getRosterServices')) {
-    function getRosterServices($roster, $flight_id)
+    function getRosterServices($roster, $flight_id=0, $employee_id=0, $service_id=0)
     {
-        $rosterService = RosterService::with(['rosterEmployees', 'slaService', 'rosterEmployees.getEmployee'])->whereHas('rosterEmployees', function ($query) {
+        $rosterService = RosterService::with(['rosterEmployees', 'slaService', 'rosterEmployees.getEmployee', 'flight', 'service'])->whereHas('rosterEmployees', function ($query) use ($employee_id) {
                             $query->where('is_active', 1);
+                            if (isset($employee_id) && $employee_id != 0) {
+                                $query->where('employee_id', $employee_id);
+                            }
                         })
-                        ->where('roster_id', $roster)
-                        ->where('flight_id', $flight_id)
-                        ->get();
+                        ->where('roster_id', $roster);
+
+                        if (isset($flight_id) && $flight_id != 0) {
+                            $rosterService = $rosterService->where('flight_id', $flight_id);
+                        }
+                        if (isset($service_id) && $service_id != 0) {
+                            $rosterService = $rosterService->where('service_id', $service_id);
+                        }
+                        
+        $rosterService = $rosterService->get();
 
         $rosterService = json_decode($rosterService);
         return $rosterService;
