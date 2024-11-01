@@ -163,7 +163,7 @@ class AirlineController extends Controller
                 ->addColumn('picture', function ($row) {
                     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
                     return '<div class="btn-group btn-group-sm" role="group">
-                                <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">
+                                <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">
                                     <img src="' . $image_path . '" alt="' . $row->icao . '" style="max-width: 80px; max-height: 35px;"/>
                                 </a>
                             </div>';
@@ -173,10 +173,11 @@ class AirlineController extends Controller
                     return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
+
                     return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
                 ->editColumn('iata_form', function ($row) {
-                    return '--';
+                      return  $row->iata_form ?? '--';
                 })
                 ->editColumn('contact1', function ($row) {
                     return ContactGeneral::where('airline_id', $row->id)->first()->phone_no ?? '--';
@@ -199,7 +200,8 @@ class AirlineController extends Controller
 
                     $actions = '
                     <div class="btn-group btn-group-sm" role="group">
-                    <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn rounded-start" style=" padding:1px 4px">View</a>
+                    <a tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id ,'mode' => 'edit']) . '" class="greenBtn rounded-start" style=" padding:1px 5px">Edit</a>
+                    <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id ,'mode' => 'view']) . '" class="greenBtn rounded-start" style=" padding:1px 4px">View</a>
                     <a href="javascript:void(0);" data-id="'.$row->id.'" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>
                       </div>';
                     return $actions;
@@ -406,7 +408,7 @@ class AirlineController extends Controller
     }
 
 
-    public function list(Request $request, $id)
+    public function list(Request $request, $id, $mode)
     {
         $users = User::select('id', 'name')->get();
         $generalInfo = ContactGeneral::where('airline_id', $id)->get();
@@ -462,6 +464,7 @@ class AirlineController extends Controller
         return view(
             'pages.apps.airlines.partials.list',
             [
+                'mode' => $mode,
                 'users' => $users,
                 'locations' => $locations,
                 'folders' => $folders,
@@ -543,21 +546,21 @@ class AirlineController extends Controller
                 ->editColumn('iata', function ($row) {
                     return '<a target="_blank"   href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
-                ->addColumn('handling_airport_terminal', function ($row) {
-                    $terminals = ['Terminal 1', 'Terminal 2', 'Terminal 3', 'Terminal 4'];
-
-                    $numTerminals = rand(2, 3);
-
-                    $selectedTerminals = array_rand($terminals, $numTerminals);
-
-                    $selectedTerminalNames = array_map(function ($index) use ($terminals) {
-                        return $terminals[$index];
-                    }, (array) $selectedTerminals);
-
-                    $combinedTerminals = implode(', ', $selectedTerminalNames);
-
-                    return $combinedTerminals;
-                })
+//                ->addColumn('handling_airport_terminal', function ($row) {
+//                    $terminals = ['Terminal 1', 'Terminal 2', 'Terminal 3', 'Terminal 4'];
+//
+//                    $numTerminals = rand(2, 3);
+//
+//                    $selectedTerminals = array_rand($terminals, $numTerminals);
+//
+//                    $selectedTerminalNames = array_map(function ($index) use ($terminals) {
+//                        return $terminals[$index];
+//                    }, (array) $selectedTerminals);
+//
+//                    $combinedTerminals = implode(', ', $selectedTerminalNames);
+//
+//                    return $combinedTerminals;
+//                })
 
 
                 ->filterColumn('country', function ($query, $keyword) {

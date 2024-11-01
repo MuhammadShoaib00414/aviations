@@ -1,15 +1,17 @@
 <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 <div class="row">
     <div class="col ms-0 searchCol">
-        <div class="d-flex align-items-center position-relative my-1">
-            <div class="add-button col-lg-4 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Delay
-                </button>
+        @if ($mode === 'edit')
+            <div class="d-flex align-items-center position-relative my-1">
+                <div class="add-button col-lg-4 mt-2 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                        data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Delay
+                    </button>
+                </div>
             </div>
-        </div>
+        @endif
     </div>
     <div class="col-sm-5 mt-1 m-t-1">
         <div class="d-flex justify-content-end exportBtns">
@@ -82,6 +84,7 @@
     </div>
 </div>
 
+@if ($mode === 'edit')
 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
     <div class="col-sm-7 d-flex ps-4">
         <div class="w-100 d-flex ">
@@ -107,6 +110,7 @@
         </div>
     </div>
 </div>
+@endif
 
 <div class="data-table table-responsive align-middle">
     <table class="table mt-4 align-middle" id="kt_table_deley1">

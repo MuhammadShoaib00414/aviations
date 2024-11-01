@@ -34,10 +34,12 @@
             <h5>
                 Created On 02 Feb 24 12:45
             </h5>
-            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                <button class="editBtn rounded-start w-75px">View</button>
-                <button class="blueBtn rounded-end w-75px">Download</button>
-            </div>
+            @if ($mode === 'edit')
+                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                    <button class="editBtn rounded-start w-75px">View</button>
+                    <button class="blueBtn rounded-end w-75px">Download</button>
+                </div>
+            @endif
             <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#filter" data-bs-toggle="tab"
@@ -278,17 +280,19 @@
     <div class="tab-pane fade show active" role="tabpanel" aria-labelledby="flightsTab-tab" id="tabLibrary">
         <div class="add-search row align-items-center mt-md-1">
             <div class="add-button px-1 col-11 ms-2 col-lg-4 text-md-start">
-                <button id="addLibraryButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2"
-                    data-bs-toggle="modal" data-bs-target="#addnewlibrarymodal">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Library
-                </button>
+                @if ($mode === 'edit')
+                    <button id="addLibraryButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2"
+                        data-bs-toggle="modal" data-bs-target="#addnewlibrarymodal">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add Library
+                    </button>
 
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#Create-Folder2">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                    Create Folder
-                </button>
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                        data-bs-target="#Create-Folder2">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+                        Create Folder
+                    </button>
+                @endif
             </div>
         </div>
         <ul id="folder-tabs" class="nav nav-tabs nav-line-tabs border-0" role="tablist">

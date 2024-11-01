@@ -48,20 +48,24 @@
         @endforeach
 
     </div>
-    <div class="d-flex justify-content-end w-50">
-        <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-info float-end w-100px pt-3 ps-3">SLA
-            Settings</a>
-    </div>
+    @if ($mode === 'edit')
+        <div class="d-flex justify-content-end w-50">
+            <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-info float-end w-100px pt-3 ps-3">SLA
+                Settings</a>
+        </div>
+    @endif
 </ul>
 
-<div class="row">
-    <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addServicesToAirport">
-            <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add Services To All Airports
-        </button>
-    </div>
-</div>
+    @if ($mode === 'edit')
+        <div class="row">
+            <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addServicesToAirport">
+                    <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add Services To All Airports
+                </button>
+            </div>
+        </div>
+    @endif
 
 <div class="table-responsive">
     <table class="table  mt-4 align-middle " id="kt_table_handling_airline_sla">

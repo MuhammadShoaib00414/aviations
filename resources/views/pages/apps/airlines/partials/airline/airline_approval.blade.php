@@ -186,7 +186,7 @@
                     pageLength: 500,
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
-                        url: "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
+                        url: "{{ route('admin.airline-approved.index', ['id' => $id,'mode' => $mode]) }}",
 
                         type: "GET",
                     },
@@ -195,7 +195,9 @@
                         { "data": "name", "class": "text-nowrap" },
                         { "data": "abbr", "class": "text-nowrap" },
                         { "data": "licence_name", "class": "text-nowrap" },
-                        { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
+
+                             { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
+
                     ],
                     order: [[1, 'ASC']]
                 });
