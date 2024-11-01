@@ -1,23 +1,23 @@
 <div class="tab-pane text-center">
     <label class="px-1">Flight:<b>{{ $flights[0]->flight_info }}</b></label>
     @if($flights[0]->arr_staff_req??0 > 0)
-        <label class="px-1" >STA:<b> {{ \Carbon\Carbon::parse($flights[0]->scheduled_arrival_time)->format('d H:i') }}</b></label>
+        <label class="px-1" >STA:<b> {{ \Carbon\Carbon::parse($flights[0]->sta)->format('d H:i') }}</b></label>
         <label class="px-1" ><b> Arrival</b></label>
     @else
-        <label class="px-1" >STD:<b>{{ \Carbon\Carbon::parse($flights[0]->scheduled_departure_time)->format('d H:i') }}</b></label>
+        <label class="px-1" >STD:<b>{{ \Carbon\Carbon::parse($flights[0]->std)->format('d H:i') }}</b></label>
         <label class="px-1" ><b>Departure </b></label>
     @endif
     <label class="px-1">Airport:<b>{{ $airport_name }}</b></label>
     <hr>
     <form>
         <input type="hidden" class="airline_id" value="{{$flights[0]->airline_id}}">
-        <input type="hidden" class="flight_scheduled_arrival_time" value="{{$flights[0]->scheduled_arrival_time}}">
-        <input type="hidden" class="flight_scheduled_departure_time" value="{{$flights[0]->scheduled_departure_time}}">
+        <input type="hidden" class="flight_scheduled_arrival_time" value="{{$flights[0]->sta}}">
+        <input type="hidden" class="flight_scheduled_departure_time" value="{{$flights[0]->std}}">
         <input type="hidden" class="flight_id" value="{{$flight_id}}">
 
         <div class="row">
         @foreach ($flights as $key => $flight)
-            @php($times=calculate_flight_time($flights[0]->scheduled_departure_time, $flights[0]->scheduled_arrival_time, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
+            @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
             <div class="col-sm-3 mt-2">
                 <div class="row mb-2">
                     <div class="col-10 p-0">
@@ -27,7 +27,7 @@
                 <div class="row mb-1">
                     <div class="col-10 p-0">
                         <div class="input-group align-items-style">
-                            <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-end_time="{{$times['endTime']}}" data-start_time="{{$times['startTime']}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
+                            <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
                                 @foreach ($employees as $employee)
                                     <option value="{{ $employee->id }}" >{{ $employee->name }}</option>
                                 @endforeach
@@ -63,8 +63,8 @@
                         <div class="col-10 p-0">
                             <div class="input-group align-items-style">
                                 <input type="hidden" name="employee_id[]" value="{{ $rosterService->roster_employees->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service_id }}">
-                                <button class="rounded deleteBtn removeRow mb-1">X</button>&nbsp;
-                                <label>{{ $rosterService->roster_employees->get_employee->name }}</label>
+                                <label>{{ $rosterService->roster_employees->get_employee->name }}</label>&nbsp;
+                                <button class="rounded deleteBtn removeRow mb-1 h-20px fs-9">X</button>
                             </div>
                         </div>
                     </div>
@@ -76,7 +76,7 @@
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
                         <div class="col-9 p-0">
-                            <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ $rosterService->roster_employees->sla_time_in }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
+                            <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ dateTimeFormate($rosterService->roster_employees->sla_time_in) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
                         </div>
                     </div>
 
@@ -86,7 +86,7 @@
                         </div>
                         <div class="col-9 p-0 d-flex">
                             <div class="no-padding" style="width: 100%">
-                                <input type="text" id="start_time_pln" name="start_time_pln[]" value="{{ $rosterService->roster_employees->actual_time_in??'' }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                <input type="text" id="start_time_pln" name="start_time_pln[]" value="{{ dateTimeFormate($rosterService->roster_employees->actual_time_in) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                             </div>
                             <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
                                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -109,7 +109,7 @@
                         </div>
                         <div class="col-9 p-0 d-flex">
                             <div class="no-padding" style="width: 100%">
-                                <input type="text" id="start_time_act" name="start_time_act[]" value="{{ $rosterService->roster_employees->actual_time_in??'' }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                <input type="text" id="start_time_act" name="start_time_act[]" value="{{ dateTimeFormate($rosterService->roster_employees->actual_time_in) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                             </div>
                             <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_start_time">
                                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -132,7 +132,7 @@
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
                         <div class="col-9 p-0">
-                            <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ $rosterService->roster_employees->sla_time_out }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                            <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ dateTimeFormate($rosterService->roster_employees->sla_time_out) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
                         </div>
                     </div>
                     <div class="row my-2 justify-content-end">
@@ -141,7 +141,7 @@
                         </div>
                         <div class="col-9 p-0 d-flex">
                             <div class="no-padding" style="width: 100%">
-                                <input type="text" id="release_time_pln" name="release_time_pln[]" value="{{ $rosterService->roster_employees->time_out??'' }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                                <input type="text" id="release_time_pln" name="release_time_pln[]" value="{{ dateTimeFormate($rosterService->roster_employees->time_out) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
                             </div>
                             <a id=""
                                 class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
@@ -165,7 +165,7 @@
                         </div>
                         <div class="col-9 p-0 d-flex">
                             <div class="no-padding" style="width: 100%">
-                                <input type="text" id="release_time_act" name="release_time_act[]"  value="{{ $rosterService->roster_employees->actual_time_out??'' }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                                <input type="text" id="release_time_act" name="release_time_act[]"  value="{{ dateTimeFormate($rosterService->roster_employees->actual_time_out) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
                             </div>
                             <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_release_time">
                                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -189,7 +189,7 @@
         <div id="addNewService">
         </div>
         <hr>
-        <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn">Submit <i class="fa-save fa-solid"></i></button>
+        <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn  float-end me-0">Save <i class="fa-save fa-solid"></i></button>
     </form>
 
 </div>

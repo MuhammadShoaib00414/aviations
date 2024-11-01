@@ -310,7 +310,7 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button class="submitButton">Create</button>
+                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>

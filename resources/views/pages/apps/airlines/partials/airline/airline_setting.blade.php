@@ -78,6 +78,15 @@
                         </select>
                     </div>
                 </div>
+                <div class="col-lg-3 col-sm-6">
+                    <div class="form-group mb-3">
+                        <label for="delay-codes">Airline Operations Type</label>
+                        <select class="input rounded h-25px" id="airline_operations_type" name="airline_operations_type">
+                            <option value="turnaround">Turnaround</option>
+                            <option value="hub_operations">Hub Operations</option>
+                        </select>
+                    </div>
+                </div>
             </div>
 
 
@@ -500,269 +509,257 @@
 
 
         <script>
-            $(document).ready(function() {
+    $(document).ready(function() {
 
-                // Initialize Select2 for flight numbers (with tags)
-                $('#flight-no-not-parse').select2({
-                    tags: true, // Enable tagging
-                    tokenSeparators: [',', ' '], // Allow comma and space as separators
-                    placeholder: 'Enter flight numbers',
-                    width: '100%'
-                });
+        // Initialize Select2 for flight numbers (with tags)
+        $('#flight-no-not-parse').select2({
+            tags: true, // Enable tagging
+            tokenSeparators: [',', ' '], // Allow comma and space as separators
+            placeholder: 'Enter flight numbers',
+            width: '100%'
+        });
 
-                $('#flight_auto_created_by').multiselect({
-                    columns: 1,
-                    texts: {
-                        placeholder: 'Select',
-                        search: 'Search'
-                    },
-                    search: true,
-                    selectAll: true
-                });
+        $('#flight_auto_created_by').multiselect({
+            columns: 1,
+            texts: {
+                placeholder: 'Select',
+                search: 'Search'
+            },
+            search: true,
+            selectAll: true
+        });
 
-                // Automatically trigger click event on the first tab to make it active by default
-                var firstAirportTab = $('.airport-tab').first();
-                firstAirportTab.addClass('active'); // Mark the first tab as active
-                var firstAirportId = firstAirportTab.data('airport-id');
-                var firstAirlineId = firstAirportTab.data('airline-id');
+        // Automatically trigger click event on the first tab to make it active by default
+        var firstAirportTab = $('.airport-tab').first();
+        firstAirportTab.addClass('active'); // Mark the first tab as active
+        var firstAirportId = firstAirportTab.data('airport-id');
+        var firstAirlineId = firstAirportTab.data('airline-id');
 
-                // Fetch data for the first airport by default on page load
-                fetchAirportFields(firstAirportId, firstAirlineId);
+        // Fetch data for the first airport by default on page load
+        fetchAirportFields(firstAirportId, firstAirlineId);
 
-                // Handle the click event on airport tabs
-                $('.airport-tab').on('click', function() {
-                    // Remove active class from all tabs
-                    $('.airport-tab').removeClass('active');
+        // Handle the click event on airport tabs
+        $('.airport-tab').on('click', function() {
+            // Remove active class from all tabs
+            $('.airport-tab').removeClass('active');
 
-                    // Add active class to the clicked tab
-                    $(this).addClass('active');
+            // Add active class to the clicked tab
+            $(this).addClass('active');
 
-                    var airportId = $(this).data('airport-id');
-                    var airlineId = $(this).data('airline-id');
+            var airportId = $(this).data('airport-id');
+            var airlineId = $(this).data('airline-id');
 
-                    // Fetch data from the backend for the selected tab (airport)
-                    fetchAirportFields(airportId, airlineId);
-                });
+            // Fetch data from the backend for the selected tab (airport)
+            fetchAirportFields(airportId, airlineId);
+        });
 
-                // Fetch the fields from the database for the selected airport and airline
-                // Fetch the fields from the database for the selected airport and airline
-                function fetchAirportFields(airportId, airlineId) {
-                    $.ajax({
-                        url: '/get-airport-settings', // Update this URL as needed for your route
-                        type: 'GET',
-                        data: {
-                            airport_id: airportId,
-                            airline_id: airlineId
-                        },
-                        success: function(response) {
-                            // Populate the fields with the data from the server
-                            $('#delay-tolerance').val(response.delay_tolerance);
-                            $('#delay-codes').val(response.delay_codes);
+        // Fetch the fields from the database for the selected airport and airline
+        function fetchAirportFields(airportId, airlineId) {
+            $.ajax({
+                url: '/get-airport-settings', // Update this URL as needed for your route
+                type: 'GET',
+                data: {
+                    airport_id: airportId,
+                    airline_id: airlineId
+                },
+                success: function(response) {
+                    // Populate the fields with the data from the server
+                    $('#delay-tolerance').val(response.delay_tolerance);
+                    $('#delay-codes').val(response.delay_codes);
 
-                            // Split flight_numbers into an array
-                            var flightNumbersArray = response.flight_numbers ? response.flight_numbers
-                                .split(',') : [];
-                            $('#flight-no-not-parse').empty();
-                            flightNumbersArray.forEach(function(flightNumber) {
-                                var newOption = new Option(flightNumber, flightNumber, true, true);
-                                $('#flight-no-not-parse').append(newOption).trigger('change');
-                            });
-
-                            // Set 'Flight auto created by' field
-                            var autoCreatedByArray = response.flight_auto_created_by ? response
-                                .flight_auto_created_by.split(',') : [];
-                            $('#flight_auto_created_by').val(autoCreatedByArray).multiselect('reload');
-
-                            // Populate cabins data
-                            populateCabins(response.cabins);
-                        },
-                        error: function(xhr) {
-                            console.error("Error fetching airport fields:", xhr.responseText);
-                        }
+                    // Split flight_numbers into an array
+                    var flightNumbersArray = response.flight_numbers ? response.flight_numbers.split(',') : [];
+                    $('#flight-no-not-parse').empty();
+                    flightNumbersArray.forEach(function(flightNumber) {
+                        var newOption = new Option(flightNumber, flightNumber, true, true);
+                        $('#flight-no-not-parse').append(newOption).trigger('change');
                     });
+                    $('#airline_operations_type').val(response.airline_operations_type);
+
+                    // Set 'Flight auto created by' field
+                    var autoCreatedByArray = response.flight_auto_created_by ? response.flight_auto_created_by.split(',') : [];
+                    $('#flight_auto_created_by').val(autoCreatedByArray).multiselect('reload');
+
+                    // Populate cabins data
+                    populateCabins(response.cabins);
+                },
+                error: function(xhr) {
+                    console.error("Error fetching airport fields:", xhr.responseText);
                 }
-
-                function populateCabins(cabins) {
-                    console.log("Cabin Data:", cabins); // Debugging line to confirm the cabin structure
-
-                    // Set checkboxes for each cabin type based on available data
-                    $('#firstClassCheckbox').prop('checked', !!cabins['First Class'] && cabins['First Class'].length >
-                        0);
-                    $('#businessClassCheckbox').prop('checked', !!cabins['Business Class'] && cabins['Business Class']
-                        .length > 0);
-                    $('#economyClassCheckbox').prop('checked', !!cabins['Economy Class'] && cabins['Economy Class']
-                        .length > 0);
-                    $('#premiumEconomyCheckbox').prop('checked', !!cabins['Premium Economy'] && cabins[
-                        'Premium Economy'].length > 0);
-
-                    const cabinTypes = {
-                        "First Class": "firstClassRows",
-                        "Business Class": "businessClassRows",
-                        "Economy Class": "economyClassRows",
-                        "Premium Economy": "premiumEconomyRows"
-                    };
-
-                    // Loop through each cabin type and populate data if available
-                    Object.keys(cabinTypes).forEach(cabinType => {
-                        const rowsContainer = `#${cabinTypes[cabinType]}`;
-                        const cabinData = cabins[cabinType] || [];
-
-                        // Clear any existing rows in the respective cabin type
-                        $(rowsContainer).empty();
-
-                        if (cabinData.length > 0) {
-                            cabinData.forEach(cabin => {
-                                // Create a new row with selected category and symbol
-                                let rowHtml = `
-                    <tr class="dynamicRow">
-                        <td style="padding:2px !important">
-                            <select name="category_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
-                                <option value="">Not Applicable</option>
-                                <option value="L/H" ${cabin.category === 'L/H' ? 'selected' : ''}>Long Haul</option>
-                                <option value="S/H" ${cabin.category === 'S/H' ? 'selected' : ''}>Short Haul</option>
-                                <option value="M/H" ${cabin.category === 'M/H' ? 'selected' : ''}>Mid Haul</option>
-                            </select>
-                        </td>
-                        <td style="padding:3px !important">
-                            <input type="text" name="symbol_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px" value="${cabin.symbol}">
-                        </td>
-                        <td style="padding:3px !important">
-                           <button class="button ms-1 border-0 bg-transparent addRow px-0"  data-class="${cabinTypes[cabinType]}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
-                                                <path d="M8 12H16" stroke-width="1.5"></path>
-                                                <path d="M12 16V8" stroke-width="1.5"></path>
-                                            </svg>
-                                        </button><button class="button border-0 bg-transparent px-0 removeRow">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                            </svg>
-                                        </button>
-                        </td>
-                    </tr>`;
-
-                                // Append the row to the respective cabin class
-                                $(rowsContainer).append(rowHtml);
-                            });
-                        } else {
-                            // If no cabin data, add a blank row
-                            $(rowsContainer).append(`
-                <tr class="dynamicRow">
-                    <td style="padding:3px !important">
-                        <select name="category_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
-                            <option value="">Not Applicable</option>
-                            <option value="L/H">Long Haul</option>
-                            <option value="S/H">Short Haul</option>
-                            <option value="M/H">Mid Haul</option>
-                        </select>
-                    </td>
-                    <td style="padding:3px !important">
-                        <input type="text" name="symbol_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
-                    </td>
-                    <td style="padding:3px !important">
-                           <button class="button ms-1 border-0 bg-transparent addRow px-0"  data-class="${cabinTypes[cabinType]}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
-                                                <path d="M8 12H16" stroke-width="1.5"></path>
-                                                <path d="M12 16V8" stroke-width="1.5"></path>
-                                            </svg>
-                                        </button><button class="button border-0 bg-transparent px-0 removeRow">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                            </svg>
-                                        </button>
-                    </td>
-                </tr>
-            `);
-                        }
-                    });
-                }
-
-
-
-
-                // Handle the form submission (Save Changes)
-                $('#save-changes').on('click', function() {
-                    var airportId = $('.airport-tab.active').data('airport-id');
-                    var airlineId = $('.airport-tab.active').data('airline-id');
-
-                    // Main fields
-                    var delayTolerance = $('#delay-tolerance').val();
-                    var flightNumbers = $('#flight-no-not-parse').val();
-                    var delayCodes = $('#delay-codes').val();
-                    var flightAutoCreatedBy = $('#flight_auto_created_by').val();
-
-                    // Collecting cabin data
-                    var categoryFirstClass = $('select[name="category_first_class[]"]').map(function() {
-                        return $(this).val();
-                    }).get();
-                    var symbolFirstClass = $('input[name="symbol_first_class[]"]').map(function() {
-                        return $(this).val();
-                    }).get();
-
-                    var categoryBusinessClass = $('select[name="category_business_class[]"]').map(function() {
-                        return $(this).val();
-                    }).get();
-                    var symbolBusinessClass = $('input[name="symbol_business_class[]"]').map(function() {
-                        return $(this).val();
-                    }).get();
-
-                    var categoryEconomyClass = $('select[name="category_economy_class[]"]').map(function() {
-                        return $(this).val();
-                    }).get();
-                    var symbolEconomyClass = $('input[name="symbol_economy_class[]"]').map(function() {
-                        return $(this).val();
-                    }).get();
-
-                    var categoryPremiumEconomy = $('select[name="category_premium_economy[]"]').map(function() {
-                        return $(this).val();
-                    }).get();
-                    var symbolPremiumEconomy = $('input[name="symbol_premium_economy[]"]').map(function() {
-                        return $(this).val();
-                    }).get();
-
-                    // AJAX request
-                    $.ajax({
-                        url: '/save-airport-fields',
-                        type: 'POST',
-                        data: {
-                            _token: '{{ csrf_token() }}',
-                            airport_id: airportId,
-                            airline_id: airlineId,
-                            delay_tolerance: delayTolerance,
-                            flight_numbers: flightNumbers.join(','),
-                            delay_codes: delayCodes,
-                            flight_auto_created_by: flightAutoCreatedBy.join(','),
-
-                            // Cabin data
-                            category_first_class: categoryFirstClass,
-                            symbol_first_class: symbolFirstClass,
-                            category_business_class: categoryBusinessClass,
-                            symbol_business_class: symbolBusinessClass,
-                            category_economy_class: categoryEconomyClass,
-                            symbol_economy_class: symbolEconomyClass,
-                            category_premium_economy: categoryPremiumEconomy,
-                            symbol_premium_economy: symbolPremiumEconomy
-                        },
-                        success: function(response) {
-                            if (response.success) {
-                                $.get('/get-flash-message', function(flasherHtml) {
-                                    $('#flash-message-container').html(flasherHtml);
-                                });
-                            }
-                        },
-                        error: function(xhr) {
-                            console.error("Error saving changes:", xhr.responseText);
-                            alert('Error saving changes.');
-                        }
-                    });
-                });
-
-
-
-
             });
-        </script>
+        }
+
+        function populateCabins(cabins) {
+            // Set checkboxes for each cabin type based on available data
+            $('#firstClassCheckbox').prop('checked', !!cabins['First Class'] && cabins['First Class'].length > 0);
+            $('#businessClassCheckbox').prop('checked', !!cabins['Business Class'] && cabins['Business Class'].length > 0);
+            $('#economyClassCheckbox').prop('checked', !!cabins['Economy Class'] && cabins['Economy Class'].length > 0);
+            $('#premiumEconomyCheckbox').prop('checked', !!cabins['Premium Economy'] && cabins['Premium Economy'].length > 0);
+
+            const cabinTypes = {
+                "First Class": "firstClassRows",
+                "Business Class": "businessClassRows",
+                "Economy Class": "economyClassRows",
+                "Premium Economy": "premiumEconomyRows"
+            };
+
+            // Loop through each cabin type and populate data if available
+            Object.keys(cabinTypes).forEach(cabinType => {
+                const rowsContainer = `#${cabinTypes[cabinType]}`;
+                const cabinData = cabins[cabinType] || [];
+
+                // Clear any existing rows in the respective cabin type
+                $(rowsContainer).empty();
+
+                if (cabinData.length > 0) {
+                    cabinData.forEach(cabin => {
+                        // Create a new row with selected category and symbol
+                        let rowHtml = `
+                            <tr class="dynamicRow">
+                                <td style="padding:2px !important">
+                                    <select name="category_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
+                                        <option value="">Not Applicable</option>
+                                        <option value="L/H" ${cabin.category === 'L/H' ? 'selected' : ''}>Long Haul</option>
+                                        <option value="S/H" ${cabin.category === 'S/H' ? 'selected' : ''}>Short Haul</option>
+                                        <option value="M/H" ${cabin.category === 'M/H' ? 'selected' : ''}>Mid Haul</option>
+                                    </select>
+                                </td>
+                                <td style="padding:3px !important">
+                                    <input type="text" name="symbol_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px" value="${cabin.symbol}">
+                                </td>
+                                <td style="padding:3px !important">
+                                    <button class="button ms-1 border-0 bg-transparent addRow px-0" data-class="${cabinTypes[cabinType]}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="button border-0 bg-transparent px-0 removeRow">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>`;
+                        $(rowsContainer).append(rowHtml);
+                    });
+                } else {
+                    $(rowsContainer).append(`
+                        <tr class="dynamicRow">
+                            <td style="padding:3px !important">
+                                <select name="category_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
+                                    <option value="">Not Applicable</option>
+                                    <option value="L/H">Long Haul</option>
+                                    <option value="S/H">Short Haul</option>
+                                    <option value="M/H">Mid Haul</option>
+                                </select>
+                            </td>
+                            <td style="padding:3px !important">
+                                <input type="text" name="symbol_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
+                            </td>
+                            <td style="padding:3px !important">
+                                <button class="button ms-1 border-0 bg-transparent addRow px-0" data-class="${cabinTypes[cabinType]}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                        <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </button>
+                                <button class="button border-0 bg-transparent removeRow px-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>`);
+                }
+            });
+        }
+
+        // Handle the form submission (Save Changes)
+        $('#save-changes').on('click', function() {
+            var airportId = $('.airport-tab.active').data('airport-id');
+            var airlineId = $('.airport-tab.active').data('airline-id');
+
+            // Main fields
+            var delayTolerance = $('#delay-tolerance').val();
+            var flightNumbers = $('#flight-no-not-parse').val();
+            var delayCodes = $('#delay-codes').val();
+            var airlineOperationsType = $('#airline_operations_type').val();
+            var flightAutoCreatedBy = $('#flight_auto_created_by').val();
+
+            // Collecting cabin data
+            var categoryFirstClass = $('select[name="category_first_class[]"]').map(function() {
+                return $(this).val();
+            }).get();
+            var symbolFirstClass = $('input[name="symbol_first_class[]"]').map(function() {
+                return $(this).val();
+            }).get();
+
+            var categoryBusinessClass = $('select[name="category_business_class[]"]').map(function() {
+                return $(this).val();
+            }).get();
+            var symbolBusinessClass = $('input[name="symbol_business_class[]"]').map(function() {
+                return $(this).val();
+            }).get();
+
+            var categoryEconomyClass = $('select[name="category_economy_class[]"]').map(function() {
+                return $(this).val();
+            }).get();
+            var symbolEconomyClass = $('input[name="symbol_economy_class[]"]').map(function() {
+                return $(this).val();
+            }).get();
+
+            var categoryPremiumEconomy = $('select[name="category_premium_economy[]"]').map(function() {
+                return $(this).val();
+            }).get();
+            var symbolPremiumEconomy = $('input[name="symbol_premium_economy[]"]').map(function() {
+                return $(this).val();
+            }).get();
+
+            // AJAX request
+            $.ajax({
+                url: '/save-airport-fields',
+                type: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    airport_id: airportId,
+                    airline_id: airlineId,
+                    delay_tolerance: delayTolerance,
+                    flight_numbers: flightNumbers.join(','),
+                    delay_codes: delayCodes,
+                    airline_operations_type: airlineOperationsType,
+                    flight_auto_created_by: flightAutoCreatedBy.join(','),
+
+                    // Cabin data
+                    category_first_class: categoryFirstClass,
+                    symbol_first_class: symbolFirstClass,
+                    category_business_class: categoryBusinessClass,
+                    symbol_business_class: symbolBusinessClass,
+                    category_economy_class: categoryEconomyClass,
+                    symbol_economy_class: symbolEconomyClass,
+                    category_premium_economy: categoryPremiumEconomy,
+                    symbol_premium_economy: symbolPremiumEconomy
+                },
+                success: function(response) {
+                    if (response.success) {
+                        $.get('/get-flash-message', function(flasherHtml) {
+                            $('#flash-message-container').html(flasherHtml);
+                        });
+                    }
+                    $('#save-changes').prop('disabled', false).text('Save Changes');
+                },
+                error: function(xhr) {
+                    console.error("Error saving changes:", xhr.responseText);
+                    alert('Error saving changes.');
+                    $('#save-changes').prop('disabled', false).text('Save Changes');
+                }
+            });
+        });
+    });
+</script>
+
 
         <script>
             $(document).ready(function() {

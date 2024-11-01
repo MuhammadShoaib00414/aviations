@@ -156,6 +156,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::get('/users-admin', [UserManagementController::class, 'userAdminList'])->name('admin-list');
+    Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
+    Route::get('/user/{id}/logs', [UserManagementController::class, 'viewUserLog'])->name('user.logs');
 
 
     Route::name('hr.')->group(function () {
@@ -365,6 +367,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //Delaycode-Crud Operation
         Route::get('/admin/airline/delaycodes', [DelayCodeController::class, 'index'])->name('airline.delaycodes.index');
+        Route::post('/admin/airline/delaycodes', [AdminDelayCodeController::class, 'store'])->name('airline.delaycodes.aminDelayCodeStore');
+        Route::get('/admin/airline/delaycodess', [AdminDelayCodeController::class, 'index'])->name('airline.admindelaycodes.index');
+
         // Route::post('/admin/airline/delaycodes', [DelayCodeController::class, 'store'])->name('airline.delaycodes.store');
 
         Route::post('/admin/delaycodes/add-group', [DelayCodeController::class, 'addGroup'])->name('airline.delaycodes.addGroup');
@@ -607,6 +612,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
         Route::post('/assign-employee', [RosterController::class, 'assignEmployee'])->name('assignEmployee');
         Route::post('/assign-service-employee', [RosterController::class, 'assignServiceEmployee'])->name('assignServiceEmployee');
+        Route::post('/remove-employee-service', [RosterController::class, 'removeEmployeeService'])->name('removeEmployeeService');
 
 
         Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');

@@ -19,7 +19,8 @@ class AirlineSetting extends Model
         'flight_numbers',
         'delay_codes',
         'airport_id',
-        'flight_auto_created_by'
+        'flight_auto_created_by',
+        'airline_operations_type'
     ];
 
     public function airline()

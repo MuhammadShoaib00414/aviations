@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api;
 
+use App\Traits\FlightCalculations;
 use App\Http\Controllers\Controller;
 use App\Models\HRM\Employee;
 use App\Models\HRM\Roster;
@@ -16,6 +17,8 @@ use App\Models\Admin\FlightSequences;
 
 class StaffWatchController extends Controller
 {
+    use FlightCalculations;
+    
     public function getTimelineData(Request $request) {
 
         $startDate              = Carbon::parse($request->get('start_date'));
@@ -144,24 +147,31 @@ class StaffWatchController extends Controller
                             $flight_start        = Carbon::parse($flight_start);
                             $flight_end          = Carbon::parse($carbonDateOut);
                             $flight_end          = Carbon::parse($flight_end);
-                            $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time)->format('d H:i');
-                            $displayDepartureTime= Carbon::parse($roster_flight->scheduled_departure_time)->format('d H:i');
+                            $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time??0)->format('d H:i');
+                            $displayDepartureTime= Carbon::parse($roster_flight->scheduled_departure_time ?? 0)->format('d H:i');
                             $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
-                            $displayStdSta = "STD:<b>{$displayDepartureTime}</b>";
-                            $service_type        = 'DEP';
+                            $displayStdSta = "";
+                            $service_type        = '';
 
-                            if ($roster_service_data->arr_service > 0) {
+                            if ($roster_service_data->dep_service > 0) {
+                                $displayStdSta = "STD:<b>{$displayDepartureTime}</b>";
+                                $service_type        = 'DEP';
+                            }
+                            elseif ($roster_service_data->arr_service > 0) {
                                 $service_type    = 'ARR';
                                 $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
                             }
-
-                            $display = "<span>{$roster_flight->flight_info}<br><span>{$service->abbr}</span></span>";
+                            
+                            
+                            $flight_info=$roster_flight->flight_info??'';
+                            $abbr= $service->abbr??'';
+                            $display = "<span>{$flight_info}<br><span>{$abbr}</span></span>";
                             if ($minutesDifference > 45) {
-                                $display = "<span>{$service->abbr}</span>
+                                $display = "<span>{$abbr}</span>
                                             <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>
-                                            <span>{$roster_flight->flight_info}</span>";
+                                            <span>{$flight_info}</span>";
                             } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
-                                $display = "<span>{$roster_flight->flight_info}<br><span>{$service->abbr}</span></span>
+                                $display = "<span>{$flight_info}<br><span>{$abbr}</span></span>
                                             <span class='text-center'><span>{$service_type}</span></span>";
                             }
 
@@ -170,8 +180,8 @@ class StaffWatchController extends Controller
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href='#'>{$employee_name}</a>",
-                                'className' => $service->abbr,
-                                'content' => "<div class='row fw-flight-item'>
+                                'className' => $abbr,
+                                'content' => "<div id='employee-{$employee->id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-one' onclick='openModal({$employee->id})'>
                                         <div class='col-12 flightStandard dep' style='padding: 0px 5px;'>
                                             {$display}
                                         </div>
@@ -228,6 +238,8 @@ class StaffWatchController extends Controller
                     'flights.id as flight_id',
                     'flights.scheduled_arrival_time',
                     'flights.scheduled_departure_time',
+                    'flights.std',
+                    'flights.sta',
                     'available_staff.staff_count'
 
                 )
@@ -284,6 +296,8 @@ class StaffWatchController extends Controller
                 'flights.id as flight_id',
                 'flights.scheduled_arrival_time',
                 'flights.scheduled_departure_time',
+                'flights.std',
+                'flights.sta',
                 'available_staff.staff_count'
             )
             ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
@@ -320,9 +334,9 @@ class StaffWatchController extends Controller
         $sla_flights = $departure_flights->unionAll($arrival_flights)->get();
         if($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
-                $scheduled_times =$this->calculateFlightTime($sla_flight->scheduled_departure_time, $sla_flight->scheduled_arrival_time, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time , $sla_flight->arr_release_time, $sla_flight->departure_service , $sla_flight->arrival_service);
-                $departureTime      = $scheduled_times['startTime'];
-                $arrivalTime        = $scheduled_times['endTime'];
+                $scheduled_times =$this->calculateFlightTime($sla_flight->std, $sla_flight->sta, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time , $sla_flight->arr_release_time, $sla_flight->departure_service , $sla_flight->arrival_service);
+                $departureTime      = Carbon::parse($scheduled_times['startTime']);
+                $arrivalTime        = Carbon::parse($scheduled_times['endTime']);
                 $arrival_count      = $sla_flight->arr_staff_req ?? 0;
                 $departure_count    = $sla_flight->dep_staff_req ?? 0;
                 $staff_count        = $sla_flight->staff_count ?? 0;
@@ -330,8 +344,8 @@ class StaffWatchController extends Controller
                 if($loop_count > $staff_count){
                     $loop_count = $loop_count- $staff_count;
                 }
-                $displayArrivalTime = Carbon::parse($sla_flight->scheduled_arrival_time)->format('d H:i');
-                $displayDepartureTime = Carbon::parse($sla_flight->scheduled_departure_time)->format('d H:i');
+                $displayArrivalTime = Carbon::parse($sla_flight->sta)->format('d H:i');
+                $displayDepartureTime = Carbon::parse($sla_flight->std)->format('d H:i');
                 $minutesDifference = $arrivalTime->diffInMinutes($departureTime);
 
                 $displayStdSta = "STD:<b>{$displayDepartureTime}</b>";
@@ -398,7 +412,7 @@ class StaffWatchController extends Controller
         $firstQuery = DB::table('flights')
                         ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
                         ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
-                        ->select('airline_sla_services.arr_staff_req','airline_sla_services.dep_staff_req','flights.scheduled_arrival_time','flights.scheduled_departure_time','flights.flight_info','flights.airline_id','airline_sla_services.abbr','airline_sla_services.id AS service_id','airline_sla_services.departure_service','airline_sla_services.arrival_service','airline_sla_services.dep_release_time','airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+                        ->select('airline_sla_services.arr_staff_req','airline_sla_services.dep_staff_req','flights.scheduled_arrival_time', 'flights.sta', 'flights.std','flights.scheduled_departure_time','flights.flight_info','flights.airline_id','airline_sla_services.abbr','airline_sla_services.id AS service_id','airline_sla_services.departure_service','airline_sla_services.arrival_service','airline_sla_services.dep_release_time','airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
                         ->where('flights.id', $flight_id)
                         ->where('flights.departure_airport_id', $airport_id)
                         ->where('airline_sla.airport_id', $airport_id)
@@ -408,7 +422,7 @@ class StaffWatchController extends Controller
         $secondQuery = DB::table('flights')
                         ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
                         ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
-                        ->select('airline_sla_services.arr_staff_req','airline_sla_services.dep_staff_req','flights.scheduled_arrival_time','flights.scheduled_departure_time','flights.flight_info','flights.airline_id','airline_sla_services.abbr','airline_sla_services.id AS service_id','airline_sla_services.departure_service','airline_sla_services.arrival_service','airline_sla_services.dep_release_time','airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+                        ->select('airline_sla_services.arr_staff_req','airline_sla_services.dep_staff_req','flights.scheduled_arrival_time', 'flights.sta', 'flights.std','flights.scheduled_departure_time','flights.flight_info','flights.airline_id','airline_sla_services.abbr','airline_sla_services.id AS service_id','airline_sla_services.departure_service','airline_sla_services.arrival_service','airline_sla_services.dep_release_time','airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
                         ->where('flights.id', $flight_id)
                         ->where('flights.arrival_airport_id', $airport_id)
                         ->where('airline_sla.airport_id', $airport_id)
@@ -430,7 +444,6 @@ class StaffWatchController extends Controller
         return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster'));
 
     }
-
 
     public function addNewEmployeFormPopup(Request $request)
     {
@@ -470,7 +483,14 @@ class StaffWatchController extends Controller
                         ->where('airline_sla_services.arr_staff_req', '>', 0);
         $flights = $firstQuery->unionAll($secondQuery)->orderBy('flight_info')->groupBy('flight_info', 'flight_id')->get();
 
-        return view('partials.modals.add_staff_employe_form_popup', compact('flights', 'employee_id','employee_name', 'airport_name'));
+        $date         = Carbon::parse($date)->format('Y-m-d');
+        $roster = Roster::where('rosters.airport_id', $airport_id)
+                        ->where('rosters.from', $date)
+                        ->where('rosters.to', $date)
+                        ->select('rosters.id')
+                        ->first();
+
+        return view('partials.modals.add_staff_employe_form_popup', compact('flights', 'employee_id','employee_name', 'airport_name', 'roster'));
     }
 
     public function addNewEmployeData(Request $request)
@@ -482,6 +502,7 @@ class StaffWatchController extends Controller
             'airport_id'    => 'required|exists:airports,id',
         ]);
 
+        $roster_id   = $request->roster_id;
         $employee_id   = $validated['employee_id'];
         $airport_id    = $validated['airport_id'];
         $date          = $validated['date'];
@@ -493,7 +514,7 @@ class StaffWatchController extends Controller
         $firstQuery = DB::table('airline_sla')
         ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
         ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
-        ->select('airline_sla_services.abbr', 'airline_sla_services.name', 'airline_sla_services.dep_staff_req', 'flights.flight_info', 'flights.airline_id', 'flights.id as flight_id', 'flights.scheduled_arrival_time', 'flights.scheduled_departure_time', 'airline_sla_services.id as service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+        ->select('airline_sla_services.abbr', 'airline_sla_services.name', 'airline_sla_services.dep_staff_req', 'flights.flight_info', 'flights.airline_id', 'flights.id as flight_id', 'flights.scheduled_arrival_time','flights.sta', 'flights.std', 'flights.scheduled_departure_time', 'airline_sla_services.id as service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
         ->where('airport_id', $airport_id)
             ->where('flights.flight_datetime', '>=', $startDate)
             ->where('flights.flight_datetime', '<=', $endDate)
@@ -503,7 +524,7 @@ class StaffWatchController extends Controller
         $secondQuery = DB::table('airline_sla')
         ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
         ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
-        ->select('airline_sla_services.abbr', 'airline_sla_services.name', 'airline_sla_services.arr_staff_req', 'flights.flight_info', 'flights.airline_id', 'flights.id as flight_id', 'flights.scheduled_arrival_time', 'flights.scheduled_departure_time', 'airline_sla_services.id as service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+        ->select('airline_sla_services.abbr', 'airline_sla_services.name', 'airline_sla_services.arr_staff_req', 'flights.flight_info', 'flights.airline_id', 'flights.id as flight_id', 'flights.scheduled_arrival_time','flights.sta', 'flights.std', 'flights.scheduled_departure_time', 'airline_sla_services.id as service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
         ->where('airport_id', $airport_id)
             ->where('flights.flight_datetime', '>=', $startDate)
             ->where('flights.flight_datetime', '<=', $endDate)
@@ -512,44 +533,6 @@ class StaffWatchController extends Controller
             ->where('airline_sla_services.arr_staff_req', '>', 0);
         $flights = $firstQuery->unionAll($secondQuery)->orderBy('flight_info')->get();
 
-
-
-        return view('partials.modals.add_staff_employe_data', compact('flights', 'employee_id'));
-    }
-
-    protected function calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type , $dep_release_time, $dep_report_time,$arr_report_time , $arr_release_time, $departure_service ,$arrival_service)
-    {
-        if ($departure_service ==1) {
-            $time= $scheduled_departure_time;
-        }
-        if ($arrival_service ==1) {
-            $time= $scheduled_arrival_time;
-        }
-
-
-        if($dep_report_type == 'Before Departure'){
-            $scheduled_departure_time = Carbon::parse($time)->subMinutes($dep_report_time);
-        }elseif($dep_report_type == 'After Departure'){
-            $scheduled_departure_time = Carbon::parse($time)->addMinutes($dep_report_time);
-        }
-
-        if ($dep_release_type == 'Before Departure') {
-            $scheduled_arrival_time   = Carbon::parse($time)->subMinutes($dep_release_time);
-        } elseif ($dep_release_type == 'After Departure') {
-            $scheduled_arrival_time   = Carbon::parse($time)->addMinutes($dep_release_time);
-        }
-
-        if ($arr_report_type == 'Before Arrival') {
-            $scheduled_departure_time = Carbon::parse($time)->subMinutes($arr_report_time);
-        } elseif ($arr_report_type == 'After Arrival') {
-            $scheduled_departure_time = Carbon::parse($time)->addMinutes($arr_report_time);
-        }
-
-        if ($arr_release_type == 'Before Arrival') {
-            $scheduled_arrival_time   = Carbon::parse($time)->subMinutes($arr_release_time);
-        } elseif ($arr_release_type == 'After Arrival') {
-            $scheduled_arrival_time   = Carbon::parse($time)->addMinutes($arr_release_time);
-        }
-        return ['startTime'=> $scheduled_departure_time, 'endTime'=> $scheduled_arrival_time];
+        return view('partials.modals.add_staff_employe_data', compact('flights', 'employee_id', 'roster_id'));
     }
 }
