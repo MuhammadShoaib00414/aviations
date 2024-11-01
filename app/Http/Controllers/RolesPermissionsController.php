@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
 use Spatie\Permission\Models\Role;
 use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Permission;
 
 class RolesPermissionsController extends Controller
@@ -166,14 +167,87 @@ class RolesPermissionsController extends Controller
      */
     public function edit($id)
     {
+       
         $role = Role::find($id);
-        $permissionsByModule = $this->permissionsByModule();
-        return view('pages.apps.roles.edit', compact('role', 'permissionsByModule'));
+        // $permissionsByModule = $this->permissionsByModule();
+        $modules = Module::with('childModules')->where('parent_id', 0)->get();
+        $permissionsByModule = [];
+
+        foreach ($modules as $module) {
+            $records    =   [
+                "name"          =>  $module->name,
+                "permission_id" =>  $module->permission ? $module->permission->id : "",
+                "row_span"      =>  1,
+            ];
+
+            foreach ($module->childModules as $child) {
+
+                $subLinks = [];
+                $row_span = 0;
+                if (count($child->childModules) > 0) {
+                    foreach ($child->childModules as $child1) {
+                        $permissions    =   [];
+                        if (isset($child1->permissions) && count($child1->permissions) > 0) {
+                            $actions = ['Create', 'View', 'Delete', 'Edit'];
+                            foreach ($child1->permissions as $permission) {
+                                if (preg_match('/\b(Create|View|Delete|Edit)$/', $permission->name, $matches)) {
+                                    $permissions[] = [
+                                        'permission_id' => $permission->id,
+                                        'name' => $matches[1],
+                                    ];
+                                }
+                            }
+                        }
+                        $row_span += 1;
+                        $records['row_span'] += 1;
+                        $subLinks[]  =   [
+                            "name"          =>  $child1->name,
+                            "permission_id" =>  $child1->permission ? $child1->permission->id : "",
+                            "children"      =>  $permissions,
+                        ];
+                    }
+                } else {
+                    $permissions    =   [];
+                    if (isset($child->permissions) && count($child->permissions) > 0) {
+                        $actions = ['Create', 'View', 'Delete', 'Edit'];
+                        foreach ($child->permissions as $permission) {
+                            if (preg_match('/\b(Create|View|Delete|Edit)$/', $permission->name, $matches)) {
+                                $permissions[] = [
+                                    'permission_id' => $permission->id,
+                                    'name' => $matches[1],
+                                ];
+                            }
+                        }
+                    }
+                    $row_span += 1;
+                    $subLinks[]  =   [
+                        "name"          =>  "",
+                        "permission_id" =>  "",
+                        "children"      =>  $permissions,
+                    ];
+                }
+
+                $records['children'][] = [
+                    "name"          =>  $child->name,
+                    "permission_id" =>  $child->permission ? $child->permission->id : "",
+                    "children"      =>  $subLinks,
+                    "row_span"      =>  $row_span,
+                ];
+
+            }
+
+            $permissionsByModule[] = $records;
+        }
+        $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray();
+       
+        // return view('pages.apps.roles.add-role', compact('permissionsByModule'));
+        return view('pages.apps.roles.edit', compact('role', 'permissionsByModule','role_has_permissions'));
     }
 
     // Update a role-permission assignment
     public function update(Request $request, $id)
     {
+        // dd($id, $request->all());
         $request->validate([
             'name' => [
                 'required',
