@@ -72,9 +72,7 @@ use App\Http\Controllers\RolesPermissionsController;
 | contains the "web" middleware group. Now create something great!
 |
 */
-Route::get('/get-flash-message', function () {
-    return Flasher::render();
-});
+
 Route::get('/clear-cache', function () {
 
     Artisan::call('config:clear');
@@ -158,6 +156,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     });
 
     Route::get('/users-admin', [UserManagementController::class, 'userAdminList'])->name('admin-list');
+    Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
+    Route::get('/user/{id}/logs', [UserManagementController::class, 'viewUserLog'])->name('user.logs');
 
 
     Route::name('hr.')->group(function () {
@@ -367,6 +367,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //Delaycode-Crud Operation
         Route::get('/admin/airline/delaycodes', [DelayCodeController::class, 'index'])->name('airline.delaycodes.index');
+        Route::post('/admin/airline/delaycodes', [AdminDelayCodeController::class, 'store'])->name('airline.delaycodes.aminDelayCodeStore');
+        Route::get('/admin/airline/delaycodess', [AdminDelayCodeController::class, 'index'])->name('airline.admindelaycodes.index');
+
         // Route::post('/admin/airline/delaycodes', [DelayCodeController::class, 'store'])->name('airline.delaycodes.store');
 
         Route::post('/admin/delaycodes/add-group', [DelayCodeController::class, 'addGroup'])->name('airline.delaycodes.addGroup');
@@ -393,9 +396,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         })->name('admin.airline-settings.index');*/
         Route::get('/airline_setting/{id}', [AirlineSettingController::class, 'edit'])->name('airline-settings.edit');
         Route::post('/airline-settings', [AirlineSettingController::class, 'store'])->name('airline-settings.store');
-        Route::get('/fetch-airport-fields', [AirlineSettingController::class, 'fetchAirportFields']);
-        Route::post('/save-airport-fields', [AirlineSettingController::class, 'saveAirportFields']);
-        Route::get('/get-airport-settings', [AirlineSettingController::class, 'getAirportSettings']);
 
 
         Route::get('/sla_setting', function () {
@@ -507,7 +507,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         // roles
-        Route::get('/roles', [RolesPermissionsController::class, 'index'])->name('roles.index');
+        Route::resource('roles', RolesPermissionsController::class);
         Route::get('/roles-permissions', [RolesPermissionsController::class, 'create'])->name('roles-permissions.create');
 
 
@@ -612,6 +612,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/save-flight-data', [RosterController::class, 'saveFlightData'])->name('saveFlightData');
         Route::post('/assign-employee', [RosterController::class, 'assignEmployee'])->name('assignEmployee');
         Route::post('/assign-service-employee', [RosterController::class, 'assignServiceEmployee'])->name('assignServiceEmployee');
+        Route::post('/remove-employee-service', [RosterController::class, 'removeEmployeeService'])->name('removeEmployeeService');
 
 
         Route::post('/update-status', [RosterController::class, 'updateStatus'])->name('updateStatus');
@@ -1678,139 +1679,4 @@ Route::get('test_flight', function () {
 Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
 });
-
-Route::get('flightaware/{flight_id}', function ($flight_id) {
-    getFlightDataApi($flight_id);
-});
-
-Route::get('flightaware', function () {
-    updateFlightData12AM();
-});
-
-    use Spatie\Permission\Models\Permission;
-    use Spatie\Permission\Models\Role;
-    use App\Models\Module;
-
-Route::get('permissions',function(){
-
-    $permission_arrays = [
-        'Admin' =>  [
-            'Airline'   =>  [
-                'Airline Operator'  =>  [
-                    'Create',
-                    'View',
-                    'Delete',
-                ],
-                'Airline Info'  =>  [
-                    'View'
-                ],
-                'Airline Service'   =>  [
-                    'View'
-                ]
-            ],
-            'Master Aircraft Type'  =>  [
-                'Create',
-                'View',
-                'Edit',
-                'Delete',
-            ]
-        ],
-        'Finance'   =>  [
-            'Billing Report'    =>  [
-                'View'
-            ]
-        ]
-    ];
-
-    function insertPermission($permissionString){
-        echo $permissionString."<br>";
-        $permissionArray = explode('-', $permissionString);
-        if (count($permissionArray) > 0) {
-            if (count($permissionArray) == 1) {
-                $exist  =   Permission::where('name',$permissionArray[0])->first();
-                if (empty($exist)) {
-                    $module     =   Module::create([
-                        'parent_id' =>  0,
-                        'name'      =>  $permissionArray[0],
-                        'subname'   =>  $permissionArray[0],
-                    ]);
-                    Permission::create([
-                        'name'              =>  $permissionArray[0],
-                        'name_permission'   =>  Str::slug($permissionArray[0]),
-                        'guard_name'        =>  'web',
-                        'module_id'         =>  $module->id??null,
-                    ]);
-                }
-            } else {
-                $abilities = [
-                    'create',
-                    'view',
-                    'edit',
-                    'delete',
-                ];
-
-                $last       =   $permissionArray[count($permissionArray) - 1];
-                $secondLast =   $permissionArray[count($permissionArray) - 2];
-                if (in_array(strtolower($last), $abilities)) {
-                    $module     =   Module::where('name',$secondLast)->first();
-                    if (empty($module)) {
-                        $module     =   Module::create([
-                            'parent_id' =>  0,
-                            'name'      =>  $secondLast,
-                            'subname'   =>  $secondLast,
-                        ]);
-                    }
-                    Permission::create([
-                        'name'              =>  $secondLast.' '.$last,
-                        'name_permission'   =>  Str::slug($secondLast.' '.$last),
-                        'guard_name'        =>  'web',
-                        'module_id'         =>  $module->id??null,
-                    ]);
-                } else {
-                    $module     =   Module::where('name',$last)->first();
-                    if (empty($module)) {
-                        $p_module     =   Module::where('name',$secondLast)->first();
-                        $module     =   Module::create([
-                            'parent_id' =>  $p_module->id??0,
-                            'name'      =>  $last,
-                            'subname'   =>  $last,
-                        ]);
-                    }
-                    Permission::create([
-                        'name'              =>  $last,
-                        'name_permission'   =>  Str::slug($last),
-                        'guard_name'        =>  'web',
-                        'module_id'         =>  $module->id??null,
-                    ]);
-                }
-            }
-        }
-    }
-
-    function iteratePermissions($permissions, $prefix = '') {
-        foreach ($permissions as $key => $value) {
-            // Check if the value is an array
-            if (is_array($value)) {
-                // If the key is numeric, skip prefixing (for sequential arrays)
-                if (is_int($key)) {
-                    $permissionString   =   $prefix . '-' . $value;
-                    insertPermission($permissionString);
-                } else {
-                    // Print the current path for associative arrays
-                    $permissionString = $prefix ? $prefix . '-' . $key : $key;
-                    insertPermission($permissionString);
-                    // Recurse into the array
-                    iteratePermissions($value, $permissionString);
-                }
-            } else {
-                // Print non-array values directly
-                $permissionString   =   $prefix .'-'. $value;
-                insertPermission($permissionString);
-            }
-        }
-    }
-
-
-    // Call the function with your array
-    iteratePermissions($permission_arrays);
-});
+ 

@@ -135,7 +135,7 @@
 
 
                             <div class="col-md-12"  style="text-align: right;">
-                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center pairedFlightSubmitBtn w-115px px-1">Save Changes <i class="fa-save fa-solid"></i>
+                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center pairedFlightSubmitBtn w-115px px-1 float-end me-0">Save Changes <i class="fa-save fa-solid"></i>
                                 </button>
                             </div>
 
@@ -262,7 +262,7 @@
 
 
                             <div class="col-md-12"  style="text-align: right;">
-                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center unPairedFlightSubmitBtn w-115px px-1">Save Changes <i class="fa-save fa-solid"></i>
+                                <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center unPairedFlightSubmitBtn w-115px px-1  float-end me-0">Save Changes <i class="fa-save fa-solid"></i>
                                 </button>
                             </div>
 

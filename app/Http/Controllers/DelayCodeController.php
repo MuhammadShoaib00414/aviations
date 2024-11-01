@@ -6,6 +6,7 @@ use App\Models\Admin\EmailNotificationGroup;
 use App\Models\Admin\DelayCodeGroup;
 use App\Models\Admin\Airline;
 use App\Models\Admin\DelayCode;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
@@ -104,27 +105,44 @@ class DelayCodeController extends Controller
     }
     public function addGroup(Request $request)
     {
-        // dd($request->all());
         $validatedData = $request->validate([
             'new_group' => 'required|string',
             'new_group_local' => 'nullable|string',
         ]);
-
+    
         try {
             $existingGroup = DelayCodeGroup::where('group_name', $validatedData['new_group'])->first();
-
+    
             if (!$existingGroup) {
                 $newGroup = DelayCodeGroup::create([
                     'group_name' => $validatedData['new_group'],
                     'group_local' => $validatedData['new_group_local'] ?? null,
                 ]);
+            
+                // Add a success message to Flasher
+                Flasher::addSuccess('Group successfully added!');
             } else {
-                return response()->json(['error' => 'Group already exists'], 400);
+                // Group already exists, add error message to flasher
+                Flasher::addError('Group already exists');
+            
+                // Include the rendered Flasher message in the response
+                return response()->json([
+                    'error' => 'Group already exists',
+                    'flasher' => Flasher::render() // Render the Flasher message into the JSON response
+                ], 400);
             }
-
-            return response()->json(['group' => $newGroup], 200);
+            
+    
+            // Return JSON response with the new group data and flasher message
+            return response()->json([
+                'group' => $newGroup,
+                'flasher' => Flasher::render(),
+            ]);
+    
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Failed to add group'], 500);
+            // Handle general exception with error message
+            Flasher::addError('Failed to add group');
+            return response()->json(['error' => 'Failed to add group', 'flasher' => Flasher::render()], 500);
         }
     }
 
@@ -196,11 +214,22 @@ class DelayCodeController extends Controller
         $ids = $request->input('ids');
         if (!empty($ids)) {
             DelayCode::whereIn('id', $ids)->delete();
-            return response()->json(['message' => 'Delay codes deleted successfully']);
+            
+            // Directly include the success message in the response
+            $message = 'Delay codes successfully deleted';
+            
+            return response()->json([
+                'message' => $message,
+                'success' => true,
+            ]);
         } else {
-            return response()->json(['message' => 'No delay codes selected for deletion'], 422);
+            return response()->json([
+                'message' => 'No delay codes selected for deletion',
+                'success' => false,
+            ], 422);
         }
     }
+    
     public function fetchData(Request $request)
     {
         $id = $request->input('id');
@@ -222,7 +251,15 @@ class DelayCodeController extends Controller
         $selectedIds = $request->input('ids', []);
         DelayCode::whereIn('id', $selectedIds)
             ->update(['email_notification_group' => $request->input('email_notification_group')]);
+            Flasher::addSuccess('Notification group successfully updated.');
 
-        return response()->json(['message' => 'Selected delay codes updated successfully']);
+            // Return success response with Flasher message
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
+        // return response()->json(['message' => 'Selected delay codes updated successfully']);
     }
 }

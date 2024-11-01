@@ -980,6 +980,22 @@ class RosterController extends Controller
     }
 
 
+    public function removeEmployeeService(Request $request){
+
+        DB::beginTransaction();
+        try {
+            RosterServiceClient::where('id', $request->id)->update(['is_active' => 0]);
+           DB::commit();
+            return response()->json(['success' => true, 'message' => ' successfully. ']);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => 'An error occurred while creating the roster: ' . $e->getMessage(),
+            ], 500);
+        }
+
+    }
     public function assignServiceEmployee(Request $request)
     {
         DB::beginTransaction();
@@ -1005,7 +1021,7 @@ class RosterController extends Controller
                     'airport_license' => 1,
                     'airline_license' => 1,
                     'status'          => 1,
-                    'type'            => 'Manual Roster',
+                    'type'            => 1,
                     'created_at'      => now(),
                     'updated_at'      => now(),
                 ]);
@@ -1280,8 +1296,19 @@ class RosterController extends Controller
 
         // Convert leave periods to individual leave days
         $leaveDaysArray = [];
+        // foreach ($leaveDays as $leave) {
+        //     $start = new \DateTime($leave->start_date);
+        //     $end = new \DateTime($leave->end_date);
+
+        //     while ($start <= $end) {
+        //         $leaveDaysArray[] = $start->format('Y-m-d');
+        //         $start->modify('+1 day');
+        //     }
+        // }
         foreach ($leaveDays as $leave) {
             $start = new \DateTime($leave->start_date);
+            $start->setTime(0, 0); // Ensures midnight time
+
             $end = new \DateTime($leave->end_date);
 
             while ($start <= $end) {
@@ -1289,6 +1316,7 @@ class RosterController extends Controller
                 $start->modify('+1 day');
             }
         }
+
 
         // Fetch unavailable times from hrm_employee_not_availability table (using 'days' instead of 'day_of_week')
         $notAvailableTimes = DB::table('hrm_employee_not_availability')

@@ -44,7 +44,7 @@
     </li>
     <div class="col-lg-10 col-md-9 d-flex justify-content-end align-items-end">
         <button id="reset" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" >Reset <i class="fa-refresh  fa-solid"></i></button>
-        <button type="button" id="update_data_save" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+        <button type="button" id="update_data_save" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
     </div>
 </ul>
 
@@ -3962,7 +3962,7 @@
             </div>
             <div class="col col-lg-3 col-sm-12 pt-1 d-flex justify-content-end align-items-end">
                 <button class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 ">Reset <i class="fa-refresh  fa-solid"></i></button>
-                <button class="saveFlightNotes submitButton h-30px submitButton-green d-flex justify-content-between align-items-center px-1 w-115px">Save Changes<i class="fa-save fa-solid"></i></button>
+                <button class="saveFlightNotes submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
             </div>
         </div>
 

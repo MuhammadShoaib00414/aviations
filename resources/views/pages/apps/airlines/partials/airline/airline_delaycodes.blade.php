@@ -298,7 +298,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" id="saveNewGroupBtn" class="submitButton submitButton-green">Save</button>
+                <button type="button" id="saveNewGroupBtn"  class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>
@@ -406,8 +406,8 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="submitButton float-end" id="edit-btndelay"
-                    data-dismiss="modal">Update</button>
+                <button type="button"  class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1" id="edit-btndelay"
+                    data-dismiss="modal">Save Changes <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>

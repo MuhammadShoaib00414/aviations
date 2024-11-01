@@ -103,7 +103,7 @@
         <input type="hidden" name="iata" id="iata_save_data" value="">
         <input type="hidden" name="callsign" id="callsign_save_data" value="">
         <input type="hidden" name="iata_form" id="iata_form_save_data" value="">
-        <button type="submit" create="" id="btnGeneral" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save Changes <i class="fa-save fa-solid"></i></button>
+        <button type="submit" create="" id="btnGeneral" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-0 mt-3">Save Changes <i class="fa-save fa-solid"></i></button>
 
     </div>
 </form>
@@ -165,12 +165,14 @@
                         if (response.success) {
                             $.get('/get-flash-message', function(flasherHtml) {
                                 $('#flash-message-container').html(flasherHtml);
+                                $('#btnGeneral').prop('disabled', false).text('Save Changes');
                             });
+                        } else {
+                            $('#btnGeneral').prop('disabled', false).text('Save Changes');
                         }
                     },
                     error: function(xhr) {
-                        console.error("Error saving changes:", xhr.responseText);
-                        alert('Error saving changes.');
+                        $('#btnGeneral').prop('disabled', false).text('Save Changes');
                     }
                 });
             });

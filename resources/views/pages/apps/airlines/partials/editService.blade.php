@@ -1,14 +1,13 @@
 <x-default-layout>
 
     @section('title')
-    Edit Service
+        Edit Service
     @endsection
 
     @section('breadcrumbs')
     @endsection
 
     @push('styles')
-
     @endpush
 
     <div class="card p-5">
@@ -24,15 +23,15 @@
                 <div class="row mt-5 mb-3">
                     <div class="col-2 no-left-padding">
                         <div class="input-group">
-                            <input type="text" name="abbr" autocomplete="off" class="input rounded" value="{{$service->abbr}}"
-                                required="" oninput="capitalizeInput(this)">
+                            <input type="text" name="abbr" autocomplete="off" class="input rounded"
+                                value="{{ $service->abbr }}" required="" oninput="capitalizeInput(this)">
                             <label class="user-label">Abbrivation*</label>
                         </div>
                     </div>
                     <div class="col-2 no-left-padding">
                         <div class="input-group">
-                            <input type="text" name="name" autocomplete="off" class="input rounded" value="{{$service->name}}"
-                                required="" oninput="capitalizeInput(this)">
+                            <input type="text" name="name" autocomplete="off" class="input rounded"
+                                value="{{ $service->name }}" required="" oninput="capitalizeInput(this)">
                             <label class="user-label">Name*</label>
                         </div>
                     </div>
@@ -43,12 +42,14 @@
                         <label class="text-danger ps-2">Include all Station</label>
                         <div class="form-check form-check-inline h-20px ms-5 mt-1">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                name="include_all_stations" {{($service->include_all_stations == 1)?'checked':''}} id="yes" value="yes">
+                                name="include_all_stations" {{ $service->include_all_stations == 1 ? 'checked' : '' }}
+                                id="yes" value="yes">
                             <label class="form-check-label serviceLabel mt-2" for="yes">Yes</label>
                         </div>
                         <div class="form-check form-check-inline h-20px mt-1">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                name="include_all_stations" {{($service->include_all_stations == 0)?'checked':''}} id="no" value="no">
+                                name="include_all_stations" {{ $service->include_all_stations == 0 ? 'checked' : '' }}
+                                id="no" value="no">
                             <label class="form-check-label serviceLabel mt-2" for="no">No</label>
                         </div>
                     </div>
@@ -63,13 +64,17 @@
                             <div class="optionss ms-1 mt-1">
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="arrival_service" id="arrival_service_yes" {{($service->arrival_service ==1)?"checked":""}} value="1">
-                                    <label class="form-check-label serviceLabel mt-2" for="arrival_service_yes">Yes</label>
+                                        name="arrival_service" id="arrival_service_yes"
+                                        {{ $service->arrival_service == 1 ? 'checked' : '' }} value="1">
+                                    <label class="form-check-label serviceLabel mt-2"
+                                        for="arrival_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="arrival_service" id="arrival_service_no" {{($service->arrival_service ==0)?"checked":""}} value="0">
-                                    <label class="form-check-label serviceLabel mt-2" for="arrival_service_no">No</label>
+                                        name="arrival_service" id="arrival_service_no"
+                                        {{ $service->arrival_service == 0 ? 'checked' : '' }} value="0">
+                                    <label class="form-check-label serviceLabel mt-2"
+                                        for="arrival_service_no">No</label>
                                 </div>
                             </div>
                         </div>
@@ -77,14 +82,18 @@
                         <div class="row">
                             <div class="col-3 no-left-padding">
                                 <div class="input-group">
-                                    <input type="number" name="arr_staff_req"  autocomplete="off" class="input rounded" value="{{$service->arr_staff_req}}">
+                                    <input type="number" name="arr_staff_req" autocomplete="off" class="input rounded"
+                                        value="{{ $service->arr_staff_req }}">
                                     <label class="user-label">Staff Required</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input  type="number" name="arr_report_time" value="{{$service->arr_report_time}}" id="arr_report_time" autocomplete="off" min="0" class="input  rounded-start rounded-0 h-25px w-lg-70px">
-                                    <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton " for="arr_report_time">
+                                    <input type="number" name="arr_report_time" value="{{ $service->arr_report_time }}"
+                                        id="arr_report_time" autocomplete="off" min="0"
+                                        class="input  rounded-start rounded-0 h-25px w-lg-70px">
+                                    <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton "
+                                        for="arr_report_time">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
                                             <path stroke-linecap="round" stroke-linejoin="round"
@@ -95,13 +104,17 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="arr_report_type" {{($service->arr_report_type == "Before Arrival")?"checked":""}} id="arr_report_type_ba" value="Before Arrival">
+                                            name="arr_report_type"
+                                            {{ $service->arr_report_type == 'Before Arrival' ? 'checked' : '' }}
+                                            id="arr_report_type_ba" value="Before Arrival">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="arr_report_type_ba">Before Arrival</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="arr_report_type" {{($service->arr_report_type == "After Arrival")?"checked":""}} id="arr_report_type_aa" value="After Arrival">
+                                            name="arr_report_type"
+                                            {{ $service->arr_report_type == 'After Arrival' ? 'checked' : '' }}
+                                            id="arr_report_type_aa" value="After Arrival">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="arr_report_type_aa">After Arrival</label>
                                     </div>
@@ -109,13 +122,15 @@
                             </div>
                             <div class="col-3 no-left-padding">
                                 <div class="input-group">
-                                    <input type="number" name="arr_staff_min" autocomplete="off" class="input rounded" value="{{$service->arr_staff_min}}" >
+                                    <input type="number" name="arr_staff_min" autocomplete="off"
+                                        class="input rounded" value="{{ $service->arr_staff_min }}">
                                     <label class="user-label">Staff Minimum</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input  type="number" min="0" value="{{$service->arr_release_time}}" name="arr_release_time" autocomplete="off"
+                                    <input type="number" min="0" value="{{ $service->arr_release_time }}"
+                                        name="arr_release_time" autocomplete="off"
                                         class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -128,13 +143,17 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="arr_release_type" {{($service->arr_release_type == 'Before Arrival')?"checked":""}} id="arr_release_type_ba" value="Before Arrival">
+                                            name="arr_release_type"
+                                            {{ $service->arr_release_type == 'Before Arrival' ? 'checked' : '' }}
+                                            id="arr_release_type_ba" value="Before Arrival">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="arr_release_type_ba">Before Arrival</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="arr_release_type" {{($service->arr_release_type == 'After Arrival')?"checked":""}} id="arr_release_type_aa" value="After Arrival">
+                                            name="arr_release_type"
+                                            {{ $service->arr_release_type == 'After Arrival' ? 'checked' : '' }}
+                                            id="arr_release_type_aa" value="After Arrival">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="arr_release_type_aa">After Arrival</label>
                                     </div>
@@ -153,13 +172,17 @@
                             <div class="optionss ms-1 mt-1">
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="turnaround_service" {{($service->turnaround_service == 1)?"checked":""}} id="turnaround_service_yes" value="1">
+                                        name="turnaround_service"
+                                        {{ $service->turnaround_service == 1 ? 'checked' : '' }}
+                                        id="turnaround_service_yes" value="1">
                                     <label class="form-check-label serviceLabel mt-2"
                                         for="turnaround_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="turnaround_service" {{($service->turnaround_service == 0)?"checked":""}} id="turnaround_service_no" value="0">
+                                        name="turnaround_service"
+                                        {{ $service->turnaround_service == 0 ? 'checked' : '' }}
+                                        id="turnaround_service_no" value="0">
                                     <label class="form-check-label serviceLabel mt-2"
                                         for="turnaround_service_no">No</label>
                                 </div>
@@ -168,13 +191,15 @@
                         <div class="row">
                             <div class="col-3 no-left-padding">
                                 <div class="input-group">
-                                    <input type="number" name="turn_staff_req" autocomplete="off" class="input rounded" value="{{$service->turn_staff_req}}" >
+                                    <input type="number" name="turn_staff_req" autocomplete="off"
+                                        class="input rounded" value="{{ $service->turn_staff_req }}">
                                     <label class="user-label">Staff Required</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input  type="number" min="0" value="{{$service->turn_report_time}}" name="turn_report_time" autocomplete="off"
+                                    <input type="number" min="0" value="{{ $service->turn_report_time }}"
+                                        name="turn_report_time" autocomplete="off"
                                         class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -187,13 +212,17 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="turn_report_type" {{($service->turn_report_type == "Before Arrival")?"checked":""}} id="turn_report_type_ba" value="Before Arrival">
+                                            name="turn_report_type"
+                                            {{ $service->turn_report_type == 'Before Arrival' ? 'checked' : '' }}
+                                            id="turn_report_type_ba" value="Before Arrival">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="turn_report_type_ba">Before Arrival</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="turn_report_type" {{($service->turn_report_type == "After Arrival")?"checked":""}} id="turn_report_type_aa" value="After Arrival">
+                                            name="turn_report_type"
+                                            {{ $service->turn_report_type == 'After Arrival' ? 'checked' : '' }}
+                                            id="turn_report_type_aa" value="After Arrival">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="turn_report_type_aa">After Arrival</label>
                                     </div>
@@ -201,13 +230,15 @@
                             </div>
                             <div class="col-3 no-left-padding">
                                 <div class="input-group">
-                                    <input type="number" name="turn_staff_min" autocomplete="off" class="input rounded" value="{{$service->turn_staff_min}}">
+                                    <input type="number" name="turn_staff_min" autocomplete="off"
+                                        class="input rounded" value="{{ $service->turn_staff_min }}">
                                     <label class="user-label">Staff Minimum</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input  type="number" min="0" value="{{$service->turn_release_time}}" name="turn_release_time" autocomplete="off"
+                                    <input type="number" min="0" value="{{ $service->turn_release_time }}"
+                                        name="turn_release_time" autocomplete="off"
                                         class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -220,14 +251,17 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="turn_release_type" {{($service->turn_release_type =="Before Departure")?"checked":""}} id="turn_release_type_bd"
-                                            value="Before Departure">
+                                            name="turn_release_type"
+                                            {{ $service->turn_release_type == 'Before Departure' ? 'checked' : '' }}
+                                            id="turn_release_type_bd" value="Before Departure">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="turn_release_type_bd">Before Departure</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="turn_release_type" {{($service->turn_release_type =="After Departure")?"checked":""}} id="turn_release_type_ad" value="After Departure">
+                                            name="turn_release_type"
+                                            {{ $service->turn_release_type == 'After Departure' ? 'checked' : '' }}
+                                            id="turn_release_type_ad" value="After Departure">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="turn_release_type_ad">After Departure</label>
                                     </div>
@@ -246,27 +280,34 @@
                             <div class="optionss ms-1 mt-1">
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="departure_service" {{($service->departure_service == 1)?"checked":""}} id="departure_service_yes" value="1">
+                                        name="departure_service" {{ $service->departure_service == 1 ? 'checked' : '' }}
+                                        id="departure_service_yes" value="1">
                                     <label class="form-check-label serviceLabel mt-2"
                                         for="departure_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                        name="departure_service"  {{($service->departure_service == 0)?"checked":""}}id="departure_service_no" value="0">
-                                    <label class="form-check-label serviceLabel mt-2" for="departure_service_no">No</label>
+                                        name="departure_service"
+                                        {{ $service->departure_service == 0 ? 'checked' : '' }}id="departure_service_no"
+                                        value="0">
+                                    <label class="form-check-label serviceLabel mt-2"
+                                        for="departure_service_no">No</label>
                                 </div>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-3 no-left-padding">
                                 <div class="input-group">
-                                    <input type="number" name="dep_staff_req" autocomplete="off" class="input rounded" value="{{$service->dep_staff_req}}">
+                                    <input type="number" name="dep_staff_req" autocomplete="off"
+                                        class="input rounded" value="{{ $service->dep_staff_req }}">
                                     <label class="user-label">Staff Required</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Report Time</label>
-                                    <input  type="number" min="0" value="{{$service->dep_report_time}}" name="dep_report_time" autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input type="number" min="0" value="{{ $service->dep_report_time }}"
+                                        name="dep_report_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -278,13 +319,17 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="dep_report_type" {{($service->dep_report_type == 'Before Departure')?"checked":""}} id="dep_report_type_bd" value="Before Departure">
+                                            name="dep_report_type"
+                                            {{ $service->dep_report_type == 'Before Departure' ? 'checked' : '' }}
+                                            id="dep_report_type_bd" value="Before Departure">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="dep_report_type_bd">Before Departure</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="dep_report_type" {{($service->dep_report_type == 'After Departure')?"checked":""}} id="dep_report_type_ad" value="After Departure">
+                                            name="dep_report_type"
+                                            {{ $service->dep_report_type == 'After Departure' ? 'checked' : '' }}
+                                            id="dep_report_type_ad" value="After Departure">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="dep_report_type_ad">After Departure</label>
                                     </div>
@@ -292,13 +337,16 @@
                             </div>
                             <div class="col-3 no-left-padding">
                                 <div class="input-group">
-                                    <input type="number" name="dep_staff_min" autocomplete="off" class="input rounded" value="{{$service->dep_staff_min}}">
+                                    <input type="number" name="dep_staff_min" autocomplete="off"
+                                        class="input rounded" value="{{ $service->dep_staff_min }}">
                                     <label class="user-label">Staff Minimum</label>
                                 </div>
                                 <br>
                                 <div class="d-flex">
                                     <label class="w-150px">Release Time</label>
-                                    <input  type="number" min="0" value="{{$service->dep_release_time}}" name="dep_release_time" autocomplete="off" class="rounded-start rounded-0 h-25px w-lg-70px">
+                                    <input type="number" min="0" value="{{ $service->dep_release_time }}"
+                                        name="dep_release_time" autocomplete="off"
+                                        class="rounded-start rounded-0 h-25px w-lg-70px">
                                     <a class="pt-1 darkBlueBtn h-25px w-35px rounded-end fs-7 ps-2 getTimeButton ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                             stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
@@ -310,31 +358,37 @@
                                 <div class="optionss mt-2">
                                     <div class="form-check form-check-inline h-20px ms-1 mt-2">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="dep_release_type" {{($service->dep_release_type == "Before Departure")?"checked":""}} id="dep_release_type_bd" value="Before Departure">
+                                            name="dep_release_type"
+                                            {{ $service->dep_release_type == 'Before Departure' ? 'checked' : '' }}
+                                            id="dep_release_type_bd" value="Before Departure">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="dep_release_type_bd">Before Departure</label>
                                     </div>
                                     <div class="form-check form-check-inline h-20px ms-1 mt-1">
                                         <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
-                                            name="dep_release_type" {{($service->dep_release_type == "After Departure")?"checked":""}} id="dep_release_type_ad" value="After Departure">
+                                            name="dep_release_type"
+                                            {{ $service->dep_release_type == 'After Departure' ? 'checked' : '' }}
+                                            id="dep_release_type_ad" value="After Departure">
                                         <label class="form-check-label serviceLabel w-150px mt-2"
                                             for="dep_release_type_ad">After Departure</label>
                                     </div>
-                                </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </form>
-
-            <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1" type="button" id="btnsla">Save Changes<i class="fa-save fa-solid"></i></button>
-
         </div>
+        </form>
+        <div class="d-flex justify-content-end">
+            <button
+                class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-0"
+                type="button" id="btnsla">Save Changes<i class="fa-save fa-solid"></i></button>
+        </div>
+
+    </div>
     </div>
 
     @push('scripts')
-
         <script>
             $(".kt_datepicker_8").flatpickr({
                 enableTime: true,
@@ -342,9 +396,9 @@
                 dateFormat: "H:i",
                 time_24hr: true,
             });
-            $(document).ready(function () {
+            $(document).ready(function() {
                 // Assuming you've passed the service data to the view and it's available in the $service variable
-                // var serviceData = {!! json_encode($service)!!};
+                // var serviceData = {!! json_encode($service) !!};
 
 
                 // // Populate the form with existing data
@@ -381,10 +435,10 @@
                 // $('input[name="dep_report_time_check"][value="' + serviceData.dep_report_time_check + '"]').prop('checked', true);
                 // $('input[name="dep_release_time_check"][value="' + serviceData.dep_release_time_check + '"]').prop('checked', true);
 
-                    // Add any other JavaScript logic for dynamic behavior
+                // Add any other JavaScript logic for dynamic behavior
             });
 
-            $(document).ready(function () {
+            $(document).ready(function() {
                 function getCurrentUTCTime() {
                     const now = new Date();
                     const hours = now.getUTCHours();
@@ -394,20 +448,20 @@
                     return `${formattedHours}:${formattedMinutes}`;
                 }
 
-                $('.getTimeButton').click(function () {
+                $('.getTimeButton').click(function() {
                     const utcTime = getCurrentUTCTime();
                     let parentDiv = $(this).parent();
                     parentDiv.find('.utcTimeInput').val(utcTime);
                 });
 
-                $(document).ready(function () {
-                    $("#btnsla").on("click", function () {
+                $(document).ready(function() {
+                    $("#btnsla").on("click", function() {
                         var formData = $("#createsla").serialize() + "&id={{ $service->id }}";
                         $.ajax({
                             type: "POST",
                             url: "{{ route('admin.services.store') }}",
                             data: formData,
-                            success: function (response) {
+                            success: function(response) {
                                 console.log(response);
                                 Swal.fire({
                                     icon: 'success',
@@ -415,12 +469,12 @@
                                     text: response.message,
                                     showConfirmButton: false,
                                     timer: 1500
-                                }).then(function () {
+                                }).then(function() {
 
                                     window.location.href = response.redirect;
                                 });
                             },
-                            error: function (error) {
+                            error: function(error) {
                                 console.log(error);
                                 Swal.fire({
                                     icon: 'error',
@@ -437,4 +491,3 @@
         </script>
     @endpush
 </x-default-layout>
-

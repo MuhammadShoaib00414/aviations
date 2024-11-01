@@ -41,6 +41,57 @@ use App\Models\Admin\CrawlerHistory;
 use Illuminate\Support\Facades\Cache;
 use App\Traits\FlightCalculations;
 
+function renderModuleRow($module) {
+    $html = '';
+
+    // Check the row span for the main module
+    $rowSpan = $module['row_span'];
+
+    // Start the row for the main module
+    $html .= '<tr>';
+    $html .= '<td rowspan="' . $rowSpan . '">' . $module['name'] . '</td>';
+
+    // If there are children (sub-modules)
+    if (!empty($module['children'])) {
+        foreach ($module['children'] as $child) {
+            // Create a new row for each child
+            $html .= '<tr>';
+
+            // Render the child name (sub-module)
+            $html .= '<td>' . $child['name'] . '</td>';
+
+            // Check if there are sub-links (permissions)
+            if (!empty($child['children'])) {
+                $permissions = [];
+
+                // Collect all permission display names
+
+                foreach ($child['children'] as $permission) {
+                    $permissions[] = $permission['display_name']??"";
+                }
+
+                // Display permissions in a single cell
+                $html .= '<td>' . implode(', ', $permissions) . '</td>';
+            } else {
+                // No permissions for this child
+                $html .= '<td>No Permissions</td>';
+            }
+
+            $html .= '<td></td>'; // Empty column for Permissions (if any)
+            $html .= '</tr>';
+        }
+    } else {
+        // If no children, just render "No Sub-modules"
+        $html .= '<td colspan="2">No Sub-modules</td>';
+        $html .= '<td>No Permissions</td>';
+        $html .= '</tr>';
+    }
+
+    $html .= '</tr>'; // Close the main module row
+
+    return $html;
+}
+
 if (!function_exists('calculate_flight_time')) {
     function calculate_flight_time($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service) {
         // Create a new instance of a class that uses the trait
@@ -55,14 +106,24 @@ if (!function_exists('calculate_flight_time')) {
 }
 
 if (!function_exists('getRosterServices')) {
-    function getRosterServices($roster, $flight_id)
+    function getRosterServices($roster, $flight_id=0, $employee_id=0, $service_id=0)
     {
-        $rosterService = RosterService::with(['rosterEmployees', 'slaService', 'rosterEmployees.getEmployee'])->whereHas('rosterEmployees', function ($query) {
+        $rosterService = RosterService::with(['rosterEmployees', 'slaService', 'rosterEmployees.getEmployee', 'flight', 'service'])->whereHas('rosterEmployees', function ($query) use ($employee_id) {
                             $query->where('is_active', 1);
+                            if (isset($employee_id) && $employee_id != 0) {
+                                $query->where('employee_id', $employee_id);
+                            }
                         })
-                        ->where('roster_id', $roster)
-                        ->where('flight_id', $flight_id)
-                        ->get();
+                        ->where('roster_id', $roster);
+
+                        if (isset($flight_id) && $flight_id != 0) {
+                            $rosterService = $rosterService->where('flight_id', $flight_id);
+                        }
+                        if (isset($service_id) && $service_id != 0) {
+                            $rosterService = $rosterService->where('service_id', $service_id);
+                        }
+                        
+        $rosterService = $rosterService->get();
 
         $rosterService = json_decode($rosterService);
         return $rosterService;
