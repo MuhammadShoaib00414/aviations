@@ -142,29 +142,6 @@
     <script>
 
         $(document).ready(function () {
-            // Initialize DataTable only once
-            // var licenceapprovaltable = $('#licenseApprovalTable').DataTable({
-            //     "processing": true,
-            //     "serverSide": true,
-            //     fixedHeader: true,
-            //     "pageLength": 500,
-            //     "ajax": "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
-            //     "columns": [
-            //         { "data": "DT_RowIndex", "orderable": true },
-            //         { "data": "name", "class": "text-nowrap" },
-            //         { "data": "abbr", "class": "text-nowrap" },
-            //         { "data": "licence_name", "class": "text-nowrap" },
-            //         { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
-            //     ],
-            //     order: [[1, 'ASC']]
-            // });
-
-            // // Attach search functionality to the DataTable
-            // $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
-            //     var searchText = $(this).val();
-            //     licenceapprovaltable.search(searchText).draw();
-            // });
-
             var licenceapprovaltable;
             function initializeLicenseApprovalTable(){
                 if ($.fn.DataTable.isDataTable('#licenseApprovalTable')) {
@@ -191,15 +168,19 @@
                         type: "GET",
                     },
                     "columns": [
-                        { "data": "DT_RowIndex", "orderable": true },
+                        {data: null, className: "text-center", orderable: false,
+                            searchable: true},
                         { "data": "name", "class": "text-nowrap" },
                         { "data": "abbr", "class": "text-nowrap" },
                         { "data": "licence_name", "class": "text-nowrap" },
 
-                             { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
+                        { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
 
                     ],
-                    order: [[1, 'ASC']]
+                    order: [[1, 'asc']],
+                    rowCallback: function(row, data, index) {
+                        $('td:eq(0)', row).html(index + 1);
+                    }
                 });
             }
 

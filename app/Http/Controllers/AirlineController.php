@@ -546,21 +546,7 @@ class AirlineController extends Controller
                 ->editColumn('iata', function ($row) {
                     return '<a target="_blank"   href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
-//                ->addColumn('handling_airport_terminal', function ($row) {
-//                    $terminals = ['Terminal 1', 'Terminal 2', 'Terminal 3', 'Terminal 4'];
-//
-//                    $numTerminals = rand(2, 3);
-//
-//                    $selectedTerminals = array_rand($terminals, $numTerminals);
-//
-//                    $selectedTerminalNames = array_map(function ($index) use ($terminals) {
-//                        return $terminals[$index];
-//                    }, (array) $selectedTerminals);
-//
-//                    $combinedTerminals = implode(', ', $selectedTerminalNames);
-//
-//                    return $combinedTerminals;
-//                })
+
 
 
                 ->filterColumn('country', function ($query, $keyword) {

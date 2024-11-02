@@ -263,7 +263,9 @@ class LicenseApprovalController extends Controller
 
 
         if ($request->ajax()) {
-            $data= Sla::where('airline_id', $id)->with('services')->get();
+            $data = Sla::where('airline_id', $id)->with('services')->get()->unique('service_id');
+
+
 
             return datatables()->of($data)
                 ->addIndexColumn()
