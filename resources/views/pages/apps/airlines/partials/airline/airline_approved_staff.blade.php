@@ -18,7 +18,7 @@
                         <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search" fdprocessedid="1ijwd">
                     </div>
                 </div>
-                <div class="col-sm-5 mt-1 ">
+                <div class="col-sm-5 mt-1 "> 
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
                             <i class="ki-duotone ki-exit-up fs-2">
@@ -143,7 +143,7 @@
                             </td>
                             @else
                             <td class="text-center text-danger">
-                                ✖
+                                
                             </td>
                             @endif
                     @endforeach
@@ -153,3 +153,41 @@
         </tbody>
     </table>
 </div>
+@push('scripts')
+<script>
+
+$(document).ready(function() {
+    try {
+        var table = $('#approvedstaff').DataTable({
+            "pageLength": 500, // Set the number of records per page
+            "scrollX": true,   // Enable horizontal scrolling
+            "fixedHeader": true, // Enable fixed header
+            "fixedColumns": {
+                leftColumns: 3 // Make the first 3 columns fixed
+            },
+            "language": {
+                "paginate": {
+                    "next": 'Next',
+                    "previous": 'Previous'
+                },
+                "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                "lengthMenu": "Show _MENU_ entries",
+                "search": "Search:"
+            }
+        });
+
+        // Custom search on keyup
+        $('#airlineOperatorSearch').off('keyup').on('keyup', function() {
+            table.search(this.value).draw();
+        });
+    } catch (error) {
+        console.error("DataTable Initialization Error: ", error);
+    }
+});
+
+
+
+</script>
+@endpush
+
+

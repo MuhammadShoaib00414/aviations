@@ -42,107 +42,101 @@ class AirlineController extends Controller
 
     public function index(Request $request)
     {
-        // $s = Service::query()
-        //         ->orderBy('id', 'asc')
-        //         ->get();
-        // dd($s);
         if ($request->ajax()) {
             if ($request->get('tab') === 'reports') {
-                // Airline records along with flights count for specific years and total flights
-                $query = Airline::withCount([
-                    'flights',
-                    'flights as flights_2018' => function ($query) {
-                        $query->whereYear('departure_date', 2018);
-                    },
-                    'flights as flights_2019' => function ($query) {
-                        $query->whereYear('departure_date', 2019);
-                    },
-                    'flights as flights_2020' => function ($query) {
-                        $query->whereYear('departure_date', 2020);
-                    },
-                    'flights as flights_2021' => function ($query) {
-                        $query->whereYear('departure_date', 2021);
-                    },
-                    'flights as flights_2022' => function ($query) {
-                        $query->whereYear('departure_date', 2022);
-                    },
-                    'flights as flights_2023' => function ($query) {
-                        $query->whereYear('departure_date', 2023);
-                    },
-                    'flights as flights_2024' => function ($query) {
-                        $query->whereYear('departure_date', 2024);
-                    }
-                ]);
-
-                // Apply filters for airline, airport, and date range
-                // if ($request->airline) {
-                //     $query->where('id', $request->airline);
-                // }
-                if ($request->airline) {
-                    $query->whereIn('id', $request->airline); // Multiple airline selection handled here
+                $currentYear = date('Y');
+                $years = range(2018, $currentYear);
+            
+                $query = Airline::withCount('flights');
+            
+                // Apply filters for airline, airport, date range, and selected year/month
+                if ($request->has('airline') && !empty($request->get('airline'))) {
+                    $query->whereIn('id', $request->get('airline'));
                 }
-
-                if ($request->airport) {
+            
+                if ($request->has('airport') && !empty($request->get('airport'))) {
                     $query->whereHas('flights', function ($q) use ($request) {
-                        // Update this line to use the correct airport column name
-                        $q->where('departure_airport_id', $request->airport); // or 'arrival_airport_id'
+                        $q->whereIn('departure_airport_id', $request->get('airport'));
                     });
                 }
-
-
-                // Apply date range filter
-                if ($request->date_from && $request->date_to) {
-                    $dateFrom = \Carbon\Carbon::createFromFormat('Y-m-d', $request->date_from)->startOfDay();
-                    $dateTo = \Carbon\Carbon::createFromFormat('Y-m-d', $request->date_to)->endOfDay();
-
-                    $query->whereHas('flights', function ($q) use ($dateFrom, $dateTo) {
-                        $q->whereBetween('departure_date', [$dateFrom, $dateTo]);
+            
+                if ($request->has('date_from') && $request->has('date_to')) {
+                    $query->whereHas('flights', function ($q) use ($request) {
+                        $q->whereBetween('departure_date', [$request->get('date_from'), $request->get('date_to')]);
                     });
                 }
-
-
-                // Apply type (departure, arrival, all) filter
-                if ($request->type) {
-                    if ($request->type === 'Departure') {
-                        $query->whereHas('flights', function ($q) {
-                            $q->where('type', 'departure');
-                        });
-                    } elseif ($request->type === 'Arrival') {
-                        $query->whereHas('flights', function ($q) {
-                            $q->where('type', 'arrival');
-                        });
+            
+                if ($request->has('month') && !empty($request->get('month'))) {
+                    $selectedMonths = $request->get('month');
+                    $query->whereHas('flights', function ($q) use ($selectedMonths) {
+                        $q->whereIn(\DB::raw('MONTH(departure_date)'), $selectedMonths);
+                    });
+                }
+            
+                if ($request->has('year') && !empty($request->get('year'))) {
+                    $selectedYears = $request->get('year');
+                    $query->whereHas('flights', function ($q) use ($selectedYears) {
+                        $q->whereIn(\DB::raw('YEAR(departure_date)'), $selectedYears);
+                    });
+                }
+            
+                // Handle yearly period data aggregation
+                if ($request->get('period') === 'yearly') {
+                    foreach ($years as $year) {
+                        $query->withCount([
+                            'flights as flights_' . $year => function ($query) use ($year) {
+                                $query->whereYear('departure_date', $year);
+                            }
+                        ]);
+                    }
+                }
+            
+                // Handle monthly period data aggregation
+                // if ($request->get('period') === 'monthly' && $request->has('year') && !empty($request->get('year'))) {
+                //     $selectedYear = $request->get('year')[0]; // Assuming one year is selected for monthly view
+                //     for ($month = 1; $month <= 12; $month++) {
+                //         $query->withCount([
+                //             'flights as flights_month_' . $month => function ($query) use ($selectedYear, $month) {
+                //                 $query->whereYear('departure_date', $selectedYear)
+                //                       ->whereMonth('departure_date', $month);
+                //             }
+                //         ]);
+                //     }
+                // }
+                // Handle monthly period data aggregation
+                if ($request->get('period') === 'monthly' && $request->has('year') && !empty($request->get('year'))) {
+                    $selectedYear = $request->get('year')[0]; // Assuming one year is selected for the monthly view
+                    for ($month = 1; $month <= 12; $month++) {
+                        $query->withCount([
+                            'flights as flights_month_' . $month => function ($query) use ($selectedYear, $month) {
+                                $query->whereYear('departure_date', $selectedYear)
+                                    ->whereMonth('departure_date', $month);
+                            }
+                        ]);
                     }
                 }
 
+            
                 return DataTables::of($query)
                     ->addIndexColumn()
                     ->editColumn('flights_count', function ($row) {
                         return $row->flights_count ?? 0;
                     })
-                    ->editColumn('flights_2018', function ($row) {
-                        return $row->flights_2018 ?? 0;
-                    })
-                    ->editColumn('flights_2019', function ($row) {
-                        return $row->flights_2019 ?? 0;
-                    })
-                    ->editColumn('flights_2020', function ($row) {
-                        return $row->flights_2020 ?? 0;
-                    })
-                    ->editColumn('flights_2021', function ($row) {
-                        return $row->flights_2021 ?? 0;
-                    })
-                    ->editColumn('flights_2022', function ($row) {
-                        return $row->flights_2022 ?? 0;
-                    })
-                    ->editColumn('flights_2023', function ($row) {
-                        return $row->flights_2023 ?? 0;
-                    })
-                    ->editColumn('flights_2024', function ($row) {
-                        return $row->flights_2024 ?? 0;
+                    ->addColumn('dynamic_months', function ($row) {
+                        $result = [];
+                        for ($month = 1; $month <= 12; $month++) {
+                            $key = 'flights_month_' . $month;
+                            $result[$key] = $row->{$key} ?? 0;
+                        }
+                        return $result;
                     })
                     ->rawColumns(['name'])
                     ->make(true);
             }
+            
+            
+
+            
 
 
 
@@ -408,6 +402,9 @@ class AirlineController extends Controller
 
     public function list(Request $request, $id)
     {
+
+
+
         $users = User::select('id', 'name')->get();
         $generalInfo = ContactGeneral::where('airline_id', $id)->get();
         $airlineId = Airline::where('id', $id)->first(['id', 'name']);
@@ -439,7 +436,7 @@ class AirlineController extends Controller
         $slaData = Sla::where('airline_id', $airlineId)->get();
         $folders = LibraryClosure::where('airline_id', $id)->get();
 
-        foreach ($slaData as $sla) {
+        foreach ($slaData as $sla) { 
             $airport = Airport::find($sla->airport_id);
             $sla->airport_iata_code = $airport ? $airport->iata_code : null;
         }
@@ -449,11 +446,17 @@ class AirlineController extends Controller
         $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
 
         $staffAirlineSlaIds = DB::table('staff_airline_slas')
-            ->groupBy('staff_id')
-            ->pluck('staff_id')
-            ->toArray();
+        ->where('airline_id', $id)
+        ->groupBy('staff_id')
+        ->pluck('staff_id')
+        ->toArray();
 
-        $employees = Employee::with('user')->whereIn('id',$staffAirlineSlaIds)->get();
+        $employees = Employee::with('user')
+        ->whereIn('id', $staffAirlineSlaIds)
+        ->distinct()
+        ->get();
+
+
 
         $staffapproservices = Service::select('name', 'id','abbr')->get();
         // $airportData = DB::table('airports')->pluck('icao_code', 'id');
