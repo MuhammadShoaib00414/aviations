@@ -197,7 +197,7 @@
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
 
-                        <button id="actionBtn" onclick="Aircrafttype_save()" class="submitButton h-30px submitButton-green w-100px text-nowrap px-1">Save Changes</button>
+                        <button id="actionBtn" onclick="Aircrafttype_save()" class="submitButton submitButton-green w-100"></button>
                     </div>
                 </div>
             </div>

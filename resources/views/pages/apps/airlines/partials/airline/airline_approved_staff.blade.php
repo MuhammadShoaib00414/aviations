@@ -1,11 +1,14 @@
 <div class="add-search row align-items-center mt-md-1">
-    <div class="add-button px-1 ms-2 col-lg-4 d-flex">
-        <select type="text" class="border-0 w-100 h-30px bg-opacity-10 bg-primary">
-            <option>None Selected</option>
-        </select>
-        <button type="button" class="btn btn-primary btn-sm text-nowrap">Authorize
-            Access</button>
-    </div>
+    @if ($mode == 'edit')
+        <div class="add-button px-1 ms-2 col-lg-4 d-flex">
+            <select type="text" class="border-0 w-100 h-30px bg-opacity-10 bg-primary me-3">
+                <option>None Selected</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm text-nowrap">Authorize
+                Access</button>
+        </div>
+    @endif
+
     <div class="tab-content">
         <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">

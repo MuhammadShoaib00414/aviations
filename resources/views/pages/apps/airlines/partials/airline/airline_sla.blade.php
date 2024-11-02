@@ -48,20 +48,36 @@
         @endforeach
 
     </div>
-    <div class="d-flex justify-content-end w-50">
-        <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-info float-end w-100px pt-3 ps-3">SLA
-            Settings</a>
-    </div>
+    @if ($mode === 'edit')
+        <div class="d-flex justify-content-end w-50">
+            <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-info float-end w-100px pt-3 ps-3">SLA
+                Settings</a>
+        </div>
+    @endif
 </ul>
 
-<div class="row">
-    <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addServicesToAirport">
-            <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add Services To All Airports
-        </button>
+    @if ($mode === 'edit')
+        <div class="row">
+            <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addServicesToAirport">
+                    <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add Services To All Airports
+                </button>
+            </div>
+        </div>
+    @endif
+
+
+    <div class="col searchCol ">
+        <div class="d-flex align-items-center position-relative">
+            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <span class="path1"></span>
+                <span class="path2"></span>
+            </i>
+            <input type="text" data-kt-docs-table-filter="search" id="airlineSlaSearch" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+        </div>
     </div>
-</div>
+
 
 <div class="table-responsive">
     <table class="table  mt-4 align-middle " id="kt_table_handling_airline_sla">
@@ -813,16 +829,19 @@
                 $('#kt_table_handling_airline_sla').DataTable().destroy();
             }
             Slatables = $('#kt_table_handling_airline_sla').DataTable({
-                processing: true,
-                serverSide: true,
-                searching: false,
-                paging: false,
-                lengthChange: false,
-                fixedColumns: {
-                    rightColumns: 1 // Number of columns to fix on the right
-                },
+                // processing: true,
+                serverSide: false,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                // lengthChange: false,
                 fixedHeader: true,
                 scrollX: true,
+                fixedColumns: {
+                    leftColumns: 2
+                },
+
                 ajax: {
                     url: "{{ route('admin.airline.showSla') }}",
                     data: {
@@ -842,6 +861,7 @@
                         data: 'abbr',
                         class: 'text-nowrap text-start h-40px w-50px'
                     },
+
                     {
                         data: 'configuration_type',
                         class: 'text-nowrap text-start',
@@ -985,10 +1005,13 @@
                         data: 'effective_to',
                         class: 'text-nowrap'
                     },
+                    @if($mode == 'edit')
                     {
                         data: null,
                         name: 'Actions',
+
                         render: function(data, type, row) {
+
                             var actions = '';
                             // var editUrl = "{{ route('admin.airline.edit-sla', ':id') }}".replace(':id', row
                             //     .id);
@@ -1000,14 +1023,38 @@
                                 '<a href="javascript:void(0);" class="deleteBtn p-1 deleteBtn-sla rounded-end" data-url="' +deleteUrl+'">Delete</a>';
                             return actions;
                         }
+
                     },
+                        @elseif ($mode == 'view')
+                    {
+                        data: null,
+                        name: 'Actions',
+                        render: function() {
+                            return '';
+                        },
+                        visible: false
+                    },
+                    @endif
                 ],
 
             });
+
+            // Search functionality
+            $('#airlineSlaSearch').on('keyup', function() {
+                Slatables.search($(this).val()).draw();
+            });
+
+
+            // $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+            //     $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
+            // });
             $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
                 $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
             });
+
         }
+
+
 
         $(document).ready(function() {
             initializeDataTable();

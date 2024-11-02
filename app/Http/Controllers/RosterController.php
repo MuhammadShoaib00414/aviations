@@ -636,9 +636,6 @@ class RosterController extends Controller
         $rosterServiceClient->time_in = $request->start;
         $rosterServiceClient->time_out = $request->end;
         $rosterServiceClient->save();
-
-//          return redirect()->back()->with('success', 'Data updated successfully.');
-
         return response()->json(['message' => 'Data updated successfully.']);
     }
 
@@ -983,6 +980,22 @@ class RosterController extends Controller
     }
 
 
+    public function removeEmployeeService(Request $request){
+
+        DB::beginTransaction();
+        try {
+            RosterServiceClient::where('id', $request->id)->update(['is_active' => 0]);
+           DB::commit();
+            return response()->json(['success' => true, 'message' => ' successfully. ']);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json([
+                'success' => false,
+                'message' => 'An error occurred while creating the roster: ' . $e->getMessage(),
+            ], 500);
+        }
+
+    }
     public function assignServiceEmployee(Request $request)
     {
         DB::beginTransaction();
@@ -1008,7 +1021,7 @@ class RosterController extends Controller
                     'airport_license' => 1,
                     'airline_license' => 1,
                     'status'          => 1,
-                    'type'            => 'Manual Roster',
+                    'type'            => 1,
                     'created_at'      => now(),
                     'updated_at'      => now(),
                 ]);
