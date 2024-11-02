@@ -44,8 +44,23 @@
                 <div class="row mb-1">
                     <div class="col-10 p-0">
                         <div class="input-group align-items-style">
+                            <?php
+                            $excludedEmployeeIds=[];
+                            $desplayEmployees='';
+                            foreach ($rosterServiceEmps as $rosterServiceEmp){
+                                $excludedEmployeeIds[]=$rosterServiceEmp->roster_employees->employee_id;
+                                $desplayEmployees=$desplayEmployees.'<span class="fs-9">'.$rosterServiceEmp->roster_employees->get_employee->first_name.' '.$rosterServiceEmp->roster_employees->get_employee->last_name .'</span><br>';
+                            }
+                            $excludedEmployeeIds = array_unique($excludedEmployeeIds);
+                                $filteredEmployees = $employees->filter(function ($employee) use ($excludedEmployeeIds) {
+                                    return !in_array($employee->id, $excludedEmployeeIds);
+                                });
+
+                            ?>
+           
+
                             <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
-                                @foreach ($employees as $employee)
+                                @foreach ($filteredEmployees as $employee)
                                     <option value="{{ $employee->id }}" >{{ $employee->first_name }} {{ $employee->last_name }}</option>
                                 @endforeach
                             </select>
@@ -54,9 +69,7 @@
                 </div>
                 <div class="row">
                     <div class="col-12 text-start p-0">
-                        @foreach ($rosterServiceEmps as $rosterServiceEmp)
-                            <span class="fs-9">{{ $rosterServiceEmp->roster_employees->get_employee->first_name }} {{ $rosterServiceEmp->roster_employees->get_employee->last_name }}</span><br>    
-                        @endforeach
+                        {!! $desplayEmployees !!}
                     </div>
                 </div>
             </div>

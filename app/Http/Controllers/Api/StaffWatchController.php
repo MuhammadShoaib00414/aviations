@@ -34,7 +34,7 @@ class StaffWatchController extends Controller
 
         $flightSchedules        = FlightSequences::with(
                                     'departureAirport', 'arrivalAirport','airline', 'aircraft',
-                                    'aircraft.aircraftType:id,icao'
+                                    'aircraft.aircraftType:id,icao','flight'
                                 )
                                 ->where(function ($query) use ($startDate, $endDate) {
                                     $query->where('scheduled_arrival_time', '>=', $startDate)
@@ -127,7 +127,7 @@ class StaffWatchController extends Controller
             // Roster Services
             if($rosters->count() > 0) {
                 foreach ($rosters as $roster) {
-                    $roster_services = RosterServiceClient::where('employee_id', $employee->id)->where('is_active', 1)->where('roster_id', $roster->id)->get();
+                    $roster_services = RosterServiceClient::with('rosterService', 'rosterService.flight.aircraftType')->where('employee_id', $employee->id)->where('is_active', 1)->where('roster_id', $roster->id)->get();
                     if($roster_services) {
                         foreach ($roster_services as $roster_service) {
                             $roster_service_data = $roster_service;
@@ -164,7 +164,7 @@ class StaffWatchController extends Controller
                             
                             
                             $flight_info=$roster_flight->flight_info??'';
-                            $aircraft_type=$roster_flight->aircraftType->name??'';
+                            $aircraft_type=$roster_flight->aircraftType->iata_name??'';
                             $abbr= $service->abbr??'';
                             $display = "<span>{$flight_info}<br><span>{$abbr}</span></span>";
                             if ($minutesDifference > 45) {
@@ -244,7 +244,7 @@ class StaffWatchController extends Controller
                     'flights.std',
                     'flights.sta',
                     'available_staff.staff_count',
-                    'aircraft_types.name as aircraft_type_name'
+                    'aircraft_types.iata_name as aircraft_type_name'
                 )
                 ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
                 ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -303,7 +303,7 @@ class StaffWatchController extends Controller
                 'flights.std',
                 'flights.sta',
                 'available_staff.staff_count',
-                'aircraft_types.name as aircraft_type_name'
+                'aircraft_types.iata_name as aircraft_type_name'
             )
             ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
