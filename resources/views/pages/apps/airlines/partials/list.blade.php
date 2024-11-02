@@ -59,14 +59,14 @@
                         <div class="my-3 d-flex justify-content-center align-items-center">
                             <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                                 @if ($imagePath)
-                                <img id="secondImagePreview" class="logo-img w-125px uploadBtn"
+                                <img id="secondImagePreview" class="logo-img w-100 uploadBtn"
                                     onclick="document.getElementById('secondFileInput').click();"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom"
                                     data-bs-custom-class="custom-tooltip"
                                     data-bs-title="Click here to upload image"
                                     src="{{ $imagePath }}" alt="Uploaded Image">
                                 @else
-                                <img id="secondImagePreview" class="logo-img w-125px uploadBtn"
+                                <img id="secondImagePreview" class="logo-img w-100 uploadBtn"
                                     onclick="document.getElementById('secondFileInput').click();"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom"
                                     data-bs-custom-class="custom-tooltip"
@@ -183,52 +183,54 @@
                 </div>
                 <div class="navigation mt-5 border-bottom-0">
 
-                    <ul class="nav nav-tabs nav-line-tabs hidden-md-u" role="tablist">
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                    <ul class="nav nav-tabs nav-line-tabs hidden-md-u justify-content-between" role="tablist">
+                        <div class="mx-0 d-flex">
+
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
                                 data-bs-toggle="tab" href="#tabgeneral" aria-selected="false" role="tab"
                                 tabindex="-1">General</a>
-                        </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                            </li>
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                                 data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true"
                                 role="tab">SLA</a>
-                        </li>
+                            </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                 data-bs-toggle="tab" href="#tabfhr" aria-selected="false" role="tab"
                                 tabindex="-1">FHR</a>
-                        </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval" aria-selected="false" role="tab"
+                            </li>
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval" aria-selected="false" role="tab"
                                 tabindex="-1">
                                 Licenses Approvals
                             </a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" href="#appstaff" aria-selected="false" role="tab"
+                            data-bs-toggle="tab" href="#appstaff" aria-selected="false" role="tab"
                                 tabindex="-1">Approved Staff</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false"
-                                role="tab">Aircraft</a>
+                            data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false"
+                            role="tab">Aircraft</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false"
-                                tabindex="-1" role="tab">Delay Codes</a>
+                            data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false"
+                            tabindex="-1" role="tab">Delay Codes</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" id="flnum" href="#tabflightno" aria-selected="false"
-                                tabindex="-1" role="tab">Flight Numbers</a>
+                            data-bs-toggle="tab" id="flnum" href="#tabflightno" aria-selected="false"
+                            tabindex="-1" role="tab">Flight Numbers</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1"
-                                role="tab">Schedule</a>
+                            data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1"
+                            role="tab">Schedule</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab"
@@ -237,9 +239,12 @@
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" href="#tabContact" aria-selected="false" tabindex="-1"
-                                role="tab">Contact</a>
+                            data-bs-toggle="tab" href="#tabContact" aria-selected="false" tabindex="-1"
+                            role="tab">Contact</a>
                         </li>
+                    </div>
+                        <button type="submit" create="" id="btnGeneral" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-0">Save Changes <i class="fa-save fa-solid"></i></button>
+
                     </ul>
 
                 </div>
