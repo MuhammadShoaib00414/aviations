@@ -2,8 +2,8 @@
     enctype="multipart/form-data">
     @csrf
     <div class="container-fluid">
-        <div class="row mt-3 justify-content-between">
-            <div class="col-lg-5 col-sm-6">
+        <div class="row mt-3 justify-content-between px-10">
+            <div class="col-lg-6 col-sm-6 pe-0">
 
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Airline</label>
@@ -50,7 +50,7 @@
                         class="input rounded">
                 </div>
             </div>
-            <div class="col-lg-5 col-sm-6">
+            <div class="col-lg-6 col-sm-6 ps-10">
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Headquarters</label>
                     <input type="text" name="headquarters" value="{{ $airline->headquarters }}" autocomplete="off"
