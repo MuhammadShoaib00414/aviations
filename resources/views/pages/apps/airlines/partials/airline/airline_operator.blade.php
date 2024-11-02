@@ -106,7 +106,7 @@
                 processing: true,
                 enableExport: true,
                 paging: false,
-                searching: false,
+                searching: true,
                 lengthChange: false,
                 fixedHeader: true,
                 scrollX: true,
@@ -185,6 +185,8 @@
             //             return $(td).find('img').attr('alt') || ''; // Extract alt text
             //         });
             // };
+
+
             $('#airlineOperatorSearch').on('keyup', function() {
                 Operatortables.search($('#airlineOperatorSearch').val()).draw();
             });

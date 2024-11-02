@@ -1,5 +1,5 @@
 <div class="add-search row align-items-center mt-md-1">
-    @if ($mode === 'edit')
+    @if ($mode == 'edit')
         <div class="add-button px-1 ms-2 col-lg-4 d-flex">
             <select type="text" class="border-0 w-100 h-30px bg-opacity-10 bg-primary">
                 <option>None Selected</option>

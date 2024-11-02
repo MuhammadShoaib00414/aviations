@@ -316,6 +316,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                         type: "GET",
                     },
                     columns: [
+
                         { data: 'sel',class:'w-1', searchable: false, sortable: false },
                         {
                             data: 'DT_RowIndex',
@@ -360,10 +361,17 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                             data: 'distance',
                             class: 'text-nowrap'
                         },
+                            @if($mode == 'edit')
                         {
                             data: 'actions',
                             class: 'text-nowrap'
-                        },
+                        }
+                            @elseif($mode == 'view')
+                        {
+                            data: 'actions',
+                            visible: false
+                        }
+                        @endif
 
                     ],
                 });

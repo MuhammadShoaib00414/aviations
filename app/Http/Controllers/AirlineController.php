@@ -408,7 +408,7 @@ class AirlineController extends Controller
     }
 
 
-    public function list(Request $request, $id, $mode)
+    public function list(Request $request, $id)
     {
         $users = User::select('id', 'name')->get();
         $generalInfo = ContactGeneral::where('airline_id', $id)->get();
@@ -464,7 +464,7 @@ class AirlineController extends Controller
         return view(
             'pages.apps.airlines.partials.list',
             [
-                'mode' => $mode,
+                'mode' => $request->mode,
                 'users' => $users,
                 'locations' => $locations,
                 'folders' => $folders,

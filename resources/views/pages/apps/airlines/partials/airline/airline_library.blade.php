@@ -459,10 +459,12 @@
                                 aria-controls="collapse{{ $folder->id }}">
                                 <i class="bi bi-folder fs-3 ps-3">{{ $folder->name }}</i>
                             </button>
+                            @if ($mode === 'edit')
                             <div class="quickAction mt-4 float-end">
                                 <i class="fas fa-edit icon mx-2" onclick="editFolder({{ $folder->id }})"></i>
                                 <i class="fas fa-trash icon" onclick="deleteFolder({{ $folder->id }})"></i>
                             </div>
+                            @endif
                         </div>
 
                         <div id="collapse{{ $folder->id }}" class="collapse"
@@ -473,14 +475,16 @@
                                         <div class="col-11">
                                             <i class="bi bi-folder fs-4 ps-7">{{ $subfolder->name }}</i>
                                         </div>
-                                        <div class="col pe-0">
-                                            <div class="float-end">
-                                                <i class="fas fa-edit icon mx-2"
-                                                    onclick="editFolder({{ $subfolder->id }})"></i>
-                                                <i class="fas fa-trash icon"
-                                                    onclick="deleteFolder({{ $subfolder->id }})"></i>
+
+                                            <div class="col pe-0">
+                                                <div class="float-end">
+                                                    <i class="fas fa-edit icon mx-2"
+                                                        onclick="editFolder({{ $subfolder->id }})"></i>
+                                                    <i class="fas fa-trash icon"
+                                                        onclick="deleteFolder({{ $subfolder->id }})"></i>
+                                                </div>
                                             </div>
-                                        </div>
+
                                     </div>
                                 @endforeach
                             </div>
@@ -1635,6 +1639,7 @@
                             name: 'updated_by_user',
                             class: 'text-nowrap',
                         },
+                        @if($mode == 'edit')
                         {
                             data: 'document_id',
                             name: 'attachments',
@@ -1665,6 +1670,10 @@
                                 }
                             }
                         },
+                        @endif
+
+
+                        @if($mode == 'edit')
                         {
                             data: 'actions',
                             name: 'actions',
@@ -1672,6 +1681,7 @@
                             orderable: false,
                             searchable: false
                         }
+                       @endif
                     ],
                     columnDefs: [{
                         targets: [0, 1],

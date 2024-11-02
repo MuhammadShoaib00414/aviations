@@ -582,6 +582,7 @@
                         name: 'explanation_local',
                         defaultContent: '-'
                     },
+                  @if($mode == 'edit')
                     {
                         data: null,
                         name: 'Actions',
@@ -599,6 +600,17 @@
                             return actions;
                         }
                     }
+                    @elseif ($mode == 'view')
+                    {
+                        data: null,
+                        name: 'Actions',
+                        render: function() {
+                            return '';
+                        },
+                        visible: false
+                    },
+                    @endif
+
 
                 ],
                 // select: {
