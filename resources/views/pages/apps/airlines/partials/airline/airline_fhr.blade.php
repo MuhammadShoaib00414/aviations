@@ -28,43 +28,45 @@
 </style>
 <div class="add-button px-1 col-12 col-lg-12 text-center text-md-start desk">
     <div class="card my-2">
-        <div class="card-body py-3 px-5">
-            <div class="row justify-content-center">
-                <h4 class="text-muted">Filter Criteria</h4>
-                <hr class="m-0">
-                <div class="col mx-4 mt-4  ">
-                    <label class="mb-0 w-60px">Airport</label>
+        @if ($mode === 'edit')
+            <div class="card-body py-3 px-5">
+                <div class="row justify-content-center">
+                    <h4 class="text-muted">Filter Criteria</h4>
+                    <hr class="m-0">
+                    <div class="col mx-4 mt-4  ">
+                        <label class="mb-0 w-60px">Airport</label>
 
-                    <select class="input rounded h-25px" name="airport_id">
-                        @forelse($airport1 as $airport)
-                            <option value="{{ $airport->id }}">
-                                {{ $airport->icao_code }}  | {{ $airport->iata_code }}
-                        </option> @empty
-                            <option value="" disabled>No airports available</option>
-                        @endforelse
-                    </select>
-                </div>
-                <div class="col mx-4 mt-4 ">
-                    <div>
-                        <label class=" fs-7 my-0 ms-lg-9">From</label>
+                        <select class="input rounded h-25px" name="airport_id">
+                            @forelse($airport1 as $airport)
+                                <option value="{{ $airport->id }}">
+                                    {{ $airport->icao_code }}  | {{ $airport->iata_code }}
+                            </option> @empty
+                                <option value="" disabled>No airports available</option>
+                            @endforelse
+                        </select>
                     </div>
-                    <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <input class="datepicker  input  rounded h-25px ms-2  ">
+                    <div class="col mx-4 mt-4 ">
+                        <div>
+                            <label class=" fs-7 my-0 ms-lg-9">From</label>
+                        </div>
+                        <div class="d-flex">
+                            <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
+                            <input class="datepicker  input  rounded h-25px ms-2  ">
+                        </div>
                     </div>
-                </div>
-                <div class="col mx-4 mt-4   ">
-                    <label class="my-0 ms-2">To </label>
-                    <input class="datepicker input  rounded h-25px" id="input4">
-                </div>
-                <div class="col mx-4 mt-4  ">
+                    <div class="col mx-4 mt-4   ">
+                        <label class="my-0 ms-2">To </label>
+                        <input class="datepicker input  rounded h-25px" id="input4">
+                    </div>
+                    <div class="col mx-4 mt-4  ">
 
-                </div>
-                <div class="col mx-4 mt-4  ">
+                    </div>
+                    <div class="col mx-4 mt-4  ">
 
+                    </div>
                 </div>
             </div>
-        </div>
+
         <div class="card-footer p-3">
             <div class="row">
                 <div class="col-lg-6 col-sm-6 ps-lg-8">
@@ -115,6 +117,7 @@
                 </div>
             </div>
         </div>
+        @endif
     </div>
     <div class="row">
 

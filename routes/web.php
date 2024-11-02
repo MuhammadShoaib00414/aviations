@@ -1679,4 +1679,4 @@ Route::get('test_flight', function () {
 Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
 });
- 
+

@@ -24,8 +24,18 @@ class SlaController extends Controller
 
         $airlineId = $request->input('airline_id');
         $airportId = $request->input('airport_id');
-        
+
         if ($request->ajax()) {
+            $customOrder = ['CKIN', 'CKIN-T', 'Gate', 'GATE-T', 'Admn','ADMN-T', 'SPVR','SPVR-T', 'TRC','TRC-T' ,'LOFO','LOFO-T'];
+//            $query = AirlineSlaService::query();
+//            $query->with('airlineSlaServiceConfigs');
+//            $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airportId) {
+//                $subquery->where('airline_id', $airlineId);
+//                if ($airportId && $airportId != 'all_airports') {
+//                    $subquery->where('airport_id', $airportId);
+//                }
+//            });
+
             $query = AirlineSlaService::query();
             $query->with('airlineSlaServiceConfigs');
             $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airportId) {
@@ -35,7 +45,19 @@ class SlaController extends Controller
                 }
             });
 
-            $data = $query->where('status','Active')->orderby('id','DESC')->get();
+            // Create a CASE statement for ordering
+            $orderByCase = [];
+            foreach ($customOrder as $index => $abbr) {
+                $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
+            }
+            $orderByQuery = implode(' ', $orderByCase);
+
+            $data = $query->where('status', 'Active')
+                ->orderByRaw("CASE {$orderByQuery} ELSE 99 END") // Use ELSE for items not in the array
+                ->get();
+
+
+//            $data = $query->where('status','Active')->orderby('abbr', '')->get();
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->editColumn('configuration_type', function ($row) {
@@ -57,9 +79,7 @@ class SlaController extends Controller
                     }
                     return $configuration_type;
                 })
-                // ->editColumn('include_all_stations', function ($row) {
-                //     return $row->include_all_stations == 1 ? '✔' : ($row->include_all_stations === null ? '✘' : '✘');
-                // })
+
                 ->addColumn('type', function ($row) {
                     return $row->type;
                 })
@@ -74,12 +94,6 @@ class SlaController extends Controller
                     $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
                     $tur_duration =  ($turn_report_time + $turn_release_time);
                     return formatMinutes($tur_duration);
-                    // if ($turn_report_time && $turn_release_time) {
-                    //     $tur_duration =  ($turn_report_time - $turn_release_time);
-                    //     return formatMinutes($tur_duration);
-                    // } else {
-                    //     return "  ";
-                    // }
                 })
 
                 ->addColumn('arr_report_time', function ($row) {
@@ -93,12 +107,7 @@ class SlaController extends Controller
                     $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
                     $arr_duration =  ($arr_report_time + $arr_release_time);
                     return formatMinutes($arr_duration);
-                    // if ($arr_report_time && $arr_release_time) {
-                    //     $arr_duration =  ($arr_report_time - $arr_release_time);
-                    //     return formatMinutes($arr_duration);
-                    // } else {
-                    //     return "  ";
-                    // }
+
                 })
                 ->addColumn('dep_report_time', function ($row) {
                     return $row->dep_report_time?formatMinutes($row->dep_report_time):$row->dep_report_time;
@@ -110,15 +119,7 @@ class SlaController extends Controller
                     $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
                     $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
 
-                    // if ($dep_report_time && $dep_release_time) {
-                    //     $dep_duration =  ($dep_report_time - $dep_release_time);
-                    //     return formatMinutes($dep_duration);
-                    // } else {
-                    //     return "  ";
-                    // }
-                    
-                    // $dep_report_time = $row->dep_report_time;
-                    // $dep_release_time = $row->dep_release_time;
+
                     $dep_duration =  ($dep_report_time + $dep_release_time);
                     return formatMinutes($dep_duration);
                 })
@@ -130,107 +131,12 @@ class SlaController extends Controller
                 ->make(true);
         }
 
-        /*if ($request->ajax()) {
-            $query = AirlineSlaService::query();
-                $query->with('airlineSlaServiceConfigs');
-                $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airportId) {
-                    $subquery->where('airline_id', $airlineId);
-                    if ($airportId && $airportId != 'all_airports') {
-                        $subquery->where('airport_id', $airportId);
-                    }
-                });
-
-            return DataTables::of($query)
-            ->addIndexColumn()
-            ->editColumn('include_all_stations', function ($row) {
-                return $row->include_all_stations == 1 ? '✔' : '✘';
-            })
-            ->addColumn('turnaround_services', function ($row) {
-                $configs = $row->airlineSlaServiceConfigs;
-                $html = "";
-                if ($row->turnaround_service == 1 && isset($configs) && count($configs) > 0) {
-                    $html = '<table class="nested-table" style="width: 100%; border-collapse: collapse;">';
-                    foreach ($configs as $config) {
-                        $html .= '<tr>';
-                        $html .= '<td>' . $config->type . '</td>';
-                        $html .= '<td>' . $row->turn_staff_required . '</td>';
-                        $html .= '<td>' . $row->turn_staff_minimum . '</td>';
-                        $html .= '<td>' . ($row->turn_report_time ? formatMinutes($row->turn_report_time) : null) . '</td>';
-                        $html .= '<td class="inner-td">' . ($row->turn_release_time ? formatMinutes($row->turn_release_time) : null) . '</td>';
-                        $html .= '<td class="inner-td">' . $this->calculateDuration($row->turn_report_time, $row->turn_release_time) . '</td>';
-                        $html .= '</tr>';
-                    }
-                    
-                    $html .= '</table>';
-                } else {
-                    $html = "";
-                }
-                return $html;
-            })
-            ->addColumn('arrival_services', function ($row) {
-                $html = "";
-                if ($row->arrival_service == 1) {
-                    $configs = $row->airlineSlaServiceConfigs;
-                    if (isset($configs) && count($configs) > 0) {
-                        $html = '<table class="nested-table" style="width: 100%; border-collapse: collapse;">';
-                        foreach ($configs as $config) {
-                            $html .= '<tr>';
-                            $html .= '<td>' . $config->type . '</td>';
-                            $html .= '<td>' . $config->arr_staff_req . '</td>';
-                            $html .= '<td>' . $row->arr_staff_minimum . '</td>';
-                            $html .= '<td>' . ($row->arr_report_time ? formatMinutes($row->arr_report_time) : null) . '</td>';
-                            $html .= '<td class="inner-td">' . ($row->arr_release_time ? formatMinutes($row->arr_release_time) : null) . '</td>';
-                            $html .= '<td class="inner-td">' . $this->calculateDuration($row->arr_report_time, $row->arr_release_time) . '</td>';
-                            $html .= '</tr>';
-                        }
-                        
-                        $html .= '</table>';
-                    } else {
-                        $html = "else";
-                    }
-                }
-                return $html; // Set colspan to 5
-            })
-
-            ->addColumn('departure_services', function ($row) {
-                $html = "";
-                if ($row->departure_service == 1) {
-                    $configs = $row->airlineSlaServiceConfigs;
-                    if (isset($configs) && count($configs) > 0) {
-                        $html = '<table class="nested-table" style="width: 100%; border-collapse: collapse;">';
-                        
-                        foreach ($configs as $config) {
-                            $html .= '<tr>';
-                            $html .= '<td>' . $config->type . '</td>';
-                            $html .= '<td>' . $row->dep_staff_req . '</td>';
-                            $html .= '<td>' . $row->dep_staff_minimum . '</td>';
-                            $html .= '<td>' . ($row->dep_report_time ? formatMinutes($row->dep_report_time) : null) . '</td>';
-                            $html .= '<td class="inner-td">' . ($row->dep_release_time ? formatMinutes($row->dep_release_time) : null) . '</td>';
-                            $html .= '<td class="inner-td">' . $this->calculateDuration($row->dep_report_time, $row->dep_release_time) . '</td>';
-                            $html .= '</tr>';
-                        }
-                        
-                        $html .= '</table>';
-                    } else {
-                        $html = "Else";
-                    }
-                }
-                return $html;
-            })
-            ->addColumn('actions', function ($row) {
-                return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit</button>' .
-                       '<button class="deleteBtn2" data-id="' . $row->id . '">Delete</button>';
-            })
-            ->rawColumns(['turnaround_services', 'arrival_services','departure_services', 'actions'])
-            ->make(true);
-        }*/
-
         return view('pages.apps.airlines.partials.airline.list', [
             'airlineId' => $airlineId,
         ]);
     }
 
-        
+
 
     function calculateDuration($start, $end) {
         if ($start && $end) {
@@ -243,7 +149,7 @@ class SlaController extends Controller
     public function Add(Request $request)
     {
         DB::beginTransaction();
-    
+
         try {
             $validatedData = $request->validate([
                 'airport_ids' => 'required',
@@ -267,7 +173,7 @@ class SlaController extends Controller
                         ]);
 
                         $servicedata = Service::find($serviceId);
-            
+
                         AirlineSlaService::create([
                             'airline_sla_id' => $sla->id,
                             'effective_from' => $request->effective_from ? $request->effective_from:Carbon::now()->format('Y-m-d'),
@@ -276,9 +182,9 @@ class SlaController extends Controller
                             'abbr' => $servicedata->abbr,
                             'enabled' => $servicedata->enabled??null,
                             'position'  =>  $servicedata->position??null,
-                            
+
                             'include_all_stations' => $servicedata->include_all_stations,
-                            
+
                             'turnaround_service'        => $servicedata->turnaround_service??null,
                             'turn_staff_req'            => $servicedata->turn_staff_req??null,
                             'turn_staff_min'            => $servicedata->turn_staff_min??null,
@@ -286,7 +192,7 @@ class SlaController extends Controller
                             'turn_report_type'          => $servicedata->turn_report_type??null,
                             'turn_release_time'         => $servicedata->turn_release_time??null,
                             'turn_release_type'         => $servicedata->turn_release_type??null,
-                            
+
                             'departure_service' => $servicedata->departure_service??null,
                             'dep_staff_req' => $servicedata->dep_staff_req??null,
                             'dep_staff_min' => $servicedata->dep_staff_min??null,
@@ -294,7 +200,7 @@ class SlaController extends Controller
                             'dep_report_type' => $servicedata->dep_report_type??null,
                             'dep_release_time' => $servicedata->dep_release_time??null,
                             'dep_release_type' => $servicedata->dep_release_type??null,
-                            
+
                             'arrival_service' => $servicedata->arrival_service??null,
                             'arr_staff_req' => $servicedata->arr_staff_req??null,
                             'arr_staff_min' => $servicedata->arr_staff_min??null,
@@ -302,22 +208,22 @@ class SlaController extends Controller
                             'arr_report_type' => $servicedata->arr_report_type??null,
                             'arr_release_time' => $servicedata->arr_release_time??null,
                             'arr_release_type' => $servicedata->arr_release_type??null,
-            
+
                         ]);
                     }
-                    
+
                 }
             }
-    
+
             DB::commit();
-    
+
             return response()->json(['message' => 'SLA and associated services added successfully']);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json(['error' => 'Failed to add SLA and associated services. Error: ' . $e->getMessage()], 500);
         }
     }
-    
+
 
 
     public function delete(Request $request, $id)
@@ -358,7 +264,7 @@ class SlaController extends Controller
 
         return response()->json($slaService);
     }
-    
+
     public function getServices(Request $request)
     {
         $airlineId = $request->input('airline_id');
@@ -366,7 +272,7 @@ class SlaController extends Controller
 
         $slas = Sla::where('airline_id', $airlineId)
             ->where('airport_id', $airportId)
-            ->with('services') 
+            ->with('services')
             ->get();
 
         if ($slas->isEmpty()) {
@@ -376,7 +282,7 @@ class SlaController extends Controller
 
         $assignedServicesDetails = $slas->pluck('services')->flatten();
 
-        
+
         $unassignedServices = Service::whereNotIn('id', $assignedServicesDetails->pluck('id'))
             ->select('id', 'name','abbr')
             ->get();
@@ -485,7 +391,7 @@ class SlaController extends Controller
                     if (isset($request->aircraft_type_id) && count($request->aircraft_type_id) > 0) {
                         $ass->update(['status'=>'Inactive']);
 
-                        for ($i=0; $i < count($request->aircraft_type_id); $i++) { 
+                        for ($i=0; $i < count($request->aircraft_type_id); $i++) {
                             $ass_new_data = [
                                 'airline_sla_id'    =>  $sla->id,
                                 'effective_from'    =>  $ass->effective_from,
@@ -619,7 +525,7 @@ class SlaController extends Controller
                 } elseif ($type == "Booked Load") {
                     if (isset($request->passengers) && count($request->passengers) > 0) {
                         $ass->update(['status'=>'Inactive']);
-                        for ($i=0; $i < count($request->passengers); $i++) { 
+                        for ($i=0; $i < count($request->passengers); $i++) {
                             $ass_new_data = [
                                 'airline_sla_id'    =>  $sla->id,
                                 'effective_from'    =>  $ass->effective_from,
@@ -682,8 +588,8 @@ class SlaController extends Controller
                 $reply = 1;
                 $msg = "Config added successfully.";
             }
-            
-            
+
+
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -736,7 +642,7 @@ class SlaController extends Controller
                     if (isset($request->aircraft_type_id) && count($request->aircraft_type_id) > 0) {
                         $ass->update(['status'=>'Inactive']);
 
-                        for ($i=0; $i < count($request->aircraft_type_id); $i++) { 
+                        for ($i=0; $i < count($request->aircraft_type_id); $i++) {
                             $ass_new_data = [
                                 'airline_sla_id'    =>  $sla->id,
                                 'effective_from'    =>  $ass->effective_from,
@@ -870,7 +776,7 @@ class SlaController extends Controller
                 } elseif ($type == "Booked Load") {
                     if (isset($request->passengers) && count($request->passengers) > 0) {
                         $ass->update(['status'=>'Inactive']);
-                        for ($i=0; $i < count($request->passengers); $i++) { 
+                        for ($i=0; $i < count($request->passengers); $i++) {
                             $ass_new_data = [
                                 'airline_sla_id'    =>  $sla->id,
                                 'effective_from'    =>  $ass->effective_from,
@@ -935,8 +841,8 @@ class SlaController extends Controller
                 $reply = 1;
                 $msg = "Config update successfully.";
             }
-            
-            
+
+
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');

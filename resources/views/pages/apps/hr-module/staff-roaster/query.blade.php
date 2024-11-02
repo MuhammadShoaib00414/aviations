@@ -525,6 +525,7 @@
                 },
                 success: function (response) {
                     $('#EditQuery').modal('hide');
+                    toastr.success(response.message);
                     $("#searchBtn").click();
                 },
                 error: function () {
@@ -547,8 +548,8 @@
                     },
                     success: function (response) {
                         // Reload DataTable and show a success message
-                        $('#queryTable').DataTable().ajax.reload();
-                        alert(response.message);
+                        toastr.success(response.message);
+                        $("#searchBtn").click();
                     },
                     error: function () {
                         alert('Failed to delete data. Please try again.');
