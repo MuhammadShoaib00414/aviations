@@ -29,23 +29,25 @@ class RolesPermissionsController extends Controller
         $permissionsByModule = [];
 
         foreach ($modules as $module) {
-            $records    =   [
-                "name"          =>  $module->name,
-                "permission_id" =>  $module->permission ? $module->permission->id : "",
-                "row_span"      =>  1,
+            $records = [
+                "name"          => $module->name,
+                "permission_id" => $module->permission ? $module->permission->id : "",
+                "row_span"      => 0,  // Initialize as 1 for the main module row
             ];
 
+            $childrenLinks = [];
             foreach ($module->childModules as $child) {
-
                 $subLinks = [];
-                $row_span = 0;
+                $childRowSpan = 0;
+
                 if (count($child->childModules) > 0) {
                     foreach ($child->childModules as $child1) {
-                        $permissions    =   [];
+                        $permissions = [];
+
                         if (isset($child1->permissions) && count($child1->permissions) > 0) {
                             $actions = ['Create', 'View', 'Delete', 'Edit'];
                             foreach ($child1->permissions as $permission) {
-                                if (preg_match('/\b(Create|View|Delete|Edit)$/', $permission->name, $matches)) {
+                                if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
                                     $permissions[] = [
                                         'permission_id' => $permission->id,
                                         'name' => $matches[1],
@@ -53,20 +55,21 @@ class RolesPermissionsController extends Controller
                                 }
                             }
                         }
-                        $row_span += 1;
-                        $records['row_span'] += 1;
-                        $subLinks[]  =   [
-                            "name"          =>  $child1->name,
-                            "permission_id" =>  $child1->permission ? $child1->permission->id : "",
-                            "children"      =>  $permissions,
+
+                        // Add to subLinks and increment row span for each child1 with permissions
+                        $subLinks[] = [
+                            "name"          => $child1->name,
+                            "permission_id" => $child1->permission ? $child1->permission->id : "",
+                            "children"      => $permissions,
                         ];
+                        $childRowSpan += 1;
                     }
                 } else {
-                    $permissions    =   [];
+                    $permissions = [];
                     if (isset($child->permissions) && count($child->permissions) > 0) {
                         $actions = ['Create', 'View', 'Delete', 'Edit'];
                         foreach ($child->permissions as $permission) {
-                            if (preg_match('/\b(Create|View|Delete|Edit)$/', $permission->name, $matches)) {
+                            if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
                                 $permissions[] = [
                                     'permission_id' => $permission->id,
                                     'name' => $matches[1],
@@ -74,73 +77,29 @@ class RolesPermissionsController extends Controller
                             }
                         }
                     }
-                    $row_span += 1;
-                    $subLinks[]  =   [
-                        "name"          =>  "",
-                        "permission_id" =>  "",
-                        "children"      =>  $permissions,
+                    $subLinks[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $permissions,
                     ];
+                    $childRowSpan += 1;
                 }
 
-                $records['children'][] = [
-                    "name"          =>  $child->name,
-                    "permission_id" =>  $child->permission ? $child->permission->id : "",
-                    "children"      =>  $subLinks,
-                    "row_span"      =>  $row_span,
+                $childrenLinks[] = [
+                    "name"          => $child->name,
+                    "permission_id" => $child->permission ? $child->permission->id : "",
+                    "children"      => $subLinks,
+                    "row_span"      => $childRowSpan,
                 ];
 
+                // Update main row_span for each child processed
+                $records['row_span'] += $childRowSpan;
             }
 
+            $records['children'] = $childrenLinks;
             $permissionsByModule[] = $records;
         }
             // dd($permissionsByModule);
-        return view('pages.apps.roles.add-role', compact('permissionsByModule'));
-        dd($permissionsByModule);
-        function buildModuleHierarchy($module) {
-            $data = [
-                'id' => $module->id,
-                'name' => $module->name,
-                'permission_id' => $module->permission ? $module->permission->id : "",
-                'children' => [],
-                'row_span' => 0,  // Initialize row span
-            ];
-
-            foreach ($module->childModules as $child) {
-                $childData = buildModuleHierarchy($child);
-                $data['children'][] = $childData;
-                $data['row_span'] += $childData['row_span']; // Accumulate child row spans
-            }
-
-            // If no children, check for permissions and add them
-            if (empty($data['children']) && isset($module->permissions) && count($module->permissions) > 0) {
-                $actions = ['Create', 'View', 'Delete', 'Edit'];
-                foreach ($module->permissions as $permission) {
-                    if (preg_match('/\b(Create|View|Delete|Edit)$/', $permission->name, $matches)) {
-                        $data['children'][] = [
-                            'permission_id' => $permission->id,
-                            'name' => $permission->name,
-                            'display_name' => $matches[1],
-                            // 'row_span' => 1  // Each permission counts as 1 row
-                        ];
-                        // $data['row_span']++;  // Increment row span for each permission
-                    }
-                }
-            }
-
-            // If no children and no permissions, set row span to 1 (for the module itself)
-            if ($data['row_span'] === 0) {
-                $data['row_span'] = 1;
-            }
-
-            return $data;
-        }
-
-        foreach ($modules as $module) {
-            // dd(buildModuleHierarchy($module));
-            $permissionsByModule[] = buildModuleHierarchy($module);
-        }
-        // die();
-        // dd($permissionsByModule);
         return view('pages.apps.roles.add-role', compact('permissionsByModule'));
     }
 
