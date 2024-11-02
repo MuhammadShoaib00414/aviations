@@ -131,6 +131,17 @@ if (!function_exists('getRosterServices')) {
     }
 }
 
+if (!function_exists('dateTimeFormate')) {
+    function dateTimeFormate($dateTime)
+    {   if($dateTime){
+            $formatedDateTime= Carbon::create($dateTime)->format('Y-m-d H:i'); 
+        }else{
+            $formatedDateTime='';
+        }
+        return $formatedDateTime;
+    }
+}
+
 if (!function_exists('theme')) {
     function theme()
     {

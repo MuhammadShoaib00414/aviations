@@ -686,6 +686,8 @@ function updateTimeline () {
 
     var start_visible_time = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss"),
         end_visible_time = moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss"),
+        start_visible_date_time = moment(timeObj.start).format("YYYY-MM-DD") + ' 00:00:00',
+        end_visible_date_time = moment(timeObj.start).format("YYYY-MM-DD") + ' 23:59:59',
         start_visible_date = moment(timeObj.start),
         end_visible_date = moment(timeObj.end),
         todays_date = moment(now);
@@ -706,8 +708,8 @@ function updateTimeline () {
             data: {
                 airport: airportIDs,
                 airline_id: $("#airline").val(), //airlineIDs,
-                start_date: start_visible_time,
-                end_date:   end_visible_time,
+                start_date: start_visible_date_time,
+                end_date: end_visible_date_time,
                 flight_tracker : true,
                 occ     : $("a#occ_sla").hasClass("btn-warning") ? 1 : 0
             }
