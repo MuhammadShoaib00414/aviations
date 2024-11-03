@@ -185,14 +185,12 @@
             }
         });
 
-        // Custom search on keyup
         $('#approvedairlineOperatorSearch').on('keyup', function() {
             approvedstaff.search($('#approvedairlineOperatorSearch').val()).draw();
         });
 
-        // Handle AJAX request on button click
         $('#authorizeAccessButton').on('click', function() {
-            let selectedEmployees = $('#employeeSelection').val(); // Get selected employee IDs
+            let selectedEmployees = $('#employeeSelection').val(); 
 
             if (!selectedEmployees || selectedEmployees.length === 0) {
                 alert('Please select at least one employee.');
@@ -209,11 +207,10 @@
                 },
                 dataType: 'json',
                 success: function(response) {
-                    console.log('Server response:', response); // Debug line
+                    console.log('Server response:', response);
                     if (response.success) {
-                        // Fetch the Flasher message from the server
                         $.get('/get-flash-message', function(flasherHtml) {
-                            $('#flash-message-container').html(flasherHtml); // Replace the flash message container content
+                            $('#flash-message-container').html(flasherHtml); 
                         });
                         // approvedstaff.ajax.reload(null, false);
                         approvedstaff.draw(false);
