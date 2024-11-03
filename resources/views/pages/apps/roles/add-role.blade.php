@@ -68,6 +68,7 @@
                     <tr>
                         <th>Module</th>
                         <th>Sub-modules</th>
+                        <th>Links</th>
                         <th>Sub-Links</th>
                         <th colspan="4">Permission</th>
                         
@@ -91,51 +92,66 @@
                                     @if ($subLinkIndex > 0) <tr> @endif
                                     
                                     {{-- Sub-Link Name --}}
-                                    <td>{{ $subLink['name'] }}</td>
+                                    <td rowspan="{{ $subLink['row_span'] }}">{{ $subLink['name'] }}</td>
 
 
+                                    @foreach ($subLink['children'] as $subLinkIndex1 => $subLink1)
+                                        @if ($subLinkIndex1 > 0) <tr> @endif
+                                        
+                                        {{-- Sub-Link Name --}}
+                                        <td >{{ $subLink1['name'] }}</td>
+
+                                        {{-- Permissions --}}
+                                        <td>
+                                            @if(isset($subLink1['children']))
+                                                @foreach($subLink1['children'] as $permission)
+                                                    @if($permission['name'] == "Create")
+                                                        <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="c-permission-{{$permission['permission_id']}}">
+                                                        <label class="form-check-label" for="c-permission-{{$permission['permission_id']}}">Create</label>
+                                                    @endif
+                                                @endforeach
+                                            @endif
+                                        </td>
+                                        
+                                        <td>
+                                            @if(isset($subLink1['children']))
+                                                @foreach($subLink1['children'] as $permission)
+                                                    @if($permission['name'] == "View")
+                                                        <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="v-permission-{{$permission['permission_id']}}">
+                                                        <label class="form-check-label" for="v-permission-{{$permission['permission_id']}}">View</label>
+                                                    @endif
+                                                @endforeach
+                                            @endif
+                                        </td>
+                                        
+                                        <td>
+                                            @if(isset($subLink1['children']))
+                                                @foreach($subLink1['children'] as $permission)
+                                                    @if($permission['name'] == "Edit")
+                                                        <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="e-permission-{{$permission['permission_id']}}">
+                                                        <label class="form-check-label" for="e-permission-{{$permission['permission_id']}}">Edit</label>
+                                                    @endif
+                                                @endforeach
+                                            @endif
+                                        </td>
+
+                                        <td>
+                                            @if(isset($subLink1['children']))
+                                                @foreach($subLink1['children'] as $permission)
+                                                    @if($permission['name'] == "Delete")
+                                                        <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="d-permission-{{$permission['permission_id']}}">
+                                                        <label class="form-check-label" for="d-permission-{{$permission['permission_id']}}">Delete</label>
+                                                    @endif
+                                                @endforeach
+                                            @endif
+                                        </td>
                                     {{-- Permissions --}}
-                                    <td>
-                                        @if(isset($subLink['children']))
-                                            @foreach($subLink['children'] as $permission)
-                                                @if($permission['name'] == "Create")
-                                                    <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="c-permission-{{$permission['permission_id']}}">
-                                                    <label class="form-check-label" for="c-permission-{{$permission['permission_id']}}">Create</label>
-                                                @endif
-                                            @endforeach
-                                        @endif
-                                    </td>
-                                    <td>
-                                        @if(isset($subLink['children']))
-                                            @foreach($subLink['children'] as $permission)
-                                                @if($permission['name'] == "View")
-                                                    <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="v-permission-{{$permission['permission_id']}}">
-                                                    <label class="form-check-label" for="v-permission-{{$permission['permission_id']}}">View</label>
-                                                @endif
-                                            @endforeach
-                                        @endif
-                                    </td>
-                                    <td>
-                                        @if(isset($subLink['children']))
-                                            @foreach($subLink['children'] as $permission)
-                                                @if($permission['name'] == "Edit")
-                                                    <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="e-permission-{{$permission['permission_id']}}">
-                                                    <label class="form-check-label" for="e-permission-{{$permission['permission_id']}}">Edit</label>
-                                                @endif
-                                            @endforeach
-                                        @endif
-                                    </td>
 
-                                    <td>
-                                        @if(isset($subLink['children']))
-                                            @foreach($subLink['children'] as $permission)
-                                                @if($permission['name'] == "Delete")
-                                                    <input class="form-check-input1" name="permissions[]" type="checkbox" value="{{$permission['permission_id']}}" id="d-permission-{{$permission['permission_id']}}">
-                                                    <label class="form-check-label" for="d-permission-{{$permission['permission_id']}}">Delete</label>
-                                                @endif
-                                            @endforeach
-                                        @endif
-                                    </td>
+
+                                        @if ($subLinkIndex1 > 0) </tr> @endif
+                                    @endforeach
+
+                                    
 
                                     @if ($subLinkIndex > 0) </tr> @endif
                                 @endforeach

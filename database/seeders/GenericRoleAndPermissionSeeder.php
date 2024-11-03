@@ -340,6 +340,203 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 ]
             ],
             
+            'HR' => [
+                'Add New Staff' => [
+                    'Create',
+                ],
+                'Leave Management' => [
+                    'Entitlements' => [
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Leave Requests' => [
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ]
+                ],
+                'Payroll Hours Report' => [
+                    'View'
+                ],
+                'Staff List' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'Upload Staff' => [
+                    'Create',
+                ],
+                'Staff reports' => [
+                    'Roster & Hours Reports' => [
+                        'Hours Report' => [
+                            'View'
+                        ],
+                        'Export Roster' => [
+                            'View'
+                        ],
+                        'Staff Allocation Report' => [
+                            'View'
+                        ],
+                        'By Staff' => [
+                            'View'
+                        ],
+                        'Office Duties' => [
+                            'View'
+                        ],
+                        'By Airline' => [
+                            'View'
+                        ],
+                        'By Flight' => [
+                            'View'
+                        ],
+                        'By Flight Date' => [
+                            'View'
+                        ]
+                    ],
+                    'Expiry Report' => [
+                        'Daily Reminder' => [
+                            'View'
+                        ],
+                        '7 Days Reminder' => [
+                            'View'
+                        ],
+                        '14 Days Reminder' => [
+                            'View'
+                        ],
+                        '30 Days Reminder' => [
+                            'View'
+                        ],
+                        '60 Days Reminder' => [
+                            'View'
+                        ],
+                        '90 Days Reminder' => [
+                            'View'
+                        ]
+                    ],
+                    'Expiry Summary Report' => [
+                        'View',
+                        'Edit',
+                    ]
+                ],
+                
+                'Staff Roster' => [
+                    'Roster' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                    ],
+                    'Staff List 1' => [
+                        'View'
+                    ],
+                    'Flights' => [
+                        'View'
+                    ],
+                    'Settings' => [
+                        'View'
+                    ],
+                    'Trainigs And Office Dutie' => [
+                        'Office Dutie List' => [
+                            'View'
+                        ],
+                        'Office Dutie Create' => [
+                            'Create'
+                        ],
+                        'Query' => [
+                            'View',
+                            'Edit'
+                        ],
+                        'Condition' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ]
+                    ],
+                    'Load And Publish' => [
+                        'View'
+                    ]
+                ],
+                /*
+                'Staff Turnover' => [
+                    'View',
+                ],
+                'Upload Staff list' => [
+                    'Create',
+                ],
+                'Departments' => [
+                    'Department' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Positions' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Organization' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Leave Hierarchy' => [
+                        'View',
+                        'Edit'
+                    ],
+                    'Leave Type' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Public Holiday' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Shifts' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Device Registration' => [
+                        'Shifts' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ],
+                        'Pending Devices' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ]
+                    ],
+                ],
+                'Staff Watch' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    // 'Add New' => [
+                    //     'Create',
+                    // ],
+                ],
+                'Organisation' => [
+                    'View',
+                ],
+                'My Duties' => [
+                    'View',
+                    'Edit',
+                ],*/
+            ],
         ];
 
         function insertPermission($permissionString) {

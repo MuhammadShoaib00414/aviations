@@ -29,59 +29,95 @@ class RolesPermissionsController extends Controller
         $permissionsByModule = [];
 
         foreach ($modules as $module) {
-            $records = [
+            $moduleRow = [
                 "name"          => $module->name,
                 "permission_id" => $module->permission ? $module->permission->id : "",
-                "row_span"      => 0,  // Initialize as 1 for the main module row
+                "row_span"      => 1,
             ];
 
             $childrenLinks = [];
             foreach ($module->childModules as $child) {
-                $subLinks = [];
+                $subLinks   =   [];
                 $childRowSpan = 0;
-
-                if (count($child->childModules) > 0) {
+                $subLinks1  =   [];
+                if ($child->childModules->isNotEmpty()) {
                     foreach ($child->childModules as $child1) {
-                        $permissions = [];
+                        $subLinks1 = [];
+                        $child1RowSpan = 0;
 
-                        if (isset($child1->permissions) && count($child1->permissions) > 0) {
-                            $actions = ['Create', 'View', 'Delete', 'Edit'];
+                        if ($child1->childModules->isNotEmpty()) {
+                            foreach ($child1->childModules as $child2) {
+                                $permissions = [];
+                                foreach ($child2->permissions as $permission) {
+                                    if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                                        $permissions[] = [
+                                            'permission_id' => $permission->id,
+                                            'name'          => $matches[1],
+                                        ];
+                                    }
+                                }
+
+                                $subLinks1[] = [
+                                    "name"          => $child2->name,
+                                    "permission_id" => $child2->permission ? $child2->permission->id : "",
+                                    "children"      => $permissions,
+                                    "row_span"      => 1, // Each child2 counts as 1 row span
+                                ];
+                                $child1RowSpan += 1;
+                            }
+                        } else {
+                            $permissions = [];
                             foreach ($child1->permissions as $permission) {
                                 if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
                                     $permissions[] = [
                                         'permission_id' => $permission->id,
-                                        'name' => $matches[1],
+                                        'name'          => $matches[1],
                                     ];
                                 }
                             }
+
+                            $subLinks1[] = [
+                                "name"          => "",
+                                "permission_id" => "",
+                                "children"      => $permissions,
+                                "row_span"      => 1,
+                            ];
+                            $child1RowSpan += 1;
                         }
 
-                        // Add to subLinks and increment row span for each child1 with permissions
                         $subLinks[] = [
                             "name"          => $child1->name,
                             "permission_id" => $child1->permission ? $child1->permission->id : "",
-                            "children"      => $permissions,
+                            "children"      => $subLinks1,
+                            "row_span"      => $child1RowSpan,
                         ];
-                        $childRowSpan += 1;
+                        $childRowSpan += $child1RowSpan;
                     }
                 } else {
                     $permissions = [];
-                    if (isset($child->permissions) && count($child->permissions) > 0) {
-                        $actions = ['Create', 'View', 'Delete', 'Edit'];
-                        foreach ($child->permissions as $permission) {
-                            if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
-                                $permissions[] = [
-                                    'permission_id' => $permission->id,
-                                    'name' => $matches[1],
-                                ];
-                            }
+                    foreach ($child->permissions as $permission) {
+                        if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                            $permissions[] = [
+                                'permission_id' => $permission->id,
+                                'name'          => $matches[1],
+                            ];
                         }
                     }
-                    $subLinks[] = [
+
+                    $subLinks1[] = [
                         "name"          => "",
                         "permission_id" => "",
                         "children"      => $permissions,
+                        "row_span"      => 1,
                     ];
+
+                    $subLinks[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $subLinks1,
+                        "row_span"      => 1,
+                    ];
+
                     $childRowSpan += 1;
                 }
 
@@ -91,15 +127,14 @@ class RolesPermissionsController extends Controller
                     "children"      => $subLinks,
                     "row_span"      => $childRowSpan,
                 ];
-
-                // Update main row_span for each child processed
-                $records['row_span'] += $childRowSpan;
+                $moduleRow['row_span'] += $childRowSpan;
             }
 
-            $records['children'] = $childrenLinks;
-            $permissionsByModule[] = $records;
+            $moduleRow['children'] = $childrenLinks;
+            $permissionsByModule[] = $moduleRow;
         }
-            // dd($permissionsByModule);
+        
+        // dd($permissionsByModule);
         return view('pages.apps.roles.add-role', compact('permissionsByModule'));
     }
 
