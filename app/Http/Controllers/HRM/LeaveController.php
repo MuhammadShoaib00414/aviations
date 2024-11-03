@@ -29,9 +29,9 @@ class LeaveController extends Controller
 {
     public function index(Request $request)
     {
-        if (!\Auth::user()->can('Manage Leave')) {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // if (!\Auth::user()->can('Manage Leave')) {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
 
         $user = \Auth::user();
         $query = LocalLeave::query();
@@ -69,13 +69,13 @@ class LeaveController extends Controller
     public function LeaveApproval()
     {
 
-        if (\Auth::user()->can('Manage Leave')) {
+        // if (\Auth::user()->can('Manage Leave')) {
 
             $leaves = LocalLeave::with(['approvals', 'employees', 'leaveType'])->get();
             return view('leave.leave-approval', compact('leaves'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function LeaveHierarchy()
@@ -87,7 +87,7 @@ class LeaveController extends Controller
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
-        if (\Auth::user()->can('Manage Leave')) {
+        // if (\Auth::user()->can('Manage Leave')) {
             if (\Auth::user()->type == 'employee') {
                 $user = \Auth::user();
                 $employee = Employee::where('user_id', '=', $user->id)->first();
@@ -97,9 +97,9 @@ class LeaveController extends Controller
             }
 
             return view('leave.leave-hierarchy', compact('leaves'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function create()
