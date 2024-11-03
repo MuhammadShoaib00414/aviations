@@ -243,8 +243,10 @@
                             role="tab">Contact</a>
                         </li>
                     </div>
-                        <button type="submit" create="" id="btnGeneral" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-0">Save Changes <i class="fa-save fa-solid"></i></button>
+                    @if ($mode === 'edit')
 
+                        <button type="submit" create="" id="btnGeneral" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-0">Save Changes <i class="fa-save fa-solid"></i></button>
+                    @endif
                     </ul>
 
                 </div>
@@ -757,7 +759,7 @@
                     cropper = null;
                 }
 
-                if (!imageSaved) {
+                if (!imageSaved) { 
                     fileInput.value = '';
                     imagePreview.src = '/path/to/default-image.png'; // Reset to default image if no save.
                 }

@@ -61,6 +61,7 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\RolesPermissionsController;
+use Flasher\Laravel\Facade\Flasher;
 
 /*
 |--------------------------------------------------------------------------
@@ -91,7 +92,9 @@ Route::get('/clear-cache', function () {
 
 Route::get('2fa/verify', [TwoFactorController::class, 'index'])->name('2fa.verify');
 Route::post('2fa/verify', [TwoFactorController::class, 'verify'])->name('2fa.verify.post');
-
+Route::get('/get-flash-message', function () {
+    return Flasher::render();
+});
 
 // Route::view('/staff-report', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
 
@@ -349,12 +352,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('admin/staff-location', StaffLocationController::class);
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
-        Route::resource('/admin/airlines', AirlineController::class);
+        Route::resource('/admin/airlines', AirlineController::class); 
 
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 
         Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
+        Route::post('/authorize-access', [AirlineController::class, 'authorizeAccess'])->name('authorize.access');
+
         Route::post('/admin/airlines/general/update', [AirlineController::class, 'generalupdate'])->name('airline.generalupdate');
         Route::get('/admin/airline/info', [AirlineController::class, 'airline_info'])->name('airline-info.index');
         Route::get('/admin/airline/sla', [AirlineController::class, 'sla'])->name('airline-sla.index');

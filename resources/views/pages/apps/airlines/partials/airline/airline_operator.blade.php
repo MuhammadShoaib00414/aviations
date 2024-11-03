@@ -101,7 +101,17 @@
 
 @push('scripts')
     <script>
+ $.fn.dataTable.ext.order['data-attribute'] = function(settings, colIndex) {
+    return this.api()
+        .column(colIndex, { order: 'applied' })
+        .nodes()
+        .map(function(td, i) {
+            return $(td).attr('data-sort') || ''; 
+        });
+};
         $(window).on('load', function() {
+  
+
             Operatortables = $('#kt_table_handling_airlines').DataTable({
                 processing: true,
                 enableExport: true,
@@ -121,7 +131,7 @@
                 columns: [{
                         data: null,
                         searchable: false,
-                        orderable: false, // Prevent row number from affecting sorting
+                        orderable: false, 
                         class: 'fw-bold p-0'
                     },
                     {
@@ -166,7 +176,7 @@
                 columnDefs: [{
                     targets: 1,
                     orderable: true,
-                    type: 'alt-text',
+                    type: 'data-attribute',
                 }],
                 drawCallback: function(settings) {
                     var table = this.api();
@@ -185,6 +195,7 @@
             //             return $(td).find('img').attr('alt') || ''; // Extract alt text
             //         });
             // };
+
 
 
             $('#airlineOperatorSearch').on('keyup', function() {
