@@ -4878,11 +4878,11 @@ if (!function_exists('decimalToTime')) {
                 })
                 ->get();
             \Log::info("Starting Update Missing data at 12 AM ".$startDate.'--'.$endDate.'--'.count($flights));
+
             foreach ($flights as $key => $flight_q) {
                 try {
                     $update_data    = [];
                     $history_data   = [];
-
                     if($flight_q) {
                         $airline = $flight_q->airline;
                         if ($airline) {
@@ -4898,7 +4898,6 @@ if (!function_exists('decimalToTime')) {
                             $response = $flightaware->getFlightById($flight_icao, $params);
                             if ($response['flights']) {
                                 $flight_data = $response['flights'][0];
-                                dd($flight_data);
                                 __get_flight_number($flight_q);
 
 
@@ -4922,7 +4921,7 @@ if (!function_exists('decimalToTime')) {
 
 
                                 $flight_q->update($update_data);
-                                Log::info('Update 12 AM ' . $flight_q->id);
+                                Log::info('Update 12 AM '. $flight_q->flight_info.' '. $flight_q->id);
                                 $flight_q->update(['is_processed' => 2]);
 
                                 if ($history_data) {
@@ -4943,7 +4942,7 @@ if (!function_exists('decimalToTime')) {
                     Log::error('Error occurred in function 12AM: ' . $e->getMessage());
                 }
 
-                sleep(20);
+                sleep(50);
             }
         }
     }
