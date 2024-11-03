@@ -98,7 +98,7 @@
     @for ($year = 2018; $year <= $currentYear; $year++)
         <option value="{{ $year }}">{{ $year }}</option>
     @endfor
-</select>
+</select> 
 
 
     </div>

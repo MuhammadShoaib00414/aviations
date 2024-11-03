@@ -1,12 +1,17 @@
 <div class="add-search row align-items-center mt-md-1">
+    <div id="flash-message-container"></div>
+
+
     @if ($mode == 'edit')
-        <div class="add-button px-1 ms-2 col-lg-4 d-flex">
-            <select type="text" class="border-0 w-100 h-30px bg-opacity-10 bg-primary me-3">
-                <option>None Selected</option>
-            </select>
-            <button type="button" class="btn btn-primary btn-sm text-nowrap">Authorize
-                Access</button>
-        </div>
+    <div class="add-button px-1 ms-2 col-lg-4 d-flex">
+        <select id="employeeSelection" type="text" class="multiselect border-0 w-100 h-30px bg-opacity-10 bg-primary me-3" multiple>
+            @foreach($employees_airports as $employee_airport)
+            <option value="{{ $employee_airport->employee_id }}"> {{ $employee_airport->airport_iata . ' - ' . $employee_airport->employee_name }} </option>
+            @endforeach
+
+        </select>
+        <button type="button" id="authorizeAccessButton" class="btn btn-primary btn-sm text-nowrap">Authorize Access</button>
+    </div>
     @endif
 
     <div class="tab-content">
@@ -18,10 +23,10 @@
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search" fdprocessedid="1ijwd">
+                        <input type="text" data-kt-docs-table-filter="search" id="approvedairlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search" fdprocessedid="1ijwd">
                     </div>
                 </div>
-                <div class="col-sm-5 mt-1 "> 
+                <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
                             <i class="ki-duotone ki-exit-up fs-2">
@@ -108,48 +113,48 @@
                 <td>{{ $employee->first_name }}</td>
                 <td>{{ $employee->last_name }}</td>
                 @php
-                    if(!empty($employee->user)){
-                        if(!empty($employee->user->airport)){
-                            $iataCode = $employee->user->airport->iata_code;
-                        } else {
-                            $iataCode = 'N/A';
-                        }
-                    } else {
-                        $iataCode = 'N/A';
-                    }
-                    // $staffSla = DB::table('staff_airline_slas AS sas')
-                    //     ->join('airports AS a','sas.airport_id','=','a.id')
-                    //     ->select('sas.staff_id', 'sas.airport_id','a.iata_code')
-                    //     ->where('sas.staff_id', $employee->user->id)
-                    //     ->first();
+                if(!empty($employee->user)){
+                if(!empty($employee->user->airport)){
+                $iataCode = $employee->user->airport->iata_code;
+                } else {
+                $iataCode = 'N/A';
+                }
+                } else {
+                $iataCode = 'N/A';
+                }
+                // $staffSla = DB::table('staff_airline_slas AS sas')
+                // ->join('airports AS a','sas.airport_id','=','a.id')
+                // ->select('sas.staff_id', 'sas.airport_id','a.iata_code')
+                // ->where('sas.staff_id', $employee->user->id)
+                // ->first();
 
-                    // if (!empty($staffSla)) {
-                    //     // $airportId = $staffSla->airport_id ?? null;
-                    //     // $iataCode = $airportId ? ($airportData[(int)$airportId] ?? 'N/A') : 'N/A';
-                    //     $iataCode = $staffSla->iata_code;
+                // if (!empty($staffSla)) {
+                // // $airportId = $staffSla->airport_id ?? null;
+                // // $iataCode = $airportId ? ($airportData[(int)$airportId] ?? 'N/A') : 'N/A';
+                // $iataCode = $staffSla->iata_code;
 
-                    // } else {
-                        // $iataCode = 'N/A';
-                    // }
+                // } else {
+                // $iataCode = 'N/A';
+                // }
                 @endphp
                 <td>{{ $iataCode }}</td>
-                    @php
-                        $staffSlas = DB::table('staff_airline_slas')
-                            ->where('staff_id', $employee->user->id)
-                            ->pluck('service_id')->toArray();
-                    @endphp
-                    @foreach($staffapproservices AS $staffapproservice)
+                @php
+                $staffSlas = DB::table('staff_airline_slas')
+                ->where('staff_id', $employee->user->id)
+                ->pluck('service_id')->toArray();
+                @endphp
+                @foreach($staffapproservices AS $staffapproservice)
 
-                            @if(in_array($staffapproservice->id,$staffSlas))
-                            <td class="text-center text-success">
-                                ✔
-                            </td>
-                            @else
-                            <td class="text-center text-danger">
-                                
-                            </td>
-                            @endif
-                    @endforeach
+                @if(in_array($staffapproservice->id,$staffSlas))
+                <td class="text-center text-success">
+                    ✔
+                </td>
+                @else
+                <td class="text-center text-danger">
+
+                </td>
+                @endif
+                @endforeach
 
             </tr>
             @endforeach
@@ -157,16 +162,17 @@
     </table>
 </div>
 @push('scripts')
-<script>
+<script src="https://cdn.jsdelivr.net/npm/@flasher/flasher@latest/dist/flasher.min.js"></script>
 
-$(document).ready(function() {
-    try {
-        var table = $('#approvedstaff').DataTable({
-            "pageLength": 500, // Set the number of records per page
-            "scrollX": true,   // Enable horizontal scrolling
-            "fixedHeader": true, // Enable fixed header
+<script>
+    $(document).ready(function() {
+
+        var approvedstaff = $('#approvedstaff').DataTable({
+            "pageLength": 500,
+            "scrollX": true,
+            "fixedHeader": true,
             "fixedColumns": {
-                leftColumns: 3 // Make the first 3 columns fixed
+                leftColumns: 3
             },
             "language": {
                 "paginate": {
@@ -180,17 +186,54 @@ $(document).ready(function() {
         });
 
         // Custom search on keyup
-        $('#airlineOperatorSearch').off('keyup').on('keyup', function() {
-            table.search(this.value).draw();
+        $('#approvedairlineOperatorSearch').on('keyup', function() {
+            approvedstaff.search($('#approvedairlineOperatorSearch').val()).draw();
         });
-    } catch (error) {
-        console.error("DataTable Initialization Error: ", error);
-    }
-});
+
+        // Handle AJAX request on button click
+        $('#authorizeAccessButton').on('click', function() {
+            let selectedEmployees = $('#employeeSelection').val(); // Get selected employee IDs
+
+            if (!selectedEmployees || selectedEmployees.length === 0) {
+                alert('Please select at least one employee.');
+                return;
+            }
+
+            $.ajax({
+                url: '{{ route("admin.authorize.access") }}',
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    employee_ids: selectedEmployees,
+                    airline_id: '{{ $airlineId }}'
+                },
+                dataType: 'json',
+                success: function(response) {
+                    console.log('Server response:', response); // Debug line
+                    if (response.success) {
+                        // Fetch the Flasher message from the server
+                        $.get('/get-flash-message', function(flasherHtml) {
+                            $('#flash-message-container').html(flasherHtml); // Replace the flash message container content
+                        });
+                        // approvedstaff.ajax.reload(null, false);
+                        approvedstaff.draw(false);
+
+                    }
+
+                },
+                error: function(xhr) {
+                    console.error("An error occurred: ", xhr);
+                    alert('An error occurred while authorizing access.');
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        toastr.error(xhr.responseJSON.message);
+                    } else {
+                        toastr.error('An unexpected error occurred.');
+                    }
+                }
+            });
 
 
-
+        });
+    });
 </script>
 @endpush
-
-
