@@ -4267,7 +4267,7 @@ if (!function_exists('decimalToTime')) {
                         $pairedFlight  =   FlightNumber::where('paired_id',$flight->flightNumber->id)->first();
                     } else {
                         $pairedFlight =   FlightNumber::where('id',$flight->flightNumber->paired_id)->first();
-                        if($pairedFlight->paired_id > 0){
+                        if(!empty($pairedFlight) && $pairedFlight->paired_id > 0){
                             $pairedFlight  =   FlightNumber::where('paired_id',$flight->flightNumber->id)->first();
                         }
                     }
@@ -4316,7 +4316,6 @@ if (!function_exists('decimalToTime')) {
                     $flight->update(['is_processed' => 1]);
                 }
             } else {
-                // 23328
                 if (!empty($flight->aircraft)) {
                     echo $flight->aircraft?->icao_code;
                     echo "<br>";
