@@ -13,19 +13,36 @@
     @foreach ($flights as $flight)
         @php($total_staff_reqs = $flight->arr_staff_req??0 + $flight->dep_staff_req??0)
         @php($rosterServiceEmps=getRosterServices($roster_id??0, $flight->flight_id, 0,  $flight->service_id))
+        @php($calTimes=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
         <div class="col-sm-3">
-                <div class="row">
-                    <div class="col-sm-12 mt-2 col-12 d-flex">
-                        <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $flight->abbr }} - {{ $total_staff_reqs }}</div>
-                    </div>
-                    <div class="col-sm-12 ">
-                    @foreach ($rosterServiceEmps as $rosterServiceEmp)
-                    
-                    <span class="label bg-primary label-warning-ActStaff default-label-staff">{{ $rosterServiceEmp->roster_employees->get_employee->name }} </span>
-                    <br>    
-                    @endforeach
-                    </div>
+            <div class="row mb-1">
+                <div class="col-2">
+                    <span class="fs-9">Start</span>
                 </div>
+                <div class=" col-10">
+                    <input type="text" readonly disable value="{{ dateTimeFormate($calTimes['startTime']) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
+                </div>
+            </div>
+            <div class="row ">
+                <div class="col-2">
+                    <span class="fs-9">End</span>
+                </div>
+                <div class="col-10">
+                    <input type="text" readonly disabled  value="{{ dateTimeFormate($calTimes['endTime']) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 mt-2 col-12 d-flex">
+                    <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3" style="width: 100% !important">{{ $flight->abbr }} - {{ $total_staff_reqs }}</div>
+                </div>
+                <div class="col-sm-12 ">
+                @foreach ($rosterServiceEmps as $rosterServiceEmp)
+                
+                <span class="fs-9">{{ $rosterServiceEmp->roster_employees->get_employee->first_name }} {{ $rosterServiceEmp->roster_employees->get_employee->last_name }}</span>
+                <br>    
+                @endforeach
+                </div>
+            </div>
         </div>
     @endforeach
 </div>
@@ -49,7 +66,7 @@
         </div>
 
         <div class="col-sm-5 mt-2 ">
-            <div class="row mb-1 justify-content-end">
+            <div class="row mb-1 justify-content-end display-n">
                 <div class="col-2">
                     <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                 </div>
@@ -105,7 +122,7 @@
             </div>
         </div>
         <div class="col-sm-5 mt-2">
-            <div class="row mb-1 justify-content-end">
+            <div class="row mb-1 justify-content-end display-n">
                 <div class="col-2">
                     <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                 </div>

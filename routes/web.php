@@ -61,6 +61,7 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\RolesPermissionsController;
+use Flasher\Laravel\Facade\Flasher;
 
 /*
 |--------------------------------------------------------------------------
@@ -91,7 +92,9 @@ Route::get('/clear-cache', function () {
 
 Route::get('2fa/verify', [TwoFactorController::class, 'index'])->name('2fa.verify');
 Route::post('2fa/verify', [TwoFactorController::class, 'verify'])->name('2fa.verify.post');
-
+Route::get('/get-flash-message', function () {
+    return Flasher::render();
+});
 
 // Route::view('/staff-report', 'pages.apps.hr-module.Staff-Report.Staff-Reports');
 
@@ -349,12 +352,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('admin/staff-location', StaffLocationController::class);
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
-        Route::resource('/admin/airlines', AirlineController::class);
+        Route::resource('/admin/airlines', AirlineController::class); 
 
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 
         Route::get('/admin/airlines/list/{id}', [AirlineController::class, 'list'])->name('airline-list.index');
+        Route::post('/authorize-access', [AirlineController::class, 'authorizeAccess'])->name('authorize.access');
+
         Route::post('/admin/airlines/general/update', [AirlineController::class, 'generalupdate'])->name('airline.generalupdate');
         Route::get('/admin/airline/info', [AirlineController::class, 'airline_info'])->name('airline-info.index');
         Route::get('/admin/airline/sla', [AirlineController::class, 'sla'])->name('airline-sla.index');
@@ -1678,150 +1683,4 @@ Route::get('test_flight', function () {
 
 Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
-});
- 
-
- use App\Models\Module;
- use Spatie\Permission\Models\Role;
- use Spatie\Permission\Models\Permission;
-Route::get('permissions',function(){
-    $permission_arrays = [
-        'Admin' => [
-            'Airline' => [
-                'Airline Operator' => [
-                    'Create',
-                    'View',
-                    'Delete',
-                ],
-                'Airline Info' => [
-                    'View'
-                ],
-                'Airline Service' => [
-                    'View'
-                ],
-                'Airline Handling Airport' => [
-                    'View',
-                    'Edit'
-                ],
-                'Services' => [
-                    'Create',
-                    'View',
-                    'Edit',
-                    'Delete',
-                ],
-                'Airline Reports' => [
-                    'View'
-                ],
-                'Airline Setting' => [
-                    'Create'
-                ],
-            ],   
-        ],
-    ];
-
-    function insertPermission($permissionString)
-    {
-        $permissionArray = explode('-', $permissionString);
-
-        if (count($permissionArray) > 0) {
-            try {
-                if (count($permissionArray) == 1) {
-                    $permissionName = $permissionArray[0];
-
-                    // Check if permission already exists for guard 'web'
-                    $exist = Permission::where('name', $permissionName)->where('guard_name', 'web')->first();
-
-                    if (empty($exist)) {
-                        $module = Module::firstOrCreate([
-                            'parent_id' => 0,
-                            'name' => $permissionName,
-                            'subname' => $permissionName,
-                        ]);
-
-                        Permission::create([
-                            'name' => $permissionName,
-                            'name_permission' => Str::slug($permissionName),
-                            'guard_name' => 'web',
-                            'module_id' => $module->id,
-                        ]);
-                    }
-                } else {
-                    $abilities = ['create', 'view', 'edit', 'delete'];
-                    $last = $permissionArray[count($permissionArray) - 1];
-                    $secondLast = $permissionArray[count($permissionArray) - 2];
-
-                    if (in_array(strtolower($last), $abilities)) {
-                        $permissionName = $secondLast . ' ' . ucfirst($last);
-                        $exist = Permission::where('name', $permissionName)->where('guard_name', 'web')->first();
-
-                        if (empty($exist)) {
-                            $module = Module::firstOrCreate([
-                                'parent_id' => 0,
-                                'name' => $secondLast,
-                                'subname' => $secondLast,
-                            ]);
-
-                            Permission::create([
-                                'name' => $permissionName,
-                                'name_permission' => Str::slug($permissionName),
-                                'guard_name' => 'web',
-                                'module_id' => $module->id,
-                            ]);
-                        }
-                    } else {
-                        dd($last);
-                        $permissionName = $last;
-                        $exist = Permission::where('name', $permissionName)->where('guard_name', 'web')->first();
-
-                        if (empty($exist)) {
-                            $p_module = Module::where('name', $secondLast)->first();
-                            $module = Module::firstOrCreate([
-                                'parent_id' => $p_module->id ?? 0,
-                                'name' => $permissionName,
-                                'subname' => $permissionName,
-                            ]);
-
-                            Permission::create([
-                                'name' => $permissionName,
-                                'name_permission' => Str::slug($permissionName),
-                                'guard_name' => 'web',
-                                'module_id' => $module->id,
-                            ]);
-                        }
-                    }
-                }
-            } catch (PermissionAlreadyExists $e) {
-                // Log the exception or skip creation as it already exists
-                echo "Permission '{$permissionString}' already exists for guard 'web'. Skipping creation.\n";
-            }
-        }
-    }
-
-    function iteratePermissions($permissions, $prefix = '') {
-        foreach ($permissions as $key => $value) {
-            // Check if the value is an array
-            if (is_array($value)) {
-                // If the key is numeric, skip prefixing (for sequential arrays)
-                if (is_int($key)) {
-                    $permissionString   =   $prefix . '-' . $value;
-                    insertPermission($permissionString);
-                } else {
-                    // Print the current path for associative arrays
-                    $permissionString = $prefix ? $prefix . '-' . $key : $key;
-                    insertPermission($permissionString);
-                    // Recurse into the array
-                    iteratePermissions($value, $permissionString);
-                }
-            } else {
-                // Print non-array values directly
-                $permissionString   =   $prefix .'-'. $value;
-                insertPermission($permissionString);
-            }
-        }
-    }
-
-
-    // Call the function with your array
-    iteratePermissions($permission_arrays);
-
 });

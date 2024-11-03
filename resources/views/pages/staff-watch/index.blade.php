@@ -66,6 +66,12 @@
             .select2-container--bootstrap5 .select2-selection--multiple:not(.form-select-sm):not(.form-select-lg) .select2-search__field {
     height: 11px !important;
 }
+.h-15{
+    height: 15px !important;
+}
+.display-n{
+    display: none !important;
+}
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">

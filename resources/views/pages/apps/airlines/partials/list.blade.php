@@ -59,14 +59,14 @@
                         <div class="my-3 d-flex justify-content-center align-items-center">
                             <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                                 @if ($imagePath)
-                                <img id="secondImagePreview" class="logo-img w-125px uploadBtn"
+                                <img id="secondImagePreview" class="logo-img w-100 uploadBtn"
                                     onclick="document.getElementById('secondFileInput').click();"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom"
                                     data-bs-custom-class="custom-tooltip"
                                     data-bs-title="Click here to upload image"
                                     src="{{ $imagePath }}" alt="Uploaded Image">
                                 @else
-                                <img id="secondImagePreview" class="logo-img w-125px uploadBtn"
+                                <img id="secondImagePreview" class="logo-img w-100 uploadBtn"
                                     onclick="document.getElementById('secondFileInput').click();"
                                     data-bs-toggle="tooltip" data-bs-placement="bottom"
                                     data-bs-custom-class="custom-tooltip"
@@ -147,86 +147,90 @@
                             <div class="col">
                                 <input type="text"
                                     class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="icao"
-                                    id="icao_data" maxlength="3" value="{{ $airline_code->icao }}"> 
+                                    id="icao_data" maxlength="3" value="{{ $airline_code->icao }}">
                             </div>
                             <div class="col">
                                 <input type="text"
                                     class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="iata"
-                                    id="iata_data" maxlength="4" value="{{ $airline_code->iata }}"> 
+                                    id="iata_data" maxlength="4" value="{{ $airline_code->iata }}">
                             </div>
                             <div class="col">
                                 <input type="text"
                                     class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="iata_form" id="iata_form"
-                                    value="{{ $airline_code->iata_form }}"> 
+                                    value="{{ $airline_code->iata_form }}">
                             </div>
                             <div class="col">
                                  <input type="text"
                                     class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="callsign"
-                                    id="callsign_data" value="{{ $airline_code->callsign }}"> 
+                                    id="callsign_data" value="{{ $airline_code->callsign }}">
                             </div>
                         </div>
                     </div>
-                    <div class="col-lg-2 col-sm-6">
-                        <a href="{{ url('/airline_setting/' . $airline->id) }}"
-                            class="btn BlueBg text-white rounded setting py-1 px-3 mt-5 d-flex float-end"><svg
-                                xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                                stroke="currentColor" class="w-6 h-6 h-25px w-25px">
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
-                                <path stroke-linecap="round" stroke-linejoin="round"
-                                    d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                            </svg> Settings
-                        </a>
-                    </div>
+                    @if ($mode === 'edit')
+                        <div class="col-lg-2 col-sm-6">
+                            <a href="{{ url('/airline_setting/' . $airline->id) }}"
+                                class="btn BlueBg text-white rounded setting py-1 px-3 mt-5 d-flex float-end"><svg
+                                    xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                                    stroke="currentColor" class="w-6 h-6 h-25px w-25px">
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M10.343 3.94c.09-.542.56-.94 1.11-.94h1.093c.55 0 1.02.398 1.11.94l.149.894c.07.424.384.764.78.93.398.164.855.142 1.205-.108l.737-.527a1.125 1.125 0 011.45.12l.773.774c.39.389.44 1.002.12 1.45l-.527.737c-.25.35-.272.806-.107 1.204.165.397.505.71.93.78l.893.15c.543.09.94.56.94 1.109v1.094c0 .55-.397 1.02-.94 1.11l-.893.149c-.425.07-.765.383-.93.78-.165.398-.143.854.107 1.204l.527.738c.32.447.269 1.06-.12 1.45l-.774.773a1.125 1.125 0 01-1.449.12l-.738-.527c-.35-.25-.806-.272-1.203-.107-.397.165-.71.505-.781.929l-.149.894c-.09.542-.56.94-1.11.94h-1.094c-.55 0-1.019-.398-1.11-.94l-.148-.894c-.071-.424-.384-.764-.781-.93-.398-.164-.854-.142-1.204.108l-.738.527c-.447.32-1.06.269-1.45-.12l-.773-.774a1.125 1.125 0 01-.12-1.45l.527-.737c.25-.35.273-.806.108-1.204-.165-.397-.505-.71-.93-.78l-.894-.15c-.542-.09-.94-.56-.94-1.109v-1.094c0-.55.398-1.02.94-1.11l.894-.149c.424-.07.765-.383.93-.78.165-.398.143-.854-.107-1.204l-.527-.738a1.125 1.125 0 01.12-1.45l.773-.773a1.125 1.125 0 011.45-.12l.737.527c.35.25.807.272 1.204.107.397-.165.71-.505.78-.929l.15-.894z" />
+                                    <path stroke-linecap="round" stroke-linejoin="round"
+                                        d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                                </svg> Settings
+                            </a>
+                        </div>
+                    @endif
                 </div>
                 <div class="navigation mt-5 border-bottom-0">
 
-                    <ul class="nav nav-tabs nav-line-tabs hidden-md-u" role="tablist">
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
+                    <ul class="nav nav-tabs nav-line-tabs hidden-md-u justify-content-between" role="tablist">
+                        <div class="mx-0 d-flex">
+
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
                                 data-bs-toggle="tab" href="#tabgeneral" aria-selected="false" role="tab"
                                 tabindex="-1">General</a>
-                        </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                            </li>
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                                 data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true"
                                 role="tab">SLA</a>
-                        </li>
+                            </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                 data-bs-toggle="tab" href="#tabfhr" aria-selected="false" role="tab"
                                 tabindex="-1">FHR</a>
-                        </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval" aria-selected="false" role="tab"
+                            </li>
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval" aria-selected="false" role="tab"
                                 tabindex="-1">
                                 Licenses Approvals
                             </a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" href="#appstaff" aria-selected="false" role="tab"
+                            data-bs-toggle="tab" href="#appstaff" aria-selected="false" role="tab"
                                 tabindex="-1">Approved Staff</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false"
-                                role="tab">Aircraft</a>
+                            data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false"
+                            role="tab">Aircraft</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false"
-                                tabindex="-1" role="tab">Delay Codes</a>
+                            data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false"
+                            tabindex="-1" role="tab">Delay Codes</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" id="flnum" href="#tabflightno" aria-selected="false"
-                                tabindex="-1" role="tab">Flight Numbers</a>
+                            data-bs-toggle="tab" id="flnum" href="#tabflightno" aria-selected="false"
+                            tabindex="-1" role="tab">Flight Numbers</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1"
-                                role="tab">Schedule</a>
+                            data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1"
+                            role="tab">Schedule</a>
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab"
@@ -235,9 +239,14 @@
                         </li>
                         <li class="nav-item-inner" role="presentation">
                             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" href="#tabContact" aria-selected="false" tabindex="-1"
-                                role="tab">Contact</a>
+                            data-bs-toggle="tab" href="#tabContact" aria-selected="false" tabindex="-1"
+                            role="tab">Contact</a>
                         </li>
+                    </div>
+                    @if ($mode === 'edit')
+
+                        <button type="submit" create="" id="btnGeneral" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-0">Save Changes <i class="fa-save fa-solid"></i></button>
+                    @endif
                     </ul>
 
                 </div>
@@ -750,7 +759,7 @@
                     cropper = null;
                 }
 
-                if (!imageSaved) {
+                if (!imageSaved) { 
                     fileInput.value = '';
                     imagePreview.src = '/path/to/default-image.png'; // Reset to default image if no save.
                 }
