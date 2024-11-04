@@ -164,7 +164,7 @@ class AirlineController extends Controller
                         </a>
                     </div>
                 </td>';
-        
+
                 })
 
                 ->editColumn('icao', function ($row) {
@@ -1139,7 +1139,7 @@ class AirlineController extends Controller
         try {
             $employeeIds = $request->input('employee_ids');
             $airlineId = $request->input('airline_id');
-    
+
             // Insert records
             foreach ($employeeIds as $employeeId) {
                 DB::table('staff_airline_slas')->insert([
@@ -1149,14 +1149,14 @@ class AirlineController extends Controller
                     'updated_at' => now(),
                 ]);
             }
-    
+
             // Fetch the newly inserted data to return
             $newData = Employee::whereIn('id', $employeeIds)
                 ->with(['user.airport']) // Add relationships as needed
                 ->get();
-    
+
             Flasher::addSuccess('Employees successfully authorized.');
-    
+
             // Return the response with new data
             return response()->json(['success' => true, 'data' => $newData]);
         } catch (\Exception $e) {
@@ -1164,5 +1164,5 @@ class AirlineController extends Controller
             return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
         }
     }
-    
+
 }
