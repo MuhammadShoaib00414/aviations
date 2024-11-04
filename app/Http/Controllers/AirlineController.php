@@ -1153,7 +1153,6 @@ class AirlineController extends Controller
             $employeeIds = $request->input('employee_ids');
             $airlineId = $request->input('airline_id');
     
-            // Insert records
             foreach ($employeeIds as $employeeId) {
                 DB::table('staff_airline_slas')->insert([
                     'staff_id' => $employeeId,
@@ -1163,9 +1162,8 @@ class AirlineController extends Controller
                 ]);
             }
     
-            // Fetch the newly inserted data to return
             $newData = Employee::whereIn('id', $employeeIds)
-                ->with(['user.airport']) // Add relationships as needed
+                ->with(['user.airport']) 
                 ->get();
     
             Flasher::addSuccess('Employees successfully authorized.');
