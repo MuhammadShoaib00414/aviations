@@ -37,7 +37,8 @@
     <script>
         $(document).ready(function () {
 
-            $(document).on('click', '.removeRowemp', function() {
+            //$(document).on('click', '.removeRowemp', function() {
+            $('.removeRowemp').on('click', function () {
                 $(this).closest('.dynamic-row').remove();
                 $.ajax({
                     url: '{{ route('admin.removeEmployeeService') }}',
@@ -51,6 +52,7 @@
                         var airlines    = jQuery('#airline').val();
                         var airport     = jQuery('#airport').val();
                         customMethod(inputDate, airlines, airport);
+                        toastr.success("Success", "Employee removed from service successfully.", 'Success');
                     },
                     error: function (xhr) {
                         // Handle error
@@ -118,8 +120,8 @@
                         releaseTimeAct : releaseTimeAct,
                     });
                 }
-
                 $('#loader').show()
+                if(services !=''){
                     $.ajax({
                         url: '{{ route('admin.assignServiceEmployee') }}',
                         type: 'POST',
@@ -158,6 +160,7 @@
                             }
                         }
                     });
+                }
             });
 
 
