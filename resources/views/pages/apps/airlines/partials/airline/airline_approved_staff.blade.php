@@ -1,6 +1,10 @@
 <div class="add-search row align-items-center mt-md-1">
     <div id="flash-message-container"></div>
-
+<style>
+    .ms-options-wrap > button:focus, .ms-options-wrap > button {
+    height: 30px;
+}
+</style>
 
     @if ($mode == 'edit')
     <div class="add-button px-1 ms-2 col-lg-4 d-flex">
@@ -10,7 +14,7 @@
             @endforeach
 
         </select>
-        <button type="button" id="authorizeAccessButton" class="btn btn-primary btn-sm text-nowrap">Authorize Access</button>
+        <button type="button" id="authorizeAccessButton" class="btn btn-primary btn-sm text-nowrap ms-2">Authorize Access</button>
     </div>
     @endif
 
@@ -19,11 +23,11 @@
             <div class="row mt-2">
                 <div class="col searchCol ">
                     <div class="d-flex align-items-center position-relative">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="approvedairlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search" fdprocessedid="1ijwd">
+                        <input type="text" data-kt-docs-table-filter="search" id="approvedairlineOperatorSearch" name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search" fdprocessedid="1ijwd">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -95,7 +99,7 @@
     <table class="table  mt-4 align-middle" id="approvedstaff">
         <thead class="text-center">
             <tr class="align-middle">
-                <th class="align-middle text-center" scope="col">No.</th>
+                <th class="align-middle text-center px-3" scope="col">No.</th>
                 <th scope="col" class="text-nowrap px-3">Profile</th>
                 <th scope="col" class="text-nowrap px-3">First Name</th>
                 <th scope="col" class="text-nowrap px-3">Last Name</th>

@@ -1,12 +1,12 @@
 <div class="row mt-2">
     <div class="col searchCol ">
         <div class="d-flex align-items-center position-relative">
-            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+            <i  >
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
             <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search"
-                class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                 class="input rounded py-2 w-250px ps-4" placeholder="Search">
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">
@@ -106,11 +106,11 @@
         .column(colIndex, { order: 'applied' })
         .nodes()
         .map(function(td, i) {
-            return $(td).attr('data-sort') || ''; 
+            return $(td).attr('data-sort') || '';
         });
 };
         $(window).on('load', function() {
-  
+
 
             Operatortables = $('#kt_table_handling_airlines').DataTable({
                 processing: true,
@@ -119,7 +119,6 @@
                 searching: true,
                 lengthChange: false,
                 fixedHeader: true,
-                scrollX: true,
                 reportName: "Export Handling Airlines Services",
                 ajax: {
                     url: "{{ route('admin.airlines.index') }}",
@@ -131,7 +130,7 @@
                 columns: [{
                         data: null,
                         searchable: false,
-                        orderable: false, 
+                        orderable: false,
                         class: 'fw-bold p-0'
                     },
                     {
