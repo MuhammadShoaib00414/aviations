@@ -16,7 +16,7 @@
     @endif
     <hr>
     <form>
-        <input type="hidden" class="roster_id" value="{{$roster->id}}">
+        <input type="hidden" class="roster_id" value="{{$roster->id??0}}">
         <input type="hidden" class="employee_id" value="{{$employee_id}}">
         <select class="form-select fs-8 h-25px input rounded flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">
             <option value="" selected disabled>Select Flight</option>
