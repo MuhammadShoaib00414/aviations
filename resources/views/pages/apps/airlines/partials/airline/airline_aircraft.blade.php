@@ -539,21 +539,29 @@
         var aircraftRegTable=$('#kt_table_handling_aircraft_registration').DataTable({
             processing: true,
             serverSide: true,
+            paging: true,
             pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            fixedHeader: true,
+            scrollX: true,
+            fixedColumns: {
+                leftColumns: 2
+            },
+
             ajax: "{{ route('admin.airport-aircraft_registration.index', ['id' => $id]) }}",
             columns: [
                 { data: 'DT_RowIndex', searchable: false, orderable: false, class: 'fw-bold' },
 
                 { data: 'name' },
                 {
-                    "data": "mvt_name",
+                    data: "mvt_name",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         return data ? data : "-";
                     }
                 },
                 {
-                    "data": "hex_code",
+                    data: "hex_code",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         return data ? data : "-";
@@ -562,7 +570,7 @@
                 { data: 'icao' },
                 { data: 'iata' },
                 {
-                    "data": "type_subfleet",
+                    data: "type_subfleet",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         return data ? data : "-";
@@ -572,35 +580,35 @@
                 { data: 'airline_iata' },
                 { data: 'airline_icao' },
                 {
-                    "data": "config_a",
+                    data: "config_a",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         return data ? data : "-";
                     }
                 },
                 {
-                    "data": "config_c",
+                    data: "config_c",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         return data ? data : "-";
                     }
                 },
                 {
-                    "data": "config_w",
+                    data: "config_w",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         return data ? data : "-";
                     }
                 },
                 {
-                    "data": "config_y",
+                    data: "config_y",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         return data ? data : "-";
                     }
                 },
                 {
-                    "data": "flexi_config",
+                    data: "flexi_config",
                     class: "text-nowrap px-5",
                     render: function (data, type, row) {
                         if (data === 1) {
@@ -611,42 +619,42 @@
                     }
                 },
                 {
-                    "data": "engine_name",
+                    data: "engine_name",
                     class: "text-nowrap px-5",
                     render: function (data, type, row) {
                         return data ? data : "-";
                     }
                 },
                 {
-                    "data": "delivery_date",
+                    data: "delivery_date",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         return data ? data : "-";
                     }
                 },
                 {
-                    "data": "msn",
+                    data: "msn",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         return data ? data : "-";
                     }
                 },
                 {
-                    "data": "line_number",
+                    data: "line_number",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         return data ? data : "-";
                     }
                 },
                 {
-                    "data": "first_flight",
+                    data: "first_flight",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         return data ? data : "-";
                     }
                 },
                 {
-                    "data": "airframe_status",
+                    data: "airframe_status",
                     "class": "text-nowrap px-5",
                     "render": function (data, type, row) {
                         if (data === 1) {
@@ -657,7 +665,7 @@
                     }
                 },
                 {
-                    "data": "stop_emails",
+                    data: "stop_emails",
                     "render": function (data, type, row) {
                         if (data === null || data === 0) {
                             return '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-lg text-danger w-15px h-16px" viewBox="0 0 16 16">' +

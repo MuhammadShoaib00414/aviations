@@ -656,20 +656,14 @@
                     success: function(data) {
                         var newGroupId = data.delay_code_group_id;
                         delayTable.ajax.reload();
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Added Successfully',
-                            text: 'The data has been added successfully!',
-                        });
+                        toastr.success(data.message);
                         $('#addnewdelaymodal1').modal('hide');
+
+
                     },
                     error: function(xhr, status, error) {
                         console.error(xhr.responseText);
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'An error occurred. Please try again.',
-                        });
+                        toastr.error('An error occurred. Please try again.');
                     }
                 });
             });
@@ -773,19 +767,11 @@
                         delayTable.ajax.reload();
                         $('#Editnewdelaymodal').modal('hide');
 
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Updated Successfully',
-                            text: 'The data has been updated successfully!',
-                        });
+                        toastr.success(data.message);
                     },
                     error: function(xhr, status, error) {
                         console.error(xhr.responseText);
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'An error occurred. Please try again.',
-                        });
+                        toastr.error('An error occurred. Please try again.');
                     }
                 });
             });
@@ -831,11 +817,7 @@
                             _token: "{{ csrf_token() }}"
                         },
                         success: function(data) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'updated Successfully',
-                                text: 'The data has been updated successfully!',
-                            });
+                            toastr.success(data.message);
                             delayTable.ajax.reload();
                             resetForm();
                         },
@@ -864,11 +846,7 @@
                             _token: "{{ csrf_token() }}"
                         },
                         success: function(data) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted Successfully',
-                                text: 'The data has been Deleted successfully!',
-                            });
+                            toastr.success(data.message);
                             delayTable.ajax.reload();
                             resetForm();
                         },
@@ -897,11 +875,7 @@
                             _token: "{{ csrf_token() }}"
                         },
                         success: function(data) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted Successfully',
-                                text: 'The data has been Deleted successfully!',
-                            });
+                            toastr.success(data.message);
                             delayTable.ajax.reload();
                         },
                         error: function(xhr, status, error) {
@@ -962,19 +936,11 @@
                         $('#newGroupName').val('');
                         $('#newGroupLocalName').val('');
 
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Group Added',
-                            text: 'The new group has been added and selected successfully!',
-                        });
+                        toastr.success(response.message);
                     },
                     error: function(xhr, status, error) {
                         console.error(xhr.responseText);
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'An error occurred. Please try again.',
-                        });
+                        toastr.error('An error occurred. Please try again.');
                     }
                 });
             });

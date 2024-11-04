@@ -176,7 +176,7 @@
             "scrollX": true,
             "fixedHeader": true,
             "fixedColumns": {
-                leftColumns: 3
+                leftColumns: 5
             },
             "language": {
                 "paginate": {
