@@ -36,11 +36,11 @@
     <div class="row mt-2 pe-0">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative ">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <i  >
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" id="services-search-input" class="input rounded py-2 w-250px ps-15"
+                <input type="text" id="services-search-input"  class="input rounded py-2 w-250px ps-4"
                        placeholder="Search">
             </div>
         </div>

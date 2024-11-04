@@ -18,16 +18,24 @@
         </style>
         <link href="https://demos.codexworld.com/multi-select-dropdown-list-with-checkbox-jquery/js/multiselect/jquery.multiselect.css" rel="stylesheet" />
     @endpush
-
+    <div class=" d-flex align-items-start mb-3">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Admin</a></li>
+                <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
+                <li><a href="#" class="w-175px"> Edit Library</a></li>
+            </ul>
+        </div>
+    </div>
     <div class="container-fluid">
         <div class="row">
-            <div class="col-sm-8 d-flex mt-4">
+            <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class="w-175px">Location</label>
                 @php
                     $selected_locations = $library->libraryLocations->pluck('location_id')->toArray();
                 @endphp
                 <div class="input-group">
-                    <select name="locations[]" multiple id="locations" class="multiselect w-100">
+                    <select name="locations[]" multiple id="locations" class="multiselect w-100 rounded">
                         @foreach ($locations as $location)
                         <option {{in_array($location->id, $selected_locations)?"selected":""}} value="{{ $location->id }}"><span class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span class=" mb-0 w-30px ms-2">  {{ $location->icao_code }}</span></option>
 
@@ -35,24 +43,28 @@
                     </select>
                 </div>
             </div>
-            <br>
-            <div class="col-sm-8 d-flex mt-4" id="nameDiv">
+            <div class="col-lg-4 col-sm-6 d-flex ps-0 justify-content-end">
+                <button onclick="library_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-sm-6 d-flex mt-4" id="nameDiv">
                 <label class="w-175px">Name</label>
                 <div class="input-group">
                     <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
                         value="{{ $library->name ?? '' }}" id="name">
                 </div>
-            </div><br>
+            </div>
 
-            <div class="col-sm-8 d-flex mt-4">
+            <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Abbr</label>
                 <div class="input-group">
                     <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
                         value="{{ $library->abbr ?? '' }}" id="abbr">
                 </div>
 
-            </div><br>
-            <div class="col-sm-8 d-flex mt-4">
+            </div>
+            <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-450px">Folder</label>
                 <div class="input-group me-6">
                     <select type="text" class="input rounded w-200px" id="folder_id" name="folder_id">
@@ -71,17 +83,17 @@
                         value="" id="new_folder">
                 </div>
             </div>
-            <br>
-            <div class="col-sm-8 d-flex mt-4">
+
+            <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Type</label>
                 <div class="input-group">
                     <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
                         value="{{ $library->type ?? '' }}" id="type">
                 </div>
 
-            </div><br>
+            </div>
 
-            <div class="col-sm-8 d-flex mt-4">
+            <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Issue Date</label>
                 <div class="input-group">
                     <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px"
@@ -89,32 +101,32 @@
                 </div>
 
             </div>
-            <br>
-            <div class="col-sm-8 d-flex mt-4">
+
+            <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Effective Date</label>
                 <div class="input-group">
                     <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px"
                         value="{{ $library->effective_date ?? '' }}" id="effective_date">
                 </div>
 
-            </div><br>
-            <div class="col-sm-8 d-flex mt-4">
+            </div>
+            <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-125px">Read & Sign</label>
                 <div class="input-group ms-6 w-25px">
                     <input required="" {{!empty($library->readAndSign)?"checked":""}} type="checkbox" id="toggleInputButton" name="text" autocomplete="off" class="input rounded w-20px h-20px" value="">
                 </div>
 
             </div>
-            <div class="col-sm-8 d-flex mt-4">
+            <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Edition No</label>
                 <div class="input-group ">
                     <input required="" type="text" name="text" autocomplete="off"
                         class="input rounded w-200px" value="{{ $library->edition_no ?? '' }}" id="edition">
                 </div>
 
-            </div><br>
+            </div>
 
-            <div class="col-sm-8 d-flex mt-4">
+            <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Details / Notes</label>
                 <div class="input-group">
                     <textarea required="" name="text" autocomplete="off" class="input rounded w-200px" id="details">{{ $library->details ?? '' }}</textarea>
@@ -125,10 +137,7 @@
             <input type="hidden" id="assigned_by"
                 value="{{ $library->readAndSign->first()->assigned_by ?? Auth::user()->id }}">
 
-            <div class="col-sm-8 d-flex mt-4 ps-0">
-                <button onclick="library_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
-                </div>
-            </div>
+
 
         </div>
     </div>

@@ -67,7 +67,7 @@
                                     </i>
                                     <input type="text" id="mySearchButtonDeparture"
                                         data-kt-docs-table-filter="search" name="datatables-search"
-                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                         class="input rounded py-2 w-250px ps-4" placeholder="Search">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 mb-2">
@@ -201,7 +201,7 @@
                                     </i>
                                     <input type="text" id="mySearchButtonArrival"
                                         data-kt-docs-table-filter="search" name="datatables-search"
-                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                         class="input rounded py-2 w-250px ps-4" placeholder="Search">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 mb-2">
@@ -335,7 +335,7 @@
                                     </i>
                                     <input type="text" id="mySearchButtonAllFlights"
                                         data-kt-docs-table-filter="search" name="datatables-search"
-                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                         class="input rounded py-2 w-250px ps-4" placeholder="Search">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 mb-2">
@@ -492,7 +492,7 @@
                                     </i>
                                     <input type="text" id="mySearchButtonMessages"
                                         data-kt-docs-table-filter="search" name="datatables-search"
-                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                         class="input rounded py-2 w-250px ps-4" placeholder="Search">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 mb-2">
