@@ -61,7 +61,6 @@
         <hr>
 
         <h2 class="mt-3">Permissions</h2>
-
         <div class="data-table table-responsive">
             <table class="table tableStandard table-striped table-sm mb-0">
                 <thead>
@@ -71,35 +70,59 @@
                         <th>Links</th>
                         <th>Sub-Links</th>
                         <th colspan="4">Permission</th>
-                        
+
                     </tr>
                 </thead>
                 <tbody>
-                    @foreach($permissionsByModule as $module)
+                     @foreach($permissionsByModule as $module)
                         {{-- Module Row --}}
                         <tr>
-                            <td rowspan="{{ $module['row_span'] }}">{{ $module['name'] }}</td>
+                            <!-- <td rowspan="{{ $module['row_span'] }}">{{ $module['name'] }}</td> -->
+
+                            <td rowspan="{{ $module['row_span'] }}">
+                                <input type="checkbox" class="module-checkbox" id="module-{{ $module['name'] }}">
+                                <label for="module-{{ $module['name'] }}">{{ $module['name'] }}</label>
+                            </td>
                             
                             {{-- Loop through Sub-modules --}}
                             @foreach ($module['children'] as $subModuleIndex => $subModule)
-                                @if ($subModuleIndex > 0) <tr> @endif {{-- Start new row for each sub-module --}}
+                                @if ($subModuleIndex > 0) <tr> @endif 
                                 
                                 {{-- Sub-module Name --}}
-                                <td rowspan="{{ $subModule['row_span'] }}">{{ $subModule['name'] }}</td>
+                                <!-- <td rowspan="{{ $subModule['row_span'] }}">{{ $subModule['name'] }}</td> -->
+                                <td rowspan="{{ $subModule['row_span'] }}">
+                                        <input type="checkbox" class="submodule-checkbox" id="submodule-{{ $subModule['name'] }}"
+                                            data-module="module-{{ $module['name'] }}">
+                                        <label for="submodule-{{ $subModule['name'] }}">{{ $subModule['name'] }}</label>
+                                    </td>
                                 
                                 {{-- Sub-links and Permissions --}}
                                 @foreach ($subModule['children'] as $subLinkIndex => $subLink)
                                     @if ($subLinkIndex > 0) <tr> @endif
                                     
                                     {{-- Sub-Link Name --}}
-                                    <td rowspan="{{ $subLink['row_span'] }}">{{ $subLink['name'] }}</td>
+                                    <!-- <td rowspan="{{ $subLink['row_span'] }}">{{ $subLink['name'] }}</td> -->
 
-
+                                    <td rowspan="{{ $subLink['row_span'] }}">
+                                    @if ($subLink['name'] != '')
+                                                <input type="checkbox" class="link-checkbox" id="link-{{ $subLink['name'] }}"
+                                                    data-submodule="submodule-{{ $subModule['name'] }}">
+                                                <label for="link-{{ $subLink['name'] }}">{{ $subLink['name'] }}</label>
+                                                @endif
+                                            </td>
                                     @foreach ($subLink['children'] as $subLinkIndex1 => $subLink1)
                                         @if ($subLinkIndex1 > 0) <tr> @endif
                                         
                                         {{-- Sub-Link Name --}}
-                                        <td >{{ $subLink1['name'] }}</td>
+                                        <!-- <td >{{ $subLink1['name'] }}</td> -->
+                                        <td>
+                                            @if ($subLink1['name'] != '')
+                                            <input type="checkbox" class="sublink-checkbox" id="sublink-{{ $subLink1['name'] }}"
+                                                            data-link="link-{{ $subLink['name'] }}">
+                                                        <label for="sublink-{{ $subLink1['name'] }}">{{ $subLink1['name'] }}</label>
+                                            @endif
+                                                       
+                                                    </td>
 
                                         {{-- Permissions --}}
                                         <td>
@@ -159,7 +182,78 @@
                                 @if ($subModuleIndex > 0) </tr> @endif
                             @endforeach
                         </tr>
-                    @endforeach
+                    @endforeach 
+
+                    <!-- @foreach($permissionsByModule as $module)
+                        {{-- Module Row --}}
+                        <tr>
+                            <td rowspan="{{ $module['row_span'] }}">
+                                <input type="checkbox" class="module-checkbox" id="module-{{ $module['name'] }}">
+                                <label for="module-{{ $module['name'] }}">{{ $module['name'] }}</label>
+                            </td>
+
+                            {{-- Loop through Sub-modules --}}
+                            @foreach ($module['children'] as $subModuleIndex => $subModule)
+                                    @if ($subModuleIndex > 0)
+                                    <tr> @endif
+
+                                    {{-- Sub-module Name --}}
+                                    <td rowspan="{{ $subModule['row_span'] }}">
+                                        <input type="checkbox" class="submodule-checkbox" id="submodule-{{ $subModule['name'] }}"
+                                            data-module="module-{{ $module['name'] }}">
+                                        <label for="submodule-{{ $subModule['name'] }}">{{ $subModule['name'] }}</label>
+                                    </td>
+
+                                    {{-- Sub-links and Permissions --}}
+                                    @foreach ($subModule['children'] as $subLinkIndex => $subLink)
+                                            @if ($subLinkIndex > 0)
+                                            <tr> @endif
+
+                                            {{-- Sub-Link Name --}}
+                                            <td rowspan="{{ $subLink['row_span'] }}">
+                                                <input type="checkbox" class="link-checkbox" id="link-{{ $subLink['name'] }}"
+                                                    data-submodule="submodule-{{ $subModule['name'] }}">
+                                                <label for="link-{{ $subLink['name'] }}">{{ $subLink['name'] }}</label>
+                                            </td>
+
+                                            @foreach ($subLink['children'] as $subLinkIndex1 => $subLink1)
+                                                    @if ($subLinkIndex1 > 0)
+                                                    <tr> @endif
+
+                                                    {{-- Sub-Link Name --}}
+                                                    <td>
+                                                        <input type="checkbox" class="sublink-checkbox" id="sublink-{{ $subLink1['name'] }}"
+                                                            data-link="link-{{ $subLink['name'] }}">
+                                                        <label for="sublink-{{ $subLink1['name'] }}">{{ $subLink1['name'] }}</label>
+                                                    </td>
+
+                                                    {{-- Permissions --}}
+                                                    <td>
+                                                        @if(isset($subLink1['children']))
+                                                            @foreach($subLink1['children'] as $permission)
+                                                                @if($permission['name'] == "Create")
+                                                                    <input class="form-check-input1 permission-checkbox" name="permissions[]" type="checkbox"
+                                                                        value="{{$permission['permission_id']}}"
+                                                                        id="c-permission-{{$permission['permission_id']}}"
+                                                                        data-sublink="sublink-{{ $subLink1['name'] }}">
+                                                                    <label class="form-check-label"
+                                                                        for="c-permission-{{$permission['permission_id']}}">Create</label>
+                                                                @endif
+                                                            @endforeach
+                                                        @endif
+                                                    </td>
+                                                    {{-- Other permissions (View, Edit, Delete) similar to Create --}}
+                                            @endforeach
+
+                                            @if ($subLinkIndex > 0)
+                                            </tr> @endif
+                                    @endforeach
+
+                                @if ($subModuleIndex > 0) </tr> @endif
+                            @endforeach
+                        </tr>
+                    @endforeach -->
+
                 </tbody>
             </table>
         </div>
@@ -186,4 +280,64 @@
             $(target).prop('checked', this.checked);
         });
     });
+    $(document).ready(function () {
+        // When module checkbox is checked/unchecked
+        $('.module-checkbox').change(function () {
+            var module = $(this).attr('id');
+            var isChecked = $(this).is(':checked');
+
+            // Check/uncheck all submodule, link, sublink, and permission checkboxes under this module
+            $('input[data-module="' + module + '"], input[data-submodule], input[data-link], input[data-sublink]').prop('checked', isChecked);
+        });
+
+        // When submodule checkbox is checked/unchecked
+        $('.submodule-checkbox').change(function () {
+            var submodule = $(this).attr('id');
+            var isChecked = $(this).is(':checked');
+
+            // Check/uncheck all link, sublink, and permission checkboxes under this submodule
+            $('input[data-submodule="' + submodule + '"], input[data-link], input[data-sublink]').prop('checked', isChecked);
+
+            // If all submodules under this module are checked/unchecked, update the module checkbox
+            updateModuleCheckbox($(this).data('module'));
+        });
+
+        // When link checkbox is checked/unchecked
+        $('.link-checkbox').change(function () {
+            var link = $(this).attr('id');
+            var isChecked = $(this).is(':checked');
+
+            // Check/uncheck all sublink and permission checkboxes under this link
+            $('input[data-link="' + link + '"], input[data-sublink]').prop('checked', isChecked);
+
+            // If all links under this submodule are checked/unchecked, update the submodule checkbox
+            updateSubmoduleCheckbox($(this).data('submodule'));
+        });
+
+        // When sublink checkbox is checked/unchecked
+        $('.sublink-checkbox').change(function () {
+            var sublink = $(this).attr('id');
+            var isChecked = $(this).is(':checked');
+
+            // If all sublinks under this link are checked/unchecked, update the link checkbox
+            updateLinkCheckbox($(this).data('link'));
+        });
+
+        // Helper functions to update parent checkboxes
+        function updateModuleCheckbox(moduleId) {
+            var allChecked = $('input[data-module="' + moduleId + '"]:not(:checked)').length === 0;
+            $('#' + moduleId).prop('checked', allChecked);
+        }
+
+        function updateSubmoduleCheckbox(submoduleId) {
+            var allChecked = $('input[data-submodule="' + submoduleId + '"]:not(:checked)').length === 0;
+            $('#' + submoduleId).prop('checked', allChecked);
+        }
+
+        function updateLinkCheckbox(linkId) {
+            var allChecked = $('input[data-link="' + linkId + '"]:not(:checked)').length === 0;
+            $('#' + linkId).prop('checked', allChecked);
+        }
+    });
+
 </script>

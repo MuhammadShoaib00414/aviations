@@ -124,6 +124,12 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Edit',
                     'Delete',
                 ],
+                'Aircraft Registration' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
                 'Airports' => [
                     'Hanling Airport' => [
                         'Create',
@@ -427,7 +433,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                     ],
-                    'Staff List 1' => [
+                    'Staff List' => [
                         'View'
                     ],
                     'Flights' => [
@@ -458,7 +464,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View'
                     ]
                 ],
-                /*
+                
                 'Staff Turnover' => [
                     'View',
                 ],
@@ -535,7 +541,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'My Duties' => [
                     'View',
                     'Edit',
-                ],*/
+                ],
             ],
         ];
 

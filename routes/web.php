@@ -160,8 +160,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/user/{id}/logs', [UserManagementController::class, 'viewUserLog'])->name('user.logs');
 
 
+
     Route::name('hr.')->group(function () {
-        Route::resource('/hr/staff', StaffController::class);
+        // Route::resource('/hr/staff', StaffController::class);
+
+        Route::group(['middleware' => 'auth'], function () {
+            Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff View');
+            Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Staff Create');
+            Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store')->middleware('can:Staff Create');
+            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit')->middleware('can:Staff Edit');
+            Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff Edit');
+            Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff Delete');
+        });
+    
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
         Route::get('/hr/getreportouser', [StaffController::class, 'getreportouser'])->name('getreportouser');
 
@@ -684,13 +695,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('flight-tracker.index');
 
-        Route::get('flight-tracker-data',[FlightTrackerController::class,'flightTrackerData'])->name('flight-tracker.flightTrackerData');
-        Route::get('ft-flight-messages',[FlightTrackerController::class,'flightMessages'])->name('flight-tracker.flightMessages');
-        Route::get('ft-airline-flight-numbers',[FlightTrackerController::class,'flightNumbersByAirline'])->name('flight-tracker.flightNumbersByAirline');
+        Route::get('flight-tracker-data', [FlightTrackerController::class, 'flightTrackerData'])->name('flight-tracker.flightTrackerData');
+        Route::get('ft-flight-messages', [FlightTrackerController::class, 'flightMessages'])->name('flight-tracker.flightMessages');
+        Route::get('ft-airline-flight-numbers', [FlightTrackerController::class, 'flightNumbersByAirline'])->name('flight-tracker.flightNumbersByAirline');
 
-        Route::get('flight-tracker-history/{id?}',[FlightTrackerController::class,'flightTrackerHistory'])->name('flight-tracker.flightTrackerHistory');
-        Route::get('fth-flights',[FlightTrackerController::class,'flightTrackerHistoryFlights'])->name('flight-tracker.flightTrackerHistoryFlights');
-        Route::get('fth-flight-messages',[FlightTrackerController::class,'flightTrackerHistoryFlightMessages'])->name('flight-tracker.flightTrackerHistoryFlightMessages');
+        Route::get('flight-tracker-history/{id?}', [FlightTrackerController::class, 'flightTrackerHistory'])->name('flight-tracker.flightTrackerHistory');
+        Route::get('fth-flights', [FlightTrackerController::class, 'flightTrackerHistoryFlights'])->name('flight-tracker.flightTrackerHistoryFlights');
+        Route::get('fth-flight-messages', [FlightTrackerController::class, 'flightTrackerHistoryFlightMessages'])->name('flight-tracker.flightTrackerHistoryFlightMessages');
 
         //Flight Tracker End
 
@@ -1679,12 +1690,12 @@ Route::get('test_flight', function () {
 Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
 });
- 
 
- use App\Models\Module;
- use Spatie\Permission\Models\Role;
- use Spatie\Permission\Models\Permission;
-Route::get('permissions',function(){
+
+use App\Models\Module;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
+Route::get('permissions', function () {
     $permission_arrays = [
         'Admin' => [
             'Airline' => [
@@ -1715,7 +1726,7 @@ Route::get('permissions',function(){
                 'Airline Setting' => [
                     'Create'
                 ],
-            ],   
+            ],
         ],
     ];
 
@@ -1797,13 +1808,14 @@ Route::get('permissions',function(){
         }
     }
 
-    function iteratePermissions($permissions, $prefix = '') {
+    function iteratePermissions($permissions, $prefix = '')
+    {
         foreach ($permissions as $key => $value) {
             // Check if the value is an array
             if (is_array($value)) {
                 // If the key is numeric, skip prefixing (for sequential arrays)
                 if (is_int($key)) {
-                    $permissionString   =   $prefix . '-' . $value;
+                    $permissionString = $prefix . '-' . $value;
                     insertPermission($permissionString);
                 } else {
                     // Print the current path for associative arrays
@@ -1814,7 +1826,7 @@ Route::get('permissions',function(){
                 }
             } else {
                 // Print non-array values directly
-                $permissionString   =   $prefix .'-'. $value;
+                $permissionString = $prefix . '-' . $value;
                 insertPermission($permissionString);
             }
         }

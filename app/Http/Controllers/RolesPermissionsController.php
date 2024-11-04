@@ -17,6 +17,8 @@ class RolesPermissionsController extends Controller
     // Display the list of roles and their permissions
     public function index()
     {
+
+        
         // ::with('role', 'permission')->
         $roles = Role::all();
         return view('pages.apps.roles.index', compact('roles'));
@@ -25,6 +27,17 @@ class RolesPermissionsController extends Controller
 
     public function create()
     {
+
+       
+// $role = Role::findByName('admin');
+// $permissions = $role->permissions;
+
+// // If you want to get just the permission names
+// $permissionNames = $role->permissions->pluck('name');
+
+// // Displaying permissions
+// dd($permissionNames);
+
         $modules = Module::with('childModules')->where('parent_id', 0)->get();
         $permissionsByModule = [];
 

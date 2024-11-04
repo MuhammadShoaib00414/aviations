@@ -55,16 +55,19 @@
     <div class="row mt-2 mb-4">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
+                @can('Staff Create')
                 <a href="{{ route('hr.staff.create') }}">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal"
                         data-target="#addStaff">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                         Add New Staff
-
                     </button>
                 </a>
+                @endCan
+                @can('Upload staff')
                 <a href="{{ url('/upload-staff') }}" class="text-dark">
                     <button type="button" class="submitButton rounded w-100px ms-2">Upload Staff</button></a>
+                    @endCan
             </div>
         </div>
         <div class="row mt-2 pe-0">
@@ -80,6 +83,7 @@
             </div>
             <div class="col-sm-5 mt-1 m-t-1 pe-0">
                 <div class="d-flex justify-content-end exportBtns pe-0">
+                    @can('Export roster')
                     <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>
@@ -87,6 +91,7 @@
                         </i>
                                  Export
                     </button>
+                    @endCan
                     <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
                         <div class="menu-item px-3">
                             <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
@@ -165,9 +170,5 @@
                 $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
             });
         });
-
-
-
-
     });
 </script>
