@@ -23,8 +23,8 @@
 
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
         <div class="w-100 d-flex ">
-            <div class="col-sm-1 w-125px ps-1 d-flex">
-                <input class="border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+            <div class="col-sm-1 w-90px ps-1 d-flex">
+                <input class="border border-1 border-black mt-6 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
                 <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
             </div>
             <div class="col-sm-4 ps-1 mt-4">
@@ -33,11 +33,11 @@
         </div>
     </div>
 
-    <div class="row mt-2">
+    <div class="row">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6"></i>
-                <input type="text" id="searchFlightNumber" name="searchFlightNumber" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                <i  ></i>
+                <input type="text" id="searchFlightNumber" name="searchFlightNumber"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">

@@ -198,9 +198,9 @@ class AirlineController extends Controller
 
                     $actions = '
                     <div class="btn-group btn-group-sm" role="group">
-                    <a tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="greenBtn rounded-start" style=" padding:1px 5px">Edit</a>
-                    <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="greenBtn rounded-start" style=" padding:1px 4px">View</a>
-                    <a href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>
+                    <a tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn rounded-start text-white" style=" padding:1px 5px">Edit</a>
+                    <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="greenBtn" style=" padding:1px 4px">View</a>
+                    <a target="_blank" href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>
                       </div>';
                     return $actions;
                 })
@@ -803,7 +803,7 @@ class AirlineController extends Controller
                 ->addColumn('services', function ($row) use ($services, $airports) {
                     $html = '';
                     foreach ($services as $service) {
-                        $html .= '<div class="service-group">';
+                        $html .= '<div class="service-group d-flex">';
                         $html .= '<strong>' . $service->abbr . '</strong>: ';
                         foreach ($airports as $airport) {
                             $assigned = $row->airlineSlas()->where('service_id', $service->id)->where('airport_id', $airport->id)->exists();
@@ -812,7 +812,7 @@ class AirlineController extends Controller
                         style="background-color: #3498db; border: 2px solid #3498db;"
                         aria-disabled="true" disabled>
                     </div>';
-                        }
+                    $html .= '<strong>' . $airport->id . '</strong>: ';}
                         $html .= '</div>';
                     }
                     return $html;

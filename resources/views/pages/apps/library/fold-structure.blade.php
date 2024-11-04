@@ -1,18 +1,18 @@
 <x-default-layout>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"></script>
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous">
+    </script>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 
     @section('title')
-    Folder Structure
+        Folder Structure
     @endsection
     <div class=" d-flex align-items-start mb-3">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
-                    <li><a href="#" class="w-175px">  Folder Structure</a></li>
+                <li><a href="#" class="w-175px"> Folder Structure</a></li>
             </ul>
         </div>
     </div>
@@ -39,7 +39,8 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Create Folder
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-dismiss="modal" aria-label="Close"> <span class="fs-3 pt-0" aria-hidden="true">×</span> </button>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-dismiss="modal"
+                        aria-label="Close"> <span class="fs-3 pt-0" aria-hidden="true">×</span> </button>
                 </div>
                 <div class="modal-body">
                     <input type="hidden" name="folder_id" id="folder_id">
@@ -49,10 +50,10 @@
                             <div class="input-group">
                                 <select required name="parent_id" id="parent_id" class="input rounded">
                                     <option value="">Select a parent directory</option>
-                                    @foreach($folders as $folder)
-                                    @if($folder->parent_id === null)
-                                    <option value="{{ $folder->id }}">{{ $folder->name }}</option>
-                                    @endif
+                                    @foreach ($folders as $folder)
+                                        @if ($folder->parent_id === null)
+                                            <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                        @endif
                                     @endforeach
                                 </select>
                             </div>
@@ -61,61 +62,65 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-175px">Folder</label>
                             <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off" class="input rounded"
-                                    value="" id="folder_name">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded" value="" id="folder_name">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-175px">Description</label>
                             <div class="input-group">
-                                <textarea required="" type="text" name="text" autocomplete="off" class="input rounded"
-                                    value="" id="description"></textarea>
+                                <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
+                                    id="description"></textarea>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer pt-1">
-                    <button class="submitButton" onclick="folder_save()">Add Folder</button>
+                    <button
+                        onclick="folder_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save
+                        <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
     </div>
     <div id="accordion">
-        @foreach($folders as $folder)
-        @if($folder->parent_id === null && $folder->airline_id === null)
-        <div class="card mt-6">
-            <div class="ps-3  align-items-center" id="heading{{ $folder->id }}">
-                <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"
-                    data-target="#collapse{{ $folder->id }}" aria-expanded="false"
-                    aria-controls="collapse{{ $folder->id }}">
-                    <i class="bi bi-folder fs-3 ps-3">{{ $folder->name }}</i>
-                </button>
-                <div class="quickAction mt-4 float-end">
-                    <i class="fas fa-edit icon mx-2" onclick="editFolder({{ $folder->id }})"></i>
-                    <i class="fas fa-trash icon" onclick="deleteFolder({{ $folder->id }})"></i>
-                </div>
-            </div>
-
-            <div id="collapse{{ $folder->id }}" class="collapse" aria-labelledby="heading{{ $folder->id }}"
-                data-parent="#accordion">
-                <div class="card-body p-3">
-                    @foreach($folder->children as $subfolder)
-                    <div class=" row">
-                        <div class="col-11">
-                            <i class="bi bi-folder fs-4 ps-7">{{ $subfolder->name }}</i>
-                        </div>
-                        <div class="col pe-0">
-                            <div class="float-end">
-                                <i class="fas fa-edit icon mx-2" onclick="editFolder({{ $subfolder->id }})"></i>
-                                <i class="fas fa-trash icon" onclick="deleteFolder({{ $subfolder->id }})"></i>
-                            </div>
+        @foreach ($folders as $folder)
+            @if ($folder->parent_id === null && $folder->airline_id === null)
+                <div class="card mt-6">
+                    <div class="ps-3  align-items-center" id="heading{{ $folder->id }}">
+                        <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"
+                            data-target="#collapse{{ $folder->id }}" aria-expanded="false"
+                            aria-controls="collapse{{ $folder->id }}">
+                            <i class="bi bi-folder fs-3 ps-3">{{ $folder->name }}</i>
+                        </button>
+                        <div class="quickAction mt-4 float-end">
+                            <i class="fas fa-edit icon mx-2" onclick="editFolder({{ $folder->id }})"></i>
+                            <i class="fas fa-trash icon" onclick="deleteFolder({{ $folder->id }})"></i>
                         </div>
                     </div>
-                    @endforeach
+
+                    <div id="collapse{{ $folder->id }}" class="collapse"
+                        aria-labelledby="heading{{ $folder->id }}" data-parent="#accordion">
+                        <div class="card-body p-3">
+                            @foreach ($folder->children as $subfolder)
+                                <div class=" row">
+                                    <div class="col-11">
+                                        <i class="bi bi-folder fs-4 ps-7">{{ $subfolder->name }}</i>
+                                    </div>
+                                    <div class="col pe-0">
+                                        <div class="float-end">
+                                            <i class="fas fa-edit icon mx-2"
+                                                onclick="editFolder({{ $subfolder->id }})"></i>
+                                            <i class="fas fa-trash icon"
+                                                onclick="deleteFolder({{ $subfolder->id }})"></i>
+                                        </div>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        @endif
+            @endif
         @endforeach
     </div>
 
@@ -124,8 +129,8 @@
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL"
-        crossorigin="anonymous"></script>
+        integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous">
+    </script>
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 
@@ -133,14 +138,13 @@
 
 
     <script>
-        function clearFolderFields()
-         {
+        function clearFolderFields() {
             document.getElementById('parent_id').value = "";
             document.getElementById('folder_name').value = "";
             document.getElementById('description').value = "";
         }
 
-        $('#Create-Folder2').on('show.bs.modal', function (event) {
+        $('#Create-Folder2').on('show.bs.modal', function(event) {
             clearFolderFields();
         });
 
@@ -156,7 +160,7 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function (response) {
+                success: function(response) {
                     console.log(response);
                     $('#Create-Folder2').modal('show');
 
@@ -166,7 +170,7 @@
                     $('#description').val(response.description);
 
                 },
-                error: function () {
+                error: function() {
 
                 },
             });
@@ -196,7 +200,7 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        success: function (response) {
+                        success: function(response) {
                             console.log(response);
                             if (response.message === 'Folder and its subfolders deleted successfully') {
                                 Swal.fire({
@@ -205,7 +209,7 @@
                                     showConfirmButton: false,
                                     timer: 1500
                                 });
-                                setTimeout(function () {
+                                setTimeout(function() {
                                     window.location.reload();
                                 }, 1500);
                             } else {
@@ -216,7 +220,7 @@
                             }
                         },
 
-                        error: function () {
+                        error: function() {
                             Swal.fire({
                                 icon: 'error',
                                 title: 'Error occurred.',
@@ -246,10 +250,11 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function (response) {
+                success: function(response) {
                     console.log(response);
 
-                    if (response.message === 'Folder name saved successfully' || response.message === 'Subfolder is generated' || response.message === 'Folder updated successfully') {
+                    if (response.message === 'Folder name saved successfully' || response.message ===
+                        'Subfolder is generated' || response.message === 'Folder updated successfully') {
                         Swal.fire({
                             icon: 'success',
                             title: response.message,
@@ -257,12 +262,12 @@
                             timer: 1500
                         });
 
-                        setTimeout(function () {
+                        setTimeout(function() {
                             window.location.reload();
                         }, 1500);
                     }
                 },
-                error: function () {
+                error: function() {
                     Swal.fire({
                         icon: 'error',
                         title: 'Error occurred.',
@@ -271,7 +276,6 @@
                 }
             });
         }
-
     </script>
 
 </x-default-layout>

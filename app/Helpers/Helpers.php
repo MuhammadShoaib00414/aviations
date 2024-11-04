@@ -132,11 +132,19 @@ if (!function_exists('getRosterServices')) {
 }
 
 if (!function_exists('dateTimeFormate')) {
-    function dateTimeFormate($dateTime)
-    {   if($dateTime){
-            $formatedDateTime= Carbon::create($dateTime)->format('Y-m-d H:i'); 
+    function dateTimeFormate($dateTime, $formate=null)
+    {   if($formate){
+            if ($dateTime) {
+                $formatedDateTime = Carbon::create($dateTime)->format($formate);
+            } else {
+                $formatedDateTime = '';
+            }
         }else{
-            $formatedDateTime='';
+            if($dateTime){
+                $formatedDateTime= Carbon::create($dateTime)->format('Y-m-d H:i'); 
+            }else{
+                $formatedDateTime='';
+            }
         }
         return $formatedDateTime;
     }

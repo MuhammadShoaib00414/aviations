@@ -289,9 +289,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -353,9 +353,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -399,9 +399,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -446,9 +446,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -488,9 +488,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -529,9 +529,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -568,8 +568,6 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
                             <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>

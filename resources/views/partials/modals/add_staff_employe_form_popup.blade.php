@@ -9,14 +9,14 @@
             @foreach ($rosterServices as $rosterService)
             <div class="col-sm-3 d-flex dynamic-row">
                 <div class="label-warning-PlnStaff text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3">{{ $rosterService->flight->flight_info }} - {{ $rosterService->sla_service->abbr }} </div>&nbsp;
-                <button class="rounded deleteBtn removeRow mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->roster_employees->id }}">X </button>
+                <button class="rounded deleteBtn removeRowemp mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->roster_employees->id }}">X </button>
             </div>
             @endforeach
         </div>
     @endif
     <hr>
     <form>
-        <input type="hidden" class="roster_id" value="{{$roster->id}}">
+        <input type="hidden" class="roster_id" value="{{$roster->id??0}}">
         <input type="hidden" class="employee_id" value="{{$employee_id}}">
         <select class="form-select fs-8 h-25px input rounded flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">
             <option value="" selected disabled>Select Flight</option>
@@ -36,40 +36,38 @@
 
     <script>
         $(document).ready(function () {
-
-            $(document).on('click', '.removeRow', function() {
+            $('.removeRowemp').on('click', function () {
+                $(this).closest('.dynamic-row').remove();
                 $.ajax({
-                        url: '{{ route('admin.removeEmployeeService') }}',
-                        type: 'POST',
-                        data: {
-                            _token : '{{ csrf_token() }}',
-                            id     : $(this).data('id')
-                        },
-                        success: function (response) {
-
-                            $(this).closest('.dynamic-row').remove();
-                            
-                                var inputDate = $(".dateFilter").val();
-                                var airlines    = jQuery('#airline').val();
-                                var airport     = jQuery('#airport').val();
-                                customMethod(inputDate, airlines, airport);
-                        },
-                        error: function (xhr) {
-                            // Handle error
-                            if (xhr.status === 422) {
-                                let errors = JSON.parse(xhr.responseText).errors;
-                                let errorMessage = '';
-                                for (let key in errors) {
-                                    errorMessage += errors[key].join('<br>');
-                                }
-                                $('#reportResult').html('<div class="alert alert-danger">' +
-                                    errorMessage + '</div>');
-                            } else {
-                                console.log(xhr.responseText);
-                                alert('An error occurred. Please try again.');
+                    url: '{{ route('admin.removeEmployeeService') }}',
+                    type: 'POST',
+                    data: {
+                        _token : '{{ csrf_token() }}',
+                        id     : $(this).data('id')
+                    },
+                    success: function (response) {
+                        var inputDate = $(".dateFilter").val();
+                        var airlines    = jQuery('#airline').val();
+                        var airport     = jQuery('#airport').val();
+                        customMethod(inputDate, airlines, airport);
+                        toastr.success("Success", "Employee removed from service successfully.", 'Success');
+                    },
+                    error: function (xhr) {
+                        // Handle error
+                        if (xhr.status === 422) {
+                            let errors = JSON.parse(xhr.responseText).errors;
+                            let errorMessage = '';
+                            for (let key in errors) {
+                                errorMessage += errors[key].join('<br>');
                             }
+                            $('#reportResult').html('<div class="alert alert-danger">' +
+                                errorMessage + '</div>');
+                        } else {
+                            console.log(xhr.responseText);
+                            alert('An error occurred. Please try again.');
                         }
-                    });
+                    }
+                });
             });
             $('#saveReportButton').on('click', function (event) {
                 event.preventDefault();
@@ -120,8 +118,8 @@
                         releaseTimeAct : releaseTimeAct,
                     });
                 }
-
                 $('#loader').show()
+                if(services !=''){
                     $.ajax({
                         url: '{{ route('admin.assignServiceEmployee') }}',
                         type: 'POST',
@@ -160,6 +158,7 @@
                             }
                         }
                     });
+                }
             });
 
 

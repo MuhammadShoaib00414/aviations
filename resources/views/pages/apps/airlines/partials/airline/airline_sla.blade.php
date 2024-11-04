@@ -20,6 +20,23 @@
         }
     </style>
 @endpush
+
+@if ($mode === 'edit')
+<div class="row justify-content-between">
+    <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
+        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addServicesToAirport">
+            <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
+            Add Services To All Airports
+        </button>
+    </div>
+    <div class="col-2">    @if ($mode === 'edit')
+        <div class="d-flex justify-content-end">
+            <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-info float-end w-100px pt-3 ps-3">SLA
+                Settings</a>
+        </div>
+    @endif</div>
+</div>
+@endif
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
     <div class="d-flex w-50">
         <span role="presentation" class="mr-3 nav-item-inner">
@@ -48,33 +65,17 @@
         @endforeach
 
     </div>
-    @if ($mode === 'edit')
-        <div class="d-flex justify-content-end w-50">
-            <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-info float-end w-100px pt-3 ps-3">SLA
-                Settings</a>
-        </div>
-    @endif
-</ul>
 
-    @if ($mode === 'edit')
-        <div class="row">
-            <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addServicesToAirport">
-                    <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Services To All Airports
-                </button>
-            </div>
-        </div>
-    @endif
+</ul>
 
 
     <div class="col searchCol ">
         <div class="d-flex align-items-center position-relative">
-            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+            <i  >
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
-            <input type="text" data-kt-docs-table-filter="search" id="airlineSlaSearch" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+            <input type="text" data-kt-docs-table-filter="search" id="airlineSlaSearch"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
         </div>
     </div>
 
