@@ -21,12 +21,12 @@
     <div class="row mt-2">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <i  >
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" id="handlingAirportSearch"
-                    name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search "
+                    name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search "
                     fdprocessedid="li852g">
             </div>
         </div>
@@ -112,7 +112,7 @@
                         <td class="text-nowrap px-5 align-middle">{{ $index + 1 }}</td>
                         <td class="text-nowrap px-5 align-middle">{{ $role->name }}</td>
                         <td class="text-center">
-                            
+
                             <div class="btn-group btn-group-sm" role="group">
                                 <a href="{{ route('admin.roles.edit', $role->id) }}" class="editBtn rounded-start">Edit</a>
                                 @if(strpos($role->name, 'admin') === false)
@@ -121,7 +121,7 @@
                                         @method('DELETE')
                                         <button type="submit" class="deleteBtn rounded-end">Delete</button>
                                     </form>
-                                @endif    
+                                @endif
                             </div>
                         </td>
                     </tr>
