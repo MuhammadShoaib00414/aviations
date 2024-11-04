@@ -793,47 +793,22 @@ Route::get('/update-sequence/{date}', function ($date) {
     return "Done";
 });
 
-Route::get('/get-flight-by-aircraft-reg/{date}', function ($date) {
-    /*$fs = App\Models\Admin\FlightSequences::where('flight_date','2024-10-01')->get();
-    foreach ($fs as $key => $f) {
-        $flight = App\Models\Admin\Flight::where('id',$f->flight_id)->first();
-        if (empty($flight)) {
-            // $f->delete();
-            dd($f);
-        }
-    }
-    die();*/
-
-    /*
-    $fn = App\Models\Admin\FlightNumber::where('id','950')->first();
-    if (!empty($fn)) {
-        $flights = App\Models\Admin\Flight::where('master_id',$fn->id)->get();
-        foreach ($flights as $key => $flight) {
-            $fs = App\Models\Admin\FlightSequences::where('flight_id',$flight->id)->first();
-            if (!empty($fs)) {
-                $fs->delete();
-            }
-            $flight->forceDelete();
-        }
-        $fn->delete();
-    }
-    die();*/
+Route::get('/get-flight-by-aircraft-reg', function () {
     $h_airports = App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
-    $flight = App\Models\Admin\Flight::where('is_processed', 0)
-        ->whereNotNull('airline_id')
-        ->whereNotNull('departure_airport_id')
-        ->whereNotNull('arrival_airport_id')
-        ->whereDate('flight_datetime', Carbon::today()) // Compare full datetime
-        ->where(function ($query) use ($h_airports) {
-            $query->whereIn('departure_airport_id', $h_airports)
-                ->orWhereIn('arrival_airport_id', $h_airports); // Ensure both are checked against handling airports
-        })
-        ->orderBy('flight_datetime', 'ASC')
-        ->first();
-
-    if ($flight && function_exists('getFlightDataByAircraftReg')) {
+    $flight     =   App\Models\Admin\Flight::where('is_processed', 0)
+            ->whereNotNull('airline_id')
+            ->whereNotNull('departure_airport_id')
+            ->whereNotNull('arrival_airport_id')
+            ->whereDate('flight_datetime', Carbon::today())
+            ->where(function ($query) use ($h_airports) {
+                $query->whereIn('departure_airport_id', $h_airports)
+                      ->orWhereIn('arrival_airport_id', $h_airports);
+            })
+            ->orderBy('flight_datetime', 'ASC')
+            ->first();
+    if($flight && function_exists('getFlightDataByAircraftReg')) {
+        getFlightDataByAircraftReg($flight->id);
     }
-    getFlightDataByAircraftReg(24385);
     return "Done";
 });
 
@@ -1658,30 +1633,10 @@ Route::get("spaces", function () {
     }
 });
 
-Route::get('test_flight', function () {
-
-    $flight = Flight::where(function ($query) {
-        $query->whereNotNull('scheduled_arrival_time')
-            ->whereNotNull('scheduled_departure_time')
-            ->whereNotNull('etd')
-            ->whereNull('eta');
-    })
-        ->first();
-
-    if (isset($flight)) {
-        $std = Carbon::parse($flight->scheduled_departure_time);
-        $sta = Carbon::parse($flight->scheduled_arrival_time);
-        $etd = Carbon::parse($flight->etd);
-        $hours_diff = $std->diffInHours($sta);
-        $minutes_diff = $hours_diff * 60;
-        $eta = $etd->copy()->addMinutes($minutes_diff);
-        $flight->eta = $eta;
-        $flight->save();
-        Log::info('ETA add for flight# ' . $flight->id);
-    }
+Route::get('atd-ata-update', function () {
+    updateFlightData12AM();
 });
 
 Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
 });
-

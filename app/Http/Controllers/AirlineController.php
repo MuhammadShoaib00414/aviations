@@ -164,7 +164,7 @@ class AirlineController extends Controller
                         </a>
                     </div>
                 </td>';
-        
+
                 })
 
                 ->editColumn('icao', function ($row) {
@@ -1165,9 +1165,9 @@ class AirlineController extends Controller
             $newData = Employee::whereIn('id', $employeeIds)
                 ->with(['user.airport']) 
                 ->get();
-    
+
             Flasher::addSuccess('Employees successfully authorized.');
-    
+
             // Return the response with new data
             return response()->json(['success' => true, 'data' => $newData]);
         } catch (\Exception $e) {
@@ -1175,5 +1175,5 @@ class AirlineController extends Controller
             return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
         }
     }
-    
+
 }

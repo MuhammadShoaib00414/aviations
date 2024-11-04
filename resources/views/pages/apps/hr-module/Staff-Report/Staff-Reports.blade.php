@@ -1544,7 +1544,6 @@
 
                 // Initialize DataTable if it hasn't been initialized already
                 $('#staffExportRosterTable').DataTable({
-
                     processing: true,
                     searching: true,
                     paging: true,
@@ -1553,7 +1552,11 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
-
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
                     ajax: {
                         url: '/export-report',
                         type: 'GET',
@@ -1562,23 +1565,14 @@
                             console.error('Error fetching staff export data:', error);
                         }
                     },
-                    columns: [{
-                            "data": "flight_number"
-                        },
-                        {
-                            "data": "std"
-                        },
-                        {
-                            "data": "sta"
-                        },
-                        @foreach ($services as $service)
-                            {
-                                "data": "{{ $service->abbr }}_staff"
-                            }, {
-                                "data": "{{ $service->abbr }}_time_in"
-                            }, {
-                                "data": "{{ $service->abbr }}_time_out"
-                            },
+                    columns: [
+                        { "data": "flight_number" },
+                        { "data": "std" },
+                        { "data": "sta" },
+                            @foreach ($services as $service)
+                        { "data": "{{ $service->abbr }}_staff" },
+                        { "data": "{{ $service->abbr }}_time_in" },
+                        { "data": "{{ $service->abbr }}_time_out" },
                         @endforeach
                     ],
                     columnDefs: [{
@@ -1586,6 +1580,7 @@
                         className: 'text-center align-middle'
                     }]
                 });
+
 
             } else {
                 $('#staffExportRosterTable').DataTable().ajax.reload();
@@ -1607,6 +1602,11 @@
                         [10, 25, 50, 100, -1],
                         [10, 25, 50, 100, "All"]
                     ],
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
 
                     ajax: {
                         url: '/staff-allocation-report',
@@ -1626,9 +1626,7 @@
                             "data": "sta"
                         },
                         @foreach ($services as $service)
-                            {
-                                "data": "{{ $service->abbr }}"
-                            },
+                         { "data": "{{ $service->abbr }}" },
                         @endforeach
                     ],
                     columnDefs: [{
