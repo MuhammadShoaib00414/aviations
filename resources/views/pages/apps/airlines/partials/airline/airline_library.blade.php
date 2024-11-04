@@ -34,10 +34,12 @@
             <h5>
                 Created On 02 Feb 24 12:45
             </h5>
-            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                <button class="editBtn rounded-start w-75px">View</button>
-                <button class="blueBtn rounded-end w-75px">Download</button>
-            </div>
+            @if ($mode === 'edit')
+                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                    <button class="editBtn rounded-start w-75px">View</button>
+                    <button class="blueBtn rounded-end w-75px">Download</button>
+                </div>
+            @endif
             <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#filter" data-bs-toggle="tab"
@@ -60,12 +62,12 @@
                         <div class="row my-2">
                             <div class="col ms-0 searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                                    <i  >
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
                                     <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                         class="input rounded py-2 w-250px ps-4" placeholder="Search">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 m-t-1">
@@ -169,12 +171,12 @@
                         <div class="row my-2">
                             <div class="col ms-0 searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                                    <i  >
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
                                     <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                         class="input rounded py-2 w-250px ps-4" placeholder="Search">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 m-t-1">
@@ -278,17 +280,19 @@
     <div class="tab-pane fade show active" role="tabpanel" aria-labelledby="flightsTab-tab" id="tabLibrary">
         <div class="add-search row align-items-center mt-md-1">
             <div class="add-button px-1 col-11 ms-2 col-lg-4 text-md-start">
-                <button id="addLibraryButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2"
-                    data-bs-toggle="modal" data-bs-target="#addnewlibrarymodal">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Library
-                </button>
+                @if ($mode === 'edit')
+                    <button id="addLibraryButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2"
+                        data-bs-toggle="modal" data-bs-target="#addnewlibrarymodal">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add Library
+                    </button>
 
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#Create-Folder2">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                    Create Folder
-                </button>
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                        data-bs-target="#Create-Folder2">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+                        Create Folder
+                    </button>
+                @endif
             </div>
         </div>
         <ul id="folder-tabs" class="nav nav-tabs nav-line-tabs border-0" role="tablist">
@@ -321,12 +325,12 @@
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search"
-                            class="input rounded py-2 w-250px ps-15" id="searchlibrary" placeholder="Search Library">
+                             class="input rounded py-2 w-250px ps-4" id="searchlibrary" placeholder="Search Library">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
@@ -455,10 +459,12 @@
                                 aria-controls="collapse{{ $folder->id }}">
                                 <i class="bi bi-folder fs-3 ps-3">{{ $folder->name }}</i>
                             </button>
+                            @if ($mode === 'edit')
                             <div class="quickAction mt-4 float-end">
                                 <i class="fas fa-edit icon mx-2" onclick="editFolder({{ $folder->id }})"></i>
                                 <i class="fas fa-trash icon" onclick="deleteFolder({{ $folder->id }})"></i>
                             </div>
+                            @endif
                         </div>
 
                         <div id="collapse{{ $folder->id }}" class="collapse"
@@ -469,14 +475,16 @@
                                         <div class="col-11">
                                             <i class="bi bi-folder fs-4 ps-7">{{ $subfolder->name }}</i>
                                         </div>
-                                        <div class="col pe-0">
-                                            <div class="float-end">
-                                                <i class="fas fa-edit icon mx-2"
-                                                    onclick="editFolder({{ $subfolder->id }})"></i>
-                                                <i class="fas fa-trash icon"
-                                                    onclick="deleteFolder({{ $subfolder->id }})"></i>
+
+                                            <div class="col pe-0">
+                                                <div class="float-end">
+                                                    <i class="fas fa-edit icon mx-2"
+                                                        onclick="editFolder({{ $subfolder->id }})"></i>
+                                                    <i class="fas fa-trash icon"
+                                                        onclick="deleteFolder({{ $subfolder->id }})"></i>
+                                                </div>
                                             </div>
-                                        </div>
+
                                     </div>
                                 @endforeach
                             </div>
@@ -1631,6 +1639,7 @@
                             name: 'updated_by_user',
                             class: 'text-nowrap',
                         },
+                        @if($mode == 'edit')
                         {
                             data: 'document_id',
                             name: 'attachments',
@@ -1661,6 +1670,10 @@
                                 }
                             }
                         },
+                        @endif
+
+
+                        @if($mode == 'edit')
                         {
                             data: 'actions',
                             name: 'actions',
@@ -1668,6 +1681,7 @@
                             orderable: false,
                             searchable: false
                         }
+                       @endif
                     ],
                     columnDefs: [{
                         targets: [0, 1],

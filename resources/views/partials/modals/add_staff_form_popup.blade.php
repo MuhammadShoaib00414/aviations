@@ -1,10 +1,10 @@
 <div class="tab-pane text-center">
     <label class="px-1">Flight:<b>{{ $flights[0]->flight_info }}</b></label>
     @if($flights[0]->arr_staff_req??0 > 0)
-        <label class="px-1" >STA:<b> {{ \Carbon\Carbon::parse($flights[0]->sta)->format('d H:i') }}</b></label>
+        <label class="px-1" >STA:<b>{{dateTimeFormate($flights[0]->sta,'d H:i')}}</b></label>
         <label class="px-1" ><b> Arrival</b></label>
     @else
-        <label class="px-1" >STD:<b>{{ \Carbon\Carbon::parse($flights[0]->std)->format('d H:i') }}</b></label>
+        <label class="px-1" >STD:<b>{{dateTimeFormate($flights[0]->std,'d H:i')}}</b></label>
         <label class="px-1" ><b>Departure </b></label>
     @endif
     <label class="px-1">Airport:<b>{{ $airport_name }}</b></label>
@@ -18,38 +18,53 @@
         <div class="row">
         @foreach ($flights as $key => $flight)
             @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
+            @php($rosterServiceEmps=getRosterServices($roster->id??0, $flight_id, 0,  $flight->service_id))
             <div class="col-sm-3 mt-2">
+                <div class="row">
+                    <div class="col-10 text-start p-0">
+                        <b class="fs-9">{{dateTimeFormate($times['startTime'],'d H:i')}} - {{ dateTimeFormate($times['endTime'],'d H:i') }}</b>
+                    </div>
+                </div>
                 <div class="row mb-2">
                     <div class="col-10 p-0">
-                        <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $flight->abbr }} -{{ $flight->dep_staff_req??0 + $flight->arr_staff_req??0 }}</div>
+                        <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $flight->abbr }}-{{ $flight->dep_staff_req??0 + $flight->arr_staff_req??0 }}</div>
                     </div>
                 </div>
                 <div class="row mb-1">
                     <div class="col-10 p-0">
                         <div class="input-group align-items-style">
+                            <?php
+                            $excludedEmployeeIds=[];
+                            $desplayEmployees='';
+                            foreach ($rosterServiceEmps as $rosterServiceEmp){
+                                $excludedEmployeeIds[]=$rosterServiceEmp->roster_employees->employee_id;
+                                $desplayEmployees=$desplayEmployees.'<span class="fs-9">'.$rosterServiceEmp->roster_employees->get_employee->first_name.' '.$rosterServiceEmp->roster_employees->get_employee->last_name .'</span><br>';
+                            }
+                            $excludedEmployeeIds = array_unique($excludedEmployeeIds);
+                                $filteredEmployees = $employees->filter(function ($employee) use ($excludedEmployeeIds) {
+                                    return !in_array($employee->id, $excludedEmployeeIds);
+                                });
+                            ?>
                             <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
-                                @foreach ($employees as $employee)
-                                    <option value="{{ $employee->id }}" >{{ $employee->name }}</option>
+                                @foreach ($filteredEmployees as $employee)
+                                    <option value="{{ $employee->id }}" >{{ $employee->first_name }} {{ $employee->last_name }}</option>
                                 @endforeach
                             </select>
                         </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-12 text-start p-0">
+                        {!! $desplayEmployees !!}
                     </div>
                 </div>
             </div>
         @endforeach
         </div>
 
+
+
         <hr>
-        <div class="row px-3">
-            <div class="col-sm-4 mt-2">
-            </div>
-            <div class="col-sm-4 mt-2 text-start">
-                <b class="staffTime h-6px">Start Time</b>
-            </div>
-            <div class="col-sm-4 mt-2 text-start">
-                <b class="staffTime h-6px ps-5">Release Time</b>
-            </div>
-        </div>
         @php($rosterServices=getRosterServices($roster->id??0,$flight_id))
         @foreach ($rosterServices as $rosterService)
             <div class="row sla-info px-3 mt-1 dynamic-row">
@@ -64,14 +79,14 @@
                             <div class="input-group align-items-style">
                                 <input type="hidden" name="employee_id[]" value="{{ $rosterService->roster_employees->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service_id }}">
                                 <label>{{ $rosterService->roster_employees->get_employee->name }}</label>&nbsp;
-                                <button class="rounded deleteBtn removeRow mb-1 h-20px fs-9">X</button>
+                                <button class="rounded deleteBtn removeRow mb-1 mt-1 h-15 fs-9">X</button>
                             </div>
                         </div>
                     </div>
                 </div>
 
                 <div class="col-sm-4 mt-2">
-                    <div class="row mb-1">
+                    <div class="row mb-1 display-n">
                         <div class="col-2 p-0">
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
@@ -127,7 +142,7 @@
                     </div>
                 </div>
                 <div class="col-sm-4 mt-2">
-                    <div class="row mb-1 justify-content-end">
+                    <div class="row mb-1 justify-content-end display-n">
                         <div class="col-2 p-0">
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
@@ -268,7 +283,7 @@
                                     </div>
                                 </div>
                             <div class="col-sm-4 mt-2">
-                                <div class="row mb-1">
+                                <div class="row mb-1 display-n">
                                     <div class="col-2 p-0">
                                         <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                                     </div>
@@ -324,7 +339,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-4 mt-2">
-                                <div class="row mb-1 justify-content-end">
+                                <div class="row mb-1 justify-content-end display-n">
                                     <div class="col-2 p-0">
                                         <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                                     </div>

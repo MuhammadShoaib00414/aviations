@@ -1,10 +1,12 @@
 <form id="updateGeneralForm" action="{{ route('admin.airline.general', ['id' => $airline->id]) }}" method="POST"
     enctype="multipart/form-data">
     @csrf
-    <div class="container-fluid">
-        <div class="row mt-3 justify-content-between">
-            <div class="col-lg-5 col-sm-6">
-
+    <div class="container-fluid pe-0">
+        @if ($mode === 'edit')
+        <button type="submit" create="" id="btnGeneral" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-0 mt-3">Save Changes <i class="fa-save fa-solid"></i></button>
+    @endif<br>
+        <div class="row mt-3 justify-content-between px-10 w-100">
+            <div class="col-lg-6 col-sm-6 pe-0">
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Airline</label>
                     <input type="text" name="group_name" autocomplete="off" class="input rounded"
@@ -50,7 +52,7 @@
                         class="input rounded">
                 </div>
             </div>
-            <div class="col-lg-5 col-sm-6">
+            <div class="col-lg-6 col-sm-6 ps-10">
                 <div class="d-flex content-center mt-4">
                     <label class="w-175px">Headquarters</label>
                     <input type="text" name="headquarters" value="{{ $airline->headquarters }}" autocomplete="off"
@@ -103,7 +105,8 @@
         <input type="hidden" name="iata" id="iata_save_data" value="">
         <input type="hidden" name="callsign" id="callsign_save_data" value="">
         <input type="hidden" name="iata_form" id="iata_form_save_data" value="">
-        <button type="submit" create="" id="btnGeneral" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-0 mt-3">Save Changes <i class="fa-save fa-solid"></i></button>
+
+
 
     </div>
 </form>
@@ -152,7 +155,7 @@
                 $('#iata_save_data').val(iata_data);
                 $('#callsign_save_data').val(callsign_data);
                 $('#iata_form_save_data').val(iata_form);
-                $('#btnGeneral').prop('disabled', true).text('Saving...');
+                // $('#btnGeneral').prop('disabled', true).text('Saving...');
                 var formData = new FormData(this);
 
                 $.ajax({
@@ -165,14 +168,14 @@
                         if (response.success) {
                             $.get('/get-flash-message', function(flasherHtml) {
                                 $('#flash-message-container').html(flasherHtml);
-                                $('#btnGeneral').prop('disabled', false).text('Save Changes');
+                                // $('#btnGeneral').prop('disabled', false).text('Save Changes');
                             });
                         } else {
-                            $('#btnGeneral').prop('disabled', false).text('Save Changes');
+                            // $('#btnGeneral').prop('disabled', false).text('Save Changes');
                         }
                     },
                     error: function(xhr) {
-                        $('#btnGeneral').prop('disabled', false).text('Save Changes');
+                        // $('#btnGeneral').prop('disabled', false).text('Save Changes');
                     }
                 });
             });

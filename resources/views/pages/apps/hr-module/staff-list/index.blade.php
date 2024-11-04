@@ -77,7 +77,7 @@
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
-                    <input type="text" id="search-input" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                    <input type="text" id="search-input"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
 
                 </div>
             </div>

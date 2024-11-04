@@ -46,8 +46,8 @@
 <div class="row">
     <div class="col searchCol">
         <div class="d-flex align-items-center position-relative my-1">
-            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6"></i>
-            <input type="text" data-kt-docs-table-filter="search" id="allAirportSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search ">
+            <i  ></i>
+            <input type="text" data-kt-docs-table-filter="search" id="allAirportSearch" name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search ">
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">

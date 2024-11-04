@@ -92,7 +92,7 @@
             </select>
         </div>
     </div>
-    <div id="fleetwatch_message_block" style="clear: both"></div>
+    {{-- <div id="fleetwatch_message_block" style="clear: both"></div> --}}
     <div id="timeline-container">
         <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
     </div>

@@ -4,15 +4,19 @@
         Add Library
     @endsection
     @push('styles')
-    <style>
-        .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
-            transform: translateY(0%) scale(0.8);
-        }
-        div.ms-options-wrap {
-            width: 200px!important;
-        }
-    </style>
-    <link href="{{asset('multiselect/jquery.multiselect.css')}}" rel="stylesheet" />
+        <style>
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            div.ms-options-wrap {
+                width: 200px !important;
+            }
+        </style>
+        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
     @endpush
 
     <div class=" d-flex align-items-start mb-3">
@@ -20,139 +24,140 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
-                    <li><a href="#" class="w-175px">  Add Library</a></li>
+                <li><a href="#" class="w-175px"> Add Library</a></li>
             </ul>
         </div>
     </div>
     <div class="container-fluid">
-        <div class="row">
-            <div class="col-sm-8 d-flex mt-4">
-                <form id="assignForm" class="w-100">
-                        <div class="row">
+        <form id="assignForm" class="w-100">
+            <div class="row">
 
-                        <div class="col-sm-8 d-flex mt-4">
-                            <label class="w-175px">Location</label>
-                            <div class="input-group">
-                                <select name="locations[]" multiple id="locations" class="multiselect w-100">
-                                    @foreach ($locations as $location)
-                                    <option value="{{ $location->id }}"><span class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span class=" mb-0 w-30px ms-2">  {{ $location->icao_code }}</span></option>
-
-                                    @endforeach
-                                        </select>
-                            </div>
-                        </div>
-
-
-
-
-            <div class="col-sm-8 d-flex mt-4" id="nameDiv">
-                <label class="w-175px">Name</label>
-                <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
-                        id="name">
-                </div>
-            </div>
-
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">Abbr</label>
-                <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
-                        id="abbr">
-                </div>
-
-            </div>
-            <div class="col-sm-12 d-flex mt-4">
-                <label class=" w-400px">Folder</label>
-                <div class="input-group me-6">
-                    <select type="text" class="input rounded w-200px" id="folder_id" name="folder_id">
-                        <option value="" selected>Select Folder</option>
-                        @foreach($folders as $folder)
-                            <option value="{{ $folder->id }}">{{ $folder->name }}</option>
-                            @foreach($folder->children as $child)
-                                <option value="{{ $child->id }}">-- {{ $child->name }}</option>
+                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                    <label class="w-150px">Location</label>
+                    <div class="input-group w-200px">
+                        <select name="locations[]" multiple id="locations" class="multiselect w-100">
+                            @foreach ($locations as $location)
+                                <option value="{{ $location->id }}"><span
+                                        class=" mb-0 w-35px">{{ $location->iata_code }} </span> | <span
+                                        class=" mb-0 w-30px ms-2"> {{ $location->icao_code }}</span></option>
                             @endforeach
-                        @endforeach
-                    </select>
+                        </select>
+                    </div>
                 </div>
-                <label class=" w-350px">New Folder</label>
-                <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
-                        id="new_folder">
+
+                <div class="col-lg-4 col-sm-6 d-flex ps-0 justify-content-end">
+                    <button onclick="library_save()"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center me-0">Save
+                        <i class="fa-save fa-solid"></i></button>
                 </div>
+
+
+                <div class="col-lg-8 col-sm-6 d-flex mt-4" id="nameDiv">
+                    <label class="w-150px">Name</label>
+                    <div class="input-group w-200px">
+                        <input required="" type="text" name="text" autocomplete="off"
+                            class="input rounded w-200px" value="" id="name">
+                    </div>
+                </div>
+
+                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                    <label class=" w-150px">Abbr</label>
+                    <div class="input-group w-200px">
+                        <input required="" type="text" name="text" autocomplete="off"
+                            class="input rounded w-200px" value="" id="abbr">
+                    </div>
+
+                </div>
+                <div class="col-sm-12 col-sm-6 d-flex mt-4">
+                    <label class=" w-150px">Folder</label>
+                    <div class="input-group me-6 w-200px">
+                        <select type="text" class="input rounded w-200px" id="folder_id" name="folder_id">
+                            <option value="" selected>Select Folder</option>
+                            @foreach ($folders as $folder)
+                                <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                @foreach ($folder->children as $child)
+                                    <option value="{{ $child->id }}">-- {{ $child->name }}</option>
+                                @endforeach
+                            @endforeach
+                        </select>
+                    </div>
+                    <label class=" w-150px">New Folder</label>
+                    <div class="input-group w-200px">
+                        <input required="" type="text" name="text" autocomplete="off"
+                            class="input rounded w-200px" value="" id="new_folder">
+                    </div>
+                </div>
+
+                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                    <label class=" w-150px">Type</label>
+                    <div class="input-group w-200px">
+                        <input required="" type="text" name="text" autocomplete="off"
+                            class="input rounded w-200px" value="" id="type">
+                    </div>
+
+                </div>
+
+                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                    <label class=" w-150px">Issue Date</label>
+                    <div class="input-group w-200px">
+                        <input required="" type="date" name="text" autocomplete="off"
+                            class="input rounded w-200px" value="" id="issue_date">
+                    </div>
+
+                </div>
+
+                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                    <label class=" w-150px">Effective Date</label>
+                    <div class="input-group w-200px">
+                        <input required="" type="date" name="text" autocomplete="off"
+                            class="input rounded w-200px" value="" id="effective_date">
+                    </div>
+
+                </div>
+                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                    <label class=" w-150px">Read & Sign</label>
+                    <div class="input-group ms-1 w-25px">
+                        <input required="" type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
+                            class="input rounded w-20px h-20px" value="">
+                    </div>
+
+                </div>
+                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                    <label class=" w-150px">Edition No</label>
+                    <div class="input-group w-200px">
+                        <input required="" type="text" name="text" autocomplete="off"
+                            class="input rounded w-200px" value="" id="edition">
+                    </div>
+
+                </div>
+
+                <div class="col-lg-8 col-sm-6 d-flex mt-4">
+                    <label class=" w-150px">Details / Notes</label>
+                    <div class="input-group w-200px">
+                        <textarea required="" name="text" autocomplete="off" class="input rounded w-200px" id="details"></textarea>
+                    </div>
+
+                </div>
+                <input type="hidden" id="assigned_by" value="{{ Auth::user()->id }}">
+
             </div>
 
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">Type</label>
-                <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
-                        id="type">
-                </div>
-
-            </div>
-
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">Issue Date</label>
-                <div class="input-group">
-                    <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px" value=""
-                        id="issue_date">
-                </div>
-
-            </div>
-
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">Effective Date</label>
-                <div class="input-group">
-                    <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px" value=""
-                        id="effective_date">
-                </div>
-
-            </div>
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-125px">Read & Sign</label>
-                <div class="input-group ms-1 w-25px">
-                    <input required="" type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
-                        class="input rounded w-20px h-20px" value="">
-                </div>
-
-            </div>
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">Edition No</label>
-                <div class="input-group ">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px" value=""
-                        id="edition">
-                </div>
-
-            </div>
-
-            <div class="col-sm-8 d-flex mt-4">
-                <label class=" w-175px">Details / Notes</label>
-                <div class="input-group">
-                    <textarea required="" name="text" autocomplete="off" class="input rounded w-200px"
-                        id="details"></textarea>
-                </div>
-
-            </div>
-            <input type="hidden" id="assigned_by" value="{{ Auth::user()->id }}">
-            <div class="col-sm-8 d-flex mt-4 ps-0">
-                <button onclick="library_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
-                </div>
-            </div>
-
-        </div>
-    </div>
-    <div class="modal fade" id="readAndsignModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                       Assign Document
-                    </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">
+            <div class="modal fade" id="readAndsignModal" tabindex="-1" aria-labelledby="exampleModalLabel"
+                aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header darkbluebg text-white px-2 py-0">
+                            <h5 class="modal-title fs-6 text-white fw-bold">
+                                <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                                    height="35px">
+                                Assign Document
+                            </h5>
+                            <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                data-bs-dismiss="modal" aria-label="Close">
+                                <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                            </button>
+                        </div>
+                        <div class="modal-body">
 
 
                             <div class="col-12 d-flex mt-3">
@@ -183,18 +188,17 @@
                         <div class="modal-footer pt-0">
                             <button type="submit" class="submitButton">Assign</button>
                         </div>
-                    </form>
-                </div>
-            </div>
-        </div>
+        </form>
+    </div>
+    </div>
+    </div>
     </div>
 
     @push('scripts')
-        <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+        <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
         <script>
-
-            $('#toggleInputButton').change(function () {
+            $('#toggleInputButton').change(function() {
                 if ($(this).is(":checked")) {
                     $('#readAndsignModal').modal('show');
                 } else {
@@ -202,7 +206,7 @@
                 }
             });
 
-            $('#assignForm').submit(function (e) {
+            $('#assignForm').submit(function(e) {
                 e.preventDefault();
                 $('#readAndsignModal').modal('hide');
                 $('#addnewlibrarymodal').modal('show');
@@ -278,7 +282,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function (response) {
+                    success: function(response) {
                         console.log(response);
                         $('#readAndsignModal').modal('hide');
                         Swal.fire({
@@ -291,7 +295,7 @@
                             }
                         });
                     },
-                    error: function () {
+                    error: function() {
                         Swal.fire({
                             icon: 'error',
                             title: 'Error occurred.',
@@ -300,17 +304,13 @@
                     },
                 });
             }
-
-
-
-
         </script>
 
         <script>
-            $(document).ready(function () {
-                $(document).on('change','#folder_id',function(){
+            $(document).ready(function() {
+                $(document).on('change', '#folder_id', function() {
                     var val = $(this).val();
-                    if(val !=""){
+                    if (val != "") {
                         $('#new_folder').removeAttr('required');
                     } else {
                         $('#new_folder').addAttr('required');
@@ -321,38 +321,42 @@
                     columns: 1,
                     texts: {
                         placeholder: 'Select',
-                        search     : 'Search'
+                        search: 'Search'
                     },
                     search: true,
                     selectAll: true
                 });
                 // Fetch all departments on modal load
                 $.ajax({
-                    url: "{{url('/library-departments')}}",
+                    url: "{{ url('/library-departments') }}",
                     method: 'GET',
-                    success: function (departments) {
+                    success: function(departments) {
                         let departmentDropdown = $('#departmentSelect');
                         departmentDropdown.empty();
                         departmentDropdown.append('<option value="">Select Department</option>');
-                        $.each(departments, function (key, department) {
-                            departmentDropdown.append('<option value="' + department.id + '">' + department.name + '</option>');
+                        $.each(departments, function(key, department) {
+                            departmentDropdown.append('<option value="' + department.id + '">' +
+                                department.name + '</option>');
                         });
                     }
                 });
 
                 // Fetch positions when a department is selected
-                $('#departmentSelect').change(function () {
+                $('#departmentSelect').change(function() {
                     let departmentId = $(this).val();
                     if (departmentId) {
                         $.ajax({
                             url: '/positions-by-department',
                             method: 'GET',
-                            data: { department_id: departmentId },
-                            success: function (positions) {
+                            data: {
+                                department_id: departmentId
+                            },
+                            success: function(positions) {
                                 let positionDropdown = $('#positionSelect');
                                 positionDropdown.empty();
-                                $.each(positions, function (key, position) {
-                                    positionDropdown.append('<option value="' + position.id + '">' + position.name + '</option>');
+                                $.each(positions, function(key, position) {
+                                    positionDropdown.append('<option value="' + position
+                                        .id + '">' + position.name + '</option>');
                                 });
                             }
                         });
@@ -360,18 +364,21 @@
                 });
 
                 // Fetch employees when positions are selected
-                $('#positionSelect').change(function () {
+                $('#positionSelect').change(function() {
                     let positionIds = $(this).val(); // Get selected position IDs (array)
                     if (positionIds.length > 0) {
                         $.ajax({
                             url: '/employees-by-positions',
                             method: 'GET',
-                            data: { position_ids: positionIds },
-                            success: function (employees) {
+                            data: {
+                                position_ids: positionIds
+                            },
+                            success: function(employees) {
                                 let employeeDropdown = $('#employeeSelect');
                                 employeeDropdown.empty();
-                                $.each(employees, function (key, employee) {
-                                    employeeDropdown.append('<option value="' + employee.id + '">' + employee.name + '</option>');
+                                $.each(employees, function(key, employee) {
+                                    employeeDropdown.append('<option value="' + employee
+                                        .id + '">' + employee.name + '</option>');
                                 });
                             }
                         });
@@ -390,8 +397,6 @@
                     placeholder: 'Select Employees'
                 });
             });
-
-
         </script>
     @endpush
 </x-default-layout>

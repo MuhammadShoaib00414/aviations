@@ -15,34 +15,38 @@
 @endpush
 
 <div class="col ms-0 searchCol">
-    <div class="d-flex align-items-center position-relative my-1">
-        <div class="add-button px-1 col-11 col-lg-4 text-md-start">
-            <button id="addFlightNumberButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Add New Flight No
-            </button>
+    @if ($mode === 'edit')
+        <div class="d-flex align-items-center position-relative my-1">
+            <div class="add-button px-1 col-11 col-lg-4 text-md-start">
+                <button id="addFlightNumberButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add New Flight No
+                </button>
+            </div>
         </div>
-    </div>
+    @endif
 </div>
 
 
-<div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
-    <div class="w-100 d-flex ">
-        <div class="col-sm-1 w-125px ps-1 d-flex">
-            <input class="border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-            <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
+    @if ($mode === 'edit')
+        <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
+            <div class="w-100 d-flex ">
+                <div class="col-sm-1 w-90px ps-1 d-flex">
+                    <input class="border border-1 border-black mt-6 me-0 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+                    <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
+                </div>
+                <div class="col-sm-4 ps-1 mt-4">
+                    <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected flight numbers</button>
+                </div>
+            </div>
         </div>
-        <div class="col-sm-4 ps-1 mt-4">
-            <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected flight numbers</button>
-        </div>
-    </div>
-</div>
+    @endif
 <div class="row">
     <div class="col searchCol">
         <div class="d-flex align-items-center position-relative my-1">
-            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6"></i>
+            <i  ></i>
             {{-- data-kt-docs-table-filter="search"  --}}
-            <input type="text" id="AirlineSearchFlightNumber" name="AirlineSearchFlightNumber" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+            <input type="text" id="AirlineSearchFlightNumber" name="AirlineSearchFlightNumber"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
         </div>
     </div>
     <div class="col-sm-5 mt-1 m-t-1">
@@ -312,6 +316,7 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                         type: "GET",
                     },
                     columns: [
+
                         { data: 'sel',class:'w-1', searchable: false, sortable: false },
                         {
                             data: 'DT_RowIndex',
@@ -356,10 +361,17 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                             data: 'distance',
                             class: 'text-nowrap'
                         },
+                            @if($mode == 'edit')
                         {
                             data: 'actions',
                             class: 'text-nowrap'
-                        },
+                        }
+                            @elseif($mode == 'view')
+                        {
+                            data: 'actions',
+                            visible: false
+                        }
+                        @endif
 
                     ],
                 });

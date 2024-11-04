@@ -393,7 +393,7 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
@@ -510,7 +510,7 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
@@ -618,7 +618,7 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
@@ -727,10 +727,10 @@
                                         Actual Hours
                                     </th>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">
-                                        Operational
+                                        Planned
                                     </th>
                                     <th nowrap="nowrap" class="px-5 align-middle" rowspan="2">
-                                        Duties
+                                        Actual
                                     </th>
 
                                 </tr>
@@ -782,7 +782,7 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
@@ -908,7 +908,7 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
@@ -1014,7 +1014,7 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
@@ -1119,7 +1119,7 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
@@ -1536,116 +1536,6 @@
         }
 
 
-
-        // $('#rosterHoursReport').submit(function(event) {
-        //     event.preventDefault(); // Prevent the form from submitting the default way
-        //     $airline_id = $('#airline_id').val();
-        //     $airport_id = $('#airport_id').val();
-        //     $sla_service_id = $('#sla_service_id').val();
-        //
-        //     // Collect form data
-        //     var formData = {
-        //         airline_id: $airline_id,
-        //         airport_id: $airport_id,
-        //         sla_service_id: $sla_service_id,
-        //
-        //     };
-        //
-        //     // Send an Ajax request
-        //     $.ajax({
-        //         url: '/get-roster-hours-report', // Backend URL
-        //         method: 'POST',
-        //         data: formData,
-        //         headers: {
-        //             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr(
-        //                 'content') // CSRF token for security
-        //         },
-        //         success: function(response) {
-        //             // Parse the response
-        //             var data = response.data;
-        //
-        //             // Clear the existing table rows
-        //             $('#hoursReportTable').empty();
-        //
-        //             // Append rows to the table with the response data
-        //             data.forEach(function(row, index) {
-        //                 $('#hoursReportTable').append(`
-        //                  <tr>
-        //                     <td>${index + 1}</td>
-        //                     <td><a href="#"><img src="${row.airline_logo}" class="w-80px"></a></td>
-        //                     <td>${row.flight_number}</td>
-        //                     <td>${row.sector}</td>
-        //                     <td>
-        //                         <div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2">
-        //                             ${row.service_type}
-        //                         </div>
-        //                     </td>
-        //                     <td class="text-nowrap">
-        //                         <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2">
-        //                             ${row.std_type}
-        //                         </div>
-        //                     </td>
-        //                     <td class="text-nowrap">${row.std_date_time}</td>
-        //                     <td class="text-nowrap">
-        //                         <div class="label-warning-ActStaff text-light text-center rounded w-30px fs-8 me-2">
-        //                             ${row.atd_type}
-        //                         </div>
-        //                     </td>
-        //                     <td>${row.atd_date_time}</td>
-        //                     <td>${row.staff_number}</td>
-        //                     <td class="text-nowrap">${row.first_name}</td>
-        //                     <td class="text-nowrap">${row.last_name}</td>
-        //                     <td class="text-nowrap">${row.position}</td>
-        //                     <td class="text-nowrap">${row.base}</td>
-        //                     <td class="text-nowrap">
-        //                         <div class="label-warning-slaStaff text-light text-center rounded w-50px fs-8 me-2">
-        //                             ${row.service}
-        //                         </div>
-        //                     </td>
-        //                     <td class="text-nowrap">${row.start_date_time}</td>
-        //                     <td class="text-nowrap">${row.actual_start_date_time}</td>
-        //                     <td class="text-nowrap">${row.release_date_time}</td>
-        //                     <td class="text-nowrap">${row.actual_release_date_time}</td>
-        //                 </tr>
-        //             `);
-        //             });
-        //
-        //             // Destroy any existing DataTable instance before reinitializing
-        //             if (!$.fn.DataTable.isDataTable('#rosterHoursReportTable')) {
-        //                 // Re-initialize DataTable after appending rows
-        //                 $('#rosterHoursReportTable').DataTable({
-        //                     // Allow reinitialization
-        //                     processing: true,
-        //                     paging: true,
-        //                     searching: true,
-        //                     pageLength: 500,
-        //                     lengthMenu: [
-        //                         [10, 25, 50, 100, 500, -1],
-        //                         [10, 25, 50, 100, 500, "All"]
-        //                     ],
-        //                     fixedHeader: true,
-        //                     scrollX: true, // Enable horizontal scrolling
-        //                     fixedColumns: {
-        //                         leftColumns: 4,
-        //
-        //                     },
-        //
-        //                 });
-        //
-        //             } else {
-        //                 $('#rosterHoursReportTable').DataTable().clear().destroy();
-        //
-        //             }
-        //
-        //
-        //
-        //         },
-        //         error: function(xhr, status, error) {
-        //             console.error("An error occurred: " + error);
-        //         }
-        //     });
-        // });
-
         // Export Roster Report
 
         $('a[href="#Export-Roster"]').on('shown.bs.tab', function() {
@@ -1654,7 +1544,6 @@
 
                 // Initialize DataTable if it hasn't been initialized already
                 $('#staffExportRosterTable').DataTable({
-
                     processing: true,
                     searching: true,
                     paging: true,
@@ -1663,7 +1552,11 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
-
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
                     ajax: {
                         url: '/export-report',
                         type: 'GET',
@@ -1672,23 +1565,14 @@
                             console.error('Error fetching staff export data:', error);
                         }
                     },
-                    columns: [{
-                            "data": "flight_number"
-                        },
-                        {
-                            "data": "std"
-                        },
-                        {
-                            "data": "sta"
-                        },
-                        @foreach ($services as $service)
-                            {
-                                "data": "{{ $service->abbr }}_staff"
-                            }, {
-                                "data": "{{ $service->abbr }}_time_in"
-                            }, {
-                                "data": "{{ $service->abbr }}_time_out"
-                            },
+                    columns: [
+                        { "data": "flight_number" },
+                        { "data": "std" },
+                        { "data": "sta" },
+                            @foreach ($services as $service)
+                        { "data": "{{ $service->abbr }}_staff" },
+                        { "data": "{{ $service->abbr }}_time_in" },
+                        { "data": "{{ $service->abbr }}_time_out" },
                         @endforeach
                     ],
                     columnDefs: [{
@@ -1696,6 +1580,7 @@
                         className: 'text-center align-middle'
                     }]
                 });
+
 
             } else {
                 $('#staffExportRosterTable').DataTable().ajax.reload();
@@ -1717,6 +1602,11 @@
                         [10, 25, 50, 100, -1],
                         [10, 25, 50, 100, "All"]
                     ],
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
 
                     ajax: {
                         url: '/staff-allocation-report',
@@ -1736,9 +1626,7 @@
                             "data": "sta"
                         },
                         @foreach ($services as $service)
-                            {
-                                "data": "{{ $service->abbr }}"
-                            },
+                         { "data": "{{ $service->abbr }}" },
                         @endforeach
                     ],
                     columnDefs: [{
@@ -1771,6 +1659,11 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 4
+                    },
 
                     ajax: {
                         url: '/get-staff-data',

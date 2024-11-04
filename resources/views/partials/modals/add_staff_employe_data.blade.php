@@ -2,10 +2,10 @@
 <div class="tab-pane text-center">
     <label class="px-1">Flight:<b>{{ $flights[0]->flight_info }}</b></label>
     @if($flights[0]->arr_staff_req??0 > 0)
-        <label class="px-1" >STA:<b> {{ \Carbon\Carbon::parse($flights[0]->sta)->format('d H:i') }}</b></label>
+        <label class="px-1" >STA:<b>{{ dateTimeFormate($flights[0]->sta,'d H:i') }}</b></label>
         <label class="px-1" ><b> Arrival</b></label>
     @else
-        <label class="px-1" >STD:<b>{{ \Carbon\Carbon::parse($flights[0]->std)->format('d H:i') }}</b></label>
+        <label class="px-1" >STD:<b>{{ dateTimeFormate($flights[0]->std,'d H:i') }}</b></label>
         <label class="px-1" ><b>Departure </b></label>
     @endif
 </div>
@@ -13,33 +13,30 @@
     @foreach ($flights as $flight)
         @php($total_staff_reqs = $flight->arr_staff_req??0 + $flight->dep_staff_req??0)
         @php($rosterServiceEmps=getRosterServices($roster_id??0, $flight->flight_id, 0,  $flight->service_id))
+        @php($calTimes=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
         <div class="col-sm-3">
-                <div class="row">
-                    <div class="col-sm-12 mt-2 col-12 d-flex">
-                        <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $flight->abbr }} - {{ $total_staff_reqs }}</div>
-                    </div>
-                    <div class="col-sm-12 ">
-                    @foreach ($rosterServiceEmps as $rosterServiceEmp)
-                    
-                    <span class="label bg-primary label-warning-ActStaff default-label-staff">{{ $rosterServiceEmp->roster_employees->get_employee->name }} </span>
-                    <br>    
-                    @endforeach
-                    </div>
+            <div class="row">
+                <div class="col-10 text-start">
+                    <b class="fs-9">{{dateTimeFormate($calTimes['startTime'],'d H:i')}} - {{ dateTimeFormate($calTimes['endTime'],'d H:i') }}</b>
                 </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12 mt-2 col-12 d-flex">
+                    <div class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3" style="width: 100% !important">{{ $flight->abbr }}-{{ $total_staff_reqs }}</div>
+                </div>
+                <div class="col-sm-12 ">
+                @foreach ($rosterServiceEmps as $rosterServiceEmp)
+                
+                <span class="fs-9">{{ $rosterServiceEmp->roster_employees->get_employee->first_name }} {{ $rosterServiceEmp->roster_employees->get_employee->last_name }}</span>
+                <br>    
+                @endforeach
+                </div>
+            </div>
         </div>
     @endforeach
 </div>
 <hr class="m-3">
-<div class="row">
-    <div class="col-sm-2 mt-2">
-    </div>
-    <div class="col-sm-5 mt-2">
-        <p class="staffTime h-6px w-110px text-end fw-bold">Start Time</p>
-    </div>
-    <div class="col-sm-5 mt-2">
-        <p class="staffTime h-6px w-130px text-end fw-bold ps-3">Release Time</p>
-    </div>
-</div>
+
 @foreach ($flights as $key =>$row)
     @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $row->arr_report_type, $row->arr_release_type, $row->dep_report_type, $row->dep_release_type, $row->dep_release_time, $row->dep_report_time, $row->arr_report_time, $row->arr_release_time, $row->departure_service, $row->arrival_service))
     <div class="row sla-info">
@@ -49,7 +46,7 @@
         </div>
 
         <div class="col-sm-5 mt-2 ">
-            <div class="row mb-1 justify-content-end">
+            <div class="row mb-1 justify-content-end display-n">
                 <div class="col-2">
                     <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                 </div>
@@ -105,7 +102,7 @@
             </div>
         </div>
         <div class="col-sm-5 mt-2">
-            <div class="row mb-1 justify-content-end">
+            <div class="row mb-1 justify-content-end display-n">
                 <div class="col-2">
                     <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                 </div>

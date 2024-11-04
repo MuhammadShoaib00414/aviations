@@ -357,7 +357,7 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" id="searchFlights" data-kt-docs-table-filter="search"
-                            name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search" fdprocessedid="v4yw7m">
+                            name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search" fdprocessedid="v4yw7m">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 mb-0">
@@ -482,7 +482,7 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" id="searchMessages" data-kt-docs-table-filter="search"
-                            name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search" fdprocessedid="v4yw7m">
+                            name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search" fdprocessedid="v4yw7m">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 mb-0">

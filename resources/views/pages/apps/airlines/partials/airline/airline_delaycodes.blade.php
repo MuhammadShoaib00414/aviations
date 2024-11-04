@@ -1,15 +1,17 @@
 <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
 <div class="row">
     <div class="col ms-0 searchCol">
-        <div class="d-flex align-items-center position-relative my-1">
-            <div class="add-button col-lg-4 mt-2 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Delay
-                </button>
+        @if ($mode === 'edit')
+            <div class="d-flex align-items-center position-relative my-1">
+                <div class="add-button col-lg-4 mt-2 text-md-start">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                        data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add New Delay
+                    </button>
+                </div>
             </div>
-        </div>
+        @endif
     </div>
     <div class="col-sm-5 mt-1 m-t-1">
         <div class="d-flex justify-content-end exportBtns">
@@ -82,11 +84,12 @@
     </div>
 </div>
 
+@if ($mode === 'edit')
 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
     <div class="col-sm-7 d-flex ps-4">
         <div class="w-100 d-flex ">
-            <div class="col-sm-1 w-125px ps-1 d-flex">
-                <input class="border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+            <div class="col-sm-1 w-90px ps-1 d-flex">
+                <input class="border border-1 border-black mt-6 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
                 <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
             </div>
             <div class="col-sm-4 ps-1 mt-4">
@@ -107,6 +110,7 @@
         </div>
     </div>
 </div>
+@endif
 
 <div class="data-table table-responsive align-middle">
     <table class="table mt-4 align-middle" id="kt_table_deley1">
@@ -578,6 +582,7 @@
                         name: 'explanation_local',
                         defaultContent: '-'
                     },
+                  @if($mode == 'edit')
                     {
                         data: null,
                         name: 'Actions',
@@ -595,6 +600,17 @@
                             return actions;
                         }
                     }
+                    @elseif ($mode == 'view')
+                    {
+                        data: null,
+                        name: 'Actions',
+                        render: function() {
+                            return '';
+                        },
+                        visible: false
+                    },
+                    @endif
+
 
                 ],
                 // select: {
@@ -640,20 +656,14 @@
                     success: function(data) {
                         var newGroupId = data.delay_code_group_id;
                         delayTable.ajax.reload();
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Added Successfully',
-                            text: 'The data has been added successfully!',
-                        });
+                        toastr.success(data.message);
                         $('#addnewdelaymodal1').modal('hide');
+
+
                     },
                     error: function(xhr, status, error) {
                         console.error(xhr.responseText);
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'An error occurred. Please try again.',
-                        });
+                        toastr.error('An error occurred. Please try again.');
                     }
                 });
             });
@@ -757,19 +767,11 @@
                         delayTable.ajax.reload();
                         $('#Editnewdelaymodal').modal('hide');
 
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Updated Successfully',
-                            text: 'The data has been updated successfully!',
-                        });
+                        toastr.success(data.message);
                     },
                     error: function(xhr, status, error) {
                         console.error(xhr.responseText);
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'An error occurred. Please try again.',
-                        });
+                        toastr.error('An error occurred. Please try again.');
                     }
                 });
             });
@@ -815,11 +817,7 @@
                             _token: "{{ csrf_token() }}"
                         },
                         success: function(data) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'updated Successfully',
-                                text: 'The data has been updated successfully!',
-                            });
+                            toastr.success(data.message);
                             delayTable.ajax.reload();
                             resetForm();
                         },
@@ -848,11 +846,7 @@
                             _token: "{{ csrf_token() }}"
                         },
                         success: function(data) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted Successfully',
-                                text: 'The data has been Deleted successfully!',
-                            });
+                            toastr.success(data.message);
                             delayTable.ajax.reload();
                             resetForm();
                         },
@@ -881,11 +875,7 @@
                             _token: "{{ csrf_token() }}"
                         },
                         success: function(data) {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted Successfully',
-                                text: 'The data has been Deleted successfully!',
-                            });
+                            toastr.success(data.message);
                             delayTable.ajax.reload();
                         },
                         error: function(xhr, status, error) {
@@ -946,19 +936,11 @@
                         $('#newGroupName').val('');
                         $('#newGroupLocalName').val('');
 
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Group Added',
-                            text: 'The new group has been added and selected successfully!',
-                        });
+                        toastr.success(response.message);
                     },
                     error: function(xhr, status, error) {
                         console.error(xhr.responseText);
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'An error occurred. Please try again.',
-                        });
+                        toastr.error('An error occurred. Please try again.');
                     }
                 });
             });

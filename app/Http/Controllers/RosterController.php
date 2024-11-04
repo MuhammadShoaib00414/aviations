@@ -636,9 +636,6 @@ class RosterController extends Controller
         $rosterServiceClient->time_in = $request->start;
         $rosterServiceClient->time_out = $request->end;
         $rosterServiceClient->save();
-
-//          return redirect()->back()->with('success', 'Data updated successfully.');
-
         return response()->json(['message' => 'Data updated successfully.']);
     }
 

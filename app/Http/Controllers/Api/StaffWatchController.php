@@ -34,7 +34,7 @@ class StaffWatchController extends Controller
 
         $flightSchedules        = FlightSequences::with(
                                     'departureAirport', 'arrivalAirport','airline', 'aircraft',
-                                    'aircraft.aircraftType:id,icao'
+                                    'aircraft.aircraftType:id,icao','flight'
                                 )
                                 ->where(function ($query) use ($startDate, $endDate) {
                                     $query->where('scheduled_arrival_time', '>=', $startDate)
@@ -127,7 +127,7 @@ class StaffWatchController extends Controller
             // Roster Services
             if($rosters->count() > 0) {
                 foreach ($rosters as $roster) {
-                    $roster_services = RosterServiceClient::where('employee_id', $employee->id)->where('is_active', 1)->where('roster_id', $roster->id)->get();
+                    $roster_services = RosterServiceClient::with('rosterService', 'rosterService.flight.aircraftType')->where('employee_id', $employee->id)->where('is_active', 1)->where('roster_id', $roster->id)->get();
                     if($roster_services) {
                         foreach ($roster_services as $roster_service) {
                             $roster_service_data = $roster_service;
@@ -144,9 +144,9 @@ class StaffWatchController extends Controller
                             }
 
                             $flight_start        = Carbon::parse($carbonDateIn);
-                            $flight_start        = Carbon::parse($flight_start);
+                            $flight_start        = Carbon::parse($flight_start)->addMinutes(1);
                             $flight_end          = Carbon::parse($carbonDateOut);
-                            $flight_end          = Carbon::parse($flight_end);
+                            $flight_end          = Carbon::parse($flight_end)->subMinutes(1);
                             $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time??0)->format('d H:i');
                             $displayDepartureTime= Carbon::parse($roster_flight->scheduled_departure_time ?? 0)->format('d H:i');
                             $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
@@ -164,16 +164,19 @@ class StaffWatchController extends Controller
                             
                             
                             $flight_info=$roster_flight->flight_info??'';
+                            $aircraft_type=$roster_flight->aircraftType->icao??'';
                             $abbr= $service->abbr??'';
                             $display = "<span>{$flight_info}<br><span>{$abbr}</span></span>";
                             if ($minutesDifference > 45) {
                                 $display = "<span>{$abbr}</span>
-                                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>
-                                            <span>{$flight_info}</span>";
+                                            <span class='text-center'>{$displayStdSta}</span>
+                                            <span>{$aircraft_type}<br>{$flight_info}</span>";
                             } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
-                                $display = "<span>{$flight_info}<br><span>{$abbr}</span></span>
-                                            <span class='text-center'><span>{$service_type}</span></span>";
+                                $display = "<span>{$abbr}</span>
+                                            <span class='text-center'>{$aircraft_type}<br><span>{$flight_info}</span></span>";
                             }
+
+
 
 
                             $jsonData[] = [
@@ -240,11 +243,12 @@ class StaffWatchController extends Controller
                     'flights.scheduled_departure_time',
                     'flights.std',
                     'flights.sta',
-                    'available_staff.staff_count'
-
+                    'available_staff.staff_count',
+                    'aircraft_types.icao as aircraft_type_name'
                 )
                 ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
                 ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
+                ->join('aircraft_types', 'flights.aircraft_type_id', '=', 'aircraft_types.id')
                 ->leftJoin(
                     DB::raw(
                 '
@@ -298,10 +302,12 @@ class StaffWatchController extends Controller
                 'flights.scheduled_departure_time',
                 'flights.std',
                 'flights.sta',
-                'available_staff.staff_count'
+                'available_staff.staff_count',
+                'aircraft_types.icao as aircraft_type_name'
             )
             ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
+            ->join('aircraft_types', 'flights.aircraft_type_id', '=', 'aircraft_types.id')
             ->leftJoin(
                 DB::raw(
                 '
@@ -335,8 +341,8 @@ class StaffWatchController extends Controller
         if($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
                 $scheduled_times =$this->calculateFlightTime($sla_flight->std, $sla_flight->sta, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time , $sla_flight->arr_release_time, $sla_flight->departure_service , $sla_flight->arrival_service);
-                $departureTime      = Carbon::parse($scheduled_times['startTime']);
-                $arrivalTime        = Carbon::parse($scheduled_times['endTime']);
+                $departureTime      = Carbon::parse($scheduled_times['startTime'])->addMinutes(1);
+                $arrivalTime        = Carbon::parse($scheduled_times['endTime'])->subMinutes(1);
                 $arrival_count      = $sla_flight->arr_staff_req ?? 0;
                 $departure_count    = $sla_flight->dep_staff_req ?? 0;
                 $staff_count        = $sla_flight->staff_count ?? 0;
@@ -360,11 +366,11 @@ class StaffWatchController extends Controller
                 $display="<span >{$sla_flight->flight_info}<br><span>{$sla_flight->abbr}</span></span>";
                 if($minutesDifference > 45){
                     $display="<span>{$sla_flight->abbr}</span>
-                            <span class='text-center'><span>{$service_type}</span><br>{$displayStdSta}</span>
-                            <span>{$sla_flight->flight_info}</span>";
+                            <span class='text-center'>{$displayStdSta}</span>
+                            <span>{$sla_flight->aircraft_type_name}<br>{$sla_flight->flight_info}</span>";
                 }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
-                    $display = "<span >{$sla_flight->flight_info}<br><span>{$sla_flight->abbr}</span></span>
-                            <span class='text-center'><span>{$service_type}</span></span>";
+                    $display = "<span>{$sla_flight->abbr}</span>
+                            <span class='text-center'>{$sla_flight->aircraft_type_name}<br><span>{$sla_flight->flight_info}</span></span>";
                 }
 
 
