@@ -36,8 +36,6 @@
 
     <script>
         $(document).ready(function () {
-
-            //$(document).on('click', '.removeRowemp', function() {
             $('.removeRowemp').on('click', function () {
                 $(this).closest('.dynamic-row').remove();
                 $.ajax({

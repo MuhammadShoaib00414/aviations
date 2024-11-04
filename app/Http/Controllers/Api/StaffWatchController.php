@@ -164,15 +164,15 @@ class StaffWatchController extends Controller
                             
                             
                             $flight_info=$roster_flight->flight_info??'';
-                            $aircraft_type=$roster_flight->aircraftType->iata_name??'';
+                            $aircraft_type=$roster_flight->aircraftType->icao??'';
                             $abbr= $service->abbr??'';
                             $display = "<span>{$flight_info}<br><span>{$abbr}</span></span>";
                             if ($minutesDifference > 45) {
-                                $display = "<span><span>{$service_type}</span><br>{$abbr}</span>
+                                $display = "<span>{$abbr}</span>
                                             <span class='text-center'>{$displayStdSta}</span>
                                             <span>{$aircraft_type}<br>{$flight_info}</span>";
                             } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
-                                $display = "<span>{$service_type}<br><span>{$abbr}</span></span>
+                                $display = "<span>{$abbr}</span>
                                             <span class='text-center'>{$aircraft_type}<br><span>{$flight_info}</span></span>";
                             }
 
@@ -244,7 +244,7 @@ class StaffWatchController extends Controller
                     'flights.std',
                     'flights.sta',
                     'available_staff.staff_count',
-                    'aircraft_types.iata_name as aircraft_type_name'
+                    'aircraft_types.icao as aircraft_type_name'
                 )
                 ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
                 ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -303,7 +303,7 @@ class StaffWatchController extends Controller
                 'flights.std',
                 'flights.sta',
                 'available_staff.staff_count',
-                'aircraft_types.iata_name as aircraft_type_name'
+                'aircraft_types.icao as aircraft_type_name'
             )
             ->join('airline_sla', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -365,11 +365,11 @@ class StaffWatchController extends Controller
 
                 $display="<span >{$sla_flight->flight_info}<br><span>{$sla_flight->abbr}</span></span>";
                 if($minutesDifference > 45){
-                    $display="<span><span>{$service_type}</span><br>{$sla_flight->abbr}</span>
+                    $display="<span>{$sla_flight->abbr}</span>
                             <span class='text-center'>{$displayStdSta}</span>
                             <span>{$sla_flight->aircraft_type_name}<br>{$sla_flight->flight_info}</span>";
                 }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
-                    $display = "<span >{$service_type}<br><span>{$sla_flight->abbr}</span></span>
+                    $display = "<span>{$sla_flight->abbr}</span>
                             <span class='text-center'>{$sla_flight->aircraft_type_name}<br><span>{$sla_flight->flight_info}</span></span>";
                 }
 
