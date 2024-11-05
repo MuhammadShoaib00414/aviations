@@ -128,7 +128,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     });
-    Route::view('/Upload-Delay', 'pages.apps.delay_codes.upload_delay');
+
+    Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay');
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
     Route::view('/Create-Schedule', 'pages.apps.flight-schedule.Create-Schedule');
     Route::view('/Upload-Schedule', 'pages.apps.flight-schedule.Upload-Schedule');
@@ -388,6 +389,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/airline/delaycodes/groups', [DelayCodeController::class, 'getGroups'])->name('airline.delaycodes.groups');
         Route::get('/admin/airline/delaycodes/emailnotificationgroups', [DelayCodeController::class, 'getEmailNotificationGroups'])->name('airline.delaycodes.emailnotificationgroups');
         Route::delete('/admin/airline/delaycodes', [DelayCodeController::class, 'destroy'])->name('airline.delaycodes.destroy');
+        // Import DelayCode
+        Route::post('/delay-codes-imports', [DelayCodeController::class, 'uploadDelayCodes'])->name('upload.delay.codes');
+
 
         //EmailNotification-Crud Operation
         Route::get('/emailNotificationGroups', [EmailNotificationGroupController::class, 'index'])->name('emailNotificationGroups.index');
