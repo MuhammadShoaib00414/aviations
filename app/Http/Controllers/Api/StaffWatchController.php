@@ -18,7 +18,7 @@ use App\Models\Admin\FlightSequences;
 class StaffWatchController extends Controller
 {
     use FlightCalculations;
-    
+
     public function getTimelineData(Request $request) {
 
         $startDate              = Carbon::parse($request->get('start_date'));
@@ -161,8 +161,8 @@ class StaffWatchController extends Controller
                                 $service_type    = 'ARR';
                                 $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
                             }
-                            
-                            
+
+
                             $flight_info=$roster_flight->flight_info??'';
                             $aircraft_type=$roster_flight->aircraftType->icao??'';
                             $abbr= $service->abbr??'';
@@ -350,27 +350,27 @@ class StaffWatchController extends Controller
                 if($loop_count > $staff_count){
                     $loop_count = $loop_count- $staff_count;
                 }
-                $displayArrivalTime = Carbon::parse($sla_flight->sta)->format('d H:i');
-                $displayDepartureTime = Carbon::parse($sla_flight->std)->format('d H:i');
+                $displayArrivalTime = Carbon::parse($sla_flight->sta)->format('H:i');
+                $displayDepartureTime = Carbon::parse($sla_flight->std)->format('H:i');
                 $minutesDifference = $arrivalTime->diffInMinutes($departureTime);
 
-                $displayStdSta = "STD:<b>{$displayDepartureTime}</b>";
+                $displayStdSta = "<b>{$displayDepartureTime}</b>";
                 $service_type       = 'DEP';
                 if ($arrival_count > 0) {
                     $service_type       = 'ARR';
-                    $displayStdSta = "STA:<b> {$displayArrivalTime}</b>";
+                    $displayStdSta = "<b> {$displayArrivalTime}</b>";
                 }
 
 
 
                 $display="<span >{$sla_flight->flight_info}<br><span>{$sla_flight->abbr}</span></span>";
                 if($minutesDifference > 45){
-                    $display="<span>{$sla_flight->abbr}</span>
-                            <span class='text-center'>{$displayStdSta}</span>
-                            <span>{$sla_flight->aircraft_type_name}<br>{$sla_flight->flight_info}</span>";
+                    $display="<span class='IconCircle'>D</span>
+                            <span class='text-center'>{$displayStdSta} <br><span>{$sla_flight->abbr}</span></span>
+                            <span class='text-center'>{$sla_flight->flight_info}<br><span>{$sla_flight->aircraft_type_name}";
                 }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
                     $display = "<span>{$sla_flight->abbr}</span>
-                            <span class='text-center'>{$sla_flight->aircraft_type_name}<br><span>{$sla_flight->flight_info}</span></span>";
+                            <span>{$sla_flight->flight_info}</span><br><span class='text-center'>{$sla_flight->aircraft_type_name}";
                 }
 
 
