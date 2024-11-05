@@ -633,21 +633,16 @@ class GenericRoleAndPermissionSeeder extends Seeder
         function iteratePermissions($permissions, $prefix = '')
         {
             foreach ($permissions as $key => $value) {
-                // Check if the value is an array
                 if (is_array($value)) {
-                    // If the key is numeric, skip prefixing (for sequential arrays)
                     if (is_int($key)) {
                         $permissionString = $prefix . '-' . $value;
                         insertPermission($permissionString);
                     } else {
-                        // Print the current path for associative arrays
                         $permissionString = $prefix ? $prefix . '-' . $key : $key;
                         insertPermission($permissionString);
-                        // Recurse into the array
                         iteratePermissions($value, $permissionString);
                     }
                 } else {
-                    // Print non-array values directly
                     $permissionString = $prefix . '-' . $value;
                     insertPermission($permissionString);
                 }
@@ -656,4 +651,5 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
         iteratePermissions($permission_arrays);
     }
+    
 }
