@@ -22,24 +22,32 @@
 @endpush
 
 @if ($mode === 'edit')
-<div class="row justify-content-between">
-    <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addServicesToAirport">
-            <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add Services To All Airports
-        </button>
+    <div class="row justify-content-between">
+        @can('Airline Detail SLA Create')
+            <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addServicesToAirport">
+                    <span class="rounded-2 me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add Services To All Airports
+                </button>
+            </div>
+        @endcan
+
+        @can('SLA Settings')
+            <div class="col-2">
+                <div class="d-flex justify-content-end">
+                    <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-info float-end w-100px pt-3 ps-3">
+                        SLA Settings
+                    </a>
+                </div>
+            </div>
+        @endcan
     </div>
-    <div class="col-2">    @if ($mode === 'edit')
-        <div class="d-flex justify-content-end">
-            <a href="{{ url('/sla_setting') }}" class="submitButton submitButton-info float-end w-100px pt-3 ps-3">SLA
-                Settings</a>
-        </div>
-    @endif</div>
-</div>
 @endif
+
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
     <div class="d-flex w-50">
         <span role="presentation" class="mr-3 nav-item-inner">
+            @can('Airline Detail All Airports')
             <a role="tab" aria-selected="true" href="javascript:void(0)"
                 class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2  text-dark border-0 position-relative text-center active filter-anchor all-airports-tab"
                 data-airport-id="all_airports" data-airline-id="{{ $airlineId }}">
@@ -47,6 +55,7 @@
                 <span class="underline"></span>
 
             </a>
+            @endCan
         </span>
         @php
             $uniqueAirports = collect($slaData)->unique('airport_id');

@@ -135,17 +135,8 @@ class AirlineController extends Controller
                     ->make(true);
             }
 
-
-
-
-
-
-
-
-
             $query = Airline::with('country')
                 ->orderBy('name', 'ASC');
-
 
             if ($request->has('filter_status')) {
                 $query->whereActive($request->get('filter_status'));
@@ -175,7 +166,7 @@ class AirlineController extends Controller
                     return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
                 ->editColumn('iata_form', function ($row) {
-                    return  $row->iata_form ?? '--';
+                    return $row->iata_form ?? '--';
                 })
                 ->editColumn('contact1', function ($row) {
                     return ContactGeneral::where('airline_id', $row->id)->first()->phone_no ?? '--';
@@ -194,16 +185,40 @@ class AirlineController extends Controller
                         $q->where("name", $keyword);
                     });
                 })
-                ->addColumn('actions', function ($row) {
+                // ->addColumn('actions', function ($row) {
 
-                    $actions = '
-                    <div class="btn-group btn-group-sm" role="group">
-                    <a tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn rounded-start text-white" style=" padding:1px 5px">Edit</a>
-                    <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="greenBtn" style=" padding:1px 4px">View</a>
-                    <a target="_blank" href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>
-                      </div>';
+                //     $actions = '
+                //     <div class="btn-group btn-group-sm" role="group">
+                //     <a tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn rounded-start text-white" style=" padding:1px 5px">Edit</a>
+                //     <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="greenBtn" style=" padding:1px 4px">View</a>
+                //     <a target="_blank" href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>
+                //       </div>';
+                //     return $actions;
+                // })
+                ->addColumn('actions', function ($row) {
+                    $actions = '<div class="btn-group btn-group-sm" role="group">';
+
+                    // Check if the user has permission to edit
+                    if (auth()->user()->can('Airline Operator Edit')) {
+                        $actions .= '<a tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn rounded-start text-white" style=" padding:1px 5px">Edit</a>';
+                    }
+
+                    if (auth()->user()->can('Airline Operator View')) {
+                        $actions .= '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="greenBtn" style=" padding:1px 4px">View</a>';
+
+                    }
+
+
+                    // Check if the user has permission to delete
+                    if (auth()->user()->can('Airline Operator Delete')) {
+                        $actions .= '<a target="_blank" href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>';
+                    }
+
+                    $actions .= '</div>';
+
                     return $actions;
                 })
+
                 ->rawColumns(['picture', 'name', 'actions', 'icao', 'iata'])
                 ->make(true);
         }
@@ -406,110 +421,114 @@ class AirlineController extends Controller
     public function list(Request $request, $id)
     {
 
+        // dd('sa');
+        if (\Auth::user()->can('Airline Create')) {
+
+            $users = User::select('id', 'name')->get();
+            $generalInfo = ContactGeneral::where('airline_id', $id)->get();
+            $airlineId = Airline::where('id', $id)->first(['id', 'name']);
+            $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
+            $airline = Airline::where('id', $id)->first();
+            $airline_code = Airline::select('iata', 'icao', 'callsign', 'iata_form')->where('id', $airline->id)->first();
+            $airline_name = Airline::select('name')->where('id', $airline->id)->first();
+            $countries = Country::select('id', 'name')->get();
+            $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
+            $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
+
+            $airport1 = Airport::select('id', 'name', 'iata_code', 'icao_code')
+                ->where('handling_airport', 1)
+                ->get();
+
+            $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id', $id)->pluck('airport_id')->toArray();
+
+            $airlineAirports = Airport::select('id', 'name', 'iata_code', 'icao_code')->whereIn('id', $airlineAirportMappingIds)->get();
+
+            $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
+                ->where('handling_airport', 1)
+                ->get();
+            $countryid = Airline::where('id', $airline->id)->value('country_id');
+            $unique_airport_ids = $airports;
+            $iata_code = Airport::select('iata_code')->get();
+            $services = Service::all();
+            $airlineId = $airlineId->id;
+            $flighttypes = Flighttype::all();
+            $slaData = Sla::where('airline_id', $airlineId)->get();
+            $folders = LibraryClosure::where('airline_id', $id)->get();
+
+            foreach ($slaData as $sla) {
+                $airport = Airport::find($sla->airport_id);
+                $sla->airport_iata_code = $airport ? $airport->iata_code : null;
+            }
+            $delayCodeGroups = DelayCodeGroup::all();
+            $emailNotificationGroups = EmailNotificationGroup::all();
+            $contact_airline = ContactGeneral::where('airline_id', $id)->get();
+            $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
+
+            $staffAirlineSlaIds = DB::table('staff_airline_slas')
+                ->where('airline_id', $id)
+                ->groupBy('staff_id')
+                ->pluck('staff_id')
+                ->toArray();
+
+            $employees = Employee::with('user')
+                ->whereIn('id', $staffAirlineSlaIds)
+                ->distinct()
+                ->get();
+
+            $employees_airports = DB::table('client_airport_airline_mapping as caam')
+                ->join('airports as a', 'caam.airport_id', '=', 'a.id')
+                ->join('users as u', 'u.airport_id', '=', 'a.id')
+                ->join('hrm_employees as e', 'e.user_id', '=', 'u.id')
+                ->select('e.id as employee_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
+                ->where('caam.airline_id', $airlineId)
+                ->get();
 
 
-        $users = User::select('id', 'name')->get();
-        $generalInfo = ContactGeneral::where('airline_id', $id)->get();
-        $airlineId = Airline::where('id', $id)->first(['id', 'name']);
-        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
-        $airline = Airline::where('id', $id)->first();
-        $airline_code = Airline::select('iata', 'icao', 'callsign', 'iata_form')->where('id', $airline->id)->first();
-        $airline_name = Airline::select('name')->where('id', $airline->id)->first();
-        $countries = Country::select('id', 'name')->get();
-        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
-        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
 
-        $airport1 = Airport::select('id', 'name', 'iata_code', 'icao_code')
-            ->where('handling_airport', 1)
-            ->get();
 
-        $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id', $id)->pluck('airport_id')->toArray();
+            $staffapproservices = Service::select('name', 'id', 'abbr')->get();
+            // $airportData = DB::table('airports')->pluck('icao_code', 'id');
+            $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
 
-        $airlineAirports = Airport::select('id', 'name', 'iata_code', 'icao_code')->whereIn('id', $airlineAirportMappingIds)->get();
-
-        $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
-            ->where('handling_airport', 1)
-            ->get();
-        $countryid = Airline::where('id', $airline->id)->value('country_id');
-        $unique_airport_ids = $airports;
-        $iata_code = Airport::select('iata_code')->get();
-        $services = Service::all();
-        $airlineId = $airlineId->id;
-        $flighttypes = Flighttype::all();
-        $slaData = Sla::where('airline_id', $airlineId)->get();
-        $folders = LibraryClosure::where('airline_id', $id)->get();
-
-        foreach ($slaData as $sla) {
-            $airport = Airport::find($sla->airport_id);
-            $sla->airport_iata_code = $airport ? $airport->iata_code : null;
+            return view(
+                'pages.apps.airlines.partials.list',
+                [
+                    'mode' => $request->mode,
+                    'users' => $users,
+                    'locations' => $locations,
+                    'folders' => $folders,
+                    'flighttypes' => $flighttypes,
+                    'generalInfo' => $generalInfo,
+                    'slaData' => $slaData,
+                    'id' => $id,
+                    'airlineId' => $airlineId,
+                    'unique_airport_ids' => $unique_airport_ids,
+                    'services' => $services,
+                    'iata_code' => $iata_code,
+                    'airlines' => $airlines,
+                    'airline' => $airline,
+                    'airports' => $airports,
+                    'handling_airports' => $handling_airports,
+                    'airport1' => $airport1,
+                    'airline_name' => $airline_name,
+                    'emailNotificationGroups' => $emailNotificationGroups,
+                    'delayCodeGroups' => $delayCodeGroups,
+                    'airline_code' => $airline_code,
+                    'countryid' => $countryid,
+                    'countries' => $countries,
+                    'contact_airline' => $contact_airline,
+                    'airlineAirports' => $airlineAirports,
+                    'aircraft_types' => $aircraft_types,
+                    'employees' => $employees,
+                    'staffapproservices' => $staffapproservices,
+                    // 'staffAirlineSlas' => $staffAirlineSlas,
+                    'airportData' => $airportData,
+                    'employees_airports' => $employees_airports
+                ]
+            );
+        } else {
+            return redirect()->back()->with('error', __('Permission denied.'));
         }
-        $delayCodeGroups = DelayCodeGroup::all();
-        $emailNotificationGroups = EmailNotificationGroup::all();
-        $contact_airline = ContactGeneral::where('airline_id', $id)->get();
-        $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
-
-        $staffAirlineSlaIds = DB::table('staff_airline_slas')
-            ->where('airline_id', $id)
-            ->groupBy('staff_id')
-            ->pluck('staff_id')
-            ->toArray();
-
-        $employees = Employee::with('user')
-            ->whereIn('id', $staffAirlineSlaIds)
-            ->distinct()
-            ->get();
-
-        $employees_airports = DB::table('client_airport_airline_mapping as caam')
-            ->join('airports as a', 'caam.airport_id', '=', 'a.id')
-            ->join('users as u', 'u.airport_id', '=', 'a.id')
-            ->join('hrm_employees as e', 'e.user_id', '=', 'u.id')
-            ->select('e.id as employee_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
-            ->where('caam.airline_id', $airlineId)
-            ->get();
-
-
-
-
-        $staffapproservices = Service::select('name', 'id', 'abbr')->get();
-        // $airportData = DB::table('airports')->pluck('icao_code', 'id');
-        $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
-
-        return view(
-            'pages.apps.airlines.partials.list',
-            [
-                'mode' => $request->mode,
-                'users' => $users,
-                'locations' => $locations,
-                'folders' => $folders,
-                'flighttypes' => $flighttypes,
-                'generalInfo' => $generalInfo,
-                'slaData' => $slaData,
-                'id' => $id,
-                'airlineId' => $airlineId,
-                'unique_airport_ids' => $unique_airport_ids,
-                'services' => $services,
-                'iata_code' => $iata_code,
-                'airlines' => $airlines,
-                'airline' => $airline,
-                'airports' => $airports,
-                'handling_airports' => $handling_airports,
-                'airport1' => $airport1,
-                'airline_name' => $airline_name,
-                'emailNotificationGroups' => $emailNotificationGroups,
-                'delayCodeGroups' => $delayCodeGroups,
-                'airline_code' => $airline_code,
-                'countryid' => $countryid,
-                'countries' => $countries,
-                'contact_airline' => $contact_airline,
-                'airlineAirports'   =>  $airlineAirports,
-                'aircraft_types'    =>  $aircraft_types,
-                'employees' => $employees,
-                'staffapproservices' => $staffapproservices,
-                // 'staffAirlineSlas' => $staffAirlineSlas,
-                'airportData' => $airportData,
-                'employees_airports' => $employees_airports
-            ]
-        );
     }
 
     public function disable_airline(Airline $airline)
@@ -812,7 +831,8 @@ class AirlineController extends Controller
                         style="background-color: #3498db; border: 2px solid #3498db;"
                         aria-disabled="true" disabled>
                     </div>';
-                    $html .= '<strong>' . $airport->id . '</strong>: ';}
+                            $html .= '<strong>' . $airport->id . '</strong>: ';
+                        }
                         $html .= '</div>';
                     }
                     return $html;
@@ -924,6 +944,7 @@ class AirlineController extends Controller
                 </td>';
                 })
 
+                
                 ->rawColumns(['id', 'actions', 'turn_report_time', 'turn_release_time', 'dep_report_time', 'dep_release_time', 'tur_duration', 'dep_duration'])
                 ->make();
         }

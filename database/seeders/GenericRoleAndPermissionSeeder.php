@@ -20,13 +20,29 @@ class GenericRoleAndPermissionSeeder extends Seeder
         $permission_arrays = [
             'Admin' => [
                 'Airline' => [
-                    'Airline Operator' => [
+                    'Airline' => [
                         'Create',
                         'View',
                         'Delete',
                     ],
+                    'Airline Operator' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Airline Operator Export' => [
+                        'View',
+                    ],
+                    'Airline Operator Fillter' => [
+                        'View',
+                    ],
+                    'Airline Operator clipboard' => [
+                        'View',
+                    ],
                     'Airline Info' => [
-                        'View'
+                        'View',
+                        'Create',
                     ],
                     'Airline Service' => [
                         'View'
@@ -40,6 +56,19 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                         'Delete',
+                    ],
+                    'Services List' => [
+                       
+                        'View',
+                      
+                    ],
+                    'Services Log' => [
+                        
+                        'View',
+                        
+                    ],
+                    'Services Export' => [
+                        'View',
                     ],
                     'Airline Reports' => [
                         'View'
@@ -57,8 +86,18 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete',
                     ],
+                    'Airline Detail All Airports' => [
+                        'Edit',
+                        'Delete',
+                    ],
                     'Airline Detail FHR' => [
                         'View',
+                    ],
+                    'SLA Settings' => [
+                        'View',
+                        'Create',
+                        'Edit',
+                        'Delete',
                     ],
                     'Airline Detail FHR Seattings' => [
                         'Create',
@@ -111,6 +150,12 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete'
                     ]
+                ],
+                'Aircraft' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
                 ],
                 'Master Aircraft Type' => [
                     'Create',
@@ -315,6 +360,16 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                         'Delete',
+                    ],
+
+                    'Staff Export' => [
+                        'View',
+                    ],
+                    'Staff Filters' => [
+                        'View',
+                    ],
+                    'Staff Clipboard' => [
+                        'View',
                     ],
                     'All' => [
                         'Create',
@@ -550,7 +605,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
             if (count($permissionArray) > 0) {
                 if (count($permissionArray) == 1) {
-                    $name = ucfirst($permissionArray[0]);
+                    $name = ucwords($permissionArray[0]);
                     // Check if permission exists
                     $exist = Permission::where('name', $name)->first();
                     if (empty($exist)) {
@@ -578,7 +633,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     $secondLast = $permissionArray[count($permissionArray) - 2];
 
                     if (in_array($last, $abilities)) {
-                        $last = ucfirst($last);
+                        $last = ucwords($last);
                         // Check if module exists
                         $module = Module::where('name', $secondLast)->first();
                         if (empty($module)) {
@@ -601,7 +656,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                             ]);
                         }
                     } else {
-                        $last = ucfirst($last);
+                        $last = ucwords($last);
                         // Check if sub-module exists
                         $module = Module::where('name', $last)->first();
                         if (empty($module)) {

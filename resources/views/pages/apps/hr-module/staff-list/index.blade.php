@@ -83,7 +83,7 @@
             </div>
             <div class="col-sm-5 mt-1 m-t-1 pe-0">
                 <div class="d-flex justify-content-end exportBtns pe-0">
-                    @can('Export roster')
+                    @can('Staff Export')
                     <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-exit-up fs-2">
                             <span class="path1"></span>
@@ -92,6 +92,7 @@
                                  Export
                     </button>
                     @endCan
+                    @can('Staff Clipboard')
                     <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
                         <div class="menu-item px-3">
                             <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
@@ -110,6 +111,8 @@
                                 PDF</a>
                         </div>
                     </div>
+                    @endCan
+                    @can('Staff Filters')
                     <div id="kt_datatable_export_buttons" class="d-none"></div>
                     <div data-kt-docs-table-toolbar="base">
                         <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -142,6 +145,7 @@
                             </div>
                         </div>
                     </div>
+                    @endCan
                 </div>
             </div>
         </div>

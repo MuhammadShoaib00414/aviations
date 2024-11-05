@@ -448,12 +448,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // });
         // Route::resource('/admin/services', ServiceController::class);
         Route::view('/FHR-Report', 'pages.apps.airlines.partials.airline.fhr-detail-report');
-        Route::get('/admin/services', [ServiceController::class, 'index'])->name('services.index');
-        Route::get('/admin/services/create', [ServiceController::class, 'create'])->name('services.create');
+        Route::get('/admin/services', [ServiceController::class, 'index'])->name('services.index')->middleware('can:Services');
+        Route::get('/admin/services/create', [ServiceController::class, 'create'])->name('services.create')->middleware('can:Services Create');
         Route::post('admin/airline/service/add', [ServiceController::class, 'store'])->name('services.store');
         Route::get('/admin/services/edit/{id}', [ServiceController::class, 'edit'])->name('services.edit');
-        Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete');
-        Route::get('/admin/airline/service/edit/{id}', [ServiceController::class, 'edit'])->name('airline-service.edit');
+        Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete')->middleware('can:Services Delete');;
+        Route::get('/admin/airline/service/edit/{id}', [ServiceController::class, 'edit'])->name('airline-service.edit')->middleware('can:Services Edit');
 
         //SLA-Crud Operation
         Route::post('/admin/airline/update/{id}', [SlaController::class, 'update'])->name('airline.update');
