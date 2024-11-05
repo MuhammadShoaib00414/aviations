@@ -60,7 +60,7 @@
             <div class="col-lg-4 col-sm-12">
                 @if ($availability->time_index == 0)
                     <div class="d-flex align-items-center">
-                        <button class="button bg-transparent border-0 ms-1 add-time-range" >
+                        <button class="button bg-transparent border-0 ms-1 add-time-range">
                             <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;"
                                 viewBox="0 0 24 24" class="icon">
                                 <path
@@ -73,7 +73,7 @@
                     </div>
                 @else
                     <div class="d-flex align-items-center">
-                        <button class="button bg-transparent border-0 ms-1 remove-time-range" >
+                        <button class="button bg-transparent border-0 ms-1 remove-time-range">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -88,12 +88,51 @@
 </div>
 @endif
 @endforeach
+<hr class="ms-9 me-2">
+<div class="row ps-10 ">
+    <div class="col-lg-2 col-sm-12">
+        <div class="form-group">
+            <strong><label class="col-form-label text-dark">{{ __('Date') }}</label></strong>
+        </div>
+    </div>
 
+    <div class="col-lg-9 col-sm-12">
+        <div class="row my-2">
+            <div class="col-lg-4 col-sm-12">
+                <div class="form-group">
+                    <input class="input rounded datepicker" type="text"
+                     value="" autocomplete="off" readonly="readonly">
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-12">
+                <div class="form-group">
+                    <input class="input rounded datepicker"
+                        type="text" value="" autocomplete="off" readonly="readonly">
+                </div>
+            </div>
+            <div class="col-lg-4 col-sm-12">
+                <div class="d-flex align-items-center">
+                    <button class="button bg-transparent border-0 ms-1 add-time-range">
+                        <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;" viewBox="0 0 24 24"
+                            class="icon">
+                            <path
+                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                stroke-width="1.5"></path>
+                            <path d="M8 12H16" stroke-width="1.5"></path>
+                            <path d="M12 16V8" stroke-width="1.5"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
 <input type="hidden" name="staff_id" id="staff_id" value="{{ $userDetail->id }}">
 <input type="hidden" name="user_profile" value="not_work_availability">
 <div class="col-lg-12 text-end">
-    <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green" style="width: 8rem !important">
+    <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green"
+        style="width: 8rem !important">
 </div>
 </div>
 
