@@ -1,13 +1,16 @@
 <div class="tab-pane text-center">
-    <label class="px-1">Flight:<b>{{ $flights[0]->flight_info }}</b></label>
-    @if($flights[0]->arr_staff_req??0 > 0)
-        <label class="px-1" >STA:<b>{{dateTimeFormate($flights[0]->sta,'d H:i')}}</b></label>
-        <label class="px-1" ><b> Arrival</b></label>
-    @else
-        <label class="px-1" >STD:<b>{{dateTimeFormate($flights[0]->std,'d H:i')}}</b></label>
-        <label class="px-1" ><b>Departure </b></label>
-    @endif
-    <label class="px-1">Airport:<b>{{ $airport_name }}</b></label>
+    <div class="d-flex justify-content-between">
+        <label class="px-1"><b>{{ $flights[0]->flight_info }}</b></label>
+        <label class="px-1"><b>FRA-LHR</b></label>
+        @if($flights[0]->arr_staff_req??0 > 0)
+            <label class="px-1" >STA:<b>{{dateTimeFormate($flights[0]->sta,'H:i')}}</b></label>
+        @else
+            <label class="px-1" >STD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
+        @endif
+        <label class="px-1" >ETA:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
+        <label class="px-1" >ETD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
+        <label class="px-1">Airport:<b>{{ $airport_name }}</b></label>
+    </div>
     <hr>
     <form>
         <input type="hidden" class="airline_id" value="{{$flights[0]->airline_id}}">
@@ -20,18 +23,17 @@
             @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
             @php($rosterServiceEmps=getRosterServices($roster->id??0, $flight_id, 0,  $flight->service_id))
             <div class="col-sm-3 mt-2">
-                <div class="row">
-                    <div class="col-10 text-start p-0">
-                        <b class="fs-9">{{dateTimeFormate($times['startTime'],'d H:i')}} - {{ dateTimeFormate($times['endTime'],'d H:i') }}</b>
+                <div class="row justify-content-center">
+                    <div class="col-10 p-0 fs-6">{{dateTimeFormate($times['startTime'],'H:i')}} - {{ dateTimeFormate($times['endTime'],'H:i') }}
                     </div>
                 </div>
-                <div class="row mb-2">
+                <div class="row justify-content-center mb-2">
                     <div class="col-10 p-0">
-                        <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $flight->abbr }}-{{ $flight->dep_staff_req??0 + $flight->arr_staff_req??0 }}</div>
+                        <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">{{ $flight->abbr }}-{{ $flight->dep_staff_req??0 + $flight->arr_staff_req??0 }}</div>
                     </div>
                 </div>
-                <div class="row mb-1">
-                    <div class="col-10 p-0">
+                <div class="row justify-content-center mb-1">
+                    <div class="col-10 p-0 ms-1">
                         <div class="input-group align-items-style">
                             <?php
                             $excludedEmployeeIds=[];
@@ -86,7 +88,7 @@
                 </div>
 
                 <div class="col-sm-4 mt-2">
-                    <div class="row mb-1 display-n">
+                    <div class="row mb-1">
                         <div class="col-2 p-0">
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
@@ -142,7 +144,7 @@
                     </div>
                 </div>
                 <div class="col-sm-4 mt-2">
-                    <div class="row mb-1 justify-content-end display-n">
+                    <div class="row mb-1 justify-content-end">
                         <div class="col-2 p-0">
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
@@ -283,7 +285,7 @@
                                     </div>
                                 </div>
                             <div class="col-sm-4 mt-2">
-                                <div class="row mb-1 display-n">
+                                <div class="row mb-1">
                                     <div class="col-2 p-0">
                                         <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                                     </div>
@@ -339,7 +341,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-4 mt-2">
-                                <div class="row mb-1 justify-content-end display-n">
+                                <div class="row mb-1 justify-content-end">
                                     <div class="col-2 p-0">
                                         <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                                     </div>
@@ -478,13 +480,14 @@
                             $('#loader').hide();
 
                             $("#addNewStaffModalMain").modal('hide');
-                                var inputDate = $(".dateFilter").val();
+                                var inputDate   = $(".dateFilter").val();
                                 var airlines    = jQuery('#airline').val();
                                 var airport     = jQuery('#airport').val();
                                 customMethod(inputDate, airlines, airport);
                                 toastr.success("Success", "Roster created successfully.", 'Success');
                         },
                         error: function (xhr) {
+                            $('#loader').hide();
                             // Handle error
                             if (xhr.status === 422) {
                                 let errors = JSON.parse(xhr.responseText).errors;

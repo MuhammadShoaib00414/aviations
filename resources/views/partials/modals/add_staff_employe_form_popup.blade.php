@@ -8,7 +8,7 @@
             <label class="float-end"><b> Selected Services</b></label>
             @foreach ($rosterServices as $rosterService)
             <div class="col-sm-3 d-flex dynamic-row">
-                <div class="label-warning-PlnStaff text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3">{{ $rosterService->flight->flight_info }} - {{ $rosterService->sla_service->abbr }} </div>&nbsp;
+                <div class="oceanBg text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3">{{ $rosterService->flight->flight_info }} - {{ $rosterService->sla_service->abbr }} </div>&nbsp;
                 <button class="rounded deleteBtn removeRowemp mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->roster_employees->id }}">X </button>
             </div>
             @endforeach
@@ -24,7 +24,7 @@
                 <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }}</option>
             @endforeach
         </select>
-        <div class="row flightData">
+        <div class="row flightData w-100" style="margin-left: 0.10rem">
         </div>
         <hr>
         <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn  float-end me-0">Save <i class="fa-save fa-solid"></i>
@@ -163,6 +163,7 @@
 
 
             $('.flight').on('change', function () {
+                $('#loader').show()
                 let flight_id      = $(this).val()
                 let date          = $('.dateFilter').val()
                 let airport_id    = $('#airport').find(":selected").val()
@@ -177,6 +178,7 @@
                         'flight_id'      : flight_id
                     },
                     success: function(data) {
+                        $('#loader').hide();
                         $(".flightData").html(data);
                         $('.dmyDatepicker').datetimepicker({
                             format:'d-M-Y',
