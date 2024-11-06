@@ -337,6 +337,7 @@
                 $('#loader').hide();
             });
             request.fail(function(jqXHR, textStatus) {
+                $('#loader').hide();
                 showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
             });
             request.always(function() {
