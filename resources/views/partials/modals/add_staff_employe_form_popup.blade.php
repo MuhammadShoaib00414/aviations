@@ -24,7 +24,7 @@
                 <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }}</option>
             @endforeach
         </select>
-        <div class="row flightData">
+        <div class="row flightData w-100" style="margin-left: 0.10rem">
         </div>
         <hr>
         <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn  float-end me-0">Save <i class="fa-save fa-solid"></i>

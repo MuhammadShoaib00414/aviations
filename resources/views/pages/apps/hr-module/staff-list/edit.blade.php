@@ -173,7 +173,7 @@
                         <div class="card-body">
 
                            <div class="row">
-                               <div class="col-lg-2 col-sm-6 fw-bolder">Days</div>
+                               <div class="col-lg-2 col-sm-6 fw-bolder">Preferred Days Off</div>
                            </div>
 
                            <div class="row mt-4">

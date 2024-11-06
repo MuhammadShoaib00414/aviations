@@ -72,6 +72,12 @@
 .display-n{
     display: none !important;
 }
+.IconCircle{
+    border: 1px solid white;
+    border-radius: 50%;
+    padding: 1px 5px;
+}
+
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
