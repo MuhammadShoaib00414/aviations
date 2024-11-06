@@ -78,12 +78,47 @@
     padding: 1px 5px;
 }
 
+
+#loader{
+    text-align: center;
+    background: rgb(0 0 0 / 31%);
+    position: fixed;
+    z-index: 100000;
+    height: 100vh;
+    width: 100%;
+    top: 0px;
+    backdrop-filter: blur(3px);
+    left: 0;
+    display: none;
+}
+
+.stLoader {
+    width: 85px;
+    padding: 17px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #3378b9;
+    --_m: conic-gradient(#0000 10%,#000), linear-gradient(#000 0 0) content-box;
+    -webkit-mask: var(--_m);
+    mask: var(--_m);
+    -webkit-mask-composite: source-out;
+    mask-composite: subtract;
+    animation: l3 1s infinite linear;
+    margin: auto;
+    position: relative;
+    top: 50%;
+}
+@keyframes l3 {to{transform: rotate(1turn)}}
+
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
         <div class="col-md-12 col-lg-12 col-xl-12 col-xxl-12 mb-md-5 mb-xl-12 clearfix">
             <div class="card">
                 <div class="card-body">
+                    <div id="loader">
+                        <div class="stLoader"></div>
+                    </div>
                     @include('pages.staff-watch.timeline')
                 </div>
             </div>
@@ -181,6 +216,7 @@
                         let parts = idString.split('-');
                         let prefix = parts[0];
                         if(prefix=='flight'){
+                            $('#loader').show()
                             let flight_id    = extractFlightID(opt.$trigger[0].id)
                             let date         = $('.dateFilter').val()
                             let airport_id   = $('#airport').find(":selected").val()
@@ -195,6 +231,8 @@
                                     'date'         : date
                                 },
                                 success: function(data) {
+                                    // Handle success
+                                    $('#loader').hide();
                                     $("#addNewStaffFormBody").html(data);
                                     $("#addNewStaffModalMain").modal('show');
                                     $('select[data-control="select2"]').each(function() {
@@ -218,6 +256,7 @@
                             });
                         }
                         if(prefix=='employee'){
+                            $('#loader').show()
                             let name          = $(this).attr('data-name');
                             let date          = $('.dateFilter').val()
                             let airport_id    = $('#airport').find(":selected").val()
@@ -235,6 +274,7 @@
                                     'airport_name'   : airport_name
                                 },
                                 success: function(data) {
+                                    $('#loader').hide();
                                     $("#addNewStaffFormBody").html(data);
                                     $("#addNewStaffModalMain").modal('show');
                                     $('select[data-control="select2"]').each(function() {

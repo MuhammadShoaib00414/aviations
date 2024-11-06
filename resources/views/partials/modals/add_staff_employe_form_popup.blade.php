@@ -163,6 +163,7 @@
 
 
             $('.flight').on('change', function () {
+                $('#loader').show()
                 let flight_id      = $(this).val()
                 let date          = $('.dateFilter').val()
                 let airport_id    = $('#airport').find(":selected").val()
@@ -177,6 +178,7 @@
                         'flight_id'      : flight_id
                     },
                     success: function(data) {
+                        $('#loader').hide();
                         $(".flightData").html(data);
                         $('.dmyDatepicker').datetimepicker({
                             format:'d-M-Y',

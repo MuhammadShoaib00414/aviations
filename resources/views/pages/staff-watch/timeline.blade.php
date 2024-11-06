@@ -318,8 +318,7 @@
                     airport: airport
                 }
             };
-
-            loading.show();
+            $('#loader').show()
             request = $.ajax(requestData);
             request.done(function(data) {
                 if (typeof data.success !== "undefined") {
@@ -335,6 +334,7 @@
                     updateFlightTracker(data);
 
                 }
+                $('#loader').hide();
             });
             request.fail(function(jqXHR, textStatus) {
                 showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
