@@ -8,7 +8,7 @@
             <label class="float-end"><b> Selected Services</b></label>
             @foreach ($rosterServices as $rosterService)
             <div class="col-sm-3 d-flex dynamic-row">
-                <div class="label-warning-PlnStaff text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3">{{ $rosterService->flight->flight_info }} - {{ $rosterService->sla_service->abbr }} </div>&nbsp;
+                <div class="oceanBg text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3">{{ $rosterService->flight->flight_info }} - {{ $rosterService->sla_service->abbr }} </div>&nbsp;
                 <button class="rounded deleteBtn removeRowemp mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->roster_employees->id }}">X </button>
             </div>
             @endforeach
