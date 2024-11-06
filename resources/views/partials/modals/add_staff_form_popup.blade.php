@@ -24,13 +24,12 @@
             @php($rosterServiceEmps=getRosterServices($roster->id??0, $flight_id, 0,  $flight->service_id))
             <div class="col-sm-3 mt-2">
                 <div class="row justify-content-center">
-                    <div class="col-10 p-0">
-                        <b class="fs-8">{{dateTimeFormate($times['startTime'],'d H:i')}} - {{ dateTimeFormate($times['endTime'],'d H:i') }}</b>
+                    <div class="col-10 p-0 fs-6">{{dateTimeFormate($times['startTime'],'H:i')}} - {{ dateTimeFormate($times['endTime'],'H:i') }}
                     </div>
                 </div>
                 <div class="row justify-content-center mb-2">
                     <div class="col-10 p-0">
-                        <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-1">{{ $flight->abbr }}-{{ $flight->dep_staff_req??0 + $flight->arr_staff_req??0 }}</div>
+                        <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">{{ $flight->abbr }}-{{ $flight->dep_staff_req??0 + $flight->arr_staff_req??0 }}</div>
                     </div>
                 </div>
                 <div class="row justify-content-center mb-1">
