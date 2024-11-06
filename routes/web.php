@@ -119,7 +119,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::prefix('flight')->group(function () {
         // Route::view('/Flights','pages.apps.flights-admin.index');
-        Route::get('/list', [FlightController::class, 'index'])->name('flights.index');
+        Route::get('/list', [FlightController::class, 'index'])->name('flights.index')->middleware('can:Flight');
         Route::get('/edit', [FlightController::class, 'editFlight'])->name('flights.editFlight');
         Route::post('/update', [FlightController::class, 'updateFlight'])->name('flights.updateFlight');
 
@@ -442,7 +442,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         //Admin Flight Numbers Begin
-        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index')->middleware('Can:Flight Numbers');
+        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index')->middleware('can:Flight Numbers');
 
         //Admin Flight Numbers End
 
@@ -689,7 +689,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/license/detach/{id}', [LicenseApprovalController::class, 'detachLicense'])->name('airline-license.delete');
 
         //Flight Type Begin
-        Route::get('flight-types', [FlightTypeController::class, 'index'])->name('flight-type.index');
+        Route::get('flight-types', [FlightTypeController::class, 'index'])->name('flight-type.index')->middleware('can:Flight Type');
         Route::get('all-flight-type', [FlightTypeController::class, 'allFlightType'])->name('flight-type.allFlightType');
         Route::post('flight-type/save', [FlightTypeController::class, 'store'])->name('flight-type.save');
         Route::get('flight-type/edit', [FlightTypeController::class, 'edit'])->name('flight-type.edit');
@@ -1657,3 +1657,11 @@ Route::get('flightaware/{flight_id}', function ($flight_id) {
 
 });
 
+use Spatie\Permission\Models\Role;
+Route::get('assign-role-to-user', function () {
+    $user = \App\Models\User::find(3);
+    $role = Role::where('id',1)->first();
+    if (!empty($role)) {
+        $user->assignRole($role->name);
+    }
+});

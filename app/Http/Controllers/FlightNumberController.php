@@ -70,17 +70,17 @@ class FlightNumberController extends Controller
                     ->addColumn('actions', function ($row) {
                         $editButton = '';
                         $deleteButton = '';
-                    
+
                         // Check if the user has permission to edit flight numbers
                         if (auth()->user()->can('Airline Detail Flight Numbers Edit')) {
                             $editButton = '<button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber rounded-start" data-id="'.$row->id.'">Edit</button>';
                         }
-                    
+
                         // Check if the user has permission to delete flight numbers
                         if (auth()->user()->can('Airline Detail Flight Numbers Delete')) {
                             $deleteButton = '<button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber rounded-end" data-id="'.$row->id.'">Delete</button>';
                         }
-                    
+
                         // Only return buttons that the user has permission for
                         return '<td>
                                     <div class="btn-group btn-group-sx" style="padding: 0px;">'
@@ -88,7 +88,7 @@ class FlightNumberController extends Controller
                                 '</div>
                                 </td>';
                     })
-                    
+
                     ->addIndexColumn()
                     ->rawColumns(['sel','airline_name','flight_info','flight_type','departure_airport','arrival_airport', 'actions'])
                     ->make(true);
@@ -222,7 +222,7 @@ class FlightNumberController extends Controller
         }*/
     }
 
-    public function B($id) {
+    public function edit($id) {
         $flight_number = FlightNumber::where('id',$id)->first();
         $flighttypes = Flighttype::all();
         $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
