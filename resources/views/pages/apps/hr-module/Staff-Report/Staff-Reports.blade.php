@@ -1599,13 +1599,13 @@
                     paging: true,
                     pageLength: 500,
                     lengthMenu: [
-                        [10, 25, 50, 100, -1],
-                        [10, 25, 50, 100, "All"]
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
                     ],
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
-                        leftColumns: 4
+                        leftColumns: 3
                     },
 
                     ajax: {
