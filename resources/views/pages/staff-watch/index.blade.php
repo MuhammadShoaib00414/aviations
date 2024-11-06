@@ -261,6 +261,7 @@
                                     initDateTimePicker();
                                 },
                                 error: function(xhr, status, error) {
+                                    $('#loader').hide();
                                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
                                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                 }
@@ -303,6 +304,7 @@
                                     initDateTimePicker();
                                 },
                                 error: function(xhr, status, error) {
+                                    $('#loader').hide();
                                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
                                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                 }

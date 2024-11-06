@@ -45,7 +45,7 @@
                 <div class="col-sm-12 ">
                 @foreach ($rosterServiceEmps as $rosterServiceEmp)
 
-                <span class="fs-9">{{ $rosterServiceEmp->roster_employees->get_employee->first_name }} {{ $rosterServiceEmp->roster_employees->get_employee->last_name }}</span>
+                <span class="fs-9">{{ $rosterServiceEmp->get_employee->first_name }} {{ $rosterServiceEmp->get_employee->last_name }}</span>
                 <br>
                 @endforeach
                 </div>

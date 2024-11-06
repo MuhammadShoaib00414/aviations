@@ -7,9 +7,10 @@
         <div class="row">
             <label class="float-end"><b> Selected Services</b></label>
             @foreach ($rosterServices as $rosterService)
+
             <div class="col-sm-3 d-flex dynamic-row">
-                <div class="oceanBg text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3">{{ $rosterService->flight->flight_info }} - {{ $rosterService->sla_service->abbr }} </div>&nbsp;
-                <button class="rounded deleteBtn removeRowemp mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->roster_employees->id }}">X </button>
+                <div class="oceanBg text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }} </div>&nbsp;
+                <button class="rounded deleteBtn removeRowemp mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->id }}">X </button>
             </div>
             @endforeach
         </div>
@@ -143,6 +144,7 @@
                                 toastr.success("Success", "Roster created successfully.", 'Success');
                         },
                         error: function (xhr) {
+                            $('#loader').hide();
                             // Handle error
                             if (xhr.status === 422) {
                                 let errors = JSON.parse(xhr.responseText).errors;
@@ -187,6 +189,7 @@
                         initDateTimePicker();
                     },
                     error: function(xhr, status, error) {
+                        $('#loader').hide();
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
