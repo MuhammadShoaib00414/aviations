@@ -128,7 +128,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     });
-    Route::view('/Upload-Delay', 'pages.apps.delay_codes.upload_delay');
+
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
     Route::view('/Create-Schedule', 'pages.apps.flight-schedule.Create-Schedule');
     Route::view('/Upload-Schedule', 'pages.apps.flight-schedule.Upload-Schedule');
@@ -363,7 +363,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('admin/staff-location', StaffLocationController::class);
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
-        Route::resource('/admin/airlines', AirlineController::class);
+        Route::resource('/admin/airlines', AirlineController::class); 
 
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
@@ -438,7 +438,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         //Admin Flight Numbers Begin
-        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index');
+        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index')->middleware('Can:Flight Numbers');
 
         //Admin Flight Numbers End
 

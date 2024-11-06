@@ -17,6 +17,8 @@ class GenericRoleAndPermissionSeeder extends Seeder
      */
     public function run(): void
     {
+
+        
         $permission_arrays = [
             'Admin' => [
                 'Airline' => [
@@ -597,6 +599,287 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'View',
                     'Edit',
                 ],
+            ],
+            'OCC'   =>  [
+                'Flight Comms'    =>  [
+                    'Flights'    =>  [
+                        'View'
+                    ],
+                    'TRC'    =>  [
+                        'View',
+                        'Edit',
+                    ],
+                    'CHECK IN'    =>  [
+                        'View',
+                        'Edit',
+                    ],
+                    'SSR'    =>  [
+                        'View',
+                        'Edit',
+                    ],
+                    'ARR'    =>  [
+                        'View',
+                        'Edit',
+                    ],
+                    'PTS'    =>  [
+                        'View',
+                        'Edit',
+                    ],
+                    'DSR'    =>  [
+                        'View',
+                        'Edit',
+                    ],
+                    'FHR'    =>  [
+                        'View',
+                        'Edit',
+                    ],
+                    'STAFF'    =>  [
+                        'View',
+                        'Edit',
+                    ],
+                    'OCC'    =>  [
+                        'View',
+                        'Edit',
+                    ],
+                    'PIC'    =>  [
+                        'View',
+                    ],
+                    'MVT'    =>  [
+                        'View',
+                    ],
+                    'LDM'    =>  [
+                        'View',
+                    ],
+                    'LIR'    =>  [
+                        'View',
+                    ],
+                    'LDS'    =>  [
+                        'View',
+                    ],
+                    'NOTOC'    =>  [
+                        'View',
+                    ],
+                    'CPM'    =>  [
+                        'View',
+                    ],
+                    'PAL/CAL'    =>  [
+                        'View',
+                    ],
+                    'PSM'    =>  [
+                        'View',
+                    ],
+                    'PTM'    =>  [
+                        'View',
+                    ],
+                    'SOD'    =>  [
+                        'View',
+                    ]
+                ],
+                'Flight Tracker'    =>  [
+                    'Flights'    =>  [
+                        'View'
+                    ],
+                    'Flights Messages'    =>  [
+                        'View'
+                    ],
+                    'Single Airline Flight Tracker'    =>  [
+                        'Flights'    =>  [
+                            'View'
+                        ],
+                        'Flight Messages'    =>  [
+                            'View'
+                        ],
+                        'PRL'    =>  [
+                            'View'
+                        ],
+                        'PNL'    =>  [
+                            'View'
+                        ],
+                        'MVT'    =>  [
+                            'View'
+                        ],
+                        'LDM'    =>  [
+                            'View'
+                        ],
+                        'LIR'    =>  [
+                            'View'
+                        ],
+                        'CPM'    =>  [
+                            'View'
+                        ],
+                        'CAL'    =>  [
+                            'View'
+                        ],
+                        'PSM'    =>  [
+                            'View'
+                        ],
+                        'PTM'    =>  [
+                            'View'
+                        ],
+                        'LDS'    =>  [
+                            'View'
+                        ],
+                        'NOCTOC'    =>  [
+                            'View'
+                        ],
+                        'ONLOAD'    =>  [
+                            'View'
+                        ],
+                        'OTHS'    =>  [
+                            'View'
+                        ],
+                        'SOD'    =>  [
+                            'View'
+                        ],
+                        'SOD History'    =>  [
+                            'View'
+                        ]
+                    ]
+                ],
+                'Flight Schedule'   =>  [
+                    'Active'    =>  [
+                        'View'
+                    ],
+                    'Draft'    =>  [
+                        'Publish',
+                        'View'
+                    ],
+                    'Create Schedule'    =>  [
+                        'Create'
+                    ],
+                    'Upload Schedule'    =>  [
+                        'Create'
+                    ],
+                ],
+                'Flight Watch'   =>  [
+                    'Timeline'    =>  [
+                        'View'
+                    ],
+                    'Flights'    =>  [
+                        'Departure'    =>  [
+                            'View'
+                        ],
+                        'Arrival'    =>  [
+                            'View'
+                        ],
+                        'All'    =>  [
+                            'View'
+                        ]
+                    ],
+                    'Flight Messages'    =>  [
+                        'Messages Recieved'    =>  [
+                            'View'
+                        ],
+                        'Manual Entry'    =>  [
+                            'Cretae'
+                        ]
+                    ],
+                    'Flight Information'    =>  [
+                        'Flight Details'    =>  [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ],
+                        'Staff'    =>  [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ]
+                    ],
+                    'MVT'    =>  [
+                        'Departure'    =>  [
+                            'Create',
+                            'View',
+                            'Edit',
+                        ],
+                        'Arrival'    =>  [
+                            'Create',
+                            'View',
+                            'Edit',
+                        ]
+                    ],
+                ],
+                'Turnaround Watch'   =>  [
+                    'Turnaround Service'    =>  [
+                        'View'
+                    ],
+                    'Turnaround Details'    =>  [
+                        'View'
+                    ],
+                ],
+                'Monthly Statics'    =>  [
+                    'View'
+                ],
+                'OPS Report'    =>  [
+                    'View'
+                ],
+                'Pax Report'    =>  [
+                    'List'    =>  [
+                        'View'
+                    ],
+                    'PAX Report Detail'    =>  [
+                        'Arrivals'    =>  [
+                            'View'
+                        ],
+                        'Departures'    =>  [
+                            'View'
+                        ]
+                    ],
+                ],
+                'PAX Detailed Report'    =>  [
+                    'View'
+                ],
+                'PTS Report'    =>  [
+                    'View'
+                ],
+                'Pax Transfer Report'    =>  [
+                    'List'    =>  [
+                        'View'
+                    ],
+                    'Summary'    =>  [
+                        'View'
+                    ]
+                ],
+                'OTP'    =>  [
+                    'By Station'    =>  [
+                        'View'
+                    ],
+                    'Network'    =>  [
+                        'Dashboard'    =>  [
+                            'View'
+                        ],
+                        'Delayed Flights'    =>  [
+                            'View'
+                        ],
+                    ],
+                ],
+                'SCM Report'    =>  [
+                    'Create'    =>  [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'SCM'    =>  [
+                        'View'
+                    ],
+                ],
+                'ULD Reports'    =>  [
+                    'ULD Movement'    =>  [
+                        'View'
+                    ],
+                    'ULD Stock by type'    =>  [
+                        'View'
+                    ],
+                    'ULD Stock by ID'    =>  [
+                        'View'
+                    ],
+                    'ULD Search'    =>  [
+                        'View'
+                    ],
+                ]
             ],
         ];
 

@@ -1,46 +1,66 @@
 <div class="tab-content">
     <ul class="nav nav-tabs nav-line-tabs" role="tablist" style="border-bottom: none;">
+        @can('Airline Detail A/c Type')
         <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="true" href="#tabactype" data-bs-toggle="tab" class="nav-link top-button py-0 px-2 fs-6 mt-2 active" style="background:#eeeeef;border-radius: 0;margin: 4px;color: black;">
+            <a role="tab" aria-selected="true" href="#tabactype" data-bs-toggle="tab"
+                class="nav-link top-button py-0 px-2 fs-6 mt-2 active"
+                style="background:#eeeeef;border-radius: 0;margin: 4px;color: black;">
                 A/C Type
             </a>
         </li>
+        @endCan
+        @can('Airline Detail Sub Fleet')
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2" role="tab" aria-selected="false" href="#tabsubfleet" data-bs-toggle="tab" style="background: #eeeeef;border-radius: 0;margin: 4px;color: black;" tabindex="-1">
+            <a class="nav-link top-button py-0 px-2 fs-6 mt-2" role="tab" aria-selected="false" href="#tabsubfleet"
+                data-bs-toggle="tab" style="background: #eeeeef;border-radius: 0;margin: 4px;color: black;"
+                tabindex="-1">
                 Sub Fleet
             </a>
         </li>
+        @endCan
+        @can('Airline Detail A/c Registration')
         <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button py-0 px-2 fs-6 mt-2" role="tab" aria-selected="false" href="#tabreg" data-bs-toggle="tab" style="background: #eeeeef;border-radius: 0;margin: 4px;color: black;" tabindex="-1">
+            <a class="nav-link top-button py-0 px-2 fs-6 mt-2" role="tab" aria-selected="false" href="#tabreg"
+                data-bs-toggle="tab" style="background: #eeeeef;border-radius: 0;margin: 4px;color: black;"
+                tabindex="-1">
                 A/C Registration
             </a>
         </li>
+        @endCan
+
     </ul>
 
     <div class="tab-pane fade active show" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
         <div class="add-search row align-items-center mt-md-1">
             <div class="tab-content">
-                <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel"
+                    aria-labelledby="flightsTab-tab">
                     <div class="row mt-2">
                         <div class="col searchCol ">
                             <div class="d-flex align-items-center position-relative">
-                                <i  >
+                                <i>
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search" fdprocessedid="1ijwd">
+                                <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch"
+                                    name="datatables-search" class="input rounded py-2 w-250px ps-4"
+                                    placeholder="Search" fdprocessedid="1ijwd">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 ">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
+                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
+                                    fdprocessedid="5ytvr9">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
                                     Export
                                 </button>
-                                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                                     </div>
@@ -56,14 +76,17 @@
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="6e9sr">
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end"
+                                        fdprocessedid="6e9sr">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
                                         Filters
                                     </button>
-                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                        id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -72,7 +95,8 @@
                                             <section class="mb-10">
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                                    <select class="form-select form-select-sm form-select-solid"
+                                                        name="filter_status" id="filter_status">
 
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
@@ -81,8 +105,13 @@
                                             </section>
 
                                             <div class="d-flex justify-content-end">
-                                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                                <button
+                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="reset">Reset</button>
+                                                <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -99,41 +128,41 @@
         <div class="data-table table-responsive align-middle">
             <table class="table mt-4 align-middle" id="kt_table_handling_aircraft">
                 <thead class="text-center">
-                <tr>
-                    <th rowspan="2" class="px-1 align-middle">Id</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="5">Specialization</th>
-                </tr>
-                <tr>
-                    <th class="px-5 align-middle" nowrap="nowrap">Name</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">F</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">C</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">W</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Y</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Crew</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">passenger</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Speed</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Ceiling</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Range</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">MTOW</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Landing Weight</th>
+                    <tr>
+                        <th rowspan="2" class="px-1 align-middle">Id</th>
+                        <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
+                        <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
+                        <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
+                        <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
+                        <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
+                        <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>
+                        <th rowspan="1" class="px-5 align-middle" colspan="5">Specialization</th>
+                    </tr>
+                    <tr>
+                        <th class="px-5 align-middle" nowrap="nowrap">Name</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">F</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">C</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">W</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Y</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Crew</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">passenger</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Speed</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Ceiling</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Range</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">MTOW</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Landing Weight</th>
 
-                </tr>
+                    </tr>
                 </thead>
                 <tbody>
 
@@ -146,27 +175,32 @@
         <!-- Subfleet Content -->
         <div class="add-search row align-items-center mt-md-1">
             <div class="tab-content">
-                <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel"
+                    aria-labelledby="flightsTab-tab">
                     <div class="row">
                         <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i  >
+                                <i>
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" data-kt-docs-filter="search" name="datatables-search" class="form-control form-control-solid w-250px ps-15" placeholder="Search ">
+                                <input type="text" data-kt-docs-filter="search" name="datatables-search"
+                                    class="form-control form-control-solid w-250px ps-15" placeholder="Search ">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
                                     Export
                                 </button>
-                                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -184,14 +218,16 @@
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
                                         Filters
                                     </button>
-                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                        id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -200,7 +236,8 @@
                                             <section class="mb-10">
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                                    <select class="form-select form-select-sm form-select-solid"
+                                                        name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -208,8 +245,13 @@
                                             </section>
 
                                             <div class="d-flex justify-content-end">
-                                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                                <button
+                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="reset">Reset</button>
+                                                <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -225,41 +267,41 @@
         <div class="data-table table-responsive align-middle">
             <table class="table mt-4 align-middle" id="kt_table_handling_subfleet">
                 <thead class="text-center">
-                <tr>
-                    <th rowspan="2" class="px-1 align-middle">Id</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
-                    <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>
-                    <th rowspan="1" class="px-5 align-middle" colspan="5">Specialization</th>
-                </tr>
-                <tr>
-                    <th class="px-5 align-middle" nowrap="nowrap">Name</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">F</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">C</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">W</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Y</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Crew</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">passenger</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Speed</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Ceiling</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Range</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">MTOW</th>
-                    <th class="px-5 align-middle" nowrap="nowrap">Landing Weight</th>
+                    <tr>
+                        <th rowspan="2" class="px-1 align-middle">Id</th>
+                        <th rowspan="1" class="px-5 align-middle" colspan="3">Aircraft Type</th>
+                        <th rowspan="1" class="px-5 align-middle" colspan="3">Airline</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Sub Fleet</th>
+                        <th rowspan="1" class="px-5 align-middle" colspan="4">Default Configuration</th>
+                        <th colspan="2" class="px-5 align-middle" nowrap="nowrap">FCM Requirements</th>
+                        <th colspan="2" class="px-5 align-middle" nowrap="nowrap">CCM Requirements</th>
+                        <th colspan="2" class="px-5 align-middle" nowrap="nowrap"> Configuration</th>
+                        <th rowspan="1" class="px-5 align-middle" colspan="5">Specialization</th>
+                    </tr>
+                    <tr>
+                        <th class="px-5 align-middle" nowrap="nowrap">Name</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Airline</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">IATA</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">ICAO</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">F</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">C</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">W</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Y</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Minimum</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Policy</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Crew</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">passenger</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Speed</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Ceiling</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Range</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">MTOW</th>
+                        <th class="px-5 align-middle" nowrap="nowrap">Landing Weight</th>
 
-                </tr>
+                    </tr>
                 </thead>
                 <tbody>
 
@@ -272,27 +314,32 @@
 
         <div class="add-search row align-items-center mt-md-1">
             <div class="tab-content">
-                <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
+                <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel"
+                    aria-labelledby="flightsTab-tab">
                     <div class="row">
                         <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i  >
+                                <i>
                                     <span class="path1"></span>
                                     <span class="path2"></span>
                                 </i>
-                                <input type="text" data-kt-filter="search" name="datatables-search" class="form-control form-control-solid w-250px ps-15" placeholder="Search ">
+                                <input type="text" data-kt-filter="search" name="datatables-search"
+                                    class="form-control form-control-solid w-250px ps-15" placeholder="Search ">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
                             <div class="d-flex justify-content-end exportBtns">
-                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
+                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                     <i class="ki-duotone ki-exit-up fs-2">
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
                                     Export
                                 </button>
-                                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                                <div id="kt_datatable_export_menu"
+                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                    data-kt-menu="true">
                                     <div class="menu-item px-3">
                                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                                             clipboard</a>
@@ -310,14 +357,16 @@
                                 </div>
                                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                                 <div data-kt-docs-table-toolbar="base">
-                                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-filter fs-2">
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
                                         Filters
                                     </button>
-                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                        id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -326,7 +375,8 @@
                                             <section class="mb-10">
                                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                                    <select class="form-select form-select-sm form-select-solid"
+                                                        name="filter_status" id="filter_status">
                                                         <option selected="" value="Y">Online</option>
                                                         <option value="N">Offline</option>&gt;
                                                     </select>
@@ -334,8 +384,13 @@
                                             </section>
 
                                             <div class="d-flex justify-content-end">
-                                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                                <button
+                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="reset">Reset</button>
+                                                <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="filter">Apply</button>
                                             </div>
                                         </div>
                                     </div>
@@ -351,38 +406,38 @@
         <div class="data-table table-responsive align-middle">
             <table class="table mt-4 align-middle" id="kt_table_handling_aircraft_registration">
                 <thead class="text-center">
-                <tr>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">AC Reg</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MVT</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">HEX Code</th>
-                    <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Type</th>
-                    <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Airline</th>
-                    <th colspan="4" class="px-5 align-middle" nowrap="nowrap">Configuration</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Engine</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Delivered</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MSN</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Line Number</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">First Flight</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Status</th>
-                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Email Forwarding</th>
-{{--                    <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>--}}
+                    <tr>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">No</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">AC Reg</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MVT</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">HEX Code</th>
+                        <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Type</th>
+                        <th colspan="3" class="px-5 align-middle" nowrap="nowrap">Airline</th>
+                        <th colspan="4" class="px-5 align-middle" nowrap="nowrap">Configuration</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Flexi Config</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Engine</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Delivered</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">MSN</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Line Number</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">First Flight</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Status</th>
+                        <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Email Forwarding</th>
+                        {{-- <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>--}}
 
 
-                </tr>
-                <tr>
-                    <th nowrap="nowrap" class="px-5">IATA</th>
-                    <th nowrap="nowrap" class="px-5">ICAO</th>
-                    <th nowrap="nowrap" class="px-5">Subfleet</th>
-                    <th nowrap="nowrap" class="px-5">Name</th>
-                    <th nowrap="nowrap" class="px-5">IATA</th>
-                    <th nowrap="nowrap" class="px-5">ICAO</th>
-                    <th nowrap="nowrap" class="px-5">F</th>
-                    <th nowrap="nowrap" class="px-5">C</th>
-                    <th nowrap="nowrap" class="px-5">W</th>
-                    <th nowrap="nowrap" class="px-5">Y</th>
-                </tr>
+                    </tr>
+                    <tr>
+                        <th nowrap="nowrap" class="px-5">IATA</th>
+                        <th nowrap="nowrap" class="px-5">ICAO</th>
+                        <th nowrap="nowrap" class="px-5">Subfleet</th>
+                        <th nowrap="nowrap" class="px-5">Name</th>
+                        <th nowrap="nowrap" class="px-5">IATA</th>
+                        <th nowrap="nowrap" class="px-5">ICAO</th>
+                        <th nowrap="nowrap" class="px-5">F</th>
+                        <th nowrap="nowrap" class="px-5">C</th>
+                        <th nowrap="nowrap" class="px-5">W</th>
+                        <th nowrap="nowrap" class="px-5">Y</th>
+                    </tr>
                 </thead>
             </table>
         </div>
@@ -393,7 +448,7 @@
 @push('scripts')
     <script>
         // DataTables for Aircraft Type
-        var aicraftTable= $('#kt_table_handling_aircraft').DataTable({
+        var aicraftTable = $('#kt_table_handling_aircraft').DataTable({
             processing: true,
             serverSide: true,
             pageLength: 500,
@@ -461,14 +516,14 @@
             ],
             order: [[1, 'ASC']]
         });
-        $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
+        $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
             var searchText = $(this).val();
             aicraftTable.search(searchText).draw();
         });
 
 
         // DataTables for Subfleet
-       var subfleetTable= $('#kt_table_handling_subfleet').DataTable({
+        var subfleetTable = $('#kt_table_handling_subfleet').DataTable({
             processing: true,
             serverSide: true,
             pageLength: 500,
@@ -531,12 +586,12 @@
             ],
             order: [[1, 'ASC']]
         });
-        $('[data-kt-docs-filter="search"]').on('keyup', function() {
+        $('[data-kt-docs-filter="search"]').on('keyup', function () {
             var searchText = $(this).val();
             subfleetTable.search(searchText).draw();
         });
 
-        var aircraftRegTable=$('#kt_table_handling_aircraft_registration').DataTable({
+        var aircraftRegTable = $('#kt_table_handling_aircraft_registration').DataTable({
             processing: true,
             serverSide: true,
             paging: true,
@@ -683,7 +738,7 @@
             ],
             order: [[1, 'ASC']]
         });
-        $('[data-kt-filter="search"]').on('keyup', function() {
+        $('[data-kt-filter="search"]').on('keyup', function () {
             var searchText = $(this).val();
             aircraftRegTable.search(searchText).draw();
         });
