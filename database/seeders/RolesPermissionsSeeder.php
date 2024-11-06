@@ -131,3 +131,4 @@ class RolesPermissionsSeeder extends Seeder
         }
     }
 }
+
