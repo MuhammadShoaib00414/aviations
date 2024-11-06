@@ -444,6 +444,7 @@ class StaffWatchController extends Controller
 
         $employees = Employee::with('user')
                             ->whereHas('user', function ($query) use ($airport_id) {$query->where('airport_id', $airport_id);})
+                            ->orderBy('first_name')
                             ->get();
         return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster'));
 
