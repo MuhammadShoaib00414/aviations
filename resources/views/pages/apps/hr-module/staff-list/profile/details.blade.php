@@ -38,7 +38,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <div class="form-icon-user">
-                        {{ Form::text('passport_doi', null, ['class' => 'input rounded h-30px d_week current_date datepicker', 'autocomplete' => 'off']) }}
+                        {{ Form::text('passport_doi', null, ['class' => 'input rounded h-30px d_week  datepicker', 'autocomplete' => 'off']) }}
                     </div>
                 </div>
 
@@ -178,7 +178,7 @@
                 </div>
                 <div class="col-7 px-0">
                     <div class="form-icon-user">
-                        {{ Form::text('date_of_termination', null, ['class' => 'input rounded h-30px d_week current_date datepicker', 'autocomplete' => 'off']) }}
+                        {{ Form::text('date_of_termination', null, ['class' => 'input rounded h-30px d_week  datepicker', 'autocomplete' => 'off']) }}
                     </div>
                 </div>
             </div>

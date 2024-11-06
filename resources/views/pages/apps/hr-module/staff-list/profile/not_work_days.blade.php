@@ -60,7 +60,7 @@
             <div class="col-lg-4 col-sm-12">
                 @if ($availability->time_index == 0)
                     <div class="d-flex align-items-center">
-                        <button class="button bg-transparent border-0 ms-1 add-time-range">
+                        <button class=" bg-transparent border-0 ms-1 add-time-range">
                             <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;"
                                 viewBox="0 0 24 24" class="icon">
                                 <path
@@ -73,7 +73,7 @@
                     </div>
                 @else
                     <div class="d-flex align-items-center">
-                        <button class="button bg-transparent border-0 ms-1 remove-time-range">
+                        <button class=" bg-transparent border-0 ms-1 remove-time-range">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
                                 <path stroke-linecap="round" stroke-linejoin="round"
                                     d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
@@ -153,7 +153,8 @@
         // Initialize Flatpickr on existing elements
         initializeFlatpickr('.time-range input[type="text"]');
 
-        $(document).on('click', '.add-time-range', function() {
+        $(document).on('click', '.add-time-range', function(e) {
+             e.preventDefault();
             var mainContainer = $(this).parents('.main-container');
             var timeRangesContainer = mainContainer.find('.time-ranges');
             var timeRangeContainer = timeRangesContainer.find('.time-range');
