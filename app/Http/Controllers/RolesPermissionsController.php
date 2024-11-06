@@ -17,6 +17,8 @@ class RolesPermissionsController extends Controller
     // Display the list of roles and their permissions
     public function index()
     {
+
+        
         // ::with('role', 'permission')->
         $roles = Role::all();
         return view('pages.apps.roles.index', compact('roles'));
@@ -25,6 +27,17 @@ class RolesPermissionsController extends Controller
 
     public function create()
     {
+
+               
+        // $role = Role::findByName('admin');
+        // $permissions = $role->permissions;
+
+        // // If you want to get just the permission names
+        // $permissionNames = $role->permissions->pluck('name');
+
+        // // Displaying permissions
+        // dd($permissionNames);
+
         $modules = Module::with('childModules')->where('parent_id', 0)->get();
         $permissionsByModule = [];
 
@@ -32,7 +45,7 @@ class RolesPermissionsController extends Controller
             $moduleRow = [
                 "name"          => $module->name,
                 "permission_id" => $module->permission ? $module->permission->id : "",
-                "row_span"      => 1,
+                "row_span"      => 0,
             ];
 
             $childrenLinks = [];
@@ -118,7 +131,7 @@ class RolesPermissionsController extends Controller
                         "row_span"      => 1,
                     ];
 
-                    $childRowSpan += 1;
+                    $childRowSpan = 1;
                 }
 
                 $childrenLinks[] = [
@@ -141,6 +154,7 @@ class RolesPermissionsController extends Controller
     // Store a new role-permission assignment
     public function store(Request $request)
     {
+        // dd($request->all());
         $request->validate([
             'name' => 'required|unique:roles,name',
         ]);
@@ -161,87 +175,125 @@ class RolesPermissionsController extends Controller
      */
     public function edit($id)
     {
-       
         $role = Role::find($id);
-        // $permissionsByModule = $this->permissionsByModule();
+        
+        $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray();
+
         $modules = Module::with('childModules')->where('parent_id', 0)->get();
         $permissionsByModule = [];
 
         foreach ($modules as $module) {
-            $records    =   [
-                "name"          =>  $module->name,
-                "permission_id" =>  $module->permission ? $module->permission->id : "",
-                "row_span"      =>  1,
+            $moduleRow = [
+                "name"          => $module->name,
+                "permission_id" => $module->permission ? $module->permission->id : "",
+                "row_span"      => 0,
             ];
 
+            $childrenLinks = [];
             foreach ($module->childModules as $child) {
-
-                $subLinks = [];
-                $row_span = 0;
-                if (count($child->childModules) > 0) {
+                $subLinks   =   [];
+                $childRowSpan = 0;
+                $subLinks1  =   [];
+                if ($child->childModules->isNotEmpty()) {
                     foreach ($child->childModules as $child1) {
-                        $permissions    =   [];
-                        if (isset($child1->permissions) && count($child1->permissions) > 0) {
-                            $actions = ['Create', 'View', 'Delete', 'Edit'];
+                        $subLinks1 = [];
+                        $child1RowSpan = 0;
+
+                        if ($child1->childModules->isNotEmpty()) {
+                            foreach ($child1->childModules as $child2) {
+                                $permissions = [];
+                                foreach ($child2->permissions as $permission) {
+                                    if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                                        $permissions[] = [
+                                            'permission_id' => $permission->id,
+                                            'name'          => $matches[1],
+                                        ];
+                                    }
+                                }
+
+                                $subLinks1[] = [
+                                    "name"          => $child2->name,
+                                    "permission_id" => $child2->permission ? $child2->permission->id : "",
+                                    "children"      => $permissions,
+                                    "row_span"      => 1, // Each child2 counts as 1 row span
+                                ];
+                                $child1RowSpan += 1;
+                            }
+                        } else {
+                            $permissions = [];
                             foreach ($child1->permissions as $permission) {
-                                if (preg_match('/\b(Create|View|Delete|Edit)$/', $permission->name, $matches)) {
+                                if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
                                     $permissions[] = [
                                         'permission_id' => $permission->id,
-                                        'name' => $matches[1],
+                                        'name'          => $matches[1],
                                     ];
                                 }
                             }
+
+                            $subLinks1[] = [
+                                "name"          => "",
+                                "permission_id" => "",
+                                "children"      => $permissions,
+                                "row_span"      => 1,
+                            ];
+                            $child1RowSpan += 1;
                         }
-                        $row_span += 1;
-                        $records['row_span'] += 1;
-                        $subLinks[]  =   [
-                            "name"          =>  $child1->name,
-                            "permission_id" =>  $child1->permission ? $child1->permission->id : "",
-                            "children"      =>  $permissions,
+
+                        $subLinks[] = [
+                            "name"          => $child1->name,
+                            "permission_id" => $child1->permission ? $child1->permission->id : "",
+                            "children"      => $subLinks1,
+                            "row_span"      => $child1RowSpan,
                         ];
+                        $childRowSpan += $child1RowSpan;
                     }
                 } else {
-                    $permissions    =   [];
-                    if (isset($child->permissions) && count($child->permissions) > 0) {
-                        $actions = ['Create', 'View', 'Delete', 'Edit'];
-                        foreach ($child->permissions as $permission) {
-                            if (preg_match('/\b(Create|View|Delete|Edit)$/', $permission->name, $matches)) {
-                                $permissions[] = [
-                                    'permission_id' => $permission->id,
-                                    'name' => $matches[1],
-                                ];
-                            }
+                    $permissions = [];
+                    foreach ($child->permissions as $permission) {
+                        if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                            $permissions[] = [
+                                'permission_id' => $permission->id,
+                                'name'          => $matches[1],
+                            ];
                         }
                     }
-                    $row_span += 1;
-                    $subLinks[]  =   [
-                        "name"          =>  "",
-                        "permission_id" =>  "",
-                        "children"      =>  $permissions,
+
+                    $subLinks1[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $permissions,
+                        "row_span"      => 1,
                     ];
+
+                    $subLinks[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $subLinks1,
+                        "row_span"      => 1,
+                    ];
+
+                    $childRowSpan = 1;
                 }
 
-                $records['children'][] = [
-                    "name"          =>  $child->name,
-                    "permission_id" =>  $child->permission ? $child->permission->id : "",
-                    "children"      =>  $subLinks,
-                    "row_span"      =>  $row_span,
+                $childrenLinks[] = [
+                    "name"          => $child->name,
+                    "permission_id" => $child->permission ? $child->permission->id : "",
+                    "children"      => $subLinks,
+                    "row_span"      => $childRowSpan,
                 ];
-
+                $moduleRow['row_span'] += $childRowSpan;
             }
 
-            $permissionsByModule[] = $records;
+            $moduleRow['children'] = $childrenLinks;
+            $permissionsByModule[] = $moduleRow;
         }
-        $role_has_permissions = DB::table('role_has_permissions')->where('role_id', $role->id)->pluck('permission_id')->toArray();
        
-        // return view('pages.apps.roles.add-role', compact('permissionsByModule'));
         return view('pages.apps.roles.edit', compact('role', 'permissionsByModule','role_has_permissions'));
     }
 
     // Update a role-permission assignment
     public function update(Request $request, $id)
     {
-        // dd($id, $request->all());
         $request->validate([
             'name' => [
                 'required',

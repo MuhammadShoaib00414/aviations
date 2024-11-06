@@ -164,8 +164,19 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/user/{id}/logs', [UserManagementController::class, 'viewUserLog'])->name('user.logs');
 
 
+
     Route::name('hr.')->group(function () {
-        Route::resource('/hr/staff', StaffController::class);
+        // Route::resource('/hr/staff', StaffController::class);
+
+        Route::group(['middleware' => 'auth'], function () {
+            Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff View');
+            Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Staff Create');
+            Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store')->middleware('can:Staff Create');
+            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit')->middleware('can:Staff Edit');
+            Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff Edit');
+            Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff Delete');
+        });
+
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
         Route::get('/hr/getreportouser', [StaffController::class, 'getreportouser'])->name('getreportouser');
 
@@ -431,7 +442,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         //Admin Flight Numbers Begin
-        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index');
+        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index')->middleware('Can:Flight Numbers');
 
         //Admin Flight Numbers End
 
@@ -441,12 +452,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // });
         // Route::resource('/admin/services', ServiceController::class);
         Route::view('/FHR-Report', 'pages.apps.airlines.partials.airline.fhr-detail-report');
-        Route::get('/admin/services', [ServiceController::class, 'index'])->name('services.index');
-        Route::get('/admin/services/create', [ServiceController::class, 'create'])->name('services.create');
+        Route::get('/admin/services', [ServiceController::class, 'index'])->name('services.index')->middleware('can:Services');
+        Route::get('/admin/services/create', [ServiceController::class, 'create'])->name('services.create')->middleware('can:Services Create');
         Route::post('admin/airline/service/add', [ServiceController::class, 'store'])->name('services.store');
         Route::get('/admin/services/edit/{id}', [ServiceController::class, 'edit'])->name('services.edit');
-        Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete');
-        Route::get('/admin/airline/service/edit/{id}', [ServiceController::class, 'edit'])->name('airline-service.edit');
+        Route::delete('/admin/airline/service/delete/{id}', [ServiceController::class, 'delete'])->name('airline-service.delete')->middleware('can:Services Delete');;
+        Route::get('/admin/airline/service/edit/{id}', [ServiceController::class, 'edit'])->name('airline-service.edit')->middleware('can:Services Edit');
 
         //SLA-Crud Operation
         Route::post('/admin/airline/update/{id}', [SlaController::class, 'update'])->name('airline.update');
@@ -693,13 +704,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('flight-tracker.index');
 
-        Route::get('flight-tracker-data',[FlightTrackerController::class,'flightTrackerData'])->name('flight-tracker.flightTrackerData');
-        Route::get('ft-flight-messages',[FlightTrackerController::class,'flightMessages'])->name('flight-tracker.flightMessages');
-        Route::get('ft-airline-flight-numbers',[FlightTrackerController::class,'flightNumbersByAirline'])->name('flight-tracker.flightNumbersByAirline');
+        Route::get('flight-tracker-data', [FlightTrackerController::class, 'flightTrackerData'])->name('flight-tracker.flightTrackerData');
+        Route::get('ft-flight-messages', [FlightTrackerController::class, 'flightMessages'])->name('flight-tracker.flightMessages');
+        Route::get('ft-airline-flight-numbers', [FlightTrackerController::class, 'flightNumbersByAirline'])->name('flight-tracker.flightNumbersByAirline');
 
-        Route::get('flight-tracker-history/{id?}',[FlightTrackerController::class,'flightTrackerHistory'])->name('flight-tracker.flightTrackerHistory');
-        Route::get('fth-flights',[FlightTrackerController::class,'flightTrackerHistoryFlights'])->name('flight-tracker.flightTrackerHistoryFlights');
-        Route::get('fth-flight-messages',[FlightTrackerController::class,'flightTrackerHistoryFlightMessages'])->name('flight-tracker.flightTrackerHistoryFlightMessages');
+        Route::get('flight-tracker-history/{id?}', [FlightTrackerController::class, 'flightTrackerHistory'])->name('flight-tracker.flightTrackerHistory');
+        Route::get('fth-flights', [FlightTrackerController::class, 'flightTrackerHistoryFlights'])->name('flight-tracker.flightTrackerHistoryFlights');
+        Route::get('fth-flight-messages', [FlightTrackerController::class, 'flightTrackerHistoryFlightMessages'])->name('flight-tracker.flightTrackerHistoryFlightMessages');
 
         //Flight Tracker End
 
@@ -1643,4 +1654,6 @@ Route::get('atd-ata-update', function () {
 
 Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
+
 });
+

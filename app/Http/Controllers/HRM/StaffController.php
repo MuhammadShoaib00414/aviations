@@ -64,12 +64,12 @@ use Carbon\Carbon;
 
 class StaffController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
+
     public function index()
     {
-
+        
+        // $user = auth()->user();
+        // dd(\Auth::user()->can('Staff View'));
         // if (\Auth::user()->can('Manage Employee')) {
             if (Auth::user()->type == 'employee') {
                 $employees = Employee::with('staffcompany')->where('user_id', '=', Auth::user()->id)->get();

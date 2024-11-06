@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Airlines Details
+    Airlines Details
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!} <!-- Initial message rendering if available -->
@@ -59,19 +59,17 @@
                         <div class="my-3 d-flex justify-content-center align-items-center">
                             <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                                 @if ($imagePath)
-                                <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
-                                    onclick="document.getElementById('secondFileInput').click();"
-                                    data-bs-toggle="tooltip" data-bs-placement="bottom"
-                                    data-bs-custom-class="custom-tooltip"
-                                    data-bs-title="Click here to upload image"
-                                    src="{{ $imagePath }}" alt="Uploaded Image">
+                                    <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                                        onclick="document.getElementById('secondFileInput').click();"
+                                        data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                        data-bs-custom-class="custom-tooltip" data-bs-title="Click here to upload image"
+                                        src="{{ $imagePath }}" alt="Uploaded Image">
                                 @else
-                                <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
-                                    onclick="document.getElementById('secondFileInput').click();"
-                                    data-bs-toggle="tooltip" data-bs-placement="bottom"
-                                    data-bs-custom-class="custom-tooltip"
-                                    data-bs-title="Click here to upload image"
-                                    src="/path/to/default-image.png" alt="Default Image">
+                                    <img id="secondImagePreview" class="logo-img w-100 h-100 uploadBtn"
+                                        onclick="document.getElementById('secondFileInput').click();"
+                                        data-bs-toggle="tooltip" data-bs-placement="bottom"
+                                        data-bs-custom-class="custom-tooltip" data-bs-title="Click here to upload image"
+                                        src="/path/to/default-image.png" alt="Default Image">
                                 @endif
 
                                 <input type="file" name="profile" id="secondFileInput" style="display: none;" />
@@ -79,44 +77,61 @@
                         </div>
                     </div>
 
-                    <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="imageEditorModalLabel" aria-hidden="true">
+                    <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog"
+                        aria-labelledby="imageEditorModalLabel" aria-hidden="true">
                         <div class="modal-dialog modal-lg">
                             <div class="modal-content">
                                 <div class="modal-header darkbluebg text-white py-0 px-2">
                                     <h5 class="modal-title fs-6 text-white fw-light" id="imageEditorModalLabel">
-                                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                                            height="35px">
                                         Edit Image
                                     </h5>
-                                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                                    <button type="button" class="close w-30px rounded-circle deleteBtn"
+                                        data-bs-dismiss="modal" aria-label="Close">
                                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                                     </button>
                                 </div>
-                                <div class="modal-body" style="display: flex; justify-content: space-between; align-items: center;">
+                                <div class="modal-body"
+                                    style="display: flex; justify-content: space-between; align-items: center;">
                                     <div id="editor-container" style="flex: 2;">
                                         <img id="image-to-edit" src="" alt="Image to Edit" style="max-width: 100%;">
                                     </div>
                                     <div id="editor-preview" style="flex: 1; text-align: center; margin-left: 20px;">
-                                        <img id="cropped-preview" src="" alt="Cropped Image Preview" style="max-width: 100%; border: 1px solid #ccc;">
+                                        <img id="cropped-preview" src="" alt="Cropped Image Preview"
+                                            style="max-width: 100%; border: 1px solid #ccc;">
                                     </div>
                                 </div>
                                 <div class="modal-footer py-3">
                                     <div class="button-container">
                                         <div class="row">
                                             <div class="col-9">
-                                                <button class="submitButton w-95px" type="button" id="zoom-in">Zoom In</button>
-                                                <button class="submitButton w-95px" type="button" id="move-up">Move Up</button>
-                                                <button class="submitButton w-95px" type="button" id="move-right">Move Right</button>
-                                                <button class="submitButton w-95px" type="button" id="rotate-right">Rotate Right</button>
-                                                <button class="submitButton w-95px text-nowrap" type="button" id="scale-x">Flip Horizontal</button>
-                                                <button class="submitButton w-95px" type="button" id="zoom-out">Zoom Out</button>
-                                                <button class="submitButton w-95px" type="button" id="move-down">Move Down</button>
-                                                <button class="submitButton w-95px" type="button" id="move-left">Move Left</button>
-                                                <button class="submitButton w-95px" type="button" id="rotate-left">Rotate Left</button>
-                                                <button class="submitButton w-95px" type="button" id="scale-y">Flip Vertical</button>
+                                                <button class="submitButton w-95px" type="button" id="zoom-in">Zoom
+                                                    In</button>
+                                                <button class="submitButton w-95px" type="button" id="move-up">Move
+                                                    Up</button>
+                                                <button class="submitButton w-95px" type="button" id="move-right">Move
+                                                    Right</button>
+                                                <button class="submitButton w-95px" type="button"
+                                                    id="rotate-right">Rotate Right</button>
+                                                <button class="submitButton w-95px text-nowrap" type="button"
+                                                    id="scale-x">Flip Horizontal</button>
+                                                <button class="submitButton w-95px" type="button" id="zoom-out">Zoom
+                                                    Out</button>
+                                                <button class="submitButton w-95px" type="button" id="move-down">Move
+                                                    Down</button>
+                                                <button class="submitButton w-95px" type="button" id="move-left">Move
+                                                    Left</button>
+                                                <button class="submitButton w-95px" type="button"
+                                                    id="rotate-left">Rotate Left</button>
+                                                <button class="submitButton w-95px" type="button" id="scale-y">Flip
+                                                    Vertical</button>
                                             </div>
                                             <div class="col-3 d-flex">
-                                                <button class="submitButton submitButton-red ms-0" type="button" id="reset">Reset</button>
-                                                <button class="submitButton submitButton-green w-90px me-0" type="button" id="save-button">Save Image</button>
+                                                <button class="submitButton submitButton-red ms-0" type="button"
+                                                    id="reset">Reset</button>
+                                                <button class="submitButton submitButton-green w-90px me-0"
+                                                    type="button" id="save-button">Save Image</button>
                                             </div>
                                         </div>
                                     </div>
@@ -145,29 +160,26 @@
                         </div>
                         <div class="row">
                             <div class="col">
-                                <input type="text"
-                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="icao"
-                                    id="icao_data" maxlength="3" value="{{ $airline_code->icao }}">
+                                <input type="text" class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
+                                    name="icao" id="icao_data" maxlength="3" value="{{ $airline_code->icao }}">
                             </div>
                             <div class="col">
-                                <input type="text"
-                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="iata"
-                                    id="iata_data" maxlength="4" value="{{ $airline_code->iata }}">
+                                <input type="text" class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
+                                    name="iata" id="iata_data" maxlength="4" value="{{ $airline_code->iata }}">
                             </div>
                             <div class="col">
-                                <input type="text"
-                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="iata_form" id="iata_form"
-                                    value="{{ $airline_code->iata_form }}">
+                                <input type="text" class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
+                                    name="iata_form" id="iata_form" value="{{ $airline_code->iata_form }}">
                             </div>
                             <div class="col">
-                                 <input type="text"
-                                    class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px" name="callsign"
-                                    id="callsign_data" value="{{ $airline_code->callsign }}">
+                                <input type="text" class="input rounded-0 text-center bg-light py-1 ms-2 mt-n2 h-25px"
+                                    name="callsign" id="callsign_data" value="{{ $airline_code->callsign }}">
                             </div>
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6">
-                            @if ($mode === 'edit')
+                        @can('Airline Setting')
+                        @if ($mode === 'edit')
                             <a href="{{ url('/airline_setting/' . $airline->id) }}"
                                 class="btn BlueBg text-white rounded setting py-1 px-3 mt-5 d-flex float-end"><svg
                                     xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -178,71 +190,94 @@
                                         d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                                 </svg> Settings
                             </a>
-                            @endif
-                        </div>
+                        @endif
+                        @endCan
+                    </div>
                 </div>
                 <div class="navigation mt-5 border-bottom-0">
 
                     <ul class="nav nav-tabs nav-line-tabs hidden-md-u justify-content-between" role="tablist">
                         <div class="mx-0 d-flex">
-
+                            @can('Airline Detail General')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
-                                data-bs-toggle="tab" href="#tabgeneral" aria-selected="false" role="tab"
-                                tabindex="-1">General</a>
+                                    data-bs-toggle="tab" href="#tabgeneral" aria-selected="false" role="tab"
+                                    tabindex="-1">General</a>
                             </li>
+                            @endCan
+                            @can('Airline Detail Sla')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                                data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true"
-                                role="tab">SLA</a>
+                                    data-bs-toggle="tab" id="sla" href="#tabsla" aria-selected="true" role="tab">SLA</a>
                             </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                data-bs-toggle="tab" href="#tabfhr" aria-selected="false" role="tab"
-                                tabindex="-1">FHR</a>
-                            </li>
+                            @endCan
+                            @can('Airline Detail Fhr')
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval" aria-selected="false" role="tab"
-                                tabindex="-1">
-                                Licenses Approvals
-                            </a>
-                        </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                            data-bs-toggle="tab" href="#appstaff" aria-selected="false" role="tab"
-                                tabindex="-1">Approved Staff</a>
-                        </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                            data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false"
-                            role="tab">Aircraft</a>
-                        </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                            data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false"
-                            tabindex="-1" role="tab">Delay Codes</a>
-                        </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                            data-bs-toggle="tab" id="flnum" href="#tabflightno" aria-selected="false"
-                            tabindex="-1" role="tab">Flight Numbers</a>
-                        </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                            data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1"
-                            role="tab">Schedule</a>
-                        </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab"
-                                data-bs-toggle="tab" href="#tablibrary" aria-selected="false" tabindex="-1"
-                                role="tab">Library</a>
-                        </li>
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                            data-bs-toggle="tab" href="#tabContact" aria-selected="false" tabindex="-1"
-                            role="tab">Contact</a>
-                        </li>
-                    </div>
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                    data-bs-toggle="tab" href="#tabfhr" aria-selected="false" role="tab"
+                                    tabindex="-1">FHR</a>
+                            </li>
+                            @endCan
+                            @can('License Approval')
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                    data-bs-toggle="tab" id="licenseApprovalTab" href="#tablicapproval"
+                                    aria-selected="false" role="tab" tabindex="-1">
+                                    Licenses Approvals
+                                </a>
+                            </li>
+                            @endCan
+                            @can('Airline Detail Approved Staff')
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                    data-bs-toggle="tab" href="#appstaff" aria-selected="false" role="tab"
+                                    tabindex="-1">Approved Staff</a>
+                            </li>
+                            @endCan
+                            @can('Aircraft')
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                    data-bs-toggle="tab" id="aircraft" href="#tabaircraft" aria-selected="false"
+                                    role="tab">Aircraft</a>
+                            </li>
+                            @endCan
+                            @can('Delay Codes')
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                    data-bs-toggle="tab" id="delcode" href="#tabdc" aria-selected="false" tabindex="-1"
+                                    role="tab">Delay Codes</a>
+                            </li>
+                            @endCan
+                            @can('Airline Detail Flight Numbers')
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                    data-bs-toggle="tab" id="flnum" href="#tabflightno" aria-selected="false"
+                                    tabindex="-1" role="tab">Flight Numbers</a>
+                            </li>
+                            @endCan
+                            @can('Airline Detail Flight Schedule')
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                    data-bs-toggle="tab" href="#tabschedule" aria-selected="false" tabindex="-1"
+                                    role="tab">Schedule</a>
+                            </li>
+                            @endCan
+                            @can('Airline Detail Library')
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab"
+                                    data-bs-toggle="tab" href="#tablibrary" aria-selected="false" tabindex="-1"
+                                    role="tab">Library</a>
+                            </li>
+                            @endCan
+                            @can('Airline Detail Contact')
+                            <li class="nav-item-inner" role="presentation">
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                    data-bs-toggle="tab" href="#tabContact" aria-selected="false" tabindex="-1"
+                                    role="tab">Contact</a>
+                            </li>
+                            @endCan
+
+                        </div>
                     </ul>
 
                 </div>
@@ -301,11 +336,14 @@
     @push('scripts')
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
-        <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
+        <script
+            src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="https://cdn.jsdelivr.net/npm/cropperjs@latest/dist/cropper.min.js"></script>
 
-        {{-- <script type="text/javascript" src="https://cdn.datatables.net/fixedheader/3.3.2/js/dataTables.fixedHeader.min.js"></script> --}}
+        {{--
+        <script type="text/javascript"
+            src="https://cdn.datatables.net/fixedheader/3.3.2/js/dataTables.fixedHeader.min.js"></script> --}}
 
         <script>
             // Function to activate the tab if #libraryTab is present in the URL
@@ -316,7 +354,7 @@
             }
 
             // Call the function on page load
-            $(document).ready(function() {
+            $(document).ready(function () {
                 $('.multiselect').multiselect({
                     columns: 1,
                     texts: {
@@ -331,182 +369,182 @@
             });
 
 
-            document.addEventListener('DOMContentLoaded', function() {
-            const fileInput = document.getElementById('secondFileInput');
-            const imagePreview = document.getElementById('secondImagePreview');
-            const imageToEdit = document.getElementById('image-to-edit');
-            const saveButton = document.getElementById('save-button');
-            const croppedPreview = document.getElementById('cropped-preview');
-            let cropper;
-            let imageSaved = false;
+            document.addEventListener('DOMContentLoaded', function () {
+                const fileInput = document.getElementById('secondFileInput');
+                const imagePreview = document.getElementById('secondImagePreview');
+                const imageToEdit = document.getElementById('image-to-edit');
+                const saveButton = document.getElementById('save-button');
+                const croppedPreview = document.getElementById('cropped-preview');
+                let cropper;
+                let imageSaved = false;
 
-            function openModalWithCropper(imageSrc) {
-                imageToEdit.src = imageSrc;
-                $('#imageEditorModal').modal('show');
-                $('#imageEditorModal').on('shown.bs.modal', function() {
-                    if (cropper) {
-                        cropper.destroy();
-                    }
-                    cropper = new Cropper(imageToEdit, {
-                        aspectRatio: NaN,
-                        viewMode: 1,
-                        autoCropArea: 1,
-                        scalable: true,
-                        zoomable: true,
-                        movable: true,
-                        rotatable: true,
-                        responsive: true,
-                        crop: function() {
-                            updatePreview();
+                function openModalWithCropper(imageSrc) {
+                    imageToEdit.src = imageSrc;
+                    $('#imageEditorModal').modal('show');
+                    $('#imageEditorModal').on('shown.bs.modal', function () {
+                        if (cropper) {
+                            cropper.destroy();
                         }
-                    });
+                        cropper = new Cropper(imageToEdit, {
+                            aspectRatio: NaN,
+                            viewMode: 1,
+                            autoCropArea: 1,
+                            scalable: true,
+                            zoomable: true,
+                            movable: true,
+                            rotatable: true,
+                            responsive: true,
+                            crop: function () {
+                                updatePreview();
+                            }
+                        });
 
-                    attachButtonListeners();
+                        attachButtonListeners();
+                    });
+                }
+
+                function updatePreview() {
+                    if (cropper) {
+                        const canvas = cropper.getCroppedCanvas({
+                            width: 150,
+                            height: 150
+                        });
+                        const dataURL = canvas.toDataURL('image/png');
+                        croppedPreview.src = dataURL;
+                    }
+                }
+
+                fileInput.addEventListener('change', function (event) {
+                    const file = event.target.files[0];
+                    if (file) {
+                        imageSaved = false;
+                        const reader = new FileReader();
+                        reader.onload = function (e) {
+                            openModalWithCropper(e.target.result);
+                        };
+                        reader.readAsDataURL(file);
+                    }
                 });
-            }
 
-            function updatePreview() {
-                if (cropper) {
-                    const canvas = cropper.getCroppedCanvas({
-                        width: 150,
-                        height: 150
-                    });
-                    const dataURL = canvas.toDataURL('image/png');
-                    croppedPreview.src = dataURL;
-                }
-            }
+                saveButton.addEventListener('click', function () {
+                    if (cropper) {
+                        const canvas = cropper.getCroppedCanvas({
+                            width: 800,
+                            height: 800
+                        });
+                        canvas.toBlob(function (blob) {
+                            const formData = new FormData();
+                            formData.append('logo', blob, 'logo.png'); // Send the cropped image
+                            formData.append('airline_id', '{{ $id }}'); // Add the airline ID
+                            console.log('FormData: ', formData);
 
-            fileInput.addEventListener('change', function(event) {
-                const file = event.target.files[0];
-                if (file) {
-                    imageSaved = false;
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        openModalWithCropper(e.target.result);
-                    };
-                    reader.readAsDataURL(file);
-                }
-            });
-
-            saveButton.addEventListener('click', function() {
-                if (cropper) {
-                    const canvas = cropper.getCroppedCanvas({
-                        width: 800,
-                        height: 800
-                    });
-                    canvas.toBlob(function(blob) {
-                        const formData = new FormData();
-                        formData.append('logo', blob, 'logo.png'); // Send the cropped image
-                        formData.append('airline_id', '{{ $id }}'); // Add the airline ID
-                        console.log('FormData: ', formData);
-
-                        fetch('{{ route("admin.airline-settings.store") }}', {
+                            fetch('{{ route("admin.airline-settings.store") }}', {
                                 method: 'POST',
                                 body: formData,
                                 headers: {
                                     'X-CSRF-TOKEN': '{{ csrf_token() }}' // Include CSRF token
                                 }
                             })
-                            .then(response => response.json())
-                            .then(data => {
-                                if (data.success) {
-                                    imagePreview.src = data.imagePath; // Update the image preview
-                                    imageSaved = true;
-                                    $('#imageEditorModal').modal('hide');
-                                    $.get('/get-flash-message', function(flasherHtml) {
-                                        $('#flash-message-container').html(flasherHtml); // Replace the flash message container content
-                                    });
-                                } else {
-                                    alert(data.error); // Show error if any
-                                }
-                            })
-                            .catch(error => {
-                                console.error('Error:', error);
-                            });
+                                .then(response => response.json())
+                                .then(data => {
+                                    if (data.success) {
+                                        imagePreview.src = data.imagePath; // Update the image preview
+                                        imageSaved = true;
+                                        $('#imageEditorModal').modal('hide');
+                                        $.get('/get-flash-message', function (flasherHtml) {
+                                            $('#flash-message-container').html(flasherHtml); // Replace the flash message container content
+                                        });
+                                    } else {
+                                        alert(data.error); // Show error if any
+                                    }
+                                })
+                                .catch(error => {
+                                    console.error('Error:', error);
+                                });
 
+                            cropper.destroy();
+                            cropper = null;
+                        });
+                    }
+                });
+                $('#imageEditorModal').on('hidden.bs.modal', function () {
+                    if (cropper) {
                         cropper.destroy();
                         cropper = null;
+                    }
+
+                    if (!imageSaved) {
+                        fileInput.value = '';
+                        imagePreview.src = originalImageSrc; // Reset to original image if no save
+                    }
+                });
+
+
+                function attachButtonListeners() {
+                    // Event listeners for button functionalities
+                    document.getElementById('rotate-left').addEventListener('click', function () {
+                        if (cropper) cropper.rotate(-90); // Rotate 90 degrees left
+                    });
+
+                    document.getElementById('rotate-right').addEventListener('click', function () {
+                        if (cropper) cropper.rotate(90); // Rotate 90 degrees right
+                    });
+
+                    document.getElementById('zoom-in').addEventListener('click', function () {
+                        if (cropper) cropper.zoom(0.1); // Zoom in
+                    });
+
+                    document.getElementById('zoom-out').addEventListener('click', function () {
+                        if (cropper) cropper.zoom(-0.1); // Zoom out
+                    });
+
+                    document.getElementById('move-left').addEventListener('click', function () {
+                        if (cropper) cropper.move(-10, 0); // Move left
+                    });
+
+                    document.getElementById('move-right').addEventListener('click', function () {
+                        if (cropper) cropper.move(10, 0); // Move right
+                    });
+
+                    document.getElementById('move-up').addEventListener('click', function () {
+                        if (cropper) cropper.move(0, -10); // Move up
+                    });
+
+                    document.getElementById('move-down').addEventListener('click', function () {
+                        if (cropper) cropper.move(0, 10); // Move down
+                    });
+
+                    document.getElementById('scale-x').addEventListener('click', function () {
+                        if (cropper) {
+                            const scaleX = cropper.getData().scaleX * -1;
+                            cropper.scaleX(scaleX); // Flip horizontally
+                        }
+                    });
+
+                    document.getElementById('scale-y').addEventListener('click', function () {
+                        if (cropper) {
+                            const scaleY = cropper.getData().scaleY * -1;
+                            cropper.scaleY(scaleY); // Flip vertically
+                        }
+                    });
+
+                    document.getElementById('reset').addEventListener('click', function () {
+                        if (cropper) cropper.reset(); // Reset to original state
                     });
                 }
-            });
-            $('#imageEditorModal').on('hidden.bs.modal', function() {
-                if (cropper) {
-                    cropper.destroy();
-                    cropper = null;
-                }
 
-                if (!imageSaved) {
-                    fileInput.value = '';
-                    imagePreview.src = originalImageSrc; // Reset to original image if no save
-                }
-            });
-
-
-            function attachButtonListeners() {
-                // Event listeners for button functionalities
-                document.getElementById('rotate-left').addEventListener('click', function() {
-                    if (cropper) cropper.rotate(-90); // Rotate 90 degrees left
-                });
-
-                document.getElementById('rotate-right').addEventListener('click', function() {
-                    if (cropper) cropper.rotate(90); // Rotate 90 degrees right
-                });
-
-                document.getElementById('zoom-in').addEventListener('click', function() {
-                    if (cropper) cropper.zoom(0.1); // Zoom in
-                });
-
-                document.getElementById('zoom-out').addEventListener('click', function() {
-                    if (cropper) cropper.zoom(-0.1); // Zoom out
-                });
-
-                document.getElementById('move-left').addEventListener('click', function() {
-                    if (cropper) cropper.move(-10, 0); // Move left
-                });
-
-                document.getElementById('move-right').addEventListener('click', function() {
-                    if (cropper) cropper.move(10, 0); // Move right
-                });
-
-                document.getElementById('move-up').addEventListener('click', function() {
-                    if (cropper) cropper.move(0, -10); // Move up
-                });
-
-                document.getElementById('move-down').addEventListener('click', function() {
-                    if (cropper) cropper.move(0, 10); // Move down
-                });
-
-                document.getElementById('scale-x').addEventListener('click', function() {
+                $('#imageEditorModal').on('hidden.bs.modal', function () {
                     if (cropper) {
-                        const scaleX = cropper.getData().scaleX * -1;
-                        cropper.scaleX(scaleX); // Flip horizontally
+                        cropper.destroy();
+                        cropper = null;
+                    }
+
+                    if (!imageSaved) {
+                        fileInput.value = '';
+                        imagePreview.src = '/path/to/default-image.png'; // Reset to default image if no save.
                     }
                 });
-
-                document.getElementById('scale-y').addEventListener('click', function() {
-                    if (cropper) {
-                        const scaleY = cropper.getData().scaleY * -1;
-                        cropper.scaleY(scaleY); // Flip vertically
-                    }
-                });
-
-                document.getElementById('reset').addEventListener('click', function() {
-                    if (cropper) cropper.reset(); // Reset to original state
-                });
-            }
-
-            $('#imageEditorModal').on('hidden.bs.modal', function() {
-                if (cropper) {
-                    cropper.destroy();
-                    cropper = null;
-                }
-
-                if (!imageSaved) {
-                    fileInput.value = '';
-                    imagePreview.src = '/path/to/default-image.png'; // Reset to default image if no save.
-                }
             });
-        });
         </script>
     @endpush
 </x-default-layout>

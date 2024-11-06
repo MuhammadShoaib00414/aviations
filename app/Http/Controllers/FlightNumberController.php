@@ -59,14 +59,36 @@ class FlightNumberController extends Controller
                         }
                         return  $departure_airport;
                     })
+                    // ->addColumn('actions', function ($row) {
+                    //     return '<td>
+                    //         <div class="btn-group btn-group-sx" style="padding: 0px;">
+                    //         <button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber rounded-start" data-id="'.$row->id.'">Edit</button>
+                    //         <button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber rounded-end" data-id="'.$row->id.'">Delete</button>
+                    //     </div>
+                    //     </td>';
+                    // })
                     ->addColumn('actions', function ($row) {
+                        $editButton = '';
+                        $deleteButton = '';
+                    
+                        // Check if the user has permission to edit flight numbers
+                        if (auth()->user()->can('Airline Detail Flight Numbers Edit')) {
+                            $editButton = '<button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber rounded-start" data-id="'.$row->id.'">Edit</button>';
+                        }
+                    
+                        // Check if the user has permission to delete flight numbers
+                        if (auth()->user()->can('Airline Detail Flight Numbers Delete')) {
+                            $deleteButton = '<button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber rounded-end" data-id="'.$row->id.'">Delete</button>';
+                        }
+                    
+                        // Only return buttons that the user has permission for
                         return '<td>
-                            <div class="btn-group btn-group-sx" style="padding: 0px;">
-                            <button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber rounded-start" data-id="'.$row->id.'">Edit</button>
-                            <button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber rounded-end" data-id="'.$row->id.'">Delete</button>
-                        </div>
-                        </td>';
+                                    <div class="btn-group btn-group-sx" style="padding: 0px;">'
+                                    . $editButton . $deleteButton .
+                                '</div>
+                                </td>';
                     })
+                    
                     ->addIndexColumn()
                     ->rawColumns(['sel','airline_name','flight_info','flight_type','departure_airport','arrival_airport', 'actions'])
                     ->make(true);

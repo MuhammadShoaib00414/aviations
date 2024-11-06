@@ -115,16 +115,38 @@ class ServiceController extends Controller
                 ->editColumn('effective_to', function ($row) {
                     return $row->effective_to ?: '  ';
                 })
+                // ->addColumn('actions', function ($row) {
+                //     return '<td>
+                //     <div class="btn-group btn-group-sx pt-2" role="group" aria-label="Basic example" style="padding: 0px;">
+                //     <button type="button" class="editBtn rounded-start" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '"
+                //         style="width: 148%;">Edit</button>
+                //     <button type="button" class="deleteBtn rounded-end" id="Delete_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>
+                //     </div>
+                //     </td>';
+                // })
                 ->addColumn('actions', function ($row) {
+                    $editButton = '';
+                    $deleteButton = '';
+                    
+                    // Check if the user has permission to edit
+                    
+                    if (auth()->user()->can('Services Edit')) {
+                        $editButton = '<button type="button" class="editBtn rounded-start" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '" style="width: 148%;">Edit</button>';
+                    }
+                
+                    // Check if the user has permission to delete
+                    if (auth()->user()->can('Services Delete')) {
+                        $deleteButton = '<button type="button" class="deleteBtn rounded-end" id="Delete_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>';
+                    }
+                
                     return '<td>
-                    <div class="btn-group btn-group-sx pt-2" role="group" aria-label="Basic example" style="padding: 0px;">
-                    <button type="button" class="editBtn rounded-start" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '"
-                        style="width: 148%;">Edit</button>
-                    <button type="button" class="deleteBtn rounded-end" id="Delete_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>
-                    </div>
-                    </td>';
+                                <div class="btn-group btn-group-sx pt-2" role="group" aria-label="Basic example" style="padding: 0px;">
+                                    ' . $editButton . '
+                                    ' . $deleteButton . '
+                                </div>
+                            </td>';
                 })
-
+                
 
                 ->rawColumns(['id', 'turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_duration','dep_report_time','dep_release_time','actions'])
                 ->make();
