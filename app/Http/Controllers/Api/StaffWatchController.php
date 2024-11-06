@@ -366,7 +366,7 @@ class StaffWatchController extends Controller
                 $display="<span >{$sla_flight->flight_info}<br><span>{$sla_flight->abbr}</span></span>";
                 if($minutesDifference > 45){
                     $display="<span class='IconCircle'>D</span>
-                            <span class='text-center'>{$displayStdSta} <br><span>{$sla_flight->abbr}</span></span>
+                            <span class='ms-n3'>{$sla_flight->abbr}</span></span><span class='text-center'>{$displayStdSta}</span>
                             <span class='text-center'>{$sla_flight->flight_info}<br><span>{$sla_flight->aircraft_type_name}";
                 }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
                     $display = "<span>{$sla_flight->abbr}</span>
