@@ -25,23 +25,22 @@
             
             <div class="col-sm-3 mt-2">
                 <div class="row justify-content-center">
-                    <div class="col-10 p-0 fs-6">{{dateTimeFormate($times['startTime'],'H:i')}} - {{ dateTimeFormate($times['endTime'],'H:i') }}
-                    </div>
+                    <div class="col-12 fs-6">{{dateTimeFormate($times['startTime'],'H:i')}} - {{ dateTimeFormate($times['endTime'],'H:i') }}</div>
                 </div>
                 <div class="row justify-content-center mb-2">
-                    <div class="col-10 p-0">
+                    <div class="col-12 text-start">
                         <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">{{ $flight->abbr }}-{{ $flight->dep_staff_req??0 + $flight->arr_staff_req??0 }}</div>
                     </div>
                 </div>
                 <div class="row justify-content-center mb-1">
-                    <div class="col-10 p-0 ms-1">
+                    <div class="col-12 text-start">
                         <div class="input-group align-items-style">
                             <?php
                             $excludedEmployeeIds=[];
                             $desplayEmployees='';
                             foreach ($rosterServiceEmps as $rosterServiceEmp){
                                 $excludedEmployeeIds[]=$rosterServiceEmp->employee_id;
-                                $desplayEmployees=$desplayEmployees.'<span class="fs-9">'.$rosterServiceEmp->get_employee->first_name.' '.$rosterServiceEmp->get_employee->last_name .'</span><br>';
+                                $desplayEmployees=$desplayEmployees.'<span class="fs-8">'.$rosterServiceEmp->get_employee->first_name.' '.$rosterServiceEmp->get_employee->last_name .'</span><br>';
                             }
                             $excludedEmployeeIds = array_unique($excludedEmployeeIds);
                                 $filteredEmployees = $employees->filter(function ($employee) use ($excludedEmployeeIds) {
@@ -57,7 +56,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-12 text-start p-0">
+                    <div class="col-12 text-start">
                         {!! $desplayEmployees !!}
                     </div>
                 </div>
@@ -104,7 +103,7 @@
                         </div>
                         <div class="col-9 p-0 d-flex">
                             <div class="no-padding" style="width: 100%">
-                                <input type="text" id="start_time_pln" name="start_time_pln[]" value="{{ dateTimeFormate($rosterService->actual_time_in) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                <input type="text" id="start_time_pln" name="start_time_pln[]" value="{{ dateTimeFormate($rosterService->time_in) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                             </div>
                             <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
                                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -301,7 +300,7 @@
                                     </div>
                                     <div class="col-9 p-0 d-flex">
                                         <div class="no-padding" style="width: 100%">
-                                            <input type="text" id="start_time_pln" name="start_time_pln[]" value="" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                            <input type="text" id="start_time_pln" name="start_time_pln[]" value="`+start_time+`" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                         </div>
                                         <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
                                             <svg xmlns="http://www.w3.org/2000/svg"
@@ -356,7 +355,7 @@
                                     </div>
                                     <div class="col-9 p-0 d-flex">
                                         <div class="no-padding" style="width: 100%">
-                                            <input type="text" id="release_time_pln" name="release_time_pln[]" value="" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                                            <input type="text" id="release_time_pln" name="release_time_pln[]" value="`+end_time+`" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
                                         </div>
                                         <a id=""
                                             class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">

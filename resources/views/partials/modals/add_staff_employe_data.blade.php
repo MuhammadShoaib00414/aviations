@@ -33,10 +33,8 @@
         @php($rosterServiceEmps=getRosterServices($roster_id??0, $flight->flight_id, 0,  $flight->service_id))
         @php($calTimes=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
         <div class="col-sm-3">
-            <div class="row justify-content-center">
-                <div class="col-10">
-                    <b class="fs-8">{{dateTimeFormate($calTimes['startTime'],'d H:i')}} - {{ dateTimeFormate($calTimes['endTime'],'d H:i') }}</b>
-                </div>
+            <div class="row text-center">
+                <div class="col-12 fs-6">{{dateTimeFormate($calTimes['startTime'],'H:i')}} - {{ dateTimeFormate($calTimes['endTime'],'H:i') }}</div>
             </div>
             <div class="row justify-content-center">
                 <div class="col-sm-12 col-12 d-flex">
@@ -45,7 +43,7 @@
                 <div class="col-sm-12 ">
                 @foreach ($rosterServiceEmps as $rosterServiceEmp)
 
-                <span class="fs-9">{{ $rosterServiceEmp->get_employee->first_name }} {{ $rosterServiceEmp->get_employee->last_name }}</span>
+                <span class="fs-8">{{ $rosterServiceEmp->get_employee->first_name }} {{ $rosterServiceEmp->get_employee->last_name }}</span>
                 <br>
                 @endforeach
                 </div>
@@ -79,7 +77,7 @@
                 </div>
                 <div class=" col-8 p-0 d-flex">
                     <div class="no-padding" style="width: 100%">
-                        <input type="text" id="start_time_pln" name="start_time_pln[]" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                        <input type="text" id="start_time_pln" name="start_time_pln[]" value="{{ dateTimeFormate($times['startTime']) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                     </div>
                     <a id="" class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
                         <svg xmlns="http://www.w3.org/2000/svg"
@@ -134,7 +132,7 @@
                 </div>
                 <div class=" col-8 p-0 d-flex">
                     <div class="no-padding" style="width: 100%">
-                        <input type="text" id="release_time_pln" name="release_time_pln[]" value="" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                        <input type="text" id="release_time_pln" name="release_time_pln[]" value="{{ dateTimeFormate($times['endTime']) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
                     </div>
                     <a id=""
                         class="pt-1 greenBtn h-25px w-30px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
