@@ -75,7 +75,12 @@
 .IconCircle{
     border: 1px solid white;
     border-radius: 50%;
-    padding: 2px 3px 1px 3px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 13px;
+    height: 13px;
+    padding-top: 2px;
 }
 .current-date2 {
     background-color: #016064d6 !important;
