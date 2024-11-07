@@ -211,9 +211,9 @@
                     </div>
                     <div class="mt-6 col-lg-6 col-sm-6">
                         <div class="row w-100">
-                            <div class="col-4">
+                            <div class="col-4 pe-0">
                                 <label class=" text-dark"
-                                    for="emergency_contact_number">{{ __('Emergency Contact No.') }}</label>
+                                    for="emergency_contact_number">{{ __('Emergency Contact No') }}</label>
                             </div>
                             <div class="col-8">
                                 <input class="input rounded h-30px" type="text" id="emergency_contact_number"
@@ -248,7 +248,7 @@
                     </div>
                     <div class="mt-6 col-lg-6 col-sm-6">
                         <div class="row w-100">
-                            <div class="col-4">
+                            <div class="col-4 pe-0">
                                 {{ Form::label('branch_id', __('Enter Location (City)'), ['class' => 'text-dark']) }}<span
                                     class="text-danger pl-1"> *</span>
                             </div>
