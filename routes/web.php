@@ -530,11 +530,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         //Master Aircraft Type
-        Route::get('/master-aircraft-type', [MasterAircraftTypeController::class, 'index'])->name('master-aircraft-type.index');
-        Route::post('/master-aircraft-type/add', [MasterAircraftTypeController::class, 'save'])->name('master-aircraft-type.save');
-        Route::get('/master-aircraft-type/edit/{id}', [MasterAircraftTypeController::class, 'edit'])->name('master-aircraft-type.edit');
-        Route::put('/master-aircraft-type/update/{id}', [MasterAircraftTypeController::class, 'update'])->name('master-aircraft-type.update');
-        Route::delete('/master-aircraft-type/delete/{id}', [MasterAircraftTypeController::class, 'delete'])->name('master-aircraft-type.delete');
+        Route::get('/master-aircraft-type', [MasterAircraftTypeController::class, 'index'])->name('master-aircraft-type.index')->middleware('can:Master Aircraft Type');
+        Route::post('/master-aircraft-type/add', [MasterAircraftTypeController::class, 'save'])->name('master-aircraft-type.save')->middleware('can:Master Aircraft Type View');
+        Route::get('/master-aircraft-type/edit/{id}', [MasterAircraftTypeController::class, 'edit'])->name('master-aircraft-type.edit')->middleware('can:Master Aircraft Type Edit');
+        Route::put('/master-aircraft-type/update/{id}', [MasterAircraftTypeController::class, 'update'])->name('master-aircraft-type.update')->middleware('can:Master Aircraft Type Edit');
+        Route::delete('/master-aircraft-type/delete/{id}', [MasterAircraftTypeController::class, 'delete'])->name('master-aircraft-type.delete')->middleware('can:Master Aircraft Type Delete');
 
         //Aircraft Type
         Route::get('/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');

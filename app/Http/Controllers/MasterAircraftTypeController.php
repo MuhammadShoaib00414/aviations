@@ -11,20 +11,32 @@ use Yajra\DataTables\Facades\DataTables;
 
 class MasterAircraftTypeController extends Controller
 {
-  	public function index(Request $request)
+    public function index(Request $request)
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
-
+    
+        // Get permissions for the current user
+        $canEdit = \Auth::user()->can('Master Aircraft Type Edit');
+        $canDelete = \Auth::user()->can('Master Aircraft Type Delete');
+    
         if ($request->ajax()) {
             $data = MasterAircraftType::orderBy('id')->get();
+    
             return DataTables::of($data)
-
+                // Add permissions data to each row
+                ->addColumn('can_edit', function () use ($canEdit) {
+                    return $canEdit;
+                })
+                ->addColumn('can_delete', function () use ($canDelete) {
+                    return $canDelete;
+                })
                 ->make(true);
         }
-
-        return view('pages.apps.master-aircraft-type.index');
+    
+        return view('pages.apps.master-aircraft-type.index', compact('canEdit', 'canDelete'));
     }
+    
 
     public function save(Request $request)
     {
