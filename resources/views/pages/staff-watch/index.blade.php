@@ -486,7 +486,7 @@
             });
         });
 
-        $(document).ready(function () {
+        $(window).on('load', function () {
             if(staff_timelineAirport){
                 $('#airport').val(staff_timelineAirport).trigger('change');
             }
