@@ -173,7 +173,7 @@ class StaffWatchController extends Controller
                                             <span class='text-center'>{$displayStdSta}</span>
                                             <span>{$flight_info}<br>{$aircraft_type}</span>";
                             } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
-                                $display = "<span><span class='IconCircle'>{$service_type}</span> {$abbr}</span>
+                                $display = "<span><span class='IconCircle'>{$service_type}</span> <span class='ms-1'>{$abbr}</span></span>
                                             <span>{$flight_info}<br>{$aircraft_type}</span>";
                             }
 
