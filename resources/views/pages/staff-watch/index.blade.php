@@ -4,7 +4,7 @@
     @endsection
     @push('styles')
         <style>
-            .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 47px !important;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.25rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
+            .ldm-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}.pnl-body {background-color: #FFF9CF;min-height: 100px;font-size: 0.8rem;}#input_date {width: 135px;}#flightMessages_filter {display: none;}.buttons-csv {display: none;}.buttons-excel {display: none;}.buttons-pdf {display: none;}.buttons-copy {display: none;}#departure_all_filter {display: none;}#arrival_all_filter {display: none;}#all_flights1_filter {display: none;}.timeline-event.timeline-event-range.ui-widget.ui-state-default {min-width: 47px !important;font-family: sans-serif;}.timeline-event.timeline-event-range {border-radius: 5px !important;}.form-select {--bs-form-select-bg-img: none !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option {padding: 0.25rem 0.5rem !important;}.select2-container--bootstrap5 .select2-selection__clear {right: 0.5rem !important;}.select2-container--bootstrap5 .select2-dropdown .select2-results__option.select2-results__option--selected:after {right: 0.75rem !important;}.user-label {font-size: 0.8rem !important;line-height: 2px;}@media (min-width: 992px) {.w-lg-140px {width: 138px;}}
             .showAddFlightFields{display:flex !important;}
             table.dataTable tbody td.td-alignment{text-align: center;vertical-align: middle;padding: 0;}
             .td-flt-no{width: 35px;margin: 0 auto;display: flex;align-items: flex-start;justify-content: flex-start;}
@@ -75,8 +75,56 @@
 .IconCircle{
     border: 1px solid white;
     border-radius: 50%;
-    padding: 1px 5px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 13px;
+    height: 13px;
+    padding-top: 2px;
 }
+.current-date2 {
+    background-color: #016064d6 !important;
+    border-radius: 5px !important;
+    border: 1px solid #ececec !important;
+    margin: 0 55px !important;
+}
+
+.current-date2 a{
+    color: #fff !important;
+}
+.oceanBg{
+    background: #016064d6 !important
+}
+#loader{
+    text-align: center;
+    background: rgb(0 0 0 / 31%);
+    position: fixed;
+    z-index: 100000;
+    height: 100vh;
+    width: 100%;
+    top: 0px;
+    backdrop-filter: blur(3px);
+    left: 0;
+    display: none;
+}
+
+.stLoader {
+    width: 85px;
+    padding: 17px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #3378b9;
+    --_m: conic-gradient(#0000 10%,#000), linear-gradient(#000 0 0) content-box;
+    -webkit-mask: var(--_m);
+    mask: var(--_m);
+    -webkit-mask-composite: source-out;
+    mask-composite: subtract;
+    animation: l3 1s infinite linear;
+    margin: auto;
+    position: relative;
+    top: 50%;
+}
+@keyframes l3 {to{transform: rotate(1turn)}}
 
         </style>
     @endpush
@@ -84,6 +132,9 @@
         <div class="col-md-12 col-lg-12 col-xl-12 col-xxl-12 mb-md-5 mb-xl-12 clearfix">
             <div class="card">
                 <div class="card-body">
+                    <div id="loader">
+                        <div class="stLoader"></div>
+                    </div>
                     @include('pages.staff-watch.timeline')
                 </div>
             </div>
@@ -181,6 +232,7 @@
                         let parts = idString.split('-');
                         let prefix = parts[0];
                         if(prefix=='flight'){
+                            $('#loader').show()
                             let flight_id    = extractFlightID(opt.$trigger[0].id)
                             let date         = $('.dateFilter').val()
                             let airport_id   = $('#airport').find(":selected").val()
@@ -195,6 +247,8 @@
                                     'date'         : date
                                 },
                                 success: function(data) {
+                                    // Handle success
+                                    $('#loader').hide();
                                     $("#addNewStaffFormBody").html(data);
                                     $("#addNewStaffModalMain").modal('show');
                                     $('select[data-control="select2"]').each(function() {
@@ -212,12 +266,14 @@
                                     initDateTimePicker();
                                 },
                                 error: function(xhr, status, error) {
+                                    $('#loader').hide();
                                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
                                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                 }
                             });
                         }
                         if(prefix=='employee'){
+                            $('#loader').show()
                             let name          = $(this).attr('data-name');
                             let date          = $('.dateFilter').val()
                             let airport_id    = $('#airport').find(":selected").val()
@@ -235,6 +291,7 @@
                                     'airport_name'   : airport_name
                                 },
                                 success: function(data) {
+                                    $('#loader').hide();
                                     $("#addNewStaffFormBody").html(data);
                                     $("#addNewStaffModalMain").modal('show');
                                     $('select[data-control="select2"]').each(function() {
@@ -252,6 +309,7 @@
                                     initDateTimePicker();
                                 },
                                 error: function(xhr, status, error) {
+                                    $('#loader').hide();
                                     var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
                                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
                                 }

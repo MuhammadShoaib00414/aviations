@@ -33,6 +33,7 @@ use GuzzleHttp\Client;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use Symfony\Component\DomCrawler\Crawler;
 use App\Models\HRM\RosterService;
+use App\Models\HRM\RosterServiceClient;
 use App\libraries\PNLMessageParser;
 use App\Models\Admin\FlightNumber;
 use App\Models\Admin\MessagesLog;
@@ -108,25 +109,49 @@ if (!function_exists('calculate_flight_time')) {
 if (!function_exists('getRosterServices')) {
     function getRosterServices($roster, $flight_id=0, $employee_id=0, $service_id=0)
     {
-        $rosterService = RosterService::with(['rosterEmployees', 'slaService', 'rosterEmployees.getEmployee', 'flight', 'service'])->whereHas('rosterEmployees', function ($query) use ($employee_id) {
-                            $query->where('is_active', 1);
-                            if (isset($employee_id) && $employee_id != 0) {
-                                $query->where('employee_id', $employee_id);
-                            }
-                        })
-                        ->where('roster_id', $roster);
 
-                        if (isset($flight_id) && $flight_id != 0) {
-                            $rosterService = $rosterService->where('flight_id', $flight_id);
+        
+        
+        $rosterService = RosterServiceClient::with(['service.slaService', 'service.flight', 'getEmployee'])->where('roster_id', $roster)->where('is_active', 1)
+                                                    ->whereHas('service', function ($query) use ($flight_id, $service_id) {
+                                                        if (isset($flight_id) && $flight_id != 0) {
+                                                            $query->where('flight_id', $flight_id);
+                                                        }
+                                                        if (isset($service_id) && $service_id != 0) {
+                                                            $query->where('service_id', $service_id);
+                                                        }
+                                                    });
+                        
+                        if (isset($employee_id) && $employee_id != 0) {
+                            $rosterService =   $rosterService->where('employee_id', $employee_id);
                         }
-                        if (isset($service_id) && $service_id != 0) {
-                            $rosterService = $rosterService->where('service_id', $service_id);
-                        }
+                        
                         
         $rosterService = $rosterService->get();
 
         $rosterService = json_decode($rosterService);
         return $rosterService;
+        
+        
+        // $rosterService = RosterService::with(['rosterEmployees', 'slaService', 'rosterEmployees.getEmployee', 'flight', 'service'])->whereHas('rosterEmployees', function ($query) use ($employee_id) {
+        //                     $query->where('is_active', 1);
+        //                     if (isset($employee_id) && $employee_id != 0) {
+        //                         $query->where('employee_id', $employee_id);
+        //                     }
+        //                 })
+        //                 ->where('roster_id', $roster);
+
+        //                 if (isset($flight_id) && $flight_id != 0) {
+        //                     $rosterService = $rosterService->where('flight_id', $flight_id);
+        //                 }
+        //                 if (isset($service_id) && $service_id != 0) {
+        //                     $rosterService = $rosterService->where('service_id', $service_id);
+        //                 }
+                        
+        // $rosterService = $rosterService->get();
+
+        // $rosterService = json_decode($rosterService);
+        // return $rosterService;
 
     }
 }
