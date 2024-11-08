@@ -11,10 +11,10 @@
             <label class="px-1" >STD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
         </div>
         <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
-            <label class="px-1" >ATD:<b>{{dateTimeFormate($flights[0]->atd,'H:i')}}</b></label>
+            <label class="px-1" >ETD:<b>{{dateTimeFormate($flights[0]->etd,'H:i')}}</b></label>
         </div>
         <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
-            <label class="px-1" >ETD:<b>{{dateTimeFormate($flights[0]->etd,'H:i')}}</b></label>
+            <label class="px-1" >ATD:<b>{{dateTimeFormate($flights[0]->atd,'H:i')}}</b></label>
         </div>
         <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
             <label class="px-1" ><b>ARR </b></label>
@@ -24,10 +24,10 @@
             <label class="px-1" >STA:<b>{{dateTimeFormate($flights[0]->sta,'H:i')}}</b></label>
         </div>
         <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
-            <label class="px-1" >ATA:<b>{{dateTimeFormate($flights[0]->ata,'H:i')}}</b></label>
+            <label class="px-1" >ETA:<b>{{dateTimeFormate($flights[0]->eta,'H:i')}}</b></label>
         </div>
         <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
-            <label class="px-1" >ETA:<b>{{dateTimeFormate($flights[0]->eta,'H:i')}}</b></label>
+            <label class="px-1" >ATA:<b>{{dateTimeFormate($flights[0]->ata,'H:i')}}</b></label>
         </div>
          <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
             <label class="px-1" ><b>DEP </b></label>
