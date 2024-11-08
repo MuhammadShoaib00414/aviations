@@ -4,7 +4,7 @@
         <label class="px-1"><b>{{ $flights[0]->flight_info }}</b></label>
     </div>
     <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
-        <label class="px-1"><b>FRA-LHR</b></label>
+        <label class="px-1"><b>{{ $flights[0]->itinerary??'' }}</b></label>
     </div>
     @if($flights[0]->departure_service==1)
         <div class="col-lg-2 col-sm-6 justify-content-center d-flex">

@@ -1,7 +1,7 @@
 <div class="tab-pane text-center">
     <div class="d-flex justify-content-between">
         <label class="px-1"><b>{{ $flights[0]->flight_info }}</b></label>
-        <label class="px-1"><b>FRA-LHR</b></label>
+        <label class="px-1"><b>{{ $flights[0]->itinerary??'' }}</b></label>
         @if($flights[0]->departure_service==1)
             <label class="px-1" >STD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
             <label class="px-1" >ATD:<b>{{dateTimeFormate($flights[0]->atd,'H:i')}}</b></label>
@@ -49,7 +49,7 @@
                                     return !in_array($employee->id, $excludedEmployeeIds);
                                 });
                             ?>
-                            <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
+                            <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-calc_time="{{ \Carbon\Carbon::parse($times['startTime'])->diffInMinutes($times['endTime']) }}" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
                                 @foreach ($filteredEmployees as $employee)
                                     <option value="{{ $employee->id }}" >{{ $employee->first_name }} {{ $employee->last_name }}</option>
                                 @endforeach
@@ -89,7 +89,7 @@
                         <div class="col-10 p-0">
                             <div class="input-group align-items-style">
                                 <input type="hidden" name="employee_id[]" value="{{ $rosterService->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service->service_id }}">
-                                <label>{{ $rosterService->get_employee->name }}</label>&nbsp;
+                                <label>{{ $rosterService->get_employee->first_name }} {{ $rosterService->get_employee->last_name }}</label>&nbsp;
                                 <button class="rounded deleteBtn removeRow mb-1 mt-1 h-15 fs-9">X</button>
                             </div>
                         </div>
@@ -157,8 +157,13 @@
                         <div class="col-2 p-0">
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
-                        <div class="col-9 p-0">
-                            <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ dateTimeFormate($rosterService->sla_time_out) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                        <div class="col-9 p-0  d-flex">
+                            <div class="no-padding" style="width: 100%">
+                                <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ dateTimeFormate($rosterService->sla_time_out) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                            </div>
+                            <a class="pt-1 greenBtn h-25px w-60px rounded-end" style="align-content: center; font-size: 10px !important;">
+                                {{ \Carbon\Carbon::parse($rosterService->sla_time_in)->diffInMinutes($rosterService->sla_time_out) }}
+                            </a>
                         </div>
                     </div>
                     <div class="row my-2 justify-content-end">
@@ -268,6 +273,7 @@
                     var arrival_service = $dropdown.data('arrival_service');
                     var start_time = $dropdown.data('start_time');
                     var end_time = $dropdown.data('end_time');
+                    var calc_time = $dropdown.data('calc_time');
 
                     var selectedOptions = $dropdown.find("option:selected");
 
@@ -357,8 +363,13 @@
                                     <div class="col-2 p-0">
                                         <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                                     </div>
-                                    <div class="col-9 p-0">
-                                        <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="`+end_time+`" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                                    <div class="col-9 p-0  d-flex">
+                                        <div class="no-padding" style="width: 100%">
+                                            <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="`+end_time+`" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                                        </div>
+                                        <a class="pt-1 greenBtn h-25px w-60px rounded-end" style="align-content: center; font-size: 10px !important;">
+                                           `+calc_time+`
+                                        </a>
                                     </div>
                                 </div>
                                 <div class="row my-2 justify-content-end">

@@ -28,7 +28,7 @@
         <select class="form-select fs-8 h-25px input rounded flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">
             <option value="" selected disabled>Select Flight</option>
             @foreach ($flights as $flight)
-                <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }}</option>
+                <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }}  STD:{{dateTimeFormate($flight->std,'H:i')}} STA:{{dateTimeFormate($flight->sta,'H:i')}}</option>
             @endforeach
         </select>
         <div class="row flightData w-100" style="margin-left: 0.10rem">
