@@ -18,7 +18,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
     public function run(): void
     {
 
-        
+
         $permission_arrays = [
             'Admin' => [
                 'Airline' => [
@@ -60,14 +60,14 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Delete',
                     ],
                     'Services List' => [
-                       
+
                         'View',
-                      
+
                     ],
                     'Services Log' => [
-                        
+
                         'View',
-                        
+
                     ],
                     'Services Export' => [
                         'View',
@@ -271,41 +271,46 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Folder Structure' => [
                         'Create',
                         'View',
+                        'Edit',
+                        'Delete',
                     ],
                     'Read & Sign' => [
                         'Create',
                         'View',
                     ],
-                    'Airline' => [
+                    'Library Airline' => [
                         'View',
+                    ],
+                    'Library Gsrm'=>[
+                        'View'
                     ]
                 ],
                 'License Approval' => [
-                    'List' => [
+                    'License List' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'Airline' => [
+                    'License Airline' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'Airport' => [
+                    'License Airport' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'GSRM' => [
+                    'License GSRM' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'Others' => [
+                    'License Others' => [
                         'Create',
                         'View',
                         'Edit',
@@ -402,7 +407,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'View'
                 ]
             ],
-            
+
             'HR' => [
                 'Add New Staff' => [
                     'Create',
@@ -483,7 +488,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                     ]
                 ],
-                
+
                 'Staff Roster' => [
                     'Roster' => [
                         'Create',
@@ -521,7 +526,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View'
                     ]
                 ],
-                
+
                 'Staff Turnover' => [
                     'View',
                 ],
@@ -676,62 +681,62 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ]
                 ],
                 'Flight Tracker'    =>  [
-                    'Flights'    =>  [
+                    'Flight Tracker Flights'    =>  [
                         'View'
                     ],
                     'Flights Messages'    =>  [
                         'View'
                     ],
                     'Single Airline Flight Tracker'    =>  [
-                        'Flights'    =>  [
+                        'Single Airline Flights'    =>  [
                             'View'
                         ],
-                        'Flight Messages'    =>  [
+                        'Single Airline Flight Messages'    =>  [
                             'View'
                         ],
-                        'PRL'    =>  [
+                        'Single Airline Flight PRL'    =>  [
                             'View'
                         ],
-                        'PNL'    =>  [
+                        'Single Airline Flight PNL'    =>  [
                             'View'
                         ],
-                        'MVT'    =>  [
+                        'Single Airline Flight MVT'    =>  [
                             'View'
                         ],
-                        'LDM'    =>  [
+                        'Single Airline Flight LDM'    =>  [
                             'View'
                         ],
-                        'LIR'    =>  [
+                        'Single Airline Flight LIR'    =>  [
                             'View'
                         ],
-                        'CPM'    =>  [
+                        'Single Airline Flight CPM'    =>  [
                             'View'
                         ],
-                        'CAL'    =>  [
+                        'Single Airline Flight CAL'    =>  [
                             'View'
                         ],
-                        'PSM'    =>  [
+                        'Single Airline Flight PSM'    =>  [
                             'View'
                         ],
-                        'PTM'    =>  [
+                        'Single Airline Flight PTM'    =>  [
                             'View'
                         ],
-                        'LDS'    =>  [
+                        'Single Airline Flight LDS'    =>  [
                             'View'
                         ],
-                        'NOCTOC'    =>  [
+                        'Single Airline Flight NOCTOC'    =>  [
                             'View'
                         ],
-                        'ONLOAD'    =>  [
+                        'Single Airline Flight ONLOAD'    =>  [
                             'View'
                         ],
-                        'OTHS'    =>  [
+                        'Single Airline Flight OTHS'    =>  [
                             'View'
                         ],
-                        'SOD'    =>  [
+                        'Single Airline Flight SOD'    =>  [
                             'View'
                         ],
-                        'SOD History'    =>  [
+                        'Single Airline Flight SOD History'    =>  [
                             'View'
                         ]
                     ]
@@ -989,5 +994,5 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
         iteratePermissions($permission_arrays);
     }
-    
+
 }

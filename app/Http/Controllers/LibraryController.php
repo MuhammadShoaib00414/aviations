@@ -74,10 +74,18 @@ class LibraryController extends Controller
                 ->addColumn('read_and_sign', function ($row) {
                     return $row->read_and_sign ?? 'x';
                 })
+
                 ->addColumn('actions', function ($row) {
                     $editUrl = route('admin.editLibrary', $row->id);
-                    return '<button class="editBtn rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>' .
-                        '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+
+                    $action = '';
+                    if (auth()->user()->can('List Edit')) {
+                        $action = '<button class="editBtn rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
+                    }
+                    if (auth()->user()->can('List Delete')) {
+                        $action .= '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                    }
+                     return $action;
                 })
                 ->rawColumns(['actions'])
                 ->make(true);
@@ -569,8 +577,8 @@ class LibraryController extends Controller
     //                 'read_and_sign.*',
     //                 'departments.name as department',
     //                 'positions.name as position',
-    //                 'hrm_employees.name as staff',  
-    //                 'assigner.name as user_name'  
+    //                 'hrm_employees.name as staff',
+    //                 'assigner.name as user_name'
     //             )
     //             ->get();
 
