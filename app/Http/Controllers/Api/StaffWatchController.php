@@ -174,7 +174,7 @@ class StaffWatchController extends Controller
                                             <span>{$flight_info}<br>{$aircraft_type}</span>";
                             } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
                                 $display = "<span>{$abbr}</span>
-                                            <span>{$flight_info}</span><br><span>{$aircraft_type}</span>";
+                                            <span>{$flight_info}<br>{$aircraft_type}</span>";
                             }
 
                             $jsonData[] = [
@@ -368,7 +368,7 @@ class StaffWatchController extends Controller
                             <span class='text-center'>{$sla_flight->flight_info}<br><span>{$sla_flight->aircraft_type_name}";
                 }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
                     $display = "<span>{$sla_flight->abbr}</span>
-                            <span>{$sla_flight->flight_info}</span><br><span class='text-center'>{$sla_flight->aircraft_type_name}";
+                            <span class='text-center'>{$sla_flight->flight_info}<br><span>{$sla_flight->aircraft_type_name}";
                 }
 
 
