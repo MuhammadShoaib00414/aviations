@@ -485,6 +485,12 @@
                 }
             });
         });
+
+        $(document).ready(function () {
+            if(staff_timelineAirport){
+                $('#airport').val(staff_timelineAirport).trigger('change');
+            }
+        });
         </script>
     @endpush
 </x-fullscreen-layout>

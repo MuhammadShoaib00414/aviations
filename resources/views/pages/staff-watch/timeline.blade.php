@@ -222,6 +222,7 @@
                 var airport = jQuery(this).val();
                 var airlines = jQuery('#airline').val();
                 customMethod(inputDate, airlines, airport);
+                document.cookie = "staff_timelineAirport=" + airport + ";path=/";
             });
 
             jQuery('#go_to_date_form').on('submit', function(e) {
