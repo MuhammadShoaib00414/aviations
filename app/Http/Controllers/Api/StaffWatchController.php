@@ -145,7 +145,7 @@ class StaffWatchController extends Controller
                             }
 
                             $flight_start        = Carbon::parse($carbonDateIn);
-                            $flight_start        = Carbon::parse($flight_start)->addMinutes(3);
+                            $flight_start        = Carbon::parse($flight_start)->addMinutes(1);
                             $flight_end          = Carbon::parse($carbonDateOut);
                             $flight_end          = Carbon::parse($flight_end)->subMinutes(1);
                             $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time??0)->format('H:i');
@@ -183,7 +183,7 @@ class StaffWatchController extends Controller
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.staff.edit', $employeeId).">{$employee_name}</a>",
                                 'className' => $abbr,
                                 'content' => "<div id='employee-{$employee->id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-one' onclick='openModal({$employee->id})'>
-                                        <div class='col-12 flightStandard dep' style='padding: 0px 5px;'>
+                                        <div class='col-12 flightStandard dep' style='padding: 0px 2px;'>
                                             {$display}
                                         </div>
                                     </div>"
