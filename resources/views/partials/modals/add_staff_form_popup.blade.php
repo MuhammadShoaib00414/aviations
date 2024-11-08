@@ -2,13 +2,15 @@
     <div class="d-flex justify-content-between">
         <label class="px-1"><b>{{ $flights[0]->flight_info }}</b></label>
         <label class="px-1"><b>FRA-LHR</b></label>
-        @if($flights[0]->arr_staff_req??0 > 0)
-            <label class="px-1" >STA:<b>{{dateTimeFormate($flights[0]->sta,'H:i')}}</b></label>
-        @else
+        @if($flights[0]->departure_service==1)
             <label class="px-1" >STD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
+            <label class="px-1" >ATD:<b>{{dateTimeFormate($flights[0]->atd,'H:i')}}</b></label>
+            <label class="px-1" >ETD:<b>{{dateTimeFormate($flights[0]->etd,'H:i')}}</b></label>
+        @elseif($flights[0]->arrival_service==1)
+            <label class="px-1" >STA:<b>{{dateTimeFormate($flights[0]->sta,'H:i')}}</b></label>
+            <label class="px-1" >ATA:<b>{{dateTimeFormate($flights[0]->ata,'H:i')}}</b></label>
+            <label class="px-1" >ETA:<b>{{dateTimeFormate($flights[0]->eta,'H:i')}}</b></label>
         @endif
-        <label class="px-1" >ETA:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
-        <label class="px-1" >ETD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
         <label class="px-1">Airport:<b>{{ $airport_name }}</b></label>
     </div>
     <hr>
@@ -68,7 +70,14 @@
 
         <hr>
         @php($rosterServices=getRosterServices($roster->id??0,$flight_id))
+        @php($serviceCount = [])
         @foreach ($rosterServices as $rosterService)
+            <?php
+            $serviceKey = $rosterService->service->sla_service->abbr . '-' . $rosterService->service->service_id . '-' . $flights[0]->departure_service . '-' . $flights[0]->arrival_service;
+            $serviceCount[$serviceKey] = ($serviceCount[$serviceKey] ?? 0) + 1;
+            $isDuplicate = $serviceCount[$serviceKey] > 1;
+            $displayClass = $isDuplicate ? 'display-n' : '';
+            ?>
             <div class="row sla-info px-3 mt-1 dynamic-row">
                 <div class="col-sm-4 mt-2">
                     <div class="row mb-2">
@@ -88,7 +97,7 @@
                 </div>
 
                 <div class="col-sm-4 mt-2">
-                    <div class="row mb-1 display-n">
+                    <div class="row mb-1 {{ $displayClass }}">
                         <div class="col-2 p-0">
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
@@ -144,7 +153,7 @@
                     </div>
                 </div>
                 <div class="col-sm-4 mt-2">
-                    <div class="row mb-1 justify-content-end display-n">
+                    <div class="row mb-1 justify-content-end {{ $displayClass }}">
                         <div class="col-2 p-0">
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
@@ -249,7 +258,7 @@
             function processDropdowns() {
                 // Clear the container where rows will be appended
                 $('#addNewService').empty();
-
+                 let uniqueServices = {};
                 // Iterate over each dropdown with class .add_employee_id
                 $('.add_employee_id').each(function() {
                     var $dropdown = $(this);
@@ -260,13 +269,16 @@
                     var start_time = $dropdown.data('start_time');
                     var end_time = $dropdown.data('end_time');
 
-                    // Get the selected options for this dropdown
                     var selectedOptions = $dropdown.find("option:selected");
 
-                    // Loop through each selected option and append rows accordingly
                     selectedOptions.each(function() {
                         var employee_id = $(this).val();
                         var employee_name = $(this).text();
+
+                        let serviceKey = `${abbr}-${service_id}-${departure_service}-${arrival_service}`;
+
+                        uniqueServices[serviceKey] = (uniqueServices[serviceKey] || 0) + 1;
+                        let displayClass = uniqueServices[serviceKey] > 1 ? "display-n" : "";
 
                         let newRow = `<div class="row sla-info px-3 mt-1">
                                 <div class="col-sm-4 mt-2">
@@ -285,7 +297,7 @@
                                     </div>
                                 </div>
                             <div class="col-sm-4 mt-2">
-                                <div class="row mb-1 display-n">
+                                <div class="row mb-1 ${displayClass}">
                                     <div class="col-2 p-0">
                                         <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                                     </div>
@@ -341,7 +353,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-4 mt-2">
-                                <div class="row mb-1 justify-content-end display-n">
+                                <div class="row mb-1 justify-content-end ${displayClass}">
                                     <div class="col-2 p-0">
                                         <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                                     </div>

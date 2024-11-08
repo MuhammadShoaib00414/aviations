@@ -1,32 +1,40 @@
 <hr class="my-3">
 <div class="row px-0">
-    <div class="col-lg-3 col-sm-6 justify-content-center d-flex">
+    <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
         <label class="px-1"><b>{{ $flights[0]->flight_info }}</b></label>
     </div>
-    <div class="col-lg-3 col-sm-6 justify-content-center d-flex">
+    <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
         <label class="px-1"><b>FRA-LHR</b></label>
     </div>
-
-    @if($flights[0]->arr_staff_req??0 > 0)
-    <div class="col-lg-3 col-sm-6 justify-content-center d-flex">
-        <label class="px-1" >STA:<b>{{ dateTimeFormate($flights[0]->sta,' H:i') }}</b></label>
-    </div>
-
-        <div class="col-lg-3 col-sm-6 justify-content-center d-flex">
-        <label class="px-1" ><b> ARR</b></label>
-    </div>
-
-    @else
-    <div class="col-lg-3 col-sm-6 justify-content-center d-flex">
-        <label class="px-1" >STD:<b>{{ dateTimeFormate($flights[0]->std,' H:i') }}</b></label>
-    </div>
-
-        <div class="col-lg-3 col-sm-6 justify-content-center d-flex">
-        <label class="px-1" ><b>DEP </b></label>
-    </div>
-
+    @if($flights[0]->departure_service==1)
+        <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+            <label class="px-1" >STD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
+        </div>
+        <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+            <label class="px-1" >ATD:<b>{{dateTimeFormate($flights[0]->atd,'H:i')}}</b></label>
+        </div>
+        <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+            <label class="px-1" >ETD:<b>{{dateTimeFormate($flights[0]->etd,'H:i')}}</b></label>
+        </div>
+        <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+            <label class="px-1" ><b>ARR </b></label>
+        </div>
+    @elseif($flights[0]->arrival_service==1)
+        <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+            <label class="px-1" >STA:<b>{{dateTimeFormate($flights[0]->sta,'H:i')}}</b></label>
+        </div>
+        <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+            <label class="px-1" >ATA:<b>{{dateTimeFormate($flights[0]->ata,'H:i')}}</b></label>
+        </div>
+        <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+            <label class="px-1" >ETA:<b>{{dateTimeFormate($flights[0]->eta,'H:i')}}</b></label>
+        </div>
+         <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
+            <label class="px-1" ><b>DEP </b></label>
+        </div>
     @endif
 </div>
+<hr class="my-3">
 <div class="row px-0">
     @foreach ($flights as $flight)
         @php($total_staff_reqs = $flight->arr_staff_req??0 + $flight->dep_staff_req??0)
@@ -42,7 +50,6 @@
                 </div>
                 <div class="col-sm-12 ">
                 @foreach ($rosterServiceEmps as $rosterServiceEmp)
-
                 <span class="fs-8">{{ $rosterServiceEmp->get_employee->first_name }} {{ $rosterServiceEmp->get_employee->last_name }}</span>
                 <br>
                 @endforeach

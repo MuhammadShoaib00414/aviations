@@ -7,10 +7,16 @@
         <div class="row">
             <label class="float-end"><b> Selected Services</b></label>
             @foreach ($rosterServices as $rosterService)
-
-            <div class="col-sm-3 d-flex dynamic-row">
-                <div class="oceanBg text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }} </div>&nbsp;
-                <button class="rounded deleteBtn removeRowemp mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->id }}">X </button>
+            <div class="col-sm-3">
+                <div class="row">
+                    <div class="col-12 fs-6">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</div>
+                </div>
+                <div class="row">
+                    <div class="col-12 d-flex dynamic-row">
+                    <div class="oceanBg text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }} </div>&nbsp;
+                    <button class="rounded deleteBtn removeRowemp mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->id }}">X </button>
+                    </div>
+                </div>
             </div>
             @endforeach
         </div>
