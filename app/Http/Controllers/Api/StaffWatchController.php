@@ -340,7 +340,7 @@ class StaffWatchController extends Controller
             foreach ($sla_flights as $sla_flight) {
                 $scheduled_times =$this->calculateFlightTime($sla_flight->std, $sla_flight->sta, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time , $sla_flight->arr_release_time, $sla_flight->departure_service , $sla_flight->arrival_service);
                 $departureTime      = Carbon::parse($scheduled_times['startTime']);
-                $arrivalTime        = Carbon::parse($scheduled_times['endTime'])->subMinutes(2);
+                $arrivalTime        = Carbon::parse($scheduled_times['endTime']);
                 $arrival_count      = $sla_flight->arr_staff_req ?? 0;
                 $departure_count    = $sla_flight->dep_staff_req ?? 0;
                 $staff_count        = $sla_flight->staff_count ?? 0;
