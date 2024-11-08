@@ -1,7 +1,6 @@
 <div class="tab-pane text-center">
     <div class="d-flex justify-content-between">
-        <label class="px-1"><b>{{ $flights[0]->flight_info }}</b></label>
-        <label class="px-1"><b>{{ $flights[0]->itinerary??'' }}</b></label>
+        <label class="px-1"><b>{{ $flights[0]->flight_info }} {{ $flights[0]->itinerary??'' }}</b></label>
         @if($flights[0]->departure_service==1)
             <label class="px-1" >STD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
             <label class="px-1" >ETD:<b>{{dateTimeFormate($flights[0]->etd,'H:i')}}</b></label>
