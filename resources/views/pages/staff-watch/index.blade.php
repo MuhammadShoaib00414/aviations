@@ -487,9 +487,11 @@
         });
 
         $(window).on('load', function () {
+            setTimeout(function () {
             if(staff_timelineAirport){
                 $('#airport').val(staff_timelineAirport).trigger('change');
             }
+            }, 2000);
         });
         </script>
     @endpush
