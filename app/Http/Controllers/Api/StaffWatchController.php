@@ -382,7 +382,7 @@ class StaffWatchController extends Controller
                         'className'     => $sla_flight->abbr,
 
                         'content'       => "<div id='flight-{$sla_flight->flight_id}' class='row fw-flight-item context-menu-one' onclick='openModal({$sla_flight->flight_id})' data-bs-toggle='tooltip'>
-                                                <div class='col-sm-12 flightStandard dep' style='padding: 0px 5px;'>
+                                                <div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>
                                                     {$display}
                                                 </div>
                                             </div>"
