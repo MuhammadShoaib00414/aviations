@@ -173,7 +173,7 @@ class StaffWatchController extends Controller
                                             <span class='text-center'>{$displayStdSta}</span>
                                             <span>{$flight_info}<br>{$aircraft_type}</span>";
                             } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
-                                $display = "<span><span class='IconCircle'>{$service_type}</span> <span class='ms-1'>{$abbr}</span></span>
+                                $display = "<span><span class='ms-1 IconCircle'>{$service_type}</span> <span class='ms-1'>{$abbr}</span></span>
                                             <span>{$flight_info}<br>{$aircraft_type}</span>";
                             }
 
@@ -367,7 +367,7 @@ class StaffWatchController extends Controller
                     </span><span class='text-center'>{$displayStdSta}</span>
                             <span class='text-center'>{$sla_flight->flight_info}<br><span>{$sla_flight->aircraft_type_name}";
                 }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
-                    $display = "<span><span class='IconCircle'>{$service_type}</span><span class='ms-1'>{$sla_flight->abbr}</span></span>
+                    $display = "<span><span class='ms-1 IconCircle'>{$service_type}</span><span class='ms-1'>{$sla_flight->abbr}</span></span>
                     </span>
                             <span class='text-center'>{$sla_flight->flight_info}<br><span>{$sla_flight->aircraft_type_name}";
                 }
