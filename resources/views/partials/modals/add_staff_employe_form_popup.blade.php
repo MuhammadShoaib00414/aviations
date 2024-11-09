@@ -7,10 +7,16 @@
         <div class="row">
             <label class="float-end"><b> Selected Services</b></label>
             @foreach ($rosterServices as $rosterService)
-
-            <div class="col-sm-3 d-flex dynamic-row">
-                <div class="oceanBg text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }} </div>&nbsp;
-                <button class="rounded deleteBtn removeRowemp mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->id }}">X </button>
+            <div class="col-sm-3">
+                <div class="row">
+                    <div class="col-12 fs-6">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</div>
+                </div>
+                <div class="row">
+                    <div class="col-12 d-flex dynamic-row">
+                    <button class="oceanBg text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3 selectFlight" data-flight_id="{{ $rosterService->service->flight->id }}" style="border: none;">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }} </button>&nbsp;
+                    <button class="rounded deleteBtn removeRowemp mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->id }}">X </button>
+                    </div>
+                </div>
             </div>
             @endforeach
         </div>
@@ -21,8 +27,9 @@
         <input type="hidden" class="employee_id" value="{{$employee_id}}">
         <select class="form-select fs-8 h-25px input rounded flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">
             <option value="" selected disabled>Select Flight</option>
+
             @foreach ($flights as $flight)
-                <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }}</option>
+                <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }} {{ $flight->itinerary }}  @if($flight->departure_airport_id==$airport_id) STD:{{dateTimeFormate($flight->std,'H:i')}} @elseif($flight->arrival_airport_id==$airport_id) STA:{{dateTimeFormate($flight->sta,'H:i')}}@endif</option>
             @endforeach
         </select>
         <div class="row flightData w-100" style="margin-left: 0.10rem">
@@ -164,7 +171,9 @@
                 $('#loader').hide();
             });
 
-
+             $('.selectFlight').click(function() {
+                $('.flight').val($(this).data('flight_id')).trigger('change');
+            });
             $('.flight').on('change', function () {
                 $('#loader').show()
                 let flight_id      = $(this).val()
