@@ -171,11 +171,29 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Edit',
                     'Delete',
                 ],
-                'Aircraft Registration' => [
-                    'Create',
-                    'View',
-                    'Edit',
-                    'Delete',
+                'Aircraft Registrations' => [
+                    'Aircraft Registration' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+
+
+                    'Bulk Change' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Show Flight'=>[
+                        'View',
+                        'Delete'
+                    ],
+                    'Engine' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
                 ],
                 'Airports' => [
                     'Hanling Airport' => [
@@ -607,7 +625,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
             ],
             'OCC'   =>  [
                 'Flight Comms'    =>  [
-                    'Flights'    =>  [
+                    'OCC Flights'    =>  [
                         'View'
                     ],
                     'TRC'    =>  [
@@ -712,9 +730,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Single Airline Flight CPM'    =>  [
                             'View'
                         ],
-                        'Single Airline Flight CAL'    =>  [
-                            'View'
-                        ],
+
                         'Single Airline Flight PSM'    =>  [
                             'View'
                         ],
@@ -727,7 +743,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Single Airline Flight NOCTOC'    =>  [
                             'View'
                         ],
-                        'Single Airline Flight ONLOAD'    =>  [
+                        'Single Airline Flight PAL CAL'    =>  [
                             'View'
                         ],
                         'Single Airline Flight OTHS'    =>  [
@@ -736,9 +752,22 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Single Airline Flight SOD'    =>  [
                             'View'
                         ],
-                        'Single Airline Flight SOD History'    =>  [
+                        'Single Airline Flight UCM'    =>  [
                             'View'
-                        ]
+                        ],
+                        'Single Airline Flight TPM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight CREW'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight ACDM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight History'    =>  [
+                            'View'
+                        ],
+
                     ]
                 ],
                 'Flight Schedule'   =>  [
@@ -746,8 +775,23 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View'
                     ],
                     'Draft'    =>  [
-                        'Publish',
-                        'View'
+                        'View',
+                    ],
+
+                    'Single Flight Schedule'    =>  [
+                        'Single Flight'    =>  [
+                            'View',
+                        ],
+                        'Single Flight Detail'    =>  [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete',
+                        ],
+                        'Single Flight Detail Delete'=>[
+                            'Delete'
+                        ],
+
                     ],
                     'Create Schedule'    =>  [
                         'Create'
