@@ -3991,10 +3991,10 @@ if (!function_exists('decimalToTime')) {
                                         'to' => $rowData[4] ?? '-',
                                         'aircraft' => $rowData[5] ?? '',//aircraft_type
                                         'aircraft_reg' => $rowData[5] ?? '',//aircraft
-                                        'std' => str_replace('—', '', ($rowData[7] ?? null)),
-                                        'abn' => str_replace('—', '', ($rowData[8] ?? null)), // atd
-                                        'sta' => str_replace('—', '', ($rowData[9] ?? null)),
-                                        'tdn' => str_replace('—', '', ($rowData[11] ?? null)), // ata
+                                        'std' => str_replace('â€”', '', ($rowData[7] ?? null)),
+                                        'abn' => str_replace('â€”', '', ($rowData[8] ?? null)), // atd
+                                        'sta' => str_replace('â€”', '', ($rowData[9] ?? null)),
+                                        'tdn' => str_replace('â€”', '', ($rowData[11] ?? null)), // ata
                                     ];
                                 }
                             }
@@ -4102,7 +4102,7 @@ if (!function_exists('decimalToTime')) {
                                 $history_data['old_cancellation_reason'] = $flight_q->cancellation_reason;
                             }
 
-                            if (!empty($std) && ($flight_q->std === "" || $flight_q->std === null)) {
+                            if (!empty($std) && $std != "—" && ($flight_q->std === "" || $flight_q->std === null)) {
                                 $update_data['std'] = $result['date']." ".$std;
 
                                 if($flight_q->created_by_email === 0){
@@ -4115,7 +4115,7 @@ if (!function_exists('decimalToTime')) {
                                 $history_data['old_std'] = $flight_q->std;
                             }
 
-                            if (!empty($abn) && ($flight_q->abn === "" || $flight_q->abn === null)) {
+                            if (!empty($abn) && $abn != "—" && ($flight_q->abn === "" || $flight_q->abn === null)) {
                                 $abn = $result['date']." ".$abn;
                                 $update_data['abn'] = $abn;
                                 $update_data['scheduled_departure_time'] = $abn;
@@ -4126,14 +4126,14 @@ if (!function_exists('decimalToTime')) {
                                 $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                             }
 
-                            if (!empty($sta) && ($flight_q->sta === "" || $flight_q->sta === null)) {
+                            if (!empty($sta) && $sta != "—" && ($flight_q->sta === "" || $flight_q->sta === null)) {
                                 $update_data['sta'] = $result['date']." ".$sta;
 
                                 $history_data['sta'] = $result['date']." ".$sta;
                                 $history_data['old_sta'] = $flight_q->sta;
                             }
 
-                            if (!empty($tdn) && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
+                            if (!empty($tdn) && $tdn != "—" && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
                                 $tdn = $result['date']." ".$tdn;
                                 $update_data['tdn'] = $tdn;
                                 $update_data['scheduled_arrival_time'] = $tdn;
@@ -4179,7 +4179,7 @@ if (!function_exists('decimalToTime')) {
                                     $history_data['old_aircraft_type_id'] = $flight_q->aircraft_type_id;
                                 }
                             }
-
+                            // dd($result);
                             $flight_q->update($update_data);
                             Log::info('getFlightData called #'.$flight_q->id);
                             $flight_q->update(['scrapper_failed' => 2]);
@@ -4873,21 +4873,32 @@ if (!function_exists('decimalToTime')) {
     if (!function_exists('updateFlightData12AM')) {
         function updateFlightData12AM() {
             set_time_limit(3600);
+            $h_airports = Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
+
             $currentDate = Carbon::yesterday();
-            $startDate = $currentDate->copy()->startOfDay();  // 2024-10-21 00:00:00
+            $startDate = $currentDate->copy()->startOfDay();
             $endDate = $currentDate->copy()->endOfDay();
-            $flights = Flight::where('is_processed','<>', 2)
+
+            // $targetDate = Carbon::create(2024, 11, 6);
+            // $startDate = $targetDate->copy()->startOfDay();
+            // $endDate = $targetDate->copy()->endOfDay();
+
+            $flights = Flight::where('is_processed', '<>', 2)
                 ->whereNotNull('airline_id')
-                ->whereNull('ata')
                 ->where('flight_datetime', '>=', $startDate)
                 ->where('flight_datetime', '<=', $endDate)
                 ->where(function ($query) {
-                    $query->orWhereNull('atd');
+                    $query->whereNull('ata')
+                          ->orWhereNull('atd');
+                })
+                ->where(function ($query) use ($h_airports) {
+                    $query->whereIn('departure_airport_id', $h_airports)
+                          ->orWhereIn('arrival_airport_id', $h_airports);
                 })
                 ->get();
             \Log::info("Starting Update Missing data at 12 AM ".$startDate.'--'.$endDate.'--'.count($flights));
-
             foreach ($flights as $key => $flight_q) {
+               
                 try {
                     $update_data    = [];
                     $history_data   = [];
@@ -4906,20 +4917,26 @@ if (!function_exists('decimalToTime')) {
                             $response = $flightaware->getFlightById($flight_icao, $params);
                             if ($response['flights']) {
                                 $flight_data = $response['flights'][0];
-                                __get_flight_number($flight_q);
-
+                                // __get_flight_number($flight_q);
+                                
+                                $atd_val = "";
+                                $ata_val = "";
 
                                 if (!empty($flight_data) && !empty($flight_data['actual_out']) and ($flight_q->atd === "" || $flight_q->atd === null)) {
                                     $atd = Carbon::parse($flight_data['actual_out'])->toDateTimeString();
+                                    
+                                    $atd_val    =   $atd; 
+
                                     $update_data['atd'] = $atd;
                                     $update_data['update_atd'] = 1;
-
                                     $history_data['atd'] = $atd;
                                     $history_data['old_atd'] = $flight_q->atd;
                                 }
 
                                 if (!empty($flight_data) && !empty($flight_data['actual_in']) and ($flight_q->ata === "" || $flight_q->ata === null)) {
                                     $ata = Carbon::parse($flight_data['actual_in'])->toDateTimeString();
+                                    $ata_val    =   $ata;
+
                                     $update_data['ata'] = $ata;
                                     $update_data['update_ata'] = 1;
 
@@ -4927,11 +4944,11 @@ if (!function_exists('decimalToTime')) {
                                     $history_data['old_ata'] = $flight_q->ata;
                                 }
 
-
+                                Log::info('Update 12 AM '. $flight_q->flight_info.' '. $flight_q->id.' ATD: '.$atd_val.' ATA: '.$ata_val);
+                                $update_data['is_processed'] = 2;
                                 $flight_q->update($update_data);
-                                Log::info('Update 12 AM '. $flight_q->flight_info.' '. $flight_q->id);
-                                $flight_q->update(['is_processed' => 2]);
 
+                                // $flight_q->update(['is_processed' => 2]);
                                 if ($history_data) {
                                     $history_data['flight_id'] = $flight_q->id;
                                     $history_data['created_at'] = now();
@@ -4950,7 +4967,7 @@ if (!function_exists('decimalToTime')) {
                     Log::error('Error occurred in function 12AM: ' . $e->getMessage());
                 }
 
-                sleep(50);
+                sleep(40);
             }
         }
     }
@@ -6985,8 +7002,8 @@ if (!function_exists('decimalToTime')) {
 
             if ($d_flights->isNotEmpty()) {
                 foreach ($d_flights as $flight) {
-                    echo $flight->flight_info .' == '.$flight->flight_datetime.' == ' . $flight->duplicate_count;
-                    echo "<br>";
+                    // echo $flight->flight_info .' == '.$flight->flight_datetime.' == ' . $flight->duplicate_count;
+                    // echo "<br>";
                     $duplicate_flights  =   Flight::where('flight_info',$flight->flight_info)->where('flight_datetime', $flight->flight_datetime)->where('id','<>',$flight->id)->get();
                     if (isset($duplicate_flights) && count($duplicate_flights) > 0) {
                         foreach ($duplicate_flights as $key => $duplicate_flight) {

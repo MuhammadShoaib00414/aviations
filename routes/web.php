@@ -438,7 +438,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         //Admin Flight Numbers Begin
-        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index')->middleware('Can:Flight Numbers');
+        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index')->middleware('can:Flight Numbers');
 
         //Admin Flight Numbers End
 
@@ -828,7 +828,7 @@ Route::get('/update-flight-numbers', function () {
 });
 
 Route::get('getFlightData/{flight_id}', function ($flight_id) {
-    $flight = Flight::where('id', $flight_id)->first();
+    $flight = \App\Models\Admin\Flight::where('id', $flight_id)->first();
     if (
         $flight->departure_airport_id === ''
         || $flight->departure_airport_id === 0
@@ -1650,6 +1650,23 @@ Route::get('atd-ata-update', function () {
 
 Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
+});
+
+use Spatie\Permission\Models\Role;
+Route::get('assign-role-to-user', function () {
+    $user = \App\Models\User::find(9);
+    $role = Role::where('id',1)->first();
+    if (!empty($role)) {
+        $user->assignRole($role->name);
+    }
+});
+
+Route::get('test', function () {
+    $module = \App\Models\Module::where('name','Airline')->with(['childModules.permission'])->first();
+    $user = auth()->user();
+    $hasPermission = $user->hasPermissionTo($module->name) ||
+                     $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                     dd($hasPermission);
 
 });
 
