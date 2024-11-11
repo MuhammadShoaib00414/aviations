@@ -456,6 +456,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 ],
                 'Staff reports' => [
                     'Roster & Hours Reports' => [
+                        'Roster & Hours Report' => [
+                            'View'
+                        ],
                         'Hours Report' => [
                             'View'
                         ],
@@ -481,7 +484,11 @@ class GenericRoleAndPermissionSeeder extends Seeder
                             'View'
                         ]
                     ],
-                    'Expiry Report' => [
+                    'Expiry Reports' => [
+                        'Expiry Report' => [
+                            'View'
+                        ],
+
                         'Daily Reminder' => [
                             'View'
                         ],
@@ -503,7 +510,6 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                     'Expiry Summary Report' => [
                         'View',
-                        'Edit',
                     ]
                 ],
 
@@ -610,7 +616,6 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Staff Watch' => [
                     'Create',
                     'View',
-                    'Edit',
                     // 'Add New' => [
                     //     'Create',
                     // ],
