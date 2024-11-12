@@ -533,7 +533,7 @@
                             <select id="locationMultiselect" class="form-control" multiple="multiple">
                                 @foreach ($locations as $location)
                                     <option value="{{ $location->id }}">
-                                        {{ $location->iata_code . '-' . $location->icao_code }}
+                                        {{ $location->iata_code }}
                                     </option>
                                 @endforeach
                             </select>

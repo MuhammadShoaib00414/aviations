@@ -28,7 +28,7 @@ class FlightColorsProcess extends Command
     public function handle()
     {
         $flights = Flight::whereNotNull('airline_id')
-                    //->whereId(284)
+                    //->whereId(29221)
                     ->whereDate('scheduled_arrival_time', Carbon::now()->format('Y-m-d'))
                     ->orderBy('scheduled_arrival_time','ASC')
                     ->get();
@@ -50,6 +50,7 @@ class FlightColorsProcess extends Command
                 $tdn                        = $flight->tdn;
                 $ata                        = $flight->ata;
 
+
                 if($this->is_departure_delay($std, null, $atd) === false and $this->is_arrival_delay($sta, null, $ata) === false) {
                     $flight->created_by_email = 4;// on_time
                 }else if($this->is_departure_delay($std, null, $atd) === null and $this->is_arrival_delay($sta, null, $ata) === false and ($flight->created_by_email == 0 or $flight->created_by_email == 3 or $flight->created_by_email == 13 or $flight->created_by_email == 11)) {
@@ -60,9 +61,9 @@ class FlightColorsProcess extends Command
                     $flight->created_by_email = 9; // delayed-on_time
                 }else if($this->is_departure_delay($std, null, $atd) === false and $this->is_arrival_delay($sta, null, $ata) === true) {
                     $flight->created_by_email = 7; // on_time-delayed
-                }else if($this->is_departure_delay($std, $etd, null) === true and $this->is_arrival_delay($sta, null, $ata) === false) {
+                }else if(!empty($etd) and empty($atd) and empty($abn) and $this->is_arrival_delay($sta, null, $ata) === false) {
                     $flight->created_by_email = 16; // et_delayed-on_time
-                }else if($this->is_departure_delay($std, null, $atd) === false and $this->is_arrival_delay($sta, $eta, null) === true) {
+                }else if($this->is_departure_delay($std, null, $atd) === false and !empty($eta) and empty($ata) and empty($tdn)) {
                     $flight->created_by_email = 17; // on_time-et_delayed
                 }else if($this->is_arrival_delay($sta, null, $ata) === true and $this->is_departure_delay($std, null, $atd) === true) {
                     $flight->created_by_email = 5; // delayed
@@ -74,11 +75,11 @@ class FlightColorsProcess extends Command
                     $flight->created_by_email = 24;// delayed-et_on_time
                 }else if($this->is_departure_delay($std, $etd, null) === true and $this->is_arrival_delay($sta, null, $ata) === true) {
                     $flight->created_by_email = 25;// et_on_time-delayed
-                }else if($this->is_departure_delay($std, $etd, null) === true and $this->is_arrival_delay($sta, $eta, null) === true) {
+                }else if(!empty($etd) and empty($atd) and empty($abn) and !empty($eta) and empty($ata) and empty($tdn)) {
                     $flight->created_by_email = 6;// et_delayed
-                }else if($this->is_departure_delay($std, $etd, null) === true and $this->is_arrival_delay($sta, null, $ata) === null and ($flight->created_by_email == 0 or $flight->created_by_email == 3 or $flight->created_by_email == 13 or $flight->created_by_email == 11)) {
+                }else if(!empty($etd) and empty($atd) and empty($abn) and $this->is_arrival_delay($sta, null, $ata) === null and ($flight->created_by_email == 0 or $flight->created_by_email == 3 or $flight->created_by_email == 13 or $flight->created_by_email == 11)) {
                     $flight->created_by_email = 11; // et_delayed-available
-                }else if($this->is_departure_delay($std, null, $atd) === null and $this->is_arrival_delay($sta, $eta, null) === true and ($flight->created_by_email == 0 or $flight->created_by_email == 3 or $flight->created_by_email == 13 or $flight->created_by_email == 11)) {
+                }else if($this->is_departure_delay($std, null, $atd) === null and !empty($eta) and empty($ata) and empty($tdn) and ($flight->created_by_email == 0 or $flight->created_by_email == 3 or $flight->created_by_email == 13 or $flight->created_by_email == 11)) {
                     $flight->created_by_email = 12; // available-et_delayed
                 }else if($this->is_departure_delay($std, null, $atd) === false and $flight->created_by_email == 13) {
                     $flight->created_by_email = 20; // on_time-edited_by_email

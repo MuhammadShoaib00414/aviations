@@ -922,13 +922,18 @@ class RosterController extends Controller
                     $releaseTimeAct    = $serviceTimes[$key]['releaseTimeAct'];
 
                     if($employee_id ){
-                        $rosterService = RosterService::create([
-                            'roster_id' => $roster->id,
-                            'flight_id' => $flight_id,
-                            'service_id' => $service_id,
-                            'created_at' => now(),
-                            'updated_at' => now(),
-                        ]);
+
+                        $rosterService = RosterService::updateOrCreate(
+                            ['roster_id' => $roster->id, 'flight_id' => $flight_id, 'service_id' => $service_id],
+                            [
+                                'roster_id' => $roster->id,
+                                'flight_id' => $flight_id,
+                                'service_id' => $service_id,
+                                'created_at' => now(),
+                                'updated_at' => now(),
+                            ]
+                        );
+
                         $formattedDate    = Carbon::parse($startTimeSla)->format('Y-m-d');
 
                         $sla_time_in      = Carbon::parse($startTimeSla)->format('Y-m-d H:i');
@@ -1064,13 +1069,16 @@ class RosterController extends Controller
                 $roster->update(['airline_id' => json_encode($airline_ids), 'status' => 1]);
 
                 if($employee_id && $ischecked==1){
-                    $rosterService = RosterService::create([
-                        'roster_id'  => $roster->id,
-                        'flight_id'  => $flight_id,
-                        'service_id' => $service_id,
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ]);
+                    $rosterService = RosterService::updateOrCreate(
+                        ['roster_id' => $roster->id, 'flight_id' => $flight_id, 'service_id' => $service_id],
+                        [
+                            'roster_id' => $roster->id,
+                            'flight_id' => $flight_id,
+                            'service_id' => $service_id,
+                            'created_at' => now(),
+                            'updated_at' => now(),
+                        ]
+                    );
 
                     $scheduled_times  = $this->calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service);
                     $timeIn           = $scheduled_times['startTime'];

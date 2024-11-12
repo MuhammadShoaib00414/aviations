@@ -11,24 +11,30 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
+                @can('List')
+                    <li><a href="{{ url('/Library') }}" aria-current="page">Library</a></li>
+                @endcan
                 <li><a href="#" class="w-175px"> Folder Structure</a></li>
             </ul>
         </div>
     </div>
 
     <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
+        @can('List')
         <a href="{{ url('/Library') }}" class="text-dark">
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2">
                 Library
             </button></a>
+        @endcan
 
 
-        <button id="createFolderBtn" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2"
-            data-toggle="modal" data-target="#Create-Folder2" onclick="clearFolderFields()">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-            Create Folder
-        </button>
+        @can('Folder Structure Create')
+            <button id="createFolderBtn" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2"
+                data-toggle="modal" data-target="#Create-Folder2" onclick="clearFolderFields()">
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+                Create Folder
+            </button>
+        @endcan
     </div>
     <div class="modal fade" id="Create-Folder2" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
@@ -94,8 +100,13 @@
                             <i class="bi bi-folder fs-3 ps-3">{{ $folder->name }}</i>
                         </button>
                         <div class="quickAction mt-4 float-end">
-                            <i class="fas fa-edit icon mx-2" onclick="editFolder({{ $folder->id }})"></i>
-                            <i class="fas fa-trash icon" onclick="deleteFolder({{ $folder->id }})"></i>
+                            @can('Folder Structure Edit')
+                                <i class="fas fa-edit icon mx-2" onclick="editFolder({{ $folder->id }})"></i>
+                            @endcan
+
+                            @can('Folder Structure Delete')
+                             <i class="fas fa-trash icon" onclick="deleteFolder({{ $folder->id }})"></i>
+                            @endcan
                         </div>
                     </div>
 

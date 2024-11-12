@@ -12,46 +12,60 @@
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs " role="tablist">
-        <li class="nav-item-inner" role="presentation">
-            <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
-                GSRM
-            </a>
-        </li>
-        <li class="nav-item-inner" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                role="tab" aria-selected="false" href="#tabairline" data-bs-toggle="tab" tabindex="-1">
-                Airline
-            </a>
-        </li>
+        @can('Library Gsrm View')
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
+                    GSRM
+                </a>
+            </li>
+        @endcan
+        @can('Library Airline View')
+            <li class="nav-item-inner" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                    role="tab" aria-selected="false" href="#tabairline" data-bs-toggle="tab" tabindex="-1">
+                    Airline
+                </a>
+            </li>
+        @endcan
     </ul>
     <div class="tab-content">
-        <div class="tab-pane fade show active tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab"
+        @can('Library Gsrm View')
+         <div class="tab-pane fade show active tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab"
             id="tabDhs">
 
             <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
-                <a href="{{ url('/add-library') }}" target="_blank">
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
-                        data-target="#addaircraft">
-                        <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                        Add Library
-                    </button></a>
-                <a href="{{ url('/fold-structure') }}" target="_blank">
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
-                        data-target="">
-                        Folder Structure
-                    </button></a>
-                <a href="{{ url('/Read&Sign') }}" target="_blank">
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
-                        data-target="">
-                        Read & Sign
-                    </button></a>
+                @can('Add Library Create')
+                    <a href="{{ url('/add-library') }}" target="_blank">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
+                            data-target="#addaircraft">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+                            Add Library
+                        </button></a>
+                @endcan
+                @can('Folder Structure View')
+                    <a href="{{ url('/fold-structure') }}" target="_blank">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                            data-target="">
+                            Folder Structure
+                        </button></a>
+                @endcan
 
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
-                    data-bs-target="#Create-Folder">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                    Create Folder
-                </button>
+                @can('Read & Sign View')
+                    <a href="{{ url('/Read&Sign') }}" target="_blank">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                            data-target="">
+                            Read & Sign
+                        </button></a>
+                @endcan
+
+                @can('Folder Structure Create')
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
+                        data-bs-target="#Create-Folder">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+                        Create Folder
+                    </button>
+                @endcan
             </div>
 
             <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
@@ -214,6 +228,7 @@
                 </div>
             </div>
         </div>
+        @endcan
         <div class="tab-pane fade" id="tabairline" role="tabpanel">
             <div class="row my-2">
                 <div class="col ms-0 searchCol">
@@ -553,10 +568,12 @@
                             name: 'updated_by_user',
                             class: 'text-nowrap',
                         },
+
                         {
                             data: 'document_id',
                             name: 'attachments',
                             class: 'text-nowrap',
+                            @can('Attach')
                             render: function (data, type, row, meta) {
                                 if (data === null) {
                                     return '<button class="blueBtn rounded" data-id="' + row.id + '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
@@ -574,6 +591,7 @@
                                         '</div>';
                                 }
                             }
+                            @endcan
                         },
                         { data: 'actions', name: 'actions', class: 'text-nowrap', orderable: false, searchable: false },
                     ],

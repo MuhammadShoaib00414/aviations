@@ -174,11 +174,29 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Edit',
                     'Delete',
                 ],
-                'Aircraft Registration' => [
-                    'Create',
-                    'View',
-                    'Edit',
-                    'Delete',
+                'Aircraft Registrations' => [
+                    'Aircraft Registration' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+
+
+                    'Bulk Change' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Show Flight'=>[
+                        'View',
+                        'Delete'
+                    ],
+                    'Engine' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
                 ],
                 'Airports' => [
                     'Hanling Airport' => [
@@ -274,41 +292,46 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Folder Structure' => [
                         'Create',
                         'View',
+                        'Edit',
+                        'Delete',
                     ],
                     'Read & Sign' => [
                         'Create',
                         'View',
                     ],
-                    'Airline' => [
+                    'Library Airline' => [
                         'View',
+                    ],
+                    'Library Gsrm'=>[
+                        'View'
                     ]
                 ],
                 'License Approval' => [
-                    'List' => [
+                    'License List' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'Airline' => [
+                    'License Airline' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'Airport' => [
+                    'License Airport' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'GSRM' => [
+                    'License GSRM' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'Others' => [
+                    'License Others' => [
                         'Create',
                         'View',
                         'Edit',
@@ -458,6 +481,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 ],
                 'Staff reports' => [
                     'Roster & Hours Reports' => [
+                        'Roster & Hours Report' => [
+                            'View'
+                        ],
                         'Hours Report' => [
                             'View'
                         ],
@@ -483,7 +509,11 @@ class GenericRoleAndPermissionSeeder extends Seeder
                             'View'
                         ]
                     ],
-                    'Expiry Report' => [
+                    'Expiry Reports' => [
+                        'Expiry Report' => [
+                            'View'
+                        ],
+
                         'Daily Reminder' => [
                             'View'
                         ],
@@ -505,7 +535,6 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                     'Expiry Summary Report' => [
                         'View',
-                        'Edit',
                     ]
                 ],
 
@@ -612,7 +641,6 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Staff Watch' => [
                     'Create',
                     'View',
-                    'Edit',
                     // 'Add New' => [
                     //     'Create',
                     // ],
@@ -625,9 +653,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Edit',
                 ],
             ],
-            'OCC' => [
-                'Flight Comms' => [
-                    'Flights' => [
+            'OCC'   =>  [
+                'Flight Comms'    =>  [
+                    'OCC Flights'    =>  [
                         'View'
                     ],
                     'TRC' => [
@@ -700,74 +728,100 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                     ]
                 ],
-                'Flight Tracker' => [
-                    'Flights' => [
+                'Flight Tracker'    =>  [
+                    'Flight Tracker Flights'    =>  [
                         'View'
                     ],
                     'Flights Messages' => [
                         'View'
                     ],
-                    'Single Airline Flight Tracker' => [
-                        'Flights' => [
+                    'Single Airline Flight Tracker'    =>  [
+                        'Single Airline Flights'    =>  [
                             'View'
                         ],
-                        'Flight Messages' => [
+                        'Single Airline Flight Messages'    =>  [
                             'View'
                         ],
-                        'PRL' => [
+                        'Single Airline Flight PRL'    =>  [
                             'View'
                         ],
-                        'PNL' => [
+                        'Single Airline Flight PNL'    =>  [
                             'View'
                         ],
-                        'MVT' => [
+                        'Single Airline Flight MVT'    =>  [
                             'View'
                         ],
-                        'LDM' => [
+                        'Single Airline Flight LDM'    =>  [
                             'View'
                         ],
-                        'LIR' => [
+                        'Single Airline Flight LIR'    =>  [
                             'View'
                         ],
-                        'CPM' => [
+                        'Single Airline Flight CPM'    =>  [
                             'View'
                         ],
-                        'CAL' => [
+
+                        'Single Airline Flight PSM'    =>  [
                             'View'
                         ],
-                        'PSM' => [
+                        'Single Airline Flight PTM'    =>  [
                             'View'
                         ],
-                        'PTM' => [
+                        'Single Airline Flight LDS'    =>  [
                             'View'
                         ],
-                        'LDS' => [
+                        'Single Airline Flight NOCTOC'    =>  [
                             'View'
                         ],
-                        'NOCTOC' => [
+                        'Single Airline Flight PAL CAL'    =>  [
                             'View'
                         ],
-                        'ONLOAD' => [
+                        'Single Airline Flight OTHS'    =>  [
                             'View'
                         ],
-                        'OTHS' => [
+                        'Single Airline Flight SOD'    =>  [
                             'View'
                         ],
-                        'SOD' => [
+                        'Single Airline Flight UCM'    =>  [
                             'View'
                         ],
-                        'SOD History' => [
+                        'Single Airline Flight TPM'    =>  [
                             'View'
-                        ]
+                        ],
+                        'Single Airline Flight CREW'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight ACDM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight History'    =>  [
+                            'View'
+                        ],
+
                     ]
                 ],
                 'Flight Schedule' => [
                     'Active' => [
                         'View'
                     ],
-                    'Draft' => [
-                        'Publish',
-                        'View'
+                    'Draft'    =>  [
+                        'View',
+                    ],
+
+                    'Single Flight Schedule'    =>  [
+                        'Single Flight'    =>  [
+                            'View',
+                        ],
+                        'Single Flight Detail'    =>  [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete',
+                        ],
+                        'Single Flight Detail Delete'=>[
+                            'Delete'
+                        ],
+
                     ],
                     'Create Schedule' => [
                         'Create'

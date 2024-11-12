@@ -45,25 +45,31 @@
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-        <li class="nav-item-inner px-0" role="presentation">
-            <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
-                role="tab" aria-selected="true" href="#aircraft_reg" data-bs-toggle="tab" tabindex="-1">
-                Aircraft
-            </button>
-        </li>
+
+        @can('Aircraft Registration Create')
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                    role="tab" aria-selected="true" href="#aircraft_reg" data-bs-toggle="tab" tabindex="-1">
+                    Aircraft
+                </button>
+            </li>
+        @endcan
+
         <li class="nav-item-inner px-0" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 role="tab" aria-selected="false" href="#certificates" data-bs-toggle="tab" tabindex="-1">
                 Certificates
             </button>
         </li>
+        @can('Engine View')
         <li class="nav-item-inner px-0" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 role="tab" aria-selected="false" href="#engine" data-bs-toggle="tab" tabindex="-1">
                 Engine
             </button>
         </li>
+        @endcan
     </ul>
 
     <div class="modal fade" id="addNewaircraftreg" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
@@ -860,6 +866,7 @@
     <div class="tab-content">
         <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
 
+           @can('Aircraft Registration Create')
             <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
                 <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
@@ -869,6 +876,7 @@
                 </button>
                 <!-- </a> -->
             </div>
+           @endcan
 
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
@@ -1026,11 +1034,13 @@
         {{-- Enging Tab --}}
         <div class="tab-pane fade" id="engine" role="tabpanel" aria-labelledby="engine-tab">
             <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#engineModel">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Engine
-                </button>
+                @can('Engine Create')
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                        data-bs-target="#engineModel">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add Engine
+                    </button>
+                @endcan
             </div>
 
             <div class="row mt-2 mb-4">
@@ -1134,10 +1144,15 @@
                                 <td class="text-nowrap">{{ $loop->iteration }}</td>
                                 <td class="text-nowrap">{{ $engine->name }}</td>
                                 <td class="text-nowrap">
+                                    @can('Engine Edit')
                                     <a href="#" class="editBtn"
                                         onclick="editEngine({{ $engine->id }})">Edit</a>
+                                    @endcan
+
+                                    @can('Engine Delete')
                                     <a href="#" class="deleteBtn deleteEngineBtn"
                                         data-id="{{ $engine->id }}">Delete</a>
+                                    @endcanany
                                 </td>
                             </tr>
                         @endforeach
@@ -1369,15 +1384,46 @@
                             "render": function(data, type, row) {
                                 var editBtnId = 'editBtn_' + row.id;
                                 var deleteBtnId = 'deleteBtn_' + row.id;
-                                return '<a href="/admin/aircraft_registration/show-flight/' + row.id +
-                                    '" class="blueBtn rounded-start">Show Flight</a>' +
-                                    '<button id="' + editBtnId +
-                                    '" class="editBtn" onclick="editAircraftreg(' + row.id +
-                                    ')">Edit</button>' +
-                                    '<button type="button" class="greenBtn">View</button>' +
-                                    '<button id="' + deleteBtnId +
-                                    '" class="deleteBtn rounded-end" data-id="' + row.id +
-                                    '">Remove</button>';
+
+                                var action = '';
+
+                                var canEdit = @json(auth()->user()->can('Aircraft Registration Edit'));
+                                var canDelete = @json(auth()->user()->can('Aircraft Registration Delete'));
+                                var showFlight= @json(auth()->user()->can('Show Flight View'));
+                                var view = @json(auth()->user()->can('Aircraft Registration View'));
+
+                                if(showFlight){
+                                    action += '<a href="/admin/aircraft_registration/show-flight/' + row.id +
+                                        '" class="blueBtn rounded-start">Show Flight</a>';
+                                }
+
+                                if (canEdit) {
+                                    action += '<button id="' + editBtnId +
+                                        '" class="editBtn" onclick="editAircraftreg(' + row.id +
+                                        ')">Edit</button>';
+                                }
+
+                                if(view){
+                                    action += '<button type="button" class="greenBtn">View</button>';
+                                }
+
+                                if (canDelete) {
+                                    action += '<button id="' + deleteBtnId +
+                                        '" class="deleteBtn rounded-end" data-id="' + row.id +
+                                        '">Remove</button>';
+                                }
+
+                                return action;
+
+                                // return '<a href="/admin/aircraft_registration/show-flight/' + row.id +
+                                //     '" class="blueBtn rounded-start">Show Flight</a>' +
+                                //     '<button id="' + editBtnId +
+                                //     '" class="editBtn" onclick="editAircraftreg(' + row.id +
+                                //     ')">Edit</button>' +
+                                //     '<button type="button" class="greenBtn">View</button>' +
+                                //     '<button id="' + deleteBtnId +
+                                //     '" class="deleteBtn rounded-end" data-id="' + row.id +
+                                //     '">Remove</button>';
                             }
                         }
 

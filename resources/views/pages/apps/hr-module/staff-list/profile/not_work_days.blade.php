@@ -101,13 +101,13 @@
             <div class="col-lg-4 col-sm-12">
                 <div class="form-group">
                     <input class="input rounded datepicker" type="text"
-                     value="" autocomplete="off" readonly="readonly">
+                     value="" autocomplete="off" name="from_date" readonly="readonly">
                 </div>
             </div>
             <div class="col-lg-4 col-sm-12">
                 <div class="form-group">
                     <input class="input rounded datepicker"
-                        type="text" value="" autocomplete="off" readonly="readonly">
+                        type="text" value="" name="to_date"  autocomplete="off" readonly="readonly">
                 </div>
             </div>
             <div class="col-lg-4 col-sm-12">

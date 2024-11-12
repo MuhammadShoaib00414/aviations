@@ -7,13 +7,13 @@
             </h4>
         </div>
         <div class="row justify-content-end rounded"
-            style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+            style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
 
             <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
                 <div class="upperDateCol mt-1">
                     <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
                         <div class="input-group input-group-sm upperDate">
-                            <span class="input-group-text nextBtn">
+                            <span class="input-group-text nextBtn"style="background: #016064d6 !important">
                                 <button id="btn_prev_date" class="btn fw-bold p-0" type="button">
                                     {!! getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light') !!}
                                 </button>
@@ -23,12 +23,12 @@
                                 class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
                                 value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
 
-                            <span class="input-group-text rounded-end nextBtn">
+                            <span class="input-group-text rounded-end nextBtn" style="background: #016064d6 !important">
                                 <button id="btn_next_date" class="btn fw-bold p-0" type="button">
                                     {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                 </button>
                             </span>
-                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
+                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit" style="background: #016064d6 !important"
                                 value="submit">Submit</button>
                         </div>
                     </form>
@@ -38,9 +38,9 @@
                 <div class="d-flex flex-row weeklyDates">
                     <div class="d-flex gap-4 justify-content-center flex-grow-1">
                         @foreach ($dates as $date)
-                            <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date' : '' }}"
-                                style="background-color: #C1DCFF;border-radius:5px; border:1px solid #3378b9;">
-                                <a href="#" class="custom_date_selector" id="{{ $date }}">
+                            <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2' : '' }}"
+                                style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6;">
+                                <a href="#" class="custom_date_selector" id="{{ $date }}" style="color:#016064d6">
                                     <p class="m-0 p-0 fw-bold">{{ $date }}</p>
                                 </a>
                             </div>
@@ -222,6 +222,7 @@
                 var airport = jQuery(this).val();
                 var airlines = jQuery('#airline').val();
                 customMethod(inputDate, airlines, airport);
+                document.cookie = "staff_timelineAirport=" + airport + ";path=/";
             });
 
             jQuery('#go_to_date_form').on('submit', function(e) {
@@ -318,8 +319,7 @@
                     airport: airport
                 }
             };
-
-            loading.show();
+            $('#loader').show()
             request = $.ajax(requestData);
             request.done(function(data) {
                 if (typeof data.success !== "undefined") {
@@ -335,8 +335,10 @@
                     updateFlightTracker(data);
 
                 }
+                $('#loader').hide();
             });
             request.fail(function(jqXHR, textStatus) {
+                $('#loader').hide();
                 showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
             });
             request.always(function() {

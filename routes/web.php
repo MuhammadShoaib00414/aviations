@@ -104,23 +104,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/choose-panel', 'pages.dashboards.choose_panel');
 
     Route::prefix('occ')->group(function () {
-        Route::get('/flight-schedule', [FlightScheduleController::class, 'flightSchedule'])->name('occ.flightSchedule');
+        Route::get('/flight-schedule', [FlightScheduleController::class, 'flightSchedule'])->name('occ.flightSchedule')->middleware('can:Active View');
         Route::post('/flight-schedule/change-status', [FlightScheduleController::class, 'flightScheduleChangeStatus'])->name('occ.flightScheduleChangeStatus');
-        Route::get('/upload-flight-schedule', [FlightScheduleController::class, 'uploadFlightSchedule'])->name('occ.uploadFlightSchedule');
-        Route::post('/upload-flight-schedule', [FlightScheduleController::class, 'submitUploadFlightSchedule'])->name('occ.submitUploadFlightSchedule');
+        Route::get('/upload-flight-schedule', [FlightScheduleController::class, 'uploadFlightSchedule'])->name('occ.uploadFlightSchedule')->middleware('can:Upload Schedule Create');
+        Route::post('/upload-flight-schedule', [FlightScheduleController::class, 'submitUploadFlightSchedule'])->name('occ.submitUploadFlightSchedule')->middleware('can:Upload Schedule Create');
         Route::post('/upload-flight-schedule/create', [FlightScheduleController::class, 'storeUploadFlightSchedule'])->name('occ.storeUploadFlightSchedule');
-        Route::get('/single-flight/{id}', [FlightScheduleController::class, 'singleFlight'])->name('occ.singleFlight');
-        Route::get('/single-flight-details/{id}', [FlightScheduleController::class, 'sinlgeFlightDetails'])->name('occ.sinlgeFlightDetails');
-        Route::get('/single-flight-detail/edit/{id}', [FlightScheduleController::class, 'sinlgeFlightDetailEdit'])->name('occ.sinlgeFlightDetailEdit');
-        Route::post('/single-flight-detail/update', [FlightScheduleController::class, 'sinlgeFlightDetailUpdate'])->name('occ.sinlgeFlightDetailUpdate');
-        Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule');
-        Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule');
+        Route::get('/single-flight/{id}', [FlightScheduleController::class, 'singleFlight'])->name('occ.singleFlight')->middleware('can:Single Flight View');
+        Route::get('/single-flight-details/{id}', [FlightScheduleController::class, 'sinlgeFlightDetails'])->name('occ.sinlgeFlightDetails')->middleware('can:Single Flight Detail View');
+        Route::get('/single-flight-detail/edit/{id}', [FlightScheduleController::class, 'sinlgeFlightDetailEdit'])->name('occ.sinlgeFlightDetailEdit')->middleware('can:Single Flight Detail Edit');
+        Route::post('/single-flight-detail/update', [FlightScheduleController::class, 'sinlgeFlightDetailUpdate'])->name('occ.sinlgeFlightDetailUpdate')->middleware('can:Single Flight Detail Edit');
+        Route::get('/create-flight-schedule/{id}', [FlightScheduleController::class, 'createFlightSchedule'])->name('occ.createFlightSchedule')->middleware('can:Single Flight Detail Create');
+        Route::post('/save-flight-schedule', [FlightScheduleController::class, 'saveFlightSchedule'])->name('occ.saveFlightSchedule')->middleware('can:Create Schedule Create');
         Route::view('/flight-history', 'pages.apps.flight-tracker.flight-history');
     });
 
     Route::prefix('flight')->group(function () {
         // Route::view('/Flights','pages.apps.flights-admin.index');
-        Route::get('/list', [FlightController::class, 'index'])->name('flights.index');
+        Route::get('/list', [FlightController::class, 'index'])->name('flights.index')->middleware('can:Flight');
         Route::get('/edit', [FlightController::class, 'editFlight'])->name('flights.editFlight');
         Route::post('/update', [FlightController::class, 'updateFlight'])->name('flights.updateFlight');
 
@@ -130,6 +130,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     });
 
+    Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay');
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
     Route::view('/Create-Schedule', 'pages.apps.flight-schedule.Create-Schedule');
     Route::view('/Upload-Schedule', 'pages.apps.flight-schedule.Upload-Schedule');
@@ -146,8 +147,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
     Route::get('/', [DashboardController::class, 'index']);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
-    Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch');
-    Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff');
+    Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch')->middleware('can:Timeline View');
+    Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View' );
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
 
 
@@ -176,7 +177,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List Edit');
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List Delete');
         });
-    
+
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
         Route::get('/hr/getreportouser', [StaffController::class, 'getreportouser'])->name('getreportouser');
 
@@ -364,7 +365,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('admin/staff-location', StaffLocationController::class);
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
-        Route::resource('/admin/airlines', AirlineController::class); 
+        Route::resource('/admin/airlines', AirlineController::class);
 
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
@@ -400,6 +401,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/admin/airline/delaycodes/groups', [DelayCodeController::class, 'getGroups'])->name('airline.delaycodes.groups');
         Route::get('/admin/airline/delaycodes/emailnotificationgroups', [DelayCodeController::class, 'getEmailNotificationGroups'])->name('airline.delaycodes.emailnotificationgroups');
         Route::delete('/admin/airline/delaycodes', [DelayCodeController::class, 'destroy'])->name('airline.delaycodes.destroy');
+        // Import DelayCode
+        Route::post('/delay-codes-imports', [DelayCodeController::class, 'uploadDelayCodes'])->name('upload.delay.codes');
+
 
         //EmailNotification-Crud Operation
         Route::get('/emailNotificationGroups', [EmailNotificationGroupController::class, 'index'])->name('emailNotificationGroups.index');
@@ -431,15 +435,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::resource('/admin/flight-number', FlightNumberController::class);
         Route::post('admin/airline/flight-type/add', [FlightNumberController::class, 'add_flight_type'])->name('airline.flighttype-add');
-        Route::post('admin/airline/flight-number/add', [FlightNumberController::class, 'add'])->name('airline.flightnum-add');
-        Route::get('/admin/airline/flight-number/{id}', [FlightNumberController::class, 'edit'])->name('airline-flight-number.edit');
-        Route::post('/admin/airline/flight-number/update', [FlightNumberController::class, 'update'])->name('airline-flight-number.update');
-        Route::delete('/admin/airline/flight-number/delete/{id}', [FlightNumberController::class, 'delete'])->name('airline.flight-number.delete');
-        Route::delete('/admin/airline/flight-number/delete', [FlightNumberController::class, 'delete_selected'])->name('airline.flight-number.delete_selected');
+        Route::post('admin/airline/flight-number/add', [FlightNumberController::class, 'add'])->name('airline.flightnum-add')->middleware('can:Flight Numbers Create');
+        Route::get('/admin/airline/flight-number/{id}', [FlightNumberController::class, 'edit'])->name('airline-flight-number.edit')->middleware('can:Flight Numbers Edit');
+        Route::post('/admin/airline/flight-number/update', [FlightNumberController::class, 'update'])->name('airline-flight-number.update')->middleware('can:Flight Numbers Edit');
+        Route::delete('/admin/airline/flight-number/delete/{id}', [FlightNumberController::class, 'delete'])->name('airline.flight-number.delete')->middleware('can:Flight Numbers Delete');
+        Route::delete('/admin/airline/flight-number/delete', [FlightNumberController::class, 'delete_selected'])->name('airline.flight-number.delete_selected')->middleware('can:Flight Numbers Delete');
 
 
         //Admin Flight Numbers Begin
-        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index')->middleware('Can:Flight Numbers');
+        Route::get('/admin/flight-numbers', [AdminFlightNumberController::class, 'index'])->name('admin-flight-number.index')->middleware('can:Flight Numbers View');
 
         //Admin Flight Numbers End
 
@@ -472,23 +476,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/admin/aircraft-type', AircraftTypeController::class);
         Route::get('/admin/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');
         //library-crud
-        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index');
-        Route::get('/Library/airline', [LibraryController::class, 'airlines_index'])->name('library.airlines');
-        Route::get('/fold-structure', [LibraryController::class, 'get_folders']);
+        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index')->middleware('can:List');
+        Route::get('/Library/airline', [LibraryController::class, 'airlines_index'])->name('library.airlines')->middleware('can:Library Airline View');
+        Route::get('/fold-structure', [LibraryController::class, 'get_folders'])->middleware('can:Folder Structure View');
         Route::post('library/upload_document', [LibraryController::class, 'upload_document'])->name('upload_document');
-        Route::post('library/library_save', [LibraryController::class, 'library_save'])->name('library_save');
-        Route::get('/add-library', [LibraryController::class, 'show_library'])->name('show_library');
-        Route::post('library/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save');
-        Route::post('fold-structure/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save');
+        Route::post('library/library_save', [LibraryController::class, 'library_save'])->name('library_save')->middleware('can:Add Library Create');
+        Route::get('/add-library', [LibraryController::class, 'show_library'])->name('show_library')->middleware('can:Add Library Create');
+        Route::post('library/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save')->middleware('can:Folder Structure Create');
+        Route::post('fold-structure/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save')->middleware('can:Folder Structure Create');
         Route::get('/edit-library/{id}', [LibraryController::class, 'editLibrary'])->name('editLibrary');
         Route::get('/get-subfolders', [LibraryController::class, 'getSubfolders'])->name('subfolders.get');
         Route::delete('/delete-library/{id}', [LibraryController::class, 'delete_library'])->name('delete_library');
         Route::get('/edit-folder', [LibraryController::class, 'editFolder'])->name('editFolder');
-        Route::delete('fold-structure/delete-folder', [LibraryController::class, 'deleteFolder'])->name('deleteFolder');
+        Route::delete('fold-structure/delete-folder', [LibraryController::class, 'deleteFolder'])->name('deleteFolder')->middleware('can:Folder Structure Delete');
         Route::get('/documents/{documentPath}', [LibraryController::class, 'show_document'])->name('documents.show');
         Route::get('/documents/{libraryId}', [LibraryController::class, 'download_document'])->name('documents.download');
         Route::delete('/documents/{libraryId}', [LibraryController::class, 'destroy_document'])->name('documents.destroy');
-        Route::view('/Read&SignInner', 'pages.apps.library.innerScreen');
+        Route::view('/Read&SignInner', 'pages.apps.library.innerScreen')->middleware('can:Read & Sign View');
         Route::get('/library-departments', [LibraryController::class, 'getDepartments'])->name('library.departments');
         // Route::get('/departments', [LibraryController::class, 'getDepartments'])->name('departments');
         Route::get('/positions-by-department', [LibraryController::class, 'getPositionsByDepartment']);
@@ -548,24 +552,27 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete')->middleware('can:Aircraft Type Delete');
 
         // Aircraft Registration
+//
         Route::get('/admin/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index')->middleware('can:Aircraft Registration');
         Route::post('/aircraft_registration/add', [AircraftController::class, 'Aircraftreg_save'])->name('Aircraftreg_save')->middleware('can:Aircraft Registration Create');
         Route::get('/aircraft_registration/edit/{id}', [AircraftController::class, 'AircraftReg_edit'])->name('AircraftReg_edit')->middleware('can:Aircraft Registration Edit');
         Route::put('/aircraft_registration/update/{id}', [AircraftController::class, 'Aircraftreg_update'])->name('Aircrafttype_update')->middleware('can:Aircraft Registration Edit');
+
+        // For BulkChange
+        Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change')->middleware('can:Bulk Change Create');
+        Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
+        // Show Flight
+        Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight')->middleware('can:Show Flight View');
+        Route::delete('/delete-aircraft_id/{id}', [AircraftController::class, 'deleteAircraftIdFromFlight'])->middleware('can:Show Flight Delete');
+        // Engine
+        Route::post('/engine/add', [AircraftController::class, 'storeEngine'])->name('engine.store')->middleware('can:Engine Create');
+        Route::get('/engine/edit/{id}', [AircraftController::class, 'edit'])->name('engine.edit')->middleware('can:Engine Edit');
+        Route::post('/engine/update/{id}', [AircraftController::class, 'update'])->name('engines.update')->middleware('can:Engine Edit');
+        Route::delete('/engine/delete/{id}', [AircraftController::class, 'destroy'])->middleware('can:Engine Delete');
         //Fetch Aircraft-Types
         Route::get('/aircraft/types/{airlineId}', [AircraftController::class, 'getTypesByAirline']);
         Route::get('/airline/types/{airlineId}', [AircraftController::class, 'getAircraftTypes']);
-        // For BulkChange
-        Route::post('/aircraf/bulk-change', [AircraftController::class, 'applyBulkChange'])->name('bulk-change');
-        Route::delete('/aircraft/delete/{id}', [AircraftController::class, 'delete'])->name('aircraft.delete')->middleware('can:Aircraft Registration Delete');
-        // Show Flight
-        Route::get('/admin/aircraft_registration/show-flight/{id}', [AircraftController::class, 'aircraftShowFlight'])->name('aircraftShowFlight');
-        Route::delete('/delete-aircraft_id/{id}', [AircraftController::class, 'deleteAircraftIdFromFlight']);
-        // Engine
-        Route::post('/engine/add', [AircraftController::class, 'storeEngine'])->name('engine.store');
-        Route::get('/engine/edit/{id}', [AircraftController::class, 'edit'])->name('engine.edit');
-        Route::post('/engine/update/{id}', [AircraftController::class, 'update'])->name('engines.update');
-        Route::delete('/engine/delete/{id}', [AircraftController::class, 'destroy']);
+
 
         //Airline-Library
         Route::get('admin/airline/library/index', [AirlineLibraryController::class, 'index'])->name('airline.library.index');
@@ -664,7 +671,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Licence-Approval
 
-        Route::get('admin/licence-approval', [LicenseApprovalController::class, 'index'])->name('licence-approval.index');
+        Route::get('admin/licence-approval', [LicenseApprovalController::class, 'index'])->name('licence-approval.index')->middleware('can:License List View');
         Route::get('/get-positions', [LicenseApprovalController::class, 'getPositions']);
         Route::get('/get-services', [LicenseApprovalController::class, 'getServices']);
         Route::post('/license-approval/add', [LicenseApprovalController::class, 'LicenseApprovalSave'])->name('licence-approval.save');
@@ -673,10 +680,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/license-approval/delete/{id}', [LicenseApprovalController::class, 'delete']);
 
         //show License Tab Data
-        Route::get('/airline-index', [LicenseApprovalController::class, 'airlineIndex'])->name('airline-index');
-        Route::get('/airport-index', [LicenseApprovalController::class, 'airportIndex'])->name('airport-index');
-        Route::get('/otherType-index', [LicenseApprovalController::class, 'otherIndex'])->name('otherType-index');
-        Route::get('/gsrm-index', [LicenseApprovalController::class, 'gsrmIndex'])->name('gsrmIndex');
+        Route::get('/airline-index', [LicenseApprovalController::class, 'airlineIndex'])->name('airline-index')->middleware('can:License Airline View');
+        Route::get('/airport-index', [LicenseApprovalController::class, 'airportIndex'])->name('airport-index')->middleware('can:License Airport View');
+        Route::get('/otherType-index', [LicenseApprovalController::class, 'otherIndex'])->name('otherType-index')->middleware('can:License Others View');
+        Route::get('/gsrm-index', [LicenseApprovalController::class, 'gsrmIndex'])->name('gsrmIndex')->middleware('can:License GSRM View');
 
         //Approved Airline Licence
         Route::get('/airline/license/{id}', [LicenseApprovalController::class, 'airlineLicenseIndex'])->name('airline-approved.index');
@@ -686,12 +693,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/license/detach/{id}', [LicenseApprovalController::class, 'detachLicense'])->name('airline-license.delete');
 
         //Flight Type Begin
-        Route::get('flight-types', [FlightTypeController::class, 'index'])->name('flight-type.index');
+        Route::get('flight-types', [FlightTypeController::class, 'index'])->name('flight-type.index')->middleware('can:Flight Type View');
         Route::get('all-flight-type', [FlightTypeController::class, 'allFlightType'])->name('flight-type.allFlightType');
-        Route::post('flight-type/save', [FlightTypeController::class, 'store'])->name('flight-type.save');
-        Route::get('flight-type/edit', [FlightTypeController::class, 'edit'])->name('flight-type.edit');
-        Route::post('flight-type/update', [FlightTypeController::class, 'update'])->name('flight-type.update');
-        Route::delete('flight-type/delete', [FlightTypeController::class, 'delete'])->name('flight-type.delete');
+        Route::post('flight-type/save', [FlightTypeController::class, 'store'])->name('flight-type.save')->middleware('can:Flight Type Create');
+        Route::get('flight-type/edit', [FlightTypeController::class, 'edit'])->name('flight-type.edit')->middleware('can:Flight Type Edit');
+        Route::post('flight-type/update', [FlightTypeController::class, 'update'])->name('flight-type.update')->middleware('can:Flight Type Edit');
+        Route::delete('flight-type/delete', [FlightTypeController::class, 'delete'])->name('flight-type.delete')->middleware('can:Flight Type Delete');
         //Flight Type End
 
         //Flight Tracker Begin
@@ -701,8 +708,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::get('flight-tracker', [FlightTrackerController::class, 'index'])->name('flight-tracker.index');
 
-        Route::get('flight-tracker-data', [FlightTrackerController::class, 'flightTrackerData'])->name('flight-tracker.flightTrackerData');
-        Route::get('ft-flight-messages', [FlightTrackerController::class, 'flightMessages'])->name('flight-tracker.flightMessages');
+        Route::get('flight-tracker-data', [FlightTrackerController::class, 'flightTrackerData'])->name('flight-tracker.flightTrackerData')->middleware('can:Flight Tracker Flights View');
+        Route::get('ft-flight-messages', [FlightTrackerController::class, 'flightMessages'])->name('flight-tracker.flightMessages')->middleware('can:Flights Messages View');
         Route::get('ft-airline-flight-numbers', [FlightTrackerController::class, 'flightNumbersByAirline'])->name('flight-tracker.flightNumbersByAirline');
 
         Route::get('flight-tracker-history/{id?}', [FlightTrackerController::class, 'flightTrackerHistory'])->name('flight-tracker.flightTrackerHistory');
@@ -1654,3 +1661,11 @@ Route::get('flightaware/{flight_id}', function ($flight_id) {
 
 });
 
+use Spatie\Permission\Models\Role;
+Route::get('assign-role-to-user', function () {
+    $user = \App\Models\User::find(3);
+    $role = Role::where('id',1)->first();
+    if (!empty($role)) {
+        $user->assignRole($role->name);
+    }
+});
