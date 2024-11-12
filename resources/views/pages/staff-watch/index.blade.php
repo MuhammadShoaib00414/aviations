@@ -78,7 +78,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    width: 13px;
+    width: 14px;
     height: 13px;
     padding-top: 2px;
 }
