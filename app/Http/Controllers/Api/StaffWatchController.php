@@ -428,7 +428,7 @@ class StaffWatchController extends Controller
                     $displayStdSta = "<b>{$displayDepartureTime}</b>";
                     $service_type       = 'D';
                 } elseif ($turnaround_count > 0) {
-                    $displayStdSta = "<b>{$displayDepartureTime}".' : '."{$displayArrivalTime}</b>";
+                    $displayStdSta = "<b>{$displayDepartureTime}".' - '."{$displayArrivalTime}</b>";
                     $service_type       = 'T';
                 }
 
