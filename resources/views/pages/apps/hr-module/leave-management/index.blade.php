@@ -13,18 +13,22 @@
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+        @can('Entitlements View')
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"
                role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1" data-bs-toggle="tab">
                 Entitlements
             </a>
         </li>
+        @endcan
+        @can('Leave Requests View')
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
                role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab" tabindex="-1">
                 Leave Requests
             </a>
         </li>
+        @endcan
     </ul>
 
 
@@ -223,10 +227,12 @@
                                         <td>0</td>
                                         <td>{{ $leave->leaveType->days }}</td>
                                         <td>
+                                        @can('Leave Management Edit')
                                             <div class="btn-group btn-group-sx p-0" role="group"
                                                  aria-label="Basic example">
                                                 <button type="button" class="editBtn rounded">Edit</button>
                                             </div>
+                                            @endcan
                                         </td>
 
                                     </tr>

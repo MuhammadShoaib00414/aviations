@@ -40,7 +40,7 @@ class OrganizationController extends Controller
 
         // Fetch all departments
         $departments = Department::all();
-
+// dd($positions);
         // Group heads and others
         $heads = $positions->get(1) ?? collect();
         $others = $positions->get(0) ?? collect();

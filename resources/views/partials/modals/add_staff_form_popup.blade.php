@@ -1,14 +1,15 @@
 <div class="tab-pane text-center">
     <div class="d-flex justify-content-between">
-        <label class="px-1"><b>{{ $flights[0]->flight_info }}</b></label>
-        <label class="px-1"><b>FRA-LHR</b></label>
-        @if($flights[0]->arr_staff_req??0 > 0)
-            <label class="px-1" >STA:<b>{{dateTimeFormate($flights[0]->sta,'H:i')}}</b></label>
-        @else
+        <label class="px-1"><b>{{ $flights[0]->flight_info }} {{ $flights[0]->itinerary??'' }}</b></label>
+        @if($flights[0]->departure_service==1)
             <label class="px-1" >STD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
+            <label class="px-1" >ETD:<b>{{dateTimeFormate($flights[0]->etd,'H:i')}}</b></label>
+            <label class="px-1" >ATD:<b>{{dateTimeFormate($flights[0]->atd,'H:i')}}</b></label>
+        @elseif($flights[0]->arrival_service==1)
+            <label class="px-1" >STA:<b>{{dateTimeFormate($flights[0]->sta,'H:i')}}</b></label>
+            <label class="px-1" >ETA:<b>{{dateTimeFormate($flights[0]->eta,'H:i')}}</b></label>
+            <label class="px-1" >ATA:<b>{{dateTimeFormate($flights[0]->ata,'H:i')}}</b></label>
         @endif
-        <label class="px-1" >ETA:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
-        <label class="px-1" >ETD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
         <label class="px-1">Airport:<b>{{ $airport_name }}</b></label>
     </div>
     <hr>
@@ -22,32 +23,32 @@
         @foreach ($flights as $key => $flight)
             @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
             @php($rosterServiceEmps=getRosterServices($roster->id??0, $flight_id, 0,  $flight->service_id))
+            
             <div class="col-sm-3 mt-2">
                 <div class="row justify-content-center">
-                    <div class="col-10 p-0 fs-6">{{dateTimeFormate($times['startTime'],'H:i')}} - {{ dateTimeFormate($times['endTime'],'H:i') }}
-                    </div>
+                    <div class="col-12 fs-6">{{dateTimeFormate($times['startTime'],'H:i')}} - {{ dateTimeFormate($times['endTime'],'H:i') }}</div>
                 </div>
                 <div class="row justify-content-center mb-2">
-                    <div class="col-10 p-0">
+                    <div class="col-12 text-start">
                         <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">{{ $flight->abbr }}-{{ $flight->dep_staff_req??0 + $flight->arr_staff_req??0 }}</div>
                     </div>
                 </div>
                 <div class="row justify-content-center mb-1">
-                    <div class="col-10 p-0 ms-1">
+                    <div class="col-12 text-start">
                         <div class="input-group align-items-style">
                             <?php
                             $excludedEmployeeIds=[];
                             $desplayEmployees='';
                             foreach ($rosterServiceEmps as $rosterServiceEmp){
-                                $excludedEmployeeIds[]=$rosterServiceEmp->roster_employees->employee_id;
-                                $desplayEmployees=$desplayEmployees.'<span class="fs-9">'.$rosterServiceEmp->roster_employees->get_employee->first_name.' '.$rosterServiceEmp->roster_employees->get_employee->last_name .'</span><br>';
+                                $excludedEmployeeIds[]=$rosterServiceEmp->employee_id;
+                                $desplayEmployees=$desplayEmployees.'<span class="fs-8">'.$rosterServiceEmp->get_employee->first_name.' '.$rosterServiceEmp->get_employee->last_name .'</span><br>';
                             }
                             $excludedEmployeeIds = array_unique($excludedEmployeeIds);
                                 $filteredEmployees = $employees->filter(function ($employee) use ($excludedEmployeeIds) {
                                     return !in_array($employee->id, $excludedEmployeeIds);
                                 });
                             ?>
-                            <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
+                            <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-calc_time="{{ timeDiff($times['startTime'],$times['endTime']) }}" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
                                 @foreach ($filteredEmployees as $employee)
                                     <option value="{{ $employee->id }}" >{{ $employee->first_name }} {{ $employee->last_name }}</option>
                                 @endforeach
@@ -56,7 +57,7 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-12 text-start p-0">
+                    <div class="col-12 text-start">
                         {!! $desplayEmployees !!}
                     </div>
                 </div>
@@ -68,19 +69,26 @@
 
         <hr>
         @php($rosterServices=getRosterServices($roster->id??0,$flight_id))
+        @php($serviceCount = [])
         @foreach ($rosterServices as $rosterService)
+            <?php
+            $serviceKey = $rosterService->service->sla_service->abbr . '-' . $rosterService->service->service_id . '-' . $flights[0]->departure_service . '-' . $flights[0]->arrival_service;
+            $serviceCount[$serviceKey] = ($serviceCount[$serviceKey] ?? 0) + 1;
+            $isDuplicate = $serviceCount[$serviceKey] > 1;
+            $displayClass = $isDuplicate ? 'display-n' : '';
+            ?>
             <div class="row sla-info px-3 mt-1 dynamic-row">
                 <div class="col-sm-4 mt-2">
                     <div class="row mb-2">
                         <div class="col-10 p-0">
-                            <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $rosterService->sla_service->abbr??'' }} </div>
+                            <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $rosterService->service->sla_service->abbr??'' }} </div>
                         </div>
                     </div>
                     <div class="row mb-1">
                         <div class="col-10 p-0">
                             <div class="input-group align-items-style">
-                                <input type="hidden" name="employee_id[]" value="{{ $rosterService->roster_employees->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service_id }}">
-                                <label>{{ $rosterService->roster_employees->get_employee->name }}</label>&nbsp;
+                                <input type="hidden" name="employee_id[]" value="{{ $rosterService->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service->service_id }}">
+                                <label>{{ $rosterService->get_employee->first_name }} {{ $rosterService->get_employee->last_name }}</label>&nbsp;
                                 <button class="rounded deleteBtn removeRow mb-1 mt-1 h-15 fs-9">X</button>
                             </div>
                         </div>
@@ -88,12 +96,12 @@
                 </div>
 
                 <div class="col-sm-4 mt-2">
-                    <div class="row mb-1">
+                    <div class="row mb-1 {{ $displayClass }}">
                         <div class="col-2 p-0">
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
                         <div class="col-9 p-0">
-                            <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ dateTimeFormate($rosterService->roster_employees->sla_time_in) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
+                            <input type="text" id="start_time_sla" readonly disabled name="start_time_sla[]" value="{{ dateTimeFormate($rosterService->sla_time_in) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" />
                         </div>
                     </div>
 
@@ -103,7 +111,7 @@
                         </div>
                         <div class="col-9 p-0 d-flex">
                             <div class="no-padding" style="width: 100%">
-                                <input type="text" id="start_time_pln" name="start_time_pln[]" value="{{ dateTimeFormate($rosterService->roster_employees->actual_time_in) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                <input type="text" id="start_time_pln" name="start_time_pln[]" value="{{ dateTimeFormate($rosterService->time_in) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                             </div>
                             <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
                                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -126,7 +134,7 @@
                         </div>
                         <div class="col-9 p-0 d-flex">
                             <div class="no-padding" style="width: 100%">
-                                <input type="text" id="start_time_act" name="start_time_act[]" value="{{ dateTimeFormate($rosterService->roster_employees->actual_time_in) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                <input type="text" id="start_time_act" name="start_time_act[]" value="{{ dateTimeFormate($rosterService->actual_time_in) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                             </div>
                             <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_start_time">
                                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -144,12 +152,17 @@
                     </div>
                 </div>
                 <div class="col-sm-4 mt-2">
-                    <div class="row mb-1 justify-content-end">
+                    <div class="row mb-1 justify-content-end {{ $displayClass }}">
                         <div class="col-2 p-0">
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
-                        <div class="col-9 p-0">
-                            <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ dateTimeFormate($rosterService->roster_employees->sla_time_out) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                        <div class="col-9 p-0  d-flex">
+                            <div class="no-padding" style="width: 100%">
+                                <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ dateTimeFormate($rosterService->sla_time_out) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                            </div>
+                            <a class="pt-1 greenBtn h-25px w-60px rounded-end" style="align-content: center; font-size: 10px !important;">
+                                {{ timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out) }} 
+                            </a>
                         </div>
                     </div>
                     <div class="row my-2 justify-content-end">
@@ -158,7 +171,7 @@
                         </div>
                         <div class="col-9 p-0 d-flex">
                             <div class="no-padding" style="width: 100%">
-                                <input type="text" id="release_time_pln" name="release_time_pln[]" value="{{ dateTimeFormate($rosterService->roster_employees->time_out) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                                <input type="text" id="release_time_pln" name="release_time_pln[]" value="{{ dateTimeFormate($rosterService->time_out) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
                             </div>
                             <a id=""
                                 class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">
@@ -182,7 +195,7 @@
                         </div>
                         <div class="col-9 p-0 d-flex">
                             <div class="no-padding" style="width: 100%">
-                                <input type="text" id="release_time_act" name="release_time_act[]"  value="{{ dateTimeFormate($rosterService->roster_employees->actual_time_out) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                                <input type="text" id="release_time_act" name="release_time_act[]"  value="{{ dateTimeFormate($rosterService->actual_time_out) }}" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
                             </div>
                             <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_act_release_time">
                                 <svg xmlns="http://www.w3.org/2000/svg"
@@ -249,7 +262,7 @@
             function processDropdowns() {
                 // Clear the container where rows will be appended
                 $('#addNewService').empty();
-
+                 let uniqueServices = {};
                 // Iterate over each dropdown with class .add_employee_id
                 $('.add_employee_id').each(function() {
                     var $dropdown = $(this);
@@ -259,14 +272,18 @@
                     var arrival_service = $dropdown.data('arrival_service');
                     var start_time = $dropdown.data('start_time');
                     var end_time = $dropdown.data('end_time');
+                    var calc_time = $dropdown.data('calc_time');
 
-                    // Get the selected options for this dropdown
                     var selectedOptions = $dropdown.find("option:selected");
 
-                    // Loop through each selected option and append rows accordingly
                     selectedOptions.each(function() {
                         var employee_id = $(this).val();
                         var employee_name = $(this).text();
+
+                        let serviceKey = `${abbr}-${service_id}-${departure_service}-${arrival_service}`;
+
+                        uniqueServices[serviceKey] = (uniqueServices[serviceKey] || 0) + 1;
+                        let displayClass = uniqueServices[serviceKey] > 1 ? "display-n" : "";
 
                         let newRow = `<div class="row sla-info px-3 mt-1">
                                 <div class="col-sm-4 mt-2">
@@ -285,7 +302,7 @@
                                     </div>
                                 </div>
                             <div class="col-sm-4 mt-2">
-                                <div class="row mb-1">
+                                <div class="row mb-1 ${displayClass}">
                                     <div class="col-2 p-0">
                                         <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                                     </div>
@@ -300,7 +317,7 @@
                                     </div>
                                     <div class="col-9 p-0 d-flex">
                                         <div class="no-padding" style="width: 100%">
-                                            <input type="text" id="start_time_pln" name="start_time_pln[]" value="" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
+                                            <input type="text" id="start_time_pln" name="start_time_pln[]" value="`+start_time+`" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input" />
                                         </div>
                                         <a id="" class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_start_time">
                                             <svg xmlns="http://www.w3.org/2000/svg"
@@ -341,12 +358,17 @@
                                 </div>
                             </div>
                             <div class="col-sm-4 mt-2">
-                                <div class="row mb-1 justify-content-end">
+                                <div class="row mb-1 justify-content-end ${displayClass}">
                                     <div class="col-2 p-0">
                                         <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                                     </div>
-                                    <div class="col-9 p-0">
-                                        <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="`+end_time+`" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                                    <div class="col-9 p-0  d-flex">
+                                        <div class="no-padding" style="width: 100%">
+                                            <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="`+end_time+`" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                                        </div>
+                                        <a class="pt-1 greenBtn h-25px w-60px rounded-end" style="align-content: center; font-size: 10px !important;">
+                                           `+calc_time+`
+                                        </a>
                                     </div>
                                 </div>
                                 <div class="row my-2 justify-content-end">
@@ -355,7 +377,7 @@
                                     </div>
                                     <div class="col-9 p-0 d-flex">
                                         <div class="no-padding" style="width: 100%">
-                                            <input type="text" id="release_time_pln" name="release_time_pln[]" value="" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
+                                            <input type="text" id="release_time_pln" name="release_time_pln[]" value="`+end_time+`" autocomplete="off" class="input rounded-start h-25px border border-dark fs-8 border-opacity-50 datetimepicker-input"/>
                                         </div>
                                         <a id=""
                                             class="pt-1 greenBtn h-25px w-60px rounded-end fs-8 px-5 getTimeButton copy_sla_release_time">

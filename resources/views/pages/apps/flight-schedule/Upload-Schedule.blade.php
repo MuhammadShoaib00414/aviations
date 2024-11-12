@@ -7,6 +7,7 @@
     <form action="{{route('occ.submitUploadFlightSchedule')}}" method="POST" enctype="multipart/form-data">
         @csrf
 
+        @can('Upload Schedule Create')
         <div class="row">
             <div class="col-sm-8 d-flex mt-4">
                 <label class=" w-175px">Template Name</label>
@@ -72,6 +73,7 @@
                 </button>
             </div>
         </div>
+        @endcan
     </form>
     <hr>
     <div class="data-table table-responsive align-middle mt-3">

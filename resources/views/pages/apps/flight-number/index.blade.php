@@ -16,10 +16,12 @@
         </div>
     </div>
 
-    <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addFlightNumberButton" ><span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>Add New Flight No
-        </button>
-    </div>
+    @can('Flight Numbers Create')
+        <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addFlightNumberButton" ><span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>Add New Flight No
+            </button>
+        </div>
+    @endcan
 
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
         <div class="w-100 d-flex ">
@@ -27,9 +29,11 @@
                 <input class="border border-1 border-black mt-6 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
                 <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
             </div>
+            @can('Flight Numbers Delete')
             <div class="col-sm-4 ps-1 mt-4">
                 <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected flight numbers</button>
             </div>
+            @endcan
         </div>
     </div>
 

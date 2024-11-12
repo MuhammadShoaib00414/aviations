@@ -39,7 +39,7 @@ class FlightScheduleController extends Controller
                 ->addIndexColumn()
                 ->addColumn('picture', function ($row) {
                     $image_path = isset($row->Airline->picture) ? asset('storage/airline_img/' . $row->Airline->picture) : asset('storage/airline_img/no_logo.png');
-                   
+
                     $airlineName = isset($row->Airline->name)?$row->Airline->name:'';
                     return '<div class="btn-group btn-group-sm my-2" role="group">
                                 <a href="' . route('occ.singleFlight', ['id' => $row->id]) . '" ><img src="' . $image_path . '" alt="' . $airlineName . '" style="max-width: 80px; max-height: 35px;"/></a>
@@ -107,7 +107,7 @@ class FlightScheduleController extends Controller
                 foreach ($import_flight_schedule_details as $key => $import_flight_schedule_detail) {
 
                     $temp_flight_schedules = TempFlightSchedule::where('import_flight_schedule_detail_id',$import_flight_schedule_detail->id)->get();
-                    
+
                     if (isset($temp_flight_schedules) && count($temp_flight_schedules) > 0) {
                         foreach ($temp_flight_schedules as $key => $temp_flight_schedule) {
 
@@ -164,12 +164,12 @@ class FlightScheduleController extends Controller
                                 ];
                                 Flight::create($fs_data);
                             }
-                            $flight_date = Carbon::parse($temp_flight_schedule->flight_datetime)->format('Y-m-d'); 
+                            $flight_date = Carbon::parse($temp_flight_schedule->flight_datetime)->format('Y-m-d');
                             if (!in_array($flight_date, $flight_datetime_array)) {
                                 $flight_datetime_array[] = $flight_date;
                             }
                         }
-                    
+
                     }
 
                 }
@@ -219,7 +219,7 @@ class FlightScheduleController extends Controller
             'file_type'         =>  ['required'],
             'file'              =>  ['required'],
         ]);
-        
+
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $error){
@@ -240,7 +240,7 @@ class FlightScheduleController extends Controller
                 $airline_code           =   "";
                 $import_flight_schedule =   "";
 
-                foreach ($rows as $key => $row) {                   
+                foreach ($rows as $key => $row) {
                     if (!empty($row['flt_no'])) {
                         $flt_no     =   trim($row['flt_no']);
 
@@ -251,7 +251,7 @@ class FlightScheduleController extends Controller
                             $clean_flt_no   =   str_replace(array('-', ' '), '', $flt_no);
                             $first_three_characters = substr($clean_flt_no, 0, 3);
                             $first_three_characters     =   trim($first_three_characters);
-                            
+
                             $n_airline_code   =   "";
                             if (preg_match('/\d/', $first_three_characters) || strlen($first_three_characters) == 2) {
                                 $airline_iata   =   substr($first_three_characters, 0, 2);
@@ -271,7 +271,7 @@ class FlightScheduleController extends Controller
                                     $airline = Airline::where('icao',$airline_icao)->first();
                                     if (empty($airline)) {
                                         $airline = Airline::create(['icao' => $airline_icao]);
-                                    } 
+                                    }
                                 }
                                 $airline_code     =   $n_airline_code;
 
@@ -295,13 +295,13 @@ class FlightScheduleController extends Controller
                                     'ip_address'    =>  $request->ip(),
                                 ]);
                             }
-                        
+
                             if (empty($airline)) {
                                 DB::rollback();
                                 return redirect()->back()->with('error',"Airline is required")->withInput();
                             }
                         //Airline
-            
+
                         //Origin
                             $origin_airport     =   "";
                             if (!empty($row['origin'])) {
@@ -318,7 +318,7 @@ class FlightScheduleController extends Controller
                                         'message'       =>  "No Origin Airport found with ".$origin,
                                         'alert-type'    =>  'warning'
                                     );
-                                    dd($notification);   
+                                    dd($notification);
                                 }
                             } else {
                                 DB::rollback();
@@ -350,7 +350,7 @@ class FlightScheduleController extends Controller
                             }
                         //Destination
                         //Check flight number
-                            $parts = preg_split("/[\s-]+/", $flt_no, 2); 
+                            $parts = preg_split("/[\s-]+/", $flt_no, 2);
                             if (count($parts) > 1) {
                                 $fn     =   trim($parts[1]);
                             } else {
@@ -392,19 +392,19 @@ class FlightScheduleController extends Controller
                                     dd($notification);
                                     return redirect()->back()->with($notification)->withInput();
                                 }
-                            } 
+                            }
                             // else {
                             //     DB::rollback();
                             //     return redirect()->back()->with('error',"Flight number is required.")->withInput();
                             // }
-                        //Check flight number 
-                      
+                        //Check flight number
+
                         if (!empty($import_flight_schedule)) {
                             //For Dates
                                 // ->setTimezone(new DateTimeZone('UTC'))
                                 $from_date  =   trim($row['eff_date']);
                                 $to_date    =   isset($row['end_date'])?trim($row['end_date']):'';
-                                
+
                                 $from_date  =   dateFormatting($from_date);
                                 if (!empty($to_date)) {
                                     $to_date    =   dateFormatting($to_date);
@@ -437,7 +437,7 @@ class FlightScheduleController extends Controller
                             //Times
                                 $dep_time   =   trim($row['dep_time']);
                                 $arr_time   =   trim($row['arr_time']);
-                                
+
                                 if (preg_match('/^\d*\.?\d+$/', $dep_time)) {
                                     $dep_time   =   SharedDate::excelToDateTimeObject($dep_time)->format('H:i');
                                 }
@@ -448,8 +448,8 @@ class FlightScheduleController extends Controller
 
                             //For aircraft
                                 $aircraft_type_id   =   null;
-                                $aircraft_id        =   null;  
-                                $ac_type    =   trim($row['ac_type']); 
+                                $aircraft_id        =   null;
+                                $ac_type    =   trim($row['ac_type']);
                                 if (!empty($ac_type)) {
                                     $ac_type_length  =   strlen($ac_type);
                                     if ($ac_type_length == 3) {
@@ -519,7 +519,7 @@ class FlightScheduleController extends Controller
 
                     }
                 }
-                
+
                 if (!empty($import_flight_schedule)) {
                     $dates = DB::table('import_flight_schedule_details')
                         ->select(DB::raw('MAX(from_date) as highestFromDate'), DB::raw('MIN(from_date) as lowestFromDate'))
@@ -547,19 +547,19 @@ class FlightScheduleController extends Controller
         } else {
             DB::rollback();
             return redirect()->back()->with('error',$msg)->withInput();
-        }        
+        }
     }
 
     public function InsetIntoTempFlightSchedule($record)
     {
         $import_flight_schedule_id  =   $record['import_flight_schedule_id'];
-        
+
         $from_date                  =   $record['from_date'];
         $to_date                    =   $record['to_date'];
         $days_array                 =   explode(',', $record['schedule_days']);
-        
+
         $import_flight_schedule = ImportFlightSchedule::select('status')->where('id',$import_flight_schedule_id)->first();
-        
+
         // if ($import_flight_schedule->status == "Approved") {
         //     Flight::where([
         //         'airline_id'        =>  $record['airline_id'],
@@ -574,23 +574,23 @@ class FlightScheduleController extends Controller
         $end_date = $to_date;
         $total_flights  =   0;
         while ($current_date <= $to_date) {
-            
+
             $date = Carbon::parse($current_date);
             $fullDayName = $date->format('l');
             $flight_day    =   $date->day;
             $day_of_week  =   stringToDays($fullDayName);
             // $day_of_week = date('l', strtotime($current_date));
-            
+
             if (in_array($day_of_week, $days_array)) {
-                $total_flights += 1; 
+                $total_flights += 1;
                 $flight_datetime        =   $current_date.' '.$record['departure_time'];
                 // Convert to UTC
                 // $flight_datetime = Carbon::parse($flight_datetime)->utc()->format('Y-m-d H:i');
                 $departure_date_time    =   $current_date.' '.$record['departure_time'];
                 $arrival_date_time      =   $current_date.' '.$record['arrival_time'];
 
-                $departure_date     =   $current_date;                
-                $departure_time     =   $record['departure_time'];                
+                $departure_date     =   $current_date;
+                $departure_time     =   $record['departure_time'];
 
                 $arrival_date       =   $current_date;
                 $arrival_time       =   $record['arrival_time'];
@@ -680,7 +680,7 @@ class FlightScheduleController extends Controller
         $data   =   [
             'import_flight_schedule'    =>  $import_flight_schedule,
         ];
-        return view('pages.apps.flight-schedule.singleFlight',$data);         
+        return view('pages.apps.flight-schedule.singleFlight',$data);
     }
 
     public function sinlgeFlightDetails(Request $request,$id)
@@ -697,12 +697,26 @@ class FlightScheduleController extends Controller
                 })
                 ->addIndexColumn()
                 ->addColumn('actions', function ($row) {
-                    $actions    =   '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                            <button class="blueBtn rounded-start w-125px editSchedule" data-id="'.$row->id.'">Edit Schedule</button>
+//                    $actions    =   '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+//                            <button class="blueBtn rounded-start w-125px editSchedule" data-id="'.$row->id.'">Edit Schedule</button>
+//
+//                            <button class="deleteBtn w-125px">Delete Flight</button>
+//                            <button class="editBtn rounded-end w-125px">Delete Schedule</button>
+//                        </div>';
 
-                            <button class="deleteBtn w-125px">Delete Flight</button>
-                            <button class="editBtn rounded-end w-125px">Delete Schedule</button>
-                        </div>';
+                    $actions = '<div class="btn-group btn-group-sx" role="group" aria-label="Basic example">';
+                    if (auth()->user()->can('Single Flight Detail Edit')) {
+                        $actions .= ' <button class="blueBtn rounded-start w-125px editSchedule" data-id="'.$row->id.'">Edit Schedule</button>';
+                    }
+                    if (auth()->user()->can('Single Flight Detail Delete Delete')) {
+                        $actions .= '<button class="deleteBtn w-125px">Delete Flight</button>';
+                    }
+                    if (auth()->user()->can('Single Flight Detail Delete')) {
+                        $actions .= '<button class="editBtn rounded-end w-125px">Delete Schedule</button>';
+                    }
+                    $actions .= '</div>';
+
+
                     return $actions;
                 })
                 ->addColumn('flight_number', function ($row) {
@@ -814,14 +828,14 @@ class FlightScheduleController extends Controller
                     if (isset($row->aircraftType) && !empty($row->aircraftType)) {
                         $aircraft_type     =   $row->aircraftType->iata_name;
                     }
-                    return $aircraft_type;                    
+                    return $aircraft_type;
                 })
                 ->addColumn('aircraft', function ($row) {
                     $aircraft     =   "-";
                     if (isset($row->aircraft) && !empty($row->aircraft)) {
                         $aircraft     =   $row->aircraft->name;
                     }
-                    return $aircraft;                    
+                    return $aircraft;
                 })
                 ->rawColumns(['sel','flight_number','from_date','to_date','monday','tuesday','wednesday','thursday','friday','saturday','sunday','flight_count','origin','departure_time','destination','arrival_time','aircraft_type','aircraft','actions'])
                 ->make(true);
@@ -832,7 +846,7 @@ class FlightScheduleController extends Controller
             'import_flight_schedule'    =>  $import_flight_schedule,
             'import_flight_schedule_details'    =>  $import_flight_schedule_details
         ];
-        return view('pages.apps.flight-schedule.sinlgeFlightDetails',$data);         
+        return view('pages.apps.flight-schedule.sinlgeFlightDetails',$data);
     }
 
     public function storeUploadFlightSchedule(Request $request)
@@ -843,14 +857,14 @@ class FlightScheduleController extends Controller
             'from_date'=> ['required'],
             'to_date'        =>  ['required'],
         ]);
-        
+
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $key  => $error){
                 return ajax_form_response($error[0], false, $key);
             }
         }
- 
+
         $msg    =   "";
         $reply  =   0;
         $data   =   [];
@@ -866,7 +880,7 @@ class FlightScheduleController extends Controller
                 "created_by_id" =>  Auth::user()->id??"",
             ]);
 
-            if (!empty($result)) {      
+            if (!empty($result)) {
                 $data   =   $result;
                 $reply  =   1;
                 $msg    =   "Record created successfully!";
@@ -891,7 +905,7 @@ class FlightScheduleController extends Controller
     public function createFlightSchedule(Request $request,$id)
     {
         $flight_numbers    =   FlightNumber::select('id','flight_number','flight_info','airline_id','departure_airport_id','arrival_airport_id')->where('airline_id',$request->airline_id)->get();
-        
+
         $aircraft_types     =   AircraftType::all();
         $aircrafts          =   Aircraft::all();
         $data   =   [
@@ -912,7 +926,7 @@ class FlightScheduleController extends Controller
             'departure_time'    =>  ['required'],
             'arrival_time'      =>  ['required'],
         ]);
-        
+
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $error){
@@ -1098,7 +1112,7 @@ class FlightScheduleController extends Controller
             'arrival_time'                      =>  ['required'],
         ]);
         // dd($request->all());
-        
+
         if($validator->fails()){
             $errors = $validator->errors()->toArray();
             foreach($errors as $error){
@@ -1114,15 +1128,15 @@ class FlightScheduleController extends Controller
         try {
             $import_flight_schedule_id          =   $request->import_flight_schedule_id;
             $import_flight_schedule_detail_id   =   $request->import_flight_schedule_detail_id;
-            
+
             $from_date                  =   $request->from_date;
             $to_date                    =   $request->to_date;
-            
+
             $schedule_days              =   $request->schedule_days;
-            
+
             $departure_time             =   $request->departure_time;
             $arrival_time               =   $request->arrival_time;
-            
+
             $aircraft_type_id           =   $request->aircraft_type_id;
             $aircraft_id                =   $request->aircraft_id;
 
@@ -1155,16 +1169,16 @@ class FlightScheduleController extends Controller
 
                     $fullDayName = $date->format('l');
                     $day_of_week  =   stringToDays($fullDayName);
-                   
+
                     if (in_array($day_of_week, $schedule_days)) {
-                        $total_flights += 1; 
+                        $total_flights += 1;
                         $flight_datetime        =   $current_date.' '.$departure_time;
-                      
+
                         $departure_date_time    =   $current_date.' '.$departure_time;
                         $arrival_date_time      =   $current_date.' '.$arrival_time;
 
-                        $departure_date     =   $current_date;                
-                        $departure_time     =   $departure_time;                
+                        $departure_date     =   $current_date;
+                        $departure_time     =   $departure_time;
 
                         $arrival_date       =   $current_date;
                         $arrival_time       =   $arrival_time;
@@ -1264,7 +1278,7 @@ class FlightScheduleController extends Controller
             } else {
                 $msg    =   "Flight not update";
             }
-            
+
         } catch (\Exception $e) {
             DB::rollback();
             return redirect()->back()->with('error',$e->getMessage())->withInput();

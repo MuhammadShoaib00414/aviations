@@ -165,9 +165,21 @@ class AirlineLibraryController extends Controller
                     return $row->location;
                 })
                 ->addColumn('actions', function ($row) {
-                    return '<button class="editBtn rounded-start" id="editLib" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>Edit</button>' .
-                        '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                    $buttons = '';
+                
+                    // Check if the user has permission to edit
+                    if (auth()->user()->can('Airline Detail Library Edit')) {
+                        $buttons .= '<button class="editBtn rounded-start" id="editLib" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>Edit</button>';
+                    }
+                
+                    // Check if the user has permission to delete
+                    if (auth()->user()->can('Airline Detail Library Delete')) {
+                        $buttons .= '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                    }
+                
+                    return $buttons;
                 })
+                
                 ->rawColumns(['actions'])
                 ->make(true);
         }
