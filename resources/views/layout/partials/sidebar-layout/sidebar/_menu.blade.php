@@ -65,7 +65,13 @@
                     <span class="menu-arrow"></span>
                 </span>
                 <div class="menu-sub menu-sub-accordion">
-                    @can('Airline')
+                    @php
+                        $module = \App\Models\Module::where('name','Airline')->with(['childModules.permission'])->first();
+                        $user = auth()->user();
+                        $hasPermission = $user->hasPermissionTo($module->name) ||
+                            $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                        if($hasPermission){
+                    @endphp
                     <div class="menu-item pt-1">
                         <a target="_blank"
                             class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.airlines.index') ? 'active' : '' }}"
@@ -76,7 +82,9 @@
                             <span class="menu-title">Airlines</span>
                         </a>
                     </div>
-                    @endCan
+                    @php
+                        }
+                    @endphp
                     {{--
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/aircraft') }}"

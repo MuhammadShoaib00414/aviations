@@ -1664,8 +1664,7 @@ Route::get('assign-role-to-user', function () {
 Route::get('test', function () {
     $module = \App\Models\Module::where('name','Airline')->with(['childModules.permission'])->first();
     $user = auth()->user();
-    $hasPermission = $user->hasPermissionTo($module->name) ||
-                     $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+    $hasPermission = $user->hasPermissionTo($module->name) || $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
                      dd($hasPermission);
 
 });
