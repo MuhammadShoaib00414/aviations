@@ -463,8 +463,18 @@ class StaffWatchController extends Controller
                 if($loop_count > $staff_count){
                     $loop_count = $loop_count- $staff_count;
                 }
-                $displayArrivalTime = Carbon::parse($sla_flight->sta)->format('H:i');
-                $displayDepartureTime = Carbon::parse($sla_flight->std)->format('H:i');
+
+                if ($sla_flight->turnaround_service == 1) {
+                    $flight_info = $turn_paired->flight_info;
+                    $displayArrivalTime = Carbon::parse($arrivalTime)->format('H:i');
+                    $displayDepartureTime = Carbon::parse($departureTime)->format('H:i');
+                } else {
+                    $flight_info = $sla_flight->flight_info;
+                    $displayArrivalTime = Carbon::parse($sla_flight->sta)->format('H:i');
+                    $displayDepartureTime = Carbon::parse($sla_flight->std)->format('H:i');
+                }
+                
+                
                 $minutesDifference = $arrivalTime->diffInMinutes($departureTime);
 
                 
@@ -479,11 +489,7 @@ class StaffWatchController extends Controller
                     $service_type       = 'T';
                 }
 
-                if($sla_flight->turnaround_service==1){
-                    $flight_info= $turn_paired->flight_info;
-                }else{
-                    $flight_info=$sla_flight->flight_info;                   
-                }
+                
 
                 $display="<span >{$flight_info}<br><span>{$sla_flight->abbr}</span></span>";
                 if($minutesDifference > 45){
