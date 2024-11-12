@@ -913,6 +913,7 @@ class RosterController extends Controller
                     $service_id = $service['service_id'];
                     $departure_service = $service['departure_service'];
                     $arrival_service   = $service['arrival_service'];
+                    $turnaround_service   = $service['turnaround_service'];
 
                     $startTimeSla      = $serviceTimes[$key]['startTimeSla'];
                     $releaseTimeSla    = $serviceTimes[$key]['releaseTimeSla'];
@@ -966,7 +967,7 @@ class RosterController extends Controller
                             'actual_time_out'     => $release_time_act??Null,
                             'dep_service'         => $departure_service ?? 0,
                             'arr_service'         => $arrival_service ?? 0,
-                            'turn_around_service' => 0,
+                            'turn_around_service' => $turnaround_service,
                             'last_modified_by_id' => Auth::user()->id,
                             'user_ip'             => request()->ip(),
                             'sla_time_in'         => $sla_time_in,
@@ -1042,6 +1043,7 @@ class RosterController extends Controller
                 $service_id                = $service['service_id'];
                 $departure_service         = $service['departure_service'];
                 $arrival_service           = $service['arrival_service'];
+                $turnaround_service        = $service['turnaround_service'];
                 $dep_report_time           = $service['dep_report_time'];
                 $dep_release_time          = $service['dep_release_time'];
                 $airline_id                = $service['airline_id'];
@@ -1080,7 +1082,7 @@ class RosterController extends Controller
                         ]
                     );
 
-                    $scheduled_times  = $this->calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service);
+                    $scheduled_times  = $this->calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service, $turnaround_service);
                     $timeIn           = $scheduled_times['startTime'];
                     $timeOut          = $scheduled_times['endTime'];
                     $formattedDate    = $timeIn->format('Y-m-d');
@@ -1117,7 +1119,7 @@ class RosterController extends Controller
                         'actual_time_out'     => $release_time_act ?? Null,
                         'dep_service'         => $departure_service??0,
                         'arr_service'         => $arrival_service??0,
-                        'turn_around_service' => 0,
+                        'turn_around_service' => $turnaround_service,
                         'last_modified_by_id' => Auth::user()->id,
                         'user_ip'             => request()->ip(),
                         'sla_time_in'         => $sla_time_in,

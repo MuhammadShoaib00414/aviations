@@ -89,6 +89,7 @@
                         service_id               : $(this).data('service_id'),
                         departure_service        : $(this).data('departure_service'),
                         arrival_service          : $(this).data('arrival_service'),
+                        turnaround_service       : $(this).data('turnaround_service'),
                         dep_release_time         : $(this).data('dep_release_time'),
                         dep_report_time          : $(this).data('dep_report_time'),
                         airline_id               : $(this).data('airline_id'),
