@@ -23,12 +23,15 @@
             </ul>
         </div>
     </div>
+    @can('Aircraft Type Create')
     <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start mt-2">
+     
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add Aircraft Type
         </button>
     </div>
+    @endCan
 
     <div class="row mt-2">
         <div class="col ms-0 searchCol">
@@ -405,110 +408,112 @@
                 });
 
                 // 'use strict';
-                var ATtable = $('#aircraftTypeTable').DataTable({
-                    "processing": true,
-                    "serverSide": true,
-                    "ajax": "{{ route('admin.aircraft-type.index') }}",
-                    "pageLength": 500,
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 2,
-                    },
-                    "columns": [{
-                            "data": "DT_RowIndex",
-                            "orderable": true,
-                        },
-                        {
-                            "data": "name",
-                            "class": "text-nowrap text-start"
-                        },
-                        {
-                            "data": "iata_name"
-                        },
-                        {
-                            "data": "icao"
-                        },
-                        {
-                            "data": "airline",
-                            "class": "text-nowrap text-start"
-                        },
-                        {
-                            "data": "airline_iata"
-                        },
-                        {
-                            "data": "airline_icao"
-                        },
-                        {
-                            "data": "sub_fleet",
-                            "class": "text-nowrap text-start"
-                        },
+                
+                var canEdit = @json($canEdit);
+    var canDelete = @json($canDelete);
 
-                        {
-                            "data": "config_a"
-                        },
-                        {
-                            "data": "config_c"
-                        },
-                        {
-                            "data": "config_w"
-                        },
-                        {
-                            "data": "config_y"
-                        },
-                        {
-                            "data": "min_ccm"
-                        },
-                        {
-                            "data": "policy_ccm"
-                        },
-                        {
-                            "data": "min_fcm"
-                        },
-                        {
-                            "data": "policy_fcm"
-                        },
-                        {
-                            "data": "crew"
-                        },
-                        {
-                            "data": "passenger"
-                        },
-                        {
-                            "data": "speed"
-                        },
-                        {
-                            "data": "ceiling"
-                        },
-                        {
-                            "data": "range"
-                        },
-                        {
-                            "data": "mtow"
-                        },
-                        {
-                            "data": "landing_weight"
-                        },
-                        {
-                            "data": null,
-                            "class": "text-nowrap",
-                            "orderable": false,
-                            "searchable": false,
-                            "render": function(data, type, row) {
-                                var editBtnId = 'editBtn_' + row.id;
-                                var deleteBtnId = 'deleteBtn_' + row.id;
-                                return '<button id="' + editBtnId +
-                                    '" class="px-2 py-1 rounded-start editBtn" onclick="editAircraftType(' +
-                                    row.id + ')">Edit</button>' +
-                                    '<button id="' + deleteBtnId +
-                                    '" class="px-2 py-1 rounded-end deleteBtn" data-id="' + row.id +
-                                    '">Delete</button>';
-                            }
-
-                        }
-                    ]
-                });
-
+    var ATtable = $('#aircraftTypeTable').DataTable({
+        "processing": true,
+        "serverSide": true,
+        "ajax": "{{ route('admin.aircraft-type.index') }}",
+        "pageLength": 500,
+        fixedHeader: true,
+        scrollX: true,
+        fixedColumns: {
+            leftColumns: 2,
+        },
+        "columns": [
+            {
+                "data": "DT_RowIndex",
+                "orderable": true,
+            },
+            {
+                "data": "name",
+                "class": "text-nowrap text-start"
+            },
+            {
+                "data": "iata_name"
+            },
+            {
+                "data": "icao"
+            },
+            {
+                "data": "airline",
+                "class": "text-nowrap text-start"
+            },
+            {
+                "data": "airline_iata"
+            },
+            {
+                "data": "airline_icao"
+            },
+            {
+                "data": "sub_fleet",
+                "class": "text-nowrap text-start"
+            },
+            {
+                "data": "config_a"
+            },
+            {
+                "data": "config_c"
+            },
+            {
+                "data": "config_w"
+            },
+            {
+                "data": "config_y"
+            },
+            {
+                "data": "min_ccm"
+            },
+            {
+                "data": "policy_ccm"
+            },
+            {
+                "data": "min_fcm"
+            },
+            {
+                "data": "policy_fcm"
+            },
+            {
+                "data": "crew"
+            },
+            {
+                "data": "passenger"
+            },
+            {
+                "data": "speed"
+            },
+            {
+                "data": "ceiling"
+            },
+            {
+                "data": "range"
+            },
+            {
+                "data": "mtow"
+            },
+            {
+                "data": "landing_weight"
+            },
+            {
+                "data": null,
+                "class": "text-nowrap",
+                "orderable": false,
+                "searchable": false,
+                "render": function(data, type, row) {
+                    var buttons = '';
+                    if (canEdit) {
+                        buttons += '<button id="editBtn_' + row.id + '" class="px-2 py-1 rounded-start editBtn" onclick="editAircraftType(' + row.id + ')">Edit</button>';
+                    }
+                    if (canDelete) {
+                        buttons += '<button id="deleteBtn_' + row.id + '" class="px-2 py-1 rounded-end deleteBtn" data-id="' + row.id + '">Delete</button>';
+                    }
+                    return buttons || '-'; // Return '-' if no buttons
+                }
+            }
+        ]
+    });
                 $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
                     var searchText = $(this).val();
                     ATtable.search(searchText).draw();

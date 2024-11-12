@@ -1,5 +1,6 @@
 
             <div class="row">
+                @can('Airline Detail Flight Schedule')
                 @if ($mode === 'edit')
                     <div class="add-button px-1 col-11 ms-2 col-lg-3 text-md-start">
                         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-toggle="modal" data-target="#editflightnumbermodal">
@@ -8,6 +9,7 @@
                         </button>
                     </div>
                 @endif
+                @endCan
                 <div class="col mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
@@ -76,7 +78,7 @@
                     </div>
                 </div>
             </div>
-
+            @can('Airline Detail Flight Delete')
             @if ($mode === 'edit')
                 <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
                     <div class="w-100 d-flex ">
@@ -90,6 +92,7 @@
                     </div>
                 </div>
             @endif
+            @endCan
 <div class="data-table table-responsive align-middle">
     <table class="table align-middle">
         <thead class="text-center">
