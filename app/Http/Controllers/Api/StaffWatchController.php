@@ -472,7 +472,7 @@ class StaffWatchController extends Controller
         $firstQuery = DB::table('airline_sla')
                         ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
                         ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
-                        ->select('flights.id as flight_id')
+                        ->select('flights.departure_airport_id', 'flights.arrival_airport_id', 'flights.flight_info', 'flights.itinerary', 'flights.std', 'flights.sta','flights.id as flight_id')
                         ->where('airport_id', $airport_id)
                         ->where('flights.flight_datetime', '>=', $startDate)
                         ->where('flights.flight_datetime', '<=', $endDate)
@@ -481,13 +481,13 @@ class StaffWatchController extends Controller
         $secondQuery = DB::table('airline_sla')
                         ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
                         ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
-                        ->select('flights.id as flight_id')
+                        ->select('flights.departure_airport_id', 'flights.arrival_airport_id','flights.flight_info', 'flights.itinerary', 'flights.std', 'flights.sta','flights.id as flight_id')
                         ->where('airport_id', $airport_id)
                         ->where('flights.flight_datetime', '>=', $startDate)
                         ->where('flights.flight_datetime', '<=', $endDate)
                         ->where('flights.arrival_airport_id', $airport_id)
                         ->where('airline_sla_services.arr_staff_req', '>', 0);
-        $flights = $firstQuery->unionAll($secondQuery)->orderBy('flight_id')->groupBy('flight_id')->get();
+        $flights = $firstQuery->unionAll($secondQuery)->orderBy('flight_info')->groupBy('flight_info', 'flight_id')->get();
 
         $date         = Carbon::parse($date)->format('Y-m-d');
         $roster = Roster::where('rosters.airport_id', $airport_id)

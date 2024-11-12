@@ -29,7 +29,7 @@
             <option value="" selected disabled>Select Flight</option>
 
             @foreach ($flights as $flight)
-                <option value="{{ $flight->flight_id }}">{{ $flight->flight_info??'' }}--{{ $flight->flight_id??'' }} {{ $flight->itinerary??'' }} </option>
+                <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }} {{ $flight->itinerary }}  @if($flight->departure_airport_id==$airport_id) STD:{{dateTimeFormate($flight->std,'H:i')}} @elseif($flight->arrival_airport_id==$airport_id) STA:{{dateTimeFormate($flight->sta,'H:i')}}@endif</option>
             @endforeach
         </select>
         <div class="row flightData w-100" style="margin-left: 0.10rem">
