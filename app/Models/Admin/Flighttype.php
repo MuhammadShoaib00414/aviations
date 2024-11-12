@@ -11,7 +11,10 @@ class Flighttype extends Model
     protected $fillable = [
         'id',
        'name',
-       'code',      
+       'code',
+       'description',
+       'application',
+       'content'
     ];
 
     public function flighttype()
@@ -20,4 +23,3 @@ class Flighttype extends Model
     }
 
 }
- 
