@@ -538,6 +538,18 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete'
                     ],
+                    'Department Organization' =>[
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Department Position' =>[
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
                     'Positions' => [
                         'Create',
                         'View',
@@ -560,13 +572,13 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete'
                     ],
-                    'Public Holiday' => [
+                    'Departments Public Holiday' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete'
                     ],
-                    'Shifts' => [
+                    'Departments Shifts' => [
                         'Create',
                         'View',
                         'Edit',

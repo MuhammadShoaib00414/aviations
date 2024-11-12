@@ -173,6 +173,7 @@
 
 
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+         @can('Live')
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" href="#liveFlights" id="liveFlightsTab" data-bs-toggle="tab"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
@@ -180,7 +181,8 @@
                 Live
             </a>
         </li>
-
+        @endcan
+        @can('Cancelled')
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab" data-bs-toggle="tab"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
@@ -188,7 +190,8 @@
                 Cancelled
             </a>
         </li>
-
+        @endcan
+        @can('Removed')
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#removeFlights" id="removeFlightsTab" data-bs-toggle="tab"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
@@ -196,7 +199,8 @@
                 Removed
             </a>
         </li>
-
+        @endcan
+        @can('Manually Created')
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 role="tab" aria-selected="false" id="manualCreatedFlightsTab" href="#manualCreatedFlights"
@@ -204,7 +208,8 @@
                 Manually Created
             </a>
         </li>
-
+        @endcan
+        @can('Auto Created')
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
@@ -212,7 +217,8 @@
                 Auto Created
             </a>
         </li>
-    </ul>
+        @endcan
+    </ul> 
 
     <div class="tab-content">
         <div class="tab-pane fade active show" id="liveFlights" role="tabpanel" aria-labelledby="flightsTab-tab">

@@ -3,6 +3,7 @@
     Shifts
     @endsection
     @include('pages.apps.inner-navbar')
+    @can('Shifts Create')
     <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal" data-bs-target="#addNewShift">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
@@ -10,6 +11,7 @@
         </button>
 
     </div>
+    @endcan
     <div class="row mt-2">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
@@ -114,6 +116,7 @@
                     <td class="text-center">{{ $shift->status }}</td>
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
+                            @can('Departments Shifts Edit')
                             <button class="editBtn rounded-start" data-bs-toggle="modal"
                                 data-id="{{ $shift->id }}" data-name="{{ $shift->shift_name }}"
                                 data-type="{{ $shift->shift_type }}"
@@ -121,9 +124,11 @@
                                 data-end="{{ \Carbon\Carbon::parse($shift->end_time)->format('Y-m-d H:i') }}">
                                 Edit
                             </button>
-
+                            @endcan
+                            @can('Departments Shifts Delete')
                             <button class="deleteBtn rounded-end" data-bs-toggle="modal"
                                 data-bs-target="#">Delete</button>
+                                @endcan
                         </div>
                     </td>
                 </tr>
