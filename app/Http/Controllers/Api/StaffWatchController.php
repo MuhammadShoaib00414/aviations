@@ -477,7 +477,8 @@ class StaffWatchController extends Controller
                         ->where('flights.flight_datetime', '>=', $startDate)
                         ->where('flights.flight_datetime', '<=', $endDate)
                         ->where('flights.departure_airport_id', $airport_id)
-                        ->where('airline_sla_services.dep_staff_req', '>', 0);
+                        ->where('airline_sla_services.dep_staff_req', '>', 0)
+                        ->groupBy('flights.id');
         $secondQuery = DB::table('airline_sla')
                         ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
                         ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -486,9 +487,9 @@ class StaffWatchController extends Controller
                         ->where('flights.flight_datetime', '>=', $startDate)
                         ->where('flights.flight_datetime', '<=', $endDate)
                         ->where('flights.arrival_airport_id', $airport_id)
-                        ->where('airline_sla_services.arr_staff_req', '>', 0);
-        $flights = $firstQuery->unionAll($secondQuery)->orderBy('flight_info')->groupBy('flight_info', 'flight_id')->get();
-
+                        ->where('airline_sla_services.arr_staff_req', '>', 0)
+                        ->groupBy('flights.id');
+        $flights = $firstQuery->unionAll($secondQuery)->orderBy('flight_info')->get();
         $date         = Carbon::parse($date)->format('Y-m-d');
         $roster = Roster::where('rosters.airport_id', $airport_id)
                         ->where('rosters.from', $date)
