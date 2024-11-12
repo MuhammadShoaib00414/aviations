@@ -36,7 +36,7 @@
     @foreach ($flights as $flight)
         @php($total_staff_reqs = $flight->arr_staff_req??0 + $flight->dep_staff_req??0)
         @php($rosterServiceEmps=getRosterServices($roster_id??0, $flight->flight_id, 0,  $flight->service_id))
-        @php($calTimes=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
+        @php($calTimes=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service, $flight->turnaround_service))
         <div class="col-sm-3">
             <div class="row text-center">
                 <div class="col-12 fs-6">{{dateTimeFormate($calTimes['startTime'],'H:i')}} - {{ dateTimeFormate($calTimes['endTime'],'H:i') }}</div>
@@ -58,11 +58,11 @@
 <hr class="my-3">
 
 @foreach ($flights as $key =>$row)
-    @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $row->arr_report_type, $row->arr_release_type, $row->dep_report_type, $row->dep_release_type, $row->dep_release_time, $row->dep_report_time, $row->arr_report_time, $row->arr_release_time, $row->departure_service, $row->arrival_service))
+    @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $row->arr_report_type, $row->arr_release_type, $row->dep_report_type, $row->dep_release_type, $row->dep_release_time, $row->dep_report_time, $row->arr_report_time, $row->arr_release_time, $row->departure_service, $row->arrival_service, $row->turnaround_service))
     <div class="row sla-info">
         <div class="col-sm-4 mt-2 col-12  d-flex align-items-center text-center ps-0">
             <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3" style="width: 70%">{{ $row->abbr }}</div>
-            <input type="checkbox" name="service_id[]" style="margin-top:10px; margin-left:9px; transform: scale(1.7);" data-employee_id="{{ $employee_id }}" data-scheduled_departure_time="{{$row->std}}" data-scheduled_arrival_time="{{$row->sta}}" data-flight_id="{{ $row->flight_id }}" data-airline_id="{{ $row->airline_id }}" data-service_id="{{ $row->service_id }}" data-dep_release_time="{{ $row->dep_release_time}}" data-dep_report_time="{{ $row->dep_report_time}}" data-departure_service="{{$row->departure_service??0}}" data-arrival_service="{{ $row->arrival_service??0 }}"  data-arr_report_time="{{ $row->arr_report_time }}" data-arr_release_time="{{ $row->arr_release_time }}" data-arr_report_type="{{ $row->arr_report_type }}" data-arr_release_type="{{ $row->arr_release_type }}" data-dep_report_type="{{ $row->dep_report_type }}" data-dep_release_type="{{ $row->dep_release_type }}">
+            <input type="checkbox" name="service_id[]" style="margin-top:10px; margin-left:9px; transform: scale(1.7);" data-employee_id="{{ $employee_id }}" data-scheduled_departure_time="{{$row->std}}" data-scheduled_arrival_time="{{$row->sta}}" data-flight_id="{{ $row->flight_id }}" data-airline_id="{{ $row->airline_id }}" data-service_id="{{ $row->service_id }}" data-dep_release_time="{{ $row->dep_release_time}}" data-dep_report_time="{{ $row->dep_report_time}}" data-departure_service="{{$row->departure_service??0}}" data-arrival_service="{{ $row->arrival_service??0 }}" data-turnaround_service="{{ $row->turnaround_service??0 }}"  data-arr_report_time="{{ $row->arr_report_time }}" data-arr_release_time="{{ $row->arr_release_time }}" data-arr_report_type="{{ $row->arr_report_type }}" data-arr_release_type="{{ $row->arr_release_type }}" data-dep_report_type="{{ $row->dep_report_type }}" data-dep_release_type="{{ $row->dep_release_type }}">
         </div>
 
         <div class="col-sm-4 mt-2 ">
