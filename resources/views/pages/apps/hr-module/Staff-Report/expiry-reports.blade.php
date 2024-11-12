@@ -22,45 +22,59 @@
             <span class="underline"></span>
         </a>
     </li>
-    <li class="nav-item-inner ms-2" role="presentation">
-        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-            role="tab" aria-selected="false" href="#7daysReminder" data-bs-toggle="tab"
-            tabindex="-1">
-            7 Days Reminder
-            <span class="underline"></span>
-        </a>
-    </li>
-    <li class="nav-item-inner ms-2" role="presentation">
-        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-            role="tab" aria-selected="false" href="#14daysReminder" data-bs-toggle="tab"
-            tabindex="-1">
-            14 Days Reminder
-            <span class="underline"></span>
-        </a>
-    </li>
-    <li class="nav-item-inner ms-2" role="presentation">
-        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-            role="tab" aria-selected="false" href="#30daysReminder" data-bs-toggle="tab" tabindex="-1">
-            30 Days Reminder
-            <span class="underline"></span>
-        </a>
-    </li>
-    <li class="nav-item-inner ms-2" role="presentation">
-        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-            role="tab" aria-selected="false" href="#60daysReminder" data-bs-toggle="tab"
-            tabindex="-1">
-            60 Days Reminder
-            <span class="underline"></span>
-        </a>
-    </li>
-    <li class="nav-item-inner ms-2" role="presentation">
-        <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
-            role="tab" aria-selected="false" href="#90daysReminder" data-bs-toggle="tab"
-            tabindex="-1">
-            90 Days Reminder
-            <span class="underline"></span>
-        </a>
-    </li>
+    @can('7 Days Reminder View')
+        <li class="nav-item-inner ms-2" role="presentation">
+            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
+                role="tab" aria-selected="false" href="#7daysReminder" data-bs-toggle="tab"
+                tabindex="-1">
+                7 Days Reminder
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
+
+    @can('14 Days Reminder View')
+        <li class="nav-item-inner ms-2" role="presentation">
+            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
+                role="tab" aria-selected="false" href="#14daysReminder" data-bs-toggle="tab"
+                tabindex="-1">
+                14 Days Reminder
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
+
+    @can('30 Days Reminder View')
+        <li class="nav-item-inner ms-2" role="presentation">
+            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
+                role="tab" aria-selected="false" href="#30daysReminder" data-bs-toggle="tab" tabindex="-1">
+                30 Days Reminder
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
+
+    @can('60 Days Reminder View')
+        <li class="nav-item-inner ms-2" role="presentation">
+            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
+                role="tab" aria-selected="false" href="#60daysReminder" data-bs-toggle="tab"
+                tabindex="-1">
+                60 Days Reminder
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
+
+    @can('90 Days Reminder View')
+        <li class="nav-item-inner ms-2" role="presentation">
+            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative bg-transparent"
+                role="tab" aria-selected="false" href="#90daysReminder" data-bs-toggle="tab"
+                tabindex="-1">
+                90 Days Reminder
+                <span class="underline"></span>
+            </a>
+        </li>
+    @endcan
 </ul>
 <div class="tab-content">
     <div class="tab-pane fade show active" id="dailyReminder" role="tabpanel" aria-labelledby="flightsTab-tab">

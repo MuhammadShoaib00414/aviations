@@ -17,7 +17,7 @@ class AircraftTypeController extends Controller
     public function index(Request $request)
     {
         $data = AircraftType:: orderBy('id','DESC')->get();
-
+      
         if ($request->ajax()) {
             $data = AircraftType::orderBy('id','DESC')->get();
             return DataTables::of($data)
@@ -54,7 +54,6 @@ class AircraftTypeController extends Controller
                     return $sub_fleet;
                 })
 
-
                 ->rawColumns(['airline','airline_iata','airline_icao','sub_fleet'])
                 ->make(true);
         }
@@ -62,12 +61,17 @@ class AircraftTypeController extends Controller
         $airlines = Airline::select('id','name','iata','icao')->get();
         $master_aircraft_types = MasterAircraftType::select('id','name','iata','icao')->get();
          $sub_fleets = SubFleet::select('id','name')->get();
-
+         $canEdit = \Auth::user()->can('Master Aircraft Type Edit');
+         $canDelete = \Auth::user()->can('Master Aircraft Type Delete');
+ 
         $data   =   [
             'airlines'  =>  $airlines,
             'master_aircraft_types' => $master_aircraft_types,
              'sub_fleets'    =>  $sub_fleets,
+             'canEdit'=> $canEdit,
+             'canDelete'=> $canDelete,
         ];
+      
         return view('pages.apps.aircraft-type.index',$data);
     }
 

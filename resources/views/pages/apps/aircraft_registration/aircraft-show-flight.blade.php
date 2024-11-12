@@ -8,9 +8,11 @@
         Show Flight
     @endsection
 
+    @can('Show Flight Delete')
     <button type="button" class="submitButton submitButton-red" data-aircraft-id="{{ $aircraft_id }}"
             onclick="deleteAircraft(this)">Delete
     </button>
+    @endcan
     <h2>Found Flights {{$count_flights}}</h2>
     <div class="row mt-2 mb-4">
         <div class="col ms-0 searchCol">
