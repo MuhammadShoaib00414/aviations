@@ -1137,7 +1137,7 @@ class LeaveController extends Controller
 
     public function showLeaveRequest(Request $request)
     {
-        if (!\Auth::user()->can('Manage Leave')) {
+        if (!\Auth::user()->can('Leave Requests')) {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
 

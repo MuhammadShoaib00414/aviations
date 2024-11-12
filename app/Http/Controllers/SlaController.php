@@ -124,8 +124,8 @@ class SlaController extends Controller
                     return formatMinutes($dep_duration);
                 })
                 ->addColumn('actions', function ($row) {
-                    return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit</button>' .
-                        '<button class="deleteBtn2" data-id="' . $row->id . '">Delete</button>';
+                    return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit00</button>' .
+                        '<button class="deleteBtn2" data-id="' . $row->id . '">Delete00</button>';
                 })
                 ->rawColumns(['type','turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_report_time','dep_release_time','dep_duration','actions'])
                 ->make(true);

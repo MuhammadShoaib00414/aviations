@@ -14,48 +14,62 @@
     </div>
     <div class="navigation my-1 ">
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+            @can('License List View')
             <li class="nav-item-inner px-0" role="presentation">
                 <button
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
                     data-bs-toggle="tab" href="#tablist" aria-selected="true" role="tab" tabindex="-1">
                     List</button>
             </li>
-            <li class="nav-item-inner px-0" role="presentation">
-                <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                    data-bs-toggle="tab" href="#tabairline" aria-selected="false" role="tab" tabindex="-1">
-                    Airline</button>
-            </li>
+            @endcan
+
+            @can('License Airline View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        data-bs-toggle="tab" href="#tabairline" aria-selected="false" role="tab" tabindex="-1">
+                        Airline</button>
+                </li>
+            @endcan
+
+            @can('License Airport View')
             <li class="nav-item-inner px-0" role="presentation">
                 <button
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                     data-bs-toggle="tab" href="#tabairport" aria-selected="false" role="tab" tabindex="-1">
                     Airport</button>
             </li>
+            @endcan
 
-            <li class="nav-item-inner px-0" role="presentation">
-                <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                    data-bs-toggle="tab" href="#tabgsrm" aria-selected="false" role="tab" tabindex="-1">
-                    GSRM</button>
-            </li>
+            @can('License GSRM View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                        data-bs-toggle="tab" href="#tabgsrm" aria-selected="false" role="tab" tabindex="-1">
+                        GSRM</button>
+                </li>
+            @endcan
 
-            <li class="nav-item-inner px-0" role="presentation">
-                <button
-                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                    data-bs-toggle="tab" href="#tabothers" aria-selected="false" role="tab" tabindex="-1">
-                    Others</button>
-            </li>
+            @can('License Others View')
+                <li class="nav-item-inner px-0" role="presentation">
+                    <button
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        data-bs-toggle="tab" href="#tabothers" aria-selected="false" role="tab" tabindex="-1">
+                        Others</button>
+                </li>
+            @endcan
 
 
         </ul>
     </div>
+    @can('License List Create')
     <div class="add-button  col-11  col-lg-3  text-md-start">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addNewLicense">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add New License Approval
         </button>
     </div>
+    @endcan
     <div class="row mt-2">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
@@ -135,7 +149,8 @@
         </div>
     </div>
     <div class="tab-content">
-        <div class="tab-pane fade show active " id="tablist" role="tabpanel" aria-labelledby="flightsTab-tab">
+        @can('License List View')
+            <div class="tab-pane fade show active " id="tablist" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive align-middle">
                 <table class="table  dataTable no-footer mt-4 align-middle tableStandard" id="licenceApprovalTable">
                     <thead>
@@ -156,6 +171,7 @@
                 </table>
             </div>
         </div>
+        @endcan
         {{--Airline Index--}}
         <div class="tab-pane fade" id="tabairline" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="data-table table-responsive align-middle">
@@ -496,10 +512,25 @@
                                 "render": function(data, type, row) {
                                     var editBtnId = 'editLicense_' + row.id;
                                     var deleteBtnId = 'deleteBtn_' + row.id;
-                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>' +
-                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                    var action = '';
+
+                                    // Permissions passed from Blade as JavaScript variables
+                                    var canEdit = @json(auth()->user()->can('License List Edit'));
+                                    var canDelete = @json(auth()->user()->can('License List Delete'));
+
+
+                                    if (canEdit) {
+                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                    }
+
+                                    if (canDelete) {
+                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                    }
+
+                                    return action;
                                 }
                             }
+
 
                         ],
 
@@ -576,8 +607,23 @@
                                 "render": function(data, type, row) {
                                     var editBtnId = 'editLicense_' + row.id;
                                     var deleteBtnId = 'deleteBtn_' + row.id;
-                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>' +
-                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+
+                                    var action = '';
+
+                                    var canEdit = @json(auth()->user()->can('License Airline Edit'));
+                                    var canDelete = @json(auth()->user()->can('License Airline Delete'));
+
+
+                                    if (canEdit) {
+                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                    }
+
+                                    if (canDelete) {
+                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                    }
+
+                                    return action;
+
                                 }
 
                             }
@@ -649,11 +695,28 @@
                                 "orderable": false,
                                 "searchable": false,
 
+
                                 "render": function(data, type, row) {
                                     var editBtnId = 'editLicense_' + row.id;
                                     var deleteBtnId = 'deleteBtn_' + row.id;
-                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>' +
-                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+
+                                    var action = '';
+
+
+                                    var canEdit = @json(auth()->user()->can('License Airport Edit'));
+                                    var canDelete = @json(auth()->user()->can('License Airport Delete'));
+
+
+                                    if (canEdit) {
+                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                    }
+
+                                    if (canDelete) {
+                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                    }
+
+                                    return action;
+
                                 }
                            }
 
@@ -726,8 +789,24 @@
                                 "render": function(data, type, row) {
                                     var editBtnId = 'editLicense_' + row.id;
                                     var deleteBtnId = 'deleteBtn_' + row.id;
-                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>' +
-                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+
+                                    var action = '';
+
+
+                                    var canEdit = @json(auth()->user()->can('License Others Edit'));
+                                    var canDelete = @json(auth()->user()->can('License Others Delete'));
+
+
+                                    if (canEdit) {
+                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                    }
+
+                                    if (canDelete) {
+                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                    }
+
+                                    return action;
+
                                 }
                             }
 
@@ -796,8 +875,22 @@
                                 "render": function(data, type, row) {
                                     var editBtnId = 'editLicense_' + row.id;
                                     var deleteBtnId = 'deleteBtn_' + row.id;
-                                    return '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>' +
-                                        '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+
+                                    var action = '';
+
+                                    var canEdit = @json(auth()->user()->can('License GSRM Edit'));
+                                    var canDelete = @json(auth()->user()->can('License GSRM Delete'));
+
+
+                                    if (canEdit) {
+                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                    }
+
+                                    if (canDelete) {
+                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                    }
+
+                                    return action;
                                 }
                             }
                         ],

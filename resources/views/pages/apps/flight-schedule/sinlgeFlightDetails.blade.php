@@ -13,11 +13,13 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-2 mt-4">
-            <a href="{{ route('occ.createFlightSchedule',$import_flight_schedule->id).'?airline_id='.$import_flight_schedule->airline_id }}">
-            <button type="button" class="submitButton w-150px">Create New Schedule</button>
-            </a>
-        </div>
+        @can('Single Flight Detail Create')
+            <div class="col-md-2 mt-4">
+                <a href="{{ route('occ.createFlightSchedule',$import_flight_schedule->id).'?airline_id='.$import_flight_schedule->airline_id }}">
+                <button type="button" class="submitButton w-150px">Create New Schedule</button>
+                </a>
+            </div>
+        @endcan
     </div>
     <div class="navigation mb-0 mt-4">
         <ul class="nav nav-tabs nav-line-tabs mb-4" role="tablist">
@@ -33,11 +35,13 @@
                 </a>
             </li>
 
-            <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" role="tab" aria-selected="false" href="#Deleted" data-bs-toggle="tab" tabindex="-1">
-                    DELETED
-                </a>
-            </li>
+            @can('Single Flight Detail Delete')
+                <li class="nav-item-inner" role="presentation">
+                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" role="tab" aria-selected="false" href="#Deleted" data-bs-toggle="tab" tabindex="-1">
+                        DELETED
+                    </a>
+                </li>
+            @endcan
         </ul>
     </div>
     <div class="tab-content flight-schedule-tab tableStandard">

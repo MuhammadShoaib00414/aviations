@@ -17,16 +17,34 @@ class GenericRoleAndPermissionSeeder extends Seeder
      */
     public function run(): void
     {
+
+
         $permission_arrays = [
             'Admin' => [
                 'Airline' => [
-                    'Airline Operator' => [
+                    'Airline' => [
                         'Create',
                         'View',
                         'Delete',
                     ],
+                    'Airline Operator' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Airline Operator Export' => [
+                        'View',
+                    ],
+                    'Airline Operator Fillter' => [
+                        'View',
+                    ],
+                    'Airline Operator clipboard' => [
+                        'View',
+                    ],
                     'Airline Info' => [
-                        'View'
+                        'View',
+                        'Create',
                     ],
                     'Airline Service' => [
                         'View'
@@ -40,6 +58,19 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View',
                         'Edit',
                         'Delete',
+                    ],
+                    'Services List' => [
+
+                        'View',
+
+                    ],
+                    'Services Log' => [
+
+                        'View',
+
+                    ],
+                    'Services Export' => [
+                        'View',
                     ],
                     'Airline Reports' => [
                         'View'
@@ -57,8 +88,18 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete',
                     ],
+                    'Airline Detail All Airports' => [
+                        'Edit',
+                        'Delete',
+                    ],
                     'Airline Detail FHR' => [
                         'View',
+                    ],
+                    'SLA Settings' => [
+                        'View',
+                        'Create',
+                        'Edit',
+                        'Delete',
                     ],
                     'Airline Detail FHR Seattings' => [
                         'Create',
@@ -105,12 +146,21 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete'
                     ],
+                    'Airline Detail Library Folder' => [
+                        'Create',
+                    ],
                     'Airline Detail Contact' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete'
                     ]
+                ],
+                'Aircraft' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
                 ],
                 'Master Aircraft Type' => [
                     'Create',
@@ -123,6 +173,30 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'View',
                     'Edit',
                     'Delete',
+                ],
+                'Aircraft Registrations' => [
+                    'Aircraft Registration' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+
+
+                    'Bulk Change' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Show Flight'=>[
+                        'View',
+                        'Delete'
+                    ],
+                    'Engine' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
                 ],
                 'Airports' => [
                     'Hanling Airport' => [
@@ -218,41 +292,46 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Folder Structure' => [
                         'Create',
                         'View',
+                        'Edit',
+                        'Delete',
                     ],
                     'Read & Sign' => [
                         'Create',
                         'View',
                     ],
-                    'Airline' => [
+                    'Library Airline' => [
                         'View',
+                    ],
+                    'Library Gsrm'=>[
+                        'View'
                     ]
                 ],
                 'License Approval' => [
-                    'List' => [
+                    'License List' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'Airline' => [
+                    'License Airline' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'Airport' => [
+                    'License Airport' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'GSRM' => [
+                    'License GSRM' => [
                         'Create',
                         'View',
                         'Edit',
                         'Delete',
                     ],
-                    'Others' => [
+                    'License Others' => [
                         'Create',
                         'View',
                         'Edit',
@@ -310,6 +389,16 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'Edit',
                         'Delete',
                     ],
+
+                    'Staff Export' => [
+                        'View',
+                    ],
+                    'Staff Filters' => [
+                        'View',
+                    ],
+                    'Staff Clipboard' => [
+                        'View',
+                    ],
                     'All' => [
                         'Create',
                         'View',
@@ -339,12 +428,13 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'View'
                 ]
             ],
-            
+
             'HR' => [
                 'Add New Staff' => [
                     'Create',
                 ],
                 'Leave Management' => [
+                    'Edit',
                     'Entitlements' => [
                         'View',
                         'Edit',
@@ -360,16 +450,40 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'View'
                 ],
                 'Staff List' => [
+                    'Staff List Read & Sign' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Staff List Service' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Staff List License Approvals' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Staff List Modules Permissions' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Staff List Rosters / Hours' => [
+                        'Create',
+                        'View',
+                    ],
                     'Create',
                     'View',
                     'Edit',
                     'Delete',
                 ],
+
                 'Upload Staff' => [
                     'Create',
                 ],
                 'Staff reports' => [
                     'Roster & Hours Reports' => [
+                        'Roster & Hours Report' => [
+                            'View'
+                        ],
                         'Hours Report' => [
                             'View'
                         ],
@@ -395,7 +509,11 @@ class GenericRoleAndPermissionSeeder extends Seeder
                             'View'
                         ]
                     ],
-                    'Expiry Report' => [
+                    'Expiry Reports' => [
+                        'Expiry Report' => [
+                            'View'
+                        ],
+
                         'Daily Reminder' => [
                             'View'
                         ],
@@ -417,17 +535,16 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                     'Expiry Summary Report' => [
                         'View',
-                        'Edit',
                     ]
                 ],
-                
+
                 'Staff Roster' => [
                     'Roster' => [
                         'Create',
                         'View',
                         'Edit',
                     ],
-                    'Staff List 1' => [
+                    'Staff List' => [
                         'View'
                     ],
                     'Flights' => [
@@ -458,7 +575,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View'
                     ]
                 ],
-                /*
+
                 'Staff Turnover' => [
                     'View',
                 ],
@@ -524,7 +641,6 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Staff Watch' => [
                     'Create',
                     'View',
-                    'Edit',
                     // 'Add New' => [
                     //     'Create',
                     // ],
@@ -535,16 +651,324 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'My Duties' => [
                     'View',
                     'Edit',
-                ],*/
+                ],
+            ],
+            'OCC'   =>  [
+                'Flight Comms'    =>  [
+                    'OCC Flights'    =>  [
+                        'View'
+                    ],
+                    'TRC' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'CHECK IN' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'SSR' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'ARR' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'PTS' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'DSR' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'FHR' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'STAFF' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'OCC' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'PIC' => [
+                        'View',
+                    ],
+                    'MVT' => [
+                        'View',
+                    ],
+                    'LDM' => [
+                        'View',
+                    ],
+                    'LIR' => [
+                        'View',
+                    ],
+                    'LDS' => [
+                        'View',
+                    ],
+                    'NOTOC' => [
+                        'View',
+                    ],
+                    'CPM' => [
+                        'View',
+                    ],
+                    'PAL/CAL' => [
+                        'View',
+                    ],
+                    'PSM' => [
+                        'View',
+                    ],
+                    'PTM' => [
+                        'View',
+                    ],
+                    'SOD' => [
+                        'View',
+                    ]
+                ],
+                'Flight Tracker'    =>  [
+                    'Flight Tracker Flights'    =>  [
+                        'View'
+                    ],
+                    'Flights Messages' => [
+                        'View'
+                    ],
+                    'Single Airline Flight Tracker'    =>  [
+                        'Single Airline Flights'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight Messages'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight PRL'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight PNL'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight MVT'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight LDM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight LIR'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight CPM'    =>  [
+                            'View'
+                        ],
+
+                        'Single Airline Flight PSM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight PTM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight LDS'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight NOCTOC'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight PAL CAL'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight OTHS'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight SOD'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight UCM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight TPM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight CREW'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight ACDM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight History'    =>  [
+                            'View'
+                        ],
+
+                    ]
+                ],
+                'Flight Schedule' => [
+                    'Active' => [
+                        'View'
+                    ],
+                    'Draft'    =>  [
+                        'View',
+                    ],
+
+                    'Single Flight Schedule'    =>  [
+                        'Single Flight'    =>  [
+                            'View',
+                        ],
+                        'Single Flight Detail'    =>  [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete',
+                        ],
+                        'Single Flight Detail Delete'=>[
+                            'Delete'
+                        ],
+
+                    ],
+                    'Create Schedule' => [
+                        'Create'
+                    ],
+                    'Upload Schedule' => [
+                        'Create'
+                    ],
+                ],
+                'Flight Watch' => [
+                    'Timeline' => [
+                        'View'
+                    ],
+                    'Flights' => [
+                        'Departure' => [
+                            'View'
+                        ],
+                        'Arrival' => [
+                            'View'
+                        ],
+                        'All' => [
+                            'View'
+                        ]
+                    ],
+                    'Flight Messages' => [
+                        'Messages Recieved' => [
+                            'View'
+                        ],
+                        'Manual Entry' => [
+                            'Cretae'
+                        ]
+                    ],
+                    'Flight Information' => [
+                        'Flight Details' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ],
+                        'Staff' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ]
+                    ],
+                    'MVT' => [
+                        'Departure' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                        ],
+                        'Arrival' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                        ]
+                    ],
+                ],
+                'Turnaround Watch' => [
+                    'Turnaround Service' => [
+                        'View'
+                    ],
+                    'Turnaround Details' => [
+                        'View'
+                    ],
+                ],
+                'Monthly Statics' => [
+                    'View'
+                ],
+                'OPS Report' => [
+                    'View'
+                ],
+                'Pax Report' => [
+                    'List' => [
+                        'View'
+                    ],
+                    'PAX Report Detail' => [
+                        'Arrivals' => [
+                            'View'
+                        ],
+                        'Departures' => [
+                            'View'
+                        ]
+                    ],
+                ],
+                'PAX Detailed Report' => [
+                    'View'
+                ],
+                'PTS Report' => [
+                    'View'
+                ],
+                'Pax Transfer Report' => [
+                    'List' => [
+                        'View'
+                    ],
+                    'Summary' => [
+                        'View'
+                    ]
+                ],
+                'OTP' => [
+                    'By Station' => [
+                        'View'
+                    ],
+                    'Network' => [
+                        'Dashboard' => [
+                            'View'
+                        ],
+                        'Delayed Flights' => [
+                            'View'
+                        ],
+                    ],
+                ],
+                'SCM Report' => [
+                    'Create' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'SCM' => [
+                        'View'
+                    ],
+                ],
+                'ULD Reports' => [
+                    'ULD Movement' => [
+                        'View'
+                    ],
+                    'ULD Stock by type' => [
+                        'View'
+                    ],
+                    'ULD Stock by ID' => [
+                        'View'
+                    ],
+                    'ULD Search' => [
+                        'View'
+                    ],
+                ]
             ],
         ];
 
-        function insertPermission($permissionString) {
+        function insertPermission($permissionString)
+        {
             $permissionArray = explode('-', $permissionString);
 
             if (count($permissionArray) > 0) {
                 if (count($permissionArray) == 1) {
-                    $name = ucfirst($permissionArray[0]);
+                    $name = ucwords($permissionArray[0]);
                     // Check if permission exists
                     $exist = Permission::where('name', $name)->first();
                     if (empty($exist)) {
@@ -572,7 +996,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     $secondLast = $permissionArray[count($permissionArray) - 2];
 
                     if (in_array($last, $abilities)) {
-                        $last = ucfirst($last);
+                        $last = ucwords($last);
                         // Check if module exists
                         $module = Module::where('name', $secondLast)->first();
                         if (empty($module)) {
@@ -595,7 +1019,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                             ]);
                         }
                     } else {
-                        $last = ucfirst($last);
+                        $last = ucwords($last);
                         // Check if sub-module exists
                         $module = Module::where('name', $last)->first();
                         if (empty($module)) {
@@ -627,21 +1051,16 @@ class GenericRoleAndPermissionSeeder extends Seeder
         function iteratePermissions($permissions, $prefix = '')
         {
             foreach ($permissions as $key => $value) {
-                // Check if the value is an array
                 if (is_array($value)) {
-                    // If the key is numeric, skip prefixing (for sequential arrays)
                     if (is_int($key)) {
                         $permissionString = $prefix . '-' . $value;
                         insertPermission($permissionString);
                     } else {
-                        // Print the current path for associative arrays
                         $permissionString = $prefix ? $prefix . '-' . $key : $key;
                         insertPermission($permissionString);
-                        // Recurse into the array
                         iteratePermissions($value, $permissionString);
                     }
                 } else {
-                    // Print non-array values directly
                     $permissionString = $prefix . '-' . $value;
                     insertPermission($permissionString);
                 }
@@ -650,4 +1069,5 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
         iteratePermissions($permission_arrays);
     }
+
 }

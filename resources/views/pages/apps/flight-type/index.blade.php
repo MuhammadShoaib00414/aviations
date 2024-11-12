@@ -16,11 +16,13 @@
         </div>
     </div>
 
-    <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addFlightType" >
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>Add Flight Type
-        </button>
-    </div>
+    @can('Flight Type Create')
+        <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addFlightType" >
+                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>Add Flight Type
+            </button>
+        </div>
+    @endcan
 
     <div class="row mt-2">
         <div class="col searchCol">
@@ -97,8 +99,11 @@
             <thead class="text-center">
                 <tr>
                     <th  class="px-1 align-middle w-1">Id</th>
-                    <th  class="px-5 align-middle">Name</th>
                     <th  class="px-5 align-middle">Code</th>
+                    <th  class="px-5 align-middle">Name</th>
+                    <th  class="px-5 align-middle">Description</th>
+                    <th  class="px-5 align-middle">Application</th>
+                    <th  class="px-5 align-middle">Content</th>
                     <th  class="px-5 align-middle" nowrap="nowrap">Action</th>
                 </tr>
             </thead>
@@ -124,16 +129,33 @@
                     <div class="modal-body">
                         <div class="row">
                             <div class="col-sm-12 d-flex mt-0">
+                                <label class="w-175px" for="code">Code</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="code" name="code">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="name">Name</label>
                                 <div class="input-group">
                                     <input type="text" class="rounded input" name="name" id="name">
                                 </div>
                             </div>
-
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px" for="code">Code</label>
+                                <label class="w-175px" for="description">Description</label>
                                 <div class="input-group">
-                                    <input type="text" class="rounded input" id="code" name="code">
+                                    <input type="text" class="rounded input" id="description" name="description">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px" for="application">Application</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="application" name="application">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px" for="content">Content</label>
+                                <div class="input-group">
+                                    <input type="text" class="rounded input" id="content" name="content">
                                 </div>
                             </div>
 
@@ -207,11 +229,23 @@
                         class: 'fw-bold w-12'
                     },
                     {
+                        "data": "code",
+                        "class": "text-nowrap text-start"
+                    },
+                    {
                         "data": "name",
                         "class": "text-nowrap text-start"
                     },
                     {
-                        "data": "code",
+                        "data": "description",
+                        "class": "text-nowrap text-start"
+                    },
+                    {
+                        "data": "application",
+                        "class": "text-nowrap text-start"
+                    },
+                    {
+                        "data": "content",
                         "class": "text-nowrap text-start"
                     },
                     {

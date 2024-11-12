@@ -1,6 +1,6 @@
 <x-default-layout>
     @section('title')
-        Master Aircraft Type
+    Master Aircraft Type
     @endsection
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -11,26 +11,28 @@
         </div>
     </div>
     <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
+        @can('Master Aircraft Type')
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addMasterAircraftType">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add Master Aircraft Type
         </button>
+        @endCan
     </div>
 
     <div class="row mt-2">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i  >
+                <i>
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                     class="input rounded py-2 w-250px ps-4" placeholder="Search Master Aircraft Type">
+                    class="input rounded py-2 w-250px ps-4" placeholder="Search Master Aircraft Type">
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -116,8 +118,8 @@
     </div>
 
     <!-- Add Modal Begin-->
-    <div class="modal fade" id="addMasterAircraftTypeModal" tabindex="-1" role="dialog"
-        aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal fade" id="addMasterAircraftTypeModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -197,7 +199,8 @@
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
 
-                        <button id="actionBtn" onclick="Aircrafttype_save()" class="submitButton submitButton-green w-100"></button>
+                        <button id="actionBtn" onclick="Aircrafttype_save()"
+                            class="submitButton submitButton-green w-100"></button>
                     </div>
                 </div>
             </div>
@@ -207,7 +210,7 @@
 
     @push('scripts')
         <script>
-            $(document).ready(function() {
+            $(document).ready(function () {
                 var ATtable = $('#masterAircraftTypeTable').DataTable({
                     "processing": true,
                     "serverSide": true,
@@ -218,7 +221,8 @@
                     fixedColumns: {
                         leftColumns: 2,
                     },
-                    "columns": [{
+                    "columns": [
+                        {
                             "data": "id"
                         },
                         {
@@ -236,25 +240,32 @@
                             "class": "text-nowrap text-center",
                             "orderable": false,
                             "searchable": false,
-                            "render": function(data, type, row) {
+                            "render": function (data, type, row) {
+                                var buttons = '';
                                 var editBtnId = 'editBtn_' + row.id;
                                 var deleteBtnId = 'deleteBtn_' + row.id;
-                                return '<button id="' + editBtnId +
-                                    '" class="editBtn rounded-start" onclick="editMasterAircraftType(' +
-                                    row.id + ')">Edit</button>' +
-                                    '<button id="' + deleteBtnId +
-                                    '" class="deleteBtn rounded-end" data-id="' + row.id +
-                                    '">Delete</button>';
-                            }
 
+                                // Check permissions for edit
+                                if (row.can_edit) {
+                                    buttons += '<button id="' + editBtnId + '" class="editBtn rounded-start" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>';
+                                }
+
+                                // Check permissions for delete
+                                if (row.can_delete) {
+                                    buttons += '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end" data-id="' + row.id + '">Delete</button>';
+                                }
+
+                                return buttons;
+                            }
                         }
                     ]
                 });
-                $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
+
+                $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
                     var searchText = $(this).val();
                     ATtable.search(searchText).draw();
                 });
-                $('#masterAircraftTypeTable').on('click', '[id^="deleteBtn_"]', function() {
+                $('#masterAircraftTypeTable').on('click', '[id^="deleteBtn_"]', function () {
                     if (confirm('Are you sure you want to delete this Aircraft Type?')) {
                         var id = $(this).data('id');
                         $.ajax({
@@ -266,20 +277,20 @@
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
-                            success: function(response) {
+                            success: function (response) {
                                 // Operatortables.ajax.reload();
-                                setTimeout(function() {
+                                setTimeout(function () {
                                     location.reload();
                                 }, 1000);
                             },
-                            error: function(xhr, status, error) {
+                            error: function (xhr, status, error) {
                                 console.error('Error deleting aircraft Type:', error);
                                 toastr.error("Failed to delete aircraft Type.");
                             }
                         });
                     }
                 });
-                $(document).on('click', '#addMasterAircraftType', function(e) {
+                $(document).on('click', '#addMasterAircraftType', function (e) {
                     $(this).find('input').val('');
                     $('#editAircraftTypeId').val('');
                     $("#modalLable").text("Add Master Aircraft Type");
@@ -292,7 +303,7 @@
                 $.ajax({
                     url: '/master-aircraft-type/edit/' + id,
                     type: 'GET',
-                    success: function(response) {
+                    success: function (response) {
                         $('#editAircraftTypeId').val(response.id);
                         $('#nameInput').val(response.name);
                         $('#iataInput').val(response.iata);
@@ -311,7 +322,7 @@
                         $('#addMasterAircraftTypeModal').modal('show');
 
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         console.error('Error fetching aircraft type:', error);
                     }
                 });
@@ -356,12 +367,12 @@
                     },
                     data: JSON.stringify(payload),
                     contentType: 'application/json',
-                    success: function(response) {
-                        setTimeout(function() {
+                    success: function (response) {
+                        setTimeout(function () {
                             location.reload();
                         }, 1000);
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         console.error('Error' + (id ? 'update' : 'save') + 'aircraft Type:', error);
                         toastr.error('Failed to ' + (id ? 'update' : 'save') + ' aircraft type');
                     }

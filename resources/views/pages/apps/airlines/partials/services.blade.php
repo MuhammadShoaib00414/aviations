@@ -1,4 +1,5 @@
 <div class="add-search row align-items-center mt-md-1">
+    @can('Services Create')
     <div class="add-button px-1 col-11 ms-2 col-lg-2 text-center text-md-start">
         <a href="{{route('admin.services.create')}}">
             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" >
@@ -7,9 +8,11 @@
             </button>
         </a>
     </div>
+    @endCan
 
 </div>
 <ul class="nav nav-tabs nav-line-tabs" id="myTab" role="tablist">
+    @can('Services List View')
     <li class="nav-item-inner" role="presentation">
         <a role="tab" aria-selected="true" ref="#tablists" data-bs-toggle="tab"
             class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center active"
@@ -17,6 +20,8 @@
             <span class="underline"></span>
         </a>
     </li>
+    @endCan
+    @can('Services Log View')
     <li class="nav-item-inner ms-3" role="presentation">
         <a role="tab" aria-selected="false" href="#tablog" data-bs-toggle="tab" id="airline_info"
             class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
@@ -24,6 +29,7 @@
             <span class="underline"></span>
         </a>
     </li>
+    @endCan
 </ul>
 <div class="row mt-2">
     <div class="col searchCol">
@@ -37,6 +43,7 @@
     </div>
     <div class="col-sm-5 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
+            @can('Services Export')
             <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-up fs-2">
@@ -45,6 +52,7 @@
                 </i>
                 Export
             </button>
+            @endCan
             <div id="kt_datatable_export_menu"
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                 data-kt-menu="true">

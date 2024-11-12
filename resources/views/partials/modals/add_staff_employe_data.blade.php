@@ -45,7 +45,7 @@
                 <div class="col-sm-12 col-12 d-flex">
                     <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center w-100">{{ $flight->abbr }}-{{ $total_staff_reqs }}</div>
                 </div>
-                <div class="col-sm-12 ">
+                <div class="col-sm-12 ps-5">
                 @foreach ($rosterServiceEmps as $rosterServiceEmp)
                 <span class="fs-8">{{ $rosterServiceEmp->get_employee->first_name }} {{ $rosterServiceEmp->get_employee->last_name }}</span>
                 <br>

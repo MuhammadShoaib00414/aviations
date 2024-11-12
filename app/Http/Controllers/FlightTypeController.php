@@ -19,20 +19,34 @@ class FlightTypeController extends Controller
         try {
             if ($request->ajax()) {
                 $data = Flighttype::all();
-                
+
                 return DataTables::of($data)
                     // ->addColumn('sel', function ($row) {
                     //     return '<input type="checkbox" class="select-fn-checkbox" value="' . $row->id . '">';
                     // })
-                   
-                    
+
+
+//                    ->addColumn('actions', function ($row) {
+//                        return '<td>
+//                            <div class="btn-group btn-group-sx" role="group" tyle="padding: 0px;">
+//                            <button type="button" class="editBtn editFlightType rounded-start" data-id="'.$row->id.'" style="width: 148%;">Edit</button>
+//                            <button type="button" class="deleteBtn deleteFlightType rounded-end" data-id="'.$row->id.'">Delete</button>
+//                        </div>
+//                        </td>';
+//                    })
+
                     ->addColumn('actions', function ($row) {
-                        return '<td>
-                            <div class="btn-group btn-group-sx" role="group" tyle="padding: 0px;">
-                            <button type="button" class="editBtn editFlightType rounded-start" data-id="'.$row->id.'" style="width: 148%;">Edit</button>
-                            <button type="button" class="deleteBtn deleteFlightType rounded-end" data-id="'.$row->id.'">Delete</button>
-                        </div>
-                        </td>';
+                        $actions = '<div class="btn-group btn-group-sm" role="group">';
+                        if (auth()->user()->can('Flight Type Edit')) {
+                            $actions .= '<button type="button" class="editBtn editFlightType rounded-start" data-id="' . $row->id . '" style="width: 148%;">Edit</button>';
+                        }
+                        if (auth()->user()->can('Flight Type Delete')) {
+                            $actions .= '<button type="button" class="deleteBtn deleteFlightType rounded-end" data-id="' . $row->id . '">Delete</button>';
+                        }
+
+                        $actions .= '</div>';
+
+                         return  $actions;
                     })
                     ->addIndexColumn()
                     ->rawColumns(['actions'])
@@ -64,10 +78,13 @@ class FlightTypeController extends Controller
             $flight_type = Flighttype::create([
                 'name'  =>  $request->name,
                 'code'  =>  $request->code??null,
+                'description'  =>  $request->description??null,
+                'application'  =>  $request->application??null,
+                'content'  =>  $request->content??null,
             ]);
             if (!empty($flight_type)) {
                 $reply  =   1;
-                $msg    =   "Flight type added successfully"; 
+                $msg    =   "Flight type added successfully";
             } else {
                 $msg    =   "Flight type not creat.";
             }
@@ -112,9 +129,12 @@ class FlightTypeController extends Controller
             $flight_type = Flighttype::where('id',$request->id)->update([
                 'name'  =>  $request->name,
                 'code'  =>  $request->code??null,
+                'description'  =>  $request->description??null,
+                'application'  =>  $request->application??null,
+                'content'  =>  $request->content??null,
             ]);
             $reply  =   1;
-            $msg    =   "Flight type update successfully"; 
+            $msg    =   "Flight type update successfully";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -148,7 +168,7 @@ class FlightTypeController extends Controller
         try {
             Flighttype::where('id',$request->id)->delete();
             $reply  =   1;
-            $msg    =   "Flight type delete successfully"; 
+            $msg    =   "Flight type delete successfully";
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');

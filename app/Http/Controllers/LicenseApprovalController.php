@@ -259,9 +259,8 @@ class LicenseApprovalController extends Controller
 
     public function airlineLicenseIndex(Request $request, $id)
     {
+        
         $mode = $request->mode;
-
-
         if ($request->ajax()) {
             $data = Sla::where('airline_id', $id)->with('services')->get()->unique('service_id');
 
@@ -290,13 +289,25 @@ class LicenseApprovalController extends Controller
                 ->addColumn('action', function ($row) use ($mode) {
                     $editBtnId = 'editBtn_' . $row->id;
                     $deleteBtnId = 'deleteBtn_' . $row->id;
-
                     if ($mode === 'edit') {
-                        return '<button id="' . $editBtnId . '" class="px-2 py-1 rounded-start editLicenseBtn editBtn" ' .
-                            'data-id="' . $row->services?->id . '" data-service-id="' . $row->services?->id. '">Edit/Attach Licenses</button>' .
-                            '<button id="' . $deleteBtnId . '" class="px-2 py-1 rounded-end deleteBtn deleteLicenseBtn" ' .
-                            'data-id="' . $row->services?->id . '">Detach All Licenses</button>';
+                        $editButton = '';
+                        $deleteButton = '';
+                    
+                        // Check if the user has permission to edit
+                        if (auth()->user()->can('Airline Detail Licence Approval Edit')) {
+                            $editButton = '<button id="' . $editBtnId . '" class="px-2 py-1 rounded-start editLicenseBtn editBtn" ' .
+                           'data-id="' . $row->services?->id . '" data-service-id="' . $row->services?->id. '">Edit/Attach Licenses</button>';
+                        }
+                    
+                        // Check if the user has permission to delete
+                        if (auth()->user()->can('Airline Detail Licence Approval Delete')) {
+                            $deleteButton = '<button id="' . $deleteBtnId . '" class="px-2 py-1 rounded-end deleteBtn deleteLicenseBtn" ' .
+                                'data-id="' . $row->services?->id . '">Detach All Licenses</button>';
+                        }
+                    
+                        return $editButton . $deleteButton;
                     }
+                    
                 })
                 ->rawColumns(['action'])
 

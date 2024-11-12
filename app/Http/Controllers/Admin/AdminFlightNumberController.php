@@ -5,6 +5,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Admin\FlightNumber;
 use App\Models\Admin\Flighttype;
 use Illuminate\Http\Request;
+use Spatie\Permission\Models\Role;
 use Yajra\DataTables\Facades\DataTables;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
@@ -17,6 +18,9 @@ class AdminFlightNumberController extends Controller
 
     public function index(Request $request)
     {
+        $role = Role::findByName('Super Admin');
+        $permissions = $role->permissions;
+
         try {
             if ($request->ajax()) {
                 $data = FlightNumber::with('airline','departureAirport','arrivalAirport','flightType')
@@ -57,13 +61,27 @@ class AdminFlightNumberController extends Controller
                         }
                         return  $departure_airport;
                     })
+//                    ->addColumn('actions', function ($row) {
+//                        return '<td>
+//                            <div class="btn-group btn-group-sx" style="padding: 0px;">
+//                            <button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber rounded-start" data-id="'.$row->id.'">Edit</button>
+//                            <button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber rounded-end" data-id="'.$row->id.'">Delete</button>
+//                        </div>
+//                        </td>';
+//                    })
                     ->addColumn('actions', function ($row) {
-                        return '<td>
-                            <div class="btn-group btn-group-sx" style="padding: 0px;">
-                            <button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber rounded-start" data-id="'.$row->id.'">Edit</button>
-                            <button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber rounded-end" data-id="'.$row->id.'">Delete</button>
-                        </div>
-                        </td>';
+                        $actions = '<div class="btn-group btn-group-sx" style="padding: 0px;">';
+
+                        if (auth()->user()->can('Flight Numbers Edit')) {
+                            $actions .= '<button type="button" id="editBtn_' . $row->id . '" class="editBtn editFlightNumber rounded-start" data-id="' . $row->id . '">Edit</button>';
+                        }
+
+                        if (auth()->user()->can('Flight Numbers Delete')) {
+                            $actions .= '<button type="button" id="deleteBtn_' . $row->id . '" class="deleteBtn deleteFlightNumber rounded-end" data-id="' . $row->id . '">Delete</button>';
+                        }
+                        $actions .= '</div>';
+
+                        return  $actions;
                     })
                     ->addIndexColumn()
                     ->rawColumns(['sel','airline_name','flight_info','flight_type','departure_airport','arrival_airport', 'actions'])

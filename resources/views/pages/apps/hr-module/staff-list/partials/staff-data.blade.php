@@ -135,20 +135,21 @@
                 {{-- <td>
                     {{$employee->unpaid_leave ?? 0}}
                 </td> --}}
-                @if (Gate::check('Edit Employee') || Gate::check('Delete Employee'))
+              
                     <td class="Action">
 
                         @if ($employee->user?->is_active == 1 && $employee->user?->is_disable == 1)
                             <span>
                                     <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                        @can('Edit Employee')
+                                      
                                             <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
                                                class="editBtn text-white rounded px-2 py-0pu"
                                                data-bs-original-title="{{ __('Edit') }}">Edit
                                             </a>
-                                        @endcan
+                                            @can('Staff List Edit')
+                                            @endcan
 
-                                        @can('Delete Employee')
+                                        @can('Staff List Delete')
                                             <div>
                                                 {!! Form::open([
                                                     'method' => 'DELETE',
@@ -170,7 +171,7 @@
                         @endif
 
                     </td>
-                @endif
+               
             </tr>
         @endforeach
         </tbody>

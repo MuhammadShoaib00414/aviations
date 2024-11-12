@@ -10,6 +10,8 @@ use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
+use Maatwebsite\Excel\Facades\Excel;
+use PhpOffice\PhpSpreadsheet\IOFactory;
 
 class DelayCodeController extends Controller
 {
@@ -255,4 +257,66 @@ class DelayCodeController extends Controller
 
          return response()->json(['message' => 'Notification group successfully updated']);
     }
+
+    // Import Delay Code from Excel
+
+
+
+    public function uploadDelayCodes(Request $request)
+    {
+
+        // Validate if a file is uploaded
+        $file = $request->file('file');
+        if (!$file) {
+            return response()->json(['error' => 'No file uploaded'], 400);
+        }
+
+            $spreadsheet = IOFactory::load($file->getPathname());
+            $sheetData = $spreadsheet->getActiveSheet()->toArray(null, true, true, true);
+
+            $delayCodes = [];
+            foreach ($sheetData as $key => $row) {
+                if ($key == 1) {
+                    continue;  // Skip the header row
+                }
+
+                // Airline
+                $airline = Airline::where('iata', $row['A'])->first();
+                $airline_id = $airline ? $airline->id : null;
+
+                // Group
+                $group = DelayCodeGroup::where('group_name', $row['D'])->first();
+                $group_id = $group ? $group->id : null;
+
+                 DelayCode::create([
+                    'delay_code_group_id' => $group_id,
+                    'airline' => $airline_id,
+                    'numeric_code' => $row['B'],
+                    'alpha_code' => $row['C'],
+                    'description' => $row['E'],
+                    'explanation' => $row['F'],
+                    'group_local' => $row['G'],
+                    'description_local' => $row['H'],
+                    'explanation_local' => $row['I'],
+                ]);
+
+
+                $delayCodes[] = [
+                    'airline' => $row['A'] ?? '',
+                    'numeric_alpha' => $row['B'] ?? '',
+                    'alpha' => $row['C'] ?? '',
+                    'group' => $row['D'] ?? '',
+                    'description' => $row['E'] ?? '',
+                    'explanation' => $row['F'] ?? '',
+                    'group_local' => $row['G'] ?? '',
+                    'description_local' => $row['H'] ?? '',
+                    'explanation_local' => $row['I'] ?? ''
+                ];
+            }
+
+            return response()->json(['data' => $delayCodes]);
+
+
+    }
+
 }
