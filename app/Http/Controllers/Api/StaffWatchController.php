@@ -487,7 +487,7 @@ class StaffWatchController extends Controller
                         ->where('flights.flight_datetime', '<=', $endDate)
                         ->where('flights.arrival_airport_id', $airport_id)
                         ->where('airline_sla_services.arr_staff_req', '>', 0);
-        $flights = $firstQuery->unionAll($secondQuery)->orderBy('flight_info')->groupBy('flight_info', 'flight_id')->get();
+        $flights = $firstQuery->unionAll($secondQuery)->orderBy('flight_info')->groupBy('flight_id')->get();
 
         $date         = Carbon::parse($date)->format('Y-m-d');
         $roster = Roster::where('rosters.airport_id', $airport_id)

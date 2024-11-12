@@ -29,7 +29,7 @@
             <option value="" selected disabled>Select Flight</option>
 
             @foreach ($flights as $flight)
-                <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }} {{ $flight->itinerary??'' }} </option>
+                <option value="{{ $flight->flight_id }}">{{ $flight->flight_info??'' }} {{ $flight->itinerary??'' }} </option>
             @endforeach
         </select>
         <div class="row flightData w-100" style="margin-left: 0.10rem">
