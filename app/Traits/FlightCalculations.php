@@ -6,7 +6,7 @@ use Illuminate\Support\Carbon;
 
 trait FlightCalculations
 {
-    protected function calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service)
+    protected function calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service, $turnaround_service=0)
     {
         $time=null;
         if ($departure_service == 1) {
