@@ -92,6 +92,11 @@ class RosterController extends Controller
 
     public function index(Request $request)
     {
+        
+        if (!\Auth::user()->can('Staff Roster')) {
+            return redirect()->back()->with('error', __('Permission denied.'));
+        }
+
         $conditions = Condition::all();
         $employees = Employee::with(['user.airport'])->get();
 

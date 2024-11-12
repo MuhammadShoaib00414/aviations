@@ -169,12 +169,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::resource('/hr/staff', StaffController::class);
 
         Route::group(['middleware' => 'auth'], function () {
-            Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff View');
-            Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Staff Create');
-            Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store')->middleware('can:Staff Create');
-            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit')->middleware('can:Staff Edit');
-            Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff Edit');
-            Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff Delete');
+            Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff List');
+            Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Staff List Create');
+            Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store')->middleware('can:Staff List Create');
+            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit')->middleware('can:Staff List Edit');
+            Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List Edit');
+            Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List Delete');
         });
     
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -276,7 +276,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('leave/jsoncount', [LeaveController::class, 'jsoncount'])->name('leave.jsoncount');
         Route::resource('/hr/leave-management', LeaveController::class);
 
-        Route::get('/hr/leave-management-request', [LeaveController::class, 'showLeaveRequest']);
+        Route::get('/hr/leave-management-request', [LeaveController::class, 'showLeaveRequest'])->middleware('can:Leave Requests');
 
         // Staff Report Module
         Route::get('/staff-reports', [StaffReportController::class, 'index'])->name('staff-reports');
@@ -329,7 +329,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // staff turnover
         // Route::view('/Staff-Turnover', 'pages.apps.hr-module.staff-turnover.index');
-        Route::get('/Staff-Turnover', [StaffReportController::class, 'staff_turnover_index'])->name('staff_turnover_index');
+        Route::get('/Staff-Turnover', [StaffReportController::class, 'staff_turnover_index'])->name('staff_turnover_index')->middleware('can:Staff Turnover');
 
         // web.php
         Route::delete('/hr/leave-management/destroy/{id}', [LeaveController::class, 'destroy'])->name('leave.destroy');
