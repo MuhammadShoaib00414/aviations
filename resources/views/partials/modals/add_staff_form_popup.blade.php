@@ -1,14 +1,15 @@
 <div class="tab-pane text-center">
     <div class="d-flex justify-content-between">
-        <label class="px-1"><b>{{ $flights[0]->flight_info }}</b></label>
-        <label class="px-1"><b>FRA-LHR</b></label>
-        @if($flights[0]->arr_staff_req??0 > 0)
-            <label class="px-1" >STA:<b>{{dateTimeFormate($flights[0]->sta,'H:i')}}</b></label>
-        @else
+        <label class="px-1"><b>{{ $flights[0]->flight_info }} {{ $flights[0]->itinerary??'' }}</b></label>
+        @if($flights[0]->departure_service==1)
             <label class="px-1" >STD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
+            <label class="px-1" >ETD:<b>{{dateTimeFormate($flights[0]->etd,'H:i')}}</b></label>
+            <label class="px-1" >ATD:<b>{{dateTimeFormate($flights[0]->atd,'H:i')}}</b></label>
+        @elseif($flights[0]->arrival_service==1)
+            <label class="px-1" >STA:<b>{{dateTimeFormate($flights[0]->sta,'H:i')}}</b></label>
+            <label class="px-1" >ETA:<b>{{dateTimeFormate($flights[0]->eta,'H:i')}}</b></label>
+            <label class="px-1" >ATA:<b>{{dateTimeFormate($flights[0]->ata,'H:i')}}</b></label>
         @endif
-        <label class="px-1" >ETA:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
-        <label class="px-1" >ETD:<b>{{dateTimeFormate($flights[0]->std,'H:i')}}</b></label>
         <label class="px-1">Airport:<b>{{ $airport_name }}</b></label>
     </div>
     <hr>
@@ -47,7 +48,7 @@
                                     return !in_array($employee->id, $excludedEmployeeIds);
                                 });
                             ?>
-                            <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
+                            <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-calc_time="{{ timeDiff($times['startTime'],$times['endTime']) }}" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
                                 @foreach ($filteredEmployees as $employee)
                                     <option value="{{ $employee->id }}" >{{ $employee->first_name }} {{ $employee->last_name }}</option>
                                 @endforeach
@@ -68,7 +69,14 @@
 
         <hr>
         @php($rosterServices=getRosterServices($roster->id??0,$flight_id))
+        @php($serviceCount = [])
         @foreach ($rosterServices as $rosterService)
+            <?php
+            $serviceKey = $rosterService->service->sla_service->abbr . '-' . $rosterService->service->service_id . '-' . $flights[0]->departure_service . '-' . $flights[0]->arrival_service;
+            $serviceCount[$serviceKey] = ($serviceCount[$serviceKey] ?? 0) + 1;
+            $isDuplicate = $serviceCount[$serviceKey] > 1;
+            $displayClass = $isDuplicate ? 'display-n' : '';
+            ?>
             <div class="row sla-info px-3 mt-1 dynamic-row">
                 <div class="col-sm-4 mt-2">
                     <div class="row mb-2">
@@ -80,7 +88,7 @@
                         <div class="col-10 p-0">
                             <div class="input-group align-items-style">
                                 <input type="hidden" name="employee_id[]" value="{{ $rosterService->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service->service_id }}">
-                                <label>{{ $rosterService->get_employee->name }}</label>&nbsp;
+                                <label>{{ $rosterService->get_employee->first_name }} {{ $rosterService->get_employee->last_name }}</label>&nbsp;
                                 <button class="rounded deleteBtn removeRow mb-1 mt-1 h-15 fs-9">X</button>
                             </div>
                         </div>
@@ -88,7 +96,7 @@
                 </div>
 
                 <div class="col-sm-4 mt-2">
-                    <div class="row mb-1 display-n">
+                    <div class="row mb-1 {{ $displayClass }}">
                         <div class="col-2 p-0">
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
@@ -144,12 +152,17 @@
                     </div>
                 </div>
                 <div class="col-sm-4 mt-2">
-                    <div class="row mb-1 justify-content-end display-n">
+                    <div class="row mb-1 justify-content-end {{ $displayClass }}">
                         <div class="col-2 p-0">
                             <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                         </div>
-                        <div class="col-9 p-0">
-                            <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ dateTimeFormate($rosterService->sla_time_out) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                        <div class="col-9 p-0  d-flex">
+                            <div class="no-padding" style="width: 100%">
+                                <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="{{ dateTimeFormate($rosterService->sla_time_out) }}" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                            </div>
+                            <a class="pt-1 greenBtn h-25px w-60px rounded-end" style="align-content: center; font-size: 10px !important;">
+                                {{ timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out) }} 
+                            </a>
                         </div>
                     </div>
                     <div class="row my-2 justify-content-end">
@@ -249,7 +262,7 @@
             function processDropdowns() {
                 // Clear the container where rows will be appended
                 $('#addNewService').empty();
-
+                 let uniqueServices = {};
                 // Iterate over each dropdown with class .add_employee_id
                 $('.add_employee_id').each(function() {
                     var $dropdown = $(this);
@@ -259,14 +272,18 @@
                     var arrival_service = $dropdown.data('arrival_service');
                     var start_time = $dropdown.data('start_time');
                     var end_time = $dropdown.data('end_time');
+                    var calc_time = $dropdown.data('calc_time');
 
-                    // Get the selected options for this dropdown
                     var selectedOptions = $dropdown.find("option:selected");
 
-                    // Loop through each selected option and append rows accordingly
                     selectedOptions.each(function() {
                         var employee_id = $(this).val();
                         var employee_name = $(this).text();
+
+                        let serviceKey = `${abbr}-${service_id}-${departure_service}-${arrival_service}`;
+
+                        uniqueServices[serviceKey] = (uniqueServices[serviceKey] || 0) + 1;
+                        let displayClass = uniqueServices[serviceKey] > 1 ? "display-n" : "";
 
                         let newRow = `<div class="row sla-info px-3 mt-1">
                                 <div class="col-sm-4 mt-2">
@@ -285,7 +302,7 @@
                                     </div>
                                 </div>
                             <div class="col-sm-4 mt-2">
-                                <div class="row mb-1 display-n">
+                                <div class="row mb-1 ${displayClass}">
                                     <div class="col-2 p-0">
                                         <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                                     </div>
@@ -341,12 +358,17 @@
                                 </div>
                             </div>
                             <div class="col-sm-4 mt-2">
-                                <div class="row mb-1 justify-content-end display-n">
+                                <div class="row mb-1 justify-content-end ${displayClass}">
                                     <div class="col-2 p-0">
                                         <span class="label label-warning-slaStaff default-label-staff">SLA</span>
                                     </div>
-                                    <div class="col-9 p-0">
-                                        <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="`+end_time+`" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                                    <div class="col-9 p-0  d-flex">
+                                        <div class="no-padding" style="width: 100%">
+                                            <input type="text" id="release_time_sla" readonly disabled name="release_time_sla[]" value="`+end_time+`" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 "/>
+                                        </div>
+                                        <a class="pt-1 greenBtn h-25px w-60px rounded-end" style="align-content: center; font-size: 10px !important;">
+                                           `+calc_time+`
+                                        </a>
                                     </div>
                                 </div>
                                 <div class="row my-2 justify-content-end">

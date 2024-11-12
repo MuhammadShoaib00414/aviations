@@ -272,6 +272,23 @@
                                 }
                             });
                         }
+                    }
+                },
+                items: {
+                    "new": {name: "Assign Staff", icon: "add"}
+                }
+            });
+
+            $('.context-menu-one').on('click', function(e){
+                console.log('clicked', this);
+            })
+            $.contextMenu({
+                selector: '.context-menu-two',
+                callback: function(key, opt, e) {
+                    if(key === "new"){
+                        let idString = $(this).attr('id');  // Get the id of the clicked element
+                        let parts = idString.split('-');
+                        let prefix = parts[0];
                         if(prefix=='employee'){
                             $('#loader').show()
                             let name          = $(this).attr('data-name');
@@ -318,11 +335,111 @@
                     }
                 },
                 items: {
-                    "new": {name: "Assign/edit Staff", icon: "add"}
+                    "new": {name: "Assign flight", icon: "add"}
                 }
             });
 
-            $('.context-menu-one').on('click', function(e){
+            $('.context-menu-two').on('click', function(e){
+                console.log('clicked', this);
+            })
+
+            $.contextMenu({
+                selector: '.context-menu-three',
+                callback: function(key, opt, e) {
+                    if(key === "new"){
+                        let idString = $(this).attr('id');  // Get the id of the clicked element
+                        let parts = idString.split('-');
+                        let prefix = parts[0];
+                        if(prefix=='employee'){
+                            $('#loader').show()
+                            let name          = $(this).attr('data-name');
+                            let date          = $('.dateFilter').val()
+                            let airport_id    = $('#airport').find(":selected").val()
+                            let airport_name  = $('#airport').find(":selected").text();
+                            let employee_name = name;
+                            let employee_id   = parts[1];
+                            $.ajax({
+                                url: "{{url('api/staff-watch/add-new-employe-form-popup')}}",
+                                method: 'GET',
+                                data: {
+                                    'employee_id'    : employee_id,
+                                    'employee_name'  : employee_name,
+                                    'date'           : date,
+                                    'airport_id'     : airport_id,
+                                    'airport_name'   : airport_name
+                                },
+                                success: function(data) {
+                                    $('#loader').hide();
+                                    $("#addNewStaffFormBody").html(data);
+                                    $("#addNewStaffModalMain").modal('show');
+                                    $('select[data-control="select2"]').each(function() {
+                                        $(this).select2({
+                                            dropdownParent: $('.addNewStaffModalMain'),
+                                            closeOnSelect: $(this).data('close-on-select') === true,
+                                            placeholder: $(this).data('placeholder'),
+                                            allowClear: $(this).data('allow-clear') === true
+                                        });
+                                    });
+                                    $('.dmyDatepicker').datetimepicker({
+                                        format:'d-M-Y',
+                                        timepicker:false
+                                    });
+                                    initDateTimePicker();
+                                },
+                                error: function(xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
+                    }
+                    if(key === "remove"){
+                        $(this).attr('id');
+                        var id = $(this).data('roster_service_client_id');
+                        $('#loader').show()
+                        $.ajax({
+                            url: '{{ route('admin.removeEmployeeService') }}',
+                            type: 'POST',
+                            data: {
+                                _token : '{{ csrf_token() }}',
+                                id     : id
+                            },
+                            success: function (response) {
+                                $('#loader').hide();
+                                var inputDate = $(".dateFilter").val();
+                                var airlines    = jQuery('#airline').val();
+                                var airport     = jQuery('#airport').val();
+                                customMethod(inputDate, airlines, airport);
+                                toastr.success("Success", "Employee removed from service successfully.", 'Success');
+                            },
+                            error: function (xhr) {
+                                $('#loader').hide();
+                                // Handle error
+                                if (xhr.status === 422) {
+                                    let errors = JSON.parse(xhr.responseText).errors;
+                                    let errorMessage = '';
+                                    for (let key in errors) {
+                                        errorMessage += errors[key].join('<br>');
+                                    }
+                                    $('#reportResult').html('<div class="alert alert-danger">' +
+                                        errorMessage + '</div>');
+                                } else {
+                                    console.log(xhr.responseText);
+                                    alert('An error occurred. Please try again.');
+                                }
+                            }
+                        });
+                        $('#loader').hide();
+                    }
+                },
+                items: {
+                    "new": {name: "Edit SLA", icon: "add"},
+                    "remove": {name: "Remove SLA", icon: "delete"}
+                }
+            });
+
+            $('.context-menu-three').on('click', function(e){
                 console.log('clicked', this);
             })
         })
@@ -367,6 +484,14 @@
                     copyTime('release_time_pln', 'release_time_act', e.target);
                 }
             });
+        });
+
+        $(window).on('load', function () {
+            setTimeout(function () {
+            if(staff_timelineAirport){
+                $('#airport').val(staff_timelineAirport).trigger('change');
+            }
+            }, 2000);
         });
         </script>
     @endpush
