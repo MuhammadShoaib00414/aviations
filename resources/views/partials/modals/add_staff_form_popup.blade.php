@@ -41,7 +41,7 @@
                             $desplayEmployees='';
                             foreach ($rosterServiceEmps as $rosterServiceEmp){
                                 $excludedEmployeeIds[]=$rosterServiceEmp->employee_id;
-                               
+                                $desplayEmployees=$desplayEmployees.'<span class="fs-8">'.$rosterServiceEmp->get_employee->first_name??'' .' '.$rosterServiceEmp->get_employee->last_name??'' .'</span><br>';
                             }
                             $excludedEmployeeIds = array_unique($excludedEmployeeIds);
                                 $filteredEmployees = $employees->filter(function ($employee) use ($excludedEmployeeIds) {
@@ -88,7 +88,7 @@
                         <div class="col-10 p-0">
                             <div class="input-group align-items-style">
                                 <input type="hidden" name="employee_id[]" value="{{ $rosterService->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-turnaround_service="{{ $flights[0]->turnaround_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service->service_id }}">
-                                <label>{{ $rosterService->get_employee->first_name }} {{ $rosterService->get_employee->last_name }}</label>&nbsp;
+                                <label>{{ $rosterService->get_employee->first_name??'' }} {{ $rosterService->get_employee->last_name??'' }}</label>&nbsp;
                                 <button class="rounded deleteBtn removeRow mb-1 mt-1 h-15 fs-9">X</button>
                             </div>
                         </div>
