@@ -41,7 +41,7 @@
                             $desplayEmployees='';
                             foreach ($rosterServiceEmps as $rosterServiceEmp){
                                 $excludedEmployeeIds[]=$rosterServiceEmp->employee_id;
-                                $desplayEmployees=$desplayEmployees.'<span class="fs-8">'.$rosterServiceEmp->get_employee->first_name??'' .' '.$rosterServiceEmp->get_employee->last_name??'' .'</span><br>';
+                                $desplayEmployees=$desplayEmployees.'<span class="fs-8">'.$rosterServiceEmp->get_employee->first_name?? .' '.$rosterServiceEmp->get_employee->last_name?? .'</span><br>';
                             }
                             $excludedEmployeeIds = array_unique($excludedEmployeeIds);
                                 $filteredEmployees = $employees->filter(function ($employee) use ($excludedEmployeeIds) {
