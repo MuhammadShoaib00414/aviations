@@ -813,19 +813,22 @@ Route::get('/update-sequence/{date}', function ($date) {
 });
 
 Route::get('/get-flight-by-aircraft-reg', function () {
-    $h_airports = App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
-    $flight     =   App\Models\Admin\Flight::where('is_processed', 0)
-            ->whereNotNull('airline_id')
-            ->whereNotNull('departure_airport_id')
-            ->whereNotNull('arrival_airport_id')
-            ->whereDate('flight_datetime', Carbon::today())
-            ->where(function ($query) use ($h_airports) {
-                $query->whereIn('departure_airport_id', $h_airports)
-                      ->orWhereIn('arrival_airport_id', $h_airports);
-            })
-            ->orderBy('flight_datetime', 'ASC')
-            ->first();
+    //30467
+    $h_airports =   \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+    $flight = \App\Models\Admin\Flight::where('is_processed', 0)
+        ->select('id','flight_info','flight_datetime')
+        ->whereNotNull('airline_id')
+        ->whereNotNull('departure_airport_id')
+        ->whereNotNull('arrival_airport_id')
+        ->whereBetween('flight_datetime', [Carbon::tomorrow(), Carbon::now()->addDays(8)])
+        ->where(function ($query) use ($h_airports) {
+            $query->whereIn('departure_airport_id', $h_airports)
+                  ->orWhereIn('arrival_airport_id', $h_airports);
+        })
+        ->orderBy('flight_datetime', 'ASC')
+        ->first();
     if($flight && function_exists('getFlightDataByAircraftReg')) {
+        Log::info("Starting create flight using FlightDataByAircraftReg: ".$flight->id.' '.$flight->flight_info);
         getFlightDataByAircraftReg($flight->id);
     }
     return "Done";
@@ -1674,5 +1677,4 @@ Route::get('test', function () {
     $user = auth()->user();
     $hasPermission = $user->hasPermissionTo($module->name) || $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
                      dd($hasPermission);
-
 });

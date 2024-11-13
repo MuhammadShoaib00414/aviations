@@ -4323,7 +4323,6 @@ if (!function_exists('decimalToTime')) {
                             ->whereDate('flight_datetime', Carbon::parse($flight->flight_datetime)->format('Y-m-d'))
                             ->first();
                 if (empty($existFlight)) {
-                    // dd($existFlight);
                         $flight_info = str_replace(' ', '', $pairedFlight->flight_info);
                         $my_time            = Carbon::now('UTC');
                         $time               = $my_time->toDateTimeString();
@@ -5488,7 +5487,7 @@ if (!function_exists('decimalToTime')) {
                                 $history_data['old_std'] = $flight_q->std;
                             }
 
-                            if (!empty($abn) && ($flight_q->abn === "" || $flight_q->abn === null)) {
+                            if (!empty($abn) && $abn != "—" && ($flight_q->abn === "" || $flight_q->abn === null)) {
                                 $abn = $result['date']." ".$abn;
                                 $update_data['abn'] = $abn;
                                 $update_data['scheduled_departure_time'] = $abn;
@@ -5499,14 +5498,14 @@ if (!function_exists('decimalToTime')) {
                                 $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                             }
 
-                            if (!empty($sta)) {
+                            if (!empty($sta) && $sta != "—") {
                                 $update_data['sta'] = $result['date']." ".$sta;
 
                                 $history_data['sta'] = $result['date']." ".$sta;
                                 $history_data['old_sta'] = $flight_q->sta;
                             }
 
-                            if (!empty($tdn) && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
+                            if (!empty($tdn) && $tdn != "—" && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
                                 $tdn = $result['date']." ".$tdn;
                                 $update_data['tdn'] = $tdn;
                                 $update_data['scheduled_arrival_time'] = $tdn;
@@ -5788,14 +5787,14 @@ if (!function_exists('decimalToTime')) {
                                 $history_data['old_cancellation_reason'] = $flight_q->cancellation_reason;
                             }
 
-                            if (!empty($std)) {
+                            if (!empty($std) && $std != "—") {
                                 $update_data['std'] = $result['date']." ".$std;
 
                                 $history_data['std'] = $result['date']." ".$std;
                                 $history_data['old_std'] = $flight_q->std;
                             }
 
-                            if (!empty($abn) && ($flight_q->abn === "" || $flight_q->abn === null)) {
+                            if (!empty($abn) && $abn != "—" && ($flight_q->abn === "" || $flight_q->abn === null)) {
                                 $abn = $result['date']." ".$abn;
                                 $update_data['abn'] = $abn;
                                 $update_data['scheduled_departure_time'] = $abn;
@@ -5806,14 +5805,14 @@ if (!function_exists('decimalToTime')) {
                                 $history_data['old_scheduled_departure_time'] = $flight_q->scheduled_departure_time;
                             }
 
-                            if (!empty($sta)) {
+                            if (!empty($sta) && $sta != "—") {
                                 $update_data['sta'] = $result['date']." ".$sta;
 
                                 $history_data['sta'] = $result['date']." ".$sta;
                                 $history_data['old_sta'] = $flight_q->sta;
                             }
 
-                            if (!empty($tdn) && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
+                            if (!empty($tdn) && $tdn != "—" && ($flight_q->tdn === "" || $flight_q->tdn === null)) {
                                 $tdn = $result['date']." ".$tdn;
                                 $update_data['tdn'] = $tdn;
                                 $update_data['scheduled_arrival_time'] = $tdn;

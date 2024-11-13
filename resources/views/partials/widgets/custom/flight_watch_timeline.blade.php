@@ -375,8 +375,8 @@
                 }
                 var $option = $(
                     '<div class="airline-option">' +
-                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
                     '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
                     option.text.split('|')[2].trim() +
                     '</div>'
                 );
@@ -389,8 +389,8 @@
                 }
                 var $option = $(
                     '<div class="airport-option">' +
-                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span>' +
+                    '<span class="airport-option-iata">' + option.element.dataset.iata + '</span> | ' +
+                    '<span class="airport-option-icao">' + (option.element.dataset.icao || ' ') + '</span>' +
                     '</div>'
                 );
                 return $option;
@@ -419,13 +419,14 @@
             jQuery('#airline').on('change', function() {
                 var inputDate = $(".dateFilter").val();
                 var airlines = jQuery(this).val();
-                var airports = jQuery(this).val();
+                // var airports = jQuery(this).val();
+                var airports = $('#airport').val();
                 customMethod(inputDate, airlines, airports)
             });
 
             jQuery('#airport').on('change', function() {
                 var inputDate = $(".dateFilter").val();
-                var airlines = jQuery(this).val();
+                var airlines = $("#airline").val();
                 var airports = jQuery(this).val();
                 customMethod(inputDate, airlines, airports)
             });
@@ -633,7 +634,7 @@
             intervalId = setInterval(() => {
                 var selectedDate = $('.dateFilter').val();
                 customMethod(selectedDate);
-            }, 120000);  // 2 minutes interval
+            }, 20000);  // 2 minutes interval 120000
         }
 
         async function customMethod(date, airline = [], airport = []) {
@@ -650,6 +651,14 @@
             }else if(timeline_range === 16){
                 start_date = date + " 00:00:00";
                 end_date = date + " 15:59:59";
+            }
+
+            if($("#airline").val() != ""){
+                airline = $("#airline").val();
+            }
+
+            if($("#airport").val() != ""){
+                airport = $("#airport").val();
             }
 
             let formattedStartDate = formatDateString(start_date);
@@ -741,14 +750,15 @@
                 // if (start_visible_date.isAfter(todays_date, 'day') || end_visible_date.isBefore(todays_date, 'day')){
                 //     return;
                 // }
-
+                var airline = $("#airline").val()??"";
+                var airport = $("#airport").val()??"";
                 var requestData = {
                     type: "GET",
                     dataType: "JSON",
                     url: baseUrl + "/api/flight-watch/ajax-get-flights",
                     data: {
-                        // airport_id: airportIDs,
-                        // airline_id: airlineIDs,
+                        airline: airline,
+                        airport: airport,
                         start_date: start_visible_time,
                         end_date:   end_visible_time,
                     }

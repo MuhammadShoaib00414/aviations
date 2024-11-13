@@ -49,7 +49,7 @@
     .airline-option span, .airport-option span {display: inline-block;}
     .airline-option span.airline-option-iata {width: 20px;}
     .airline-option span.airline-option-icao {width: 27px;}
-    span.airport-option-icao {width: 35px;}
+    span.airport-option-iata {width: 26px;}
     /* Change styles of the select when an option is selected */
     #timeline_range {
        color:#1b5088
