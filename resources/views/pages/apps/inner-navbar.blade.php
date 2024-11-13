@@ -31,61 +31,71 @@
     </div>
 </div>
 <div class="navigation mt-1">
-    <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                href="{{ url('departments') }}">
-                Department
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
-            {{ request()->is('department-organisation') ? 'active' : '' }}"
-                href="{{ url('department-organisation') }}">
-                Organization
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
-            {{ request()->is('department-positions') ? 'active' : '' }}"
-                href="{{ url('department-positions') }}">
-                Positions
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
-            {{ request()->is('leave-hierarchy') ? 'active' : '' }}"
-                href="{{ url('leave-hierarchy') }}">
-                Leave Hierarchy
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
-            {{ request()->is('leave-type') ? 'active' : '' }}"
-                href="{{ url('leave-type') }}">
-                Leave Type
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
-             {{ request()->is('public-holiday') ? 'active' : '' }}"
-                href="{{ url('public-holiday') }}">
-                Public Holiday
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
-            {{ request()->is('Shifts') ? 'active' : '' }}"
-                href="{{ url('Shifts') }}">
-                Shifts
-            </a>
-        </li>
-        <li class="nav-item-inner px-0" role="presentation">
-            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
-            {{ request()->is('Device-registration') ? 'active' : '' }}"
-                href="{{ url('Device-registration') }}">
-                Device Registration
-            </a>
-        </li>
-    </ul>
+<ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+        @can('Department View')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
+                {{ Request::is('departments') ? 'active' : '' }}"
+                   href="{{ url('departments') }}">
+                    Department
+                </a>
+            </li>
+        @endcan
+        @can('Organization View')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                   href="{{ url('department-organisation') }}">
+                    Organization
+                </a>
+            </li>
+        @endcan
+        @can('Positions View')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                   href="{{ url('department-positions') }}">
+                    Positions
+                </a>
+            </li>
+        @endcan
+        @can('Leave Hierarchy View')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                   href="{{ url('leave-hierarchy') }}">
+                    Leave Hierarchy
+                </a>
+            </li>
+        @endcan
+        @can('Leave Type View')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                   href="{{ url('leave-type') }}">
+                    Leave Type
+                </a>
+            </li>
+        @endcan
+        @can('Departments Public Holiday View')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                   href="{{ url('public-holiday') }}">
+                    Public Holiday
+                </a>
+            </li>
+        @endcan
+        @can('Departments Shifts View')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                   href="{{ url('Shifts') }}">
+                    Shifts
+                </a>
+            </li>
+        @endcan
+            @can('Device Registration')
+            <li class="nav-item-inner px-0" role="presentation">
+                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                   href="{{ url('Device-registration') }}">
+                    Device Registration
+                </a>
+            </li>
+            @endcan
+        </ul>
 </div>
