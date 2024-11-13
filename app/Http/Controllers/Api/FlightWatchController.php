@@ -202,14 +202,14 @@ class FlightWatchController extends Controller
                 $departure_class    = 'handling_station';
                 $HAFirstLetter      = $departureAirport;
                 if ($schedule->flight?->update_atd || $schedule->flight?->update_ata) {
-                    $depBlueBlink  =   "<div class='spinner-grow text-primary' style='color:blue!important;width:8px!important;height:8px!important' role='status'><span class='visually-hidden'>Loading...</span></div> ";
+                    $depBlueBlink  =   "&nbsp;<div class='custom-spinner' role='status'><span class='visually-hidden'>Loading...</span></div>";
                 }
             }
             if ($schedule->arrivalAirport?->handling_airport === 1) {
                 $arrival_class      = 'handling_station';
                 $HAFirstLetter      = $arrivalAirport;
                 if ($schedule->flight?->update_atd || $schedule->flight?->update_ata) {
-                    $arrBlueBlink  =   "<div class='spinner-grow text-primary' style='color:blue!important;width:8px!important;height:8px!important' role='status'><span class='visually-hidden'>Loading...</span></div> ";
+                    $arrBlueBlink  =   "<div class='custom-spinner' role='status'><span class='visually-hidden'>Loading...</span></div>&nbsp;";
                 }
             }
 
@@ -524,12 +524,14 @@ class FlightWatchController extends Controller
             $data[] = [
                 'start_date'    => $start_datetime,
                 'end_date'      => $end_datetime,
-                'group'         => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='#'><img class='fleetwatch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
+                'group'         => "<a data-airline='{$airline_name}' data-num='{$sort_order}' target='_blank' href='".route('admin.airline-list.index', ['id' => $airline->id, 'mode' => 'edit'])."'><img class='fleetwatch-airline-logo' src='" . asset('storage/airline_img/' . $airline_picture) . "' alt='{$airline_name}'/></a>",
                 'className'     => $className,
                 'content'       => "<div id='flight-{$schedule->flight->id}' class='row fw-flight-item context-menu-one' onclick='openModal({$schedule->flight->id}) ' data-bs-toggle='tooltip' data-bs-html='true' title='" . $tooltip_html . "'>
                                     <div class='col-sm-12 flightStandard'>
-                                        <span class='flight_number_box_left {$departure_class}'>$depBlueBlink$departureAirport</span>
-                                        <span class='flight_number_box_center'>$flight_info<br/><span class='flight_number_box_center_row_2'>{$aircraft_regisration}{$aircraft_type_icao}</span></span>
+                                        <span class='flight_number_box_left {$departure_class}'>$departureAirport$depBlueBlink</span>
+                                        <span class='flight_number_box_center'><div class='flight_info_top'>{$flight_info}</div>
+                                            <div class='flight_info_bottom'>{$aircraft_regisration}{$aircraft_type_icao}</div>
+                                        </span>
                                         <span class='flight_number_box_right {$arrival_class}'>$arrBlueBlink$arrivalAirport</span>
                                     </div>
                                  </div>",

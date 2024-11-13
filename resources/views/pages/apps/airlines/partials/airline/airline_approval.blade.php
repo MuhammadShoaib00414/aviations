@@ -267,13 +267,7 @@
                         if (response.success) {
                             // Close modal and show success message
                             $('#editlicensemodal').modal('hide');
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Success',
-                                text: 'License attached successfully.',
-                                showConfirmButton: false,
-                                timer: 1500
-                            });
+
 
                             // Reload the DataTable
                             $('#licenseApprovalTable').DataTable().ajax.reload();
@@ -285,11 +279,7 @@
                     },
                     error: function (error) {
                         console.log('Error updating license:', error);
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'Failed to update license. Please try again.'
-                        });
+                        toastr.error('Failed to update license. Please try again.');
                     }
                 });
             });
@@ -318,21 +308,10 @@
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             success: function (response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Success',
-                                    text: 'License detached successfully.',
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
                                 licenceapprovaltable.ajax.reload();
                             },
                             error: function (xhr, status, error) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: 'Failed to detach license: ' + error
-                                });
+
                             }
                         });
                     }
