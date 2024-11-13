@@ -7,6 +7,7 @@
     @include('pages.apps.inner-navbar')
     <div class="tab-content">
         <div class="tab-pane fade show active" id="taball" role="tabpanel" aria-labelledby="flightsTab-tab">
+        @can('Departments Public Holiday Create')
             <div class="add-button  col-11  col-lg-2  text-md-start mt-3">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
                     data-bs-target="#holiday">
@@ -14,6 +15,7 @@
                     Add Holiday
                 </button>
             </div>
+            @endcan
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
@@ -148,11 +150,11 @@
 
                                 <td>
                                     <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                        @can('Edit Leave Type')
+                                        @can('Departments Public Holiday Edit')
                                             <button type="button" class="editBtn rounded-start" data-bs-toggle="modal"
                                                 data-bs-target="#editpublicholiday{{ $data->id }}">Edit</button>
                                         @endcan
-                                        @can('Delete Leave Type')
+                                        @can('Departments Public Holiday Delete')
                                             <button type="button" class="deleteBtn rounded-end" data-bs-toggle="modal"
                                                 data-bs-target="#confirmDelete{{ $data->id }}">Delete</button>
                                         @endcan
@@ -303,6 +305,7 @@
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
+                        
                         <h5 class="modal-title fs-6 text-white fw-light">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add Holiday

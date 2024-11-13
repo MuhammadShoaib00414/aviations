@@ -16,11 +16,14 @@
         </div>
     </div>
     <div class="add-button  col-11  col-lg-3  text-md-start mt-2">
+        
+        @can('Delay Diversion Create')
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
         data-bs-target="#{{ $modalId }}">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add New Email Group
         </button>
+        @endcan
     </div>
     <div class="row mt-2">
         <div class="col searchCol">
@@ -348,10 +351,23 @@
                             orderable: false,
                             searchable: false,
                             render: function(data, type, row) {
-                                return '<button class=" editBtn edit-btn rounded-start" data-id="' + row
-                                    .id + '">Edit</button>' +
-                                    '<button class=" deleteBtn delete-btn rounded-end" data-id="' + row
+                                var action = '';
+
+                                    var canEdit = @json(auth()->user()->can('Delay Diversion Edit'));
+                                    var canDelete = @json(auth()->user()->can('Delay Diversion Delete'));
+                                    if (canEdit) {
+                                        action += '<button class=" editBtn edit-btn rounded-start" data-id="' + row
+                                    .id + '">Edit</button>'
+                                     }
+                                     if (canDelete) {
+                                        action += '<button class=" deleteBtn delete-btn rounded-end" data-id="' + row
                                     .id + '">Delete</button>';
+                                    }
+                                // return '<button class=" editBtn edit-btn rounded-start" data-id="' + row
+                                //     .id + '">Edit</button>' +
+                                //     '<button class=" deleteBtn delete-btn rounded-end" data-id="' + row
+                                //     .id + '">Delete</button>';
+                                return action;
                             }
                         }
                     ],
