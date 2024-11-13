@@ -22,6 +22,7 @@
     </ul>
     <div class="tab-content">
         <div class="tab-pane fade show active" id="RegisteredDevices"  role="tabpanel">
+        @can('Shifts Create')
             <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                     data-bs-target="#addNewDevice">
@@ -30,6 +31,7 @@
                 </button>
 
             </div>
+            @endcan
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
@@ -133,23 +135,12 @@
                             </td>
                             <td class="">
                                 <div class="btn-group btn-group-sm" role="group">
+                                @can('Shifts Edit')
                                     <button class="editBtn rounded-start">Edit</button>
+                                    @endcan
+                                    @can('Shifts Delete')
                                     <button class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">2</td>
-                            <td class="">Alex Norph</td>
-                            <td class="">Apple iPhone X</td>
-                            <td class="">03154</td>
-                            <td class="">IOS</td>
-                            <td class=""><span
-                                    class="label-red text-light text-center rounded w-75px fs-8 me-2 px-2">Inactive</span></td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start">Edit</button>
-                                    <button class="deleteBtn rounded-end">Delete</button>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>

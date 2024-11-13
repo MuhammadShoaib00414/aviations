@@ -35,6 +35,7 @@
     </div>
     <div class="navigation mt-1">
         <ul class="nav nav-tabs nav-line-tabs fs-6" role="tablist">
+        @can('Department View')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0
                 {{ Request::is('departments') ? 'active' : '' }}"
@@ -42,60 +43,78 @@
                     Department
                 </a>
             </li>
+        @endcan
+        @can('Organization View')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                    href="{{ url('department-organisation') }}">
                     Organization
                 </a>
             </li>
+        @endcan
+        @can('Positions View')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                    href="{{ url('department-positions') }}">
                     Positions
                 </a>
             </li>
+        @endcan
+        @can('Leave Hierarchy View')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                    href="{{ url('leave-hierarchy') }}">
                     Leave Hierarchy
                 </a>
             </li>
+        @endcan
+        @can('Leave Type View')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                    href="{{ url('leave-type') }}">
                     Leave Type
                 </a>
             </li>
+        @endcan
+        @can('Departments Public Holiday View')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                    href="{{ url('public-holiday') }}">
                     Public Holiday
                 </a>
             </li>
+        @endcan
+        @can('Departments Shifts View')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                    href="{{ url('Shifts') }}">
                     Shifts
                 </a>
             </li>
+        @endcan
+            @can('Device Registration')
             <li class="nav-item-inner px-0" role="presentation">
                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                    href="{{ url('Device-registration') }}">
                     Device Registration
                 </a>
             </li>
+            @endcan
         </ul>
     </div>
 
     <div class="tab-content">
+    @can('Department View')
         <div class="tab-pane fade show active tableStandard" id="Department" role="tabpanel"
             aria-labelledby="flightsTab-tab">
             <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
+                @can('Department Create')
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                     data-bs-target="#addNewDepartment">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add New Department
                 </button>
+                @endcan
             </div>
             <div class="row mt-2">
 
@@ -234,26 +253,33 @@
                                     <td class="text-start">
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
+                                            
+                                            @can('Department Organization View')
                                             <a href="{{ url('organisation-department/' . $department->id) }}">
                                                 <button type="button"
                                                     class="blueBtn rounded-start">Organisation</button>
                                             </a>
+                                            @endcan
+                                            @can('Department Edit')
                                             <button type="button" class="editBtn" data-bs-toggle="modal"
                                                 data-bs-target="#editDepartment{{ $department->id }}">Edit</button>
+                                            @endcan
                                             @if ($department->sub_department)
                                                 <button type="button" class="bg-primary-active text-white border-0"
                                                     data-bs-toggle="modal" data-bs-target="#subDepartment"
                                                     data-department-id="{{ $department->id }}">Sub-Department</button>
                                             @endif
-
+                                            @can('Department Position View')
                                             <a href="{{ url('positions-department/' . $department->id) }}">
                                                 <button type="button" class="greenBtn">Positions</button>
                                             </a>
+                                            @endcan
 
-
+                                            @can('Department Delete')
                                             <button type="button" class="deleteBtn rounded-end"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#confirmDelete{{ $department->id }}">Delete</button>
+                                            @endcan
 
                                         </div>
                                     </td>
@@ -499,6 +525,8 @@
                 </table>
             </div>
         </div>
+    @endcan
+    @can('Organization View')
         <div class="tab-pane fade tableStandard" id="Organisation" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row">
                 <div class="col-lg-2 col-sm-6 mt-4 pe-lg-0 d-flex">
@@ -966,7 +994,10 @@
                 </div>
             </div>
         </div>
+    @endcan
+    @can('Positions View')
         <div class="tab-pane fade tableStandard" id="Position" role="tabpanel" aria-labelledby="flightsTab-tab">
+            @can('Positions Create')
             <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                     data-bs-target="#addNewPosition">
@@ -974,6 +1005,7 @@
                     Add Position
                 </button>
             </div>
+            @endcan
             <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
@@ -1486,7 +1518,7 @@
                 </table>
             </div>
         </div>
-
+    @endcan
     </div>
 
     <div class="modal fade" id="subDepartment" tabindex="-1" role="dialog" aria-hidden="true">
