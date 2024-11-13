@@ -195,7 +195,6 @@
                                         <td>
                                             {{$employeeroster && $employeeroster->time_out ? \Carbon\Carbon::parse($employeeroster->time_out)->format('j-M-y H:i') : '-' }}
                                         </td>
-
                                         <td>{{ $durationDifference ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_min ?? '0' }}</td>

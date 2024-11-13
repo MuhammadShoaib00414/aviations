@@ -812,19 +812,22 @@ Route::get('/update-sequence/{date}', function ($date) {
 });
 
 Route::get('/get-flight-by-aircraft-reg', function () {
-    $h_airports = App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
-    $flight     =   App\Models\Admin\Flight::where('is_processed', 0)
-            ->whereNotNull('airline_id')
-            ->whereNotNull('departure_airport_id')
-            ->whereNotNull('arrival_airport_id')
-            ->whereDate('flight_datetime', Carbon::today())
-            ->where(function ($query) use ($h_airports) {
-                $query->whereIn('departure_airport_id', $h_airports)
-                      ->orWhereIn('arrival_airport_id', $h_airports);
-            })
-            ->orderBy('flight_datetime', 'ASC')
-            ->first();
+    //30467
+    $h_airports =   \App\Models\Admin\Airport::where('handling_airport', 1)->pluck('id')->toArray();
+    $flight = \App\Models\Admin\Flight::where('is_processed', 0)
+        ->select('id','flight_info','flight_datetime')
+        ->whereNotNull('airline_id')
+        ->whereNotNull('departure_airport_id')
+        ->whereNotNull('arrival_airport_id')
+        ->whereBetween('flight_datetime', [Carbon::tomorrow(), Carbon::now()->addDays(8)])
+        ->where(function ($query) use ($h_airports) {
+            $query->whereIn('departure_airport_id', $h_airports)
+                  ->orWhereIn('arrival_airport_id', $h_airports);
+        })
+        ->orderBy('flight_datetime', 'ASC')
+        ->first();
     if($flight && function_exists('getFlightDataByAircraftReg')) {
+        Log::info("Starting create flight using FlightDataByAircraftReg: ".$flight->id.' '.$flight->flight_info);
         getFlightDataByAircraftReg($flight->id);
     }
     return "Done";
@@ -835,7 +838,7 @@ Route::get('/update-flight-numbers', function () {
 });
 
 Route::get('getFlightData/{flight_id}', function ($flight_id) {
-    $flight = Flight::where('id', $flight_id)->first();
+    $flight = \App\Models\Admin\Flight::where('id', $flight_id)->first();
     if (
         $flight->departure_airport_id === ''
         || $flight->departure_airport_id === 0
@@ -1657,14 +1660,20 @@ Route::get('atd-ata-update', function () {
 
 Route::get('flightaware/{flight_id}', function ($flight_id) {
     getFlightDataApi($flight_id);
-
 });
 
 use Spatie\Permission\Models\Role;
-Route::get('assign-role-to-user', function () {
-    $user = \App\Models\User::find(4);
+Route::get('assign-role-to-user/{id}', function ($id) {
+    $user = \App\Models\User::find($id);
     $role = Role::where('id',1)->first();
     if (!empty($role)) {
         $user->assignRole($role->name);
     }
+});
+
+Route::get('test', function () {
+    $module = \App\Models\Module::where('name','Airline')->with(['childModules.permission'])->first();
+    $user = auth()->user();
+    $hasPermission = $user->hasPermissionTo($module->name) || $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                     dd($hasPermission);
 });

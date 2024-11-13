@@ -35,20 +35,67 @@
     .tableStandard td, #tabgeneral td, .airlineDetailsTable td{padding: 3px 11px !important;}
     #flightMessagesTab_1 tr{height: 30px !important;}
     .row_fixed.fixed {position: fixed !important;top: 0 !important;left: 160px !important;z-index: 100 !important;}
-    .flight_number_box_right,.flight_number_box_left{width:30%!important;}
+
+    .flight_number_box_right,.flight_number_box_left{width:30%!important;display: flex;place-items: center;}
+    .flight_number_box_left {
+        justify-content: flex-start; /* Align text to the left */
+    }
+    .flight_number_box_right {
+        justify-content: flex-end; /* Align text to the right */
+    }
+
     .flight_number_box_center{width:40%!important}
     .airline-option, .airport-option {font-size: 11px;}
     .airline-option span, .airport-option span {display: inline-block;}
     .airline-option span.airline-option-iata {width: 20px;}
     .airline-option span.airline-option-icao {width: 27px;}
-    span.airport-option-icao {width: 35px;}
-/* Change styles of the select when an option is selected */
-#timeline_range {
-   color:#1b5088
-}
-#timeline_range option{
-   color: black
-}
+    span.airport-option-iata {width: 26px;}
+    /* Change styles of the select when an option is selected */
+    #timeline_range {
+       color:#1b5088
+    }
+    #timeline_range option{
+       color: black
+    }
+
+    .custom-spinner {
+        width: 5px;
+        height: 5px;
+        background-color: white; /* Change color as needed */
+        border-radius: 50%; /* Makes it a circle */
+        display: inline-block;
+        margin-bottom: 1px;
+    }
+
+    .custom-spinner-dark {
+        width: 0;
+        height: 0;
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-bottom: 8px solid #075aaa;
+        display: inline-block;
+        margin-right: 2px;
+        position: relative;
+        margin-top: -1px;
+    }
+
+    .flight_number_box_center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between; /* Space evenly between top and bottom */
+        height: 100%;
+    }
+    .flight_info_top {
+        color: #fff;
+        font-size: 9px;
+        font-weight: 700;
+    }
+    .flight_info_bottom {
+        font-size: 8px;
+        font-weight: 400;
+    }
+
 
     </style>
     @endpush

@@ -56,8 +56,7 @@
                 </div>
             </div>--}}
 
-            <div data-kt-menu-trigger="click"
-                 class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('admin.*') ? 'here show' : '' }}">
+            <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('admin.*') ? 'here show' : '' }}">
                 <span class="menu-link border border-light pe-2 rounded-0">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa-pencil-square"></i>
@@ -458,6 +457,7 @@
                     </div>
                 </div>
             </div>
+            
             <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1">
                 <span class="menu-link border border-light pe-2 rounded-0">
                     <span class="menu-icon">

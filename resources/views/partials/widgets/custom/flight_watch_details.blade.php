@@ -61,10 +61,7 @@
                         <div class="row exportBtnsRow">
                             <div class="col searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
+                                    
                                     <input type="text" id="mySearchButtonDeparture"
                                         data-kt-docs-table-filter="search" name="datatables-search"
                                          class="input rounded py-2 w-250px ps-4" placeholder="Search">
@@ -195,10 +192,7 @@
                         <div class="row exportBtnsRow">
                             <div class="col searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
+                                   
                                     <input type="text" id="mySearchButtonArrival"
                                         data-kt-docs-table-filter="search" name="datatables-search"
                                          class="input rounded py-2 w-250px ps-4" placeholder="Search">
@@ -329,10 +323,7 @@
                         <div class="row exportBtnsRow">
                             <div class="col searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
+                                   
                                     <input type="text" id="mySearchButtonAllFlights"
                                         data-kt-docs-table-filter="search" name="datatables-search"
                                          class="input rounded py-2 w-250px ps-4" placeholder="Search">
@@ -486,10 +477,7 @@
                         <div class="row exportBtnsRow">
                             <div class="col searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
+                                   
                                     <input type="text" id="mySearchButtonMessages"
                                         data-kt-docs-table-filter="search" name="datatables-search"
                                          class="input rounded py-2 w-250px ps-4" placeholder="Search">
