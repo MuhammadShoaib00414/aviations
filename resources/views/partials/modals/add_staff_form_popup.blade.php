@@ -43,7 +43,7 @@
                                 $excludedEmployeeIds[]=$rosterServiceEmp->employee_id;
                                 $empname=$rosterServiceEmp->get_employee->name??'';
                                  
-                                $desplayEmployees=$desplayEmployees.'<span class="fs-8">'.$empname.'</span><br>';
+                                $desplayEmployees=$desplayEmployees.'<span class="fs-8">'.$empname. $rosterServiceEmp->employee_id.'</span><br>';
                            
                             }
                             $excludedEmployeeIds = array_unique($excludedEmployeeIds);
