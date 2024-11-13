@@ -189,8 +189,12 @@
                                         class="cursor-pointer">
                                         <td>{{ $j++ }}</td>
                                         <td>{{ $service_name->abbr ?? 'N/A' }}</td>
-                                        <td> {{ \Carbon\Carbon::parse($employeeroster->time_in )->format('j-M-y H:i') }}</td>
-                                        <td> {{ \Carbon\Carbon::parse($employeeroster->time_out )->format('j-M-y H:i') }}</td>
+                                        <td>
+                                            {{ $employeeroster && $employeeroster->time_in ? \Carbon\Carbon::parse($employeeroster->time_in)->format('j-M-y H:i') : '-' }}
+                                        </td>
+                                        <td>
+                                            {{$employeeroster && $employeeroster->time_out ? \Carbon\Carbon::parse($employeeroster->time_out)->format('j-M-y H:i') : '-' }}
+                                        </td>
                                         <td>{{ $durationDifference ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
                                         <td>{{ $service_sla_data->dep_staff_min ?? '0' }}</td>
