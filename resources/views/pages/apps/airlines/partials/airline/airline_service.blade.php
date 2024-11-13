@@ -29,13 +29,13 @@
             method: "GET",
             success: function(data) {
                 let tableBody = '';
-                let noCounter = 1; 
+                let noCounter = 1;
 
                 data.forEach((row, index) => {
-                    tableBody += '<tr>';
+                    tableBody += '<tr class="h-30px">';
 
                     if (row.rowspan > 0) {
-                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">${noCounter++}</td>`; 
+                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">${noCounter++}</td>`;
                         tableBody += `<td class="text-center" rowspan="${row.rowspan}">${row.picture ? '<img src="' + row.picture + '" style="max-width: 80px; max-height: 35px;">' : ''}</td>`;
                         tableBody += `<td class="text-center" rowspan="${row.rowspan}">${row.name ?? ''}</td>`;
                         tableBody += `<td class="text-center" rowspan="${row.rowspan}">${row.icao ?? ''}</td>`;
@@ -46,7 +46,7 @@
 
                     let services = @json($services);
                     services.forEach(service => {
-                        tableBody += `<td class="text-center"><input type="checkbox" ${row['service_' + service.id] ? 'checked' : ''} disabled></td>`;
+                        tableBody += `<td class="text-center checkbox-container"><input type="checkbox" ${row['service_' + service.id] ? 'checked' : ''} disabled></td>`;
                     });
 
                     tableBody += '</tr>';
@@ -57,7 +57,7 @@
                     pageLength: 500,
                     lengthMenu: [500, 1000, 2000],
                     responsive: true,
-                    processing: true, 
+                    processing: true,
                     serverSide: true,
                     columns: [
                         { data: 'DT_RowIndex', className: 'text-center' },
@@ -66,7 +66,7 @@
                         { data: 'icao', className: 'text-center' },
                         { data: 'iata', className: 'text-center' },
                         { data: 'airport', className: 'text-center' },
-                        ...services.map(service => ({ data: 'service_' + service.id, className: 'text-center', orderable: false }))
+                        ...services.map(service => ({ data: 'service_' + service.id, className: 'text-center checkbox-container', orderable: false }))
                     ]
                 });
             },
