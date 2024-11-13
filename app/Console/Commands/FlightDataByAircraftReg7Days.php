@@ -42,9 +42,9 @@ class FlightDataByAircraftReg7Days extends Command
             })
             ->orderBy('flight_datetime', 'ASC')
             ->first();
-        if($flight && function_exists('getFlightDataByAircraftReg')) {
+        if($flight && function_exists('getFlightDataByAircraftReg7Days')) {
             Log::info("Starting create flight using FlightDataByAircraftReg7Days: ".$flight->id.' '.$flight->flight_info);
-            getFlightDataByAircraftReg($flight->id);
+            getFlightDataByAircraftReg7Days($flight->id);
         }
 
 
