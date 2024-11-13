@@ -1663,8 +1663,8 @@ Route::get('flightaware/{flight_id}', function ($flight_id) {
 });
 
 use Spatie\Permission\Models\Role;
-Route::get('assign-role-to-user', function () {
-    $user = \App\Models\User::find(9);
+Route::get('assign-role-to-user/{id}', function ($id) {
+    $user = \App\Models\User::find($id);
     $role = Role::where('id',1)->first();
     if (!empty($role)) {
         $user->assignRole($role->name);

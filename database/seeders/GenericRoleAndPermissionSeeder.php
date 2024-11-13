@@ -21,7 +21,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
 
         $permission_arrays = [
             'Admin' => [
-                'Airline' => [
+                'Airlines' => [
                     'Airline' => [
                         'Create',
                         'View',
