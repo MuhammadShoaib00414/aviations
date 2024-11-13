@@ -126,6 +126,11 @@
                 searching: true,
                 lengthChange: false,
                 fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 1,
+                    rightColumns: 1
+                },
                 reportName: "Export Handling Airlines Services",
                 ajax: {
                     url: "{{ route('admin.airlines.index') }}",
