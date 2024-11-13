@@ -247,7 +247,7 @@ class SlaController extends Controller
                 $sla->delete();
             }
 
-            return response()->json(['message' => 'AirlineSlaService deleted successfully']);
+            return response()->json(['success' => 'AirlineSlaService deleted successfully']);
         } catch (\Exception $e) {
             return response()->json(['message' => 'Failed to delete AirlineSlaService', 'error' => $e->getMessage()], 500);
         }

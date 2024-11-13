@@ -1087,7 +1087,7 @@
                                     '<a href="javascript:void(0);" class="deleteBtn p-1 deleteBtn-sla rounded-end" data-url="' +deleteUrl+'">Delete</a>';
                                     @endif
                                 return actions;
-                               
+
 
                             }
 
@@ -1373,26 +1373,14 @@
                     if (result.isConfirmed) {
                         axios.delete(deleteUrl)
                             .then(function (response) {
-                                Swal.fire({
-                                    title: 'Deleted!',
-                                    text: 'Your record has been deleted.',
-                                    icon: 'success',
-                                    timer: 1500,
-                                    showConfirmButton: false
-                                });
+                                toastr.success(response.message);
                                 var $section = $('#airport-filter');
                                 $section.load(window.location.href + ' #airport-filter > *');
                                 Slatables.ajax.reload();
                             })
                             .catch(function (error) {
                                 console.error('Error deleting record:', error);
-                                Swal.fire({
-                                    title: 'Error!',
-                                    text: 'Failed to delete record.',
-                                    icon: 'error',
-                                    timer: 1500,
-                                    showConfirmButton: false
-                                });
+                                toastr.error('Failed to delete record.');
                             });
                     }
                 });
