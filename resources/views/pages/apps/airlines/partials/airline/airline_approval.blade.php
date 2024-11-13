@@ -267,7 +267,7 @@
                         if (response.success) {
                             // Close modal and show success message
                             $('#editlicensemodal').modal('hide');
-                            toastr.success(response.message);
+
 
                             // Reload the DataTable
                             $('#licenseApprovalTable').DataTable().ajax.reload();
@@ -308,11 +308,10 @@
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             success: function (response) {
-                                toastr.success(response.message);
                                 licenceapprovaltable.ajax.reload();
                             },
                             error: function (xhr, status, error) {
-                                toastr.error('Failed to detach license. Please try again.');
+
                             }
                         });
                     }

@@ -1,14 +1,14 @@
 <!--begin::sidebar menu-->
 <div class="app-sidebar-menu overflow-hidden flex-column-fluid">
     <div id="kt_app_sidebar_menu_wrapper" class="app-sidebar-wrapper overflow-auto my-5" data-kt-scroll="true"
-        data-kt-scroll-activate="true" data-kt-scroll-height="auto"
-        data-kt-scroll-dependencies="#kt_app_sidebar_logo, #kt_app_sidebar_footer"
-        data-kt-scroll-wrappers="#kt_app_sidebar_menu" data-kt-scroll-offset="5px" data-kt-scroll-save-state="true">
+         data-kt-scroll-activate="true" data-kt-scroll-height="auto"
+         data-kt-scroll-dependencies="#kt_app_sidebar_logo, #kt_app_sidebar_footer"
+         data-kt-scroll-wrappers="#kt_app_sidebar_menu" data-kt-scroll-offset="5px" data-kt-scroll-save-state="true">
         <div class="menu menu-column menu-rounded menu-sub-indention fw-semibold fs-6" id="#kt_app_sidebar_menu"
-            data-kt-menu="true" data-kt-menu-expand="false">
+             data-kt-menu="true" data-kt-menu-expand="false">
             <div class="menu-item pt-1 {{ request()->routeIs('dashboard') ? 'here show' : '' }}">
                 <a class="menu-link border-bottom border-light rounded-0 {{ request()->routeIs('dashboard') ? 'active' : '' }}"
-                    href="{{ route('dashboard') }}">
+                   href="{{ route('dashboard') }}">
                     <span class="menu-icon">{!! getIcon('element-11', 'fs-2') !!}</span>
                     <span class="menu-title">Dashboard</span>
                 </a>
@@ -57,7 +57,7 @@
             </div>--}}
 
             <div data-kt-menu-trigger="click"
-                class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('admin.*') ? 'here show' : '' }}">
+                 class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('admin.*') ? 'here show' : '' }}">
                 <span class="menu-link border border-light pe-2 rounded-0">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa-pencil-square"></i>
@@ -66,18 +66,26 @@
                     <span class="menu-arrow"></span>
                 </span>
                 <div class="menu-sub menu-sub-accordion">
-                    @can('Airline')
+                    @php
+                        $module = \App\Models\Module::where('name','Airline')->with(['childModules.permission'])->first();
+                        $user = auth()->user();
+                        $hasPermission = $user->hasPermissionTo($module->name) ||
+                            $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                        if($hasPermission){
+                    @endphp
                     <div class="menu-item pt-1">
                         <a target="_blank"
-                            class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.airlines.index') ? 'active' : '' }}"
-                            href="{{ route('admin.airlines.index') }}">
+                           class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.airlines.index') ? 'active' : '' }}"
+                           href="{{ route('admin.airlines.index') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
                             <span class="menu-title">Airlines</span>
                         </a>
                     </div>
-                    @endCan
+                    @php
+                        }
+                    @endphp
                     {{--
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/aircraft') }}"
@@ -89,70 +97,123 @@
                         </a>
                     </div>
                     --}}
-                    @can('Airline')
+
                     <div class="menu-item  pt-1">
+                        @php
+                            $module = \App\Models\Module::where('name','Master Aircraft Type')->with(['childModules.permission'])->first();
+                            $user = auth()->user();
+                            $hasPermission = $user->hasPermissionTo($module->name) ||
+                                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                            if($hasPermission){
+                        @endphp
+
                         <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{ route('admin.master-aircraft-type.index') }}" target="_blank">
+                           href="{{ route('admin.master-aircraft-type.index') }}" target="_blank">
                             <span class="menu-bullet  ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
                             <span class="menu-title">Master Aircraft Type</span>
                         </a>
+                        @php
+                            }
+                        @endphp
                     </div>
-                    @endCan
-                    @can('Aircraft Type')
+
+
                     <div class="menu-item  pt-1">
+                        @php
+                            $module = \App\Models\Module::where('name','Aircraft Type')->with(['childModules.permission'])->first();
+                            $user = auth()->user();
+                            $hasPermission = $user->hasPermissionTo($module->name) ||
+                                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                            if($hasPermission){
+                        @endphp
                         <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{ route('admin.aircraft-type.index') }}" target="_blank">
-                            <span class="menu-bullet  ms-8">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
+                           href="{{ route('admin.aircraft-type.index') }}" target="_blank">
+                                <span class="menu-bullet  ms-8">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
                             <span class="menu-title">Aircraft Type</span>
                         </a>
+                        @php
+                            }
+                        @endphp
                     </div>
-                    @endCan
-                    @can('Aircraft Type')
+
+
                     <div class="menu-item pt-1">
+                        @php
+                            $module = \App\Models\Module::where('name','Aircraft Registrations')->with(['childModules.permission'])->first();
+                            $user = auth()->user();
+                            $hasPermission = $user->hasPermissionTo($module->name) ||
+                                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                            if($hasPermission){
+                        @endphp
                         <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{route('admin.Aircraft_reg_index') }}" target="_blank">
+                           href="{{route('admin.Aircraft_reg_index') }}" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
                             <span class="menu-title">Aircraft Registration</span>
                         </a>
+                        @php
+                            }
+                        @endphp
                     </div>
-                    @endCan
-                    @can('Aircraft Registration')
+
+
                     <div class="menu-item pt-1">
+                        @php
+                            $module = \App\Models\Module::where('name','Airports')->with(['childModules.permission'])->first();
+                            $user = auth()->user();
+                            $hasPermission = $user->hasPermissionTo($module->name) ||
+                                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                            if($hasPermission){
+                        @endphp
                         <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.airports.index') ? 'active' : '' }}"
-                            href="{{ route('admin.airports.index') }}" target="_blank">
+                           href="{{ route('admin.airports.index') }}" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
                             <span class="menu-title">Airports</span>
                         </a>
+                        @php
+                            }
+                        @endphp
                     </div>
-                    @endCan
-                    @can('Delay Codes')
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Delay-codes')}}"
-                            target="_blank">
+
+                    <div>
+                        @php
+                        $module = \App\Models\Module::where('name','Delay Codes')->with(['childModules.permission'])->first();
+                        $user = auth()->user();
+                        $hasPermission = $user->hasPermissionTo($module->name) ||
+                            $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                        if($hasPermission){
+                    @endphp
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Delay-codes')}}"
+                               target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Delay Codes</span>
-                        </a>
-                    </div>
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('admin/upload-delay-codes')}}" target="_blank" >
+                                <span class="menu-title">Delay Codes</span>
+                            </a>
+                        </div>
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0"
+                               href="{{url('admin/upload-delay-codes')}}" target="_blank">
                             <span class="menu-bullet ms-8">
 								<span class="bullet bullet-dot"></span>
 							</span>
-                            <span class="menu-title">Upload Delay Codes</span>
-                        </a>
+                                <span class="menu-title">Upload Delay Codes</span>
+                            </a>
+                        </div>
+                        @php
+                            }
+                        @endphp
                     </div>
 
-                    <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion">
+                        <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion">
                         <span class="menu-link border border-light pe-2 rounded-0">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
@@ -160,131 +221,132 @@
                             <span class="menu-title">Email Notifications</span>
                             <span class="menu-arrow"></span>
                         </span>
-                        <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209"
-                            style="display: none; overflow: hidden;">
-                            @can('Delay Diversion')
-                            <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0"
-                                    href="{{ route('admin.emailNotificationGroups.index') }}" target="_blank">
+                            <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209"
+                                 style="display: none; overflow: hidden;">
+                                @can('Delay Diversion')
+                                    <div class="menu-item pt-1">
+                                        <a class="menu-link border border-light pe-2 rounded-0"
+                                           href="{{ route('admin.emailNotificationGroups.index') }}" target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
-                                    <span class="menu-title">Delay Diversion</span>
-                                </a>
-                            </div>
-                            @endCan
-                            @can('FHR')
-                            <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0" href="{{url('FHR')}}"
-                                    target="_blank">
+                                            <span class="menu-title">Delay Diversion</span>
+                                        </a>
+                                    </div>
+                                @endCan
+                                @can('FHR')
+                                    <div class="menu-item pt-1">
+                                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('FHR')}}"
+                                           target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
-                                    <span class="menu-title">FHR</span>
-                                </a>
-                            </div>
-                            @endCan
-                            @can('License Approval')
-                            <div class="menu-item pt-1">
-                                <a class="menu-link border border-light pe-2 rounded-0"
-                                    href="{{url('License-approval')}}" target="_blank">
+                                            <span class="menu-title">FHR</span>
+                                        </a>
+                                    </div>
+                                @endCan
+                                @can('License Approval')
+                                    <div class="menu-item pt-1">
+                                        <a class="menu-link border border-light pe-2 rounded-0"
+                                           href="{{url('License-approval')}}" target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
-                                    <span class="menu-title">License Approval</span>
-                                </a>
+                                            <span class="menu-title">License Approval</span>
+                                        </a>
+                                    </div>
+                                @endCan
                             </div>
-                            @endCan
                         </div>
-                    </div>
-                    @endCan
+
                     @can('Flight Type')
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{ route('admin.flight-type.index') }}" target="_blank">
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0"
+                               href="{{ route('admin.flight-type.index') }}" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Flight Type</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Flight Type</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Flight Numbers')
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{ route('admin.admin-flight-number.index') }}" target="_blank">
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0"
+                               href="{{ route('admin.admin-flight-number.index') }}" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Flight Numbers</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Flight Numbers</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Flights')
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flights.index') }}"
-                            target="_blank">
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flights.index') }}"
+                               target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Flights</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Flights</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Library')
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/Library') }}"
-                            target="_blank">
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/Library') }}"
+                               target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Library</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Library</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('License Approval')
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{route('admin.licence-approval.index')}}" target="_blank">
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0"
+                               href="{{route('admin.licence-approval.index')}}" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Licenses/Approvals</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Licenses/Approvals</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Modules')
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('modules')}}"
-                            target="_blank">
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('modules')}}"
+                               target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Modules</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Modules</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Telephone Directory')
-                    {{-- <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/public-holiday')}}"
-                            target="_blank">
+                        {{-- <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/public-holiday')}}"
+                                target="_blank">
+                                <span class="menu-bullet ms-8">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">Public Holiday</span>
+                            </a>
+                        </div> --}}
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0"
+                               href="{{url('Telephone-Directory')}}"
+                               target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Public Holiday</span>
-                        </a>
-                    </div> --}}
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Telephone-Directory')}}"
-                            target="_blank">
-                            <span class="menu-bullet ms-8">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">Telephone Directory</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Telephone Directory</span>
+                            </a>
+                        </div>
                     @endCan
-                   
+
                     {{-- <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('user-management/users')}}"
                             target="_blank">
@@ -294,11 +356,11 @@
                             <span class="menu-title">Users Admin</span>
                         </a>
                     </div> --}}
-                  
-                   
+
+
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -326,7 +388,7 @@
                 <div class="menu-sub menu-sub-accordion">
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('billingreport')}}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -336,7 +398,7 @@
                 </div>
             </div>
             <div data-kt-menu-trigger="click"
-                class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('hr.*') ? 'here show' : '' }}">
+                 class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('hr.*') ? 'here show' : '' }}">
 
                 <span class="menu-link border border-light pe-2 rounded-0">
                     <span class="menu-icon">
@@ -347,139 +409,139 @@
                 </span>
                 <div class="menu-sub menu-sub-accordion">
                     @can('Add new staff')
-                    <div class="menu-item pt-1">
-                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
-                            href="{{ route('hr.staff.create') }}">
+                        <div class="menu-item pt-1">
+                            <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+                               href="{{ route('hr.staff.create') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Add New Staff</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Add New Staff</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Leave Management')
-                    <div class="menu-item pt-1">
+                        <div class="menu-item pt-1">
 
-                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
-                            href="{{ url('/hr/leave-management') }}">
+                            <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+                               href="{{ url('/hr/leave-management') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Leave Management</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Leave Management</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Payroll hours report')
-                    <div class="menu-item pt-1">
-                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
-                            href="{{url('payroll-hours')}}">
+                        <div class="menu-item pt-1">
+                            <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+                               href="{{url('payroll-hours')}}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Payroll Hours Report</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Payroll Hours Report</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Staff List')
-                    <div class="menu-item pt-1">
+                        <div class="menu-item pt-1">
 
-                        <a target="_blank"
-                            class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.staff.index') ? 'active' : '' }}"
-                            href="{{ route('hr.staff.index') }}">
+                            <a target="_blank"
+                               class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.staff.index') ? 'active' : '' }}"
+                               href="{{ route('hr.staff.index') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Staff List</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Staff List</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Staff Reports')
-                    <div class="menu-item pt-1">
-                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
-                            href="{{route('hr.staff-reports')}}">
+                        <div class="menu-item pt-1">
+                            <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+                               href="{{route('hr.staff-reports')}}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Staff Reports</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Staff Reports</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Staff Roster')
-                    <div class="menu-item pt-1">
-                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
-                            href="{{ url('staff-roster') }}">
+                        <div class="menu-item pt-1">
+                            <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+                               href="{{ url('staff-roster') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Staff Roster</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Staff Roster</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Staff Watch')
-                    <div class="menu-item pt-1">
-                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
-                            href="{{url('/staff-watch')}}">
+                        <div class="menu-item pt-1">
+                            <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+                               href="{{url('/staff-watch')}}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Staff Watch</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Staff Watch</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Staff Watch')
-                    <div class="menu-item pt-1">
-                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
-                            href="{{url('Staff-Turnover')}}">
+                        <div class="menu-item pt-1">
+                            <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+                               href="{{url('Staff-Turnover')}}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Staff Turnover</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Staff Turnover</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Staff Watch')
-                    <div class="menu-item pt-1">
-                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
-                            href="{{ url('/hr/upload-staff') }}">
+                        <div class="menu-item pt-1">
+                            <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+                               href="{{ url('/hr/upload-staff') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Upload Staff List</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Upload Staff List</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Department')
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{route('admin.departments.index')}}" target="_blank">
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0"
+                               href="{{route('admin.departments.index')}}" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Departments</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Departments</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('Organisation')
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{url('department-organisation')}}" target="_blank">
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0"
+                               href="{{url('department-organisation')}}" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Organisation</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">Organisation</span>
+                            </a>
+                        </div>
                     @endCan
                     @can('My duties')
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/hr/my-duties')}}"
-                            target="_blank">
+                        <div class="menu-item pt-1">
+                            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/hr/my-duties')}}"
+                               target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">My duties</span>
-                        </a>
-                    </div>
+                                <span class="menu-title">My duties</span>
+                            </a>
+                        </div>
                     @endCan
                 </div>
             </div>
@@ -502,7 +564,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight.comms') }}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -511,7 +573,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{route('occ.flightSchedule')}}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -520,7 +582,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{route('occ.uploadFlightSchedule')}}" target="_blank">
+                           href="{{route('occ.uploadFlightSchedule')}}" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -530,7 +592,7 @@
 
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{route('admin.flight-tracker.index')}}" target="_blank">
+                           href="{{route('admin.flight-tracker.index')}}" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -539,7 +601,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight-watch') }}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-icon  ms-6 me-0 {{ request()->routeIs('flight-watch') ? 'active' : '' }}">
                                 <span class="bullet bullet-dot "></span>
                             </span>
@@ -548,7 +610,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('turnaround-watch') }}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-icon  ms-6 me-0">
                                 <span class="bullet bullet-dot "></span>
                             </span>
@@ -557,7 +619,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Monthly-Statics')}}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -574,7 +636,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('OPS-report')}}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -583,7 +645,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Pax-report')}}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -592,7 +654,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Pax-detailed-report')}}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -601,7 +663,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Pax-transfer-report')}}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -610,7 +672,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('PTS-report')}}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -627,10 +689,10 @@
                             <span class="menu-arrow"></span>
                         </span>
                         <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209"
-                            style="display: none; overflow: hidden;">
+                             style="display: none; overflow: hidden;">
                             <div class="menu-item pt-1">
                                 <a class="menu-link border border-light pe-2 rounded-0" href="{{url('By-station')}}"
-                                    target="_blank">
+                                   target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -639,7 +701,7 @@
                             </div>
                             <div class="menu-item pt-1">
                                 <a class="menu-link border border-light pe-2 rounded-0"
-                                    href="{{url('punctuality-network')}}" target="_blank">
+                                   href="{{url('punctuality-network')}}" target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -650,7 +712,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Scm-report')}}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -659,7 +721,7 @@
                     </div>
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Uld-report')}}"
-                            target="_blank">
+                           target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
@@ -668,7 +730,6 @@
                     </div>
                 </div>
             </div>
-
 
 
             {{-- <div class="menu-item pt-1 pe-1 pt-5">
@@ -692,7 +753,7 @@
             </div>
             <div class="menu-item pt-1 pe-1">
                 <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight.comms') }}"
-                    target="_blank">
+                   target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-envelope"></i>
                     </span>
@@ -701,7 +762,7 @@
             </div>
             <div class="menu-item pt-1 pe-1">
                 <a class="menu-link border border-light pe-2 rounded-0" href="{{route('admin.flight-tracker.index')}}"
-                    target="_blank">
+                   target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-globe"></i>
                     </span>
@@ -710,7 +771,7 @@
             </div>
             <div class="menu-item pt-1 pe-1">
                 <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight-watch') }}"
-                    target="_blank">
+                   target="_blank">
                     <span class="menu-icon  {{ request()->routeIs('flight-watch') ? 'active' : '' }}">
                         <i class="fa fa-lg fa-fw fa fa-plane"></i>
                     </span>
@@ -719,7 +780,7 @@
             </div>
             <div class="menu-item pt-1 pe-1">
                 <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('turnaround-watch') }}"
-                    target="_blank">
+                   target="_blank">
                     <span class="menu-icon ">
                         <i class="fa fa-lg fa-fw fa fa-plane-arrival"></i>
                     </span>

@@ -353,7 +353,7 @@ class LicenseApprovalController extends Controller
                 $airlineLicense->delete();
             }
 
-            return response()->json(['success' => 'License remove successfully']);
+            return redirect()->back()->json(['success' => 'License removed successfully']);
         } catch (\Exception $e) {
             return response()->json(['error' => 'License remove failed']);
         }
