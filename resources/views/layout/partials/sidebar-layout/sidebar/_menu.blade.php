@@ -408,10 +408,10 @@
                     <span class="menu-arrow"></span>
                 </span>
                 <div class="menu-sub menu-sub-accordion">
-                    @can('Add new staff')
-                        <div class="menu-item pt-1">
-                            <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
-                               href="{{ route('hr.staff.create') }}">
+                    @can('Add New Staff')
+                    <div class="menu-item pt-1">
+                        <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+                            href="{{ route('hr.staff.create') }}">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>

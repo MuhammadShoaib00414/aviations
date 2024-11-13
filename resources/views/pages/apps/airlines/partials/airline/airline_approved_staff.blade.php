@@ -1,10 +1,11 @@
 <div class="add-search row align-items-center mt-md-1">
     <div id="flash-message-container"></div>
-<style>
-    .ms-options-wrap > button:focus, .ms-options-wrap > button {
-    height: 30px;
-}
-</style>
+    <style>
+        .ms-options-wrap>button:focus,
+        .ms-options-wrap>button {
+            height: 30px;
+        }
+    </style>
 
     @if ($mode == 'edit')
     <div class="add-button px-1 ms-2 col-lg-4 d-flex">
@@ -23,11 +24,11 @@
             <div class="row mt-2">
                 <div class="col searchCol ">
                     <div class="d-flex align-items-center position-relative">
-                        <i  >
+                        <i>
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="approvedairlineOperatorSearch" name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search" fdprocessedid="1ijwd">
+                        <input type="text" data-kt-docs-table-filter="search" id="approvedairlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search" fdprocessedid="1ijwd">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -166,17 +167,20 @@
     </table>
 </div>
 @push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/@flasher/flasher@latest/dist/flasher.min.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/@flasher/flasher@latest/dist/flasher.min.js"></script> -->
 
 <script>
     $(document).ready(function() {
-
+        if ($.fn.DataTable.isDataTable('#approvedstaff')) {
+            $('#approvedstaff').DataTable().destroy();
+        }
+        
         var approvedstaff = $('#approvedstaff').DataTable({
             "pageLength": 500,
             "scrollX": true,
             "fixedHeader": true,
             "fixedColumns": {
-                leftColumns: 5
+                leftColumns: 2
             },
             "language": {
                 "paginate": {
@@ -189,14 +193,12 @@
             }
         });
 
-        // Custom search on keyup
         $('#approvedairlineOperatorSearch').on('keyup', function() {
             approvedstaff.search($('#approvedairlineOperatorSearch').val()).draw();
         });
 
-        // Handle AJAX request on button click
         $('#authorizeAccessButton').on('click', function() {
-            let selectedEmployees = $('#employeeSelection').val(); // Get selected employee IDs
+            let selectedEmployees = $('#employeeSelection').val();
 
             if (!selectedEmployees || selectedEmployees.length === 0) {
                 alert('Please select at least one employee.');
@@ -213,17 +215,17 @@
                 },
                 dataType: 'json',
                 success: function(response) {
-                    console.log('Server response:', response); // Debug line
+                    console.log('Server response:', response);
                     if (response.success) {
-                        // Fetch the Flasher message from the server
+                        // Show flash message
                         $.get('/get-flash-message', function(flasherHtml) {
-                            $('#flash-message-container').html(flasherHtml); // Replace the flash message container content
+                            $('#flash-message-container').html(flasherHtml);
                         });
-                        // approvedstaff.ajax.reload(null, false);
-                        approvedstaff.draw(false);
 
+                        approvedstaff.ajax.reload();
+
+                        $('#employeeSelection').val(null).trigger('change');
                     }
-
                 },
                 error: function(xhr) {
                     console.error("An error occurred: ", xhr);
@@ -235,9 +237,8 @@
                     }
                 }
             });
-
-
         });
+
     });
 </script>
 @endpush

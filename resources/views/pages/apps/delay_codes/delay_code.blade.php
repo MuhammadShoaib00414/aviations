@@ -19,11 +19,14 @@
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
+                
+                     @can('Delay Codes Create')
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                         data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
                         <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                         Add New Delay
                     </button>
+                    @endcan
                 </div>
             </div>
         </div>
@@ -99,12 +102,15 @@
     </div>
 
     <div class="delete-data fw-medium fs-5 dc-desk row">
+        @can('Delay Codes Delete')
         <div class="col-sm-7 d-flex ps-4 align-items-center mt-1">
             <input class=" border border-1 border-black mt-1 me-2 select-all-checkbox h-15px w-15px " type="checkbox"
                 id="selectAllCheckbox" aria-label="Select All">
             <p class="mb-0">Select All</p>
             <button type="button" class="deleteBtn rounded fs-7 py-1 ms-2 h-25px">Delete selected Delay Codes</button>
         </div>
+        @endcan
+        @can('Delay Codes Edit')
         <div class="col-lg-5 col-sm-6">
             <div class="d-flex justify-content-end">
                 <label class="w-150px">Notification Group</label>
@@ -117,6 +123,7 @@
                 <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-selected-btn">Apply</button>
             </div>
         </div>
+        @endcan
     </div>
 
     <div class="data-table table-responsive align-middle">
@@ -625,14 +632,20 @@
                             class: 'text-nowrap',
                             render: function(data, type, row) {
                                 var actions = '';
+                                var canEdit = @json(auth()->user()->can('Delay Codes Edit'));
+                                var canDelete = @json(auth()->user()->can('Delay Codes Delete'));
                                 var editUrl = "{{ route('admin.airline.delaycodes.update', ':id') }}"
                                     .replace(':id', row.id);
+                                    if (canEdit) {
                                 actions +=
                                     '<button  class="editBtn rounded-start" id="edit-delay" data-toggle="modal" data-target="#Editnewdelaymodal" data-id="' +
                                     row.id + '">Edit</button>';
+                                    }
+                                    if (canDelete) {
                                 actions += '<button id="delaydlt-btn_' + row.id +
                                     '" class="deleteBtn rounded-end" data-id="' + row.id +
                                     '">Delete</button>';
+                                    }
                                 return actions;
                             }
                         }
@@ -880,7 +893,7 @@
                     } else {
                         alert('Please select items and an email notification group to apply entries.');
                     }
-                });
+                }); 
                 $('.delete-selected-btn').click(function() {
                     var selectedIds = $('.select-checkbox:checked').map(function() {
                         return $(this).val();
