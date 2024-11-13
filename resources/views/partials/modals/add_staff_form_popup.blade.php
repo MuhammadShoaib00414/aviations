@@ -41,7 +41,7 @@
                             $desplayEmployees='';
                             foreach ($rosterServiceEmps as $rosterServiceEmp){
                                 $excludedEmployeeIds[]=$rosterServiceEmp->employee_id;
-                                $empname=$rosterServiceEmp->get_employee->first_name??'' . $rosterServiceEmp->get_employee->last_name??'';
+                                $empname=$rosterServiceEmp->get_employee->first_name??'';
                                  
                                 $desplayEmployees=$desplayEmployees.'<span class="fs-8">'.$empname.'</span><br>';
                            
