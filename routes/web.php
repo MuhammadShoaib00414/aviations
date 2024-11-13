@@ -142,7 +142,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
     // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
 
-    Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index');
+    Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration');
 
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
     Route::get('/', [DashboardController::class, 'index']);
@@ -251,7 +251,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/hr/designation', DesignationController::class);
         Route::resource('/hr/document', DocumentController::class);
 
-        Route::get('/Shifts', [MainDepartmentController::class, 'shift_index'])->name('shift.index');
+        Route::get('/Shifts', [MainDepartmentController::class, 'shift_index'])->name('shift.index')->middleware('can:Departments Shifts');
         Route::post('/Shifts/store', [MainDepartmentController::class, 'shift_store'])->name('shift.store');
         Route::put('/Shifts/{id}/update', [MainDepartmentController::class, 'shift_update'])->name('shift.update');
 
@@ -406,7 +406,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         //EmailNotification-Crud Operation
-        Route::get('/emailNotificationGroups', [EmailNotificationGroupController::class, 'index'])->name('emailNotificationGroups.index');
+        Route::get('/emailNotificationGroups', [EmailNotificationGroupController::class, 'index'])->name('emailNotificationGroups.index')->middleware('can:Delay Diversion View');
         Route::post('/emailNotificationGroups', [EmailNotificationGroupController::class, 'store'])->name('emailNotificationGroups.store');
         Route::get('/emailNotificationGroups/{id}/edit', [EmailNotificationGroupController::class, 'edit'])->name('emailNotificationGroups.edit');
         Route::put('/emailNotificationGroups/{id}', [EmailNotificationGroupController::class, 'update'])->name('emailNotificationGroups.update');
@@ -611,14 +611,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
 
-        Route::resource('leave-hierarchy', LeaveHierarchyController::class);
+        Route::resource('leave-hierarchy', LeaveHierarchyController::class)->middleware('can:Leave Hierarchy');
         Route::post('/leave-hierarchy/{id}', [LeaveHierarchyController::class, 'update']);
         // Update a position
         Route::put('/leave-hierarchy-positions/{position}', [LeaveHierarchyController::class, 'updatePositionName'])->name('positions.updatePositionName');
 
 
         // publicholiday
-        Route::resource('public-holiday', PublicHolidayController::class);
+        Route::resource('public-holiday', PublicHolidayController::class)->middleware('can:Departments Public Holiday');
         //leave
         Route::resource('leave-type', LeaveTypeController::class);
 
@@ -644,7 +644,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         //department
-        Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index');
+        Route::get('/departments', [DepartmentController::class, 'index'])->name('departments.index')->middleware('can:Departments');
         Route::get('/departments/create', [DepartmentController::class, 'create'])->name('departments.create');
         Route::post('/departments', [DepartmentController::class, 'store'])->name('departments.store');
         Route::put('/update/{id}', [DepartmentController::class, 'update'])->name('departments.update');
@@ -656,13 +656,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::put('/sub-departments/{id}', [DepartmentController::class, 'updatesubdepartment'])->name('sub-departments.updatesubdepartment');
         Route::post('/department/{departmentId}/sub-departments', [DepartmentController::class, 'storesubdepartments'])->name('departments.sub_departments-store');
         // positions
-        Route::resource('department-positions', PositionController::class);
-        Route::get('/positions-department/{id}', [PositionController::class, 'SepratePositions']);
+        Route::resource('department-positions', PositionController::class)->middleware('can:Positions');
+        Route::get('/positions-department/{id}', [PositionController::class, 'SepratePositions'])->middleware('can:Department Position');
 
         Route::post('/positions-update/{id}', [PositionController::class, 'updateReportTo'])->name('positions.updateReportTo');
 
         // department-Organization
-        Route::resource('department-organisation', OrganizationController::class);
+        Route::resource('department-organisation', OrganizationController::class)->middleware('can:Department Organization');
         Route::get('/organisation-department/{id}', [OrganizationController::class, 'SeprateOrganisation']);
 
 
@@ -718,7 +718,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //Flight Tracker End
 
-        // Route::view('/publicholiday','pages.apps.public-holiday.publicholiday');
         Route::view('/User-Tracking', 'pages.apps.user-tracking.index');
         // Route::get('modulespermissions',function(){
 
@@ -747,13 +746,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/OPS-report', 'pages.apps.occ.ops-report');
         Route::view('/Licence-Approval', 'pages.apps.license-approval.index');
         // Route::view('/Modules','pages.apps.modules.index');
-        Route::view('/Organisation', 'pages.apps.organisation.organisation');
+        // Route::view('/Organisation', 'pages.apps.organisation.organisation');
         Route::view('/Telephone-Directory', 'pages.apps.telephone-directory.index');
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
         // Route::view('/Department','pages.apps.Department.index');
-        Route::view('/Department-position', 'pages.apps.Department.inner-position');
-        Route::view('/Department-organisation', 'pages.apps.Department.inner-organisation');
-        Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index');
+        // Route::view('/Department-position', 'pages.apps.Department.inner-position');
+        // Route::view('/Department-organisation', 'pages.apps.Department.inner-organisation');
+        Route::get('/Delay-codes', [AdminDelayCodeController::class, 'index'])->name('pages.apps.delay_codes.delay_code.index')->middleware('can:Delay Codes View');
     });
     Route::get('/profile', [UserManagementController::class, 'profile'])->name('profile');
 });

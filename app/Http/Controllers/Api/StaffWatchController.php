@@ -162,6 +162,10 @@ class StaffWatchController extends Controller
                                 $service_type    = 'A';
                                 $displayStdSta = "<b> {$displayArrivalTime}</b>";
                             }
+                            elseif ($roster_service_data->turn_around_service > 0) {
+                                $service_type    = 'T';
+                                $displayStdSta = "<b>{$displayDepartureTime}".'-'."{$displayArrivalTime}</b>";
+                            }
 
 
                             $flight_info=$roster_flight->flight_info??'';
@@ -233,10 +237,15 @@ class StaffWatchController extends Controller
                     'airline_sla_services.arrival_service',
                     'airline_sla_services.turnaround_service',
                     'airline_sla_services.departure_service',
+                    'airline_sla_services.turn_report_type',
+                    'airline_sla_services.turn_release_type',
+                    'airline_sla_services.turn_release_time',
+                    'airline_sla_services.turn_report_time',
                     DB::raw('COALESCE(airline_sla_services.dep_staff_req, 0) as dep_staff_req'),
                     DB::raw('COALESCE(airline_sla_services.arr_staff_req, 0) as arr_staff_req'),
                     DB::raw('COALESCE(airline_sla_services.turn_staff_req, 0) as turn_staff_req'),
                     'flights.flight_info',
+                    'flights.master_id',
                     'flights.airline_id',
                     'flights.id as flight_id',
                     'flights.scheduled_arrival_time',
@@ -294,10 +303,15 @@ class StaffWatchController extends Controller
                 'airline_sla_services.arrival_service',
                 'airline_sla_services.turnaround_service',
                 'airline_sla_services.departure_service',
+                'airline_sla_services.turn_report_type',
+                'airline_sla_services.turn_release_type',
+                'airline_sla_services.turn_release_time',
+                'airline_sla_services.turn_report_time',
                 DB::raw('COALESCE(airline_sla_services.dep_staff_req, 0) as dep_staff_req'),
                 DB::raw('COALESCE(airline_sla_services.arr_staff_req, 0) as arr_staff_req'),
                 DB::raw('COALESCE(airline_sla_services.turn_staff_req, 0) as turn_staff_req'),
                 'flights.flight_info',
+                'flights.master_id',
                 'flights.airline_id',
                 'flights.id as flight_id',
                 'flights.scheduled_arrival_time',
@@ -357,10 +371,15 @@ class StaffWatchController extends Controller
             'airline_sla_services.arrival_service',
             'airline_sla_services.turnaround_service',
             'airline_sla_services.departure_service',
+            'airline_sla_services.turn_report_type',
+            'airline_sla_services.turn_release_type',
+            'airline_sla_services.turn_release_time',
+            'airline_sla_services.turn_report_time',
             DB::raw('COALESCE(airline_sla_services.dep_staff_req, 0) as dep_staff_req'),
             DB::raw('COALESCE(airline_sla_services.arr_staff_req, 0) as arr_staff_req'),
             DB::raw('COALESCE(airline_sla_services.turn_staff_req, 0) as turn_staff_req'),
             'flights.flight_info',
+            'flights.master_id',
             'flights.airline_id',
             'flights.id as flight_id',
             'flights.scheduled_arrival_time',
@@ -405,7 +424,35 @@ class StaffWatchController extends Controller
         $sla_flights = $departure_flights->unionAll($arrival_flights)->unionAll($turnaround_flights)->get();
         if($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
-                $scheduled_times =$this->calculateFlightTime($sla_flight->std, $sla_flight->sta, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time , $sla_flight->arr_release_time, $sla_flight->departure_service , $sla_flight->arrival_service, $sla_flight->turnaround_service);
+                if($sla_flight->turnaround_service==1){
+                  
+                    $turn_paired = DB::table('flight_numbers')
+                        ->join('flights', function($join) {
+                            $join->on('flight_numbers.flight_info', '=', DB::raw('flights.flight_info COLLATE utf8mb4_unicode_ci'));
+                        })
+                        ->join('airline_sla', 'airline_sla.airline_id', '=', 'flights.airline_id')
+                        ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
+                        ->select(
+                            'flight_numbers.flight_info',
+                            'flights.std',
+                            'airline_sla_services.id as service_id',
+                            'airline_sla_services.name',
+                            'airline_sla_services.abbr',
+                            'airline_sla_services.turn_report_type',
+                            'airline_sla_services.turn_release_type',
+                            'airline_sla_services.turn_release_time',
+                            'airline_sla_services.turn_report_time'
+                        )
+                        ->where('flight_numbers.paired_id', $sla_flight->master_id)
+                        ->where('airline_sla_services.turnaround_service', 1)
+                        ->where('airline_sla_services.turn_staff_req', '>', 0)
+                        ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
+                        ->first();
+
+                    $scheduled_times =$this->calculateTurnaroundFlightTime($turn_paired->std, $sla_flight->sta, $sla_flight->turn_report_type, $sla_flight->turn_release_type, $turn_paired->turn_report_type, $turn_paired->turn_release_type, $turn_paired->turn_release_time, $turn_paired->turn_report_time, $sla_flight->turn_report_time , $sla_flight->turn_release_time);
+                }else{
+                    $scheduled_times =$this->calculateFlightTime($sla_flight->std, $sla_flight->sta, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time , $sla_flight->arr_release_time, $sla_flight->departure_service , $sla_flight->arrival_service);
+                }
                 $departureTime      = Carbon::parse($scheduled_times['startTime']);
                 $arrivalTime        = Carbon::parse($scheduled_times['endTime']);
                 $arrival_count      = $sla_flight->arr_staff_req ?? 0;
@@ -416,8 +463,18 @@ class StaffWatchController extends Controller
                 if($loop_count > $staff_count){
                     $loop_count = $loop_count- $staff_count;
                 }
-                $displayArrivalTime = Carbon::parse($sla_flight->sta)->format('H:i');
-                $displayDepartureTime = Carbon::parse($sla_flight->std)->format('H:i');
+
+                if ($sla_flight->turnaround_service == 1) {
+                    $flight_info = $turn_paired->flight_info;
+                    $displayArrivalTime = Carbon::parse($arrivalTime)->format('H:i');
+                    $displayDepartureTime = Carbon::parse($departureTime)->format('H:i');
+                } else {
+                    $flight_info = $sla_flight->flight_info;
+                    $displayArrivalTime = Carbon::parse($sla_flight->sta)->format('H:i');
+                    $displayDepartureTime = Carbon::parse($sla_flight->std)->format('H:i');
+                }
+                
+                
                 $minutesDifference = $arrivalTime->diffInMinutes($departureTime);
 
                 
@@ -432,17 +489,17 @@ class StaffWatchController extends Controller
                     $service_type       = 'T';
                 }
 
+                
 
-
-                $display="<span >{$sla_flight->flight_info}<br><span>{$sla_flight->abbr}</span></span>";
+                $display="<span >{$flight_info}<br><span>{$sla_flight->abbr}</span></span>";
                 if($minutesDifference > 45){
                     $display="<span class='d-flex'><span class='IconCircle'>{$service_type}</span><span class='ms-1'>{$sla_flight->abbr}</span></span>
                     </span><span class='text-center'>{$displayStdSta}</span>
-                            <span class='text-center'>{$sla_flight->flight_info}<br><span>{$sla_flight->aircraft_type_name}";
+                            <span class='text-center'>{$flight_info}<br><span>{$sla_flight->aircraft_type_name}";
                 }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
                     $display = "<span><span class='ms-1 IconCircle'>{$service_type}</span><span class='ms-1'>{$sla_flight->abbr}</span></span>
                     </span>
-                            <span class='text-center'>{$sla_flight->flight_info}<br><span>{$sla_flight->aircraft_type_name}";
+                            <span class='text-center'>{$flight_info}<br><span>{$sla_flight->aircraft_type_name}";
                 }
 
 

@@ -21,7 +21,7 @@
 
         <div class="row">
         @foreach ($flights as $key => $flight)
-            @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
+            @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service, $flight->turnaround_service))
             @php($rosterServiceEmps=getRosterServices($roster->id??0, $flight_id, 0,  $flight->service_id))
             
             <div class="col-sm-3 mt-2">
@@ -41,16 +41,19 @@
                             $desplayEmployees='';
                             foreach ($rosterServiceEmps as $rosterServiceEmp){
                                 $excludedEmployeeIds[]=$rosterServiceEmp->employee_id;
-                                $desplayEmployees=$desplayEmployees.'<span class="fs-8">'.$rosterServiceEmp->get_employee->first_name.' '.$rosterServiceEmp->get_employee->last_name .'</span><br>';
+                                $empname=$rosterServiceEmp->get_employee->name??'';
+                                 
+                                $desplayEmployees=$desplayEmployees.'<span class="fs-8">'.$empname.'</span><br>';
+                           
                             }
                             $excludedEmployeeIds = array_unique($excludedEmployeeIds);
                                 $filteredEmployees = $employees->filter(function ($employee) use ($excludedEmployeeIds) {
                                     return !in_array($employee->id, $excludedEmployeeIds);
                                 });
                             ?>
-                            <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-calc_time="{{ timeDiff($times['startTime'],$times['endTime']) }}" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
+                            <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-calc_time="{{ timeDiff($times['startTime'],$times['endTime']) }}" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-turnaround_service="{{ $flight->turnaround_service }}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
                                 @foreach ($filteredEmployees as $employee)
-                                    <option value="{{ $employee->id }}" >{{ $employee->first_name }} {{ $employee->last_name }}</option>
+                                    <option value="{{ $employee->id }}" >{{ $employee->first_name??'' }} {{ $employee->last_name??'' }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -72,7 +75,7 @@
         @php($serviceCount = [])
         @foreach ($rosterServices as $rosterService)
             <?php
-            $serviceKey = $rosterService->service->sla_service->abbr . '-' . $rosterService->service->service_id . '-' . $flights[0]->departure_service . '-' . $flights[0]->arrival_service;
+            $serviceKey = $rosterService->service->sla_service->abbr . '-' . $rosterService->service->service_id . '-' . $flights[0]->departure_service . '-' . $flights[0]->arrival_service . '-' . $flights[0]->turnaround_service;
             $serviceCount[$serviceKey] = ($serviceCount[$serviceKey] ?? 0) + 1;
             $isDuplicate = $serviceCount[$serviceKey] > 1;
             $displayClass = $isDuplicate ? 'display-n' : '';
@@ -87,8 +90,8 @@
                     <div class="row mb-1">
                         <div class="col-10 p-0">
                             <div class="input-group align-items-style">
-                                <input type="hidden" name="employee_id[]" value="{{ $rosterService->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service->service_id }}">
-                                <label>{{ $rosterService->get_employee->first_name }} {{ $rosterService->get_employee->last_name }}</label>&nbsp;
+                                <input type="hidden" name="employee_id[]" value="{{ $rosterService->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-turnaround_service="{{ $flights[0]->turnaround_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service->service_id }}">
+                                <label>{{ $rosterService->get_employee->first_name??'' }} {{ $rosterService->get_employee->last_name??'' }}</label>&nbsp;
                                 <button class="rounded deleteBtn removeRow mb-1 mt-1 h-15 fs-9">X</button>
                             </div>
                         </div>
@@ -270,6 +273,7 @@
                     var service_id = $dropdown.data('service_id');
                     var departure_service = $dropdown.data('departure_service');
                     var arrival_service = $dropdown.data('arrival_service');
+                    var turnaround_service = $dropdown.data('turnaround_service');
                     var start_time = $dropdown.data('start_time');
                     var end_time = $dropdown.data('end_time');
                     var calc_time = $dropdown.data('calc_time');
@@ -280,7 +284,7 @@
                         var employee_id = $(this).val();
                         var employee_name = $(this).text();
 
-                        let serviceKey = `${abbr}-${service_id}-${departure_service}-${arrival_service}`;
+                        let serviceKey = `${abbr}-${service_id}-${departure_service}-${arrival_service}-${turnaround_service}`;
 
                         uniqueServices[serviceKey] = (uniqueServices[serviceKey] || 0) + 1;
                         let displayClass = uniqueServices[serviceKey] > 1 ? "display-n" : "";
@@ -295,7 +299,7 @@
                                     <div class="row mb-1">
                                         <div class="col-10 p-0">
                                             <div class="input-group align-items-style">
-                                                <input type="hidden" name="employee_id[]" value="` + employee_id + `" data-arrival_service="` + arrival_service + `" data-departure_service="` + departure_service + `" data-service_id="` + service_id + `">
+                                                <input type="hidden" name="employee_id[]" value="` + employee_id + `" data-arrival_service="` + arrival_service + `" data-turnaround_service="` + turnaround_service + `" data-departure_service="` + departure_service + `" data-service_id="` + service_id + `">
                                                 <label>` + employee_name + `</label>
                                             </div>
                                         </div>
@@ -458,6 +462,7 @@
                         service_id       : $(this).data('service_id'),
                         departure_service: $(this).data('departure_service'),
                         arrival_service  : $(this).data('arrival_service'),
+                        turnaround_service: $(this).data('turnaround_service'),
                         employee_id      : $(this).val()
                     };
                 }).get();

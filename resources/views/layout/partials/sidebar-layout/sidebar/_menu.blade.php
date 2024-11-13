@@ -291,7 +291,7 @@
                         </a>
                     </div>
                     @endCan
-                   
+
                     {{-- <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('user-management/users')}}"
                             target="_blank">
@@ -301,8 +301,8 @@
                             <span class="menu-title">Users Admin</span>
                         </a>
                     </div> --}}
-                  
-                   
+
+
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('User-Modules')}}"
                             target="_blank">
@@ -354,7 +354,7 @@
                     <span class="menu-arrow"></span>
                 </span>
                 <div class="menu-sub menu-sub-accordion">
-                    @can('Add new staff')
+                    @can('Add New Staff')
                     <div class="menu-item pt-1">
                         <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
                             href="{{ route('hr.staff.create') }}">
