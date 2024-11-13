@@ -4749,13 +4749,10 @@ if (!function_exists('decimalToTime')) {
                         $flight->update(['is_processed' => 1]);
 
                 } else {
-                    echo "Already Exist</br>";
                     $flight->update(['is_processed' => 1]);
                 }
             } else {
                 if (!empty($flight->aircraft)) {
-                    echo $flight->aircraft?->icao_code;
-                    echo "<br>";
                     $date   = $flight->scheduled_arrival_time;
                     $date   =  Carbon::parse($date)->format('Y-m-d');
                     try {
@@ -4835,18 +4832,20 @@ if (!function_exists('decimalToTime')) {
                                 Log::info('getFlightDataByAircraftReg7Days scrapper : '.$flight->id."=".$flight->flight_info."=" . $result['flight_info']);
                                 $flight->update(['is_processed' => 1]);
                             }else{
-                                $flight->update(['is_processed' => 1]);
+                                Log::error('getFlightDataByAircraftReg7Days 0 result : '.$flight->id."=".$flight->flight_info . $e->getMessage());
+                                $flight->update(['is_processed' => 5]);
                             }
                         }else {
-                            $flight->update(['is_processed' => 1]);
+                            Log::error('getFlightDataByAircraftReg7Days empty : '.$flight->id."=".$flight->flight_info . $e->getMessage());
+                            $flight->update(['is_processed' => 4]);
                         }
                     } catch (Exception $e) {
-                        $flight->update(['is_processed' => 1]);
-                        Log::error('Error occurred in getFlightDataByAircraftReg7Days function : '.$flight->id."=".$flight->aircraft?->icao_code . $e->getMessage());
+                        $flight->update(['is_processed' => 3]);
+                        Log::error('Error occurred in getFlightDataByAircraftReg7Days : '.$flight->id."=".$flight->flight_info . $e->getMessage());
                     }
                 } else {
                     Log::info('getFlightDataByAircraftReg7Days scrapper do nothing : '.$flight->id."=".$flight->flight_info);
-                        $flight->update(['is_processed' => 1]);
+                        $flight->update(['is_processed' => 3]);
                 }
             }
 
