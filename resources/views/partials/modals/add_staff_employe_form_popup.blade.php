@@ -9,11 +9,11 @@
             @foreach ($rosterServices as $rosterService)
             <div class="col-sm-3">
                 <div class="row">
-                    <div class="col-12 fs-6">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</div>
+                    <div class="col-10 text-center fs-6 ps-4">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</div>
                 </div>
                 <div class="row">
                     <div class="col-12 d-flex dynamic-row">
-                    <button class="oceanBg text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3 mb-3 selectFlight" data-flight_id="{{ $rosterService->service->flight->id }}" style="border: none;">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }} </button>&nbsp;
+                    <button class="oceanBg text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mb-3 selectFlight w-100" data-flight_id="{{ $rosterService->service->flight->id }}" style="border: none;">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }} </button>&nbsp;
                     <button class="rounded deleteBtn removeRowemp mb-3 h-25px fs-7 mt-3" data-id="{{ $rosterService->id }}">X </button>
                     </div>
                 </div>
@@ -89,6 +89,7 @@
                         service_id               : $(this).data('service_id'),
                         departure_service        : $(this).data('departure_service'),
                         arrival_service          : $(this).data('arrival_service'),
+                        turnaround_service       : $(this).data('turnaround_service'),
                         dep_release_time         : $(this).data('dep_release_time'),
                         dep_report_time          : $(this).data('dep_report_time'),
                         airline_id               : $(this).data('airline_id'),

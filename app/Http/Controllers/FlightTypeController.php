@@ -78,6 +78,9 @@ class FlightTypeController extends Controller
             $flight_type = Flighttype::create([
                 'name'  =>  $request->name,
                 'code'  =>  $request->code??null,
+                'description'  =>  $request->description??null,
+                'application'  =>  $request->application??null,
+                'content'  =>  $request->content??null,
             ]);
             if (!empty($flight_type)) {
                 $reply  =   1;
@@ -126,6 +129,9 @@ class FlightTypeController extends Controller
             $flight_type = Flighttype::where('id',$request->id)->update([
                 'name'  =>  $request->name,
                 'code'  =>  $request->code??null,
+                'description'  =>  $request->description??null,
+                'application'  =>  $request->application??null,
+                'content'  =>  $request->content??null,
             ]);
             $reply  =   1;
             $msg    =   "Flight type update successfully";
