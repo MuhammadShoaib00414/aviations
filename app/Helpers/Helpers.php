@@ -5153,7 +5153,6 @@ if (!function_exists('decimalToTime')) {
                                     if ($aircraft && !empty($aircraft->id)) {
                                         $update_data['aircraft_id'] = $aircraft->id;
                                         $history_data['aircraft_id'] = $aircraft->id;
-                                        Log::info('Update 12 AM Aircraft'. $aircraft->id);
                                     }
                                 }
 

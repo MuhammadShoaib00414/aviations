@@ -687,10 +687,10 @@ async function fetchFlightWatchData(requestData) {
     if(!intervalTL){
         startIntervalTL();
     }
-    var loading = $("#loading-fleetwatch-data");
+    // var loading = $("#loading-fleetwatch-data");
 
-    loading.show();
-
+    // loading.show();
+    $('#loader').show();
     try {
         const data = await $.ajax(requestData);
 
@@ -713,9 +713,11 @@ async function fetchFlightWatchData(requestData) {
         $("#end_visible_period").val(requestData.end_date);
 
     } catch (error) {
+        $('#loader').hide();
         toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
     } finally {
-        loading.hide();
+        $('#loader').hide();
+        // loading.hide();
         loadFlights();
     }
 }

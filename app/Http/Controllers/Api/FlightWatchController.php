@@ -198,7 +198,7 @@ class FlightWatchController extends Controller
 
             $depBlueBlink           =   "";
             $arrBlueBlink           =   "";
-
+            
             if ($schedule->flight?->update_atd) {
                 $depBlueBlink  =   "&nbsp;<div class='custom-spinner' role='status'><span class='visually-hidden'>Loading...</span></div>";
             }
@@ -207,20 +207,14 @@ class FlightWatchController extends Controller
                 $arrBlueBlink  =   "<div class='custom-spinner' role='status'><span class='visually-hidden'>Loading...</span></div>&nbsp;";
             }
 
-            // if ($schedule->departureAirport?->handling_airport === 1) {
-            //     $departure_class    = 'handling_station';
-            //     $HAFirstLetter      = $departureAirport;
-            //     if ($schedule->flight?->update_atd || $schedule->flight?->update_ata) {
-            //         $depBlueBlink  =   "&nbsp;<div class='custom-spinner' role='status'><span class='visually-hidden'>Loading...</span></div>";
-            //     }
-            // }
-            // if ($schedule->arrivalAirport?->handling_airport === 1) {
-            //     $arrival_class      = 'handling_station';
-            //     $HAFirstLetter      = $arrivalAirport;
-            //     if ($schedule->flight?->update_atd || $schedule->flight?->update_ata) {
-            //         $arrBlueBlink  =   "<div class='custom-spinner' role='status'><span class='visually-hidden'>Loading...</span></div>&nbsp;";
-            //     }
-            // }
+            if ($schedule->departureAirport?->handling_airport === 1) {
+                $departure_class    = 'handling_station';
+                $HAFirstLetter      = $departureAirport;
+            }
+            if ($schedule->arrivalAirport?->handling_airport === 1) {
+                $arrival_class      = 'handling_station';
+                $HAFirstLetter      = $arrivalAirport;
+            }
 
             $temp_airline = substr($flight_info, 0, 2);
 
@@ -561,6 +555,7 @@ class FlightWatchController extends Controller
         $jsonData['jsonData']       = $data;
         $jsonData['success']        = true;
         return response()->json($jsonData);
+
     }
 
     public function getFlights(Request $request)
