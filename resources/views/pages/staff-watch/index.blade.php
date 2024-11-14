@@ -535,7 +535,7 @@
                             let parts = idString.split('-');
                             let prefix = parts[0];
                             if (prefix == 'flight') {
-                                $('#loader').show()
+                                $('#loader').show();
                                 let flight_id = extractFlightID(opt.$trigger[0].id)
                                 let date = $('.dateFilter').val()
                                 let airport_id = $('#airport').find(":selected").val()

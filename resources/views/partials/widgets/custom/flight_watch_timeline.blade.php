@@ -634,7 +634,7 @@
             intervalId = setInterval(() => {
                 var selectedDate = $('.dateFilter').val();
                 customMethod(selectedDate);
-            }, 20000);  // 2 minutes interval 120000
+            }, 120000);  // 2 minutes interval 120000
         }
 
         async function customMethod(date, airline = [], airport = []) {
@@ -667,7 +667,7 @@
             timeline.redraw();
 
 
-            var request, loading = $("#loading-fleetwatch-data");
+            // var request, loading = $("#loading-fleetwatch-data");
             var requestData = {
                 type: "GET",
                 dataType: "JSON",
@@ -679,7 +679,6 @@
                     airport: airport
                 }
             };
-            loading.show();
 
             try {
                 const data = await $.ajax(requestData);
