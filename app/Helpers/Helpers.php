@@ -5079,13 +5079,13 @@ if (!function_exists('decimalToTime')) {
             set_time_limit(3600);
             $h_airports = Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
 
-            $currentDate = Carbon::yesterday();
-            $startDate = $currentDate->copy()->startOfDay();
-            $endDate = $currentDate->copy()->endOfDay();
+            // $currentDate = Carbon::yesterday();
+            // $startDate = $currentDate->copy()->startOfDay();
+            // $endDate = $currentDate->copy()->endOfDay();
 
-            // $targetDate = Carbon::create(2024, 11, 6);
-            // $startDate = $targetDate->copy()->startOfDay();
-            // $endDate = $targetDate->copy()->endOfDay();
+            $targetDate = Carbon::create(2024, 11, 12);
+            $startDate = $targetDate->copy()->startOfDay();
+            $endDate = $targetDate->copy()->endOfDay();
 
             $flights = Flight::where('is_processed', '<>', 2)
                 ->whereNotNull('airline_id')
@@ -5146,6 +5146,15 @@ if (!function_exists('decimalToTime')) {
 
                                     $history_data['ata'] = $ata;
                                     $history_data['old_ata'] = $flight_q->ata;
+                                }
+
+                                if (empty($flight_q->aircraft_id) && !empty($flight_data['registration'])) {
+                                    $aircraft = registerAircraft(str_replace('-', '', $flight_data['registration']), $flight_q->airline_id);
+                                    if ($aircraft && !empty($aircraft->id)) {
+                                        $update_data['aircraft_id'] = $aircraft->id;
+                                        $history_data['aircraft_id'] = $aircraft->id;
+                                        Log::info('Update 12 AM Aircraft'. $aircraft->id);
+                                    }
                                 }
 
                                 Log::info('Update 12 AM '. $flight_q->flight_info.' '. $flight_q->id.' ATD: '.$atd_val.' ATA: '.$ata_val);
