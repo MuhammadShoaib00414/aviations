@@ -36,6 +36,8 @@ var _MS_PER_DAY = 1000 * 60 * 60 * $timelinePeriod,
     TURNAROUND_SERVICE = "turnaround_service";
 
 function initializeTime(){
+    $('#loader').show();
+    
     updateTime();
     window.setInterval(updateTime, 1000);
 }
@@ -690,7 +692,6 @@ async function fetchFlightWatchData(requestData) {
     // var loading = $("#loading-fleetwatch-data");
 
     // loading.show();
-    $('#loader').show();
     try {
         const data = await $.ajax(requestData);
 

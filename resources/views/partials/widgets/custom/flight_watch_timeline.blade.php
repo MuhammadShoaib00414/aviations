@@ -667,7 +667,7 @@
             timeline.redraw();
 
 
-            // var request, loading = $("#loading-fleetwatch-data");
+            var request, loading = $("#loading-fleetwatch-data");
             var requestData = {
                 type: "GET",
                 dataType: "JSON",
@@ -679,6 +679,7 @@
                     airport: airport
                 }
             };
+            loading.show();
 
             try {
                 const data = await $.ajax(requestData);
