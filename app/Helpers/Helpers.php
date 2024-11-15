@@ -5079,13 +5079,13 @@ if (!function_exists('decimalToTime')) {
             set_time_limit(3600);
             $h_airports = Airport::where('handling_airport',1)->orderBy('iata_code','ASC')->pluck('id')->toArray();
 
-            // $currentDate = Carbon::yesterday();
-            // $startDate = $currentDate->copy()->startOfDay();
-            // $endDate = $currentDate->copy()->endOfDay();
+            $currentDate = Carbon::yesterday();
+            $startDate = $currentDate->copy()->startOfDay();
+            $endDate = $currentDate->copy()->endOfDay();
 
-            $targetDate = Carbon::create(2024, 11, 12);
-            $startDate = $targetDate->copy()->startOfDay();
-            $endDate = $targetDate->copy()->endOfDay();
+            // $targetDate = Carbon::create(2024, 11, 12);
+            // $startDate = $targetDate->copy()->startOfDay();
+            // $endDate = $targetDate->copy()->endOfDay();
 
             $flights = Flight::where('is_processed', '<>', 2)
                 ->whereNotNull('airline_id')
