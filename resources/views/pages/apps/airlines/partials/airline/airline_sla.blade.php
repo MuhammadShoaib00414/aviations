@@ -26,10 +26,6 @@
             box-sizing: inherit !important;
             border: solid 1px !important;
         }
-        .fixedHeader-floating{
-            table-layout: auto !important;
-            width: auto !important;
-        }
     </style>
 @endpush
 
@@ -883,6 +879,23 @@
 
 @push('scripts')
     <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const table = document.querySelector('.table.mt-4.align-middle.dataTable');
+
+    if (table) {
+        let timeout;
+        
+        window.addEventListener('scroll', function () {
+            clearTimeout(timeout);
+            timeout = setTimeout(() => {
+                // Apply styles after scrolling stops
+                table.style.setProperty('width', '0px', 'important');
+                table.style.setProperty('table-layout', 'auto', 'important');
+            }, 100); // Adjust debounce delay as needed
+        });
+    }
+});
+
         // $(".kt_datepicker_8").flatpickr({
         //     enableTime: true,
         //     noCalendar: true,
