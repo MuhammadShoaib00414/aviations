@@ -22,6 +22,13 @@
         #serviceSettingEditModal .ms-options-wrap .ms-options {
             min-width: 170px !important;
         }
+        table.dataTable td, table.dataTable th {
+            box-sizing: inherit !important;
+            border: solid 1px !important;
+        }
+        .fixedHeader-floating{
+            table-layout: auto !important;
+        }
     </style>
 @endpush
 
@@ -920,7 +927,7 @@
                     },
                     {
                         data: 'abbr',
-                        class: 'text-nowrap text-start h-40px w-50px'
+                        class: 'text-nowrap text-start h-40px '
                     },
 
                     {
