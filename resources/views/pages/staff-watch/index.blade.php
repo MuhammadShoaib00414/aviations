@@ -458,6 +458,32 @@
                 </div>
             </div>
         </div>
+
+        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog"
+             aria-labelledby="toddlersLabel" aria-modal="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content bg-light modal-dialog-centered">
+                    <div class="modal-header width-i darkbluebg text-white py-0 px-2">
+                        <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            <span id="heading">view</span>
+                        </h5>
+
+                        <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                                aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body py-4 viewStafffFormBody" id="viewStafffFormBody" style="width: 100%">
+
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        
     @endcan
     <!-- Add new flight modal End -->
     @push('scripts')
@@ -576,8 +602,25 @@
                                 });
                             }
                         }
+                        if (key === "view") {
+                            $.ajax({
+                                url: "{{url('api/staff-watch/view-flight-details')}}",
+                                method: 'GET',
+                                success: function (data) {
+                                    $("#viewStafffFormBody").html(data);
+                                    $("#viewStaffModalMain").modal('show');
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
                     },
                     items: {
+                        "view": {name: "View ALL SLA", icon: "paste"},
                         "new": {name: "Assign Staff", icon: "add"}
                     }
                 });
@@ -735,8 +778,25 @@
                             });
                             $('#loader').hide();
                         }
+                        if (key === "view") {
+                            $.ajax({
+                                url: "{{url('api/staff-watch/view-flight-details')}}",
+                                method: 'GET',
+                                success: function (data) {
+                                    $("#viewStafffFormBody").html(data);
+                                    $("#viewStaffModalMain").modal('show');
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+                        }
                     },
                     items: {
+                        "view": {name: "View ALL SLA", icon: "paste"},
                         "new": {name: "Edit SLA", icon: "add"},
                         "remove": {name: "Remove SLA", icon: "delete"}
                     }

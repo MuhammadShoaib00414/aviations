@@ -672,4 +672,11 @@ class StaffWatchController extends Controller
 
         return view('partials.modals.add_staff_employe_data', compact('flights', 'employee_id', 'roster_id'));
     }
+
+
+    public function viewFlightDetails(Request $request)
+    {
+        return view('partials.modals.satff_watch.view_flight_details');
+
+    }
 }
