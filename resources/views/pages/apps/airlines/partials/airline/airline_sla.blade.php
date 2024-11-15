@@ -884,29 +884,6 @@
 
 @push('scripts')
     <script>
-
-let timeout;
-
-document.addEventListener("DOMContentLoaded", function () {
-    const table = document.querySelector('.table.mt-4.align-middle.dataTable');
-    console.log('11')
-
-    if (table) {
-        console.log('222')
-        window.addEventListener('scroll', function () {
-            console.log('333')
-            clearTimeout(timeout);
-            
-            timeout = setTimeout(function () {
-                console.log('44')
-                // Apply styles after the mouse stops moving for 100ms
-                table.style.setProperty('width', '0px', 'important');
-                table.style.setProperty('table-layout', 'auto', 'important');
-            }, 100); // Delay execution to improve performance
-        });
-    }
-});
-
         // $(".kt_datepicker_8").flatpickr({
         //     enableTime: true,
         //     noCalendar: true,
