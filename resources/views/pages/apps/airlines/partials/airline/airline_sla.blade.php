@@ -15,7 +15,7 @@
             border: none;
         }
 
-        #serviceSettingModal .ms-options-wrap .ms-options {
+        /*#serviceSettingModal .ms-options-wrap .ms-options {
             min-width: 170px !important;
         }
 
@@ -28,7 +28,7 @@
         }
         .fixedHeader-floating{
             table-layout: auto !important;
-        }
+        }*/
     </style>
 @endpush
 
@@ -1131,7 +1131,7 @@
 
 
         $(document).ready(function () {
-            initializeDataTable();
+            // initializeDataTable();
             // var headerHeight = $('#kt_app_header').outerHeight(); // Adjust the selector if needed
 
             // $('.dataTables_scrollHead').css('top', headerHeight + 'px');
@@ -1158,6 +1158,10 @@
                 e.preventDefault();
                 var selectedAirportId = $(this).data('airport-id');
                 initializeDataTable(selectedAirportId);
+            });
+
+            $('#sla').on('click', function (e) {
+                initializeDataTable();
             });
 
             $('.all-airports-tab').on('click', function (e) {

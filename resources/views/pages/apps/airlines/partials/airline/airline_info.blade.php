@@ -1,17 +1,17 @@
 
-<table class="table  dataTable no-footer mt-4 align-middle" id="kt_table_handling_airline_info">
-    <thead>
-        <tr>
-            <th nowrap="nowrap"  class="text-center align-middle px-0 w-1">No.</th>
-            <th nowrap="nowrap"  class="text-center align-middle px-0">Logo</th>
-            <th nowrap="nowrap"  class="text-center align-middle px-0">Name</th>
-            <th nowrap="nowrap" class="text-center align-middle px-0">IATA</th>
-            <th nowrap="nowrap" class="text-center align-middle px-0">ICAO</th>
-        </tr>
-
-    </thead>
-    <tbody></tbody>
-</table>
+<div class="table-responsive ">
+    <table class="table  no-footer mt-4 align-middle" id="kt_table_handling_airline_info">
+        <thead>
+            <tr>
+                <th nowrap="nowrap"  class="text-center align-middle px-0 w-1">No.</th>
+                <th nowrap="nowrap"  class="text-center align-middle px-0">Logo</th>
+                <th nowrap="nowrap"  class="text-center align-middle px-0">Name</th>
+                <th nowrap="nowrap" class="text-center align-middle px-0">IATA</th>
+                <th nowrap="nowrap" class="text-center align-middle px-0">ICAO</th>
+            </tr>
+        </thead>
+    </table>
+</div>
 @push('scripts')
 <script>
     $('#airline_info').on('click', function () {
@@ -19,6 +19,9 @@
 
             $('#kt_table_handling_airline_info').DataTable().destroy();
         }
+
+        // var table_1 = $('#kt_table_handling_airline_info').DataTable();
+        // table_1.destroy();
 
         Airline_Info_tables = $('#kt_table_handling_airline_info').DataTable({
             processing: true,
@@ -31,12 +34,15 @@
             paging: false,
             reportName: "Export Handling Airlines Infos",
             lengthChange: false,
-            fixedHeader: true,
-            scrollX: false,
-            fixedColumns: {
-                leftColumns: 3,
-                rightColumns: 1
+            fixedHeader: {
+                header: true,
+                footer: false
             },
+            scrollX: true,
+            // fixedColumns: {
+            //     leftColumns: 3,
+            //     rightColumns: 1
+            // },
             order: [[2, 'asc']], // Order by the 'name' column (index 2)
 
             ajax: {
