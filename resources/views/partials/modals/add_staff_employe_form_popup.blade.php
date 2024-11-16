@@ -1,7 +1,7 @@
 <div class="tab-pane" style="width: 100%">
     <label>Employee:<b> {{ $employee_name??'' }}</b></label>
     <label class="float-end">Airport:<b> {{ $airport_name??'' }}</b></label>
-    @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id ))
+    @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id,0,0 ))
     @if($rosterServices)
         <hr>
         <div class="row">
@@ -29,7 +29,7 @@
             <option value="" selected disabled>Select Flight</option>
 
             @foreach ($flights as $flight)
-                <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }} {{ $flight->itinerary }}  @if($flight->departure_airport_id==$airport_id) STD:{{dateTimeFormate($flight->std,'H:i')}} @elseif($flight->arrival_airport_id==$airport_id) STA:{{dateTimeFormate($flight->sta,'H:i')}}@endif</option>
+                <option value="{{ $flight->flight_id }}" data-turnaround_service="{{ $flight->turnaround_service??0 }}" data-arrival_service="{{ $flight->arrival_service??0 }}" data-departure_service="{{$flight->departure_service??0}}">{{ $flight->flight_info }} {{ $flight->itinerary }}  @if($flight->departure_airport_id==$airport_id) STD:{{dateTimeFormate($flight->std,'H:i')}} @elseif($flight->arrival_airport_id==$airport_id) STA:{{dateTimeFormate($flight->sta,'H:i')}}@endif</option>
             @endforeach
         </select>
         <div class="row flightData w-100" style="margin-left: 0.10rem">

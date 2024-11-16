@@ -34,8 +34,8 @@
 <hr class="my-3">
 <div class="row px-0">
     @foreach ($flights as $flight)
-        @php($total_staff_reqs = $flight->arr_staff_req??0 + $flight->dep_staff_req??0)
-        @php($rosterServiceEmps=getRosterServices($roster_id??0, $flight->flight_id, 0,  $flight->service_id))
+        @php($total_staff_reqs = ($flight->arr_staff_req??0) + ($flight->dep_staff_req??0) + ($flight->turn_staff_req??0))
+        @php($rosterServiceEmps=getRosterServices($roster_id??0, $flight->flight_id, 0,  $flight->service_id, $service_type))
         @php($calTimes=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service, $flight->turnaround_service))
         <div class="col-sm-3">
             <div class="row text-center">

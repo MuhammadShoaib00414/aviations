@@ -21,8 +21,17 @@
 
         <div class="row">
         @foreach ($flights as $key => $flight)
+        @if($flight->turnaround_service==1)
+            @php
+                $turn_paired = app()->make('App\Services\FilghtSlaService')->getTurnPaired($flight->master_id, $startDate, $endDate);
+               if($turn_paired){
+                   $times = calculate_flight_turnaround_time($turn_paired->std, $flight->sta, $flight->turn_report_type, $flight->turn_release_type, $turn_paired->turn_report_type, $turn_paired->turn_release_type, $turn_paired->turn_release_time, $turn_paired->turn_report_time, $flight->turn_report_time , $flight->turn_release_time);
+                }
+            @endphp
+        @else
             @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
-            @php($rosterServiceEmps=getRosterServices($roster->id??0, $flight_id, 0,  $flight->service_id))
+        @endif    
+            @php($rosterServiceEmps=getRosterServices($roster->id??0, $flight_id, 0,  $flight->service_id,$service_type))
             
             <div class="col-sm-3 mt-2">
                 <div class="row justify-content-center">
@@ -72,7 +81,7 @@
 
 
         <hr>
-        @php($rosterServices=getRosterServices($roster->id??0,$flight_id))
+        @php($rosterServices=getRosterServices($roster->id??0,$flight_id,0,0,$service_type))
         @php($serviceCount = [])
         @foreach ($rosterServices as $rosterService)
             <?php

@@ -557,6 +557,7 @@
                     selector: '.context-menu-one',
                     callback: function (key, opt, e) {
                         if (key === "new") {
+                            let type = $(this).attr('data-type');
                             let idString = $(this).attr('id');  // Get the id of the clicked element
                             let parts = idString.split('-');
                             let prefix = parts[0];
@@ -573,6 +574,7 @@
                                         'flight_id': flight_id,
                                         'airport_id': airport_id,
                                         'airport_name': airport_name,
+                                        'type': type,
                                         'date': date
                                     },
                                     success: function (data) {
