@@ -900,6 +900,7 @@
                 // processing: true,
                 serverSide: false,
                 searching: true,
+                scrollY: '600px',
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
@@ -1122,8 +1123,13 @@
             // $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
             //     $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
             // });
+            // $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+            //     $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
+            // });
+            // Trigger adjustment after tab content is shown
             $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-                $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
+                var table = $('#kt_table_handling_airline_sla').DataTable();
+                table.fixedHeader.adjust();
             });
 
         }

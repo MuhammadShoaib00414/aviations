@@ -94,65 +94,37 @@ function renderModuleRow($module) {
 }
 
 if (!function_exists('calculate_flight_time')) {
-    function calculate_flight_time($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service, $turnaround_service) {
-        // Create a new instance of a class that uses the trait
+    function calculate_flight_time($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service) {
         $classWithTrait = new class {
             use FlightCalculations;
-            public function getFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service, $turnaround_service) {
-                return $this->calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service, $turnaround_service);
+            public function getFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service) {
+                return $this->calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service);
             }
         };
-        return $classWithTrait->getFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service, $turnaround_service);
+        return $classWithTrait->getFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service);
     }
 }
 
 if (!function_exists('getRosterServices')) {
     function getRosterServices($roster, $flight_id=0, $employee_id=0, $service_id=0)
-    {
-
-        
-        
-        $rosterService = RosterServiceClient::with(['service.slaService', 'service.flight', 'getEmployee'])->where('roster_id', $roster)->where('is_active', 1)
-                                                    ->whereHas('service', function ($query) use ($flight_id, $service_id) {
-                                                        if (isset($flight_id) && $flight_id != 0) {
-                                                            $query->where('flight_id', $flight_id);
-                                                        }
-                                                        if (isset($service_id) && $service_id != 0) {
-                                                            $query->where('service_id', $service_id);
-                                                        }
-                                                    });
-                        
-                        if (isset($employee_id) && $employee_id != 0) {
-                            $rosterService =   $rosterService->where('employee_id', $employee_id);
-                        }
-                        
-                        
+    {   
+        $rosterService = RosterServiceClient::with(['service.slaService', 'service.flight', 'getEmployee'])
+                                            ->where('roster_id', $roster)
+                                            ->where('is_active', 1)
+                                            ->whereHas('service', function ($query) use ($flight_id, $service_id) {
+                                                if (isset($flight_id) && $flight_id != 0) {
+                                                    $query->where('flight_id', $flight_id);
+                                                }
+                                                if (isset($service_id) && $service_id != 0) {
+                                                    $query->where('service_id', $service_id);
+                                                }
+                                            });                
+        if (isset($employee_id) && $employee_id != 0) {
+            $rosterService =   $rosterService->where('employee_id', $employee_id);
+        }
         $rosterService = $rosterService->get();
-
         $rosterService = json_decode($rosterService);
         return $rosterService;
-        
-        
-        // $rosterService = RosterService::with(['rosterEmployees', 'slaService', 'rosterEmployees.getEmployee', 'flight', 'service'])->whereHas('rosterEmployees', function ($query) use ($employee_id) {
-        //                     $query->where('is_active', 1);
-        //                     if (isset($employee_id) && $employee_id != 0) {
-        //                         $query->where('employee_id', $employee_id);
-        //                     }
-        //                 })
-        //                 ->where('roster_id', $roster);
-
-        //                 if (isset($flight_id) && $flight_id != 0) {
-        //                     $rosterService = $rosterService->where('flight_id', $flight_id);
-        //                 }
-        //                 if (isset($service_id) && $service_id != 0) {
-        //                     $rosterService = $rosterService->where('service_id', $service_id);
-        //                 }
-                        
-        // $rosterService = $rosterService->get();
-
-        // $rosterService = json_decode($rosterService);
-        // return $rosterService;
-
     }
 }
 

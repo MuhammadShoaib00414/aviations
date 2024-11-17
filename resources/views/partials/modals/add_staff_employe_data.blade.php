@@ -14,7 +14,7 @@
             <label class="px-1" >ATD:<b>{{dateTimeFormate($flights[0]->atd,'H:i')}}</b></label>
         </div>
         <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
-            <label class="px-1" ><b>ARR </b></label>
+            <label class="px-1" ><b>DEP </b></label>
         </div>
     @elseif($flights[0]->arrival_service==1)
         <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
@@ -27,7 +27,7 @@
             <label class="px-1" >ATA:<b>{{dateTimeFormate($flights[0]->ata,'H:i')}}</b></label>
         </div>
          <div class="col-lg-2 col-sm-6 justify-content-center d-flex">
-            <label class="px-1" ><b>DEP </b></label>
+            <label class="px-1" ><b>ARR </b></label>
         </div>
     @endif
 </div>
