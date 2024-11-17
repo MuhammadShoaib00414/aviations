@@ -105,6 +105,20 @@ if (!function_exists('calculate_flight_time')) {
     }
 }
 
+if (!function_exists('calculate_flight_turnaround_time')) {
+    function calculate_flight_turnaround_time($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time)
+    {
+        $classWithTrait = new class {
+            use FlightCalculations;
+            public function getFlightTurnaroundTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time)
+            {
+                return $this->calculateTurnaroundFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time);
+            }
+        };
+        return $classWithTrait->getFlightTurnaroundTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time);
+    }
+}
+
 if (!function_exists('getRosterServices')) {
     function getRosterServices($roster, $flight_id=0, $employee_id=0, $service_id=0)
     {   

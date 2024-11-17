@@ -34,9 +34,20 @@
 <hr class="my-3">
 <div class="row px-0">
     @foreach ($flights as $flight)
-        @php($total_staff_reqs = $flight->arr_staff_req??0 + $flight->dep_staff_req??0)
+        
+        @if($flight->turnaround_service==1)
+            @php
+                $turn_paired = app()->make('App\Services\FilghtSlaService')->getTurnPaired($flight->flight_info, $startDate, $endDate);
+               if($turn_paired){
+                   $calTimes = calculate_flight_turnaround_time($flight->std, $turn_paired->sta, $turn_paired->turn_report_type, $turn_paired->turn_release_type, $flight->turn_report_type, $flight->turn_release_type, $flight->turn_release_time, $flight->turn_report_time, $turn_paired->turn_report_time , $turn_paired->turn_release_time);
+                }
+            @endphp
+        @else
+            @php($calTimes=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
+        @endif
+
+        @php($total_staff_reqs = ($flight->arr_staff_req??0) + ($flight->dep_staff_req??0) + ($flight->turn_staff_req??0))
         @php($rosterServiceEmps=getRosterServices($roster_id??0, $flight->flight_id, 0,  $flight->service_id))
-        @php($calTimes=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service, $flight->turnaround_service))
         <div class="col-sm-3">
             <div class="row text-center">
                 <div class="col-12 fs-6">{{dateTimeFormate($calTimes['startTime'],'H:i')}} - {{ dateTimeFormate($calTimes['endTime'],'H:i') }}</div>
@@ -58,7 +69,18 @@
 <hr class="my-3">
 
 @foreach ($flights as $key =>$row)
-    @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $row->arr_report_type, $row->arr_release_type, $row->dep_report_type, $row->dep_release_type, $row->dep_release_time, $row->dep_report_time, $row->arr_report_time, $row->arr_release_time, $row->departure_service, $row->arrival_service, $row->turnaround_service))
+
+    <?php
+        if($row->turnaround_service==1){
+                $turn_paired = app()->make('App\Services\FilghtSlaService')->getTurnPaired($row->flight_info, $startDate, $endDate);
+               if($turn_paired){
+                   $times = calculate_flight_turnaround_time($row->std, $turn_paired->sta, $turn_paired->turn_report_type, $turn_paired->turn_release_type, $row->turn_report_type, $row->turn_release_type, $row->turn_release_time, $row->turn_report_time, $turn_paired->turn_report_time , $turn_paired->turn_release_time);
+                }
+        }else{
+            $times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $row->arr_report_type, $row->arr_release_type, $row->dep_report_type, $row->dep_release_type, $row->dep_release_time, $row->dep_report_time, $row->arr_report_time, $row->arr_release_time, $row->departure_service, $row->arrival_service, $row->turnaround_service);
+        }
+        ?>
+
     <div class="row sla-info">
         <div class="col-sm-4 mt-2 col-12  d-flex align-items-center text-center ps-0">
             <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3" style="width: 70%">{{ $row->abbr }}</div>

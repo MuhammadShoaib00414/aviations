@@ -21,7 +21,16 @@
 
         <div class="row">
         @foreach ($flights as $key => $flight)
+        @if($flight->turnaround_service==1)
+            @php
+                $turn_paired = app()->make('App\Services\FilghtSlaService')->getTurnPaired($flight->flight_info, $startDate, $endDate);
+               if($turn_paired){
+                   $times = calculate_flight_turnaround_time($flight->std, $turn_paired->sta, $turn_paired->turn_report_type, $turn_paired->turn_release_type, $flight->turn_report_type, $flight->turn_release_type, $flight->turn_release_time, $flight->turn_report_time, $turn_paired->turn_report_time , $turn_paired->turn_release_time);
+                }
+            @endphp
+        @else
             @php($times=calculate_flight_time($flights[0]->std, $flights[0]->sta, $flight->arr_report_type, $flight->arr_release_type, $flight->dep_report_type, $flight->dep_release_type, $flight->dep_release_time, $flight->dep_report_time, $flight->arr_report_time, $flight->arr_release_time, $flight->departure_service, $flight->arrival_service))
+        @endif    
             @php($rosterServiceEmps=getRosterServices($roster->id??0, $flight_id, 0,  $flight->service_id))
             
             <div class="col-sm-3 mt-2">
