@@ -15,32 +15,74 @@ class FilghtSlaService
         
     }
 
-    public function getTurnPaired($master_id, $startDate, $endDate)
+    // public function getTurnPaired($master_id, $startDate, $endDate)
+    // {
+    //     $turn_paired = DB::table('flight_numbers')
+    //                     ->join('flights', function($join) {
+    //                         $join->on('flight_numbers.flight_info', '=', DB::raw('flights.flight_info COLLATE utf8mb4_unicode_ci'));
+    //                     })
+    //                     ->join('airline_sla', 'airline_sla.airline_id', '=', 'flights.airline_id')
+    //                     ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
+    //                     ->select(
+    //                         'flight_numbers.flight_info',
+    //                         'flights.std',
+    //                         'flights.sta',
+    //                         'flights.id as flight_id',
+    //                         'airline_sla_services.id as service_id',
+    //                         'airline_sla_services.name',
+    //                         'airline_sla_services.abbr',
+    //                         'airline_sla_services.turn_report_type',
+    //                         'airline_sla_services.turn_release_type',
+    //                         'airline_sla_services.turn_release_time',
+    //                         'airline_sla_services.turn_report_time'
+    //                     )
+    //                     ->where('flight_numbers.paired_id', $master_id)
+    //                     ->where('airline_sla_services.turnaround_service', 1)
+    //                     ->where('airline_sla_services.turn_staff_req', '>', 0)
+    //                     ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
+    //                     ->first();
+    //     return $turn_paired;
+    // }
+
+    public function getTurnPaired($flight_info, $startDate, $endDate)
     {
+
+        if ($flight_info && $flight_info != 0) {
+
+            $flight_info = DB::table('flight_numbers')->where('flight_numbers.id', function ($query) use ($flight_info) {
+                $query->select('paired_id')
+                ->from('flight_numbers')
+                ->where('flight_info', $flight_info)
+                    ->limit(1);
+            })->value('flight_info');
+        }
+
         $turn_paired = DB::table('flight_numbers')
-                        ->join('flights', function($join) {
-                            $join->on('flight_numbers.flight_info', '=', DB::raw('flights.flight_info COLLATE utf8mb4_unicode_ci'));
-                        })
-                        ->join('airline_sla', 'airline_sla.airline_id', '=', 'flights.airline_id')
-                        ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
-                        ->select(
-                            'flight_numbers.flight_info',
-                            'flights.std',
-                            'flights.sta',
-                            'flights.id as flight_id',
-                            'airline_sla_services.id as service_id',
-                            'airline_sla_services.name',
-                            'airline_sla_services.abbr',
-                            'airline_sla_services.turn_report_type',
-                            'airline_sla_services.turn_release_type',
-                            'airline_sla_services.turn_release_time',
-                            'airline_sla_services.turn_report_time'
-                        )
-                        ->where('flight_numbers.paired_id', $master_id)
-                        ->where('airline_sla_services.turnaround_service', 1)
-                        ->where('airline_sla_services.turn_staff_req', '>', 0)
-                        ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
-                        ->first();
+        ->join('flights', function ($join) {
+            $join->on('flight_numbers.flight_info', '=', DB::raw('flights.flight_info COLLATE utf8mb4_unicode_ci'));
+        })
+            ->join('airline_sla', 'airline_sla.airline_id', '=', 'flights.airline_id')
+            ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
+            ->select(
+                'flight_numbers.flight_info',
+                'flights.std',
+                'flights.sta',
+                'flights.id as flight_id',
+                'airline_sla_services.id as service_id',
+                'airline_sla_services.name',
+                'airline_sla_services.abbr',
+                'airline_sla_services.turn_report_type',
+                'airline_sla_services.turn_release_type',
+                'airline_sla_services.turn_release_time',
+                'airline_sla_services.turn_report_time'
+            );
+        if ($flight_info && $flight_info != 0) {
+            $turn_paired = $turn_paired->where('flight_numbers.flight_info', $flight_info);
+        }
+        $turn_paired = $turn_paired->where('airline_sla_services.turnaround_service', 1)
+        ->where('airline_sla_services.turn_staff_req', '>', 0)
+            ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
+            ->first();
         return $turn_paired;
     }
 
@@ -241,7 +283,7 @@ class FilghtSlaService
                 }
             )
             ->where('airline_sla.airport_id', $airportId_id)
-            ->where('flights.arrival_airport_id', $airportId_id)
+            ->where('flights.departure_airport_id', $airportId_id)
             ->where('airline_sla_services.turn_staff_req', '>', 0)
             ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
             ->whereNotIn(DB::raw('(flights.id, airline_sla_services.id)'), function ($query) use ($rosterStartDate, $rosterEndDate) {
