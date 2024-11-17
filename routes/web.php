@@ -662,6 +662,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/positions-update/{id}', [PositionController::class, 'updateReportTo'])->name('positions.updateReportTo');
 
         // department-Organization
+        
         Route::resource('department-organisation', OrganizationController::class)->middleware('can:Department Organization');
         Route::get('/organisation-department/{id}', [OrganizationController::class, 'SeprateOrganisation']);
 
