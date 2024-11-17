@@ -5176,11 +5176,11 @@ if (!function_exists('decimalToTime')) {
                                     Log::info("New flight create flightCreateByFlightInfo : ".$flight->flight_datetime."==".$nextDate->toDateTimeString().'=='.$flight->flight_info);
                                     $flight->update(['c_next_week'=>1]);
                                 }else{
-                                    Log::error('flightCreateByFlightInfo message exists : '.$flight->id."=".$flight->flight_info . $e->getMessage());
+                                    Log::error('flightCreateByFlightInfo message exists : '.$flight->id."=".$flight->flight_info);
                                     $flight->update(['c_next_week'=>2]);
                                 }
                             }else {
-                                Log::error('flightCreateByFlightInfo empty : '.$flight->id."=".$flight->flight_info . $e->getMessage());
+                                Log::error('flightCreateByFlightInfo empty : '.$flight->id."=".$flight->flight_info);
                                 $flight->update(['c_next_week'=>2]);
                             }
                         } catch (Exception $e) {
@@ -5189,7 +5189,7 @@ if (!function_exists('decimalToTime')) {
                         }
                     //End search and create
                 } else {
-                    // Log::info("Flight already exists: ".$flight->id.' '.$flight->flight_info);
+                    // Log::info("Flight already exists: ".$flight->id);
                     $flight->update(['c_next_week'=>3]);
                 }
             }
