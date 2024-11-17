@@ -404,7 +404,7 @@
             </div>
         </div>
         <div class="table-responsive">
-            <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_aircraft_registration">
+            <table class="table mt-4 align-middle tableStandard" id="kt_table_handling_aircraft_registration"> 
                 <thead class="text-center">
                     <tr>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">No</th>
@@ -423,8 +423,6 @@
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Status</th>
                         <th rowspan="2" class="text-center align-middle px-5 text-nowrap">Email Forwarding</th>
                         {{-- <th rowspan="2" class="px-5 align-middle" nowrap="nowrap">Action</th>--}}
-
-
                     </tr>
                     <tr>
                         <th class="text-center align-middle px-5 text-nowrap">IATA</th>
@@ -614,15 +612,16 @@
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                 fixedHeader: true,
                 scrollX: true,
-                fixedColumns: {
-                    leftColumns: 2
-                },
+                // autoWidth: false,
+                // fixedColumns: {
+                //     leftColumns: 2
+                // },
 
                 ajax: "{{ route('admin.airport-aircraft_registration.index', ['id' => $id]) }}",
                 columns: [
                     { data: 'DT_RowIndex', searchable: false, orderable: false, class: 'fw-bold' },
 
-                    { data: 'name' },
+                    { data: 'name',"class": "text-nowrap px-5" },
                     {
                         data: "mvt_name",
                         "class": "text-nowrap px-5",
@@ -646,7 +645,15 @@
                             return data ? data : "-";
                         }
                     },
-                    { data: 'airline_name' },
+                    
+                    {
+                        data: "airline_name",
+                        "class": "text-nowrap px-5",
+                        "render": function (data, type, row) {
+                            return data ? data : "-";
+                        }
+                    },
+
                     { data: 'airline_iata' },
                     { data: 'airline_icao' },
                     {
@@ -758,6 +765,7 @@
                 var searchText = $(this).val();
                 aircraftRegTable.search(searchText).draw();
             });
+            // $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
         }
 
         $(document).ready(function(){

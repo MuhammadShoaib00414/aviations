@@ -29,7 +29,10 @@ class FlightDataByAircraftReg7Days extends Command
      */
     public function handle()
     {
-        $h_airports =   Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        if(function_exists('flightCreateByFlightInfo')) {
+            flightCreateByFlightInfo();
+        }
+        /*$h_airports =   Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $flight = Flight::where('is_processed', 0)
             ->select('id','flight_info','flight_datetime')
             ->whereNotNull('airline_id')
@@ -45,7 +48,7 @@ class FlightDataByAircraftReg7Days extends Command
         if($flight && function_exists('getFlightDataByAircraftReg7Days')) {
             Log::info("Starting create flight using FlightDataByAircraftReg7Days: ".$flight->id.' '.$flight->flight_info);
             getFlightDataByAircraftReg7Days($flight->id);
-        }
+        }*/
 
 
         return Command::SUCCESS;

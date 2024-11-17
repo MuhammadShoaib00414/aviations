@@ -5074,6 +5074,156 @@ if (!function_exists('decimalToTime')) {
         }
     }
 
+    if (!function_exists('flightCreateByFlightInfo')) {
+        function flightCreateByFlightInfo() {
+            // $testDate = Carbon::parse('2024-11-15'); // Set a specific date for testing
+            // $startDate = $testDate->copy()->subDays(6); // Last Sunday, November 10
+            // $endDate = $testDate->copy()->subDay(); // Last Friday, November 15
+            // dd($startDate,$endDate);
+            $h_airports = Airport::where('handling_airport', 1)
+                ->orderBy('iata_code', 'ASC')
+                ->pluck('id')
+                ->toArray();
+
+            $startDate = Carbon::today()->subDays(6);
+            $endDate = Carbon::today()->subDay();
+
+            $flight = Flight::select(
+                    'id',
+                    'airline_id',
+                    'master_id',
+                    'flight_day',
+                    'flight_datetime',
+                    'flight_info',
+                    'scheduled_departure_time',
+                    'scheduled_arrival_time',
+                    'departure_airport_id',
+                    'arrival_airport_id',
+                    'aircraft_id',
+                    'aircraft_type_id',
+                    'created_at'
+                )
+                ->whereNotNull('airline_id')
+                ->whereBetween('flight_datetime', [$startDate, $endDate])
+                
+                ->where(function ($query) use ($h_airports) {
+                    $query->whereIn('departure_airport_id', $h_airports)
+                          ->orWhereIn('arrival_airport_id', $h_airports);
+                })
+                ->where('c_next_week',0)
+                ->where('status', 'Active')
+                ->orderBy('scheduled_departure_time', 'ASC')
+                ->first();
+            if (!empty($flight)) {
+                // echo $flight->flight_info."<br>";
+
+                $givenDate = Carbon::parse($flight->flight_datetime); // Example given date
+                $nextDate = $givenDate->copy()->addWeek(); // Get the same day in the next week
+
+                $exist_flight = Flight::where('flight_datetime', $nextDate->toDateTimeString())
+                    ->where('flight_info', $flight->flight_info)
+                    ->where('master_id', $flight->master_id)
+                    ->exists();
+                if (!$exist_flight) {
+                    //Start Search and create
+                        $date   =  Carbon::parse($nextDate)->format('Y-m-d');
+                        $flight_info = strtolower(str_replace([' ', '-'], '', $flight->flight_info));
+                        try {
+                            $client = new Client();
+                            $userAgents = [
+                                'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36',
+                                'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:89.0) Gecko/20100101 Firefox/89.0',
+                                'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/14.1 Safari/605.1.15'
+                            ];
+                            $randomUserAgent    = $userAgents[array_rand($userAgents)];
+                            $headers            = ['headers' => ['User-Agent' => $randomUserAgent]];
+                            $client_response    = $client->get("https://www.flightradar24.com/data/flights/".$flight_info,$headers);
+                            $htmlContent        = $client_response->getBody()->getContents();
+                            $crawler            = new Crawler($htmlContent);
+                            $flight_id_hex      = $crawler->filter('[data-flight]')->attr('data-flight');
+                            $table              = $crawler->filter('#tbl-datatable');
+                            $data = [];
+                            if ($table->count() > 0) {
+                                $table->filter('tr')->each(function (Crawler $tr, $i) use (&$data) {
+                                    if ($tr->filter('td')->count() > 0) {
+                                        $rowData = $tr->filter('td')->each(function (Crawler $td, $j) {
+                                            return trim($td->text());
+                                        });
+                                        if ($rowData[2] !== "" &&  $rowData[2] !== " " && $rowData[2] != null && $rowData[2] !== "\u{A0}") {
+                                            $data[] = [
+                                                'date' => $rowData[2] ?? '-',
+                                                'from' => $rowData[3] ?? '-',
+                                                'to' => $rowData[4] ?? '-',
+                                                'flight_info' => $rowData[5] ?? '',
+
+                                            ];
+                                        }
+                                    }
+                                });
+                            }
+                            $data       = collect($data);
+                            if($data->isNotEmpty()) {
+                                $pattern    = '/\((.*?)\)/';
+                                $data       = $data->map(function ($item) use ($pattern) {
+                                    $item['date'] = Carbon::parse($item['date'])->format('Y-m-d');
+                                    preg_match($pattern, $item['from'], $matches) ? $item['from'] = $matches[1] : $item['from'] = $item['from'];
+                                    preg_match($pattern, $item['to'], $matches) ? $item['to'] = $matches[1] : $item['to'] = $item['to'];
+                                    $item['flight_info'] = trim(preg_replace('/\((.*?)\)/', '', $item['flight_info']));
+
+                                    return $item;
+                                });
+
+                                $result     = $data->where('date', $date)->first();
+                                if (isset($result) && count($result) > 0) {
+                                    $my_time            =   Carbon::now('UTC');
+                                    $time               =   $my_time->toDateTimeString();
+                                    $message_datetime   =   $time;
+                                    $message_id         =   '000';
+                                    $message_subject    =   'scrapper entry';
+                                    $message_source     =   'scrapper';
+                                    $message_received   =   $time;
+                                    $message_body       =   "CRF\n".$flight_info;
+
+                                    $message_type = IMAPMsgs::getMsgType($message_body);
+                                    if (empty($message_type)) {
+                                        $message_type = Str::before($message_body, "\n");
+                                    }
+                                    if (IMAPMsgs::where(['message' => $message_body])->whereDate('received_datetime', $my_time->format('Y-m-d'))->count() == 0) {
+                                        $new_message    = IMAPMsgs::create([
+                                            'message_type'      => trim($message_type),
+                                            'message_no'        => $message_id,
+                                            'message'           => $message_body,
+                                            'source'            => $message_source,
+                                            'subject'           => $message_subject,
+                                            'attachment'        => "",
+                                            'received_datetime' => $message_received,
+                                            'created_at'        => Carbon::now('UTC')->toDateTimeString(),
+                                        ]);
+                                        createFlightSchedule($new_message);
+                                    }
+                                    Log::info("New flight create flightCreateByFlightInfo : ".$flight->flight_datetime."==".$nextDate->toDateTimeString().'=='.$flight->flight_info);
+                                    $flight->update(['c_next_week'=>1]);
+                                }else{
+                                    Log::error('flightCreateByFlightInfo message exists : '.$flight->id."=".$flight->flight_info . $e->getMessage());
+                                    $flight->update(['c_next_week'=>2]);
+                                }
+                            }else {
+                                Log::error('flightCreateByFlightInfo empty : '.$flight->id."=".$flight->flight_info . $e->getMessage());
+                                $flight->update(['c_next_week'=>2]);
+                            }
+                        } catch (Exception $e) {
+                            $flight->update(['c_next_week'=>2]);
+                            Log::error('Error occurred in flightCreateByFlightInfo  : '.$flight->id."=".$flight->flight_info . $e->getMessage());
+                        }
+                    //End search and create
+                } else {
+                    // Log::info("Flight already exists: ".$flight->id.' '.$flight->flight_info);
+                    $flight->update(['c_next_week'=>3]);
+                }
+            }
+        }
+    }
+
     if (!function_exists('updateFlightData12AM')) {
         function updateFlightData12AM() {
             set_time_limit(3600);
