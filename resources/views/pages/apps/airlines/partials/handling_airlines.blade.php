@@ -146,6 +146,10 @@
             $("#addairline .modal-content").draggable({
                 handle: ".modal-header"
             });
+
+            $('a.subNav').on('shown.bs.tab', function (e) {
+                $.fn.dataTable.tables({ visible: true, api: true }).columns.adjust();
+            });
         });
     </script>
 @endpush

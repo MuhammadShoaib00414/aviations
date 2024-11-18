@@ -1655,6 +1655,14 @@ Route::get("spaces", function () {
     }
 });
 
+Route::get('flightCreateByFlightInfo',function(){
+    flightCreateByFlightInfo();
+    // set_time_limit(3600);
+    // for ($i=0; $i < 100; $i++) { 
+    //     sleep(13);
+    // }
+});
+
 Route::get('atd-ata-update', function () {
     updateFlightData12AM();
 });

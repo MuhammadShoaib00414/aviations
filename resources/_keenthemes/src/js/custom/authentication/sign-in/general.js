@@ -60,7 +60,7 @@ var KTSigninGeneral = function () {
                         if (response) {
                             // form.reset();
                             if (response.data.reply == 1) {
-                                window.location.href = '/dashboard';
+                                window.location.href = '/choose-panel';
                             } else if(response.data.reply == 2) {
                                 const redirectUrl = form.getAttribute('data-kt-redirect-url');
                                 if (redirectUrl) {
