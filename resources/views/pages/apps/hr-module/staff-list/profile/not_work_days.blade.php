@@ -2,9 +2,9 @@
 <script src="https://example.com/fontawesome/v6.5.2/js/fontawesome.js" data-auto-replace-svg="nest"></script>
 <script src="https://example.com/fontawesome/v6.5.2/js/solid.js"></script>
 <script src="https://example.com/fontawesome/v6.5.2/js/brands.js"></script>
-{{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
-@csrf
-<div class="card-body">
+    {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
+    @csrf
+    <div class="card-body">
     <div class="row ps-10">
         <div class="col-lg-2 col-sm-12">
             <div class="form-group">
@@ -25,11 +25,8 @@
         </div>
     </div>
 
-
-
     @php $currentDay = null; @endphp
     @foreach ($employeenotavailability as $availability)
-
         @if ($currentDay !== $availability->days)
             @php        $currentDay = $availability->days; @endphp
             <div class="row main-container ps-10">
@@ -39,7 +36,7 @@
                     </div>
                 </div>
                 <div class="col-lg-9 col-sm-12 time-ranges">
-        @endif
+                @endif
                 <div class="row time-range my-2">
                     <div class="col-lg-4 col-sm-12">
                         <div class="form-group">
@@ -97,20 +94,20 @@
             </div>
         </div>
         <div class="col-lg-9 col-sm-12  date-range">
-        <div class="container">
+            <div class="container">
                 <div class="row my-2 date-range-row">
                     @if (!empty($employeenotavailabilityDate) && count($employeenotavailabilityDate) > 0)
                         @foreach ($employeenotavailabilityDate as $index => $datetime)
                             <div class="col-lg-4 col-sm-12 mb-4">
                                 <div class="form-group">
                                     <input class="input rounded datepicker" type="text" name="from_date_time[]"
-                                        autocomplete="off" readonly="readonly" value="{{ $datetime->from_date_time }}">
+                                        autocomplete="off" readonly="readonly" value="{{ $datetime->from_date_time ?? ' ' }}">
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-12 mb-4">
                                 <div class="form-group">
                                     <input class="input rounded datepicker" type="text" name="to_date_time[]" autocomplete="off"
-                                        readonly="readonly" value="{{ $datetime->to_date_time }}">
+                                        readonly="readonly" value="{{ $datetime->to_date_time  ?? '' }} ">
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-12 mb-4">
@@ -141,7 +138,7 @@
                             </div>
                         @endforeach
                     @else
-                        <!-- Render Empty Fields If employeenotavailabilityDate is Null -->
+                      
                         <div class="col-lg-4 col-sm-12 mb-4">
                             <div class="form-group">
                                 <input class="input rounded datepicker" type="text" name="from_date_time[]"
@@ -183,8 +180,6 @@
             </div>
         </div>
     </div>
-
-
     </form>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
@@ -343,67 +338,6 @@
             // Initial datepicker initialization
             initializeDatepickers();
         });
-
-        // $(document).ready(function () {
-        //     function initializeFlatpickr(selector) {
-        //         $(selector).flatpickr({
-        //             enableTime: true,
-        //             noCalendar: true,
-        //             dateFormat: "H:i", // 24-hour format
-        //             time_24hr: true
-        //         });
-        //     }
-
-        //     // Initialize Flatpickr on existing elements
-        //     initializeFlatpickr('.date-range input[type="text"]');
-
-        //     // Add time range functionality
-        //     $(document).on('click', '.add-date-range', function () {
-        //         var mainContainer = $(this).closest('.row');
-        //         var timeRangesContainer = mainContainer.find('.date-ranges');
-        //         var timeRangeContainer = timeRangesContainer.find('.date-range');
-        //         var timeIndex = timeRangeContainer.length;
-
-        //         // Limit to 3 time ranges
-        //         if (timeIndex >= 3) {
-        //             alert('Limit reached: You can add up to 3 time ranges only!');
-        //             return;
-        //         }
-
-        //         // Add a new time range
-        //         var timeRangeTemplate = `
-        // <div class="row date-range my-2">
-        //     <div class="col-lg-4 col-sm-12">
-        //         <div class="form-group">
-        //             <input class="input rounded datepicker" type="text" autocomplete="off">
-        //         </div>
-        //     </div>
-        //     <div class="col-lg-4 col-sm-12">
-        //         <div class="form-group">
-        //             <input class="input rounded datepicker" type="text" autocomplete="off">
-        //         </div>
-        //     </div>
-        //     <div class="col-lg-4 col-sm-12">
-        //         <button class="bg-transparent border-0 ms-1 remove-date-range" type="button">
-        //             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-        //                 <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-        //             </svg>
-        //         </button>
-        //     </div>
-        // </div>
-        // `;
-
-        //         timeRangesContainer.append(timeRangeTemplate);
-
-        //         // Initialize Flatpickr for the newly added inputs
-        //         initializeFlatpickr(timeRangesContainer.find('.datepicker').last());
-        //     });
-
-        //     // Remove time range functionality
-        //     $(document).on('click', '.remove-date-range', function () {
-        //         $(this).closest('.date-range').remove();
-        //     });
-        // });
 
 
     </script>

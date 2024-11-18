@@ -412,7 +412,7 @@
                                     optionText += " - (Not Available)";
                                     isDisabled = true;
                                 }else if (employee.notAvailableDate) {
-                                    optionText += " - (Not Available S)";
+                                    optionText += " - (Not Available)";
                                     isDisabled = true;
                                 }
                                 // let option = new Option(optionText, employee.id, employee.isSelected, employee.isSelected);

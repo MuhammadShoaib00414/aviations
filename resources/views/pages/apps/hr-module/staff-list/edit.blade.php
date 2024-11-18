@@ -157,9 +157,10 @@
                     </div>
                     <div class="tab-pane fade" id="not_available_for_work">
                         @include('pages.apps.hr-module.staff-list.profile.not_work_days', [
-    'employeenotavailability' => $employeenotavailability,
-])
-                    </div>
+                                'employeenotavailability' => $employeenotavailability,
+                                'employeenotavailabilityDate' => $employeenotavailabilityDate,
+                            ])
+                     </div>
 
                     <div class="tab-pane fade" id="daysOff">
                         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
