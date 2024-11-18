@@ -3,7 +3,7 @@
            id="employeeTable">
         <thead class="text-center">
         <tr>
-            <th class="text-dark px-5">No</th>
+            <th class="text-dark px-3">No</th>
             <th class="text-dark px-5">Picture</th>
             <th class="text-dark px-5" nowrap="nowrap">First Name</th>
             <th nowrap="nowrap" class="text-dark px-5">Last Name</th>
@@ -135,13 +135,13 @@
                 {{-- <td>
                     {{$employee->unpaid_leave ?? 0}}
                 </td> --}}
-              
+
                     <td class="Action">
 
                         @if ($employee->user?->is_active == 1 && $employee->user?->is_disable == 1)
                             <span>
                                     <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                      
+
                                             <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
                                                class="editBtn text-white rounded px-2 py-0pu"
                                                data-bs-original-title="{{ __('Edit') }}">Edit
@@ -171,7 +171,7 @@
                         @endif
 
                     </td>
-               
+
             </tr>
         @endforeach
         </tbody>
