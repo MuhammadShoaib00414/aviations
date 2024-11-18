@@ -634,7 +634,7 @@
             intervalId = setInterval(() => {
                 var selectedDate = $('.dateFilter').val();
                 customMethod(selectedDate);
-            }, 20000);  // 2 minutes interval 120000
+            }, 120000);  // 2 minutes interval 120000
         }
 
         async function customMethod(date, airline = [], airport = []) {

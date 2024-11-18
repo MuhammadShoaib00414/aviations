@@ -1059,6 +1059,8 @@ class RosterController extends Controller
                 $ischecked                 = $service['ischecked'];
 
 
+                $startTimeSla              = $serviceTimes[$key]['startTimeSla'];
+                $releaseTimeSla            = $serviceTimes[$key]['releaseTimeSla'];
                 $startTimePln              = $serviceTimes[$key]['startTimePln'];
                 $releaseTimePln            = $serviceTimes[$key]['releaseTimePln'];
                 $startTimeAct              = $serviceTimes[$key]['startTimeAct'];
@@ -1081,10 +1083,10 @@ class RosterController extends Controller
                             'updated_at' => now(),
                         ]
                     );
+                    
 
-                    $scheduled_times  = $this->calculateFlightTime($scheduled_departure_time, $scheduled_arrival_time, $arr_report_type, $arr_release_type, $dep_report_type, $dep_release_type, $dep_release_time, $dep_report_time, $arr_report_time, $arr_release_time, $departure_service, $arrival_service, $turnaround_service);
-                    $timeIn           = $scheduled_times['startTime'];
-                    $timeOut          = $scheduled_times['endTime'];
+                    $timeIn           = Carbon::parse($startTimeSla);
+                    $timeOut          = Carbon::parse($releaseTimeSla);
                     $formattedDate    = $timeIn->format('Y-m-d');
 
                     $sla_time_in      = $timeIn->format('Y-m-d H:i');
@@ -1119,7 +1121,7 @@ class RosterController extends Controller
                         'actual_time_out'     => $release_time_act ?? Null,
                         'dep_service'         => $departure_service??0,
                         'arr_service'         => $arrival_service??0,
-                        'turn_around_service' => $turnaround_service,
+                        'turn_around_service' => $turnaround_service??0,
                         'last_modified_by_id' => Auth::user()->id,
                         'user_ip'             => request()->ip(),
                         'sla_time_in'         => $sla_time_in,

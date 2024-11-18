@@ -355,26 +355,20 @@
         }
 
         function openModal() {
-            // var flightId = 1;
-            // jQuery(".popupHtmlContent").empty();
-            // fetch("api/flight-watch/ajax-get-popup", {
-            //     headers: {
-            //         "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-            //         "Content-Type": "application/json"
-            //     },
-            //     method: "POST",
-            //     body: JSON.stringify({ flightId })
-            // }).then(response => {
-            //     if (!response.ok) {
-            //         throw new Error("Network response was not ok " + response.statusText);
-            //     }
-            //     return response.text();
-            // }).then(htmlContent => {
-            //     jQuery(".popupHtmlContent").html(htmlContent);
-            //     flightInfo(flightId);
-            // }).catch(error => {
-            //     console.error("There has been a problem with your fetch operation:", error);
-            // });
+            $.ajax({
+                url: "{{url('api/staff-watch/view-flight-details')}}",
+                method: 'GET',
+                success: function (data) {
+                    $("#viewStafffFormBody").html(data);
+                    $("#viewStaffModalMain").modal('show');
+                    $('#loader').hide();
+                },
+                error: function (xhr, status, error) {
+                    $('#loader').hide();
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                }
+            });
         }
 
         $(function() {

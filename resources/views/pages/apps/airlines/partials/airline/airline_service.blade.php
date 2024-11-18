@@ -23,7 +23,7 @@
 
 @push('scripts')
 <script>
-    $(document).ready(function() {
+    $('#airline_service').on('click', function () {
         $.ajax({
             url: "{{ route('admin.airline-service.index') }}",
             method: "GET",
@@ -56,7 +56,9 @@
                 $('#kt_table_handling_airline_service').DataTable({
                     pageLength: 500,
                     lengthMenu: [500, 1000, 2000],
-                    // responsive: true,
+                    fixedHeader: true,
+                    scrollX: true,
+                    responsive: true,
                     processing: true,
                     serverSide: true,
                     fixedHeader: true,

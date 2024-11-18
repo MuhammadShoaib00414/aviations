@@ -15,13 +15,20 @@
             border: none;
         }
 
-        #serviceSettingModal .ms-options-wrap .ms-options {
+        /*#serviceSettingModal .ms-options-wrap .ms-options {
             min-width: 170px !important;
         }
 
         #serviceSettingEditModal .ms-options-wrap .ms-options {
             min-width: 170px !important;
         }
+        table.dataTable td, table.dataTable th {
+            box-sizing: inherit !important;
+            border: solid 1px !important;
+        }
+        .fixedHeader-floating{
+            table-layout: auto !important;
+        }*/
     </style>
 @endpush
 
@@ -893,6 +900,7 @@
                 // processing: true,
                 serverSide: false,
                 searching: true,
+                scrollY: '600px',
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
@@ -920,7 +928,7 @@
                     },
                     {
                         data: 'abbr',
-                        class: 'text-nowrap text-start h-40px w-50px'
+                        class: 'text-nowrap text-start h-40px '
                     },
 
                     {
@@ -1115,8 +1123,13 @@
             // $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
             //     $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
             // });
+            // $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+            //     $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
+            // });
+            // Trigger adjustment after tab content is shown
             $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-                $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
+                var table = $('#kt_table_handling_airline_sla').DataTable();
+                table.fixedHeader.adjust();
             });
 
         }
@@ -1124,7 +1137,7 @@
 
 
         $(document).ready(function () {
-            initializeDataTable();
+            // initializeDataTable();
             // var headerHeight = $('#kt_app_header').outerHeight(); // Adjust the selector if needed
 
             // $('.dataTables_scrollHead').css('top', headerHeight + 'px');
@@ -1151,6 +1164,10 @@
                 e.preventDefault();
                 var selectedAirportId = $(this).data('airport-id');
                 initializeDataTable(selectedAirportId);
+            });
+
+            $('#sla').on('click', function (e) {
+                initializeDataTable();
             });
 
             $('.all-airports-tab').on('click', function (e) {

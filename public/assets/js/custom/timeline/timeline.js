@@ -36,6 +36,8 @@ var _MS_PER_DAY = 1000 * 60 * 60 * $timelinePeriod,
     TURNAROUND_SERVICE = "turnaround_service";
 
 function initializeTime(){
+    $('#loader').show();
+    
     updateTime();
     window.setInterval(updateTime, 1000);
 }
@@ -687,10 +689,9 @@ async function fetchFlightWatchData(requestData) {
     if(!intervalTL){
         startIntervalTL();
     }
-    var loading = $("#loading-fleetwatch-data");
+    // var loading = $("#loading-fleetwatch-data");
 
-    loading.show();
-
+    // loading.show();
     try {
         const data = await $.ajax(requestData);
 
@@ -713,9 +714,11 @@ async function fetchFlightWatchData(requestData) {
         $("#end_visible_period").val(requestData.end_date);
 
     } catch (error) {
+        $('#loader').hide();
         toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
     } finally {
-        loading.hide();
+        $('#loader').hide();
+        // loading.hide();
         loadFlights();
     }
 }
