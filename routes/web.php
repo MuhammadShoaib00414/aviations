@@ -173,7 +173,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff List');
             Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Staff List Create');
             Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store')->middleware('can:Staff List Create');
-            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit')->middleware('can:Staff List Edit');
+            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
             Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List Edit');
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List Delete');
         });
@@ -1657,7 +1657,7 @@ Route::get("spaces", function () {
 Route::get('flightCreateByFlightInfo',function(){
     flightCreateByFlightInfo();
     // set_time_limit(3600);
-    // for ($i=0; $i < 100; $i++) { 
+    // for ($i=0; $i < 100; $i++) {
     //     sleep(13);
     // }
 });
