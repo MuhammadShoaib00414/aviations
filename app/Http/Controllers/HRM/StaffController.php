@@ -452,11 +452,16 @@ class StaffController extends Controller
             // dd($designations);
             $reportto = Employee::with('user')->where('id', $userDetail->report_id)->first();
 
-            $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)
+            $employeenotavailability = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time','=',null)
+            ->where('to_date_time','=',null)
                 ->orderByRaw("FIELD(days, 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday')")
                 ->orderBy('time_index')
                 ->get();
 
+                $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)->where('from_date_time','!=',null)
+                ->orwhere('to_date_time','!=',null)
+                    ->orderBy('time_index')
+                    ->get();    
             $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
             $allLeaveQuery = LocalLeave::query()
@@ -502,6 +507,7 @@ class StaffController extends Controller
                 'airports',
                 'leaves',
                 'employeenotavailability',
+                'employeenotavailabilityDate',
                 'userDetail',
                 'assets',
                 'employee',
