@@ -26,6 +26,11 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
         $schedule->command('app:flight-sequences '.$today->copy()->addDays(2)->toDateString())->everyFiveMinutes();
         $schedule->command('app:flight-sequences '.$today->copy()->addDays(3)->toDateString())->everyFiveMinutes();
+        $schedule->command('app:flight-sequences '.$today->copy()->addDays(4)->toDateString())->everyThirtyMinutes();
+        $schedule->command('app:flight-sequences '.$today->copy()->addDays(5)->toDateString())->everyThirtyMinutes();
+        $schedule->command('app:flight-sequences '.$today->copy()->addDays(6)->toDateString())->everyThirtyMinutes();
+        $schedule->command('app:flight-sequences '.$today->copy()->addDays(7)->toDateString())->everyThirtyMinutes();
+        $schedule->command('app:flight-sequences '.$today->copy()->addDays(8)->toDateString())->everyThirtyMinutes();
 
         $schedule->command('app:fetch-imap-manual '.date('d.m.Y').' true')->everyFifteenMinutes();
         $schedule->command('app:update-missing-data')->everyMinute();

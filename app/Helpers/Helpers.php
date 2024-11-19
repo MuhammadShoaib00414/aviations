@@ -6020,6 +6020,7 @@ if (!function_exists('decimalToTime')) {
                         });
                         $result     = $data->where('date', $date)->first();
                         if (isset($result) && count($result) > 0) {
+                            Log::info('30 minute called #'.json_encode($result));
                             $departure_airport_id   =   0;
                             $arrival_airport_id     =   0;
                             $da_timezone   =   "";
