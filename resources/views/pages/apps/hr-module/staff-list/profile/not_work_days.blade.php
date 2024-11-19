@@ -180,6 +180,7 @@
             </div>
         </div>
     </div>
+    </div>
     </form>
     <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 

@@ -89,10 +89,10 @@ class RolesPermissionsSeeder extends Seeder
         // User::find(11)->assignRole('super admin');
 
         // Create the Super Admin role
-        $superAdminRole = Role::create(['name' => 'Super Admin']);
+        $superAdminRole = Role::create(['name' => 'User']);
 
          // Define the user ID (in this case, 11) and the model type
-         $userId = 11;
+         $userId = 5;
          $modelType = 'App\Models\User';
  
          // Check if the role_id, model_type, and model_id combination already exists
