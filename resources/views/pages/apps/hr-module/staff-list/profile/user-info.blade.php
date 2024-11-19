@@ -47,6 +47,7 @@
 
 
 <div class="card-body">
+    
     <div class="d-flex flex-wrap flex-sm-nowrap">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
             @csrf

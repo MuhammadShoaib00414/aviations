@@ -1,0 +1,201 @@
+{{-- <div class="card-header">
+    <h5 class="mb-0">{{ __('Leave Request') }}</h5>
+
+    </div> --}}
+    @push("styles")
+        <style>
+            .p-20 {
+                padding: 8px 5px !important;
+            }
+        </style>
+    @endpush
+    @php
+        $leavetypes = \App\Models\HRM\LeaveType::get();
+    @endphp
+
+<div class="card-body pt-2">
+    <div class="row ">
+        <div class="col">
+            </div>
+            <div class="col-sm-5 mt-1 ">
+                <div class="d-flex justify-content-end exportBtns pe-9">
+                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end" fdprocessedid="9raz7">
+                    <i class="ki-duotone ki-exit-up fs-2">
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    Export
+                </button>
+                <div id="kt_datatable_export_menu"
+                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                     data-kt-menu="true">
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                    </div>
+                    <div class="menu-item px-3">
+                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                    </div>
+                </div>
+                <div id="kt_datatable_export_buttons" class="d-none"></div>
+                <div data-kt-docs-table-toolbar="base">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end" fdprocessedid="47k6a">
+                        <i class="ki-duotone ki-filter fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Filters
+                    </button>
+                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                         id="kt-toolbar-filter">
+                        <div class="px-7 py-5">
+                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                        </div>
+                        <div class="separator border-gray-200"></div>
+                        <div class="px-7 py-5">
+                            <section class="mb-10">
+                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                <div class="d-flex flex-column flex-wrap fw-semibold">
+                                    <select class="form-select form-select-sm form-select-solid"
+                                            name="filter_status" id="filter_status">
+
+                                        <option selected="" value="Y">Online</option>
+                                        <option value="N">Offline</option>&gt;
+                                    </select>
+                                </div>
+                            </section>
+
+                            <div class="d-flex justify-content-end">
+                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                        data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                        data-kt-docs-table-filter="filter">Apply</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="table-responsive">
+                    <table class="table tableStandard" id="pc-dt-simple6">
+                        <thead>
+                            <tr>
+                                <th class="px-4 py-1">{{ __('Year') }}</th>
+                                <th class="px-4 py-1">{{ __('Entitlement (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Leave Type') }}</th>
+                                <th class="px-4 py-1">{{ __('Pending (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Used (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Balance (Days)') }}</th>
+                                <th class="px-4 py-1">{{ __('Leave Reason)') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach ($leaves as $leave)
+                                <tr>
+                                    <td>{{ \Carbon\Carbon::parse(\Auth::user()->dateFormat($leave->created_at))->format('Y') }}
+                                    </td>
+                                    <td>{{ $leave->leaveType->days }}</td>
+                                    <td>{{ !empty($leave->leave_type_id) ? $leave->leaveType->title : '' }}
+                                    </td>
+
+                            @if ($leave->status == 'Approved')
+                                <td>0</td>
+                            @else
+                                <td>{{ $leave->total_leave_days }}</td>
+                            @endif
+
+                            @if ($leave->status == 'Approved')
+                                <td>{{ $leave->total_leave_days }}</td>
+                            @else
+                                <td>0</td>
+                            @endif
+
+                                    <td>
+                                        @if ($leave->status == 'Approved')
+                                            {{ $leave->leaveType->days - $leave->total_leave_days }}
+                                        @else
+                                            {{ $leave->leaveType->days }}
+                                        @endif
+                                    </td>
+                                    <td>{{ $leave->leave_reason }}</td>
+                                </tr>
+                            @endforeach
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    $(document).ready(function() {
+        // Trigger change for employee_id
+        setTimeout(() => {
+            var employee_id = $('#employee_id').val();
+            if (employee_id) {
+                $('#employee_id').trigger('change');
+            }
+        }, 100);
+
+        // Set current date for datepickers
+        var now = new Date();
+        var month = (now.getMonth() + 1);
+        var day = now.getDate();
+        if (month < 10) month = "0" + month;
+        if (day < 10) day = "0" + day;
+        var today = now.getFullYear() + '-' + month + '-' + day;
+        $('.current_date').val(today);
+
+        // Initialize datetimepicker
+        $('.datetimepicker-input').datetimepicker({
+            format: 'Y-m-d', // Format adjusted for the datetimepicker library
+            timepicker:false,
+            onSelectDate: function(current_date) {
+                if ($(this).attr('id') === "start_dates") {
+                    $("#end_dates").datetimepicker("option", "minDate", current_date);
+                    calculateTotalDays();
+                } else if ($(this).attr('id') === "end_dates") {
+                    calculateTotalDays();
+                }
+            }
+        });
+
+        $('#start_dates').val(today); // Set start date to today's date
+
+        // Calculate total days function
+        function calculateTotalDays() {
+            var startDate = $('#start_dates').val();
+            var endDate = $('#end_dates').val();
+
+            if (startDate && endDate) {
+                var start = new Date(startDate);
+                var end = new Date(endDate);
+
+                if (!isNaN(start) && !isNaN(end) && end >= start) {
+                    var timeDiff = end - start;
+                    var daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24)) + 1; // Include end date
+                    $('#total_days_show').val(daysDiff);
+                } else {
+                    $('#total_days_show').val(''); // Reset if invalid dates
+                }
+            } else {
+                $('#total_days_show').val(''); // Reset if dates are not filled
+            }
+        }
+
+        // Trigger total days calculation when dates change
+        $('#start_dates, #end_dates').on('change', calculateTotalDays);
+    });
+</script>
+
