@@ -196,14 +196,13 @@ class AircraftTypeController extends Controller
     public function update(Request $request,$id)
     {
 
-            $validatedData = $request->validate([
-                'airline_id'    =>  'required',
-                'aircraft_type_master_id'    =>  'required',
-                'name' => 'required|string',
-                'iata' => 'required|string',
-                'icao' => 'required|string',
-
-            ]);
+//            $validatedData = $request->validate([
+//                'airline_id'    =>  'required',
+//                'aircraft_type_master_id'    =>  'required',
+//                'iata' => 'required|string',
+//                'icao' => 'required|string',
+//
+//            ]);
 
             $aircraft_type = AircraftType::findOrFail($id);
             $aircraft_type->name = $request->name;
