@@ -3,6 +3,9 @@
     @section('title')
         Edit Service
     @endsection
+        <div id="flash-message-container">
+            {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+        </div>
 
     @section('breadcrumbs')
     @endsection
@@ -462,27 +465,31 @@
                             url: "{{ route('admin.services.store') }}",
                             data: formData,
                             success: function(response) {
-                                console.log(response);
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Success',
-                                    text: response.message,
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                }).then(function() {
-
-                                    window.location.href = response.redirect;
-                                });
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    window.location.href = "{{ url('admin/airlines') }}";
+                                }
+                                // Swal.fire({
+                                //     icon: 'success',
+                                //     title: 'Successss',
+                                //     text: response.message,
+                                //     showConfirmButton: false,
+                                //     timer: 1500
+                                // }).then(function() {
+                                //
+                                //     window.location.href = response.redirect;
+                                // });
                             },
                             error: function(error) {
-                                console.log(error);
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: 'An error occurred while processing your request. Please try again.',
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
+                                $('#flash-message-container').html(response.flasher);
+                                // console.log(error);
+                                // Swal.fire({
+                                //     icon: 'error',
+                                //     title: 'Error',
+                                //     text: 'An error occurred while processing your request. Please try again.',
+                                //     showConfirmButton: false,
+                                //     timer: 1500
+                                // });
                             }
                         });
                     });

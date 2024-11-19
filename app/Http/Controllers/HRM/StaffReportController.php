@@ -1452,7 +1452,9 @@ class StaffReportController extends Controller
                 })
                 ->unique();
 
-            $data = $uniqueAirlines->map(function ($airlineId, $index) use ($rosterService, $request) {
+            $data = $uniqueAirlines->filter() // Remove null airline IDs
+            ->values() // Reset indices after filtering
+            ->map(function ($airlineId, $index) use ($rosterService, $request) {
                 $airline = Airline::find($airlineId);
 
                 if (!$airline) {
@@ -1512,18 +1514,24 @@ class StaffReportController extends Controller
                     }
                 }
 
+                // Format hours to two decimal places
+                $plannedHours = number_format($plannedHours, 2, '.', '');
+                $actualHours = number_format($actualHours, 2, '.', '');
+
                 return [
-                    'no' => $index + 1,
+                    'no' => $index + 1, // Increment sequentially
                     'logo' => $logo,
                     'airline' => $airline_name,
                     'planned_hours' => $plannedHours,
                     'actual_hours' => $actualHours,
                 ];
-            })->filter(); // Filter out null values from skipped items
+            })
+                ->filter(); // Filter out null values from skipped items
 
             return response()->json([
                 'data' => $data->values() // Reset array indices for clean output
             ]);
+
 
 
         }
