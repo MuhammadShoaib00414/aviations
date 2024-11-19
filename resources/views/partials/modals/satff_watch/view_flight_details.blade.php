@@ -1,1 +1,149 @@
-<h1>view_flight_detailsssssssssssssssssss</h1>
+<div class="row">
+    <div class="col-2 d-flex justify-content-between flex-column align-items-center">
+        <div class="staff-img d-flex align-items-start">
+            <img src="/storage/uploads/avatar/avatar.png" height="70px" class="align-self-start rounded">
+        </div>
+        <div class="oceanBg text-light mt-2 rounded w-55px text-center">
+            STR
+        </div>
+
+    </div>
+
+    <div class="col-10">
+        <div class="row">
+            <div class="col-lg-7 col-sm-6 ps-2">
+                <div class="fs-7 fw-bold text-start text-wrap">
+                    <p class="mb-0">Birgit BrÃ¤ckle</p>
+                    Max Weekly:
+                    <div class="oceanText fw-bold">20 Hrs</div>
+                    Shifts:
+                    <span class="oceanText fw-bold">3</span>
+                    <p class="mb-0 text-start"> Passenger Handling - Passenger Service Agent
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-5 col-sm-6">
+                <div class="d-flex flex-column align-items-end w-100">
+                    <div class="d-flex">
+                        <div class="w-125px h-40px fs-7 fw-bold me-2">
+                            Max Monthly:
+                            <div class="oceanText fw-bold">80:00
+                            </div>
+                        </div>
+                        <div class="w-45px h-40px fs-7 fw-bold ps-1">
+                            Actual:
+                            <div class="oceanText fw-bold">00:00</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center flex-column mt-3 w-175px">
+                        <div
+                            class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-175px mt-auto mb-2 fs-7 fw-bold">
+                            <span>Monthly Progress</span>
+                            <span>10.2%</span>
+                        </div>
+                        <div class="h-8px w-175px bg-dark bg-opacity-25 rounded">
+                            <div class="oceanBg rounded h-8px" role="progressbar" style="width: 10.2%;"
+                                aria-valuenow="10.2" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row my-3">
+    <div class="col-12">
+        <select class=" fs-8 h-25px input rounded">
+            <option>Select Airline</option>
+        </select>
+    </div>
+</div>
+<div class="row">
+    <h4 class="mb-0"> Authorized Services</h4>
+    <div class="col-lg-3 col-sm-6 mt-3 ">
+        <div class="darkbluebg text-white w-95 p-1 rounded text-center">
+            CKIN
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 mt-3 ">
+        <div class="darkbluebg text-white w-95 p-1 rounded text-center">
+            GATE
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 mt-3 ">
+        <div class="darkbluebg text-white w-95 p-1 rounded text-center">
+            ADMN
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 mt-3 ">
+        <div class="darkbluebg text-white w-95 p-1 rounded text-center">
+            SPVR
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 mt-3 ">
+        <div class="darkbluebg text-white w-95 p-1 rounded text-center">
+            TRC
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 mt-3 ">
+        <div class="darkbluebg text-white w-95 p-1 rounded text-center">
+            SECS
+        </div>
+    </div>
+</div>
+<hr>
+<div class="row">
+    <h4 class="mb-0"> Selected Services (05hr 15mins)</h4>
+    <div class="col-lg-3 col-sm-6 mt-3 text-center">
+        <h5 class="mb-0">06:00 - 08:30</h5>
+        <p class="mb-0">(2hr 30mins)</p>
+        <div class="oceanBg p-2 text-white text-center rounded d-flex justify-content-between">
+            <span class="d-flex">
+                <span class="IconCircle h-20px w-20px pt-0">D</span>
+                <span class="ms-2">T-1</span>
+            </span>
+
+             <span>EY 126-CKIN</span>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 mt-3 text-center">
+        <h5 class="mb-0">08:40 - 10:25</h5>
+        <p class="mb-0">(1hr 45mins)</p>
+        <div class="oceanBg p-2 text-white text-center rounded d-flex justify-content-between">
+            <span class="d-flex">
+                <span class="IconCircle h-20px w-20px pt-0">D</span>
+                <span class="ms-2">T-1</span>
+            </span>
+
+             <span>IB 1332-CKIN</span>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 mt-3 text-center">
+        <h5 class="mb-0">10:25 - 11:10</h5>
+        <p class="mb-0">(0hr 45mins)</p>
+        <div class="oceanBg p-2 text-white text-center rounded d-flex justify-content-between">
+            <span class="d-flex">
+                <span class="IconCircle h-20px w-20px pt-0">D</span>
+                <span class="ms-2">T-1</span>
+            </span>
+
+             <span>A3 531-TKGT</span>
+        </div>
+    </div>
+    <div class="col-lg-3 col-sm-6 mt-3 text-center">
+        <h5 class="mb-0">11:10 - 11:25</h5>
+        <p class="mb-0">(2hr 30mins)</p>
+        <div class="oceanBg p-2 text-white text-center rounded d-flex justify-content-between">
+            <span class="d-flex">
+                <span class="IconCircle h-20px w-20px pt-0">D</span>
+                <span class="ms-2">T-1</span>
+            </span>
+
+             <span>EY 126-GATE</span>
+        </div>
+    </div>
+</div>
+<div id="kt_calendar_app" >
+
+</div>

@@ -93,7 +93,7 @@ class AirportController extends Controller
                 })
                 ->addColumn('handling_airports',function($row) {
                     return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -106,7 +106,7 @@ class AirportController extends Controller
                             </div>';
                     }else{
                         return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -117,7 +117,7 @@ class AirportController extends Controller
 
                     }else{
                         return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -125,7 +125,7 @@ class AirportController extends Controller
                 })
                 ->addColumn('email_fordwarding',function($row) {
                     return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -978,7 +978,7 @@ class AirportController extends Controller
     //             })
     //             ->addColumn('handling_airports',function($row) {
     //                 return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';
@@ -991,7 +991,7 @@ class AirportController extends Controller
     //                         </div>';
     //                 }else{
     //                 return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';
@@ -1002,7 +1002,7 @@ class AirportController extends Controller
 
     //                 }else{
     //                     return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';
@@ -1010,7 +1010,7 @@ class AirportController extends Controller
     //             })
     //             ->addColumn('email_fordwarding',function($row) {
     //                 return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';

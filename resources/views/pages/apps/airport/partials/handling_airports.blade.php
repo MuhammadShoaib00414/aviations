@@ -2,7 +2,6 @@
 <style>
     table.terminalsTable tr td {
         white-space: nowrap;
-        border: 1px solid #ddd !important;
         padding: 8px;
     }
 </style>
