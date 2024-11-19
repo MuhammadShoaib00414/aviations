@@ -2,6 +2,9 @@
     @section('title')
     Master Aircraft Type
     @endsection
+        <div id="flash-message-container">
+            {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+        </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -368,9 +371,16 @@
                     data: JSON.stringify(payload),
                     contentType: 'application/json',
                     success: function (response) {
-                        setTimeout(function () {
+
+                        if (response.success)
+                        {
+                            $("#addMasterAircraftTypeModal").modal('hide');
                             location.reload();
-                        }, 1000);
+                            $('#flash-message-container').html(response.flasher);
+                        }
+                        // setTimeout(function () {
+                        //     location.reload();
+                        // }, 1000);
                     },
                     error: function (xhr, status, error) {
                         console.error('Error' + (id ? 'update' : 'save') + 'aircraft Type:', error);

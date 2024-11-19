@@ -1300,17 +1300,19 @@
                         effective_to: $('#effective_to').val(),
                         id: fetchedId,
                     },
-                    success: function (data) {
-                        if (data.status === 'success') {
+                    success: function (response) {
+                        if (response.success) {
                             $("#editservicesSla").modal("hide");
-                            toastr.success("", "Your record has been updated.", '');
+                            $('#flash-message-container').html(response.flasher);
                             Slatables.ajax.reload();
                             var $section = $('#airport-filter');
                             $section.load(window.location.href + ' #airport-filter > *');
-                        } else {
-                            toastr.error("", 'Failed to edit record.', '');
+
+                        }else{
+                            $('#flash-message-container').html(response.flasher || '<div class="error">An error occurred.</div>');
                         }
                     },
+
                     error: function (xhr, status, error) {
                         console.error(xhr.responseText);
                         alert(
@@ -1350,22 +1352,23 @@
                 $.ajax({
                     type: 'POST',
                     url: "{{ route('admin.airline.addSla') }}",
-                    data: data
+                    data: data,
+
+                    success: function (response) {
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            clearFormFields();
+                            $("#addServicesToAirportModal").modal('hide');
+                            $("#addServicesToAirportForm")[0].reset();
+                            Slatables.ajax.reload();
+                            var $section = $('#airport-filter');
+                            $section.load(window.location.href + ' #airport-filter > *');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        $('#flash-message-container').html(response.flasher || '<div class="error">An error occurred.</div>');
+                    }
                 })
-                    .done(function (response) {
-                        clearFormFields();
-                        $("#addServicesToAirportModal").modal('hide');
-                        $("#addServicesToAirportForm")[0].reset();
-                        toastr.success("", "Your record has been Added.", '');
-                        Slatables.ajax.reload();
-                        var $section = $('#airport-filter');
-                        $section.load(window.location.href + ' #airport-filter > *');
-                    })
-                    .fail(function (xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight";
-                        toastr.error("", errorMessage, '');
-                    })
             });
 
             function clearFormFields() {
@@ -1378,29 +1381,25 @@
             $('#kt_table_handling_airline_sla').on('click', '.deleteBtn-sla', function (e) {
                 e.preventDefault();
                 var deleteUrl = $(this).data('url');
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You won\'t be able to revert this!',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        axios.delete(deleteUrl)
-                            .then(function (response) {
-                                toastr.success(response.message);
-                                var $section = $('#airport-filter');
-                                $section.load(window.location.href + ' #airport-filter > *');
-                                Slatables.ajax.reload();
-                            })
-                            .catch(function (error) {
-                                console.error('Error deleting record:', error);
-                                toastr.error('Failed to delete record.');
-                            });
-                    }
-                });
+                var result = confirm ("Are you sure you want to delete this record?");
+
+                if (result) {
+                    axios.delete(deleteUrl)
+                        .then(function (response) {
+                             if(response.data.success) {
+                                 $('#flash-message-container').html(response.data.flasher);
+                                 var $section = $('#airport-filter');
+                                 $section.load(window.location.href + ' #airport-filter > *');
+                                 Slatables.ajax.reload();
+                             } else {
+                                 $('#flash-message-container').html(response.data.flasher);
+                             }
+                        })
+                        .catch(function (error) {
+                            console.error('Error deleting record:', error);
+                            $('#flash-message-container').html('<div class="error">An error occurred while deleting.</div>');
+                        });
+                }
             });
 
             $(document).on('click', '.serviceSetting', function () {

@@ -514,7 +514,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/modules', [ModuleController::class, 'index'])->name('modules.index');
         Route::post('/modules/add', [ModuleController::class, 'save'])->name('modules.save');
         Route::get('/modules/{id}/edit', [ModuleController::class, 'edit'])->name('modules.edit');
-        Route::put('/modules/update/{id}', [ModuleController::class, 'update'])->name('modules.update');
+        Route::post('/modules/update/{id}', [ModuleController::class, 'update'])->name('modules.update');
         Route::delete('/modules/delete/{id}', [ModuleController::class, 'delete'])->name('modules.delete');
 
         // permissons
@@ -548,7 +548,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/sub-fleet-save', [AircraftTypeController::class, 'subFleetSave'])->name('subFleetSave');
         Route::post('/aircraft-type/add', [AircraftTypeController::class, 'save'])->name('aircraft-type.save')->middleware('can:Aircraft Type Create');
         Route::get('/aircraft-type/edit/{id}', [AircraftTypeController::class, 'edit'])->name('aircraft-type.edit')->middleware('can:Aircraft Type Edit');
-        Route::put('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type.update')->middleware('can:Aircraft Type Edit');
+        Route::post('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type.update')->middleware('can:Aircraft Type Edit');
         Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete')->middleware('can:Aircraft Type Delete');
 
         // Aircraft Registration
@@ -662,7 +662,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/positions-update/{id}', [PositionController::class, 'updateReportTo'])->name('positions.updateReportTo');
 
         // department-Organization
-        
+
         Route::resource('department-organisation', OrganizationController::class)->middleware('can:Department Organization');
         Route::get('/organisation-department/{id}', [OrganizationController::class, 'SeprateOrganisation']);
 

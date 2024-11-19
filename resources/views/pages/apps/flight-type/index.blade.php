@@ -3,6 +3,10 @@
         Flight Types
     @endsection
 
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
+
     @push('styles')
         <style>
         </style>
@@ -271,7 +275,8 @@
                 var name = $("#name").val()??"";
                 if(name == ""){
                     flag = false;
-                    toastr.error("", "Flight type is required.", '');
+                     alert('Flight type is required.');
+                    // toastr.error("", "Flight type is required.", '');
                 }
 
                 if(flag == true){
@@ -280,20 +285,21 @@
                         url: "{{route('admin.flight-type.save')}}",
                         method: 'POST',
                         data: form_fields,
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("", data.message, '');
-                            } else {
+                        success: function (response) {
+                            if (response.success) {
                                 $("#addFlightTypeModal").modal('hide');
                                 $("#addFlightTypeForm")[0].reset();
-                                toastr.success("", data.message, '');
+                                $('#flash-message-container').html(response.flasher);
                                 flightTypeTable.ajax.reload();
+
+                            }else{
+                                $('#flash-message-container').html(response.flasher);
                             }
                         },
+
                         error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            toastr.error("", errorMessage, '');
+                            $('#flash-message-container').html('<div class="error">Failed to remove flight.</div>');
+
                         }
                     });
                 }
@@ -323,7 +329,8 @@
                 var name = $("#e_name").val()??"";
                 if(name == ""){
                     flag = false;
-                    toastr.error("", "Flight type is required.", '');
+                    $('#flash-message-container').html('<div class="error">Flight type is required.</div>');
+                    // toastr.error("", "Flight type is required.", '');
                 }
 
                 if(flag == true){
@@ -332,20 +339,19 @@
                         url: "{{route('admin.flight-type.update')}}",
                         method: 'POST',
                         data: form_fields,
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("", data.message, '');
-                            } else {
+                        success: function (response) {
+                            if (response.success) {
                                 $("#editFlightTypeModal").modal('hide');
                                 $("#updateFlightTypeForm")[0].reset();
-                                toastr.success("", data.message, '');
+                                $('#flash-message-container').html(response.flasher);
                                 flightTypeTable.ajax.reload();
+
                             }
                         },
+
                         error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            toastr.error("", errorMessage, '');
+
+                            $('#flash-message-container').html('<div class="error">Failed to remove flight.</div>');
                         }
                     });
                 }
@@ -353,18 +359,9 @@
 
             $(document).on('click', '.deleteFlightType', function() {
                 var id = $(this).data('id');
+                var result = confirm("Are you sure you want to delete this record?");
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You are about to delete this record.',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'Cancel'
-                }).then((result) => {
-                    if (result.isConfirmed) {
+                    if (result) {
                         $.ajax({
                             url: "{{route('admin.flight-type.delete')}}",
                             type: 'DELETE',
@@ -373,27 +370,17 @@
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Success',
-                                    text: 'Flight type deleted successfully.',
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
-
-                                flightTypeTable.ajax.reload();
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    flightTypeTable.ajax.reload();
+                                }
                             },
                             error: function(xhr, status, error) {
-
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: 'Failed to delete record: ' + error
-                                });
+                                $('#flash-message-container').html('<div class="error">Failed to remove flight.</div>');
                             }
                         });
                     }
-                });
+
             });
 
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\DataTables\AircraftDataTable;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\MasterAircraftType;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use Yajra\DataTables\Facades\DataTables;
@@ -15,14 +16,14 @@ class MasterAircraftTypeController extends Controller
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
-    
+
         // Get permissions for the current user
         $canEdit = \Auth::user()->can('Master Aircraft Type Edit');
         $canDelete = \Auth::user()->can('Master Aircraft Type Delete');
-    
+
         if ($request->ajax()) {
             $data = MasterAircraftType::orderBy('id')->get();
-    
+
             return DataTables::of($data)
                 // Add permissions data to each row
                 ->addColumn('can_edit', function () use ($canEdit) {
@@ -33,10 +34,10 @@ class MasterAircraftTypeController extends Controller
                 })
                 ->make(true);
         }
-    
+
         return view('pages.apps.master-aircraft-type.index', compact('canEdit', 'canDelete'));
     }
-    
+
 
     public function save(Request $request)
     {
@@ -70,7 +71,13 @@ class MasterAircraftTypeController extends Controller
 
             $masterAircraftType->save();
 
-            return redirect()->back()->with('success', 'Master aircraft type ' . ($request ? 'created' : 'updated') . ' successfully');
+            Flasher::addSuccess('Master aircraft type Update successfully!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+
+            return response()->json($response);
         // }
         // catch (\Exception $e) {
         //     return response()->json(['error' => 'Internal server error'], 500);
@@ -89,7 +96,7 @@ class MasterAircraftTypeController extends Controller
 
     public function update(Request $request, $id)
     {
-        try {
+
             $validatedData = $request->validate([
                 'name' => 'required|string',
                 'iata' => 'required|string',
@@ -117,13 +124,16 @@ class MasterAircraftTypeController extends Controller
             $masterAircraftType->policy_fcm = $validatedData['fcmPolicy'];
             $masterAircraftType->min_ccm = $validatedData['ccmMin'];
             $masterAircraftType->policy_ccm = $validatedData['ccmPolicy'];
-
             $masterAircraftType->save();
 
-            // return redirect()->route('master-aircraft-type.index')->with('success', 'Aircraft type successfully updated');
-        } catch (\Exception $e) {
-            return response()->json(['error' => 'Internal server error'], 500);
-        }
+            Flasher::addSuccess('Master aircraft type Update successfully!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+
+            return response()->json($response);
+
     }
 
 

@@ -36,6 +36,9 @@
     @section('title')
         Aircraft Registration
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -125,7 +128,7 @@
                                         <div class="input-group">
                                             <select type="text" class="input rounded w-200px" data-control="select2"
                                                 id="airline_id">
-                                                <option value="" selected="" disabled="">Airline</option>
+                                                <option value="" selected="" disabled="">Select Airline</option>
                                                 @foreach ($airlines as $airline)
                                                     <option value="{{ $airline->id }}">
                                                         {{ $airline->iata . ' - ' . $airline->icao . ' - ' . $airline->name }}
@@ -163,8 +166,8 @@
 
                                         <label class=" w-325px">Delivery Date</label>
                                         <div class="input-group ">
-                                            <input type="date" id="delivery_date" name="text"
-                                                autocomplete="off" class="input rounded w-200px" value="">
+                                            <input type="text" id="delivery_date" name="text"
+                                                autocomplete="off" class="input rounded w-200px datepicker" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -194,8 +197,8 @@
                                     <div class="col-sm-10 d-flex mt-4">
                                         <label class=" w-325px">First Flight</label>
                                         <div class="input-group">
-                                            <input type="date" id="first_flight" name="text"
-                                                autocomplete="off" class="input rounded w-200px" value="">
+                                            <input type="text" id="first_flight" name="text"
+                                                autocomplete="off" class="input rounded w-200px datepicker" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -870,7 +873,7 @@
             <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
                 <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#quickeditaircraft">
+                    data-bs-target="#addNewaircraftreg">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add New Aircraft
                 </button>
@@ -1415,20 +1418,11 @@
 
                                 return action;
 
-                                // return '<a href="/admin/aircraft_registration/show-flight/' + row.id +
-                                //     '" class="blueBtn rounded-start">Show Flight</a>' +
-                                //     '<button id="' + editBtnId +
-                                //     '" class="editBtn" onclick="editAircraftreg(' + row.id +
-                                //     ')">Edit</button>' +
-                                //     '<button type="button" class="greenBtn">View</button>' +
-                                //     '<button id="' + deleteBtnId +
-                                //     '" class="deleteBtn rounded-end" data-id="' + row.id +
-                                //     '">Remove</button>';
                             }
                         }
+                    ],
 
 
-                    ]
                 });
                 $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
 
@@ -1683,27 +1677,19 @@
                     data: JSON.stringify(payload),
                     contentType: 'application/json',
                     success: function(response) {
-                        $("#aircraftRegForm")[0].reset();
-                        $('#airline_id').val(null).trigger('change');
-                        $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>').trigger(
-                            'change');
-                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
-                        $('#addNewaircraftreg').modal('hide');
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: 'Aircraft ' + (id ? 'updated' : 'Register') + ' successfully',
-                            showConfirmButton: false,
-                            timer: 1500
-                        });
+                        if (response.success) {
+                            $("#aircraftRegForm")[0].reset();
+                            $('#airline_id').val(null).trigger('change');
+                            $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>').trigger(
+                                'change');
+                            $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+                            $('#addNewaircraftreg').modal('hide');
+                            $('#flash-message-container').html(response.flasher);
+                        }
 
                     },
                     error: function(xhr, status, error) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'Failed to ' + (id ? 'update' : 'register') + ' aircraft'
-                        });
+
                     }
                 });
             }
