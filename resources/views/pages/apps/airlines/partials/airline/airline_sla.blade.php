@@ -107,7 +107,7 @@
             <tr class="align-middle">
                 <th class="align-middle text-center px-5" rowspan="2">No.</th>
                 <th class="px-5" rowspan="2">Service</th>
-                <th class="px-5" rowspan="2">Configuration Type</th>
+                <th class="px-5" nowrap="nowrap" rowspan="2">Configuration Type</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Include All Stations</th>
                 <th nowrap="nowrap" class="px-5 text-center" colspan="5">Turnaround
                     Services
@@ -128,8 +128,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-5">Staff Min
                 </th>
-                <th nowrap="nowrap" class="px-6">Report
-                    Time
+                <th nowrap="nowrap" class="px-6">Start Time
                 </th>
                 <th nowrap="nowrap" class="px-6 w-125px">Release Time</th>
                 <th nowrap="nowrap" class="px-6"> &nbsp;Duration
@@ -138,8 +137,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-5">Staff Min
                 </th>
-                <th nowrap="nowrap" class="px-6">Report
-                    Time
+                <th nowrap="nowrap" class="px-6">Start Time
                 </th>
                 <th nowrap="nowrap" class="px-6">Release Time</th>
                 <th nowrap="nowrap" class="px-6"> &nbsp;Duration
@@ -148,8 +146,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-5">Staff Min
                 </th>
-                <th nowrap="nowrap" class="px-6">Report
-                    Time
+                <th nowrap="nowrap" class="px-6">Start Time
                 </th>
                 <th nowrap="nowrap" class="px-6">Release Time</th>
                 <th nowrap="nowrap" class="px-6"> &nbsp;Duration
