@@ -657,6 +657,8 @@ class StaffReportController extends Controller
                 })
                 ->get();
 
+
+
             // Prepare the data to send as a response
             $data = $rosters->map(function ($roster) {
                 $flight = Flight::where('id', $roster->rosterService->flight_id)->first();
@@ -699,9 +701,14 @@ class StaffReportController extends Controller
 
                 // Employee Information
                 $employee = Employee::where('id', $roster->employee_id)->first();
-                $staff_number = $employee->employee_id;
-                $position = Position::where('id', $employee->designation_id)->first();
-                $position_name = $position->name ?? '-';
+                $staff_number = $employee->employee_id ?? '-';
+                if($employee) {
+                    $position = Position::where('id', $employee->designation_id)->first();
+                    $position_name = $position->name;
+                } else {
+                    $position_name = '-';
+                }
+
 
                 // Total Hours Calculation
                 $start = Carbon::parse($roster->time_in);
@@ -800,28 +807,33 @@ class StaffReportController extends Controller
                     $requiredStaff = $slaService->departure_service == 1 ? $slaService->dep_staff_req : $slaService->arr_staff_req;
 
                     // Retrieve assigned employees
+
                     $employeeList = $rosterService->rosterServiceEmployees
                         ->filter(function ($employee) {
                             return $employee->is_active == 1;
                         })
+                        ->values() // Reset indices to 0-based
                         ->map(function ($employee, $index) {
                             $emp = Employee::find($employee->employee_id);
                             return $emp ? ($index + 1) . '. ' . $emp->first_name . ' ' . $emp->last_name : null;
                         })
                         ->filter()
-                        ->values()
                         ->toArray();
 
-                    // Fill "Unassigned" slots if assigned count is less than required
+                    // Count currently assigned employees
                     $assignedCount = count($employeeList);
+
+
                     if ($assignedCount < $requiredStaff) {
                         for ($i = $assignedCount + 1; $i <= $requiredStaff; $i++) {
                             $employeeList[] = $i . '. <span class="text-danger">Un-Assigned</span>';
                         }
                     } elseif ($assignedCount > $requiredStaff) {
-                        // Mark extra employees if assigned count is more than required
+                        // If assigned count is more than required staff, mark the extra employees
                         for ($i = $requiredStaff; $i < $assignedCount; $i++) {
-                            $employeeList[$i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $employeeList[$i] . '</span>';
+                            if (isset($employeeList[$i])) {
+                                $employeeList[$i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $employeeList[$i] . '</span>';
+                            }
                         }
                     }
 
@@ -848,6 +860,7 @@ class StaffReportController extends Controller
 
 
 //     Staff Allocation Report
+
 
     public function getStaffAllocationReport()
     {
@@ -908,60 +921,56 @@ class StaffReportController extends Controller
                 if ($slaService) {
                     // Determine the required staff count based on departure or arrival
                     if ($slaService->departure_service == 1) {
-                        $requiredStaff = $slaService->dep_staff_req;
+                        $requiredStaff = $slaService->dep_staff_req ?? 0;
                     } elseif ($slaService->arrival_service == 1) {
-                        $requiredStaff = $slaService->arr_staff_req;
+                        $requiredStaff = $slaService->arr_staff_req ?? 0;
                     }
 
-
-
-                    // Get active employees assigned to this roster service and format them with numbering
+                    // Reset employee numbering for this service
                     $employeeList = $rosterService->rosterServiceEmployees
                         ->filter(function ($employee) {
                             return $employee->is_active == 1;
                         })
+                        ->values() // Reset indices to 0-based
                         ->map(function ($employee, $index) {
                             $emp = Employee::find($employee->employee_id);
                             return $emp ? ($index + 1) . '. ' . $emp->first_name . ' ' . $emp->last_name : null;
                         })
                         ->filter()
-                        ->values()
                         ->toArray();
-
 
                     // Count currently assigned employees
                     $assignedCount = count($employeeList);
 
-                    // Fill in "Unassigned" for the remaining slots if the assigned count is less than required
                     if ($assignedCount < $requiredStaff) {
                         for ($i = $assignedCount + 1; $i <= $requiredStaff; $i++) {
                             $employeeList[] = $i . '. <span class="text-danger">Un-Assigned</span>';
                         }
                     } elseif ($assignedCount > $requiredStaff) {
-                        // If assigned count is more than required staff, mark the extra employees
+
                         for ($i = $requiredStaff; $i < $assignedCount; $i++) {
-                            $employeeList[$i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $employeeList[$i] . '</span>';
+                            if (isset($employeeList[$i])) { // Ensure the index exists
+                                $employeeList[$i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $employeeList[$i] . '</span>';
+                            }
                         }
                     }
 
-                    // Find the SLA and corresponding service for this roster service
                     $sla = Sla::find($slaService->airline_sla_id);
                     $service = Service::find($sla ? $sla->service_id : null);
 
-                    // Append the numbered employee names to the corresponding service abbreviation
+
                     if ($service) {
                         $result[$service->abbr] = implode('<br>', $employeeList);
-
                     }
                 }
             }
-
 
             return $result;
         })->filter()->values();
 
         return response()->json($data);
     }
+
 
 
 
@@ -1426,104 +1435,96 @@ class StaffReportController extends Controller
                 ->whereIn('flight_id', $flightIds)
                 ->get();
         }
-        else{
-
-            $rosters = Roster::with(['rosterServices.rosterServiceClients' => function ($query) {
+        else
+        {
+            $rosterService = RosterService::with(['rosterServiceClients' => function ($query) {
                 $query->where('is_active', 1);
             }])
-                ->where('airline_id', '!=', -1)
-                ->whereHas('rosterServices.rosterServiceClients', function ($query) {
-                    $query->where('is_active', 1);
-                })
+                ->where('flight_id', '!=', -1)
+                ->where('service_id', '!=', -1)
                 ->get();
 
-            $airlineData = [];
+            $uniqueAirlines = $rosterService->pluck('flight_id')
+                ->unique()
+                ->map(function ($flightId) {
+                    $flight = Flight::find($flightId);
+                    return $flight ? $flight->airline_id : null;
+                })
+                ->unique();
 
-            foreach ($rosters as $roster) {
-                $decodedIDs = json_decode($roster->airline_id, true);
+            $data = $uniqueAirlines->map(function ($airlineId, $index) use ($rosterService, $request) {
+                $airline = Airline::find($airlineId);
 
-                if (is_array($decodedIDs)) {
-                    foreach ($decodedIDs as $airlineID) {
-                        $plannedHours = 0;
-                        $actualHours = 0;
+                if (!$airline) {
+                    return null; // Skip if airline not found
+                }
 
-                        // Get the roster service clients for the current roster
-                        $rosterServiceClients = RosterServiceClient::where('roster_id', $roster->id)
-                            ->where('is_active', 1)
-                            ->when($request->from_date && $request->to_date, function ($query) use ($request) {
-                                $query->whereBetween('date', [
-                                    Carbon::parse($request->from_date),
-                                    Carbon::parse($request->to_date),
-                                ]);
-                            })
-                            ->when($request->month, function ($query) use ($request) {
-                                $query->whereMonth('date', $request->month);
-                            })
-                            ->when($request->year, function ($query) use ($request) {
-                                $query->whereYear('date', $request->year);
-                            })
-                            ->when($request->period, function ($query) use ($request) {
-                                if ($request->period === '1-15') {
-                                    $query->whereDay('date', '<=', 15);
-                                } elseif ($request->period === '16-30') {
-                                    $query->whereDay('date', '>=', 16);
-                                }
-                            })
-                            ->get();
+                $logo = asset('storage/airline_img/' . $airline->picture);
+                $airline_name = $airline->name;
 
-                        foreach ($rosterServiceClients as $rosterServiceClient) {
-                            // Calculate planned hours
-                            $timeIn = $rosterServiceClient->time_in;
-                            $timeOut = $rosterServiceClient->time_out;
-                            if ($timeIn && $timeOut) {
-                                $plannedHours += round((strtotime($timeOut) - strtotime($timeIn)) / 3600, 2);
+                $plannedHours = 0;
+                $actualHours = 0;
+
+                // Calculate planned and actual hours for flights belonging to this airline
+                foreach ($rosterService as $roster) {
+                    $flight = Flight::find($roster->flight_id);
+                    if (!$flight || $flight->airline_id != $airlineId) {
+                        continue;
+                    }
+
+                    $rosterServiceClients = RosterServiceClient::where('roster_id', $roster->roster_id)
+                        ->where('is_active', 1)
+                        ->when($request->from_date && $request->to_date, function ($query) use ($request) {
+                            $query->whereBetween('date', [
+                                Carbon::parse($request->from_date),
+                                Carbon::parse($request->to_date),
+                            ]);
+                        })
+                        ->when($request->month, function ($query) use ($request) {
+                            $query->whereMonth('date', $request->month);
+                        })
+                        ->when($request->year, function ($query) use ($request) {
+                            $query->whereYear('date', $request->year);
+                        })
+                        ->when($request->period, function ($query) use ($request) {
+                            if ($request->period === '1-15') {
+                                $query->whereDay('date', '<=', 15);
+                            } elseif ($request->period === '16-30') {
+                                $query->whereDay('date', '>=', 16);
                             }
+                        })
+                        ->get();
 
-                            // Calculate actual hours
-                            $actualTimeIn = $rosterServiceClient->actual_time_in;
-                            $actualTimeOut = $rosterServiceClient->actual_time_out;
-                            if ($actualTimeIn && $actualTimeOut) {
-                                $actualHours += round((strtotime($actualTimeOut) - strtotime($actualTimeIn)) / 3600, 2);
-                            }
+                    foreach ($rosterServiceClients as $rosterServiceClient) {
+                        // Calculate planned hours
+                        $timeIn = $rosterServiceClient->time_in;
+                        $timeOut = $rosterServiceClient->time_out;
+                        if ($timeIn && $timeOut) {
+                            $plannedHours += round((strtotime($timeOut) - strtotime($timeIn)) / 3600, 2);
                         }
 
-
-                        $plannedHours = $plannedHours > 0 ? $plannedHours : '-';
-                        $actualHours = $actualHours > 0 ? $actualHours : '-';
-
-                        // Store data for each airline
-                        if (!isset($airlineData[$airlineID])) {
-                            $airlineData[$airlineID] = [
-                                'planned_hours' => $plannedHours,
-                                'actual_hours' => $actualHours
-                            ];
-                        } else {
-                            // Sum the planned and actual hours if the airline ID already exists
-                            $airlineData[$airlineID]['planned_hours'] += $plannedHours;
-                            $airlineData[$airlineID]['actual_hours'] += $actualHours;
+                        // Calculate actual hours
+                        $actualTimeIn = $rosterServiceClient->actual_time_in;
+                        $actualTimeOut = $rosterServiceClient->actual_time_out;
+                        if ($actualTimeIn && $actualTimeOut) {
+                            $actualHours += round((strtotime($actualTimeOut) - strtotime($actualTimeIn)) / 3600, 2);
                         }
-
                     }
                 }
-            }
-            // Get unique airline IDs
-            $uniqueAirlineIDs = array_keys($airlineData);
 
-            $airlines = Airline::whereIn('id', $uniqueAirlineIDs)->get();
-            // Prepare data for DataTables
-            $data = $airlines->map(function ($airline, $index) use ($airlineData) {
                 return [
                     'no' => $index + 1,
-                    'logo' => asset('storage/airline_img/' . $airline->picture),
-                    'airline' => $airline->name,
-                    'planned_hours' => $airlineData[$airline->id]['planned_hours'],
-                    'actual_hours' => $airlineData[$airline->id]['actual_hours'],
+                    'logo' => $logo,
+                    'airline' => $airline_name,
+                    'planned_hours' => $plannedHours,
+                    'actual_hours' => $actualHours,
                 ];
-            });
+            })->filter(); // Filter out null values from skipped items
 
             return response()->json([
-                'data' => $data
+                'data' => $data->values() // Reset array indices for clean output
             ]);
+
 
         }
 
