@@ -74,7 +74,7 @@ use GuzzleHttp\Middleware;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
+ 
 Route::get('/clear-cache', function () {
 
     Artisan::call('config:clear');
@@ -90,6 +90,9 @@ Route::get('/clear-cache', function () {
             </div>';
 });
 
+
+Route::view('/user-view', 'pages.apps.hr-module.staff-profile.user-profile');
+Route::view('/roaster-view', 'pages.apps.hr-module.staff-profile.roaster-profile');
 
 Route::get('2fa/verify', [TwoFactorController::class, 'index'])->name('2fa.verify');
 Route::post('2fa/verify', [TwoFactorController::class, 'verify'])->name('2fa.verify.post');
@@ -173,7 +176,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff List');
             Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Staff List Create');
             Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store')->middleware('can:Staff List Create');
-            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit')->middleware('can:Staff List Edit');
+            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
             Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List Edit');
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List Delete');
         });
