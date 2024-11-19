@@ -74,7 +74,7 @@ use GuzzleHttp\Middleware;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
+ 
 Route::get('/clear-cache', function () {
 
     Artisan::call('config:clear');
@@ -90,6 +90,9 @@ Route::get('/clear-cache', function () {
             </div>';
 });
 
+
+Route::view('/user-view', 'pages.apps.hr-module.staff-profile.user-profile');
+Route::view('/roaster-view', 'pages.apps.hr-module.staff-profile.roaster-profile');
 
 Route::get('2fa/verify', [TwoFactorController::class, 'index'])->name('2fa.verify');
 Route::post('2fa/verify', [TwoFactorController::class, 'verify'])->name('2fa.verify.post');
