@@ -2,6 +2,9 @@
     @section('title')
         Airports
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -133,19 +136,33 @@
                 url: url,
                 type: 'POST',
                 data: form_data,
-                success: function(response) {
-                    if (response.status === false) {
-                        toastr.error(response.message);
-                    } else {
+                success: function (response) {
+                    if (response.success) {
                         $("#addAirportModal").modal('hide');
                         $('#addAirportForm')[0].reset();
-                        toastr.success(response.message);
-                        allAirportTable.ajax.reload(); // Reload the DataTable
+                        $('#flash-message-container').html(response.flasher);
+                        location.reload();
+                        // allAirportTable.ajax.reload();
+
+                    }else{
+                        $('#flash-message-container').html(response.flasher);
                     }
                 },
+                // success: function(response) {
+                //     if (response.status === false) {
+                //         toastr.error(response.message);
+                //     } else {
+                //         $("#addAirportModal").modal('hide');
+                //         $('#addAirportForm')[0].reset();
+                //         toastr.success(response.message);
+                //         allAirportTable.ajax.reload(); // Reload the DataTable
+                //     }
+                // },
                 error: function(xhr, status, error) {
-                    console.error(error);
-                    toastr.error(error);
+                    // console.error(error);
+                    // toastr.error(error);
+                    $('#flash-message-container').html(response.flasher);
+                    alert('error');
                 }
             });
         })

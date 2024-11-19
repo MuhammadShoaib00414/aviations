@@ -335,17 +335,14 @@ class FlightNumberController extends Controller
                     if (!empty($flight_number)) {
                         $reply  =   1;
                         Flasher::addSuccess('Flight number added successfully!');
-//                        $msg    =   "Flight number update successfully";
                     } else {
                         Flasher::addError('Flight number not creat!');
-//                        $msg    =   "Flight number not update.";
+
                     }
-                // } else {
-                //     $msg    =   "Flight number Already exist";
-                // }
+
             } else {
                 Flasher::addError('No flight number found!');
-//                $msg    =   "No flight number found.";
+
             }
         } catch (\Exception $e) {
             DB::rollback();
@@ -361,14 +358,12 @@ class FlightNumberController extends Controller
                 'flasher' =>Flasher::render(),
                 'success' => true,
             ]);
-//            return ajax_form_response([], true, $msg);
         } else {
             DB::rollback();
             return response()->json([
                 'flasher' =>Flasher::render(),
                 'error' => true,
             ]);
-//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
