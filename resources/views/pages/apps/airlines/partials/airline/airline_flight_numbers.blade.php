@@ -442,16 +442,9 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
 
             $(document).on('click', '.deleteFlightNumber', function() {
                 var Id = $(this).attr('data-id');
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You will not be able to recover this item!',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    reverseButtons: true
-                }).then((result) => {
-                    if (result.isConfirmed) {
+                var result = confirm("Are you sure you want to delete this flight number?");
+
+                    if (result) {
                         $.ajax({
                             url: "{{ route('admin.airline.flight-number.delete', ['id' => ':Id']) }}"
                                 .replace(':Id', Id),
@@ -459,23 +452,19 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
-                            success: function(data) {
-                                if (data.status == false) {
-                                    toastr.error("", data.message, '');
-                                } else {
-                                    toastr.success("", data.message, '');
+                            success: function(response) {
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
                                     FlightNumberTable.ajax.reload();
                                 }
                             },
                             error: function(xhr, status, error) {
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                    .responseJSON.message : "Failed to remove flight number";
-                                toastr.error("", errorMessage, '');
+                                $('#flash-message-container').html(xhr.responseJSON.flasher);
                             }
 
                         });
                     }
-                });
+
             });
 
             $(document).on('click','#addFlightNumberButton',function(){
@@ -611,22 +600,32 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                         url: "{{route('admin.airline.flightnum-add')}}",
                         method: 'POST',
                         data: requestData,
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("", data.message, '');
-                            } else {
+                        // success: function(data) {
+                        //     // if (data.status == false) {
+                        //     //     toastr.error("", data.message, '');
+                        //     // } else {
+                        //
+                        //         $("#addFlightNumberModal").modal('hide');
+                        //         $("#addFlightNumberForm")[0].reset();
+                        //         toastr.success("", data.message, '');
+                        //         FlightNumberTable.ajax.reload();
+                        //         // var $section = $('#airport-filter');
+                        //         // $section.load(window.location.href + ' #airport-filter > *');
+                        //     // }
+                        // },
+                        success: function(response) {
+                            if (response.success) {
                                 $("#addFlightNumberModal").modal('hide');
                                 $("#addFlightNumberForm")[0].reset();
-                                toastr.success("", data.message, '');
+                                $('#flash-message-container').html(response.flasher);
                                 FlightNumberTable.ajax.reload();
-                                // var $section = $('#airport-filter');
-                                // $section.load(window.location.href + ' #airport-filter > *');
                             }
+
                         },
                         error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight";
-                            toastr.error("", errorMessage, '');
+                            // var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            //     .responseJSON.message : "Failed to remove flight";
+                            $('#flash-message-container').html(xhr.responseJSON.flasher);
                         }
                     });
                 }
@@ -771,20 +770,17 @@ $non_handling_airports = $airports->filter(function ($records) use ($h_airports)
                             url: "{{route('admin.airline-flight-number.update')}}",
                             method: 'POST',
                             data: requestData,
-                            success: function(data) {
-                                if (data.status == false) {
-                                    toastr.error("", data.message, '');
-                                } else {
+                            success: function(response) {
+                                if (response.success) {
+
                                     $("#editFlightNumberModal").modal('hide');
                                     $("#updateFlightNumberForm")[0].reset();
-                                    toastr.success("", data.message, '');
+                                    $('#flash-message-container').html(response.flasher);
                                     FlightNumberTable.ajax.reload();
                                 }
                             },
                             error: function(xhr, status, error) {
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                    .responseJSON.message : "Failed to update flight number";
-                                toastr.error("", errorMessage, '');
+                                $('#flash-message-container').html(xhr.responseJSON.flasher);
                             }
                         });
                     }

@@ -254,6 +254,7 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
+        // dd($request->all());
         $employee = Employee::where('email', $request->email)->first();
 //        $id = $employee['id'];
         $userDetail = \Auth::user();
@@ -461,10 +462,19 @@ class UserController extends Controller
                     'staff_id' => 'required|integer',
                     'user_profile' => 'required|string',
                     'days.*' => ['array'], // Ensure each day's entry is an array
-                    // 'days.*.*.from' => ['nullable', 'date_format:g:i A'],
-                    // 'days.*.*.to' => ['nullable', 'date_format:g:i A'],
+                    'from_date_time.*' => 'nullable|required|date',
+                    'to_date_time.*' => 'nullable|required|date|after_or_equal:To Date.*',
+                    'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
+                   
                 ]
             );
+            // $request->validate([
+            //     'from_date_time.*' => 'nullable|required|date',
+            //     'to_date_time.*' => 'nullable|required|date|after_or_equal:from_date_time.*',
+            // ], [
+            //     'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
+            // ]);
+            
             if ($validator->fails()) {
                 $messages = $validator->getMessageBag();
                 return redirect()->back()->with('error', $messages->first());
@@ -510,6 +520,48 @@ class UserController extends Controller
                     );
                 }
             }
+
+            EmployeeNotAvailability::where('employee_id', $staffId)
+            ->where('time_index', '=', 2)
+            ->delete();
+
+            $fromDateTimes = $request->input('from_date_time'); // Get 'from_date_time' array
+            $toDateTimes = $request->input('to_date_time');     // Get 'to_date_time' array
+            $staffId = $request->input('staff_id');            // Get 'staff_id'
+            $days = $request->input('days');                  // Get 'days'
+            
+            if (is_array($fromDateTimes) && is_array($toDateTimes) && count($fromDateTimes) === count($toDateTimes)) {
+                foreach ($fromDateTimes as $timeIndex => $fromdatetime) {
+                    $todatetime = $toDateTimes[$timeIndex] ?? null; // Match index for 'to_date_time'
+            
+                    // Skip if either value is missing
+                    if (empty($fromdatetime) || empty($todatetime)) {
+                        continue;
+                    }
+            
+                    $day = $days[$timeIndex] ?? null; // Match 'days' array to the current index, if applicable
+            
+                    EmployeeNotAvailability::updateOrCreate(
+                        [
+                            'employee_id' => $staffId,
+                            'days' => null,//$day,
+                            'time_index' => $timeIndex, // Use the loop index as the time index
+                        ],
+                        [
+                            'from_date_time' => $fromdatetime,
+                            'to_date_time' => $todatetime,
+                            'time_index' => 2,
+                        ]
+                    );
+                }
+            } else {
+                // Handle invalid or mismatched input
+                // throw new \Exception('Invalid input: from_date_time or to_date_time is not an array or counts do not match.');
+            }
+            
+
+
+            
             return redirect($previousUrl)->with(['success' => 'Employee Not availability updated successfully']);
         }else if($employee && $request->user_profile == 'day_off'){
             $data = [

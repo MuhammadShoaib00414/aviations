@@ -61,6 +61,11 @@
                     responsive: true,
                     processing: true,
                     serverSide: true,
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 4,
+                    },
                     columns: [
                         { data: 'DT_RowIndex', className: 'text-center' },
                         { data: 'picture', className: 'text-center', orderable: false },

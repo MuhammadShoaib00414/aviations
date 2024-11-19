@@ -15,6 +15,8 @@ class EmployeeNotAvailability extends Model
         'from',
         'to',
         'days',
+        'to_date_time',
+        'from_date_time',
         'time_index',
 
     ];

@@ -200,18 +200,18 @@ class AirlineController extends Controller
 
                     // Check if the user has permission to edit
                     if (auth()->user()->can('Airline Operator Edit')) {
-                        $actions .= '<a tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn rounded-start text-white" style=" padding:1px 5px">Edit</a>';
+                        $actions .= '<a target="_blank" tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn h-25px w-45px rounded-start text-white" style=" padding:1px 5px;line-height:2">Edit</a>';
                     }
 
                     if (auth()->user()->can('Airline Operator View')) {
-                        $actions .= '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="greenBtn" style=" padding:1px 4px">View</a>';
+                        $actions .= '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="greenBtn h-25px w-45px" style=" padding:1px 4px;line-height:2">View</a>';
 
                     }
 
 
                     // Check if the user has permission to delete
                     if (auth()->user()->can('Airline Operator Delete')) {
-                        $actions .= '<a target="_blank" href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>';
+                        $actions .= '<a target="_blank" href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn h-25px w-45px rounded-end" id="AirlineDelete" style=" padding:1px 4px;line-height:2;color:white;">Delete</a>';
                     }
 
                     $actions .= '</div>';
@@ -554,14 +554,14 @@ class AirlineController extends Controller
             // })
             // ->select('e.id as employee_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
             // ->where('caam.airline_id', $airlineId)
-            // ->whereNull('sas.staff_id') 
+            // ->whereNull('sas.staff_id')
             // ->get();
         $employees_airports = DB::table('hrm_employees as e')
         ->join('users as u', 'e.user_id', '=', 'u.id')
-        ->join('airports as a', 'u.airport_id', '=', 'a.id') 
+        ->join('airports as a', 'u.airport_id', '=', 'a.id')
         ->select(
             'e.id as employee_id',
-            'a.iata_code as airport_iata', 
+            'a.iata_code as airport_iata',
             DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name')
         )
         ->whereNotExists(function ($query) use ($airlineId) {
@@ -871,12 +871,12 @@ class AirlineController extends Controller
         $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
         $services = Service::all();
         $airports = Airport::where('handling_airport', 1)->get();
-    
+
         $data = [];
         foreach ($airlines as $airline) {
             $airportCount = 0;
             $validAirportRows = [];
-            
+
             foreach ($airports as $airport) {
                 $row = [
                     'DT_RowIndex' => $airportCount + 1, // Added for DataTable index
@@ -888,9 +888,9 @@ class AirlineController extends Controller
                     'picture' => null,
                     'rowspan' => 0 // Default; will update for grouped rows
                 ];
-    
+
                 $hasAssignedService = false;
-    
+
                 // Add checkboxes for each service and check if any service is assigned
                 foreach ($services as $service) {
                     $assigned = $airline->airlineSlas()
@@ -898,20 +898,20 @@ class AirlineController extends Controller
                                         ->where('airport_id', $airport->id)
                                         ->exists();
                     $row['service_' . $service->id] = $assigned ? true : false;
-    
+
                     if ($assigned) {
                         $hasAssignedService = true;
                     }
                 }
-    
+
                 // Only add the row if at least one service is assigned
                 if ($hasAssignedService) {
                     $validAirportRows[] = $row;
                 }
-    
+
                 $airportCount++;
             }
-    
+
             if (count($validAirportRows) > 0) {
                 $validAirportRows[0]['id'] = $airline->id;
                 $validAirportRows[0]['name'] = $airline->name;
@@ -919,21 +919,21 @@ class AirlineController extends Controller
                 $validAirportRows[0]['iata'] = $airline->iata;
                 $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
                 $validAirportRows[0]['rowspan'] = count($validAirportRows);
-    
+
                 $data = array_merge($data, $validAirportRows);
             }
         }
-    
+
         return response()->json($data);
     }
-    
-    
 
-    
-    
-    
 
-    
+
+
+
+
+
+
 
 
 
@@ -1036,7 +1036,7 @@ class AirlineController extends Controller
                 </td>';
                 })
 
-                
+
                 ->rawColumns(['id', 'actions', 'turn_report_time', 'turn_release_time', 'dep_report_time', 'dep_release_time', 'tur_duration', 'dep_duration'])
                 ->make();
         }
@@ -1252,7 +1252,7 @@ class AirlineController extends Controller
         try {
             $employeeIds = $request->input('employee_ids');
             $airlineId = $request->input('airline_id');
-    
+
             foreach ($employeeIds as $employeeId) {
                 DB::table('staff_airline_slas')->insert([
                     'staff_id' => $employeeId,
@@ -1261,9 +1261,9 @@ class AirlineController extends Controller
                     'updated_at' => now(),
                 ]);
             }
-    
+
             $newData = Employee::whereIn('id', $employeeIds)
-                ->with(['user.airport']) 
+                ->with(['user.airport'])
                 ->get();
 
             Flasher::addSuccess('Employees successfully authorized.');

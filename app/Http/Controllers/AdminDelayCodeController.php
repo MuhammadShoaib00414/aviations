@@ -169,7 +169,7 @@ class AdminDelayCodeController extends Controller
             'editdescription_local' => 'nullable',
             'editexplanation' => 'nullable',
             'editexplanation_local' => 'nullable',
-            'editairline' => 'required|exists:airline,id',
+//            'editairline' => 'required|exists:airline,id',
             'editgroup' => 'nullable',
             'editnew_group_local' => 'nullable',
             'editemail_notification_group_id' => 'nullable|exists:email_notification_group,id',

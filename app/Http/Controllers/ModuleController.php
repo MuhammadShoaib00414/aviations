@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\DataTables\AircraftDataTable;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\MasterAircraftType;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\FixedPermission;
@@ -39,7 +40,7 @@ class ModuleController extends Controller
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
-    
+
         if ($request->ajax()) {
             $data = Module::leftJoin('modules as parent', 'modules.parent_id', '=', 'parent.id')
                 ->leftJoin('permissions', 'modules.id', '=', 'permissions.module_id') // Join permissions table
@@ -48,17 +49,17 @@ class ModuleController extends Controller
                 ->groupBy('modules.id') // Group by module ID to avoid duplicates
                 ->orderBy('modules.id')
                 ->get();
-    
+
             return DataTables::of($data)
                 ->addColumn('hidden', function ($row) {
                     return $row->hidden_menu ? 'Yes' : 'No';
                 })
                 ->make(true);
         }
-    
+
         return view('pages.apps.modules.index');
     }
-    
+
 
     public function save(Request $request)
     {
@@ -167,9 +168,12 @@ class ModuleController extends Controller
 
             $module->save();
 
-            return response()->json(['success' => 'Module successfully updated']);
+            return redirect()->back()->with('success', 'Module updated successfully');
+
+//            return response()->json(['success' => 'Module successfully updated']);
         } catch (\Exception $e) {
-            return response()->json(['error' => 'Internal server error'], 500);
+//            return response()->json(['error' => 'Internal server error'], 500);
+            return redirect()->back()->with('error', 'An error occurred while updating the module. Please try again.');
         }
     }
 
@@ -177,22 +181,15 @@ class ModuleController extends Controller
 
     public function delete(Request $request, $id)
     {
-        try {
             $module = Module::findOrFail($id);
-            $module->delete(); // This will soft delete the record
-
-            return redirect()->back()->with('success', 'Module successfully deleted.');
-
-
-        } catch (\Exception $e) {
-            return redirect()->back()->with('error', 'Module not found!');
-        }
+            $module->delete();
+            return redirect()->back()->with('success', 'Module deleted successfully');
     }
 
     public function getPermissionsByModuleId($moduleId)
     {
         $permissions  = \DB::table('permissions')->where('module_id', $moduleId)->get();
-        //    dd( $permissions ); 
+        //    dd( $permissions );
 
         return response()->json($permissions);
     }
@@ -231,7 +228,7 @@ class ModuleController extends Controller
     // Save permission changes
     public function savePermissions(Request $request)
     {
-       
+
         $permissions = $request->permissions;
 
         Permissions::where('module_id', $permissions[0]['moduleId'])->delete();
@@ -258,9 +255,9 @@ class ModuleController extends Controller
             } else {
 
                 // Permissions::where('id', $permission['moduleId'])->delete();
-              
+
                 $module = FixedPermission::findOrFail($permission['id']);
-           
+
                 // If it doesn't exist, insert a new record
                 \DB::table('permissions')->insert([
                     'name' => $module->name,
@@ -272,10 +269,10 @@ class ModuleController extends Controller
                 ]);
             }
         }
-    
+
         return redirect()->back()->with('success', 'Permissions saved successfully');
     }
-    
+
     // Delete permission
     public function deletePermission($id)
     {

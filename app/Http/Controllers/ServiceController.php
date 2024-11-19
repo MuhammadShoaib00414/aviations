@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Service;
 use Illuminate\Support\Facades\DB;
@@ -127,18 +128,18 @@ class ServiceController extends Controller
                 ->addColumn('actions', function ($row) {
                     $editButton = '';
                     $deleteButton = '';
-                    
+
                     // Check if the user has permission to edit
-                    
+
                     if (auth()->user()->can('Services Edit')) {
                         $editButton = '<button type="button" class="editBtn rounded-start" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '" style="width: 148%;">Edit</button>';
                     }
-                
+
                     // Check if the user has permission to delete
                     if (auth()->user()->can('Services Delete')) {
                         $deleteButton = '<button type="button" class="deleteBtn rounded-end" id="Delete_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>';
                     }
-                
+
                     return '<td>
                                 <div class="btn-group btn-group-sx pt-2" role="group" aria-label="Basic example" style="padding: 0px;">
                                     ' . $editButton . '
@@ -146,7 +147,7 @@ class ServiceController extends Controller
                                 </div>
                             </td>';
                 })
-                
+
 
                 ->rawColumns(['id', 'turn_report_time','turn_release_time','tur_duration','arr_report_time','arr_release_time','arr_duration','dep_duration','dep_report_time','dep_release_time','actions'])
                 ->make();
@@ -228,19 +229,30 @@ class ServiceController extends Controller
         try {
             if ($id) {
                 Service::where('id', $id)->update($data);
-                $message = 'Service successfully updated';
+                Flasher::addSuccess('Service successfully updated!');
+//                $message = 'Service successfully updated';
             } else {
                 Service::create($data);
-                $message = 'Service successfully created';
+                Flasher::addSuccess('Service successfully created!');
+//                $message = 'Service successfully created';
             }
             DB::commit();
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
 
-            return response()->json(['message' => $message, 'redirect' => url('/admin/airlines')]);
+//            return response()->json(['message' => $message, 'redirect' => url('/admin/airlines')]);
         } catch (\Exception $e) {
 
             DB::rollback();
+            Flasher::addError('Error creating/updating record: ' . $e->getMessage());
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
 
-            return response()->json(['message' => 'Error creating/updating record: ' . $e->getMessage()], 500);
+//            return response()->json(['message' => 'Error creating/updating record: ' . $e->getMessage()], 500);
         }
     }
 

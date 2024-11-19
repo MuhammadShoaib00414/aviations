@@ -173,7 +173,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff List');
             Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Staff List Create');
             Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store')->middleware('can:Staff List Create');
-            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit')->middleware('can:Staff List Edit');
+            Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
             Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List Edit');
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List Delete');
         });
@@ -476,7 +476,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/admin/aircraft-type', AircraftTypeController::class);
         Route::get('/admin/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');
         //library-crud
-        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index')->middleware('can:List');
+        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index')->middleware('can:Library List View');
         Route::get('/Library/airline', [LibraryController::class, 'airlines_index'])->name('library.airlines')->middleware('can:Library Airline View');
         Route::get('/fold-structure', [LibraryController::class, 'get_folders'])->middleware('can:Folder Structure View');
         Route::post('library/upload_document', [LibraryController::class, 'upload_document'])->name('upload_document');
@@ -514,7 +514,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/modules', [ModuleController::class, 'index'])->name('modules.index');
         Route::post('/modules/add', [ModuleController::class, 'save'])->name('modules.save');
         Route::get('/modules/{id}/edit', [ModuleController::class, 'edit'])->name('modules.edit');
-        Route::put('/modules/update/{id}', [ModuleController::class, 'update'])->name('modules.update');
+        Route::post('/modules/update/{id}', [ModuleController::class, 'update'])->name('modules.update');
         Route::delete('/modules/delete/{id}', [ModuleController::class, 'delete'])->name('modules.delete');
 
         // permissons
@@ -548,7 +548,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/sub-fleet-save', [AircraftTypeController::class, 'subFleetSave'])->name('subFleetSave');
         Route::post('/aircraft-type/add', [AircraftTypeController::class, 'save'])->name('aircraft-type.save')->middleware('can:Aircraft Type Create');
         Route::get('/aircraft-type/edit/{id}', [AircraftTypeController::class, 'edit'])->name('aircraft-type.edit')->middleware('can:Aircraft Type Edit');
-        Route::put('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type.update')->middleware('can:Aircraft Type Edit');
+        Route::post('/aircraft-type/update/{id}', [AircraftTypeController::class, 'update'])->name('aircraft-type.update')->middleware('can:Aircraft Type Edit');
         Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete')->middleware('can:Aircraft Type Delete');
 
         // Aircraft Registration
@@ -662,6 +662,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/positions-update/{id}', [PositionController::class, 'updateReportTo'])->name('positions.updateReportTo');
 
         // department-Organization
+
         Route::resource('department-organisation', OrganizationController::class)->middleware('can:Department Organization');
         Route::get('/organisation-department/{id}', [OrganizationController::class, 'SeprateOrganisation']);
 
@@ -1657,7 +1658,7 @@ Route::get("spaces", function () {
 Route::get('flightCreateByFlightInfo',function(){
     flightCreateByFlightInfo();
     // set_time_limit(3600);
-    // for ($i=0; $i < 100; $i++) { 
+    // for ($i=0; $i < 100; $i++) {
     //     sleep(13);
     // }
 });

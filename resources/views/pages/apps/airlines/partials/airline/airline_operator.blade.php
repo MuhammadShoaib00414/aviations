@@ -92,14 +92,14 @@
                 <th class="text-center text-nowrap align-middle py-3 px-5 p-0">
                     Airline
                 </th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">ICAO</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">IATA</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">IATA Form No</th>
+                <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">ICAO</th>
+                <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">IATA</th>
+                <th class="text-center text-nowrap align-middle py-3 px-2 w-65px">IATA Form No</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 1</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 2</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 3</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 4</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">Action</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5 w-175px">Action</th>
             </tr>
 
         </thead>
@@ -182,7 +182,7 @@
                     },
                     {
                         data: 'actions',
-                        class: 'text-center',
+                        class: 'text-center w-150px',
                         orderable: false // Actions typically do not need sorting
                     }
                 ],

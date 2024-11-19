@@ -341,19 +341,18 @@
                     url: url, // Route to handle the form submission
                     type: 'POST',
                     data: form_data, // Serialize the form data
-                    success: function(response) {
-                        if (response.status == false) {
-                            toastr.error(response.message);
-                        } else {
+                    success: function (response) {
+                        if (response.success) {
                             $("#addTerminalModal").modal('hide');
-                            toastr.success(response.message);
+                            $('#flash-message-container').html(response.flasher);
                             handlingAirportTable.ajax.reload();
+
+                        }else{
+                            $('#flash-message-container').html(response.flasher);
                         }
                     },
                     error: function(xhr, status, error) {
-                        // Handle the error response
-                        console.error(error);
-                        toastr.error(error);
+                        $('#flash-message-container').html(response.flasher);
                     }
                 });
             });
@@ -366,19 +365,17 @@
                         url: url, // Route to handle the form submission
                         type: 'POST',
                         data: {id:id}, // Serialize the form data
-                        success: function(response) {
-                            if (response.status == false) {
-                                toastr.error(response.message);
-                            } else {
+                        success: function (response) {
+                            if (response.success) {
                                 $("#addTerminalModal").modal('hide');
-                                toastr.success(response.message);
+                                $('#flash-message-container').html(response.flasher);
                                 handlingAirportTable.ajax.reload();
                             }
                         },
                         error: function(xhr, status, error) {
                             // Handle the error response
                             console.error(error);
-                            toastr.error(error);
+                            alert('an error occur');
                         }
                     });
                 }

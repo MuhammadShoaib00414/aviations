@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use App\Models\Admin\Sla;
 use App\Models\Admin\AirlineSlaService;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Service;
 use App\Models\Admin\AirlineSlaServiceConfig;
@@ -217,7 +218,14 @@ class SlaController extends Controller
 
             DB::commit();
 
-            return response()->json(['message' => 'SLA and associated services added successfully']);
+            Flasher::addSuccess('SLA and associated services added successfully!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ]);
+
+
+//            return response()->json(['message' => 'SLA and associated services added successfully']);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json(['error' => 'Failed to add SLA and associated services. Error: ' . $e->getMessage()], 500);
@@ -231,13 +239,21 @@ class SlaController extends Controller
         $airlineSlaService = AirlineSlaService::find($id);
 
         if (!$airlineSlaService) {
-            return response()->json(['message' => 'AirlineSlaService not found'], 404);
+            Flasher::addError('AirlineSlaService not found!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ]);
         }
 
         $sla = Sla::find($airlineSlaService->airline_sla_id);
 
         if (!$sla) {
-            return response()->json(['message' => 'SLA not found'], 404);
+            Flasher::addError('SLA not found');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ]);
         }
 
         try {
@@ -246,10 +262,20 @@ class SlaController extends Controller
             if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
                 $sla->delete();
             }
+            Flasher::addSuccess('AirlineSlaService deleted successfully!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ]);
 
-            return response()->json(['success' => 'AirlineSlaService deleted successfully']);
+
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Failed to delete AirlineSlaService', 'error' => $e->getMessage()], 500);
+            Flasher::addError('Failed to delete AirlineSlaService!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
         }
     }
 
@@ -356,11 +382,13 @@ class SlaController extends Controller
             'arr_release_type' => $isArrivalServiceNo ? null : $request->input('arr_release_type'),
         ]);
 
+        Flasher::addSuccess('Airline SLA service updated successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
 
-        return response()->json([
-            'message' => 'Airline SLA service updated successfully',
-            'status' => 'success',
-        ]);
     }
 
     public function configSubmit(Request $request)

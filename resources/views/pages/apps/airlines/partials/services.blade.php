@@ -106,8 +106,7 @@
                         </th>
                         <th nowrap="nowrap" class="px-5">Staff Min
                         </th>
-                        <th nowrap="nowrap" class="px-5">Report
-                            Time
+                        <th nowrap="nowrap" class="px-5">Start Time
                         </th>
                         <th nowrap="nowrap" class="px-5">Release Time</th>
                         <th nowrap="nowrap"> &nbsp;Duration
@@ -116,8 +115,7 @@
                         </th>
                         <th nowrap="nowrap" class="px-5">Staff Min
                         </th>
-                        <th nowrap="nowrap" class="px-5">Report
-                            Time
+                        <th nowrap="nowrap" class="px-5">Start Time
                         </th>
                         <th nowrap="nowrap" class="px-5">Release Time</th>
                         <th nowrap="nowrap"> &nbsp;Duration
@@ -126,8 +124,7 @@
                         </th>
                         <th nowrap="nowrap" class="px-5">Staff Min
                         </th>
-                        <th nowrap="nowrap" class="px-5">Report
-                            Time
+                        <th nowrap="nowrap" class="px-5">Start Time
                         </th>
                         <th nowrap="nowrap" class="px-5">Release Time</th>
                         <th nowrap="nowrap"> &nbsp;Duration
