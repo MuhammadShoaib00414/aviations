@@ -51,7 +51,15 @@
         <div class="col-xl-12">
             {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
             @csrf
-            @include('pages.apps.hr-module.staff-list.profile.employee-header')
+            
+                @if(\Auth::user()->type === 'user')
+                    @include('pages.apps.hr-module.staff-list.user-profile.employee-header')
+                @elseif(\Auth::user()->type === 'roaster')
+                    @include('pages.apps.hr-module.staff-list.roaster-profile.employee-header')
+                @else
+                     @include('pages.apps.hr-module.staff-list.profile.employee-header')
+                 @endif
+           
 
                                 <div class="table-responsive">
 
@@ -84,8 +92,11 @@
                                                     </td>
                                                     <td class="text-start text-nowrap">{{ $row->icao }} | {{ $row->iata }} | {{ $row->name }}</td>
                                                     <td class="text-center">
-                                                        <input type="checkbox" class="form-check-input row-checkbox h-15px w-15px rounded-0 my-1" id="select-all-checkbox" style="border-radius: 3px !important;">
+                                                        <input type="checkbox" class="form-check-input row-checkbox h-15px w-15px rounded-0 my-1" 
+                                                        @if(\Auth::user()->type === 'user' || \Auth::user()->type === 'roaster') disabled @endif 
+                                                        id="select-all-checkbox" style="border-radius: 3px !important;">
                                                     </td>
+                                                  
                                                     @foreach ($services as $service)
                                                         <td class="text-center">
                                                             @php
@@ -102,6 +113,7 @@
                                                             <div class="checkbox-container">
                                                                 <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox {{ $isCheckedDisable ? '' : 'hidden' }}"
                                                                     value=""
+                                                                    @if(\Auth::user()->type === 'user' ||  \Auth::user()->type === 'roaster ') disabled @endif
                                                                     data-airline-id="{{ $row->id }}"
                                                                     data-service-id="{{ $service->id }}"
                                                                     data-airport-id="{{ $userDetail->user->airport_id }}"
@@ -119,9 +131,11 @@
                                     </table>
 
                                 </div>
-                                <div class=" d-flex justify-content-end w-100">
+                                @if(\Auth::user()->type === 'admin')
+                                <div class="d-flex justify-content-end w-100">
                                     <button type="button" id="submitSelection" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
                                 </div>
+                                @endif
                         </div>
                     </div>
 

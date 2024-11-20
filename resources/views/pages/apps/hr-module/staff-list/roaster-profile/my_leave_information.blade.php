@@ -1,4 +1,65 @@
-<div class="row px-4">
+
+
+
+
+<x-default-layout>
+    <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <link rel="stylesheet" href="{{ asset('assets/css/custom-staff.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/css/intlTelInput.css">
+    <link rel="stylesheet" href="{{ asset('hrm/assets/css/plugins/datepicker-bs5.min.css') }}">
+
+
+    <!-- Include intl-tel-input JS and utils.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
+    @php
+        $profile = \App\Models\Utility::get_file('uploads/avatar/');
+
+    @endphp
+    @push('script-page')
+        <script>
+            var scrollSpy = new bootstrap.ScrollSpy(document.body, {
+                target: '#useradd-sidenav',
+                offset: 300
+            })
+        </script>
+    @endpush
+    <style>
+
+    </style>
+    @section('title')
+        Edit Staff
+    @endsection
+
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">Home</a></li>
+                <li><a href="#" aria-current="page">HR</a></li>
+                <li><a href="#">Create Staff</a></li>
+            </ul>
+        </div>
+    </div>
+
+
+
+    <style>
+        .cursor-pointer {
+            cursor: pointer;
+        }
+    </style>
+    <?php
+    ?>
+    <div class="card row">
+    @if(\Auth::user()->type === 'user')
+                    @include('pages.apps.hr-module.staff-list.user-profile.employee-header')
+                @elseif(\Auth::user()->type === 'roaster')
+                    @include('pages.apps.hr-module.staff-list.roaster-profile.employee-header')
+                @else
+                     @include('pages.apps.hr-module.staff-list.profile.employee-header')
+                 @endif
+    <div class="row px-4">
     <div class="col-lg-12 mt-4">
         <div class="table-responsive">
             <table class="table tableStandard" id="pc-dt-simple">
@@ -388,7 +449,9 @@
             </div>
         </div>
     </div>
+</div>       
 </div>
+</x-default-layout>
 <script>
     $(document).ready(function() {
         // Set the CSRF token in the AJAX request headers
