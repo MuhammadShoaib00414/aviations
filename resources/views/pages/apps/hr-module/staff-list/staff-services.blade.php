@@ -113,7 +113,7 @@
                                                             <div class="checkbox-container">
                                                                 <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox {{ $isCheckedDisable ? '' : 'hidden' }}"
                                                                     value=""
-                                                                    @if(\Auth::user()->type === 'user' ||  \Auth::user()->type === 'roaster ') disabled @endif
+                                                                    @if(\Auth::user()->type == 'user' ||  \Auth::user()->type == 'roaster') disabled @endif
                                                                     data-airline-id="{{ $row->id }}"
                                                                     data-service-id="{{ $service->id }}"
                                                                     data-airport-id="{{ $userDetail->user->airport_id }}"
