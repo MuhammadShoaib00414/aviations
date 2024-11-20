@@ -212,6 +212,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
         Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
 
+
+        Route::get('/hr/my-leave/{id}', [StaffController::class, 'hrLeaveDetails']);
+
+        
         //Attach License
         Route::get('/hr/license-approvals/{id}', [StaffController::class, 'hrLicenseApprovals'])->name('hr-licenseapprovals');
         Route::post('/hr/attach-license', [StaffController::class, 'hrAttachLicense'])->name('hrattachLicense');

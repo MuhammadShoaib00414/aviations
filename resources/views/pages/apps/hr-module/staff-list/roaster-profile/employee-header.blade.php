@@ -297,16 +297,6 @@
                         {{ __('General Info') }}
                     </a>
                 </li>
-
-                @can('Staff List Read & Sign')
-
-                <li class="nav-item-inner" role="presentation">
-                    <a href="/hr/read-sign/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                        {{ __('Read & Sign') }}
-                    </a>
-                </li>
-                @endcan
                 @can('Staff List Service')
                 <li class="nav-item-inner" role="presentation">
                     <a href="/staff-service/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
@@ -323,22 +313,16 @@
                     </a>
                 </li>
                 @endcan
-                @can('Staff List Modules Permissions')
+              
+
                 <li class="nav-item-inner" role="presentation">
-                    <a href="{{url('/modulespermissions')}}"
-                       class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                        {{ __('Modules Permissions') }}
+                    <a href="/hr/my-leave/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
+                       class="{{ request()->is('hr/my-leave/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                        {{ __(' Leave Information') }}
                     </a>
                 </li>
-                @endcan
-                @can('Staff List Rosters / Hours')
-                <li class="nav-item-inner" role="presentation">
-                    <a href="/hr/staff-roster-hour/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('hr/staff-roster-hour/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                        {{ __('Rosters / Hours') }}
-                    </a>
-                </li>
-                @endcan
+
+               
 
             </ul>
         </div>
