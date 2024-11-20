@@ -2828,7 +2828,7 @@
                 </tr>
 
             </tbody>
-        </table>
+        </table> 
     </div>
     @push('scripts')
         <script>

@@ -15,7 +15,7 @@
     User Admin
     @endsection
     <div id="flash-message-container">
-        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+        {!! Flasher::render() !!} 
     </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -215,7 +215,7 @@
                         <div class="d-flex justify-content-center align-items-center">
                             <select name="privilege" class="form-select form-select-sm w-50" id="privilege_{{ $employee->id }}">
                                 @foreach($roles as $role)
-                                <option value="{{ $role->name }}" {{ $employee->user->type == $role->name ? 'selected' : '' }}>
+                                <option value="{{ $role->id }}" {{ $employee->user->type == $role->name ? 'selected' : '' }}>
                                     {{ $role->name }}
                                 </option>
                                 @endforeach
@@ -234,7 +234,7 @@
                     <td class="text-center align-middle text-nowrap px-5">
                         <div class="d-flex justify-content-center align-items-center">
                             <select name="user_actions" class="form-select form-select-sm w-50" id="user_actions_{{ $employee->id }}">
-                                <option value="">Select an action</option> <!-- Placeholder option with empty value -->
+                                <option value="">Select an action</option> 
                                 <option value="Delete staff">Delete staff</option>
                                 <option value="Permanent delete staff">Permanent delete staff</option>
                                 <option value="Activate staff">Activate staff</option>
@@ -274,7 +274,7 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 fixedHeader: true,
-                scrollX: true, // Enable horizontal scrolling
+                scrollX: true, 
                 fixedColumns: {
                     leftColumns: 2,
                     rightColumns: 3,
@@ -310,8 +310,7 @@
                 let selectedType = $('#privilege_' + employeeId).val();
                 let selectedAction = $('#user_actions_' + employeeId).val();
 
-                // Get the associated `user_id` from users table for the employee
-                let userId = $(this).data('user-id'); // Assume `user-id` is stored as data attribute
+                let userId = $(this).data('user-id');
 
                 if (selectedAction === 'View Logs') {
                     let viewLogUrl = `{{ url('/user') }}/${userId}/logs`;
@@ -319,7 +318,6 @@
                     return;
                 }
 
-                // Proceed with AJAX for other actions
                 $.ajax({
                     url: '{{ url("/update-user-type") }}/' + employeeId,
                     type: 'POST',

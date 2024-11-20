@@ -5,7 +5,8 @@ namespace App\Http\Controllers\Apps;
 use App\DataTables\UsersDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\HRM\Employee;
-use App\Models\Role;
+// use App\Models\Role;
+use Spatie\Permission\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -59,22 +60,17 @@ class UserManagementController extends Controller
         if ($selectedAction === 'Delete session') {
             $user = $employee->user;
 
-            // Delete all sessions for this specific user by user_id
             DB::table('sessions')->where('user_id', $user->id)->delete();
 
-            // return response()->json(['status' => 'success', 'message' => 'User has been logged out from all sessions.']);
             Flasher::addSuccess('User has been logged out from all sessions');
 
-            // Return JSON response for the AJAX call, including flash message status
             return response()->json(['success' => true, 'flash' => true]);
         }
 
-        // Handle "Block IP" action for a specific user
         if ($selectedAction === 'Block IP') {
             $user = $employee->user;
-            $userIp = $request->ip(); // Get the user's current IP address
+            $userIp = $request->ip();
 
-            // Insert a new record into the blocked_ips table for this specific user
             DB::table('blocked_ips')->insert([
                 'ip_address' => $userIp,
                 'user_id' => $user->id,
@@ -83,10 +79,8 @@ class UserManagementController extends Controller
                 'updated_at' => now(),
             ]);
 
-            // return response()->json(['status' => 'success', 'message' => 'User IP has been blocked.']);
             Flasher::addSuccess('User IP has been blocked.');
 
-            // Return JSON response for the AJAX call, including flash message status
             return response()->json(['success' => true, 'flash' => true]);
         }
 
@@ -94,52 +88,48 @@ class UserManagementController extends Controller
         if ($selectedAction === 'Delete staff') {
             $employee->is_active = 0;
             $employee->save();
-            // return response()->json(['status' => 'success', 'message' => 'Employee status set to inactive.']);
             Flasher::addSuccess('Employee status set to inactive.');
 
-            // Return JSON response for the AJAX call, including flash message status
             return response()->json(['success' => true, 'flash' => true]);
         }
 
-        // Handle "Activate staff" action
         if ($selectedAction === 'Activate staff') {
             $employee->is_active = 1;
             $employee->save();
-            // return response()->json(['status' => 'success', 'message' => 'Employee status set to active.']);
             Flasher::addSuccess('Employee status set to active.');
 
-            // Return JSON response for the AJAX call, including flash message status
             return response()->json(['success' => true, 'flash' => true]);
         }
 
         // Handle "Permanent delete staff" action
         if ($selectedAction === 'Permanent delete staff') {
             $employee->delete();
-            // return response()->json(['status' => 'success', 'message' => 'Employee permanently deleted.']);
             Flasher::addSuccess('Employee permanently deleted.');
 
-            // Return JSON response for the AJAX call, including flash message status
             return response()->json(['success' => true, 'flash' => true]);
         }
 
-        // Default action: Update user privilege
+        $role_id = $request->input('privilege');
         $user = $employee->user;
-        $user->type = $request->input('privilege');
+       
+        $user_role = $user;
+        $role = Role::where('id',$role_id)->first();
+        $user->type = $role->name;
+        if (!empty($role)) {
+             $user_role->assignRole($role->name);
+        }
         $user->save();
 
-        // return response()->json(['status' => 'success', 'message' => 'User type updated successfully.']);
         Flasher::addSuccess('User type updated successfully.');
 
-        // Return JSON response for the AJAX call, including flash message status
         return response()->json(['success' => true, 'flash' => true]);
     }
 
 
     public function viewUserLog($userId)
     {
-        // Retrieve logs based on `user_id` from `users` table
         $logs = DB::table('user_logs')
-            ->where('user_id', $userId) // Use `user_id` from `users`
+            ->where('user_id', $userId) 
             ->orderBy('created_at', 'desc')
             ->get();
 

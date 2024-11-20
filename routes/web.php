@@ -1666,8 +1666,10 @@ use Spatie\Permission\Models\Role;
 Route::get('assign-role-to-user/{id}', function ($id) {
     $user = \App\Models\User::find($id);
     $role = Role::where('id',1)->first();
+    // dd($role);
     if (!empty($role)) {
-        $user->assignRole($role->name);
+        $result = $user->assignRole($role->name);
+        // return $result;
     }
 });
 
