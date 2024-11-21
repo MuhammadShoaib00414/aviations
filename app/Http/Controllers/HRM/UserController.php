@@ -254,19 +254,19 @@ class UserController extends Controller
 
     public function editprofile(Request $request)
     {
-        // dd($request->all());
-        $employee = Employee::where('email', $request->email)->first();
-//        $id = $employee['id'];
+        
+        $employee = Employee::where('email', $request?->email)->first();
+
         $userDetail = \Auth::user();
-        $employeeUser = User::find($employee->user_id);
+        $employeeUser = User::find($employee?->user_id);
 
 
         if ($request->hasFile('profile')) {
-
+            $employeeUsers = auth()->user();
             $dir = 'uploads/avatar';
 
             // Get the current avatar path
-            $oldImagePath = public_path($dir . '/' . $employeeUser->avatar);
+            $oldImagePath = public_path($dir . '/' . $employeeUsers->avatar);
 
             // Delete old file if it exists
             if (File::exists($oldImagePath)) {
@@ -289,14 +289,15 @@ class UserController extends Controller
 
             // Move the file to the specified directory
             $file->move(public_path($dir), $fileNameToStore);
-
+            if (!empty($request->profile)) {
+                $employeeUsers->avatar = $fileNameToStore;
+            }
+            $employeeUsers->save();
+            return response()->json(['is_success' => true], 200);
         }
-        if (!empty($request->profile)) {
-            $employeeUser->avatar = $fileNameToStore;
-        }
-        $employeeUser->save();
+      
         $previousUrl = URL::previous();
-        // dd($employee);
+     
         $name = $request->input('first_name') . ' ' . $request->input('last_name');
         if ($employee && $request->user_profile == 'profile_info') {
             $validator = \Validator::make(
