@@ -117,74 +117,65 @@
                         </div>
                         <div class="col-7 px-0">
                         <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Monday</div>
+                               <div class="col-lg-3 col-sm-6">Monday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Monday" class="h-15px w-15px"
-                                       {{ in_array('Monday', $offDays) ? 'checked' : '' }}>
+                                       {{ in_array('Monday', $offDays) ? 'checked' : 'disabled' }}>
                                </div>
                            </div>
 
                            <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Tuesday</div>
+                               <div class="col-lg-3 col-sm-6">Tuesday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Tuesday" class="h-15px w-15px"
-                                       {{ in_array('Tuesday', $offDays) ? 'checked' : '' }}>
+                                       {{ in_array('Tuesday', $offDays) ? 'checked' : 'disabled' }}>
                                </div>
                            </div>
 
                            <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Wednesday</div>
+                               <div class="col-lg-3 col-sm-6">Wednesday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Wednesday" class="h-15px w-15px"
-                                       {{ in_array('Wednesday', $offDays) ? 'checked' : '' }}>
+                                       {{ in_array('Wednesday', $offDays) ? 'checked' : 'disabled' }}>
                                </div>
                            </div>
 
                            <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Friday</div>
+                               <div class="col-lg-3 col-sm-6">Friday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
-                                       {{ in_array('Friday', $offDays) ? 'checked' : '' }}>
+                                       {{ in_array('Friday', $offDays) ? 'checked' : 'disabled' }}>
                                </div>
                            </div>
 
                            <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Saturday</div>
+                               <div class="col-lg-3 col-sm-6">Saturday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Saturday" class="h-15px w-15px"
-                                       {{ in_array('Saturday', $offDays) ? 'checked' : '' }}>
+                                       {{ in_array('Saturday', $offDays) ? 'checked' : 'disabled' }}>
                                </div>
                            </div>
 
                            <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Sunday</div>
+                               <div class="col-lg-3 col-sm-6">Sunday</div>
                                <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Sunday" class="h-15px w-15px"
-                                       {{ in_array('Sunday', $offDays) ? 'checked' : '' }}>
+                                       {{ in_array('Sunday', $offDays) ? 'checked' : 'disabled' }}>
                                </div>
                            </div>
+                           
                         </div>
-
+                       
                     </div>
+                    
                 </div>
-
-            </div>
-            </div>
-                <div class="tab-content mb-1">
-                    <div class="tab-pane fade  show active" id="details">
-                        <!-- @include('pages.apps.hr-module.staff-list.roaster-profile.details') -->
-                    </div>
-                    <div class="tab-pane fade" id="not_available_for_work">
-                        @include('pages.apps.hr-module.staff-list.user-profile.not_work_days', [
+                @include('pages.apps.hr-module.staff-list.roaster-profile.not_work_days', [
                                 'employeenotavailability' => $employeenotavailability,
                                 'employeenotavailabilityDate' => $employeenotavailabilityDate,
                             ])
-                     </div>
-
-                   
-                   
-    
-                </div>
+            </div>
+            </div>
+              
             </div>
             <!-- Add more sections as needed -->
         </div>

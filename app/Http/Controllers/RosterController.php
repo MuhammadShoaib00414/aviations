@@ -659,7 +659,7 @@ class RosterController extends Controller
 
     public function saveFlightData(Request $request)
     {
-        // dd( $request->all());
+
         \DB::beginTransaction();
         try {
             $validatedData = $request->validate([
@@ -837,6 +837,9 @@ class RosterController extends Controller
                                         'turn_around_service' => 0,
                                         'last_modified_by_id' => \Auth::user()->id,
                                         'user_ip' => request()->ip(),
+                                        'airport_id' => $request->airport_id,
+                                        'flight_id' =>  $flightId,
+                                        'department_id' => $emp_id?->department_id,//$userId,
                                         'sla_time_in' => $formattedTimeIn,
                                         'sla_time_out' => $formattedTimeOut,
                                         'user_id' => \Auth::user()->id,
