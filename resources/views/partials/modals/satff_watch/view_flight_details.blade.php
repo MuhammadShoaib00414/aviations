@@ -97,53 +97,57 @@
     <h4 class="mb-0"> Selected Services (05hr 15mins)</h4>
     <div class="col-lg-3 col-sm-6 mt-3 text-center">
         <h5 class="mb-0">06:00 - 08:30</h5>
-        <p class="mb-0">(2hr 30mins)</p>
         <div class="oceanBg p-2 text-white text-center rounded d-flex justify-content-between">
             <span class="d-flex">
                 <span class="IconCircle h-20px w-20px pt-0">D</span>
-                <span class="ms-2">T-1</span>
+                <span class="ms-1">T-1</span>
             </span>
 
              <span>EY 126-CKIN</span>
         </div>
+        <p class="mb-0 fs-8">2hr 30min</p>
+
     </div>
     <div class="col-lg-3 col-sm-6 mt-3 text-center">
         <h5 class="mb-0">08:40 - 10:25</h5>
-        <p class="mb-0">(1hr 45mins)</p>
         <div class="oceanBg p-2 text-white text-center rounded d-flex justify-content-between">
             <span class="d-flex">
                 <span class="IconCircle h-20px w-20px pt-0">D</span>
-                <span class="ms-2">T-1</span>
+                <span class="ms-1">T-1</span>
             </span>
 
              <span>IB 1332-CKIN</span>
         </div>
+        <p class="mb-0 fs-8">1hr 45mins</p>
+
     </div>
     <div class="col-lg-3 col-sm-6 mt-3 text-center">
         <h5 class="mb-0">10:25 - 11:10</h5>
-        <p class="mb-0">(0hr 45mins)</p>
         <div class="oceanBg p-2 text-white text-center rounded d-flex justify-content-between">
             <span class="d-flex">
                 <span class="IconCircle h-20px w-20px pt-0">D</span>
-                <span class="ms-2">T-1</span>
+                <span class="ms-1">T-1</span>
             </span>
 
              <span>A3 531-TKGT</span>
         </div>
+        <p class="mb-0 fs-8">0hr 45mins</p>
+
     </div>
     <div class="col-lg-3 col-sm-6 mt-3 text-center">
         <h5 class="mb-0">11:10 - 11:25</h5>
-        <p class="mb-0">(2hr 30mins)</p>
         <div class="oceanBg p-2 text-white text-center rounded d-flex justify-content-between">
             <span class="d-flex">
                 <span class="IconCircle h-20px w-20px pt-0">D</span>
-                <span class="ms-2">T-1</span>
+                <span class="ms-1">T-1</span>
             </span>
 
              <span>EY 126-GATE</span>
         </div>
+        <p class="mb-0 fs-8">(2hr 30mins)</p>
+
     </div>
 </div>
-<div id="kt_calendar_app" >
-
+<div class="calendar mt-4">
+    <iframe src="https://calendar.google.com/calendar/embed?height=400&wkst=1&ctz=UTC&showPrint=0&showTitle=0&title=aviation&src=amFuYWtoYW4xNDM0QGdtYWlsLmNvbQ&color=%23039BE5" style="border-width:0" width="640" height="300" frameborder="0" scrolling="no"></iframe>
 </div>
