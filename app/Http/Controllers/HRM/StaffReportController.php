@@ -1680,6 +1680,11 @@ class StaffReportController extends Controller
 
 
         }else{
+
+//            $flights = RosterServiceClient::where('is_active',1)->get();
+//            dd($flights);
+
+
             $flights = RosterService::with(['flight', 'rosterServiceClients' => function ($query) {
                 // Only select active clients related to the roster service
                 $query->where('is_active', 1);
