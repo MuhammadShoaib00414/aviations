@@ -84,6 +84,107 @@ class StaffController extends Controller
         // }
     }
 
+    public function getEmployeeData(Request $request)
+    {
+
+        $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user'])->get();
+
+
+        $data = $employees->map(function ($employee, $key) use ($request) {
+            // Edit Url
+            $editUrl = route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id));
+
+            //login as User url
+            $impersonateUrl = route('hr.user.admin.impersonate', $employee->user_id);
+
+
+            $profileImage = isset($employee->user) && !empty($employee->user->avatar)
+                ? asset('uploads/avatar/' . $employee->user->avatar)
+                : asset('uploads/avatar/avatar.png'); // Replace with the actual default avatar path
+
+            $picture = "
+            <span class='theme-avtar'>
+                <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
+                    <img id='blah' width='35' src='{$profileImage}' />
+                </a>
+            </span>
+        ";
+
+
+            $deleteUrl = route('hr.staff.destroy', $employee->id);
+            $isActive = $employee->user?->is_active == 1 && $employee->user?->is_disable == 1;
+
+            if ($isActive) {
+                $actionButtons = "<div class='btn-group btn-group-sx p-0' role='group' aria-label='Basic example'>";
+
+                // Check permissions for Edit
+                if (auth()->user()->can('Staff List Edit')) {
+                    $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded px-2 py-0pu' data-bs-original-title='Edit'>Edit</a>";
+                }
+
+                // Check permissions for Delete
+                if (auth()->user()->can('Staff List Delete')) {
+                    $actionButtons .= "
+                    <form method='POST' action='{$deleteUrl}' id='delete-form-{$employee->id}' style='display: inline;'>
+                        " . csrf_field() . method_field('DELETE') . "
+                        <button type='button' class='align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2'
+                                data-bs-toggle='modal' data-bs-target='#confirmDeleteModal'
+                                data-form-id='{$employee->id}' data-bs-original-title='Delete'>
+                            Delete
+                        </button>
+                    </form>";
+                }
+
+                $actionButtons .= "</div>";
+            } else {
+                $actionButtons = "<i class='ti ti-lock'></i>";
+            }
+
+
+            return [
+                'no' => $key + 1,
+                'picture' => $picture,
+
+                'first_name' => "
+                <a href='{$editUrl}' class='text-black rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
+                    {$employee->first_name}
+                </a>",
+                'last_name' => "
+                <a href='{$editUrl}' class='text-black rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
+                    {$employee->last_name}
+                </a>",
+                'branch_id' => $employee->branch_id ?? 'N/A',
+                'station' => DB::table('airports')->where('id', $employee->user?->airport_id)->value('iata_code') ?? 'N/A',
+                'company' => $employee->contractor && isset($employee->staffcompany)
+                    ? DB::table('companies')->where('id', $employee->company_id)->value('name') ?? 'N/A'
+                    : ($employee->company ?? 'N/A'),
+                'department' => DB::table('departments')->where('id', $employee->department_id)->value('name') ?? 'N/A',
+                'position' => DB::table('positions')->where('id', $employee->designation_id)->value('name') ?? 'N/A',
+                'staff_no' => '#EMP00' . $employee->id,
+                'email' => "
+                <span>
+                    {$employee->user->email }
+                    <br>
+                    <div>
+                        <a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>
+                            Login as user
+                        </a>
+                    </div>
+                </span>",
+                'company_doj' => $employee->company_doj ?? 'N/A',
+                'min_hours' => $employee->min_hours ?? 0,
+                'max_hours' => $employee->max_hours ?? 0,
+                'annual_leave' => $employee->annual_leave ?? 0,
+                'actions' => $actionButtons
+            ];
+        });
+
+        return response()->json(['data' => $data]);
+    }
+
+
+
+
     public function create()
     {
         // dd('sa');
@@ -488,7 +589,7 @@ class StaffController extends Controller
         $leavetypes = LeaveType::get();
         $day_off = EmployeeOffDay::where('employee_id', $id)->first();
         $user = \Auth::user();
-       
+
         if ($user->type === 'user') {
             return view('pages.apps.hr-module.staff-list.user-profile.user-view-profile', compact(
                 'positionName',
