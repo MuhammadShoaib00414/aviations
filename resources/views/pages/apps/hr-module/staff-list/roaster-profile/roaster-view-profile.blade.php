@@ -116,55 +116,53 @@
                             <label for="max_hours" class="text-dark">{{ __('Days Off') }}</label>
                         </div>
                         <div class="col-7 px-0">
-                           
+                        <div class="row mt-4">
                                <div class="col-lg-2 col-sm-6">Monday</div>
-                               
+                               <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Monday" class="h-15px w-15px"
                                        {{ in_array('Monday', $offDays) ? 'checked' : '' }}>
-                               
-                           
+                               </div>
+                           </div>
 
-                           
+                           <div class="row mt-4">
                                <div class="col-lg-2 col-sm-6">Tuesday</div>
-                               
+                               <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Tuesday" class="h-15px w-15px"
                                        {{ in_array('Tuesday', $offDays) ? 'checked' : '' }}>
-                               
-                           
+                               </div>
+                           </div>
 
-                           
+                           <div class="row mt-4">
                                <div class="col-lg-2 col-sm-6">Wednesday</div>
-                               
+                               <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Wednesday" class="h-15px w-15px"
                                        {{ in_array('Wednesday', $offDays) ? 'checked' : '' }}>
-                               
-                           
+                               </div>
+                           </div>
 
-                           
+                           <div class="row mt-4">
                                <div class="col-lg-2 col-sm-6">Friday</div>
-                               
+                               <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
                                        {{ in_array('Friday', $offDays) ? 'checked' : '' }}>
-                               
-                           
+                               </div>
+                           </div>
 
-                           
+                           <div class="row mt-4">
                                <div class="col-lg-2 col-sm-6">Saturday</div>
-                               
+                               <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Saturday" class="h-15px w-15px"
                                        {{ in_array('Saturday', $offDays) ? 'checked' : '' }}>
-                               
-                           
+                               </div>
+                           </div>
 
-                           
+                           <div class="row mt-4">
                                <div class="col-lg-2 col-sm-6">Sunday</div>
-                               
+                               <div class="col-1">
                                    <input type="checkbox" name="days[]" value="Sunday" class="h-15px w-15px"
                                        {{ in_array('Sunday', $offDays) ? 'checked' : '' }}>
-                               
-                           
-
-
+                               </div>
+                           </div>
                         </div>
 
                     </div>
@@ -183,154 +181,9 @@
                             ])
                      </div>
 
-                    <div class="tab-pane fade" id="daysOff">
-                        {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
-                        @csrf
-                        @php
-                            $offDays = $day_off?->off_days ?? []; // If $day_off is null, $offDays will be an empty array.
-                        @endphp
-
-
-
-                        <div class="card-body">
-
-                           <div class="row">
-                               <div class="col-lg-2 col-sm-6 fw-bolder">Preferred Days Off</div>
-                           </div>
-
-                           <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Monday</div>
-                               <div class="col-1">
-                                   <input type="checkbox" name="days[]" value="Monday" class="h-15px w-15px"
-                                       {{ in_array('Monday', $offDays) ? 'checked' : '' }}>
-                               </div>
-                           </div>
-
-                           <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Tuesday</div>
-                               <div class="col-1">
-                                   <input type="checkbox" name="days[]" value="Tuesday" class="h-15px w-15px"
-                                       {{ in_array('Tuesday', $offDays) ? 'checked' : '' }}>
-                               </div>
-                           </div>
-
-                           <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Wednesday</div>
-                               <div class="col-1">
-                                   <input type="checkbox" name="days[]" value="Wednesday" class="h-15px w-15px"
-                                       {{ in_array('Wednesday', $offDays) ? 'checked' : '' }}>
-                               </div>
-                           </div>
-
-                           <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Friday</div>
-                               <div class="col-1">
-                                   <input type="checkbox" name="days[]" value="Friday" class="h-15px w-15px"
-                                       {{ in_array('Friday', $offDays) ? 'checked' : '' }}>
-                               </div>
-                           </div>
-
-                           <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Saturday</div>
-                               <div class="col-1">
-                                   <input type="checkbox" name="days[]" value="Saturday" class="h-15px w-15px"
-                                       {{ in_array('Saturday', $offDays) ? 'checked' : '' }}>
-                               </div>
-                           </div>
-
-                           <div class="row mt-4">
-                               <div class="col-lg-2 col-sm-6">Sunday</div>
-                               <div class="col-1">
-                                   <input type="checkbox" name="days[]" value="Sunday" class="h-15px w-15px"
-                                       {{ in_array('Sunday', $offDays) ? 'checked' : '' }}>
-                               </div>
-                           </div>
-
-                           <input type="hidden" name="email" id="email" value="{{ $userDetail->email }}">
-                           <input type="hidden" name="employee_id" id="employee_id" value="{{ $userDetail->id }}">
-                           <input type="hidden" name="user_profile" value="day_off">
-
-                           <div class="col-lg-12 text-end">
-                               <input type="submit" value="{{ __('Save Changes') }}" class="submitButton submitButton-green" style="width: 8rem !important">
-                           </div>
-
-                       </div>
-
-                        </form>
-                    </div>
-                    <div class="tab-pane fade" id="my_leave_information">
-                        @include('pages.apps.hr-module.staff-list.user-profile.my_leave_information')
-                    </div>
-                    <div class="tab-pane fade" id="request_leave">
-                        @include('pages.apps.hr-module.staff-list.user-profile.request_leave')
-                    </div>
-                    <div class="tab-pane fade" id="leave_entitlement">
-                        @include('pages.apps.hr-module.staff-list.user-profile.leave_entitlement')
-                    </div>
-                    <div class="tab-pane fade" id="employee_leave_request">
-
-                        @include('pages.apps.hr-module.staff-list.user-profile.employee-leave-request')
-                    </div>
-                    <div class="tab-pane fade" id="attendance">
-                        @include('pages.apps.hr-module.staff-list.user-profile.attendence')
-                    </div>
-                    <div class="tab-pane fade" id="skills">
-                        <div class="card-body">
-                            <strong>Coming soon page</strong>
-                        </div>
-                    </div>
-
-                    <div class="tab-pane fade" id="assets">
-                        @include('pages.apps.hr-module.staff-list.user-profile.assets', ['assets' => $assets])
-                    </div>
-                    <div class="tab-pane fade" id="useradd-2">
-                        <div class="card-body">
-                            {{ Form::model($userDetail, ['route' => ['hr.update.password', $userDetail->id], 'method' => 'post']) }}
-
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        {{ Form::label('current_password', __('Current Password'), ['class' => 'col-form-label text-dark']) }}
-                                        {{ Form::password('current_password', ['class' => 'form-control', 'placeholder' => __('Enter Current Password')]) }}
-                                        @error('current_password')
-                                            <span class="invalid-current_password" role="alert">
-                                                <strong class="text-danger">{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
-                                </div>
-
-
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        {{ Form::label('new_password', __('New Password'), ['class' => 'col-form-label text-dark']) }}
-                                        {{ Form::password('new_password', ['class' => 'form-control', 'placeholder' => __('Enter New Password')]) }}
-                                        @error('new_password')
-                                            <span class="invalid-new_password" role="alert">
-                                                <strong class="text-danger">{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
-                                </div>
-                                <div class="col-md-4">
-                                    <div class="form-group">
-                                        {{ Form::label('confirm_password', __('Re-type New Password'), ['class' => 'col-form-label text-dark']) }}
-                                        {{ Form::password('confirm_password', ['class' => 'form-control', 'placeholder' => __('Enter Re-type New Password')]) }}
-                                        @error('confirm_password')
-                                            <span class="invalid-confirm_password" role="alert">
-                                                <strong class="text-danger">{{ $message }}</strong>
-                                            </span>
-                                        @enderror
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="modal-footer pr-0">
-                                {{ Form::submit(__('Save Changes'), ['class' => ' submitButton submitButton-green w-100px']) }}
-                            </div>
-                            {{ Form::close() }}
-                        </div>
-                    </div>
+                   
+                   
+    
                 </div>
             </div>
             <!-- Add more sections as needed -->
