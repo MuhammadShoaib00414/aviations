@@ -91,10 +91,18 @@ class SlaController extends Controller
                     return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
                 })
                 ->addColumn('tur_duration', function ($row) {
-                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
-                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
-                    $tur_duration =  ($turn_report_time + $turn_release_time);
-                    return formatMinutes($tur_duration);
+                    if($row->arr_release_type == "Before Departure") {
+                        $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
+                        $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
+                        $tur_duration =  ($turn_report_time - $turn_release_time);
+                        return formatMinutes($tur_duration);
+                    }else
+                    {
+                        $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
+                        $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
+                        $tur_duration = ($turn_report_time + $turn_release_time);
+                        return formatMinutes($tur_duration);
+                    }
                 })
 
                 ->addColumn('arr_report_time', function ($row) {
@@ -104,10 +112,17 @@ class SlaController extends Controller
                     return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
                 })
                 ->addColumn('arr_duration', function ($row) {
-                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
-                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
-                    $arr_duration =  ($arr_report_time + $arr_release_time);
-                    return formatMinutes($arr_duration);
+                    if($row->turn_release_type == "Before Arrival") {
+                        $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
+                        $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
+                        $arr_duration = ($arr_report_time - $arr_release_time);
+                        return formatMinutes($arr_duration);
+                    }else {
+                        $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
+                        $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
+                        $arr_duration = ($arr_report_time + $arr_release_time);
+                        return formatMinutes($arr_duration);
+                    }
 
                 })
                 ->addColumn('dep_report_time', function ($row) {
@@ -117,12 +132,18 @@ class SlaController extends Controller
                     return $row->dep_release_time?formatMinutes($row->dep_release_time):$row->dep_release_time;
                 })
                 ->editColumn('dep_duration', function ($row) {
-                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
-                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+                    if($row->dep_release_type == "Before Departure") {
+                        $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
+                        $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+                        $dep_duration =  ($dep_report_time - $dep_release_time);
+                        return formatMinutes($dep_duration);
+                    }else{
+                        $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
+                        $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+                        $dep_duration =  ($dep_report_time + $dep_release_time);
+                        return formatMinutes($dep_duration);
+                    }
 
-
-                    $dep_duration =  ($dep_report_time + $dep_release_time);
-                    return formatMinutes($dep_duration);
                 })
                 ->addColumn('actions', function ($row) {
                     return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit00</button>' .
