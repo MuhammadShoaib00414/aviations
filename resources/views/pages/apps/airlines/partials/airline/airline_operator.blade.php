@@ -84,7 +84,7 @@
     </div>
 </div>
 
-<div class="data-table table-responsive align-middle ">
+<div class="table-responsive align-middle ">
     <table class="table mt-4 align-middle" id="kt_table_handling_airlines">
         <thead>
             <tr>
@@ -92,14 +92,14 @@
                 <th class="text-center text-nowrap align-middle py-3 px-5 p-0">
                     Airline
                 </th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">ICAO</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">IATA</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">IATA Form No</th>
+                <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">ICAO</th>
+                <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">IATA</th>
+                <th class="text-center text-nowrap align-middle py-3 px-2 w-65px">IATA Form No</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 1</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 2</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 3</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 4</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">Action</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5 w-175px">Action</th>
             </tr>
 
         </thead>
@@ -108,16 +108,22 @@
 
 @push('scripts')
     <script>
- $.fn.dataTable.ext.order['data-attribute'] = function(settings, colIndex) {
-    return this.api()
-        .column(colIndex, { order: 'applied' })
-        .nodes()
-        .map(function(td, i) {
-            return $(td).attr('data-sort') || '';
-        });
-};
+         $.fn.dataTable.ext.order['data-attribute'] = function(settings, colIndex) {
+            return this.api()
+                .column(colIndex, { order: 'applied' })
+                .nodes()
+                .map(function(td, i) {
+                    return $(td).attr('data-sort') || '';
+                });
+        };
         $(window).on('load', function() {
+            // var table_1 = $('#kt_table_handling_airlines').DataTable();
+            // table_1.destroy();
 
+            if ($.fn.DataTable.isDataTable('#kt_table_handling_airlines')) {
+
+                    $('#kt_table_handling_airlines').DataTable().destroy();
+                }
 
             Operatortables = $('#kt_table_handling_airlines').DataTable({
                 processing: true,
@@ -125,7 +131,11 @@
                 paging: false,
                 searching: true,
                 lengthChange: false,
-                fixedHeader: true,
+                fixedHeader: {
+                    header: true,
+                    footer: false
+                },
+                scrollX: true,
                 reportName: "Export Handling Airlines Services",
                 ajax: {
                     url: "{{ route('admin.airlines.index') }}",
@@ -172,7 +182,7 @@
                     },
                     {
                         data: 'actions',
-                        class: 'text-center',
+                        class: 'text-center w-150px',
                         orderable: false // Actions typically do not need sorting
                     }
                 ],

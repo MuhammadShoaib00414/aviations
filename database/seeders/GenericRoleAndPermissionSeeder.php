@@ -279,11 +279,13 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                 ],
                 'Library' => [
-                    'List' => [
-                        'Attach',
+                    'Library List' => [
                         'View',
                         'Edit',
                         'Delete',
+                    ],
+                    'Attachment' => [
+                        'upload',
                     ],
                     'Add Library' => [
                         'Create'
@@ -449,7 +451,13 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Payroll Hours Report' => [
                     'View'
                 ],
-                'Staff List' => [
+                'Staff Lists' => [
+                    'Staff List' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
                     'Staff List Read & Sign' => [
                         'Create',
                         'View',
@@ -469,11 +477,7 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Staff List Rosters / Hours' => [
                         'Create',
                         'View',
-                    ],
-                    'Create',
-                    'View',
-                    'Edit',
-                    'Delete',
+                    ]
                 ],
 
                 'Upload Staff' => [

@@ -6,7 +6,7 @@ use App\Models\Position;
 use App\Models\Admin\Service;
 use App\Models\Admin\AirlineLicense;
 use App\Models\Admin\Sla;
-
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 
 class LicenseApprovalController extends Controller
@@ -329,6 +329,7 @@ class LicenseApprovalController extends Controller
 
     public function attachLicense(Request $request)
     {
+
         $savedLicense = AirlineLicense::where('service_id', $request->service_id)
             ->where('airline_id', $request->airline_id)->first();
 
@@ -341,7 +342,14 @@ class LicenseApprovalController extends Controller
         $attchLicense->airline_id = $request->airline_id;
         $attchLicense->service_id = $request->service_id;
         $attchLicense->save();
-        return response()->json(['success' => 'License attached successfully']);
+
+        Flasher::addSuccess('License attached successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
+
     }
 
     public function detachLicense($id)
@@ -353,7 +361,14 @@ class LicenseApprovalController extends Controller
                 $airlineLicense->delete();
             }
 
-            return redirect()->back()->json(['success' => 'License removed successfully']);
+            Flasher::addSuccess('License removed successfully!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
+
         } catch (\Exception $e) {
             return response()->json(['error' => 'License remove failed']);
         }

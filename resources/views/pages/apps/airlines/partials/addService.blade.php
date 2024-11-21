@@ -3,6 +3,9 @@
     @section('title')
     Add Service
     @endsection
+        <div id="flash-message-container">
+            {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+        </div>
 
     @section('breadcrumbs')
     @endsection
@@ -400,11 +403,15 @@
                         url: "{{ route('admin.services.store') }}",
                         data: formData,
                         success: function (response) {
-                            toastr.success(response.message);
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                window.location.href = "{{ url('admin/airlines') }}";
+                            }
                         },
                         error: function (error) {
                             console.error("Error:", error);
-                            toastr.error('An error occurred while processing your request. Please try again. ' + (error.responseJSON ? error.responseJSON.message : ''));
+                            $('#flash-message-container').html(response.flasher);
+                            // toastr.error('An error occurred while processing your request. Please try again. ' + (error.responseJSON ? error.responseJSON.message : ''));
 
                         }
                     });

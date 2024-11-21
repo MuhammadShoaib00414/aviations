@@ -15,6 +15,7 @@
             .steps [aria-current] {
                 display: flex;
             }
+
         </style>
     @endpush
 

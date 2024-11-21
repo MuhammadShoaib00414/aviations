@@ -61,7 +61,7 @@
                         <div class="row exportBtnsRow">
                             <div class="col searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    
+
                                     <input type="text" id="mySearchButtonDeparture"
                                         data-kt-docs-table-filter="search" name="datatables-search"
                                          class="input rounded py-2 w-250px ps-4" placeholder="Search">
@@ -148,7 +148,7 @@
                         <div class="table-responsive">
                             <table class="table table-striped table-sm dataTable tableStandard border-top"
                                 id="departure_all" role="grid" aria-describedby="flightMessages_info">
-                                <thead class="text-center">
+                                <thead class="text-center h-40px">
                                     <tr>
                                         <th class="text-center align-middle px-3 text-nowrap">Airline
                                         </th>
@@ -192,7 +192,7 @@
                         <div class="row exportBtnsRow">
                             <div class="col searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                   
+
                                     <input type="text" id="mySearchButtonArrival"
                                         data-kt-docs-table-filter="search" name="datatables-search"
                                          class="input rounded py-2 w-250px ps-4" placeholder="Search">
@@ -279,7 +279,7 @@
                         <div class="table-responsive">
                             <table class="table table-striped table-sm dataTable tableStandard border-top"
                                 id="arrival_all" role="grid" aria-describedby="flightMessages_info">
-                                <thead class="text-center">
+                                <thead class="text-center  h-40px">
                                     <tr>
                                         <th class="text-center align-middle px-3 text-nowrap">Airline
                                         </th>
@@ -323,7 +323,7 @@
                         <div class="row exportBtnsRow">
                             <div class="col searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                   
+
                                     <input type="text" id="mySearchButtonAllFlights"
                                         data-kt-docs-table-filter="search" name="datatables-search"
                                          class="input rounded py-2 w-250px ps-4" placeholder="Search">
@@ -410,7 +410,7 @@
                         <div class="table-responsive">
                             <table class="table table-striped table-sm dataTable tableStandard border-top"
                                 id="all_flights1" role="grid" aria-describedby="flightMessages_info">
-                                <thead class="text-center">
+                                <thead class="text-center  h-40px">
                                     <tr>
                                         <th class="text-center align-middle px-3 text-nowrap">Airline
                                         </th>
@@ -477,7 +477,7 @@
                         <div class="row exportBtnsRow">
                             <div class="col searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                   
+
                                     <input type="text" id="mySearchButtonMessages"
                                         data-kt-docs-table-filter="search" name="datatables-search"
                                          class="input rounded py-2 w-250px ps-4" placeholder="Search">

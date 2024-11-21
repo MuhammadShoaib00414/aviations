@@ -448,7 +448,7 @@ class AirlineController extends Controller
 
                     // Check if the user has permission to edit
                     if (auth()->user()->can('Airline Operator Edit')) {
-                        $actions .= '<a tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn rounded-start text-white" style=" padding:1px 5px">Edit</a>';
+                        $actions .= '<a target="_blank" tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn h-25px w-45px rounded-start text-white" style=" padding:1px 5px;line-height:2">Edit</a>';
                     }
 
                     if (auth()->user()->can('Airline Operator View')) {
@@ -458,7 +458,7 @@ class AirlineController extends Controller
 
                     // Check if the user has permission to delete
                     if (auth()->user()->can('Airline Operator Delete')) {
-                        $actions .= '<a target="_blank" href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>';
+                        $actions .= '<a target="_blank" href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn h-25px w-45px rounded-end" id="AirlineDelete" style=" padding:1px 4px;line-height:2;color:white;">Delete</a>';
                     }
 
                     $actions .= '</div>';
@@ -791,33 +791,33 @@ class AirlineController extends Controller
             ->whereIn('id', $staffAirlineSlaIds)
             ->distinct()
             ->get();
-        // $employees_airports = DB::table('client_airport_airline_mapping as caam')
-        // ->join('airports as a', 'caam.airport_id', '=', 'a.id')
-        // ->join('users as u', 'u.airport_id', '=', 'a.id')
-        // ->join('hrm_employees as e', 'e.user_id', '=', 'u.id')
-        // ->leftJoin('staff_airline_slas as sas', function ($join) use ($airlineId) {
-        //     $join->on('e.id', '=', 'sas.staff_id')
-        //         ->where('sas.airline_id', '=', $airlineId);
-        // })
-        // ->select('e.id as employee_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
-        // ->where('caam.airline_id', $airlineId)
-        // ->whereNull('sas.staff_id') 
-        // ->get();
+            // $employees_airports = DB::table('client_airport_airline_mapping as caam')
+            // ->join('airports as a', 'caam.airport_id', '=', 'a.id')
+            // ->join('users as u', 'u.airport_id', '=', 'a.id')
+            // ->join('hrm_employees as e', 'e.user_id', '=', 'u.id')
+            // ->leftJoin('staff_airline_slas as sas', function ($join) use ($airlineId) {
+            //     $join->on('e.id', '=', 'sas.staff_id')
+            //         ->where('sas.airline_id', '=', $airlineId);
+            // })
+            // ->select('e.id as employee_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
+            // ->where('caam.airline_id', $airlineId)
+            // ->whereNull('sas.staff_id')
+            // ->get();
         $employees_airports = DB::table('hrm_employees as e')
-            ->join('users as u', 'e.user_id', '=', 'u.id')
-            ->join('airports as a', 'u.airport_id', '=', 'a.id')
-            ->select(
-                'e.id as employee_id',
-                'a.iata_code as airport_iata',
-                DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name')
-            )
-            ->whereNotExists(function ($query) use ($airlineId) {
-                $query->select(DB::raw(1))
-                    ->from('staff_airline_slas as sas')
-                    ->whereRaw('sas.staff_id = e.id')
-                    ->where('sas.airline_id', $airlineId);
-            })
-            ->get();
+        ->join('users as u', 'e.user_id', '=', 'u.id')
+        ->join('airports as a', 'u.airport_id', '=', 'a.id')
+        ->select(
+            'e.id as employee_id',
+            'a.iata_code as airport_iata',
+            DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name')
+        )
+        ->whereNotExists(function ($query) use ($airlineId) {
+            $query->select(DB::raw(1))
+                ->from('staff_airline_slas as sas')
+                ->whereRaw('sas.staff_id = e.id')
+                ->where('sas.airline_id', $airlineId);
+        })
+        ->get();
 
 
 

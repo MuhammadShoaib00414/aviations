@@ -32,7 +32,7 @@
     </div>
     <div class="row">
         <div class="col-lg-3 col-sm-12 mt-5">
-            <div class="border scroll-y h-lg-auto mh-650px p-3" style="display: none;">
+            <div class="border scroll-y h-lg-auto mh-650px p-3" >
                 <h3>
                     Auto Layout Options
                 </h3>

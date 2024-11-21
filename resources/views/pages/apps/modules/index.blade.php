@@ -19,6 +19,9 @@
             </ul>
         </div>
     </div>
+        <div id="flash-message-container">
+            {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+        </div>
     <div class="add-button  col-11  col-lg-2 mt-2 text-md-start">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
             data-bs-target="#addNewModule">
@@ -1073,7 +1076,7 @@
                         },
                         success: function (response) {
                             if (response.success) {
-                                console.log('success delete', response.data);
+                                $('#flash-message-container').html(response.flasher);
                                 // Refresh the permissions table after deletion
                                 populatePermissionData(response.data);  // Reload data using the module ID
                             } else {
@@ -1276,13 +1279,13 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function (response) {
-                        setTimeout(function () {
+
                             location.reload();
-                        }, 1000);
+
                     },
+
                     error: function (xhr, status, error) {
                         console.error('Error deleting Module:', error);
-                        toastr.error("Failed to delete Module.");
                     }
                 });
             }
@@ -1380,7 +1383,7 @@
 
                     $.ajax({
                         url: `/modules/update/${moduleId}`, // Adjust this URL as necessary for your application
-                        method: 'PUT',
+                        method: 'POST',
                         data: data,
                         success: function (response) {
 

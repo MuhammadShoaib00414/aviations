@@ -162,6 +162,7 @@ class Flight extends Model
         'is_processed',
         'etd_sta',
         'comment',
+        'c_next_week',
     ];
 
 

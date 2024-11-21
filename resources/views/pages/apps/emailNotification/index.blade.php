@@ -6,6 +6,9 @@
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title', 'Delay Diversion')
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -16,7 +19,7 @@
         </div>
     </div>
     <div class="add-button  col-11  col-lg-3  text-md-start mt-2">
-        
+
         @can('Delay Diversion Create')
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
         data-bs-target="#{{ $modalId }}">
@@ -266,23 +269,16 @@
                             'X-CSRF-TOKEN': "{{ csrf_token() }}",
                         },
                         data: formData,
-                        success: function(data) {
-                            console.log(data);
-                            $('#{{ $modalId }}').modal('hide');
-                            $('#emailGroupsTable').DataTable().ajax.reload();
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Added Successfully',
-                                text: 'The data has been Added successfully!',
-                            });
+                        success: function(response) {
+                            if (response.success)
+                            {
+                                $('#{{ $modalId }}').modal('hide');
+                                $('#flash-message-container').html(response.flasher);
+                                $('#emailGroupsTable').DataTable().ajax.reload();
+                            }
                         },
                         error: function(xhr, textStatus, errorThrown) {
                             var response = xhr.responseJSON;
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Something Wrong!!',
-                                text: 'Something Wrong!!',
-                            });
                             if (response.errors) {
                                 console.log(response.errors);
                             } else {
@@ -434,15 +430,13 @@
                             'X-CSRF-TOKEN': "{{ csrf_token() }}",
                         },
                         data: formData,
-                        success: function(data) {
-                            console.log(data);
-                            $('#editEmailGroupModal').modal('hide');
-                            $('#emailGroupsTable').DataTable().ajax.reload();
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Update Successfully',
-                                text: 'The data has been Update successfully!',
-                            });
+                        success: function(response) {
+                            if (response.success)
+                            {
+                                $('#editEmailGroupModal').modal('hide');
+                                $('#flash-message-container').html(response.flasher);
+                                $('#emailGroupsTable').DataTable().ajax.reload();
+                            }
                         },
                         error: function(xhr, textStatus, errorThrown) {
                             var response = xhr.responseJSON;
@@ -461,39 +455,28 @@
                     var deleteUrl = "{{ route('admin.emailNotificationGroups.destroy', ':id') }}";
                     deleteUrl = deleteUrl.replace(':id', groupId);
 
-                    Swal.fire({
-                        title: 'Are you sure?',
-                        text: 'You won\'t be able to revert this!',
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#3085d6',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, delete it!'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            axios.delete(deleteUrl)
-                                .then(function(response) {
-                                    Swal.fire({
-                                        title: 'Deleted!',
-                                        text: 'Your record has been deleted.',
-                                        icon: 'success',
-                                        timer: 1500,
-                                        showConfirmButton: false
-                                    });
+                    var result = confirm ('Are you sure you want to delete this record?');
+
+
+                    if (result) {
+
+                        axios.delete(deleteUrl)
+                            .then(function (response) {
+                                if (response.data.success) { // Ensure response format matches backend
+                                    // Display the flash message
+                                    $('#flash-message-container').html(response.data.flasher);
+
+                                    // Reload the DataTable
                                     $('#emailGroupsTable').DataTable().ajax.reload();
-                                })
-                                .catch(function(error) {
-                                    console.error('Error deleting record:', error);
-                                    Swal.fire({
-                                        title: 'Error!',
-                                        text: 'Failed to delete record.',
-                                        icon: 'error',
-                                        timer: 1500,
-                                        showConfirmButton: false
-                                    });
-                                });
-                        }
-                    });
+                                }
+                            })
+                            .catch(function (error) {
+                                console.error('Error deleting record:', error);
+                                alert('Failed to delete the record. Please try again later.');
+                            });
+
+                    }
+
                 });
 
 

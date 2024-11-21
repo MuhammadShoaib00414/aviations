@@ -47,6 +47,7 @@
 
 
 <div class="card-body">
+    
     <div class="d-flex flex-wrap flex-sm-nowrap">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
             @csrf
@@ -145,7 +146,7 @@
                             </div>
                             <div class="col-7 px-0">
                                 <div class="form-icon-user">
-                                    {{ Form::text('company_doj', null, ['class' => 'input rounded h-30px d_week current_date datepicker', 'autocomplete' => 'off']) }}
+                                    {{ Form::text('company_doj', null, ['class' => 'input rounded h-30px datetimepicker-input', 'autocomplete' => 'off']) }}
                                 </div>
                             </div>
                         </div>
@@ -158,7 +159,7 @@
                             </div>
                             <div class="col-8">
                                 <div class="form-icon-user">
-                                    {{ Form::text('dob', null, ['class' => 'input rounded h-30px d_week current_date datepicker', 'autocomplete' => 'off']) }}
+                                    {{ Form::text('dob', null, ['class' => 'input rounded h-30px datetimepicker-input', 'autocomplete' => 'off']) }}
                                 </div>
                             </div>
                         </div>

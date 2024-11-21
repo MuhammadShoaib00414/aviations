@@ -15,13 +15,20 @@
             border: none;
         }
 
-        #serviceSettingModal .ms-options-wrap .ms-options {
+        /*#serviceSettingModal .ms-options-wrap .ms-options {
             min-width: 170px !important;
         }
 
         #serviceSettingEditModal .ms-options-wrap .ms-options {
             min-width: 170px !important;
         }
+        table.dataTable td, table.dataTable th {
+            box-sizing: inherit !important;
+            border: solid 1px !important;
+        }
+        .fixedHeader-floating{
+            table-layout: auto !important;
+        }*/
     </style>
 @endpush
 
@@ -100,7 +107,7 @@
             <tr class="align-middle">
                 <th class="align-middle text-center px-5" rowspan="2">No.</th>
                 <th class="px-5" rowspan="2">Service</th>
-                <th class="px-5" rowspan="2">Configuration Type</th>
+                <th class="px-5" nowrap="nowrap" rowspan="2">Configuration Type</th>
                 <th nowrap="nowrap" class="px-5" rowspan="2">Include All Stations</th>
                 <th nowrap="nowrap" class="px-5 text-center" colspan="5">Turnaround
                     Services
@@ -121,8 +128,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-5">Staff Min
                 </th>
-                <th nowrap="nowrap" class="px-6">Report
-                    Time
+                <th nowrap="nowrap" class="px-6">Start Time
                 </th>
                 <th nowrap="nowrap" class="px-6 w-125px">Release Time</th>
                 <th nowrap="nowrap" class="px-6"> &nbsp;Duration
@@ -131,8 +137,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-5">Staff Min
                 </th>
-                <th nowrap="nowrap" class="px-6">Report
-                    Time
+                <th nowrap="nowrap" class="px-6">Start Time
                 </th>
                 <th nowrap="nowrap" class="px-6">Release Time</th>
                 <th nowrap="nowrap" class="px-6"> &nbsp;Duration
@@ -141,8 +146,7 @@
                 </th>
                 <th nowrap="nowrap" class="px-5">Staff Min
                 </th>
-                <th nowrap="nowrap" class="px-6">Report
-                    Time
+                <th nowrap="nowrap" class="px-6">Start Time
                 </th>
                 <th nowrap="nowrap" class="px-6">Release Time</th>
                 <th nowrap="nowrap" class="px-6"> &nbsp;Duration
@@ -893,6 +897,7 @@
                 // processing: true,
                 serverSide: false,
                 searching: true,
+                scrollY: '600px',
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
@@ -920,7 +925,7 @@
                     },
                     {
                         data: 'abbr',
-                        class: 'text-nowrap text-start h-40px w-50px'
+                        class: 'text-nowrap text-start h-40px '
                     },
 
                     {
@@ -1115,8 +1120,13 @@
             // $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
             //     $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
             // });
+            // $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+            //     $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
+            // });
+            // Trigger adjustment after tab content is shown
             $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-                $.fn.dataTable.tables({ visible: true, api: true }).fixedHeader.adjust();
+                var table = $('#kt_table_handling_airline_sla').DataTable();
+                table.fixedHeader.adjust();
             });
 
         }
@@ -1124,7 +1134,7 @@
 
 
         $(document).ready(function () {
-            initializeDataTable();
+            // initializeDataTable();
             // var headerHeight = $('#kt_app_header').outerHeight(); // Adjust the selector if needed
 
             // $('.dataTables_scrollHead').css('top', headerHeight + 'px');
@@ -1151,6 +1161,10 @@
                 e.preventDefault();
                 var selectedAirportId = $(this).data('airport-id');
                 initializeDataTable(selectedAirportId);
+            });
+
+            $('#sla').on('click', function (e) {
+                initializeDataTable();
             });
 
             $('.all-airports-tab').on('click', function (e) {
@@ -1283,17 +1297,19 @@
                         effective_to: $('#effective_to').val(),
                         id: fetchedId,
                     },
-                    success: function (data) {
-                        if (data.status === 'success') {
+                    success: function (response) {
+                        if (response.success) {
                             $("#editservicesSla").modal("hide");
-                            toastr.success("", "Your record has been updated.", '');
+                            $('#flash-message-container').html(response.flasher);
                             Slatables.ajax.reload();
                             var $section = $('#airport-filter');
                             $section.load(window.location.href + ' #airport-filter > *');
-                        } else {
-                            toastr.error("", 'Failed to edit record.', '');
+
+                        }else{
+                            $('#flash-message-container').html(response.flasher || '<div class="error">An error occurred.</div>');
                         }
                     },
+
                     error: function (xhr, status, error) {
                         console.error(xhr.responseText);
                         alert(
@@ -1333,22 +1349,23 @@
                 $.ajax({
                     type: 'POST',
                     url: "{{ route('admin.airline.addSla') }}",
-                    data: data
+                    data: data,
+
+                    success: function (response) {
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            clearFormFields();
+                            $("#addServicesToAirportModal").modal('hide');
+                            $("#addServicesToAirportForm")[0].reset();
+                            Slatables.ajax.reload();
+                            var $section = $('#airport-filter');
+                            $section.load(window.location.href + ' #airport-filter > *');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        $('#flash-message-container').html(response.flasher || '<div class="error">An error occurred.</div>');
+                    }
                 })
-                    .done(function (response) {
-                        clearFormFields();
-                        $("#addServicesToAirportModal").modal('hide');
-                        $("#addServicesToAirportForm")[0].reset();
-                        toastr.success("", "Your record has been Added.", '');
-                        Slatables.ajax.reload();
-                        var $section = $('#airport-filter');
-                        $section.load(window.location.href + ' #airport-filter > *');
-                    })
-                    .fail(function (xhr, status, error) {
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                            .responseJSON.message : "Failed to remove flight";
-                        toastr.error("", errorMessage, '');
-                    })
             });
 
             function clearFormFields() {
@@ -1361,29 +1378,25 @@
             $('#kt_table_handling_airline_sla').on('click', '.deleteBtn-sla', function (e) {
                 e.preventDefault();
                 var deleteUrl = $(this).data('url');
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You won\'t be able to revert this!',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        axios.delete(deleteUrl)
-                            .then(function (response) {
-                                toastr.success(response.message);
-                                var $section = $('#airport-filter');
-                                $section.load(window.location.href + ' #airport-filter > *');
-                                Slatables.ajax.reload();
-                            })
-                            .catch(function (error) {
-                                console.error('Error deleting record:', error);
-                                toastr.error('Failed to delete record.');
-                            });
-                    }
-                });
+                var result = confirm ("Are you sure you want to delete this record?");
+
+                if (result) {
+                    axios.delete(deleteUrl)
+                        .then(function (response) {
+                             if(response.data.success) {
+                                 $('#flash-message-container').html(response.data.flasher);
+                                 var $section = $('#airport-filter');
+                                 $section.load(window.location.href + ' #airport-filter > *');
+                                 Slatables.ajax.reload();
+                             } else {
+                                 $('#flash-message-container').html(response.data.flasher);
+                             }
+                        })
+                        .catch(function (error) {
+                            console.error('Error deleting record:', error);
+                            $('#flash-message-container').html('<div class="error">An error occurred while deleting.</div>');
+                        });
+                }
             });
 
             $(document).on('click', '.serviceSetting', function () {

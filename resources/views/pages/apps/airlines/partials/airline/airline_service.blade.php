@@ -57,9 +57,16 @@
                 $('#kt_table_handling_airline_service').DataTable({
                     pageLength: 500,
                     lengthMenu: [500, 1000, 2000],
+                    fixedHeader: true,
+                    scrollX: true,
                     responsive: true,
                     processing: true,
                     serverSide: true,
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 4,
+                    },
                     columns: [
                         { data: 'DT_RowIndex', className: 'text-center' },
                         { data: 'picture', className: 'text-center', orderable: false },
