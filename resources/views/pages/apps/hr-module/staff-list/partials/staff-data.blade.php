@@ -68,33 +68,12 @@
         });
     });
 
-    document.getElementById('search-input').addEventListener('keyup', function () {
-        let input = document.getElementById('search-input').value.toLowerCase();
-        let table = document.getElementById('employeeTable');
-        let rows = table.getElementsByTagName('tr');
-
-        for (let i = 1; i < rows.length; i++) {  // Start at 1 to skip the table header
-            let cells = rows[i].getElementsByTagName('td');
-            let rowContainsSearchTerm = false;
-
-            for (let j = 0; j < cells.length; j++) {
-                let cellText = cells[j].textContent.toLowerCase();
-                if (cellText.indexOf(input) > -1) {
-                    rowContainsSearchTerm = true;
-                    break;
-                }
-            }
-
-            rows[i].style.display = rowContainsSearchTerm ? '' : 'none';
-        }
-    });
-
 </script>
 
 @push('scripts')
 <script>
     $(document).ready(function() {
-        $('#employeeTable').DataTable({
+      var staffList =  $('#employeeTable').DataTable({
             processing: true,
             searching: true,
             paging: true,
@@ -136,12 +115,16 @@
                 {
                     data: 'actions',
                     orderable: false,
-                    searchable: false
+                    searchable: true,
                 }
             ],
 
         });
 
+
+        $('#search-input').on('keyup', function() {
+            staffList.search($('#search-input').val()).draw();
+        });
     });
 </script>
 @endpush

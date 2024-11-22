@@ -230,12 +230,12 @@
                     </div>
                     <div class="card-footer p-3">
                         <div class="d-flex justify-content-end pe-3">
-                            <button type="submit"
+                            <button type="button" id="resetButton"
                                     class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5">
                                 Reset
                                 <i class="fa-refresh  fa-solid"></i></button>
                             <button type="submit"
-                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0">
+                                    class="submitButton generateBtn h-30px d-flex justify-content-between align-items-center w-95px ms-0">
                                 Generate
                                 <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
                                      viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
@@ -1377,9 +1377,32 @@
             }
         });
 
+        // Reset button click handler
+        $('#resetButton').on('click', function () {
+            // Clear all form fields
+            // Reset Select2 or multiselect fields
+
+            $('.multiselect').each(function () {
+                $(this).multiselect('reset'); // Reset the multiselect using its API
+            });
+            $('#airport_id').val(null).trigger('change');
+            $('#department_id').val(null).trigger('change');
+            $('#month').val(null).trigger('change');
+
+
+            // Clear datepickers
+            $('#from_date, #to_date').val('');
+
+            // Uncheck checkboxes
+            $('#flightcheckbox, #from_checkbox, #year_checkbox').prop('checked', false);
+
+            // Clear period dropdown
+            $('#period').val(null).trigger('change');
+
+        });
 
         // Submit the form on button click
-        $('#FilterReportForm').submit(function (e) {
+        $('#FilterReportForm').on('submit', function (e) {
             e.preventDefault();
 
             // Collect form data with conditional checks for checkboxes
@@ -1402,6 +1425,8 @@
                     // Run all report loading functions in parallel
                     await Promise.all([
                         loadHoursReport(formData),
+                        loadExportReport(formData),
+                        loadStaffAllocationReport(formData),
                         loadByStaffReport(formData),
                         loadOfficeDutiesReport(formData),
                         loadAirlineReport(formData),
@@ -1427,6 +1452,12 @@
             switch (tab) {
                 case 'hoursReport':
                     loadHoursReport(formData);
+                    break;
+                case 'exportReport':
+                    loadExportReport(formData);
+                    break;
+                case 'staffAllocation':
+                    loadStaffAllocationReport(formData);
                     break;
                 case 'byStaffReport':
                     loadByStaffReport(formData);
@@ -1576,116 +1607,123 @@
 
         // Export Roster Report
 
-        $('a[href="#Export-Roster"]').on('shown.bs.tab', function () {
+        function loadExportReport(formData) {
+            // $('a[href="#Export-Roster"]').on('shown.bs.tab', function () {
 
-            if (!$.fn.DataTable.isDataTable('#staffExportRosterTable')) {
-
-                // Initialize DataTable if it hasn't been initialized already
-                $('#staffExportRosterTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 4
-                    },
-                    ajax: {
-                        url: '/export-report',
-                        type: 'GET',
-                        dataSrc: '',
-                        error: function (xhr, status, error) {
-                            console.error('Error fetching staff export data:', error);
-                        }
-                    },
-                    columns: [
-                        {"data": "flight_number"},
-                        {"data": "std"},
-                        {"data": "sta"},
-                            @foreach ($services as $service)
-                        {
-                            "data": "{{ $service->abbr }}_staff"
-                        },
-                        {"data": "{{ $service->abbr }}_time_in"},
-                        {"data": "{{ $service->abbr }}_time_out"},
-                        @endforeach
-                    ],
-                    columnDefs: [{
-                        targets: '_all',
-                        className: 'text-center align-middle'
-                    }]
-                });
-
-
-            } else {
-                $('#staffExportRosterTable').DataTable().ajax.reload();
+            // Destroy existing DataTable instance if it exists (this ensures the new data is loaded fresh)
+            if ($.fn.DataTable.isDataTable('#staffExportRosterTable')) {
+                $('#staffExportRosterTable').DataTable().destroy();
             }
-        });
+
+            // Initialize DataTable if it hasn't been initialized already
+            $('#staffExportRosterTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 4
+                },
+                ajax: {
+                    url: '/export-report',
+                    type: 'GET',
+                    data: formData,
+                    dataSrc: '',
+                    error: function (xhr, status, error) {
+                        console.error('Error fetching staff export data:', error);
+                    }
+                },
+                columns: [
+                    {"data": "flight_number"},
+                    {"data": "std"},
+                    {"data": "sta"},
+                        @foreach ($services as $service)
+                    {
+                        "data": "{{ $service->abbr }}_staff"
+                    },
+                    {"data": "{{ $service->abbr }}_time_in"},
+                    {"data": "{{ $service->abbr }}_time_out"},
+                    @endforeach
+                ],
+                columnDefs: [{
+                    targets: '_all',
+                    className: 'text-center align-middle'
+                }]
+            });
+
+
+
+            // });
+        }
 
 
         // Staff Allocation Report
-        $('a[href="#Staff-Allocation-Report"]').on('shown.bs.tab', function () {
-            // Check if DataTable is already initialized
-            if (!$.fn.DataTable.isDataTable('#staffAllocationTable')) {
+        function loadStaffAllocationReport(formData) {
+            // $('a[href="#Staff-Allocation-Report"]').on('shown.bs.tab', function () {
+                // Check if DataTable is already initialized
+            // Destroy existing DataTable instance if it exists (this ensures the new data is loaded fresh)
+                if ($.fn.DataTable.isDataTable('#staffAllocationTable')) {
+                    $('#staffAllocationTable').DataTable().destroy();
+                }
 
                 $('#staffAllocationTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 3
-                    },
+                        processing: true,
+                        searching: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 3
+                        },
 
-                    ajax: {
-                        url: '/staff-allocation-report',
-                        type: 'GET',
-                        dataSrc: '',
-                        error: function (xhr, status, error) {
-                            console.error('Error fetching staff allocation data:', error);
-                        }
-                    },
-                    columns: [{
-                        "data": "flight_number"
-                    },
-                        {
-                            "data": "std"
+                        ajax: {
+                            url: '/staff-allocation-report',
+                            type: 'GET',
+                            data: formData,
+                            dataSrc: '',
+                            error: function (xhr, status, error) {
+                                console.error('Error fetching staff allocation data:', error);
+                            }
                         },
-                        {
-                            "data": "sta"
+                        columns: [{
+                            "data": "flight_number"
                         },
-                            @foreach ($services as $service)
-                        {
-                            "data": "{{ $service->abbr }}"
-                        },
-                        @endforeach
-                    ],
-                    columnDefs: [{
-                        targets: '_all',
-                        className: 'text-center align-middle'
-                    }]
-                });
-            } else {
-                // If already initialized, just reload the data
-                $('#staffAllocationTable').DataTable().ajax.reload();
-            }
-        });
+                            {
+                                "data": "std"
+                            },
+                            {
+                                "data": "sta"
+                            },
+                                @foreach ($services as $service)
+                            {
+                                "data": "{{ $service->abbr }}"
+                            },
+                            @endforeach
+                        ],
+                        columnDefs: [{
+                            targets: '_all',
+                            className: 'text-center align-middle'
+                        }]
+                    });
+
+            // });
+        }
 
 
         // By Staff Report
         function loadByStaffReport(formData) {
-            $('a[href="#By-Staff"]').on('shown.bs.tab', function () {
+            // $('a[href="#By-Staff"]').on('shown.bs.tab', function () {
 
                 if ($.fn.DataTable.isDataTable('#byStaffTable')) {
                     $('#byStaffTable').DataTable().destroy(); // Destroy previous instance if it exists
@@ -1779,12 +1817,12 @@
                     ]
                 });
 
-            });
+            // });
         }
 
         // By Office Duty Report
         function loadOfficeDutiesReport(formData) {
-            $('a[href="#Office-Duties"]').on('shown.bs.tab', function () {
+            // $('a[href="#Office-Duties"]').on('shown.bs.tab', function () {
 
                 if ($.fn.DataTable.isDataTable('#officeDutyTable')) {
                     $('#officeDutyTable').DataTable()
@@ -1883,7 +1921,7 @@
                     ]
                 });
 
-            });
+            // });
         }
 
         // By Airline Report
