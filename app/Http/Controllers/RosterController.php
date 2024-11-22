@@ -34,7 +34,7 @@ class RosterController extends Controller
 
     public function StaffRosterProfile()
     {
-        $airports = DB::table('airports')->where('handling_airport', 1)->get();
+        $airports = DB::table('airports')->where('handling_airportsaveFlightData', 1)->get();
         return view('pages.apps.hr-module.staff-profile.roaster-profile', compact('airports'));
     }
 
@@ -661,9 +661,9 @@ class RosterController extends Controller
 
     public function saveFlightData(Request $request)
     {
-
-        \DB::beginTransaction();
-        try {
+       
+        // \DB::beginTransaction();
+        // try {
             $validatedData = $request->validate([
                 'airport_id' => 'required|integer',
                 'airline_ids' => 'required|string',
@@ -769,15 +769,20 @@ class RosterController extends Controller
 
 
                             if ($service) {
+                                $formattedDate = null;//$timeIn->format('Y-m-d');
+                                $formattedTimeIn = null;//$timeIn->format('Y-m-d H:i');
+                                $formattedTimeOut = null;//$timeOut->format('Y-m-d H:i');
 
                                 // Determine if the flight type is arrival or departure
                                 if ($checkFlight->flight_type == 'arrivalflight' && $service->arrival_service == 1) {
+                                  
                                     $baseTime = \Carbon\Carbon::parse($flight->sta);
 
                                     // Calculate report time for arrival
                                     if ($service->arr_report_type == 'After Arrival') {
                                         $reportTime = intval($service->arr_report_time);
                                         $timeIn = $baseTime->copy()->addMinutes($reportTime);
+                                       
                                     } elseif ($service->arr_report_type == 'Before Arrival') {
                                         $reportTime = intval($service->arr_report_time);
                                         $timeIn = $baseTime->copy()->subMinutes($reportTime);
@@ -794,7 +799,7 @@ class RosterController extends Controller
 
                                 } elseif ($checkFlight->flight_type == 'departureflight' && $service->departure_service == 1) {
                                     $baseTime = \Carbon\Carbon::parse($flight->std);
-
+                                    
                                     // Calculate report time for departure
                                     if ($service->dep_report_type == 'After Departure') {
                                         $reportTime = intval($service->dep_report_time);
@@ -803,7 +808,7 @@ class RosterController extends Controller
                                         $reportTime = intval($service->dep_report_time);
                                         $timeIn = $baseTime->copy()->subMinutes($reportTime);
                                     }
-
+                                   
                                     // Calculate release time for departure
                                     if ($service->dep_release_type == 'After Departure') {
                                         $releaseTime = intval($service->dep_release_time);
@@ -812,12 +817,14 @@ class RosterController extends Controller
                                         $releaseTime = intval($service->dep_release_time);
                                         $timeOut = $releaseTime > 0 ? $baseTime->copy()->subMinutes($releaseTime) : $baseTime;
                                     }
+                                     // Formatting date and time regardless of flight type
+                                    $formattedDate = $timeIn->format('Y-m-d');
+                                    $formattedTimeIn = $timeIn->format('Y-m-d H:i');
+                                    $formattedTimeOut = $timeOut->format('Y-m-d H:i');
                                 }
 
-                                // Formatting date and time regardless of flight type
-                                $formattedDate = $timeIn->format('Y-m-d');
-                                $formattedTimeIn = $timeIn->format('Y-m-d H:i');
-                                $formattedTimeOut = $timeOut->format('Y-m-d H:i');
+                               
+                               
                             }
                             // Save RosterServiceClient records
                             if (isset($request->users_ids[$flightId][$serviceId])) {
@@ -859,16 +866,16 @@ class RosterController extends Controller
                 }
             }
 
-            \DB::commit();
+            // \DB::commit();
             session()->flash('success', 'Roster created successfully.');
             return response()->json(['success' => true]);
-        } catch (\Exception $e) {
-            \DB::rollBack();
-            return response()->json([
-                'success' => false,
-                'message' => 'An error occurred while creating the roster: ' . $e->getMessage(),
-            ], 500);
-        }
+        // } catch (\Exception $e) {
+        //     \DB::rollBack();
+        //     return response()->json([
+        //         'success' => false,
+        //         'message' => 'An error occurred while creating the roster: ' . $e->getMessage(),
+        //     ], 500);
+        // }
     }
 
 
