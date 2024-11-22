@@ -769,9 +769,9 @@ class RosterController extends Controller
 
 
                             if ($service) {
-                                $formattedDate = null;//$timeIn->format('Y-m-d');
-                                $formattedTimeIn = null;//$timeIn->format('Y-m-d H:i');
-                                $formattedTimeOut = null;//$timeOut->format('Y-m-d H:i');
+                                // $formattedDate = null;//$timeIn->format('Y-m-d');
+                                // $formattedTimeIn = null;//$timeIn->format('Y-m-d H:i');
+                                // $formattedTimeOut = null;//$timeOut->format('Y-m-d H:i');
 
                                 // Determine if the flight type is arrival or departure
                                 if ($checkFlight->flight_type == 'arrivalflight' && $service->arrival_service == 1) {
@@ -818,12 +818,14 @@ class RosterController extends Controller
                                         $timeOut = $releaseTime > 0 ? $baseTime->copy()->subMinutes($releaseTime) : $baseTime;
                                     }
                                      // Formatting date and time regardless of flight type
-                                    $formattedDate = $timeIn->format('Y-m-d');
-                                    $formattedTimeIn = $timeIn->format('Y-m-d H:i');
-                                    $formattedTimeOut = $timeOut->format('Y-m-d H:i');
+                                   
+                                }else{
+                                    $formattedTimeIn = null;
                                 }
 
-                               
+                                $formattedDate = $timeIn->format('Y-m-d');
+                                $formattedTimeIn = $timeIn->format('Y-m-d H:i');
+                                $formattedTimeOut = $timeOut->format('Y-m-d H:i');
                                
                             }
                             // Save RosterServiceClient records
