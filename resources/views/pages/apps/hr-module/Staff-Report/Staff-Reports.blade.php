@@ -230,12 +230,12 @@
                     </div>
                     <div class="card-footer p-3">
                         <div class="d-flex justify-content-end pe-3">
-                            <button type="submit"
+                            <button type="button" id="resetButton"
                                     class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5">
                                 Reset
                                 <i class="fa-refresh  fa-solid"></i></button>
                             <button type="submit"
-                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px ms-0">
+                                    class="submitButton generateBtn h-30px d-flex justify-content-between align-items-center w-95px ms-0">
                                 Generate
                                 <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
                                      viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
@@ -1377,9 +1377,32 @@
             }
         });
 
+        // Reset button click handler
+        $('#resetButton').on('click', function () {
+            // Clear all form fields
+            // Reset Select2 or multiselect fields
+
+            $('.multiselect').each(function () {
+                $(this).multiselect('reset'); // Reset the multiselect using its API
+            });
+            $('#airport_id').val(null).trigger('change');
+            $('#department_id').val(null).trigger('change');
+            $('#month').val(null).trigger('change');
+
+
+            // Clear datepickers
+            $('#from_date, #to_date').val('');
+
+            // Uncheck checkboxes
+            $('#flightcheckbox, #from_checkbox, #year_checkbox').prop('checked', false);
+
+            // Clear period dropdown
+            $('#period').val(null).trigger('change');
+
+        });
 
         // Submit the form on button click
-        $('#FilterReportForm').submit(function (e) {
+        $('#FilterReportForm').on('submit', function (e) {
             e.preventDefault();
 
             // Collect form data with conditional checks for checkboxes

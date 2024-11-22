@@ -598,8 +598,8 @@ class StaffReportController extends Controller
                     $employee = Employee::find($employeeRecord->employee_id);
                     if ($employee) {
                         $employeeList[] = ($index + 1) . '. ' . $employee->first_name . ' ' . $employee->last_name;
-                        $timeInList[] = date('H:i', strtotime($employeeRecord->time_in) ?: '-');
-                        $timeOutList[] = date('H:i', strtotime($employeeRecord->time_out) ?: '-');
+                        $timeInList[] = $employeeRecord->time_in ? date('H:i', strtotime($employeeRecord->time_in)) : '-';
+                        $timeOutList[] = $employeeRecord->time_out ? date('H:i', strtotime($employeeRecord->time_out)) : '-';
                     }
                 }
 
@@ -1785,6 +1785,7 @@ class StaffReportController extends Controller
             $sector = ($departureAirport ? $departureAirport->iata_code : '-') . ' - ' . ($arrivalAirport ? $arrivalAirport->iata_code : '-');
 
             // Fetech Service Type
+            $rosterServiceClient = RosterServiceClient::where('flight_id', $flightId)->first();
             $slaService = AirlineSlaService::where('id', $rosterServiceClient->sla_id)->first();
             if ($slaService) {
                 if ($slaService->turnaround_service == 1) {
