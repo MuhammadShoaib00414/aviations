@@ -517,7 +517,7 @@ function drawVisualization() {
     );
 
     // Update Timeline Every
-    window.setInterval(updateTimeline, 10000);
+    updateTimeline();
 }
 
 function resetLineSelection(){
@@ -679,6 +679,18 @@ function updateFlightTracker(data){
         }*/
 }
 
+function startIntervalTL() {
+    // Clear any existing interval to avoid multiple intervals running
+    if (intervalTL) {
+        clearInterval(intervalTL);
+    }
+
+    // Start a new interval that calls the function every 2 minutes (120000 ms)
+    intervalTL = setInterval(() => {
+        updateTimeline();
+    }, 120000);  // 2 minutes interval
+}
+
 function updateTimeline () {
     var now = new Date();
 
@@ -695,7 +707,7 @@ function updateTimeline () {
     if (start_visible_date.isAfter(todays_date, 'day') || end_visible_date.isBefore(todays_date, 'day')){
         return;
     }
-    end_visible_time = moment(now.setHours(now.getHours() + 24)).format("YYYY-MM-DD HH:mm:ss");
+    //end_visible_time = moment(now.setHours(now.getHours() + 12)).format("YYYY-MM-DD HH:mm:ss");
 
     var airportIDs      = $(document).find("#airport").val(),
         airlineIDs      = $(document).find("#airline").val();
