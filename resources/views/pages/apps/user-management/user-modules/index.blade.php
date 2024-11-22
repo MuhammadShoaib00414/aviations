@@ -684,7 +684,7 @@
                     <td class="text-start">Lens</td>
                     <td class="text-start">adoralens@gmail.com</td>
                     <td>FRA</td>
-                    <td class="text-start">Department Admin</td>
+                    <td class="text-start">Department Adminnnn</td>
                     <td class="text-start">HR</td>
                     <td class="text-start">HR Assistant
                     </td>
