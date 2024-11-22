@@ -167,6 +167,7 @@ class RosterController extends Controller
                 // dd('sa');
                 // Decrypt the key to get the original ID
                 $decryptedId = decrypt($request->query('key'));
+                // dd($decryptedId);
                 // Now you can use the decrypted ID, for example:
                 $selectedRoster = Roster::find($decryptedId);
                 // dd($decryptedId);
@@ -178,7 +179,8 @@ class RosterController extends Controller
                 $groupedRosters = $rosters->where('roster_id', $decryptedId)->groupBy('employee_id');
                 // dd($groupedRosters);
                 // Flight roster
-                $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
+                $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->where('roster_id',$decryptedId)->get();
+                // dd($groupedFlightRosters);
                 // Pass all necessary data to the view, including the decrypted ID if available
                 return view('pages.apps.hr-module.staff-roaster.staff-roster', compact(
                     'airports',
@@ -823,6 +825,7 @@ class RosterController extends Controller
 
                                 foreach ($uniqueUserIds as $userId) {
                                     $emp_id = Employee::where('id', $userId)->first();
+                                    $airlineId = Flight::where('id', $flightId)->first();
 
                                     RosterServiceClient::create([
                                         'roster_id' => $roster?->id,
@@ -837,7 +840,9 @@ class RosterController extends Controller
                                         'turn_around_service' => 0,
                                         'last_modified_by_id' => \Auth::user()->id,
                                         'user_ip' => request()->ip(),
+                                        'airline_id' => $airlineId->airline_id,
                                         'airport_id' => $request->airport_id,
+                                        'sla_id' => $request->airport_id,
                                         'flight_id' =>  $flightId,
                                         'department_id' => $emp_id?->department_id,//$userId,
                                         'sla_time_in' => $formattedTimeIn,
@@ -1194,7 +1199,9 @@ class RosterController extends Controller
             preg_match('/^\d{2}/', $dateString, $matches);
             $day = $matches[0];
 
-            $combinedDate = \Carbon\Carbon::create($request->year[$index], $request->month[$index], $day);
+            $parsedDate = substr($request->dates[$index], 0, 10);
+            $date = Carbon::parse($parsedDate);
+            $combinedDate = \Carbon\Carbon::create($date);
 
             $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
             $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
@@ -1230,7 +1237,9 @@ class RosterController extends Controller
             preg_match('/^\d{2}/', $dateString, $matches);
             $day = $matches[0];
 
-            $combinedDate = \Carbon\Carbon::create($request->year[$index], $request->month[$index], $day);
+            $parsedDate = substr($request->dates[$index], 0, 10);
+            $date = Carbon::parse($parsedDate);
+            $combinedDate = \Carbon\Carbon::create($date);
             $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
             $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
             $sla = $request->has('sla_id') && isset($request->sla_id[$index]) ? $request->sla_id[$index] : null;

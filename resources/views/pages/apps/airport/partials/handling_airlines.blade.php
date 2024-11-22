@@ -11,8 +11,11 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
     }
     table.terminalsTable tr td {
         white-space: nowrap;
-        border: 1px solid #ddd !important;
         padding: 2px!important;
+    }
+    table.terminalsTable tr {
+        background-color: transparent !important;
+        border: 0px!important;
     }
 
     .form-check-input:checked {
