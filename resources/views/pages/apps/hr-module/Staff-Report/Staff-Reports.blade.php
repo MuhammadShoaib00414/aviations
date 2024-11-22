@@ -1402,6 +1402,7 @@
                     // Run all report loading functions in parallel
                     await Promise.all([
                         loadHoursReport(formData),
+                        loadExportReport(formData),
                         loadStaffAllocationReport(formData),
                         loadByStaffReport(formData),
                         loadOfficeDutiesReport(formData),
@@ -1428,6 +1429,9 @@
             switch (tab) {
                 case 'hoursReport':
                     loadHoursReport(formData);
+                    break;
+                case 'exportReport':
+                    loadExportReport(formData);
                     break;
                 case 'staffAllocation':
                     loadStaffAllocationReport(formData);
@@ -1580,56 +1584,60 @@
 
         // Export Roster Report
 
-        $('a[href="#Export-Roster"]').on('shown.bs.tab', function () {
+        function loadExportReport(formData) {
+            // $('a[href="#Export-Roster"]').on('shown.bs.tab', function () {
 
-            if (!$.fn.DataTable.isDataTable('#staffExportRosterTable')) {
-
-                // Initialize DataTable if it hasn't been initialized already
-                $('#staffExportRosterTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 4
-                    },
-                    ajax: {
-                        url: '/export-report',
-                        type: 'GET',
-                        dataSrc: '',
-                        error: function (xhr, status, error) {
-                            console.error('Error fetching staff export data:', error);
-                        }
-                    },
-                    columns: [
-                        {"data": "flight_number"},
-                        {"data": "std"},
-                        {"data": "sta"},
-                            @foreach ($services as $service)
-                        {
-                            "data": "{{ $service->abbr }}_staff"
-                        },
-                        {"data": "{{ $service->abbr }}_time_in"},
-                        {"data": "{{ $service->abbr }}_time_out"},
-                        @endforeach
-                    ],
-                    columnDefs: [{
-                        targets: '_all',
-                        className: 'text-center align-middle'
-                    }]
-                });
-
-
-            } else {
-                $('#staffExportRosterTable').DataTable().ajax.reload();
+            // Destroy existing DataTable instance if it exists (this ensures the new data is loaded fresh)
+            if ($.fn.DataTable.isDataTable('#staffExportRosterTable')) {
+                $('#staffExportRosterTable').DataTable().destroy();
             }
-        });
+
+            // Initialize DataTable if it hasn't been initialized already
+            $('#staffExportRosterTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 4
+                },
+                ajax: {
+                    url: '/export-report',
+                    type: 'GET',
+                    data: formData,
+                    dataSrc: '',
+                    error: function (xhr, status, error) {
+                        console.error('Error fetching staff export data:', error);
+                    }
+                },
+                columns: [
+                    {"data": "flight_number"},
+                    {"data": "std"},
+                    {"data": "sta"},
+                        @foreach ($services as $service)
+                    {
+                        "data": "{{ $service->abbr }}_staff"
+                    },
+                    {"data": "{{ $service->abbr }}_time_in"},
+                    {"data": "{{ $service->abbr }}_time_out"},
+                    @endforeach
+                ],
+                columnDefs: [{
+                    targets: '_all',
+                    className: 'text-center align-middle'
+                }]
+            });
+
+
+
+            // });
+        }
 
 
         // Staff Allocation Report
