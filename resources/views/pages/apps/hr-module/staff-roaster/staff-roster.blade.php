@@ -387,7 +387,8 @@
             @can('Trainigs And Office Dutie')
                 <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel"
                     aria-labelledby="trainingsTab-tab">
-
+                    <button type="button" class="addOfficeDuties btn btn-sm btn-primary" style="float: right;">Create</button>
+                    @include('pages.apps.hr-module.staff-roaster.add-office-duties')
                     <ul id="airlineTabList"  class="nav nav-tabs nav-line-tabs mb-3" role="tablist" >
                         @foreach ($handling_airlines as $handling_airline)
                             <li class="nav-item-inner ms-2" role="presentation">
@@ -504,9 +505,6 @@
                                 </table>
                             </div>
                         </div>
-                        <div class="tab-pane fade show " id="CreateMultiple">
-                                    @include('pages.apps.hr-module.staff-roaster.multiple-inputs')
-                                </div>
 
                                 <div class="tab-pane fade" id="Query">
                                     @include('pages.apps.hr-module.staff-roaster.query')

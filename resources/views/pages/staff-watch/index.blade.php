@@ -417,7 +417,12 @@
                     transform: rotate(1turn)
                 }
             }
-
+.oceanText{
+    color: #016064d6 !important
+}
+.w-95{
+    width: 95%;
+}
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -483,7 +488,7 @@
             </div>
         </div>
 
-        
+
     @endcan
     <!-- Add new flight modal End -->
     @push('scripts')
@@ -780,7 +785,7 @@
                         }
                         if (key === "view") {
                             $.ajax({
-                                url: "{{url('api/staff-watch/view-flight-details')}}",
+                                url: "{{url('api/staff-watch/view-flight-staff-details')}}",
                                 method: 'GET',
                                 success: function (data) {
                                     $("#viewStafffFormBody").html(data);

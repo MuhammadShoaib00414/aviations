@@ -1889,7 +1889,7 @@
         // By Airline Report
 
         function loadAirlineReport(formData) {
-            $('a[href="#By-Airline"]').on('shown.bs.tab', function () {
+            // $('a[href="#By-Airline"]').on('shown.bs.tab', function () {
 
                 if ($.fn.DataTable.isDataTable('#airlineDataTable')) {
                     $('#airlineDataTable').DataTable()
@@ -1920,6 +1920,7 @@
                     },
                         {
                             data: 'logo',
+                            class: 'text-center',
                             title: 'Logo',
                             render: function (data, type, row) {
                                 return `<img class="ops-airline-logo w-70px" src="${data}" />`;
@@ -1927,20 +1928,23 @@
                         },
                         {
                             data: 'airline',
+                            class: 'text-center',
                             title: 'Airline'
                         },
                         {
                             data: 'planned_hours',
+                            class: 'text-center',
                             title: 'Planned Hours'
                         },
                         {
                             data: 'actual_hours',
+                            class: 'text-center',
                             title: 'Actual Hours'
                         }
                     ]
                 });
 
-            });
+            // });
 
         }
 
@@ -1948,7 +1952,7 @@
 
 
         function loadFlightReport(formData) {
-            $('a[href="#By-Flight"]').on('shown.bs.tab', function () {
+            // $('a[href="#By-Flight"]').on('shown.bs.tab', function () {
 
                 if ($.fn.DataTable.isDataTable('#flightDataTable')) {
                     $('#flightDataTable').DataTable()
@@ -1965,6 +1969,7 @@
                         [10, 25, 50, 100, 500, -1],
                         [10, 25, 50, 100, 500, "All"]
                     ],
+                    fixedHeader: true,
                     ajax: {
                         url: '/get-flight-data',
                         type: 'GET',
@@ -2002,14 +2007,14 @@
                     flighttable.search(this.value).draw(); // Trigger the search
                 });
 
-            });
+            // });
 
         }
 
 
         // By Flight Date
         function loadFlightDateReport(formData) {
-            $('a[href="#By-Flight-Date"]').on('shown.bs.tab', function () {
+            // $('a[href="#By-Flight-Date"]').on('shown.bs.tab', function () {
                 var byFlightDate;
 
                 if ($.fn.DataTable.isDataTable('#byFlightDateTable')) {
@@ -2027,11 +2032,8 @@
                         [10, 25, 50, 100, 500, "All"]
                     ],
                     fixedHeader: true,
-                    scrollX: true, // Enable horizontal scrolling
-                    fixedColumns: {
-                        leftColumns: 3,
 
-                    },
+
                     ajax: {
                         url: '/get-flight-by-date', // URL to fetch flight data by date
                         type: 'GET',
@@ -2085,7 +2087,7 @@
                 });
 
 
-            });
+            // });
         }
 
 

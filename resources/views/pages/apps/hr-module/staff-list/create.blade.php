@@ -726,7 +726,7 @@
                 </div>
             </div>
             <div class="float-end">
-                <button type="button" id="validateAndSubmitBtn" class="submitButton">{{ 'Save' }}</button>
+                <button type="submit" id="validateAndSubmitBtn" class="submitButton">{{ 'Save' }}</button>
             </div>
             </form>
         </div>
