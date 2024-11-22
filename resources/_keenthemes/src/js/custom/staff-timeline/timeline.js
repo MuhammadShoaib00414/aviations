@@ -695,7 +695,7 @@ function updateTimeline () {
     if (start_visible_date.isAfter(todays_date, 'day') || end_visible_date.isBefore(todays_date, 'day')){
         return;
     }
-    //end_visible_time = moment(now.setHours(now.getHours() + 12)).format("YYYY-MM-DD HH:mm:ss");
+    end_visible_time = moment(now.setHours(now.getHours() + 24)).format("YYYY-MM-DD HH:mm:ss");
 
     var airportIDs      = $(document).find("#airport").val(),
         airlineIDs      = $(document).find("#airline").val();
