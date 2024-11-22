@@ -111,7 +111,8 @@
                                                 <div
                                                     class="label-warning-PlnStaff text-white rounded w-100px h-25px fs-7 d-flex justify-content-center align-items-center text-center">
 
-                                                   {{ $service->service_abbr }} -     @if($isArrival)
+                                                {{ $service->service_abbr }} -    
+                                                    @if($isArrival)
                                                    {{ $service->arr_staff_req ?? 0 }}
                                                @else
                                                    {{ $service->dep_staff_req ?? 0 }}
