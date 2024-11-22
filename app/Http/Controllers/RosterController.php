@@ -1199,7 +1199,9 @@ class RosterController extends Controller
             preg_match('/^\d{2}/', $dateString, $matches);
             $day = $matches[0];
 
-            $combinedDate = \Carbon\Carbon::create($request->year[$index], $request->month[$index], $day);
+            $parsedDate = substr($request->dates[$index], 0, 10);
+            $date = Carbon::parse($parsedDate);
+            $combinedDate = \Carbon\Carbon::create($date);
 
             $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
             $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
@@ -1235,7 +1237,9 @@ class RosterController extends Controller
             preg_match('/^\d{2}/', $dateString, $matches);
             $day = $matches[0];
 
-            $combinedDate = \Carbon\Carbon::create($request->year[$index], $request->month[$index], $day);
+            $parsedDate = substr($request->dates[$index], 0, 10);
+            $date = Carbon::parse($parsedDate);
+            $combinedDate = \Carbon\Carbon::create($date);
             $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
             $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
             $sla = $request->has('sla_id') && isset($request->sla_id[$index]) ? $request->sla_id[$index] : null;
