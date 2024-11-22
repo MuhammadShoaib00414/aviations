@@ -59,7 +59,7 @@ class ServiceController extends Controller
                         $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
                         $tur_duration =  ($turn_report_time + $turn_release_time);
                         return formatMinutes($tur_duration);
-//                     }
+                     }
                 })
 
                 ->editColumn('arr_staff_req', function ($row) {
