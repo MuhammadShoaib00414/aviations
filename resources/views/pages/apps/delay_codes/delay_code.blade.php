@@ -19,7 +19,7 @@
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                
+
                      @can('Delay Codes Create')
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                         data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
@@ -893,7 +893,7 @@
                     } else {
                         alert('Please select items and an email notification group to apply entries.');
                     }
-                }); 
+                });
                 $('.delete-selected-btn').click(function() {
                     var selectedIds = $('.select-checkbox:checked').map(function() {
                         return $(this).val();
