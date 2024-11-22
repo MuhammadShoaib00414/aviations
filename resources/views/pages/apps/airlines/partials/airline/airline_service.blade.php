@@ -23,7 +23,8 @@
 
 @push('scripts')
 <script>
-    $('#airline_service').on('click', function () {
+    $(document).ready(function() {
+        
         $.ajax({
             url: "{{ route('admin.airline-service.index') }}",
             method: "GET",

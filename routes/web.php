@@ -166,6 +166,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/users-admin', [UserManagementController::class, 'userAdminList'])->name('admin-list');
     Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
     Route::get('/user/{id}/logs', [UserManagementController::class, 'viewUserLog'])->name('user.logs');
+    Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions'])->name('get-role-permissions');
+
+
 
 
 
@@ -541,6 +544,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // roles
         Route::resource('roles', RolesPermissionsController::class);
         Route::get('/roles-permissions', [RolesPermissionsController::class, 'create'])->name('roles-permissions.create');
+        // Route::get('/roles/{id}/permissions', [RolesPermissionsController::class, 'getRolePermissions'])->name('roles.permissions');
+        // Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions']);
+        // Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions'])->name('get-role-permissions');
+
+
 
 
 
@@ -761,6 +769,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::view('/Organisation', 'pages.apps.organisation.organisation');
         Route::view('/Telephone-Directory', 'pages.apps.telephone-directory.index');
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
+
         // Route::view('/Department','pages.apps.Department.index');
         // Route::view('/Department-position', 'pages.apps.Department.inner-position');
         // Route::view('/Department-organisation', 'pages.apps.Department.inner-organisation');
@@ -1686,8 +1695,10 @@ use Spatie\Permission\Models\Role;
 Route::get('assign-role-to-user/{id}', function ($id) {
     $user = \App\Models\User::find($id);
     $role = Role::where('id',1)->first();
+    // dd($role);
     if (!empty($role)) {
-        $user->assignRole($role->name);
+        $result = $user->assignRole($role->name);
+        // return $result;
     }
 });
 
