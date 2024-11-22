@@ -785,7 +785,7 @@
                         }
                         if (key === "view") {
                             $.ajax({
-                                url: "{{url('api/staff-watch/view-flight-details')}}",
+                                url: "{{url('api/staff-watch/view-flight-staff-details')}}",
                                 method: 'GET',
                                 success: function (data) {
                                     $("#viewStafffFormBody").html(data);

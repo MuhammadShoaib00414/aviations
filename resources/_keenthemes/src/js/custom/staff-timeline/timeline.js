@@ -683,11 +683,11 @@ function updateTimeline () {
     var now = new Date();
 
     var timeObj = timeline.getVisibleChartRange();
-
+    var dateFilter = $(document).find(".dateFilter").val();
     var start_visible_time = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss"),
         end_visible_time = moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss"),
-        start_visible_date_time = moment(timeObj.start).format("YYYY-MM-DD") + ' 00:00:00',
-        end_visible_date_time = moment(timeObj.start).format("YYYY-MM-DD") + ' 23:59:59',
+        start_visible_date_time = moment(dateFilter).format("YYYY-MM-DD") + ' 00:00:00',
+        end_visible_date_time = moment(dateFilter).format("YYYY-MM-DD") + ' 23:59:59',
         start_visible_date = moment(timeObj.start),
         end_visible_date = moment(timeObj.end),
         todays_date = moment(now);

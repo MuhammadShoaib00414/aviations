@@ -495,4 +495,10 @@ class StaffWatchController extends Controller
         return view('partials.modals.satff_watch.view_flight_details');
 
     }
+    
+    public function viewFlightStaffDetails(Request $request)
+    {
+        return view('partials.modals.satff_watch.view_flight_Staff_details');
+
+    }
 }
