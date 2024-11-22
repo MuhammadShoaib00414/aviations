@@ -118,7 +118,6 @@ class LeaveController extends Controller
             return response()->json(['error' => __('Permission denied.')], 401);
         }
     }
-
     public function store(Request $request)
     {
         // dd($request->all());
