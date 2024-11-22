@@ -92,7 +92,7 @@ class RosterController extends Controller
 
     public function index(Request $request)
     {
-        
+
         if (!\Auth::user()->can('Staff Roster')) {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
@@ -1086,7 +1086,7 @@ class RosterController extends Controller
                             'updated_at' => now(),
                         ]
                     );
-                    
+
 
                     $timeIn           = Carbon::parse($startTimeSla);
                     $timeOut          = Carbon::parse($releaseTimeSla);
@@ -1173,7 +1173,7 @@ class RosterController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
+
         $validatedData = $request->validate([
             'employee_id.*' => 'required',
             'condition_id.*' => 'required|integer',
@@ -1237,6 +1237,7 @@ class RosterController extends Controller
 
             $employee = \App\Models\Employee::find($employeeId);
             $userId = $employee->user_id;
+            $departmentId = $employee->department_id;
 
             RosterServiceClient::create([
                 'employee_id' => $employeeId,
@@ -1249,6 +1250,7 @@ class RosterController extends Controller
 //                'date' => $combinedDate->format('j-M-y'),
                 'remark' => $request->remarks[$index] ?? null,
                 'sla_id' => $sla,
+                'airport_id' => $request->airport_id,
                 'entry_time' => now(),
                 'user_id' => $userId,
                 'roster_type_id' => 2,
@@ -1256,6 +1258,7 @@ class RosterController extends Controller
                 'updated_at' => null,
                 'roster_id' => $roster->id,
                 'roster_service_id' => $rosterService->id,
+                'department_id' => $departmentId,
             ]);
         }
 

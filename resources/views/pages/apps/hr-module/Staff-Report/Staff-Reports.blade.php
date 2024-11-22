@@ -1402,6 +1402,7 @@
                     // Run all report loading functions in parallel
                     await Promise.all([
                         loadHoursReport(formData),
+                        loadStaffAllocationReport(formData),
                         loadByStaffReport(formData),
                         loadOfficeDutiesReport(formData),
                         loadAirlineReport(formData),
@@ -1427,6 +1428,9 @@
             switch (tab) {
                 case 'hoursReport':
                     loadHoursReport(formData);
+                    break;
+                case 'staffAllocation':
+                    loadStaffAllocationReport(formData);
                     break;
                 case 'byStaffReport':
                     loadByStaffReport(formData);
@@ -1629,63 +1633,66 @@
 
 
         // Staff Allocation Report
-        $('a[href="#Staff-Allocation-Report"]').on('shown.bs.tab', function () {
-            // Check if DataTable is already initialized
-            if (!$.fn.DataTable.isDataTable('#staffAllocationTable')) {
+        function loadStaffAllocationReport(formData) {
+            // $('a[href="#Staff-Allocation-Report"]').on('shown.bs.tab', function () {
+                // Check if DataTable is already initialized
+            // Destroy existing DataTable instance if it exists (this ensures the new data is loaded fresh)
+                if ($.fn.DataTable.isDataTable('#staffAllocationTable')) {
+                    $('#staffAllocationTable').DataTable().destroy();
+                }
 
                 $('#staffAllocationTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [
-                        [10, 25, 50, 100, 500, -1],
-                        [10, 25, 50, 100, 500, "All"]
-                    ],
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 3
-                    },
+                        processing: true,
+                        searching: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        fixedHeader: true,
+                        scrollX: true,
+                        fixedColumns: {
+                            leftColumns: 3
+                        },
 
-                    ajax: {
-                        url: '/staff-allocation-report',
-                        type: 'GET',
-                        dataSrc: '',
-                        error: function (xhr, status, error) {
-                            console.error('Error fetching staff allocation data:', error);
-                        }
-                    },
-                    columns: [{
-                        "data": "flight_number"
-                    },
-                        {
-                            "data": "std"
+                        ajax: {
+                            url: '/staff-allocation-report',
+                            type: 'GET',
+                            data: formData,
+                            dataSrc: '',
+                            error: function (xhr, status, error) {
+                                console.error('Error fetching staff allocation data:', error);
+                            }
                         },
-                        {
-                            "data": "sta"
+                        columns: [{
+                            "data": "flight_number"
                         },
-                            @foreach ($services as $service)
-                        {
-                            "data": "{{ $service->abbr }}"
-                        },
-                        @endforeach
-                    ],
-                    columnDefs: [{
-                        targets: '_all',
-                        className: 'text-center align-middle'
-                    }]
-                });
-            } else {
-                // If already initialized, just reload the data
-                $('#staffAllocationTable').DataTable().ajax.reload();
-            }
-        });
+                            {
+                                "data": "std"
+                            },
+                            {
+                                "data": "sta"
+                            },
+                                @foreach ($services as $service)
+                            {
+                                "data": "{{ $service->abbr }}"
+                            },
+                            @endforeach
+                        ],
+                        columnDefs: [{
+                            targets: '_all',
+                            className: 'text-center align-middle'
+                        }]
+                    });
+
+            // });
+        }
 
 
         // By Staff Report
         function loadByStaffReport(formData) {
-            $('a[href="#By-Staff"]').on('shown.bs.tab', function () {
+            // $('a[href="#By-Staff"]').on('shown.bs.tab', function () {
 
                 if ($.fn.DataTable.isDataTable('#byStaffTable')) {
                     $('#byStaffTable').DataTable().destroy(); // Destroy previous instance if it exists
@@ -1779,12 +1786,12 @@
                     ]
                 });
 
-            });
+            // });
         }
 
         // By Office Duty Report
         function loadOfficeDutiesReport(formData) {
-            $('a[href="#Office-Duties"]').on('shown.bs.tab', function () {
+            // $('a[href="#Office-Duties"]').on('shown.bs.tab', function () {
 
                 if ($.fn.DataTable.isDataTable('#officeDutyTable')) {
                     $('#officeDutyTable').DataTable()
@@ -1883,7 +1890,7 @@
                     ]
                 });
 
-            });
+            // });
         }
 
         // By Airline Report
