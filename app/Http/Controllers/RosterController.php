@@ -849,7 +849,7 @@ class RosterController extends Controller
                                         'user_ip' => request()->ip(),
                                         'airline_id' => $airlineId->airline_id,
                                         'airport_id' => $request->airport_id,
-                                        'sla_id' => $request->airport_id,
+                                        'sla_id' => $serviceId,
                                         'flight_id' =>  $flightId,
                                         'department_id' => $emp_id?->department_id,//$userId,
                                         'sla_time_in' => $formattedTimeIn,

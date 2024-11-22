@@ -214,8 +214,8 @@ class StaffController extends Controller
 
     public function store(Request $request)
     {
-        // dd($request->all());
-        // if (\Auth::user()->can('Create Employee')) {
+        // dd(\Auth::user()->can('Staff List Create'));
+        // if (\Auth::user()->can('Staff List Create')) {
         $validator = \Validator::make(
             $request->all(),
             [
@@ -229,7 +229,7 @@ class StaffController extends Controller
                 // 'address' => 'required',
                 'email' => 'required|unique:users',
                 'password' => 'required',
-                'report_id' => 'required',
+                // 'report_id' => 'required',
                 'airports_id' => 'required',
                 // 'city' => 'required',
                 'department_id' => 'required',
@@ -300,7 +300,7 @@ class StaffController extends Controller
             ]
         );
         $user->save();
-        $user->assignRole('Employee');
+        // $user->assignRole('Employee');
         // } else {
         //     return redirect()->back()->with('error', __('Your employee limit is over, Please upgrade plan.'));
         // }
