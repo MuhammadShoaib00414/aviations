@@ -547,37 +547,80 @@
         const saveButton = document.getElementById('save-button');
         const avatarPreview = document.getElementById('blah');
 
-        saveButton.addEventListener('click', function() {
+        // saveButton.addEventListener('click', function() {
+        //     if (cropper) {
+        //         const canvas = cropper.getCroppedCanvas({
+        //             width: 800,
+        //             height: 800
+        //         });
+
+        //         const dataURL = canvas.toDataURL('image/png');
+
+        //         avatarPreview.src = dataURL;
+        //         avatarPreview.style.display = 'block';
+
+        //         imageSaved = true;
+
+        //         $('#imageEditorModal').modal('hide');
+
+        //         canvas.toBlob(function(blob) {
+        //             const editedFile = new File([blob], fileInput.files[0].name, {
+        //                 type: 'image/png'
+        //             });
+
+        //             const dataTransfer = new DataTransfer();
+        //             dataTransfer.items.add(editedFile);
+        //             fileInput.files = dataTransfer.files;
+        //         });
+
+        //         cropper.destroy();
+        //         cropper = null;
+        //     }
+        // });
+        // $('.closeBtn').click(function() {
+        //     $('#imageEditorModal').modal('hide');
+        // });
+        saveButton.addEventListener('click', function () {
             if (cropper) {
                 const canvas = cropper.getCroppedCanvas({
                     width: 800,
-                    height: 800
+                    height: 800,
                 });
 
-                const dataURL = canvas.toDataURL('image/png');
+                // Convert canvas to blob
+                canvas.toBlob(function (blob) {
+                    const formData = new FormData();
+                    formData.append('profile', blob, 'profile.png'); // Appending the cropped image
 
-                avatarPreview.src = dataURL;
-                avatarPreview.style.display = 'block';
+                    // Make the AJAX request
+                    $.ajax({
+                        url: '/hr/edit-profile', // Adjust to match your route
+                        method: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        },
+                        success: function (response) {
+                            if (response.is_success) {
+                                avatarPreview.src = canvas.toDataURL('image/png');
+                                avatarPreview.style.display = 'block';
+                                $('#imageEditorModal').modal('hide');
+                                
+                            } else {    
 
-                imageSaved = true;
-
-                $('#imageEditorModal').modal('hide');
-
-                canvas.toBlob(function(blob) {
-                    const editedFile = new File([blob], fileInput.files[0].name, {
-                        type: 'image/png'
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            alert('An error occurred: ' + xhr.responseText);
+                        },
                     });
-
-                    const dataTransfer = new DataTransfer();
-                    dataTransfer.items.add(editedFile);
-                    fileInput.files = dataTransfer.files;
                 });
-
-                cropper.destroy();
-                cropper = null;
             }
         });
-        $('.closeBtn').click(function() {
+
+        $('.closeBtn').click(function () {
             $('#imageEditorModal').modal('hide');
         });
     </script>
