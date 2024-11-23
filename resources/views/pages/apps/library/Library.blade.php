@@ -20,10 +20,6 @@
             background-color: #ffc !important;
         }
 
-        .menu {
-            border: 1px solid #3378b9 !important;
-        }
-
         .tree span {
             font-size: 13px;
             font-style: italic;
@@ -71,7 +67,7 @@
 
         .tree ul li:before {
             position: absolute;
-            top: 15px;
+            top: 19px;
             left: 0;
             width: 10px;
             height: 1px;
@@ -92,7 +88,7 @@
         }
 
         .tree ul li:last-child:after {
-            height: 15px;
+            height: 19px;
         }
 
         .tree ul a {
@@ -107,6 +103,19 @@
             padding-left: 10px !important;
             padding-right: 10px !important;
         }
+
+        .step1 {
+            background-color: #7dd7ffd6 !important
+        }
+
+        .step2 {
+            background-color: #00b6ff;
+        }
+
+        .step3 {
+            background-color: #127095;
+            color: white !important
+        }
     </style>
     <div class="row p-2">
         <div class="col-lg-2 col-sm-3  sidebar card">
@@ -120,108 +129,203 @@
                 </a>
                 <hr class="mt-0">
                 <ul class="menu flex-column">
-                    <li><a href="#" class="p-2 d-flex align-items-center text-dark text-decoration-none"><span
+                    <div id="back-btn" class="d-none">
+                        <button class="submitButton submitButton-red ">Back</button>
+                    </div>
+                    <li class="darkbluebg text-white"><a href="#" id="gsrm-library"
+                            class="p-2 d-flex align-items-center text-decoration-none text-white"><svg xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 448 512" class="h-20px"
+                            fill="white"><!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                            <path
+                                d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
+                        </svg><span
                                 class="ms-2">GSRM Library</span></a></li>
-                    <li><a href="#" class="p-2 d-flex align-items-center text-dark text-decoration-none"><span
-                                class="ms-2">Airline Library</span></a></li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li class="BlueBg text-white"><a href="#" id="airline-library"
+                            class="p-2 d-flex align-items-center text-decoration-none text-white"> <svg
+                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px"
+                                fill="white"><!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                <path
+                                    d="M482.3 192c34.2 0 93.7 29 93.7 64c0 36-59.5 64-93.7 64l-116.6 0L265.2 495.9c-5.7 10-16.3 16.1-27.8 16.1l-56.2 0c-10.6 0-18.3-10.2-15.4-20.4l49-171.6L112 320 68.8 377.6c-3 4-7.8 6.4-12.8 6.4l-42 0c-7.8 0-14-6.3-14-14c0-1.3 .2-2.6 .5-3.9L32 256 .5 145.9c-.4-1.3-.5-2.6-.5-3.9c0-7.8 6.3-14 14-14l42 0c5 0 9.8 2.4 12.8 6.4L112 192l102.9 0-49-171.6C162.9 10.2 170.6 0 181.2 0l56.2 0c11.5 0 22.1 6.2 27.8 16.1L365.7 192l116.6 0z" />
+                            </svg><span>Airline Library</span></a></li>
+
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/AC.png') }}"></a>
+                        <div id="tree-container"
+                            class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card d-none">
+                            <div class="mt-3 mx-2">
+                                <ul class="mb-1">
+                                    <li>
+                                        <details>
+                                            <summary class="step1 p-2 rounded">AAA Appointed Persons
+                                            </summary>
+                                            <ul>
+                                                <li>
+                                                    <details>
+                                                        <summary class="step2 p-2 rounded">Announcement
+                                                        </summary>
+                                                        <ul>
+                                                            <li>
+                                                                <details>
+                                                                    <summary class="step3 p-2 rounded">SOP
+                                                                    </summary>
+                                                                </details>
+                                                            </li>
+                                                        </ul>
+                                                    </details>
+                                                </li>
+                                                <li>
+                                                    <details>
+                                                        <summary class="step2 p-2 rounded">Example Folder 2
+                                                        </summary>
+                                                    </details>
+                                                </li>
+                                            </ul>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <details>
+                                            <summary class="step1 p-2 rounded">Local Security Procedures Manuals
+                                            </summary>
+                                            <ul>
+                                                <li>
+                                                    <details>
+                                                        <summary class="step2 p-2 rounded">General Info Bulletin
+                                                        </summary>
+                                                    </details>
+                                                </li>
+                                            </ul>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <details>
+                                            <summary class="step1 p-2 rounded">VORLAGEN / TEMPLATES</summary>
+                                        </details>
+                                    </li>
+                                    <li>
+                                        <details>
+                                            <summary class="step1 p-2 rounded">QRG Quick Reference Guide</summary>
+                                        </details>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/UX.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/A3.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/AI.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px"
                                 src="{{ asset('storage/airline_img/yw clear.png') }}"></a></li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px"
                                 src="{{ asset('storage/airline_img/British Airways - BA2.png') }}"></a></li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/CJ.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/AH.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/EI.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/EY.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/ZQ.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/gpx.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px"
                                 src="{{ asset('storage/airline_img/download (16).png') }}"></a></li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px"
                                 src="{{ asset('storage/airline_img/download (14).png') }}"></a></li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/IB.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/I2.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/KC.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/LA.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/O8.png') }}"></a>
                     </li>
-                    <li><a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                    <li><a href="#"
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/KK.png') }}"></a>
                     </li>
                     <li><a href="#"
-                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/NE.png') }}"></a>
                     </li>
                     <li><a href="#"
-                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/WY.png') }}"></a>
                     </li>
                     <li><a href="#"
-                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/QR.png') }}"></a>
                     </li>
                     <li><a href="#"
-                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px"
                                 src="{{ asset('storage/airline_img/SK LOGO.png') }}"></a></li>
                     <li><a href="#"
-                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px"
                                 src="{{ asset('storage/airline_img/star east airline.png') }}"></a></li>
                     <li><a href="#"
-                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px"
                                 src="{{ asset('storage/airline_img/SKYUP.jpg') }}"></a></li>
                     <li><a href="#"
-                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/TU.png') }}"></a>
                     </li>
                     <li><a href="#"
-                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/6D.png') }}"></a>
                     </li>
                     <li><a href="#"
-                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/VY.png') }}"></a>
                     </li>
                     <li><a href="#"
-                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none"><img
+                            class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox d-none"><img
                                 class="ops-airline-logo w-90px"
                                 src="{{ asset('storage/airline_img/vistara transparent.png') }}"></a></li>
                 </ul>
@@ -237,215 +341,7 @@
                         </ul>
                     </div>
                 </div>
-                <div class="col-lg-3 col-sm-3 ">
-                    <div class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card">
-                        @can('Folder Structure Create')
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2 w-150px" data-bs-toggle="modal"
-                                data-bs-target="#Create-Folder">
-                                <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                                Create Folder
-                            </button>
-                        @endcan
-                        <div class="mt-3 ms-2">
-                            <ul class="mb-1">
-                                <li>
-                                    <details>
-                                        <summary><i class="fa fa-folder me-2"></i> AAA Appointed Persons <span>- 01</span></summary>
-                                        <ul>
-                                            <li>
-                                                <details>
-                                                    <summary><i class="fa fa-folder me-2"></i> Example Folder <span>- 01</span>
-                                                    </summary>
-                                                    <ul>
-                                                        <li>
-                                                            <details>
-                                                                <summary><i class="fa fa-folder me-2"></i> css<span>- 02</span>
-                                                                </summary>
-                                                            </details>
-                                                        </li>
-                                                    </ul>
-                                                </details>
-                                            </li>
-                                        </ul>
-                                    </details>
-                                </li>
-                            </ul>
-                            <ul class="mb-1">
-                                <li>
-                                    <details>
-                                        <summary><i class="fa fa-folder me-2"></i> SOP <span>- 02</span></summary>
-                                        <ul>
-                                            <li>
-                                                <details>
-                                                    <summary><i class="fa fa-folder me-2"></i> Example Folder <span>- 01</span>
-                                                    </summary>
-                                                    <ul>
-                                                        <li>
-                                                            <details>
-                                                                <summary><i class="fa fa-folder me-2"></i> css<span>- 01</span>
-                                                                </summary>
-                                                            </details>
-                                                        </li>
-                                                    </ul>
-                                                </details>
-                                            </li>
-                                        </ul>
-                                        <ul>
-                                            <li>
-                                                <details>
-                                                    <summary><i class="fa fa-folder me-2"></i> Example Folder <span>- 01</span>
-                                                    </summary>
-                                                    <ul>
-                                                        <li>
-                                                            <details>
-                                                                <summary><i class="fa fa-folder me-2"></i> css<span>- 01</span>
-                                                                </summary>
-                                                            </details>
-                                                        </li>
-                                                    </ul>
-                                                </details>
-                                            </li>
-                                        </ul>
-                                    </details>
-                                </li>
-                            </ul>
-                            <ul class="mb-1">
-                                <li>
-                                    <details>
-                                        <summary><i class="fa fa-folder me-2"></i>Local Security Procedures Manuals <span>- 05</span></summary>
-                                        <ul>
-                                            <li>
-                                                <details>
-                                                    <summary><i class="fa fa-folder me-2"></i> Example Folder <span>- 01</span>
-                                                    </summary>
-                                                    <ul>
-                                                        <li>
-                                                            <details>
-                                                                <summary><i class="fa fa-folder me-2"></i> css<span>- 02</span>
-                                                                </summary>
-                                                            </details>
-                                                        </li>
-                                                    </ul>
-                                                </details>
-                                            </li>
-                                        </ul>
-                                        <ul>
-                                            <li>
-                                                <details>
-                                                    <summary><i class="fa fa-folder me-2"></i> Example Folder <span>- 01</span>
-                                                    </summary>
-                                                    <ul>
-                                                        <li>
-                                                            <details>
-                                                                <summary><i class="fa fa-folder me-2"></i> css<span>- 02</span>
-                                                                </summary>
-                                                            </details>
-                                                        </li>
-                                                    </ul>
-                                                </details>
-                                            </li>
-                                        </ul>
-                                        <ul>
-                                            <li>
-                                                <details>
-                                                    <summary><i class="fa fa-folder me-2"></i> Example Folder <span>- 01</span>
-                                                    </summary>
-                                                    <ul>
-                                                        <li>
-                                                            <details>
-                                                                <summary><i class="fa fa-folder me-2"></i> css<span>- 02</span>
-                                                                </summary>
-                                                            </details>
-                                                        </li>
-                                                    </ul>
-                                                </details>
-                                            </li>
-                                        </ul>
-                                        <ul>
-                                            <li>
-                                                <details>
-                                                    <summary><i class="fa fa-folder me-2"></i> Example Folder <span>- 01</span>
-                                                    </summary>
-                                                    <ul>
-                                                        <li>
-                                                            <details>
-                                                                <summary><i class="fa fa-folder me-2"></i> css<span>- 02</span>
-                                                                </summary>
-                                                            </details>
-                                                        </li>
-                                                    </ul>
-                                                </details>
-                                            </li>
-                                        </ul>
-                                        <ul>
-                                            <li>
-                                                <details>
-                                                    <summary><i class="fa fa-folder me-2"></i> Example Folder <span>- 01</span>
-                                                    </summary>
-                                                    <ul>
-                                                        <li>
-                                                            <details>
-                                                                <summary><i class="fa fa-folder me-2"></i> css<span>- 02</span>
-                                                                </summary>
-                                                            </details>
-                                                        </li>
-                                                    </ul>
-                                                </details>
-                                            </li>
-                                        </ul>
-                                    </details>
-                                </li>
-                            </ul>
-                            <ul class="mb-1">
-                                <li>
-                                    <details>
-                                        <summary><i class="fa fa-folder me-2"></i> QRG Quick Reference Guide</summary>
-                                        <ul>
-                                            <li>
-                                                <details>
-                                                    <summary><i class="fa fa-folder me-2"></i> Example Folder <span>- 01</span>
-                                                    </summary>
-                                                    <ul>
-                                                        <li>
-                                                            <details>
-                                                                <summary><i class="fa fa-folder me-2"></i> css<span>- 02</span>
-                                                                </summary>
-                                                            </details>
-                                                        </li>
-                                                    </ul>
-                                                </details>
-                                            </li>
-                                        </ul>
-                                    </details>
-                                </li>
-                            </ul>
-                            <ul class="mb-1">
-                                <li>
-                                    <details>
-                                        <summary><i class="fa fa-folder me-2"></i> VORLAGEN / TEMPLATES</summary>
-                                        <ul>
-                                            <li>
-                                                <details>
-                                                    <summary><i class="fa fa-folder me-2"></i> Example Folder <span>- 01</span>
-                                                    </summary>
-                                                    <ul>
-                                                        <li>
-                                                            <details>
-                                                                <summary><i class="fa fa-folder me-2"></i> css<span>- 02</span>
-                                                                </summary>
-                                                            </details>
-                                                        </li>
-                                                    </ul>
-                                                </details>
-                                            </li>
-                                        </ul>
-                                    </details>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-9 col-sm-12 ">
+                <div class="col-lg-12 col-sm-12 ">
                     <div class="content card p-4 mt-2">
                         {{-- <div class=" d-flex align-items-start">
                             <div aria-label="Breadcrumb" class="steps rounded">
@@ -494,7 +390,13 @@
                                                     Folder Structure
                                                 </button></a>
                                         @endcan --}}
-
+                                        @can('Folder Structure Create')
+                                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium ms-2 w-150px"
+                                                data-bs-toggle="modal" data-bs-target="#Create-Folder">
+                                                <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+                                                Create Folder
+                                            </button>
+                                        @endcan
                                         @can('Read & Sign View')
                                             <a href="{{ url('/Read&Sign') }}" target="_blank">
                                                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium ms-2"
@@ -543,8 +445,9 @@
                                                     <span class="path1"></span>
                                                     <span class="path2"></span>
                                                 </i>
-                                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                                    class="input rounded py-2 w-250px ps-4 my-2" placeholder="Search Library">
+                                                <input type="text" data-kt-docs-table-filter="search"
+                                                    name="datatables-search" class="input rounded py-2 w-250px ps-4 my-2"
+                                                    placeholder="Search Library">
                                             </div>
                                         </div>
                                         <div class="col-sm-5 mt-1 m-t-1">
@@ -561,19 +464,23 @@
                                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                                                     data-kt-menu="true">
                                                     <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                                        <a href="#" class="menu-link px-3"
+                                                            data-kt-export="copy">Copy to
                                                             clipboard</a>
                                                     </div>
                                                     <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                                        <a href="#" class="menu-link px-3"
+                                                            data-kt-export="excel">Export as
                                                             Excel</a>
                                                     </div>
                                                     <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                                        <a href="#" class="menu-link px-3"
+                                                            data-kt-export="csv">Export as
                                                             CSV</a>
                                                     </div>
                                                     <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                                        <a href="#" class="menu-link px-3"
+                                                            data-kt-export="pdf">Export as
                                                             PDF</a>
                                                     </div>
                                                 </div>
@@ -595,11 +502,14 @@
                                                         <div class="separator border-gray-200"></div>
                                                         <div class="px-7 py-5">
                                                             <section class="mb-10">
-                                                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                                                <label
+                                                                    class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                                    <select class="form-select form-select-sm form-select-solid"
+                                                                    <select
+                                                                        class="form-select form-select-sm form-select-solid"
                                                                         name="filter_status" id="filter_status">
-                                                                        <option selected="" value="Y">Online</option>
+                                                                        <option selected="" value="Y">Online
+                                                                        </option>
                                                                         <option value="N">Offline</option>&gt;
                                                                     </select>
                                                                 </div>
@@ -629,15 +539,18 @@
                                                 <thead class="text-center">
                                                     <tr class="align-middle">
 
-                                                        <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">
+                                                        <th class="px-5 align-middle text-center" nowrap="nowrap"
+                                                            rowspan="2">
                                                             No.</th>
                                                         <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
                                                         <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
                                                         <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign</th>
+                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign
+                                                        </th>
                                                         <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
                                                         <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
+                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date
+                                                        </th>
                                                         <th class="px-5" nowrap="nowrap" rowspan="2">Edition No</th>
                                                         <th class="px-5 text-center" nowrap="nowrap" colspan="2">
                                                             Created
@@ -649,7 +562,8 @@
                                                             Updated
                                                         </th>
 
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Attachments</th>
+                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Attachments
+                                                        </th>
                                                         <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
                                                     </tr>
                                                     <tr>
@@ -680,8 +594,9 @@
                                                 <span class="path1"></span>
                                                 <span class="path2"></span>
                                             </i>
-                                            <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                                class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                                            <input type="text" data-kt-docs-table-filter="search"
+                                                name="datatables-search" class="input rounded py-2 w-250px ps-4"
+                                                placeholder="Search">
                                         </div>
                                     </div>
                                     <div class="col-sm-5 mt-1 m-t-1">
@@ -698,19 +613,23 @@
                                                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                                                 data-kt-menu="true">
                                                 <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                                    <a href="#" class="menu-link px-3"
+                                                        data-kt-export="copy">Copy to
                                                         clipboard</a>
                                                 </div>
                                                 <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                                    <a href="#" class="menu-link px-3"
+                                                        data-kt-export="excel">Export as
                                                         Excel</a>
                                                 </div>
                                                 <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                                    <a href="#" class="menu-link px-3"
+                                                        data-kt-export="csv">Export as
                                                         CSV</a>
                                                 </div>
                                                 <div class="menu-item px-3">
-                                                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                                    <a href="#" class="menu-link px-3"
+                                                        data-kt-export="pdf">Export as
                                                         PDF</a>
                                                 </div>
                                             </div>
@@ -732,11 +651,14 @@
                                                     <div class="separator border-gray-200"></div>
                                                     <div class="px-7 py-5">
                                                         <section class="mb-10">
-                                                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                                            <label
+                                                                class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                                             <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                                <select class="form-select form-select-sm form-select-solid"
+                                                                <select
+                                                                    class="form-select form-select-sm form-select-solid"
                                                                     name="filter_status" id="filter_status">
-                                                                    <option selected="" value="Y">Online</option>
+                                                                    <option selected="" value="Y">Online
+                                                                    </option>
                                                                     <option value="N">Offline</option>&gt;
                                                                 </select>
                                                             </div>
@@ -1223,19 +1145,66 @@
 
         </script> --}}
         <script>
-            function toggleSidebar() {
-                const sidebar = document.querySelector('.sidebar');
-                const toggleBtn = document.querySelector('.toggle-btn');
+            document.addEventListener("DOMContentLoaded", function() {
+                const gsrmLibrary = document.getElementById("gsrm-library");
+                const airlineLibrary = document.getElementById("airline-library");
+                const backButton = document.getElementById("back-btn");
+                const treeContainer = document.getElementById("tree-container");
+                const menuItems = document.querySelector(".menu");
+                const airlineBoxes = document.querySelectorAll(".airlineBox");
 
-                sidebar.classList.toggle('collapsed');
+                // Event for GSRM Library link
+                gsrmLibrary.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    airlineLibrary.parentElement.classList.add("d-none");
+                    backButton.classList.remove("d-none");
+                });
 
-                // Update the toggle button arrow direction
-                if (sidebar.classList.contains('collapsed')) {
-                    toggleBtn.innerHTML = '⮞'; // Point right when closed
-                } else {
-                    toggleBtn.innerHTML = '⮜'; // Point left when open
-                }
-            }
+                // Event for Airline Library link
+                airlineLibrary.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    gsrmLibrary.parentElement.classList.add("d-none");
+                    backButton.classList.remove("d-none");
+                    airlineBoxes.forEach(box => {
+                        box.classList.toggle("d-none");
+                    });
+                });
+
+                // Hide airlineBoxes when clicking on GSRM Library or other specific links
+                const otherLinks = document.querySelectorAll("#gsrm-library");
+                otherLinks.forEach(link => {
+                    link.addEventListener("click", () => {
+                        airlineBoxes.forEach(box => {
+                            box.classList.add("d-none");
+                        });
+                    });
+                });
+
+                // Event for Back button
+                backButton.addEventListener("click", function() {
+                    gsrmLibrary.parentElement.classList.remove("d-none");
+                    airlineLibrary.parentElement.classList.remove("d-none");
+                    treeContainer.classList.add("d-none");
+                    backButton.classList.add("d-none");
+                });
+
+                // Show treeContainer when clicking on any airline logo
+                menuItems.addEventListener("click", function(e) {
+                    if (e.target.closest(".ops-airline-logo")) {
+                        treeContainer.classList.remove("d-none");
+                        gsrmLibrary.parentElement.classList.add("d-none");
+                        airlineLibrary.parentElement.classList.add("d-none");
+                        backButton.classList.remove("d-none");
+                    }
+                });
+
+                // Add a click event listener to each airlineBox
+                airlineBoxes.forEach(box => {
+                    box.addEventListener("click", () => {
+                        treeContainer.classList.toggle("d-none");
+                    });
+                });
+            });
         </script>
     @endpush
 </x-fullscreen-layout>

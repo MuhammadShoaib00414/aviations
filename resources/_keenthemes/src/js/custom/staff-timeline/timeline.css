@@ -979,6 +979,98 @@ div.timeline-frame div.TURN {
     border-width: 0 !important;
     padding: 0 !important;
 }
+.GTMP .IconCircle.bg-white {
+    color: #6e823d;
+}
+.GDOC .IconCircle.bg-white {
+    color: #a1644b;
+}
+.ACCS .IconCircle.bg-white {
+    color: #2466a1;
+}
+.SPVR .IconCircle.bg-white {
+    color: #000080b3;
+}
+.CKIN .IconCircle.bg-white {
+    color: #369eac;
+}
+
+/*Trainees*/
+.CKIN-T .IconCircle.bg-white,
+.GATE-T .IconCircle.bg-white,
+.TKTG-T .IconCircle.bg-white,
+.TRC-T .IconCircle.bg-white,
+div.timeline-frame div.CKIN-T .IconCircle.bg-white,
+div.timeline-frame div.GATE-T .IconCircle.bg-white,
+div.timeline-frame div.LOFO-T .IconCircle.bg-white,
+div.timeline-frame div.TKTG-T .IconCircle.bg-white,
+div.timeline-frame div.TRC-T {
+    color: #ce6db6;
+}
+
+/*******/
+.GATE .IconCircle.bg-white,
+.GATE2 .IconCircle.bg-white,
+.GATE3 .IconCircle.bg-white,
+div.timeline-frame div.GATE .IconCircle.bg-white,
+div.timeline-frame div.GATE2 .IconCircle.bg-white,
+div.timeline-frame div.GATE3 {
+    color: #1f456e;
+}
+.TKTG .IconCircle.bg-white {
+    color: #6b2222;
+}
+.TRC .IconCircle.bg-white{
+    color: #8f5e04d1;
+}
+.TRC2 .IconCircle.bg-white {
+    color: #8f5e0494;
+}
+.WOUT .IconCircle.bg-white {
+    color: #ee0045;
+}
+.LOFO .IconCircle.bg-white {
+    color: #660095;
+}
+.SECS .IconCircle.bg-white {
+    color: green !important;
+}
+.DOCC .IconCircle.bg-white {
+    color: #c20960;
+}
+.ASVC .IconCircle.bg-white {
+    color: #740000;
+}
+.MAAS .IconCircle.bg-white {
+    color: #c852c8;
+}
+.ADMN .IconCircle.bg-white {
+    color: #0047ab;
+}
+.AUX .IconCircle.bg-white{
+    color: #5c1da0;
+}
+.SECG .IconCircle.bg-white {
+    color: rgb(222, 6, 6);
+}
+.CSD .IconCircle.bg-white{
+    color: #008376;
+}
+.FDOC .IconCircle.bg-white {
+    color: rgb(0, 187, 255);
+}
+.LDCL .IconCircle.bg-white {
+    color: #cd6d00;
+}
+.OCC .IconCircle.bg-white{
+    color: mediumblue;
+}
+.GHBG .IconCircle.bg-white {
+    color: orangered;
+}
+.TURN .IconCircle.bg-white {
+    color: #d300b4;
+}
 .sod_updated,
 div.timeline-frame div.sod_updated {
     background: #ff6a00;
