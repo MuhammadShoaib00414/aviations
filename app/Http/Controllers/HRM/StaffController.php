@@ -589,7 +589,7 @@ class StaffController extends Controller
         $leavetypes = LeaveType::get();
         $day_off = EmployeeOffDay::where('employee_id', $id)->first();
         $user = \Auth::user();
-      
+
 
 
         return view(
@@ -2007,8 +2007,8 @@ class StaffController extends Controller
     }
 
 
-    
-   
+
+
     public function hrAttachLicense(Request $request)
     {
 
@@ -2691,8 +2691,6 @@ class StaffController extends Controller
 
     public function storeMyDuties(Request $request)
     {
-
-
         $rosterEmployee = RosterServiceClient::where('id', $request->roster_id)->first();
         $rosterEmployee->actual_time_in = $request->actual_start ?? $rosterEmployee->actual_time_in;
         $rosterEmployee->actual_time_out = $request->actual_end ?? $rosterEmployee->actual_time_out;

@@ -100,13 +100,13 @@
                         @foreach ($employeenotavailabilityDate as $index => $datetime)
                             <div class="col-lg-4 col-sm-12 mb-4">
                                 <div class="form-group">
-                                    <input class="input rounded datepicker" type="text" name="from_date_time[]"
+                                    <input class="input rounded datetimepicker-input" type="text" name="from_date_time[]"
                                         autocomplete="off" readonly="readonly" value="{{ $datetime->from_date_time ?? ' ' }}">
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-12 mb-4">
                                 <div class="form-group">
-                                    <input class="input rounded datepicker" type="text" name="to_date_time[]" autocomplete="off"
+                                    <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]" autocomplete="off"
                                         readonly="readonly" value="{{ $datetime->to_date_time  ?? '' }} ">
                                 </div>
                             </div>
@@ -138,16 +138,16 @@
                             </div>
                         @endforeach
                     @else
-                      
+
                         <div class="col-lg-4 col-sm-12 mb-4">
                             <div class="form-group">
-                                <input class="input rounded datepicker" type="text" name="from_date_time[]"
+                                <input class="input rounded datetimepicker-input" type="text" name="from_date_time[]"
                                     autocomplete="off" readonly="readonly" value="">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12 mb-4">
                             <div class="form-group">
-                                <input class="input rounded datepicker" type="text" name="to_date_time[]" autocomplete="off"
+                                <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]" autocomplete="off"
                                     readonly="readonly" value="">
                             </div>
                         </div>
@@ -275,21 +275,21 @@
             <div class="row time-range my-2">
                 <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="form-group">
-                        <input class="input rounded datepicker" 
-                               type="text" 
-                               name="from_date_time[]" 
-                               autocomplete="off" 
-                               readonly="readonly" 
+                        <input class="input rounded datepicker"
+                               type="text"
+                               name="from_date_time[]"
+                               autocomplete="off"
+                               readonly="readonly"
                                value="">
                     </div>
                 </div>
                 <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="form-group">
-                        <input class="input rounded datepicker" 
-                               type="text" 
-                               name="to_date_time[]" 
-                               autocomplete="off" 
-                               readonly="readonly" 
+                        <input class="input rounded datepicker"
+                               type="text"
+                               name="to_date_time[]"
+                               autocomplete="off"
+                               readonly="readonly"
                                value="">
                     </div>
                 </div>
@@ -321,23 +321,6 @@
                 }
             });
 
-            // Function to initialize datepickers
-            function initializeDatepickers() {
-                // Assuming you're using a specific date picker library like flatpickr
-                document.querySelectorAll('.datepicker').forEach(function (input) {
-                    if (!input._flatpickr) { // Avoid reinitialization
-                        $('.datepicker').datetimepicker({
-                            format: 'Y-m-d',
-                            timepicker: false
-                        });
-
-                    }
-                });
-                console.log('Datepickers initialized!');
-            }
-
-            // Initial datepicker initialization
-            initializeDatepickers();
         });
 
 
