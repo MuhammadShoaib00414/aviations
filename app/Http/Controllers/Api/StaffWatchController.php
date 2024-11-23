@@ -152,9 +152,9 @@ class StaffWatchController extends Controller
                             }
 
                             $flight_start        = Carbon::parse($carbonDateIn);
-                            $flight_start        = Carbon::parse($flight_start)->addMinutes(1);
+                            $flight_start        = Carbon::parse($flight_start);
                             $flight_end          = Carbon::parse($carbonDateOut);
-                            $flight_end          = Carbon::parse($flight_end)->subMinutes(1);
+                            $flight_end          = Carbon::parse($flight_end);
                             $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time??0)->format('H:i');
                             $displayDepartureTime= Carbon::parse($roster_flight->scheduled_departure_time ?? 0)->format('H:i');
                             $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
@@ -178,26 +178,13 @@ class StaffWatchController extends Controller
                             $flight_info=$roster_flight->flight_info??'';
                             $aircraft_type=$roster_flight->aircraftType->icao??'';
                             $abbr= $service->abbr??'';
-                            $display = "<span>{$flight_info}<br><span>{$abbr}</span></span>";
-                            if ($minutesDifference > 45) {
-                                $display = "<span class='d-flex'><span class='IconCircle'>{$service_type}</span> <span class='ms-1'>{$abbr}</span></span>
-                                            <span class='text-center'>{$displayStdSta}</span>
-                                            <span>{$flight_info}<br>{$aircraft_type}</span>";
-                            } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
-                                $display = "<span><span class='ms-1 IconCircle'>{$service_type}</span> <span class='ms-1'>{$abbr}</span></span>
-                                            <span>{$flight_info}<br>{$aircraft_type}</span>";
-                            }
-
+                            $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.staff.edit', $employeeId).">{$employee_name}</a>",
                                 'className' => $abbr,
-                                'content' => "<div id='employee-{$employee->id}' data-name='{$employee_name}' data-roster_service_client_id='{$roster_service_data->id}' class='row fw-flight-item context-menu-three' onclick='openModal({$employee->id})'>
-                                        <div class='col-12 flightStandard dep' style='padding: 0px 2px;'>
-                                            {$display}
-                                        </div>
-                                    </div>"
+                                'content' => "<div id='employee-{$employee->id}' data-name='{$employee_name}' data-roster_service_client_id='{$roster_service_data->id}' class='row fw-flight-item context-menu-three' onclick='openModal({$employee->id})'>{$display}</div>"
                             ];
                             $is_unassigned = false;
                         }
@@ -274,30 +261,14 @@ class StaffWatchController extends Controller
                         $displayStdSta        = "<b>{$displayDepartureTime}".' - '."{$displayArrivalTime}</b>";
                         $flight_service_type  = 3;
                     }
-
-                
-                    $display="<span >{$flight_info}<br><span>{$sla_flight->abbr}</span></span>";
-                    if($minutesDifference > 45){
-                        $display="<span class='d-flex'><span class='IconCircle'>{$service_type}</span><span class='ms-1'>{$sla_flight->abbr}</span></span>
-                        </span><span class='text-center'>{$displayStdSta}</span>
-                                <span class='text-center'>{$flight_info}<br><span>{$sla_flight->aircraft_type_name}";
-                    }elseif($minutesDifference <= 45 && $minutesDifference > 30) {
-                        $display = "<span><span class='ms-1 IconCircle'>{$service_type}</span><span class='ms-1'>{$sla_flight->abbr}</span></span>
-                        </span>
-                                <span class='text-center'>{$flight_info}<br><span>{$sla_flight->aircraft_type_name}";
-                    }
-
+                    $display=$this->slaBars($flight_info, $sla_flight->abbr, $service_type, $displayStdSta, $sla_flight->aircraft_type_name, $minutesDifference);
                     for($i = 1; $i <= $loop_count; $i++) {
                         $jsonData[] = [
                             'start_date'    => [(string)$departureTime->year, $departureTime->month - 1, (string)$departureTime->day, (string)$departureTime->hour, $departureTime->minute, 0],
                             'end_date'      => [(string)$arrivalTime->year, $arrivalTime->month - 1, (string)$arrivalTime->day, (string)$arrivalTime->hour, $arrivalTime->minute, 0],
                             "group"         => "<a data-pos='2' data-sla='{$sla_flight->abbr}' target='_blank' class='color-red'>{$sla_flight->abbr}</a>",
                             'className'     => $sla_flight->abbr,
-                            'content'       => "<div id='flight-{$flight_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal({$flight_id})' data-bs-toggle='tooltip'>
-                                                    <div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>
-                                                        {$display}
-                                                    </div>
-                                                </div>"
+                            'content'       => "<div id='flight-{$flight_id}' data-type='{$flight_service_type}' class='row fw-flight-item context-menu-one' onclick='openModal({$flight_id})' data-bs-toggle='tooltip'>{$display}</div>"
                         ];
                     }
                 }
@@ -313,6 +284,21 @@ class StaffWatchController extends Controller
         return response()->json($response);
     }
 
+    public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference)
+    {
+        $display = "<span >{$flight_info}<br><span>{$abbr}</span></span>";
+        if ($minutesDifference > 45) {
+            $display = "<span class='d-flex'><span class='IconCircle'>{$service_type}</span><span class='ms-1'>{$abbr}</span></span>
+                        </span><span class='text-center'>{$displayStdSta}</span>
+                                <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}";
+        } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
+            $display = "<span><span class='ms-1 IconCircle'>{$service_type}</span><span class='ms-1'>{$abbr}</span></span>
+                        </span>
+                                <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}";
+        }
+        $display="<div class='col-sm-12 flightStandard dep' style='padding: 0px 4px;'>{$display}</div>";
+        return $display;
+    }
     public function addNewFormPopup(Request $request)
     {
         $validated = $request->validate([

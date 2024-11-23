@@ -887,16 +887,16 @@ class RosterController extends Controller
         try {
             $validatedData = $request->validate([
                 'airport_id' => 'required|integer',
-                'date' => 'required|date',
+                'date'       => 'required|date',
                 'airline_id' => 'required|integer',
-                'flight_id' => 'required|integer',
+                'flight_id'  => 'required|integer',
             ]);
-            $date = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
-            $airport_id = $request->airport_id;
-            $airline_id = $request->airline_id;
-            $flight_id = $request->flight_id;
-            $services = $request->services;
-            $serviceTimes= $request->serviceTimes;
+            $date         = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+            $airport_id   = $request->airport_id;
+            $airline_id   = $request->airline_id;
+            $flight_id    = $request->flight_id;
+            $services     = $request->services;
+            $serviceTimes = $request->serviceTimes;
 
             $roster = Roster::whereDate('from', $date)
                 ->whereDate('to', $date)
@@ -910,28 +910,27 @@ class RosterController extends Controller
                 $roster->update(['airline_id' => json_encode($airline_ids), 'status' => 1]);
             } else {
                 $roster = Roster::create([
-                    'airport_id' => $airport_id,
-                    'airline_id' => json_encode([$airline_id]),
-                    'from' => $date,
-                    'to' => $date,
+                    'airport_id'      => $airport_id,
+                    'airline_id'      => json_encode([$airline_id]),
+                    'from'            => $date,
+                    'to'              => $date,
                     'airport_license' => 1,
                     'airline_license' => 1,
-                    'status' => 1,
-                    'type' => 1,
-                    'created_at' => now(),
-                    'updated_at' => now(),
+                    'status'          => 1,
+                    'type'            => 1,
+                    'created_at'      => now(),
+                    'updated_at'      => now(),
                 ]);
             }
             $rosterServiceIds = RosterService::where('roster_id', $roster->id)->where('flight_id', $flight_id)->pluck('id');
             RosterServiceClient::whereIn('roster_service_id', $rosterServiceIds)->update(['is_active' => 0]);
             if($services){
                 foreach ($services as $key => $service) {
-                    $employee_id = $service['employee_id'];
-                    $service_id = $service['service_id'];
+                    $employee_id       = $service['employee_id'];
+                    $service_id        = $service['service_id'];
                     $departure_service = $service['departure_service'];
                     $arrival_service   = $service['arrival_service'];
-                    $turnaround_service   = $service['turnaround_service'];
-
+                    $turnaround_service= $service['turnaround_service'];
                     $startTimeSla      = $serviceTimes[$key]['startTimeSla'];
                     $releaseTimeSla    = $serviceTimes[$key]['releaseTimeSla'];
                     $startTimePln      = $serviceTimes[$key]['startTimePln'];
@@ -976,6 +975,9 @@ class RosterController extends Controller
                             'roster_id'           => $roster->id,
                             'roster_service_id'   => $rosterService->id,
                             'employee_id'         => $employee_id,
+                            'airline_id'          => $airline_id,
+                            'flight_id'           => $flight_id,
+                            'airport_id'          => $airport_id,
                             'is_active'           => 1,
                             'date'                => $formattedDate,
                             'time_in'             => $start_time_pln?? Null,
@@ -1130,6 +1132,9 @@ class RosterController extends Controller
                         'roster_id'           => $roster->id,
                         'roster_service_id'   => $rosterService->id,
                         'employee_id'         => $employee_id,
+                        'airline_id'          => $airline_id,
+                        'flight_id'           => $flight_id,
+                        'airport_id'          => $airport_id,
                         'is_active'           => 1,
                         'date'                => $formattedDate,
                         'time_in'             => $start_time_pln ?? Null,
