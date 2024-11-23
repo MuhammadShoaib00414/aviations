@@ -287,7 +287,7 @@ class StaffWatchController extends Controller
 
     public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference)
     {
-        $display = "<span >{$flight_info}<br><span>{$abbr}</span></span>";
+        $display = "<span></span><span>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
         if ($minutesDifference > 60) {
             $display = "<span class='d-flex'>
                             <span class='ms-1 IconCircle'>{$service_type}</span>
