@@ -288,14 +288,28 @@ class StaffWatchController extends Controller
     public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference)
     {
         $display = "<span >{$flight_info}<br><span>{$abbr}</span></span>";
-        if ($minutesDifference > 45) {
-            $display = "<span class='d-flex'><span class='IconCircle'>{$service_type}</span><span class='ms-1'>{$abbr}</span></span>
-                        </span><span class='text-center'>{$displayStdSta}</span>
-                                <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}";
-        } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
-            $display = "<span><span class='ms-1 IconCircle'>{$service_type}</span><span class='ms-1'>{$abbr}</span></span>
+        if ($minutesDifference > 60) {
+            $display = "<span class='d-flex'>
+                            <span class='ms-1 IconCircle'>{$service_type}</span>
+                            <span class='ms-1'>{$abbr}</span>
                         </span>
-                                <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}";
+                        
+                        <span class='text-center'>{$displayStdSta}</span>
+                        <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+        }elseif ($minutesDifference <= 60 && $minutesDifference > 45 ) {
+            $display = "<span >
+                            <span class='ms-1 IconCircle'>{$service_type}</span>
+                            <span class='ms-1'>{$abbr}</span>
+                        </span>
+                        
+                        <span class='text-center'>{$displayStdSta}</span>
+                        <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
+        } elseif ($minutesDifference <= 45 && $minutesDifference > 30) {
+            $display = "<span>
+                            <span class='ms-1 IconCircle'>{$service_type}</span>
+                            <span class='ms-1'>{$abbr}</span>
+                        </span>
+                        <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
         }
         $display="<div class='col-sm-12 flightStandard dep' style='padding: 0px 4px;'>{$display}</div>";
         return $display;
