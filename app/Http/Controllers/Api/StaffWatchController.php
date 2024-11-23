@@ -86,6 +86,7 @@ class StaffWatchController extends Controller
 
         foreach ($employees as $employee) {
             $employee_name  = $airport_name ." | ". $employee->first_name . ' ' . $employee->last_name;
+            $department_id  = $employee->department_id??0;
             $is_unassigned  = true;
             $roster_service = null;
             $employeeId = Crypt::encrypt($employee->id);
@@ -184,7 +185,7 @@ class StaffWatchController extends Controller
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                                 "group" => "<a data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.staff.edit', $employeeId).">{$employee_name}</a>",
                                 'className' => $abbr,
-                                'content' => "<div id='employee-{$employee->id}' data-name='{$employee_name}' data-roster_service_client_id='{$roster_service_data->id}' class='row fw-flight-item context-menu-three' onclick='openModal({$employee->id})'>{$display}</div>"
+                                'content' => "<div id='employee-{$employee->id}' data-department_id='{$department_id}' data-name='{$employee_name}' data-roster_service_client_id='{$roster_service_data->id}' class='row fw-flight-item context-menu-three' onclick='openModal({$employee->id})'>{$display}</div>"
                             ];
                             $is_unassigned = false;
                         }
@@ -199,7 +200,7 @@ class StaffWatchController extends Controller
                     'end_date'      => $end_datetime,
                     "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.staff.edit', $employeeId).">{$employee_name}</a>",
                     'className'     => "unassigned",
-                    'content'       => "<div id='employee-{$employee->id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal({$employee->id})'>
+                    'content'       => "<div id='employee-{$employee->id}' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal({$employee->id})'>
                                     <div class='col-12 flightStandard'>
                                         <span class='staff_watch_box_center_100'>Unassigned</span>
                                     </div>
@@ -364,11 +365,13 @@ class StaffWatchController extends Controller
         $validated = $request->validate([
             'employee_id'   => 'required',
             'employee_name' => 'required',
+            'department_id' => 'required',
             'date'          => 'required',
             'airport_id'    => 'required|exists:airports,id',
         ]);
 
         $employee_id   = $validated['employee_id'];
+        $department_id = $validated['department_id'];
         $employee_name = $validated['employee_name'];
         $airport_id    = $validated['airport_id'];
         $date          = $validated['date'];
@@ -415,20 +418,22 @@ class StaffWatchController extends Controller
                         ->select('rosters.id')
                         ->first();
 
-        return view('partials.modals.add_staff_employe_form_popup', compact('flights', 'employee_id','employee_name', 'airport_name', 'roster', 'airport_id'));
+        return view('partials.modals.add_staff_employe_form_popup', compact('flights', 'employee_id','employee_name', 'airport_name', 'roster', 'airport_id', 'department_id'));
     }
 
     public function addNewEmployeData(Request $request)
     {
         $validated = $request->validate([
             'employee_id'   => 'required',
+            'department_id' => 'required',
             'date'          => 'required',
             'flight_id'     => 'required',
             'airport_id'    => 'required|exists:airports,id',
         ]);
 
-        $roster_id   = $request->roster_id;
+        $roster_id     = $request->roster_id;
         $employee_id   = $validated['employee_id'];
+        $department_id = $validated['department_id'];
         $airport_id    = $validated['airport_id'];
         $date          = $validated['date'];
         $flight_id     = $validated['flight_id'];
@@ -472,7 +477,7 @@ class StaffWatchController extends Controller
                 ->whereNull('flights.deleted_at');
         $flights = $firstQuery->unionAll($secondQuery)->unionAll($thirdQuery)->orderBy('flight_info')->get();
 
-        return view('partials.modals.add_staff_employe_data', compact('flights', 'employee_id', 'roster_id', 'startDate', 'endDate'));
+        return view('partials.modals.add_staff_employe_data', compact('flights', 'employee_id', 'department_id', 'roster_id', 'startDate', 'endDate'));
     }
 
 

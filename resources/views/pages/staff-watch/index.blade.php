@@ -656,6 +656,7 @@
                             if (prefix == 'employee') {
                                 $('#loader').show()
                                 let name = $(this).attr('data-name');
+                                let department_id = $(this).attr('data-department_id');
                                 let date = $('.dateFilter').val()
                                 let airport_id = $('#airport').find(":selected").val()
                                 let airport_name = $('#airport').find(":selected").text();
@@ -667,6 +668,7 @@
                                     data: {
                                         'employee_id': employee_id,
                                         'employee_name': employee_name,
+                                        'department_id': department_id,
                                         'date': date,
                                         'airport_id': airport_id,
                                         'airport_name': airport_name
@@ -717,6 +719,7 @@
                             if (prefix == 'employee') {
                                 $('#loader').show()
                                 let name = $(this).attr('data-name');
+                                let department_id = $(this).attr('data-department_id');
                                 let date = $('.dateFilter').val()
                                 let airport_id = $('#airport').find(":selected").val()
                                 let airport_name = $('#airport').find(":selected").text();
@@ -728,6 +731,7 @@
                                     data: {
                                         'employee_id': employee_id,
                                         'employee_name': employee_name,
+                                        'department_id': department_id,
                                         'date': date,
                                         'airport_id': airport_id,
                                         'airport_name': airport_name
