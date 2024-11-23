@@ -17,7 +17,7 @@ class AircraftTypeController extends Controller
     public function index(Request $request)
     {
         $data = AircraftType:: orderBy('id','DESC')->get();
-      
+
         if ($request->ajax()) {
             $data = AircraftType::orderBy('id','DESC')->get();
             return DataTables::of($data)
@@ -63,7 +63,7 @@ class AircraftTypeController extends Controller
          $sub_fleets = SubFleet::select('id','name')->get();
          $canEdit = \Auth::user()->can('Master Aircraft Type Edit');
          $canDelete = \Auth::user()->can('Master Aircraft Type Delete');
- 
+
         $data   =   [
             'airlines'  =>  $airlines,
             'master_aircraft_types' => $master_aircraft_types,
@@ -71,7 +71,7 @@ class AircraftTypeController extends Controller
              'canEdit'=> $canEdit,
              'canDelete'=> $canDelete,
         ];
-      
+
         return view('pages.apps.aircraft-type.index',$data);
     }
 
@@ -196,15 +196,13 @@ class AircraftTypeController extends Controller
     public function update(Request $request,$id)
     {
 
-        try {
-            $validatedData = $request->validate([
-                'airline_id'    =>  'required',
-                'aircraft_type_master_id'    =>  'required',
-                'name' => 'required|string',
-                'iata' => 'required|string',
-                'icao' => 'required|string',
-
-            ]);
+//            $validatedData = $request->validate([
+//                'airline_id'    =>  'required',
+//                'aircraft_type_master_id'    =>  'required',
+//                'iata' => 'required|string',
+//                'icao' => 'required|string',
+//
+//            ]);
 
             $aircraft_type = AircraftType::findOrFail($id);
             $aircraft_type->name = $request->name;
@@ -250,9 +248,7 @@ class AircraftTypeController extends Controller
             }
 
             return redirect()->back()->with('success', 'Aircraft type successfully updated');
-        } catch (\Exception $e) {
-            return response()->json(['error' => 'Internal server error'], 500);
-        }
+
     }
 
     public function delete(Request $request, $id)

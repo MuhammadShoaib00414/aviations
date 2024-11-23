@@ -279,11 +279,13 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     ],
                 ],
                 'Library' => [
-                    'List' => [
-                        'Attach',
+                    'Library List' => [
                         'View',
                         'Edit',
                         'Delete',
+                    ],
+                    'Attachment' => [
+                        'upload',
                     ],
                     'Add Library' => [
                         'Create'

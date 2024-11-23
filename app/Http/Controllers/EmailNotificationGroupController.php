@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Admin\EmailNotificationGroup;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 
@@ -68,9 +69,22 @@ class EmailNotificationGroupController extends Controller
 
             $emailNotificationGroup->save();
 
-            return response()->json(['status' => 'success', 'message' => 'Email Notification Group created successfully']);
+            Flasher::addSuccess('Email Notification Group created successfully!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+
+            return response()->json($response);
+
+
         } catch (\Exception $e) {
-            return response()->json(['status' => 'error', 'message' => 'An error occurred while creating the email notification group.']);
+            Flasher::addError('An error occurred while creating the email notification group.');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ];
+            return response()->json($response);
         }
     }
 
@@ -93,25 +107,28 @@ class EmailNotificationGroupController extends Controller
             'details' => $request->input('details'),
             'disabled' => $request->input('disabled'),
         ]);
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Email notification group updated successfully.',
-        ]);
+
+        Flasher::addSuccess('Email Notification Group Updated successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+
+        return response()->json($response);
     }
 
 
     public function destroy($id)
     {
-        try {
-            $group = EmailNotificationGroup::findOrFail($id);
-            $group->delete();
 
-            return response()->json(['status' => 'success', 'message' => 'Email notification group deleted successfully.']);
-        } catch (\Illuminate\Database\Eloquent\ModelNotFoundException $e) {
-            return response()->json(['status' => 'error', 'message' => 'Email notification group not found.']);
-        } catch (\Exception $e) {
-            return response()->json(['status' => 'error', 'message' => 'An error occurred while deleting the email notification group.']);
-        }
+        $group = EmailNotificationGroup::findOrFail($id);
+        $group->delete();
+
+        Flasher::addSuccess('Email notification group deleted successfully!');
+        return response()->json([
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ]);
     }
     /**
      * Display the specified resource for editing.

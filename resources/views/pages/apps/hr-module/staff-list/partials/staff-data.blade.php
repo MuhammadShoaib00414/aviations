@@ -23,157 +23,7 @@
 
         </thead>
         <tbody>
-        @php
-            $no = 1;
-        @endphp
 
-        @foreach ($employees as $employee)
-            <tr>
-                <td>
-                    {{ $no++ }}
-                </td>
-
-                <td><span class="theme-avtar">
-                            <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                               class="text-white rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
-                                <img id="blah" width="35"
-                                     src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/' . $employee->user->avatar) : $profile . 'avatar.png' }}" />
-
-                    </a>
-                    </span>
-                </td>
-                <td class="text-start text-nowrap">
-                    <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                       class="text-black rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
-                        {{ $employee->first_name }}
-                    </a>
-                </td>
-                <td class="text-start text-nowrap">
-                    <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                       class="text-black rounded-start ps-2 pe-1" data-bs-original-title="{{ __('Edit') }}">
-                        {{ $employee->last_name }}
-                    </a>
-                </td>
-
-                <td class="text-start text-nowrap">
-
-                    {{ $employee ? $employee->branch_id : 'N/A' }}
-                </td>
-                <td class="text-start text-nowrap">
-
-                    @php
-                        $airport_name = DB::table('airports')
-                            ->where('id', $employee->user?->airport_id)
-                            ->first();
-
-                        if ($airport_name) {
-                            echo $airport_name->iata_code; // Assuming 'iata_code' is the field you want to display
-                        } else {
-                            echo 'N/A';
-                        }
-
-                    @endphp
-                </td>
-
-
-                <td class="text-start text-nowrap">
-                    @if ($employee->contractor && isset($employee->staffcompany))
-                        @php
-                            $company = DB::table('companies')
-                                ->where('id', $employee->company_id)
-                                ->first();
-                        @endphp
-
-                        {{ $company ? $company->name : 'N/A' }}
-                    @else
-                        {{ $employee ? $employee->company : 'N/A' }}
-                    @endif
-                </td>
-
-                <td class="text-start text-nowrap">
-                    @php
-                        $department = DB::table('departments')
-                            ->where('id', $employee->department_id)
-                            ->first();
-                    @endphp
-                    {{ $department ? $department->name : 'N/A' }}
-                </td>
-                <td class="text-start text-nowrap">
-                    @php
-                        $positions = DB::table('positions')
-                            ->where('id', $employee->designation_id)
-                            ->first();
-                    @endphp
-                    {{ $positions ? $positions->name : 'N/A' }}
-                </td>
-                <td class="text-start text-nowrap px-5">
-                    #EMP00{{ $employee->id }}
-                </td>
-                <td class="text-start text-nowrap">
-                    {{ $employee->user?->email }}
-                    <br>
-                    <div>
-                        <a href="{{ route('hr.user.admin.impersonate', $employee->user_id) }}" target="_blank"
-                           class="greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end ">Login as
-                            user</a>
-                    </div>
-                </td>
-                <td class="text-start text-nowrap">
-                    {{ $employee->company_doj }}
-                </td>
-                <td>
-                    {{ $employee->min_hours ?? 0 }}
-                </td>
-                <td>
-                    {{ $employee->max_hours ?? 0 }}
-
-                </td>
-
-                <td>
-                    {{ $employee->annual_leave ?? 0 }}
-                </td>
-                {{-- <td>
-                    {{$employee->unpaid_leave ?? 0}}
-                </td> --}}
-
-                    <td class="Action">
-
-                        @if ($employee->user?->is_active == 1 && $employee->user?->is_disable == 1)
-                            <span>
-                                    <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-
-                                            <a href="{{ route('hr.staff.edit', \Illuminate\Support\Facades\Crypt::encrypt($employee->id)) }}"
-                                               class="editBtn text-white rounded px-2 py-0pu"
-                                               data-bs-original-title="{{ __('Edit') }}">Edit
-                                            </a>
-                                            @can('Staff List Edit')
-                                            @endcan
-
-                                        @can('Staff List Delete')
-                                            <div>
-                                                {!! Form::open([
-                                                    'method' => 'DELETE',
-                                                    'route' => ['hr.staff.destroy', $employee->id],
-                                                    'id' => 'delete-form-' . $employee->id,
-                                                ]) !!}
-                                                <button type="button"
-                                                        class="align-items-center bs-pass-para deleteBtn text-white rounded-end ps-1 pe-2"
-                                                        data-bs-toggle="modal" data-bs-target="#confirmDeleteModal"
-                                                        data-form-id="{{ $employee->id }}" data-bs-original-title="Delete"
-                                                        aria-label="Delete">Delete</button>
-                                                {!! Form::close() !!}
-                                            </div>
-                                        @endcan
-                                    </div>
-                                </span>
-                        @else
-                            <i class="ti ti-lock"></i>
-                        @endif
-
-                    </td>
-
-            </tr>
-        @endforeach
         </tbody>
     </table>
 </div>
@@ -218,33 +68,12 @@
         });
     });
 
-    document.getElementById('search-input').addEventListener('keyup', function () {
-        let input = document.getElementById('search-input').value.toLowerCase();
-        let table = document.getElementById('employeeTable');
-        let rows = table.getElementsByTagName('tr');
-
-        for (let i = 1; i < rows.length; i++) {  // Start at 1 to skip the table header
-            let cells = rows[i].getElementsByTagName('td');
-            let rowContainsSearchTerm = false;
-
-            for (let j = 0; j < cells.length; j++) {
-                let cellText = cells[j].textContent.toLowerCase();
-                if (cellText.indexOf(input) > -1) {
-                    rowContainsSearchTerm = true;
-                    break;
-                }
-            }
-
-            rows[i].style.display = rowContainsSearchTerm ? '' : 'none';
-        }
-    });
-
 </script>
 
 @push('scripts')
 <script>
     $(document).ready(function() {
-        $('#employeeTable').DataTable({
+      var staffList =  $('#employeeTable').DataTable({
             processing: true,
             searching: true,
             paging: true,
@@ -255,6 +84,46 @@
             fixedColumns: {
                 leftColumns: 4,
             },
+
+            ajax: {
+                url: "{{ url('get-employee-data') }}",
+                type: "GET",
+            },
+            columns: [
+                { data: 'no', orderable: false, searchable: false },
+                {
+                    data: 'picture',
+                    render: function (data) {
+                        return data; // Render the HTML from the server
+                    },
+                    orderable: false,
+                    searchable: false
+                },
+                { data: 'first_name' },
+                { data: 'last_name' },
+                { data: 'branch_id' },
+                { data: 'station' },
+                { data: 'company' },
+                { data: 'department' },
+                { data: 'position' },
+                { data: 'staff_no' },
+                { data: 'email' },
+                { data: 'company_doj' },
+                { data: 'min_hours' },
+                { data: 'max_hours' },
+                { data: 'annual_leave' },
+                {
+                    data: 'actions',
+                    orderable: false,
+                    searchable: true,
+                }
+            ],
+
+        });
+
+
+        $('#search-input').on('keyup', function() {
+            staffList.search($('#search-input').val()).draw();
         });
     });
 </script>

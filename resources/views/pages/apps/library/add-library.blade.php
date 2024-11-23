@@ -100,8 +100,8 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Issue Date</label>
                     <div class="input-group w-200px">
-                        <input required="" type="date" name="text" autocomplete="off"
-                            class="input rounded w-200px" value="" id="issue_date">
+                        <input required="" type="text" name="text" autocomplete="off"
+                            class="input rounded w-200px datepicker" value="" id="issue_date">
                     </div>
 
                 </div>
@@ -109,8 +109,8 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Effective Date</label>
                     <div class="input-group w-200px">
-                        <input required="" type="date" name="text" autocomplete="off"
-                            class="input rounded w-200px" value="" id="effective_date">
+                        <input required="" type="text" name="text" autocomplete="off"
+                            class="input rounded w-200px datepicker" value="" id="effective_date">
                     </div>
 
                 </div>
@@ -285,22 +285,22 @@
                     success: function(response) {
                         console.log(response);
                         $('#readAndsignModal').modal('hide');
-                        Swal.fire({
-                            icon: 'success',
-                            title: response.message,
-                            confirmButtonText: 'OK',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.location.href = response.redirect;
-                            }
-                        });
+                        // Swal.fire({
+                        //     icon: 'success',
+                        //     title: response.message,
+                        //     confirmButtonText: 'OK',
+                        // }).then((result) => {
+                        //     if (result.isConfirmed) {
+                        //         window.location.href = response.redirect;
+                        //     }
+                        // });
                     },
                     error: function() {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error occurred.',
-                            confirmButtonText: 'OK',
-                        });
+                        // Swal.fire({
+                        //     icon: 'error',
+                        //     title: 'Error occurred.',
+                        //     confirmButtonText: 'OK',
+                        // });
                     },
                 });
             }

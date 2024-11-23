@@ -11,11 +11,13 @@
             height: 7px;
         }
     </style>
+
+
     @section('title')
     User Admin
     @endsection
     <div id="flash-message-container">
-        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+        {!! Flasher::render() !!}
     </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -77,12 +79,12 @@
     <div class="row mt-2">
         <div class="col searchCol ms-7">
             <div class="d-flex align-items-center position-relative my-1">
-                <i  >
+                <i>
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                    class="input rounded py-2 w-250px ps-4" placeholder="Search">
             </div>
         </div>
         <div class="col-sm-5 mt-1 pe-lg-8">
@@ -211,18 +213,34 @@
                         <span class="badge badge-light-danger">Deactivated</span>
                         @endif
                     </td>
-                    <td class="text-center align-middle text-nowrap px-5">
+                    <!-- <td class="text-start">
                         <div class="d-flex justify-content-center align-items-center">
-                            <select name="privilege" class="form-select form-select-sm w-50" id="privilege_{{ $employee->id }}">
+                            <select class="input rounded w-100px h-25px">
+                                <option>
+                                    Admin
+                                </option>
+                                <option>
+                                    Departmemt Admin
+                                </option>
+                                <option>
+                                    User
+                                </option>
+                            </select>
+                            <button class="submitButton submitButton-green py-2 h-25px w-50px">Save</button>
+                        </div>
+                    </td> -->
+                    <td class="text-start toggleRow">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select name="privilege" class="input rounded w-100px h-25px" id="privilege_{{ $employee->id }}">
                                 @foreach($roles as $role)
-                                <option value="{{ $role->name }}" {{ $employee->user->type == $role->name ? 'selected' : '' }}>
+                                <option value="{{ $role->id }}" {{ $employee->user->type == $role->name ? 'selected' : '' }}>
                                     {{ $role->name }}
                                 </option>
                                 @endforeach
                             </select>
                             <!-- <button type="button" class="btn btn-sm btn-success ms-2 save-btn" data-id="{{ $employee->id }}">Save</button>
                               -->
-                            <button type="button" class="btn btn-sm btn-success ms-2 save-btn"
+                            <button type="button" class="submitButton submitButton-green py-2 h-25px w-50px save-btn"
                                 data-id="{{ $employee->id }}"
                                 data-user-id="{{ $employee->user->id }}">Save</button>
 
@@ -234,7 +252,7 @@
                     <td class="text-center align-middle text-nowrap px-5">
                         <div class="d-flex justify-content-center align-items-center">
                             <select name="user_actions" class="form-select form-select-sm w-50" id="user_actions_{{ $employee->id }}">
-                                <option value="">Select an action</option> <!-- Placeholder option with empty value -->
+                                <option value="">Select an action</option>
                                 <option value="Delete staff">Delete staff</option>
                                 <option value="Permanent delete staff">Permanent delete staff</option>
                                 <option value="Activate staff">Activate staff</option>
@@ -254,7 +272,34 @@
                     </td>
 
 
+
+
                 </tr>
+
+
+                <tr>
+                    <td colspan="13" class="p-0">
+                        <div class="data-table table-responsive align-top toggleTable">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
+                                <thead>
+                                    <tr>
+                                        <th>Module</th>
+                                        <th>Sub Modules</th>
+                                        <th>Links</th>
+                                        <th>Sub Links</th>
+                                        <th colspan="4">Permissions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic permissions will be inserted here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+
+
+
 
                 @endforeach
 
@@ -274,7 +319,7 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 fixedHeader: true,
-                scrollX: true, // Enable horizontal scrolling
+                scrollX: true,
                 fixedColumns: {
                     leftColumns: 2,
                     rightColumns: 3,
@@ -309,9 +354,14 @@
                 let employeeId = $(this).data('id');
                 let selectedType = $('#privilege_' + employeeId).val();
                 let selectedAction = $('#user_actions_' + employeeId).val();
+                let userId = $(this).data('user-id');
 
-                // Get the associated `user_id` from users table for the employee
-                let userId = $(this).data('user-id'); // Assume `user-id` is stored as data attribute
+                // Get employee's first and last name
+                let firstName = $(`#userTable tr[data-id="${employeeId}"] td:nth-child(3)`).text().trim();
+                let lastName = $(`#userTable tr[data-id="${employeeId}"] td:nth-child(4)`).text().trim();
+
+                // Create a new role name dynamically
+                let newRoleName = `${selectedType} ${firstName} ${lastName}`;
 
                 if (selectedAction === 'View Logs') {
                     let viewLogUrl = `{{ url('/user') }}/${userId}/logs`;
@@ -319,14 +369,15 @@
                     return;
                 }
 
-                // Proceed with AJAX for other actions
+                // AJAX call to update the user type
                 $.ajax({
                     url: '{{ url("/update-user-type") }}/' + employeeId,
                     type: 'POST',
                     data: {
                         _token: '{{ csrf_token() }}',
                         privilege: selectedType,
-                        action: selectedAction
+                        action: selectedAction,
+                        new_role_name: newRoleName, // Send the new role name to the backend
                     },
                     success: function(response) {
                         if (response.success) {
@@ -346,20 +397,12 @@
                             }
 
                             $.get('/get-flash-message', function(flasherHtml) {
-                                $('#flash-message-container').html(flasherHtml); // Replace the flash message container content
+                                $('#flash-message-container').html(flasherHtml);
                             });
 
                             $('#user_actions_' + employeeId).val('');
                         } else {
-                            // Swal.fire({
-                            //     icon: 'error',
-                            //     title: response.message,
-                            //     toast: true,
-                            //     position: 'top-end',
-                            //     showConfirmButton: false,
-                            //     timer: 3000,
-                            //     timerProgressBar: true
-                            // });
+                            alert(response.message || 'Failed to update user type.');
                         }
                     },
                     error: function() {
@@ -370,12 +413,137 @@
                             position: 'top-end',
                             showConfirmButton: false,
                             timer: 3000,
-                            timerProgressBar: true
+                            timerProgressBar: true,
                         });
-                    }
+                    },
+                });
+            });
+
+        });
+
+
+        $(document).ready(function() {
+            $(".toggleTable").hide();
+            $(".toggleRow").click(function() {
+                $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
+            });
+        });
+
+
+        $(document).ready(function() {
+            $('select[name="privilege"]').change(function() {
+                let roleId = $(this).val();
+                let employeeId = $(this).closest('tr').data('id');
+
+                if (!roleId) return;
+
+                $.ajax({
+                    url: '{{ route("get-role-permissions") }}',
+                    method: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        role_id: roleId,
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            let permissionsHtml = '';
+
+                            response.permissionsByModule.forEach((module) => {
+                                permissionsHtml += `
+                            <tr>
+                                <td rowspan="${module.row_span}">
+                                    <input type="checkbox" value="${module.permission_id}" name="permissions[]" id="module-${module.permission_id}" ${response.role_has_permissions.includes(module.permission_id) ? 'checked' : ''}>
+                                    <label for="module-${module.permission_id}">${module.name}</label>
+                                </td>
+                        `;
+
+                                module.children.forEach((subModule, subModuleIndex) => {
+                                    if (subModuleIndex > 0) {
+                                        permissionsHtml += `<tr>`;
+                                    }
+
+                                    permissionsHtml += `
+                                <td rowspan="${subModule.row_span}">
+                                    <input type="checkbox" value="${subModule.permission_id}" name="permissions[]" id="submodule-${subModule.permission_id}" ${response.role_has_permissions.includes(subModule.permission_id) ? 'checked' : ''}>
+                                    <label for="submodule-${subModule.permission_id}">${subModule.name}</label>
+                                </td>
+                            `;
+
+                                    subModule.children.forEach((link, linkIndex) => {
+                                        if (linkIndex > 0) {
+                                            permissionsHtml += `<tr>`;
+                                        }
+
+                                        permissionsHtml += `
+                                    <td rowspan="${link.row_span}">
+                                        <input type="checkbox" value="${link.permission_id}" name="permissions[]" id="link-${link.permission_id}" ${response.role_has_permissions.includes(link.permission_id) ? 'checked' : ''}>
+                                        <label for="link-${link.permission_id}">${link.name}</label>
+                                    </td>
+                                `;
+
+                                        link.children.forEach((subLink, subLinkIndex) => {
+                                            if (subLinkIndex > 0) {
+                                                permissionsHtml += `<tr>`;
+                                            }
+
+                                            permissionsHtml += `
+                                        <td>
+                                            <input type="checkbox" value="${subLink.permission_id}" name="permissions[]" id="sublink-${subLink.permission_id}" ${response.role_has_permissions.includes(subLink.permission_id) ? 'checked' : ''}>
+                                            <label for="sublink-${subLink.permission_id}">${subLink.name}</label>
+                                        </td>
+                                        <td>
+                                    `;
+
+                                            // Render permissions (Create, View, Edit, Delete)
+                                            subLink.children.forEach((permission) => {
+                                                permissionsHtml += `
+                                            <input type="checkbox" value="${permission.permission_id}" name="permissions[]" id="permission-${permission.permission_id}" ${response.role_has_permissions.includes(permission.permission_id) ? 'checked' : ''}>
+                                            <label for="permission-${permission.permission_id}">${permission.name}</label>
+                                        `;
+                                            });
+
+                                            permissionsHtml += `</td>`;
+
+                                            if (subLinkIndex > 0) {
+                                                permissionsHtml += `</tr>`;
+                                            }
+                                        });
+
+                                        if (linkIndex > 0) {
+                                            permissionsHtml += `</tr>`;
+                                        }
+                                    });
+
+                                    if (subModuleIndex > 0) {
+                                        permissionsHtml += `</tr>`;
+                                    }
+                                });
+
+                                permissionsHtml += `</tr>`;
+                            });
+
+                            // Inject HTML into the correct toggle row
+                            $(`#userTable tr[data-id="${employeeId}"]`)
+                                .next()
+                                .find('tbody')
+                                .html(permissionsHtml);
+
+                            // Show the toggle table
+                            $(`#userTable tr[data-id="${employeeId}"]`)
+                                .next()
+                                .find('.toggleTable')
+                                .slideDown();
+                        } else {
+                            alert('Failed to fetch permissions.');
+                        }
+                    },
+                    error: function() {
+                        alert('An error occurred while fetching permissions.');
+                    },
                 });
             });
         });
     </script>
+
     @endpush
 </x-default-layout>

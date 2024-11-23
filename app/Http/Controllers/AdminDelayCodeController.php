@@ -161,19 +161,19 @@ class AdminDelayCodeController extends Controller
 
     public function update(Request $request, $id)
     {
-        try {
-        $request->validate([
-            'editnumeric_code' => 'nullable',
-            'editalpha_code' => 'nullable',
-            'editdescription' => 'nullable',
-            'editdescription_local' => 'nullable',
-            'editexplanation' => 'nullable',
-            'editexplanation_local' => 'nullable',
-            'editairline' => 'required|exists:airline,id',
-            'editgroup' => 'nullable',
-            'editnew_group_local' => 'nullable',
-            'editemail_notification_group_id' => 'nullable|exists:email_notification_group,id',
-        ]);
+
+//        $request->validate([
+//            'editnumeric_code' => 'nullable',
+//            'editalpha_code' => 'nullable',
+//            'editdescription' => 'nullable',
+//            'editdescription_local' => 'nullable',
+//            'editexplanation' => 'nullable',
+//            'editexplanation_local' => 'nullable',
+////            'editairline' => 'required|exists:airline,id',
+//            'editgroup' => 'nullable',
+//            'editnew_group_local' => 'nullable',
+//            'editemail_notification_group_id' => 'nullable|exists:email_notification_group,id',
+//        ]);
         $existingGroup = null;
         if (is_numeric($request->input('editgroup'))) {
             $existingGroup = DelayCodeGroup::find($request->input('editgroup'));
@@ -207,26 +207,8 @@ class AdminDelayCodeController extends Controller
             'success' => true,
         ];
         return response()->json($response);
-    }
-    catch (\Illuminate\Validation\ValidationException $e) {
-        $errors = implode(' ', array_map(fn($messages) => implode(' ', $messages), $e->errors()));
 
-        $response = [
-            'flasher' => Flasher::addError('Validation Error: ' . $errors)->render(),
-            'success' => false,
-        ];
 
-        return response()->json($response, 422);
-    } catch (\Exception $e) {
-        DB::rollBack();
-
-        $response = [
-            'flasher' => Flasher::addError('An error occurred: ' . $e->getMessage())->render(),
-            'success' => false,
-        ];
-
-        return response()->json($response, 500);
-    }
     }
 
 

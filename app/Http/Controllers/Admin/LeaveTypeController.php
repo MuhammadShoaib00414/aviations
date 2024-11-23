@@ -12,7 +12,7 @@ class LeaveTypeController extends Controller
 {
     public function index()
     {
-        if (\Auth::user()->can('Manage Leave Type')) {
+        if (\Auth::user()->can('Leave Type')) {
 
             $leaveTypes = LeaveType::where('created_by', '=', \Auth::user()->id)->get();
 

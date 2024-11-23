@@ -263,14 +263,12 @@
                         license_ids: licenseIds,
                         service_id: serviceId
                     },
+
                     success: function (response) {
                         if (response.success) {
-                            // Close modal and show success message
                             $('#editlicensemodal').modal('hide');
-
-
-                            // Reload the DataTable
                             $('#licenseApprovalTable').DataTable().ajax.reload();
+                            $('#flash-message-container').html(response.flasher);
                         }
                     },
                     complete: function () {
@@ -290,32 +288,29 @@
 
                 var id = $(this).data('id');
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You are about to detach all licenses from this approval.',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, detach it!',
-                    cancelButtonText: 'Cancel'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        $.ajax({
-                            url: '/license/detach/' + id,
-                            type: 'DELETE',
-                            headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            },
-                            success: function (response) {
-                                licenceapprovaltable.ajax.reload();
-                            },
-                            error: function (xhr, status, error) {
+                var result = confirm ('Are you sure you want to detach all licenses from this approval?');
+
+
+                if (result) {
+                    $.ajax({
+                        url: '/license/detach/' + id,
+                        type: 'DELETE',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                $('#licenseApprovalTable').DataTable().ajax.reload();
 
                             }
-                        });
-                    }
-                });
+                        },
+                        error: function (xhr, status, error) {
+
+                        }
+                    });
+                }
+
             });
         });
 

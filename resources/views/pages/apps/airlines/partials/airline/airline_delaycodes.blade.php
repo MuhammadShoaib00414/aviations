@@ -668,13 +668,14 @@
                         _token: "{{ csrf_token() }}",
                     },
                     success: function (data) {
-                        var newGroupId = data.delay_code_group_id;
-                        delayTable.ajax.reload();
-                        toastr.success(data.message);
-                        $('#addnewdelaymodal1').modal('hide');
-
-
+                        if(data.success){
+                            var newGroupId = data.delay_code_group_id;
+                            $('#addnewdelaymodal1').modal('hide');
+                            delayTable.ajax.reload();
+                            $('#flash-message-container').html(data.flasher);
+                        }
                     },
+
                     error: function (xhr, status, error) {
                         console.error(xhr.responseText);
                         toastr.error('An error occurred. Please try again.');
@@ -743,9 +744,6 @@
 
 
 
-
-
-
             $(document).on('click', '#edit-btndelay', function () {
                 var editId = $('#edit-btndelay').data('edit-id'); // Get the selected delay code ID
                 var selectedGroup = $('#editdelayCodeGroupsDropdown').val();
@@ -776,12 +774,13 @@
                             .val(),
                         _token: "{{ csrf_token() }}",
                     },
-                    success: function (data) {
-                        // Reload the DataTable and close the modal
-                        delayTable.ajax.reload();
-                        $('#Editnewdelaymodal').modal('hide');
 
-                        toastr.success(data.message);
+                    success: function (response) {
+                        if (response.success) {
+                            $('#Editnewdelaymodal').modal('hide');
+                            delayTable.ajax.reload();
+                            $('#flash-message-container').html(response.flasher);
+                        }
                     },
                     error: function (xhr, status, error) {
                         console.error(xhr.responseText);
@@ -830,11 +829,17 @@
                             email_notification_group: selectedEmailNotificationGroupId,
                             _token: "{{ csrf_token() }}"
                         },
-                        success: function (data) {
-                            toastr.success(data.message);
-                            delayTable.ajax.reload();
-                            resetForm();
+
+                        success: function (response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                delayTable.ajax.reload();
+                                resetForm();
+
+                            }
                         },
+
+
                         error: function (xhr, status, error) {
                             console.error(xhr.responseText);
                             alert(
@@ -859,11 +864,13 @@
                             ids: selectedIds,
                             _token: "{{ csrf_token() }}"
                         },
-                        success: function (data) {
-                            toastr.success(data.message);
-                            delayTable.ajax.reload();
-                            resetForm();
+                        success: function (response) {
+                            if (response.success) {
+                                delayTable.ajax.reload();
+                                $('#flash-message-container').html(response.flasher);
+                            }
                         },
+
                         error: function (xhr, status, error) {
                             console.error(xhr.responseText);
                             alert(
@@ -888,10 +895,13 @@
                             ids: [selectedId],
                             _token: "{{ csrf_token() }}"
                         },
-                        success: function (data) {
-                            toastr.success(data.message);
-                            delayTable.ajax.reload();
+                        success: function (response) {
+                            if (response.success) {
+                                delayTable.ajax.reload();
+                                $('#flash-message-container').html(response.flasher);
+                            }
                         },
+
                         error: function (xhr, status, error) {
                             console.error(xhr.responseText);
                             alert(
@@ -934,28 +944,32 @@
                         _token: "{{ csrf_token() }}",
                     },
                     success: function (response) {
-                        // On success, append the new group to the "Delay Codes" dropdown
-                        var newGroup = response.group;
 
-                        // Append the new group to the dropdown
-                        $('#delayCodeGroupsDropdown').append(
-                            `<option value="${newGroup.id}">${newGroup.group_name}</option>`
-                        );
+                        if (response.success) {
+                            // On success, append the new group to the "Delay Codes" dropdown
+                            var newGroup = response.group;
 
-                        // Automatically select the newly added group
-                        $('#delayCodeGroupsDropdown').val(newGroup.id).trigger('change');
+                            // Append the new group to the dropdown
+                            $('#delayCodeGroupsDropdown').append(
+                                `<option value="${newGroup.id}">${newGroup.group_name}</option>`
+                            );
 
-                        // Clear the fields and close the modal
-                        $('#newGroupModal').modal('hide');
-                        $('#newGroupName').val('');
-                        $('#newGroupLocalName').val('');
+                            // Automatically select the newly added group
+                            $('#delayCodeGroupsDropdown').val(newGroup.id).trigger('change');
 
-                        toastr.success(response.message);
+                            // Clear the fields and close the modal
+                            $('#newGroupModal').modal('hide');
+                            $('#newGroupName').val('');
+                            $('#newGroupLocalName').val('');
+
+                            $('#flash-message-container').html(response.flasher);
+                        }
                     },
-                    error: function (xhr, status, error) {
-                        console.error(xhr.responseText);
-                        toastr.error('An error occurred. Please try again.');
+                    error: function (xhr) {
+                        // Display the error flash message
+                        $('#flash-message-container').html(xhr.responseJSON.flasher);
                     }
+
                 });
             });
         });

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\DataTables\AircraftDataTable;
 use App\Models\Admin\Aircraft;
 use App\Models\Admin\MasterAircraftType;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use Yajra\DataTables\Facades\DataTables;
@@ -15,14 +16,14 @@ class MasterAircraftTypeController extends Controller
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
-    
+
         // Get permissions for the current user
         $canEdit = \Auth::user()->can('Master Aircraft Type Edit');
         $canDelete = \Auth::user()->can('Master Aircraft Type Delete');
-    
+
         if ($request->ajax()) {
             $data = MasterAircraftType::orderBy('id')->get();
-    
+
             return DataTables::of($data)
                 // Add permissions data to each row
                 ->addColumn('can_edit', function () use ($canEdit) {
@@ -33,48 +34,45 @@ class MasterAircraftTypeController extends Controller
                 })
                 ->make(true);
         }
-    
+
         return view('pages.apps.master-aircraft-type.index', compact('canEdit', 'canDelete'));
     }
-    
+
 
     public function save(Request $request)
     {
+
         // try {
             $validatedData = $request->validate([
                 'name' => 'required|string',
                 'iata' => 'required|string',
                 'icao' => 'required|string',
-                'f' => 'nullable|integer',
-                'c' => 'nullable|integer',
-                'w' => 'nullable|integer',
-                'y' => 'nullable|integer',
-                'fcmMin' => 'nullable|string',
-                'fcmPolicy' => 'nullable|string',
-                'ccmMin' => 'nullable|string',
-                'ccmPolicy' => 'nullable|string',
             ]);
 
+
             $masterAircraftType = new MasterAircraftType();
-            $masterAircraftType->name = $validatedData['name'];
-            $masterAircraftType->iata = $validatedData['iata'];
-            $masterAircraftType->icao = $validatedData['icao'];
-            $masterAircraftType->config_a = $validatedData['f'];
-            $masterAircraftType->config_c = $validatedData['c'];
-            $masterAircraftType->config_w = $validatedData['w'];
-            $masterAircraftType->config_y = $validatedData['y'];
-            $masterAircraftType->min_fcm = $validatedData['fcmMin'];
-            $masterAircraftType->policy_fcm = $validatedData['fcmPolicy'];
-            $masterAircraftType->min_ccm = $validatedData['ccmMin'];
-            $masterAircraftType->policy_ccm = $validatedData['ccmPolicy'];
+            $masterAircraftType->name = $request->name;
+            $masterAircraftType->iata = $request->iata;
+            $masterAircraftType->icao = $request->icao;
+            $masterAircraftType->config_a = $request->f;
+            $masterAircraftType->config_c = $request->c;
+            $masterAircraftType->config_w = $request->w;
+            $masterAircraftType->config_y = $request->y;
+            $masterAircraftType->min_fcm = $request->fcmMin;
+            $masterAircraftType->policy_fcm = $request->fcmPolicy;
+            $masterAircraftType->min_ccm = $request->ccmMin;
+            $masterAircraftType->policy_ccm = $request->ccmPolicy;
 
             $masterAircraftType->save();
 
-            return redirect()->back()->with('success', 'Master aircraft type ' . ($request ? 'created' : 'updated') . ' successfully');
-        // }
-        // catch (\Exception $e) {
-        //     return response()->json(['error' => 'Internal server error'], 500);
-        // }
+            Flasher::addSuccess('Master aircraft type Update successfully!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+
+            return response()->json($response);
+
     }
 
     public function edit($id)
@@ -89,7 +87,7 @@ class MasterAircraftTypeController extends Controller
 
     public function update(Request $request, $id)
     {
-        try {
+
             $validatedData = $request->validate([
                 'name' => 'required|string',
                 'iata' => 'required|string',
@@ -117,13 +115,16 @@ class MasterAircraftTypeController extends Controller
             $masterAircraftType->policy_fcm = $validatedData['fcmPolicy'];
             $masterAircraftType->min_ccm = $validatedData['ccmMin'];
             $masterAircraftType->policy_ccm = $validatedData['ccmPolicy'];
-
             $masterAircraftType->save();
 
-            // return redirect()->route('master-aircraft-type.index')->with('success', 'Aircraft type successfully updated');
-        } catch (\Exception $e) {
-            return response()->json(['error' => 'Internal server error'], 500);
-        }
+            Flasher::addSuccess('Master aircraft type Update successfully!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+
+            return response()->json($response);
+
     }
 
 

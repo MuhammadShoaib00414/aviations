@@ -25,7 +25,7 @@
     </div>
     @can('Aircraft Type Create')
     <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start mt-2">
-     
+
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add Aircraft Type
@@ -408,7 +408,7 @@
                 });
 
                 // 'use strict';
-                
+
                 var canEdit = @json($canEdit);
     var canDelete = @json($canDelete);
 
@@ -615,12 +615,7 @@
                                 });
                             },
                             error: function(xhr, status, error) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: 'Failed to ' + (id ? 'update' : 'save') +
-                                        ' aircraft type'
-                                });
+
                             }
                         });
                     }
@@ -750,7 +745,7 @@
                     landing_weight: landing_weight,
                 };
 
-                const method = id ? 'PUT' : 'POST';
+                const method = id ? 'POST' : 'POST';
 
                 $.ajax({
                     type: method,
@@ -768,17 +763,17 @@
 
 
                         $(this).find('input').val('');
-                        setTimeout(function() {
-                            location.reload();
-                        }, 1000);
+
+                        location.reload();
+
 
                         $('#aircraftTypeTable').DataTable().ajax.reload();
                         $('#addAircraftTypeModal').modal('hide');
-                    },
-                    error: function(xhr, status, error) {
-                        console.error('Error' + (id ? 'update' : 'save') + 'aircraft Type:', error);
-                        toastr.error('Failed to ' + (id ? 'update' : 'save') + ' aircraft type');
                     }
+                    // error: function(xhr, status, error) {
+                    //     console.error('Error' + (id ? 'update' : 'save') + 'aircraft Type:', error);
+                    //     toastr.error('Failed to ' + (id ? 'update' : 'save') + ' aircraft type');
+                    // }
                 });
             }
 

@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Carbon\Carbon;
 use App\Models\Admin\Sla;
 use App\Models\Admin\AirlineSlaService;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Service;
 use App\Models\Admin\AirlineSlaServiceConfig;
@@ -90,10 +91,18 @@ class SlaController extends Controller
                     return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
                 })
                 ->addColumn('tur_duration', function ($row) {
-                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
-                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
-                    $tur_duration =  ($turn_report_time + $turn_release_time);
-                    return formatMinutes($tur_duration);
+                    if($row->arr_release_type == "Before Departure") {
+                        $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
+                        $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
+                        $tur_duration =  ($turn_report_time - $turn_release_time);
+                        return formatMinutes($tur_duration);
+                    }else
+                    {
+                        $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
+                        $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
+                        $tur_duration = ($turn_report_time + $turn_release_time);
+                        return formatMinutes($tur_duration);
+                    }
                 })
 
                 ->addColumn('arr_report_time', function ($row) {
@@ -103,10 +112,17 @@ class SlaController extends Controller
                     return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
                 })
                 ->addColumn('arr_duration', function ($row) {
-                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
-                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
-                    $arr_duration =  ($arr_report_time + $arr_release_time);
-                    return formatMinutes($arr_duration);
+                    if($row->turn_release_type == "Before Arrival") {
+                        $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
+                        $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
+                        $arr_duration = ($arr_report_time - $arr_release_time);
+                        return formatMinutes($arr_duration);
+                    }else {
+                        $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
+                        $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
+                        $arr_duration = ($arr_report_time + $arr_release_time);
+                        return formatMinutes($arr_duration);
+                    }
 
                 })
                 ->addColumn('dep_report_time', function ($row) {
@@ -116,12 +132,18 @@ class SlaController extends Controller
                     return $row->dep_release_time?formatMinutes($row->dep_release_time):$row->dep_release_time;
                 })
                 ->editColumn('dep_duration', function ($row) {
-                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
-                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+                    if($row->dep_release_type == "Before Departure") {
+                        $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
+                        $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+                        $dep_duration =  ($dep_report_time - $dep_release_time);
+                        return formatMinutes($dep_duration);
+                    }else{
+                        $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
+                        $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+                        $dep_duration =  ($dep_report_time + $dep_release_time);
+                        return formatMinutes($dep_duration);
+                    }
 
-
-                    $dep_duration =  ($dep_report_time + $dep_release_time);
-                    return formatMinutes($dep_duration);
                 })
                 ->addColumn('actions', function ($row) {
                     return '<button class="editBtn2" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>edit00</button>' .
@@ -217,7 +239,14 @@ class SlaController extends Controller
 
             DB::commit();
 
-            return response()->json(['message' => 'SLA and associated services added successfully']);
+            Flasher::addSuccess('SLA and associated services added successfully!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ]);
+
+
+//            return response()->json(['message' => 'SLA and associated services added successfully']);
         } catch (\Exception $e) {
             DB::rollback();
             return response()->json(['error' => 'Failed to add SLA and associated services. Error: ' . $e->getMessage()], 500);
@@ -231,13 +260,21 @@ class SlaController extends Controller
         $airlineSlaService = AirlineSlaService::find($id);
 
         if (!$airlineSlaService) {
-            return response()->json(['message' => 'AirlineSlaService not found'], 404);
+            Flasher::addError('AirlineSlaService not found!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ]);
         }
 
         $sla = Sla::find($airlineSlaService->airline_sla_id);
 
         if (!$sla) {
-            return response()->json(['message' => 'SLA not found'], 404);
+            Flasher::addError('SLA not found');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ]);
         }
 
         try {
@@ -246,10 +283,20 @@ class SlaController extends Controller
             if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
                 $sla->delete();
             }
+            Flasher::addSuccess('AirlineSlaService deleted successfully!');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ]);
 
-            return response()->json(['success' => 'AirlineSlaService deleted successfully']);
+
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Failed to delete AirlineSlaService', 'error' => $e->getMessage()], 500);
+            Flasher::addError('Failed to delete AirlineSlaService!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
         }
     }
 
@@ -356,11 +403,13 @@ class SlaController extends Controller
             'arr_release_type' => $isArrivalServiceNo ? null : $request->input('arr_release_type'),
         ]);
 
+        Flasher::addSuccess('Airline SLA service updated successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
+            'success' => true,
+        ];
+        return response()->json($response);
 
-        return response()->json([
-            'message' => 'Airline SLA service updated successfully',
-            'status' => 'success',
-        ]);
     }
 
     public function configSubmit(Request $request)

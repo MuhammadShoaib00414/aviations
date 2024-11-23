@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Http\Controllers;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Flighttype;
 use Yajra\DataTables\Facades\DataTables;
@@ -9,6 +10,8 @@ use Illuminate\Support\Facades\DB;
 
 class FlightTypeController extends Controller
 {
+    const FLIGHT_TYPE_ADDED_SUCCESSFULLY = "Flight type added successfully";
+
     public function index()
     {
         return view('pages.apps.flight-type.index');
@@ -84,21 +87,35 @@ class FlightTypeController extends Controller
             ]);
             if (!empty($flight_type)) {
                 $reply  =   1;
-                $msg    =   "Flight type added successfully";
+                Flasher::addSuccess('Flight type added successfully!');
+//                $msg    =   "Flight type added successfully";
             } else {
-                $msg    =   "Flight type not creat.";
+                Flasher::addError('Flight type not creat!');
+//                $msg    =   "Flight type not creat.";
             }
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+//            return ajax_form_response([], true, $msg);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
@@ -134,18 +151,32 @@ class FlightTypeController extends Controller
                 'content'  =>  $request->content??null,
             ]);
             $reply  =   1;
-            $msg    =   "Flight type update successfully";
+            Flasher::addSuccess('Flight type update successfully!');
+//            $msg    =   "Flight type update successfully";
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            Flasher::addError('Flight number not creat!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+//            return ajax_form_response([], true, $msg);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
@@ -168,18 +199,31 @@ class FlightTypeController extends Controller
         try {
             Flighttype::where('id',$request->id)->delete();
             $reply  =   1;
-            $msg    =   "Flight type delete successfully";
+            Flasher::addSuccess('Flight type delete successfully!');
+//            $msg    =   "Flight type delete successfully";
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+//            return ajax_form_response([], true, $msg);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 }

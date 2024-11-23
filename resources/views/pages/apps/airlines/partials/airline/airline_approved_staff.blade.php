@@ -111,58 +111,58 @@
             </tr>
         </thead>
         <tbody>
-{{--            @foreach($employees as $employee)--}}
-{{--            <tr>--}}
-{{--                <td>{{ $loop->iteration }}</td>--}}
-{{--                <td></td>--}}
-{{--                <td>{{ $employee->first_name }}</td>--}}
-{{--                <td>{{ $employee->last_name }}</td>--}}
-{{--                @php--}}
-{{--                if(!empty($employee->user)){--}}
-{{--                if(!empty($employee->user->airport)){--}}
-{{--                $iataCode = $employee->user->airport->iata_code;--}}
-{{--                } else {--}}
-{{--                $iataCode = 'N/A';--}}
-{{--                }--}}
-{{--                } else {--}}
-{{--                $iataCode = 'N/A';--}}
-{{--                }--}}
-{{--                // $staffSla = DB::table('staff_airline_slas AS sas')--}}
-{{--                // ->join('airports AS a','sas.airport_id','=','a.id')--}}
-{{--                // ->select('sas.staff_id', 'sas.airport_id','a.iata_code')--}}
-{{--                // ->where('sas.staff_id', $employee->user->id)--}}
-{{--                // ->first();--}}
+            @foreach($employees as $employee)
+            <tr>
+                <td>{{ $loop->iteration }}</td>
+                <td></td>
+                <td>{{ $employee->first_name }}</td>
+                <td>{{ $employee->last_name }}</td>
+                @php
+                if(!empty($employee->user)){
+                if(!empty($employee->user->airport)){
+                $iataCode = $employee->user->airport->iata_code;
+                } else {
+                $iataCode = 'N/A';
+                }
+                } else {
+                $iataCode = 'N/A';
+                }
+                // $staffSla = DB::table('staff_airline_slas AS sas')
+                // ->join('airports AS a','sas.airport_id','=','a.id')
+                // ->select('sas.staff_id', 'sas.airport_id','a.iata_code')
+                // ->where('sas.staff_id', $employee->user->id)
+                // ->first();
 
-{{--                // if (!empty($staffSla)) {--}}
-{{--                // // $airportId = $staffSla->airport_id ?? null;--}}
-{{--                // // $iataCode = $airportId ? ($airportData[(int)$airportId] ?? 'N/A') : 'N/A';--}}
-{{--                // $iataCode = $staffSla->iata_code;--}}
+                // if (!empty($staffSla)) {
+                // // $airportId = $staffSla->airport_id ?? null;
+                // // $iataCode = $airportId ? ($airportData[(int)$airportId] ?? 'N/A') : 'N/A';
+                // $iataCode = $staffSla->iata_code;
 
-{{--                // } else {--}}
-{{--                // $iataCode = 'N/A';--}}
-{{--                // }--}}
-{{--                @endphp--}}
-{{--                <td>{{ $iataCode }}</td>--}}
-{{--                @php--}}
-{{--                $staffSlas = DB::table('staff_airline_slas')--}}
-{{--                ->where('staff_id', $employee->user->id)--}}
-{{--                ->pluck('service_id')->toArray();--}}
-{{--                @endphp--}}
-{{--                @foreach($staffapproservices AS $staffapproservice)--}}
+                // } else {
+                // $iataCode = 'N/A';
+                // }
+                @endphp
+                <td>{{ $iataCode }}</td>
+                @php
+                $staffSlas = DB::table('staff_airline_slas')
+                ->where('staff_id', $employee->user->id)
+                ->pluck('service_id')->toArray();
+                @endphp
+                @foreach($staffapproservices AS $staffapproservice)
 
-{{--                @if(in_array($staffapproservice->id,$staffSlas))--}}
-{{--                <td class="text-center text-success">--}}
-{{--                    ✔--}}
-{{--                </td>--}}
-{{--                @else--}}
-{{--                <td class="text-center text-danger">--}}
+                @if(in_array($staffapproservice->id,$staffSlas))
+                <td class="text-center text-success">
+                    ✔
+                </td>
+                @else
+                <td class="text-center text-danger">
 
-{{--                </td>--}}
-{{--                @endif--}}
-{{--                @endforeach--}}
+                </td>
+                @endif
+                @endforeach
 
-{{--            </tr>--}}
-{{--            @endforeach--}}
+            </tr>
+            @endforeach
         </tbody>
     </table>
 </div>
@@ -174,7 +174,7 @@
         if ($.fn.DataTable.isDataTable('#approvedstaff')) {
             $('#approvedstaff').DataTable().destroy();
         }
-        
+
         var approvedstaff = $('#approvedstaff').DataTable({
             "pageLength": 500,
             "scrollX": true,

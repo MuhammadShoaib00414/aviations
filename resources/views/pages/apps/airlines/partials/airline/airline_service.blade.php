@@ -23,7 +23,8 @@
 
 @push('scripts')
 <script>
-    $('#airline_service').on('click', function () {
+    $(document).ready(function() {
+        
         $.ajax({
             url: "{{ route('admin.airline-service.index') }}",
             method: "GET",
@@ -61,6 +62,11 @@
                     responsive: true,
                     processing: true,
                     serverSide: true,
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 4,
+                    },
                     columns: [
                         { data: 'DT_RowIndex', className: 'text-center' },
                         { data: 'picture', className: 'text-center', orderable: false },

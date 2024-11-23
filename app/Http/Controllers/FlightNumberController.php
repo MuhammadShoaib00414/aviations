@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Admin\FlightNumber;
 use App\Models\Admin\Flighttype;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
 use App\Models\Admin\Airline;
@@ -172,25 +173,40 @@ class FlightNumberController extends Controller
                 ]);
                 if (!empty($flight_number)) {
                     $reply  =   1;
-                    $msg    =   "Flight number added successfully";
+                    Flasher::addSuccess('Flight number added successfully!');
+
+
                 } else {
-                    $msg    =   "Flight number not creat.";
+                    Flasher::addError('Flight number not creat!');
+//                    $msg    =   "Flight number not creat.";
                 }
             } else {
-                $msg    =   "Flight number Already exist";
+                   Flasher::addError('Flight number Already exist!');
+//                $msg    =   "Flight number Already exist";
             }
 
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+
         }
         /*try {
             $id = $request->input('id');
@@ -318,27 +334,36 @@ class FlightNumberController extends Controller
                     ]);
                     if (!empty($flight_number)) {
                         $reply  =   1;
-                        $msg    =   "Flight number update successfully";
+                        Flasher::addSuccess('Flight number added successfully!');
                     } else {
-                        $msg    =   "Flight number not update.";
+                        Flasher::addError('Flight number not creat!');
+
                     }
-                // } else {
-                //     $msg    =   "Flight number Already exist";
-                // }
+
             } else {
-                $msg    =   "No flight number found.";
+                Flasher::addError('No flight number found!');
+
             }
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
     }
 
@@ -353,21 +378,33 @@ class FlightNumberController extends Controller
             if (!empty($FlightNumber)) {
                 $FlightNumber->delete();
                 $reply = 1;
-                $msg = "Flight Number has been deleted.";
+                Flasher::addSuccess('Flight number deleted successfully!');
             } else {
-                $msg = "Flight number not found.";
+                Flasher::addError('Flight number not found!');
             }
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+//            return ajax_form_response([], true, $msg);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
 
         // $flight_number = FlightNumber::find($id);

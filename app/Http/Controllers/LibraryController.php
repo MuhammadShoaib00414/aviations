@@ -79,10 +79,10 @@ class LibraryController extends Controller
                     $editUrl = route('admin.editLibrary', $row->id);
 
                     $action = '';
-                    if (auth()->user()->can('List Edit')) {
+                    if (auth()->user()->can('Library List Edit')) {
                         $action = '<button class="editBtn rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
                     }
-                    if (auth()->user()->can('List Delete')) {
+                    if (auth()->user()->can('Library List Delete')) {
                         $action .= '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
                     }
                      return $action;
@@ -97,16 +97,14 @@ class LibraryController extends Controller
 
     public function delete_library($id)
     {
-        try {
 
             $library = Library::findOrFail($id);
             Document::where('library_id', $id)->delete();
             $library->delete();
+         return redirect()->back()->with('success', 'Module deleted successfully');
 
-            return response()->json(['message' => 'Library deleted successfully']);
-        } catch (\Exception $e) {
-            return response()->json(['error' => 'Failed to delete library. Error: ' . $e->getMessage()], 500);
-        }
+
+
     }
 
     public function getSubfolders(Request $request)
@@ -438,10 +436,12 @@ class LibraryController extends Controller
 
             DB::commit();
 
-            $message = 'Library added successfully';
-            $redirectUrl = url('/Library');
-
-            return response()->json(['message' => $message, 'redirect' => $redirectUrl]);
+            return redirect()->route('admin.library.index')->with('success', 'Library added successfully');
+//
+//            $message = 'Library added successfully';
+//            $redirectUrl = url('/Library');
+//
+//            return response()->json(['message' => $message, 'redirect' => $redirectUrl]);
         } catch (\Exception $e) {
             DB::rollback();
             dd('Failed to save Library and associated Read and Sign data. Error: ' . $e->getMessage());
