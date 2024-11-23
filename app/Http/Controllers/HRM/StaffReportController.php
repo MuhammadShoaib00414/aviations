@@ -586,7 +586,8 @@ class StaffReportController extends Controller
                     $requiredStaff = $slaService->arr_staff_req ?? 0;
                 }
 
-                $employees = RosterServiceClient::where('flight_id', $flightId)
+                $employees = RosterServiceClient::where('sla_id', $rostServiceClient->sla_id)
+                    ->where('flight_id', $rostServiceClient->flight_id)
                     ->where('is_active', 1)
                     ->get();
 
@@ -802,7 +803,8 @@ class StaffReportController extends Controller
 
                 // Fetch employees directly
                 $employeeList = $rosterServiceClients
-                    ->where('flight_id', $flightId)
+                    ->where('sla_id', $rostServiceClient->sla_id)
+                    ->where('flight_id', $rostServiceClient->flight_id)
                     ->pluck('employee_id')
                     ->map(function ($employeeId, $index) {
                         $employee = Employee::find($employeeId);
