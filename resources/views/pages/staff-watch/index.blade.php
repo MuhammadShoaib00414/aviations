@@ -620,11 +620,22 @@
                             }
                         }
                         if (key === "view") {
+                            $('#loader').show();
+                            let flight_id = extractFlightID(opt.$trigger[0].id)
+                            let date = $('.dateFilter').val()
+                            let airport_id = $('#airport').find(":selected").val()
+                            let airport_name = $('#airport').find(":selected").text();
                             $.ajax({
                                 url: "{{url('api/staff-watch/view-flight-details')}}",
                                 method: 'GET',
+                                data: {
+                                    'flight_id': flight_id,
+                                    'airport_id': airport_id,
+                                    'airport_name': airport_name,
+                                    'date': date
+                                },
                                 success: function (data) {
-                                    $("#viewStaffModalMain").removeClass('Width60');
+                                    $("#viewStaffModalMain").addClass('Width60');
                                     $("#viewStafffFormBody").html(data);
                                     $("#viewStaffModalMain").modal('show');
                                     $('#loader').hide();
@@ -805,7 +816,7 @@
                                 url: "{{url('api/staff-watch/view-flight-staff-details')}}",
                                 method: 'GET',
                                 success: function (data) {
-                                    $("#viewStaffModalMain").addClass('Width60');
+                                    $("#viewStaffModalMain").removeClass('Width60');
                                     $("#viewStafffFormBody").html(data);
                                     $("#viewStaffModalMain").modal('show');
                                     $('#loader').hide();

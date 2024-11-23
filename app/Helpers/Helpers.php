@@ -169,6 +169,54 @@ if (!function_exists('timeDiff')) {
         return $time->format('H:i');
     }
 }
+if (!function_exists('timeformate')) {
+    function timeformate($minutes)
+    {
+        $time = Carbon::createFromTime(0, 0)->addMinutes($minutes);
+        $time=$time->format('H:i');
+        $carbonTime = Carbon::createFromFormat('H:i', str_replace(' ', ':', $time));
+
+        $hours = (int)$carbonTime->format('G'); 
+        $minutes = (int)$carbonTime->format('i');
+        $formattedTime = '';
+        if ($hours > 0) {
+            $formattedTime .= "{$hours}h ";
+        }
+        if ($minutes > 0) {
+            $formattedTime .= "{$minutes}m";
+        }
+        $formattedTime = trim($formattedTime);
+        if($formattedTime==''){
+            $formattedTime=0;
+        }
+        return $formattedTime;
+    }
+}
+
+if (!function_exists('mintsCalc')) {
+    function mintsCalc($first, $second)
+    {
+        $minutes=$first??0 - $second??0;
+        $time = Carbon::createFromTime(0, 0)->addMinutes($minutes);
+        $time=$time->format('H:i');
+        $carbonTime = Carbon::createFromFormat('H:i', str_replace(' ', ':', $time));
+
+        $hours = (int)$carbonTime->format('G'); 
+        $minutes = (int)$carbonTime->format('i');
+        $formattedTime = '';
+        if ($hours > 0) {
+            $formattedTime .= "{$hours}h ";
+        }
+        if ($minutes > 0) {
+            $formattedTime .= "{$minutes}m";
+        }
+        $formattedTime = trim($formattedTime);
+        if($formattedTime==''){
+            $formattedTime=0;
+        }
+        return $formattedTime;
+    }
+}
 
 if (!function_exists('theme')) {
     function theme()
