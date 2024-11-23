@@ -423,6 +423,18 @@
 .w-95{
     width: 95%;
 }
+.Width60 .modal-dialog{
+    min-width: 500px !important;
+}
+.blueShade2{
+    background-color: #0089c0
+}
+.blueShade3{
+    background-color: #006790
+}
+.blueShade4{
+    background-color: #02435f
+}
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -612,6 +624,7 @@
                                 url: "{{url('api/staff-watch/view-flight-details')}}",
                                 method: 'GET',
                                 success: function (data) {
+                                    $("#viewStaffModalMain").removeClass('Width60');
                                     $("#viewStafffFormBody").html(data);
                                     $("#viewStaffModalMain").modal('show');
                                     $('#loader').hide();
@@ -788,6 +801,7 @@
                                 url: "{{url('api/staff-watch/view-flight-staff-details')}}",
                                 method: 'GET',
                                 success: function (data) {
+                                    $("#viewStaffModalMain").addClass('Width60');
                                     $("#viewStafffFormBody").html(data);
                                     $("#viewStaffModalMain").modal('show');
                                     $('#loader').hide();
