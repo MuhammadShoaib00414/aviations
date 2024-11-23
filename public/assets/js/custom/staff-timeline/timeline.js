@@ -517,7 +517,7 @@ function drawVisualization() {
     );
 
     // Update Timeline Every
-    window.setInterval(updateTimeline, 10000);
+    window.setInterval(updateTimeline, 300000);
 }
 
 function resetLineSelection(){
@@ -684,7 +684,6 @@ function updateTimeline () {
 
     var timeObj = timeline.getVisibleChartRange();
     var dateFilter = $(document).find(".dateFilter").val();
-    console.log(dateFilter);
     var start_visible_time = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss"),
         end_visible_time = moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss"),
         start_visible_date_time = moment(dateFilter).format("YYYY-MM-DD") + ' 00:00:00',
