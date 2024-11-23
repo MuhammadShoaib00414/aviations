@@ -534,7 +534,7 @@
 
                         ],
 
-                        order: [[1, 'ASC']] // Initial sorting
+                        // order: [[1, 'ASC']] // Initial sorting
                     });
 
                     $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
@@ -630,7 +630,7 @@
 
                         ],
 
-                        order: [[1, 'ASC']] // Initial sorting
+                        // order: [[1, 'ASC']] // Initial sorting
                     });
 
                     // Show Airport Type Index
@@ -722,7 +722,7 @@
 
                        ],
 
-                       order: [[1, 'ASC']] // Initial sorting
+                       // order: [[1, 'ASC']] // Initial sorting
                     });
 
                     //Show otherTypeTable Index
@@ -812,7 +812,7 @@
 
                         ],
 
-                        order: [[1, 'ASC']] // Initial sorting
+                        // order: [[1, 'ASC']] // Initial sorting
                     });
 
                     // Show GSRM Type Index
@@ -894,7 +894,7 @@
                                 }
                             }
                         ],
-                        "order": [[1, 'ASC']] // Initial sorting
+                        // "order": [[1, 'ASC']] // Initial sorting
                     });
 
 
@@ -1130,29 +1130,19 @@
 
                 $(document).on('click', '.deleteLicense', function () {
                     var id = $(this).data('id');
+                    var result = confirm("Are you sure you want to delete this license approval?");
+                    if (result) {
+                        $.ajax({
+                            url: '/license-approval/delete/' + id,
+                            type: 'DELETE',
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
 
-                    Swal.fire({
-                        title: 'Are you sure?',
-                        text: 'You are about to delete this license approval.',
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#3085d6',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, delete it!',
-                        cancelButtonText: 'Cancel'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            $.ajax({
-                                url: '/license-approval/delete/' + id,
-                                type: 'DELETE',
-                                headers: {
-                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                                },
+                        });
+                       window.location.reload();
+                    }
 
-                            });
-                            location.reload();
-                        }
-                    });
                 });
 
 
