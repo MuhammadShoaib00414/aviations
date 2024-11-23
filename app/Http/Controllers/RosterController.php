@@ -927,6 +927,7 @@ class RosterController extends Controller
             if($services){
                 foreach ($services as $key => $service) {
                     $employee_id       = $service['employee_id'];
+                    $department_id     = $service['department_id'];
                     $service_id        = $service['service_id'];
                     $departure_service = $service['departure_service'];
                     $arrival_service   = $service['arrival_service'];
@@ -978,6 +979,7 @@ class RosterController extends Controller
                             'airline_id'          => $airline_id,
                             'flight_id'           => $flight_id,
                             'airport_id'          => $airport_id,
+                            'department_id'       => $department_id,
                             'roster_type_id'      => 1,
                             'sla_id'              => $service_id,
                             'is_active'           => 1,
@@ -1061,6 +1063,7 @@ class RosterController extends Controller
             foreach ($services as $key => $service) {
 
                 $employee_id               = $service['employee_id'];
+                $department_id             = $service['department_id'];
                 $service_id                = $service['service_id'];
                 $departure_service         = $service['departure_service'];
                 $arrival_service           = $service['arrival_service'];
@@ -1134,6 +1137,7 @@ class RosterController extends Controller
                         'roster_id'           => $roster->id,
                         'roster_service_id'   => $rosterService->id,
                         'employee_id'         => $employee_id,
+                        'department_id'       => $department_id,
                         'airline_id'          => $airline_id,
                         'flight_id'           => $flight_id,
                         'airport_id'          => $airport_id,
