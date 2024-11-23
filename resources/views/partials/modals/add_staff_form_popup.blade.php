@@ -63,7 +63,7 @@
                             ?>
                             <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-calc_time="{{ timeDiff($times['startTime'],$times['endTime']) }}" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-turnaround_service="{{ $flight->turnaround_service }}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
                                 @foreach ($filteredEmployees as $employee)
-                                    <option value="{{ $employee->id }}" >{{ $employee->first_name??'' }} {{ $employee->last_name??'' }}</option>
+                                    <option value="{{ $employee->id }}" data-department_id="{{ $employee->department_id??0 }}">{{ $employee->first_name??'' }} {{ $employee->last_name??'' }}</option>
                                 @endforeach
                             </select>
                         </div>
@@ -100,7 +100,7 @@
                     <div class="row mb-1">
                         <div class="col-10 p-0">
                             <div class="input-group align-items-style">
-                                <input type="hidden" name="employee_id[]" value="{{ $rosterService->employee_id }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-turnaround_service="{{ $flights[0]->turnaround_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service->service_id }}">
+                                <input type="hidden" name="employee_id[]" value="{{ $rosterService->employee_id }}" data-department_id="{{ $rosterService->department_id??0 }}" data-arrival_service="{{ $flights[0]->arrival_service }}" data-turnaround_service="{{ $flights[0]->turnaround_service }}" data-departure_service="{{$flights[0]->departure_service}}" data-service_id="{{ $rosterService->service->service_id }}">
                                 <label>{{ $rosterService->get_employee->first_name??'' }} {{ $rosterService->get_employee->last_name??'' }}</label>&nbsp;
                                 <button class="rounded deleteBtn removeRow mb-1 mt-1 h-15 fs-9">X</button>
                             </div>
@@ -293,7 +293,7 @@
                     selectedOptions.each(function() {
                         var employee_id = $(this).val();
                         var employee_name = $(this).text();
-
+                        var department_id = $(this).data('department_id');
                         let serviceKey = `${abbr}-${service_id}-${departure_service}-${arrival_service}-${turnaround_service}`;
 
                         uniqueServices[serviceKey] = (uniqueServices[serviceKey] || 0) + 1;
@@ -309,7 +309,7 @@
                                     <div class="row mb-1">
                                         <div class="col-10 p-0">
                                             <div class="input-group align-items-style">
-                                                <input type="hidden" name="employee_id[]" value="` + employee_id + `" data-arrival_service="` + arrival_service + `" data-turnaround_service="` + turnaround_service + `" data-departure_service="` + departure_service + `" data-service_id="` + service_id + `">
+                                                <input type="hidden" name="employee_id[]" value="` + employee_id + `"  data-department_id="` + department_id + `" data-arrival_service="` + arrival_service + `" data-turnaround_service="` + turnaround_service + `" data-departure_service="` + departure_service + `" data-service_id="` + service_id + `">
                                                 <label>` + employee_name + `</label>
                                             </div>
                                         </div>
@@ -473,7 +473,8 @@
                         departure_service: $(this).data('departure_service'),
                         arrival_service  : $(this).data('arrival_service'),
                         turnaround_service: $(this).data('turnaround_service'),
-                        employee_id      : $(this).val()
+                        employee_id      : $(this).val(),
+                        department_id    : $(this).data('department_id')
                     };
                 }).get();
 
