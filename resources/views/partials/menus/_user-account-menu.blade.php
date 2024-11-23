@@ -1,10 +1,12 @@
 @php
 
   $userId = Auth::user()->id;
+  $today = now()->format('Y-m-d');
+
   $employee = \DB::table('hrm_employees')->where('user_id', $userId)->first();
   $attendance = \DB::table('attendances')
     ->where('employee_id', $employee->id)
-    // ->where('date', now()->format('Y-m-d')) // Format today's date to match the stored format
+     ->where('date', $today) // Format today's date to match the stored format
     // ->where('date', now()->format('j-M-y')) // Format today's date to match the stored format
     ->first();
 
