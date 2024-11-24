@@ -376,6 +376,8 @@
 <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="imageEditorModalLabel"
     aria-hidden="true">
     <div class="modal-dialog modal-lg">
+        <input type="hidden" name="user_profile_image" value="profile_image">
+        <input type="text" name="email" id="email" value="{{ $userDetail->id }}">
         <div class="modal-content">
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-light" id="imageEditorModalLabel">
@@ -630,9 +632,17 @@
                     const formData = new FormData();
                     formData.append('profile', blob, 'profile.png'); // Appending the cropped image
 
+                     // Retrieve hidden input values
+                        const userProfile = document.querySelector('input[name="user_profile_image"]').value;
+                        const email = document.querySelector('#email').value;
+
+                        // Append hidden input values to FormData
+                        formData.append('user_profile_image', userProfile);
+                        formData.append('email', email);
+
                     // Make the AJAX request
                     $.ajax({
-                        url: '/hr/edit-profile', // Adjust to match your route
+                        url: '/hr/update-user-profile', // Adjust to match your route
                         method: 'POST',
                         data: formData,
                         processData: false,

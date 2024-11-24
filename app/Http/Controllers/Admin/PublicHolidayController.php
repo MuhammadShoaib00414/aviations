@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Admin\Airport;
+use App\Models\Admin\Flight;
 use App\Models\Department;
 use App\Models\SubDepartment;
 use Illuminate\Http\Request;
@@ -18,6 +19,7 @@ class PublicHolidayController extends Controller
     {
         $publicHolidays = PublicHoliday::all();
         $airports = Airport::where('handling_airport',1)->get();
+    
         return view('pages.apps.public-holiday.publicholiday', compact('publicHolidays','airports'));
     }
 
@@ -38,13 +40,12 @@ class PublicHolidayController extends Controller
             'date' => 'required|date',
             'notes' => 'nullable|string',
         ]);
-
         try {
             // Create a new PublicHoliday instance
             $publicHoliday = new PublicHoliday();
             $publicHoliday->name = $request->name;
             $publicHoliday->abbr = $request->abbr;
-            $publicHoliday->station_id = $request->station_id;
+            $publicHoliday->station_id = json_encode($request->airline_ids);
             $publicHoliday->date = $request->date;
             $publicHoliday->notes = $request->notes;
             $publicHoliday->user_id = \Auth::id();
@@ -85,7 +86,7 @@ class PublicHolidayController extends Controller
             // Update the PublicHoliday fields
             $publicHoliday->name = $request->name;
             $publicHoliday->abbr = $request->abbr;
-            $publicHoliday->station_id = $request->station_id;
+            $publicHoliday->station_id = json_encode($request->airline_ids);
             $publicHoliday->date = $request->date;
             $publicHoliday->notes = $request->notes;
             $publicHoliday->save();
