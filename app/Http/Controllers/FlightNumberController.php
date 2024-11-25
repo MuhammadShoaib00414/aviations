@@ -443,18 +443,28 @@ class FlightNumberController extends Controller
             $ids = $request->input('ids');
             FlightNumber::whereIn('id', $ids)->delete();
             $reply = 1;
-            $msg = "Flight Number has been deleted.";
+            Flasher::addSuccess('Flight number deleted successfully!');
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            Flasher::addError('Flight number not found!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
         /*try {
             $ids = $request->input('ids');

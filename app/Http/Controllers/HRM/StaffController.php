@@ -589,7 +589,7 @@ class StaffController extends Controller
         $leavetypes = LeaveType::get();
         $day_off = EmployeeOffDay::where('employee_id', $id)->first();
         $user = \Auth::user();
-      
+
 
 
         return view(
@@ -2007,8 +2007,8 @@ class StaffController extends Controller
     }
 
 
-    
-   
+
+
     public function hrAttachLicense(Request $request)
     {
 
@@ -2180,134 +2180,7 @@ class StaffController extends Controller
     // Office Duties Report
 
 
-    public function staffOfficeDutiesAleem(Request $request)
-    {
-        $user_id = Auth::user();
-        $employee = Employee::where('user_id', $user_id->id)->first();
-
-        // Convert the date range into 'Y-m-d' format for comparison
-        $from_date = date('Y-m-d', strtotime($request->from_date));
-        $to_date = date('Y-m-d', strtotime($request->to_date));
-
-        // Fetch roster duties based on the date range
-        $rosterDuties = RosterServiceClient::where('employee_id', $employee->id)
-            ->with(['rosterService.flight', 'rosterService.slaService'])
-            ->whereHas('roster', function ($query) {
-                $query->where('status', '1');
-            })
-            ->whereBetween('date', [$from_date, $to_date])
-            ->get();
-
-        $data = $rosterDuties->map(function ($duty) {
-
-
-            $roster = Roster::where('id', $duty->roster_id)->first();
-
-
-            // Show Detail Section
-            if ($roster->type == 1) {
-                // Roster Duty Data
-                $flight = $duty->rosterService->flight;
-                $flight_info = $flight->flight_info;
-
-                $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
-                $arrivalAirport = Airport::where('id', $flight->arrival_airport_id)->first();
-
-
-                $slaService = $duty->rosterService->slaService;
-                if ($slaService->turnaround_service == 1) {
-                    $serviceType = 'TURNAROUND';
-                    $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
-                } elseif ($slaService->departure_service == 1) {
-                    $serviceType = 'DEPARTURE';
-                    $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
-                } elseif ($slaService->arrival_service == 1) {
-                    $serviceType = 'ARRIVAL';
-                    $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
-                }
-
-                //Show Detail
-                $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
-                    '<div class="d-flex">' .
-                    '<div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">' .
-                    $serviceType . '</div>' . $scheduledTime . '</div>';
-
-                // Show Airline
-                $airline = Airline::where('id', $flight->airline_id)->first();
-                $airline_icao = $airline->icao ?? '-';
-
-                // Show Serive
-                $service_abbr = $slaService->abbr ?? '-';
-
-
-            } else {
-                // Office Duty Data
-
-                // Get Condition
-                $condition = Condition::where('id', $duty->condition_id)->first();
-                $condition_name = $condition->name ?? '-';
-
-                // Show Detail
-                $detail = $condition_name;
-
-                // Show Airline
-                $airline = Airline::where('id', $duty->airline_id)->first();
-                $airline_icao = $airline->icao ?? '-';
-
-                // Show Service
-                $service = Service::where('id', $duty->sla_id)->first();
-                $service_abbr = $service->abbr ?? '-';
-
-
-            }
-
-            // Show Time In and Time Out
-            $timeIn = date('d-M-Y h:i', strtotime($duty->time_in));
-            $timeOut = date('d-M-Y h:i', strtotime($duty->time_out));
-
-            // Show Actual Time In and Action Time Out
-            $actualTimeIn = $duty->actual_time_in ? date('d-M-Y h:i', strtotime($duty->actual_time_in)) : '-';
-            $actualTimeOut = $duty->actual_time_out ? date('d-M-Y h:i', strtotime($duty->actual_time_out)) : '-';
-
-
-            // Show Break
-
-            $totalBreakMinutes = 0;
-
-            $breaks = StaffBreak::where('roster_service_employee_id', $duty->id)->get();
-
-            foreach ($breaks as $break) {
-                $breakStart = Carbon::parse($break->from);
-                $breakEnd = Carbon::parse($break->to);
-
-                // Calculate total break minutes
-                $totalBreakMinutes += $breakEnd->diffInMinutes($breakStart);
-            }
-
-            $totalBreakHours = floor($totalBreakMinutes / 60);
-
-            $totalBreakMinutes = $totalBreakMinutes % 60; // Remaining minutes after converting to hours
-
-            $totalBreakTime = sprintf('%02d:%02d', $totalBreakHours, $totalBreakMinutes);
-
-
-            return [
-                'date' => date('d-M-Y', strtotime($duty->date)),
-                'detail' => $detail,
-                'airline' => $airline_icao,
-                'service' => $service_abbr,
-                'pln_start_datetime' => $timeIn,
-                'act_start_datetime' => $actualTimeIn,
-                'pln_release_datetime' => $timeOut,
-                'act_release_datetime' => $actualTimeOut,
-                'break_time' => $totalBreakTime,
-                'rmks' => $duty->remark ?? '-',
-            ];
-        });
-
-
-        return response()->json($data);
-    }
+ 
 
     public function staffOfficeDuties(Request $request)
     {
@@ -2692,23 +2565,29 @@ class StaffController extends Controller
     public function storeMyDuties(Request $request)
     {
 
+        $rosterEmployee = RosterServiceClient::find($request->roster_id);
 
-        $rosterEmployee = RosterServiceClient::where('id', $request->roster_id)->first();
-        $rosterEmployee->actual_time_in = $request->actual_start ?? $rosterEmployee->actual_time_in;
-        $rosterEmployee->actual_time_out = $request->actual_end ?? $rosterEmployee->actual_time_out;
-        $rosterEmployee->remark = $request->remark ?? $rosterEmployee->remark;
-        $rosterEmployee->save();
+        if ($rosterEmployee) {
+            // Update the roster service client details
+            $rosterEmployee->actual_time_in = $request->actual_start ?? $rosterEmployee->actual_time_in;
+            $rosterEmployee->actual_time_out = $request->actual_end ?? $rosterEmployee->actual_time_out;
+            $rosterEmployee->remark = $request->remark ?? $rosterEmployee->remark;
+            $rosterEmployee->save();
 
-        if (isset($request->from, $request->to)) {
-            $break = new StaffBreak();
-            $break->roster_service_employee_id = $rosterEmployee->id;
-            $break->date = now();
-            $break->from = $request->from;
-            $break->to = $request->to;
-            $break->save();
+            // Save break details if both "from" and "to" times are provided
+            if (!empty($request->from) && !empty($request->to)) {
+                $break = new StaffBreak();
+                $break->roster_service_employee_id = $rosterEmployee->id;
+                $break->date = now();
+                $break->from = $request->from;
+                $break->to = $request->to;
+                $break->save();
+            }
+
+            return redirect()->back()->with('success', 'Duties updated successfully.');
+        } else {
+            return redirect()->back()->with('error', 'Roster Service Client not found.');
         }
-
-        return redirect()->back()->with('success', 'Duties updated successfully');
     }
 
     public function updateActualTimes(Request $request)
@@ -2740,21 +2619,14 @@ class StaffController extends Controller
     // Attendance Time In
     public function timeIn(Request $request)
     {
+//        dd($request->all());
 
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
 
-        $attendance = Attendance::where('employee_id', $employee->id)
-            ->where('date', now()->format('j-M-y')) // Format today's date to match stored format
-            ->first();
-
-        if ($attendance) {
-            return redirect()->back()->with('error', 'You have already clocked in today.');
-        }
-
         $attendance = new Attendance();
         $attendance->employee_id = $employee->id;
-        $attendance->date = now()->format('j-M-y');
+        $attendance->date = now()->format('Y-m-d');
         $attendance->time_in = now();
         $attendance->save();
         return redirect()->back()->with('success', 'Time In recorded successfully.');
@@ -2767,7 +2639,7 @@ class StaffController extends Controller
 
         // Find today's attendance record
         $attendance = Attendance::where('employee_id', $employee->id)
-            ->where('date', now()->format('j-M-y')) // Format today's date to match stored format
+            ->where('date', now()->format('Y-m-d')) // Format today's date to match stored format
             ->first();
 
         $attendance->time_out = now();

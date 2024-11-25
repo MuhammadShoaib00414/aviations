@@ -167,7 +167,7 @@
                             </div>
                             <label class="w-150px" for="cInput">C</label>
                             <div class="input-group">
-                                <input type="number" class="rounded input w-85px me-2" id="cInput">
+                                <input type="number" class="rounded input w-85px me-2" id="cInput" value="0">
                             </div>
                             <label class="w-150px" for="wInput">W</label>
                             <div class="input-group">
@@ -175,7 +175,7 @@
                             </div>
                             <label class="w-150px" for="yInput">Y</label>
                             <div class="input-group">
-                                <input type="number" class="rounded input w-85px" id="yInput">
+                                <input type="number" class="rounded input w-85px" id="yInput" value="120">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
@@ -288,7 +288,7 @@
                             },
                             error: function (xhr, status, error) {
                                 console.error('Error deleting aircraft Type:', error);
-                                toastr.error("Failed to delete aircraft Type.");
+                                // toastr.error("Failed to delete aircraft Type.");
                             }
                         });
                     }
@@ -384,7 +384,7 @@
                     },
                     error: function (xhr, status, error) {
                         console.error('Error' + (id ? 'update' : 'save') + 'aircraft Type:', error);
-                        toastr.error('Failed to ' + (id ? 'update' : 'save') + ' aircraft type');
+                        // toastr.error('Failed to ' + (id ? 'update' : 'save') + ' aircraft type');
                     }
                 });
             }
