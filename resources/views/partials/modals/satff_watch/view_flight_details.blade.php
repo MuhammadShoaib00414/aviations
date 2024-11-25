@@ -1,10 +1,10 @@
 <div class="row justify-content-between">
     <div class="col-lg-8 col-sm-6">
         <div class="d-flex">
-            <img class="w-90px" src="{{ asset('storage/airline_img/'.$flights[0]->airline_picture) }}">
+            <img class="w-90px" src="{{ asset('storage/airline_img/'.$sla[0]->airline_picture) }}">
             <div class="d-flex flex-column">
-                <h4 class="mb-0">{{ $flights[0]->airline_name }}</h4>
-                <h6 class="mb-0 fw-normal fs-7">{{ $flights[0]->airline_icao }} | {{ $flights[0]->airline_iata }}</h6>
+                <h4 class="mb-0">{{ $sla[0]->airline_name }}</h4>
+                <h6 class="mb-0 fw-normal fs-7">{{ $sla[0]->airline_icao }} | {{ $sla[0]->airline_iata }}</h6>
             </div>
         </div>
     </div>
@@ -39,7 +39,7 @@
             </div>
         </div>
     </div>
-    @foreach ($flights as $key => $row)
+    @foreach ($sla as $key => $row)
           
         <div class="row">
             <div class="col-lg-3 col-sm-6 mt-2 px-1">
@@ -116,139 +116,4 @@
         </div>
     @endforeach
     </div>
-    {{-- <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="CKIN p-2 text-white text-center rounded d-flex justify-content-between" style="padding:0.5rem !important">
-            <span class="d-flex">
-                <span class="IconCircle bg-white h-20px w-20px pt-0">D</span>
-                <span class="ms-1">T-1</span>
-            </span>
-
-             <span>CKIN-3</span>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade2 text-white p-1 rounded text-center">
-            <h5 class="mb-0 text-white fs-7">2 h 30 m</h4>
-            <h6 class="mb-0 text-white fw-normal fs-9">Before Departure</h6>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade3 text-white p-1 rounded text-center">
-            <h5 class="mb-0 text-white fs-7">45 m</h4>
-                <h6 class="mb-0 text-white fw-normal fs-9">Before Departure</h6>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade4 text-white p-1 rounded text-center h-100 pt-3">
-            <h5 class="mb-0 text-white fs-7 h-100">3 h 15 m</h4>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="ADMN p-2 text-white text-center rounded d-flex justify-content-between" style="padding:0.5rem !important">
-            <span class="d-flex">
-                <span class="IconCircle bg-white h-20px w-20px pt-0">D</span>
-                <span class="ms-1">T-1</span>
-            </span>
-
-             <span>ADMN-2</span>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade2 text-white p-1 rounded text-center">
-            <h5 class="mb-0 text-white fs-7">1 h 30 m</h4>
-            <h6 class="mb-0 text-white fw-normal fs-9">Before Departure</h6>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade3 text-white p-1 rounded text-center">
-            <h5 class="mb-0 text-white fs-7">30 m</h4>
-                <h6 class="mb-0 text-white fw-normal fs-9">After Departure</h6>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade4 text-white p-1 rounded text-center h-100 pt-3">
-            <h5 class="mb-0 text-white fs-7 h-100">2 h</h4>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="GATE p-2 text-white text-center rounded d-flex justify-content-between" style="padding:0.5rem !important">
-            <span class="d-flex">
-                <span class="IconCircle bg-white h-20px w-20px pt-0">D</span>
-                <span class="ms-1">T-1</span>
-            </span>
-
-             <span>GATE-2</span>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade2 text-white p-1 rounded text-center">
-            <h5 class="mb-0 text-white fs-7">1 h</h4>
-            <h6 class="mb-0 text-white fw-normal fs-9">Before Departure</h6>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade3 text-white p-1 rounded text-center">
-            <h5 class="mb-0 text-white fs-7">0 m</h4>
-                <h6 class="mb-0 text-white fw-normal fs-9">After Departure</h6>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade4 text-white p-1 rounded text-center h-100 pt-3">
-            <h5 class="mb-0 text-white fs-7 h-100">1 h</h4>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="TRC p-2 text-white text-center rounded d-flex justify-content-between" style="padding:0.5rem !important">
-            <span class="d-flex">
-                <span class="IconCircle bg-white h-20px w-20px pt-0">A</span>
-                <span class="ms-1">T-1</span>
-            </span>
-
-             <span>TRC-2</span>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade2 text-white p-1 rounded text-center">
-            <h5 class="mb-0 text-white fs-7">45 m</h4>
-            <h6 class="mb-0 text-white fw-normal fs-9">Before Arrival</h6>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade3 text-white p-1 rounded text-center">
-            <h5 class="mb-0 text-white fs-7">0 m</h4>
-                <h6 class="mb-0 text-white fw-normal fs-9">After Arrival</h6>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade4 text-white p-1 rounded text-center h-100 pt-3">
-            <h5 class="mb-0 text-white fs-7 h-100">45 m</h4>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="LOFO p-2 text-white text-center rounded d-flex justify-content-between" style="padding:0.5rem !important">
-            <span class="d-flex">
-                <span class="IconCircle bg-white h-20px w-20px pt-0">A</span>
-                <span class="ms-1">T-1</span>
-            </span>
-
-             <span>LOFO-2</span>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade2 text-white p-1 rounded text-center">
-            <h5 class="mb-0 text-white fs-7">20 m</h4>
-            <h6 class="mb-0 text-white fw-normal fs-9">After Arrival</h6>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade3 text-white p-1 rounded text-center">
-            <h5 class="mb-0 text-white fs-7">1h 20 m</h4>
-                <h6 class="mb-0 text-white fw-normal fs-9">After Arrival</h6>
-        </div>
-    </div>
-    <div class="col-lg-3 col-sm-6 mt-2 px-1">
-        <div class="blueShade4 text-white p-1 rounded text-center h-100 pt-3">
-            <h5 class="mb-0 text-white fs-7 h-100">1 h 40 m</h4>
-        </div>
-    </div> --}}
 </div>
