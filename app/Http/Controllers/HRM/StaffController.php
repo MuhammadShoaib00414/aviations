@@ -2189,17 +2189,184 @@ class StaffController extends Controller
     // Office Duties Report
 
 
- 
+
+
+//    public function staffOfficeDuties(Request $request)
+//    {
+//        $user_id = Auth::user();
+//        $employee = Employee::where('user_id', $user_id->id)->first();
+//        $from_date = Carbon::parse($request->from_date);
+//        $to_date = Carbon::parse($request->to_date);
+//
+//
+//        $from_date_leave = ($request->from_date);
+//        $to_date_leave = ($request->to_date);
+//
+//        $employeeOffDays = \DB::table('employee_off_days')
+//            ->where('employee_id', $employee->id)
+//            ->value('off_days');
+//        $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
+//        $data = [];
+//        $currentDate = $from_date->copy();
+//        while ($currentDate->lte($to_date)) {
+//            $currentDayOfWeek = $currentDate->format('l'); // 'l' returns full day name (e.g., "Saturday")
+//            $duty = RosterServiceClient::where('employee_id', $employee->id)
+//                ->with(['rosterService.flight', 'rosterService.slaService'])
+//                ->whereHas('roster', function ($query) {
+//                    $query->where('status', '1');
+//                })
+//                ->whereDate('date', $currentDate->format('Y-m-d'))
+//                ->first();
+//            if ($duty) {
+//                $roster = Roster::where('id', $duty->roster_id)->first();
+//                if ($roster->type == 1) {
+//                    // Roster Duty Data
+//                    $flight = $duty->rosterService->flight;
+//                    $flight_info = $flight->flight_info;
+//
+//                    $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
+//                    $arrivalAirport = Airport::where('id', $flight->arrival_airport_id)->first();
+//
+//
+//                    $slaService = $duty->rosterService->slaService;
+//                    if ($slaService->turnaround_service == 1) {
+//                        $serviceType = 'TURNAROUND';
+//                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+//                    } elseif ($slaService->departure_service == 1) {
+//                        $serviceType = 'DEPARTURE';
+//                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+//                    } elseif ($slaService->arrival_service == 1) {
+//                        $serviceType = 'ARRIVAL';
+//                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
+//                    }
+//
+//                    //Show Detail
+//                    $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
+//                        '<div class="d-flex">' .
+//                        '<div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">' .
+//                        $serviceType . '</div>' . $scheduledTime . '</div>';
+//
+//                    // Show Airline
+//                    $airline = Airline::where('id', $flight->airline_id)->first();
+//                    $airline_icao = $airline->icao ?? '-';
+//
+//                    // Show Serive
+//                    $service_abbr = $slaService->abbr ?? '-';
+//                } else {
+//                    // Get Condition
+//                    $condition = Condition::where('id', $duty->condition_id)->first();
+//                    $condition_name = $condition->name ?? '-';
+//
+//                    // Show Detail
+//                    $detail = $condition_name;
+//
+//                    // Show Airline
+//                    $airline = Airline::where('id', $duty->airline_id)->first();
+//                    $airline_icao = $airline->icao ?? '-';
+//
+//                    // Show Service
+//                    $service = Service::where('id', $duty->sla_id)->first();
+//                    $service_abbr = $service->abbr ?? '-';
+//                }
+//                $timeIn = date('d-M-Y h:i', strtotime($duty->time_in));
+//                $actualTimeIn = $duty->actual_time_in ? date('d-M-Y h:i', strtotime($duty->actual_time_in)) : '-';
+//                $timeOut = date('d-M-Y h:i', strtotime($duty->time_out));
+//                $actualTimeOut = $duty->actual_time_out ? date('d-M-Y h:i', strtotime($duty->actual_time_out)) : '-';
+//                $totalBreakMinutes = 0;
+//                $breaks = StaffBreak::where('roster_service_employee_id', $duty->id)->get();
+//                foreach ($breaks as $break) {
+//                    $breakStart = Carbon::parse($break->from);
+//                    $breakEnd = Carbon::parse($break->to);
+//                    $totalBreakMinutes += $breakEnd->diffInMinutes($breakStart);
+//                }
+//                $totalBreakTime = sprintf('%02d:%02d', floor($totalBreakMinutes / 60), $totalBreakMinutes % 60);
+//                $isDayOff = in_array($currentDayOfWeek, $offDays);
+//                $data[] = [
+//                    'date' => $currentDate->format('d-M-Y') . ($isDayOff ? ' (Day Off)' : ''),
+//                    'detail' => $detail,
+//                    'airline' => $airline_icao,
+//                    'service' => $service_abbr,
+//                    'pln_start_datetime' => $timeIn,
+//                    'act_start_datetime' => $actualTimeIn,
+//                    'pln_release_datetime' => $timeOut,
+//                    'act_release_datetime' => $actualTimeOut,
+//                    'break_time' => $totalBreakTime,
+//                    'rmks' => $duty->remark ?? '-',
+//                ];
+//            } else {
+//                if (in_array($currentDayOfWeek, $offDays)) {
+//                    $data[] = [
+//                        'date' => $currentDate->format('d-M-Y'),
+//                        'detail' => '-',
+//                        'airline' => '-',
+//                        'service' => '-',
+//                        'pln_start_datetime' => '-',
+//                        'act_start_datetime' => 'Day Off',
+//                        'pln_release_datetime' => '-',
+//                        'act_release_datetime' => '-',
+//                        'break_time' => '-',
+//                        'rmks' => '-',
+//                    ];
+//                }
+//
+//                $onLeaves = $this->isOnLeaveDuringUserReport($from_date_leave, $to_date_leave, $employee);
+//
+//                foreach ($onLeaves as $leave) {
+//                    // Get the leave start and end dates
+//                    $start_date = Carbon::parse($leave->start_date);
+//                    $end_date = Carbon::parse($leave->end_date);
+//
+//                    // Loop through each day of the leave period
+//                    for ($date = $start_date; $date->lte($end_date); $date->addDay()) {
+//                        // Only add dates within the user-specified range
+//                        if ($date->between(Carbon::parse($from_date_leave), Carbon::parse($to_date_leave))) {
+//                            $formattedDate = $date->format('d-M-Y');
+//
+//                            // Check if this date already exists in $data to avoid duplicates
+//                            if (!collect($data)->contains('date', $formattedDate)) {
+//                                $data[] = [
+//                                    'date' => $formattedDate,
+//                                    'detail' => ' ',
+//                                    'airline' => ' ',
+//                                    'service' => ' ',
+//                                    'pln_start_datetime' => ' ',
+//                                    'act_start_datetime' => 'On Leave',
+//                                    'pln_release_datetime' => ' ',
+//                                    'act_release_datetime' => ' ',
+//                                    'break_time' => ' ',
+//                                    'rmks' => ' ',
+//                                ];
+//                            }
+//                        }
+//                    }
+//                }
+//
+//
+//
+//
+//
+//
+//
+//            }
+//
+//            // Move to the next day in the range
+//            $currentDate->addDay();
+//        }
+//
+//        return response()->json($data);
+//    }
 
     public function staffOfficeDuties(Request $request)
     {
         $user_id = Auth::user();
         $employee = Employee::where('user_id', $user_id->id)->first();
-        $from_date = Carbon::parse($request->from_date);
-        $to_date = Carbon::parse($request->to_date);
 
-        $from_date_leave = ($request->from_date);
-        $to_date_leave = ($request->to_date);
+        // Default date range: last 30 days
+        $from_date = $request->from_date ? Carbon::parse($request->from_date) : Carbon::now()->subDays(30);
+        $to_date = $request->to_date ? Carbon::parse($request->to_date) : Carbon::now();
+
+        $from_date_leave = $from_date->copy();
+        $to_date_leave = $to_date->copy();
 
         $employeeOffDays = \DB::table('employee_off_days')
             ->where('employee_id', $employee->id)
@@ -2207,6 +2374,7 @@ class StaffController extends Controller
         $offDays = $employeeOffDays ? json_decode($employeeOffDays, true) : [];
         $data = [];
         $currentDate = $from_date->copy();
+
         while ($currentDate->lte($to_date)) {
             $currentDayOfWeek = $currentDate->format('l'); // 'l' returns full day name (e.g., "Saturday")
             $duty = RosterServiceClient::where('employee_id', $employee->id)
@@ -2216,16 +2384,15 @@ class StaffController extends Controller
                 })
                 ->whereDate('date', $currentDate->format('Y-m-d'))
                 ->first();
+
             if ($duty) {
                 $roster = Roster::where('id', $duty->roster_id)->first();
                 if ($roster->type == 1) {
-                    // Roster Duty Data
                     $flight = $duty->rosterService->flight;
                     $flight_info = $flight->flight_info;
 
                     $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
                     $arrivalAirport = Airport::where('id', $flight->arrival_airport_id)->first();
-
 
                     $slaService = $duty->rosterService->slaService;
                     if ($slaService->turnaround_service == 1) {
@@ -2239,38 +2406,30 @@ class StaffController extends Controller
                         $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
                     }
 
-                    //Show Detail
                     $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
                         '<div class="d-flex">' .
                         '<div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">' .
                         $serviceType . '</div>' . $scheduledTime . '</div>';
 
-                    // Show Airline
                     $airline = Airline::where('id', $flight->airline_id)->first();
                     $airline_icao = $airline->icao ?? '-';
-
-                    // Show Serive
                     $service_abbr = $slaService->abbr ?? '-';
                 } else {
-                    // Get Condition
                     $condition = Condition::where('id', $duty->condition_id)->first();
                     $condition_name = $condition->name ?? '-';
-
-                    // Show Detail
                     $detail = $condition_name;
 
-                    // Show Airline
                     $airline = Airline::where('id', $duty->airline_id)->first();
                     $airline_icao = $airline->icao ?? '-';
-
-                    // Show Service
                     $service = Service::where('id', $duty->sla_id)->first();
                     $service_abbr = $service->abbr ?? '-';
                 }
+
                 $timeIn = date('d-M-Y h:i', strtotime($duty->time_in));
                 $actualTimeIn = $duty->actual_time_in ? date('d-M-Y h:i', strtotime($duty->actual_time_in)) : '-';
                 $timeOut = date('d-M-Y h:i', strtotime($duty->time_out));
                 $actualTimeOut = $duty->actual_time_out ? date('d-M-Y h:i', strtotime($duty->actual_time_out)) : '-';
+
                 $totalBreakMinutes = 0;
                 $breaks = StaffBreak::where('roster_service_employee_id', $duty->id)->get();
                 foreach ($breaks as $break) {
@@ -2280,6 +2439,7 @@ class StaffController extends Controller
                 }
                 $totalBreakTime = sprintf('%02d:%02d', floor($totalBreakMinutes / 60), $totalBreakMinutes % 60);
                 $isDayOff = in_array($currentDayOfWeek, $offDays);
+
                 $data[] = [
                     'date' => $currentDate->format('d-M-Y') . ($isDayOff ? ' (Day Off)' : ''),
                     'detail' => $detail,
@@ -2293,6 +2453,7 @@ class StaffController extends Controller
                     'rmks' => $duty->remark ?? '-',
                 ];
             } else {
+                // Handle day off or leave
                 if (in_array($currentDayOfWeek, $offDays)) {
                     $data[] = [
                         'date' => $currentDate->format('d-M-Y'),
@@ -2311,17 +2472,12 @@ class StaffController extends Controller
                 $onLeaves = $this->isOnLeaveDuringUserReport($from_date_leave, $to_date_leave, $employee);
 
                 foreach ($onLeaves as $leave) {
-                    // Get the leave start and end dates
                     $start_date = Carbon::parse($leave->start_date);
                     $end_date = Carbon::parse($leave->end_date);
 
-                    // Loop through each day of the leave period
                     for ($date = $start_date; $date->lte($end_date); $date->addDay()) {
-                        // Only add dates within the user-specified range
-                        if ($date->between(Carbon::parse($from_date_leave), Carbon::parse($to_date_leave))) {
+                        if ($date->between($from_date_leave, $to_date_leave)) {
                             $formattedDate = $date->format('d-M-Y');
-
-                            // Check if this date already exists in $data to avoid duplicates
                             if (!collect($data)->contains('date', $formattedDate)) {
                                 $data[] = [
                                     'date' => $formattedDate,
@@ -2339,21 +2495,14 @@ class StaffController extends Controller
                         }
                     }
                 }
-
-
-
-
-
-
-
             }
 
-            // Move to the next day in the range
             $currentDate->addDay();
         }
 
         return response()->json($data);
     }
+
 
 
     public function isOnLeaveDuringUserReport($from_date, $to_date, $employee)

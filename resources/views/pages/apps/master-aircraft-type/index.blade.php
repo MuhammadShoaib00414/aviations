@@ -378,13 +378,18 @@
                             location.reload();
                             $('#flash-message-container').html(response.flasher);
                         }
+                        else
+                        {
+                            $('#flash-message-container').html(response.flasher);
+                        }
                         // setTimeout(function () {
                         //     location.reload();
                         // }, 1000);
                     },
-                    error: function (xhr, status, error) {
-                        console.error('Error' + (id ? 'update' : 'save') + 'aircraft Type:', error);
-                        // toastr.error('Failed to ' + (id ? 'update' : 'save') + ' aircraft type');
+                    error: function (response) {
+                        if(response.error){
+                            $('#flash-message-container').html(response.flasher);
+                        }
                     }
                 });
             }
