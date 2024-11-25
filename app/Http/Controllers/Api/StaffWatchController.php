@@ -287,7 +287,7 @@ class StaffWatchController extends Controller
 
     public function slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type_name, $minutesDifference)
     {
-        $display = "<span></span><span>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
+        $display = "<span></span><span style='text-align: center;'>{$flight_info}<br><span>{$abbr}</span></span><span></span>";
         if ($minutesDifference > 60) {
             $display = "<span class='d-flex'>
                             <span class='ms-1 IconCircle'>{$service_type}</span>
@@ -311,7 +311,7 @@ class StaffWatchController extends Controller
                         </span>
                         <span class='text-center'>{$flight_info}<br><span>{$aircraft_type_name}</span></span>";
         }
-        $display="<div class='col-sm-12 flightStandard dep' style='padding: 0px 4px;'>{$display}</div>";
+        $display="<div class='col-sm-12 flightStandard dep' style='padding: 0px 2px;'>{$display}</div>";
         return $display;
     }
     public function addNewFormPopup(Request $request)

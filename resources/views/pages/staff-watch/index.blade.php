@@ -53,7 +53,7 @@
             }
 
             .timeline-event.timeline-event-range.ui-widget.ui-state-default {
-                min-width: 40px !important;
+                min-width: 38px !important;
                 font-family: sans-serif;
             }
 
