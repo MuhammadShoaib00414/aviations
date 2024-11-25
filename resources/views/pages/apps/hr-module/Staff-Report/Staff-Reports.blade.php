@@ -1154,10 +1154,7 @@
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
+                              
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
                                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
