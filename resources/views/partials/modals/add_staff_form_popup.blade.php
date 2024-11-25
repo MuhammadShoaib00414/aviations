@@ -40,7 +40,7 @@
                 <div class="row justify-content-center mb-2">
                     <div class="col-12 text-start">
                      
-                        <div class="oceanBg text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">{{ $flight->abbr }}-{{ ($flight->dep_staff_req??0) + ($flight->arr_staff_req??0) + ($flight->turn_staff_req??0) }}</div>
+                        <div class="{{ $flight->abbr }} text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center">{{ $flight->abbr }}-{{ ($flight->dep_staff_req??0) + ($flight->arr_staff_req??0) + ($flight->turn_staff_req??0) }}</div>
                     </div>
                 </div>
                 <div class="row justify-content-center mb-1">
@@ -94,7 +94,7 @@
                 <div class="col-sm-4 mt-2">
                     <div class="row mb-2">
                         <div class="col-10 p-0">
-                            <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $rosterService->service->sla_service->abbr??'' }} </div>
+                            <div class="{{ $rosterService->service->sla_service->abbr }}  text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">{{ $rosterService->service->sla_service->abbr??'' }} </div>
                         </div>
                     </div>
                     <div class="row mb-1">
@@ -303,7 +303,7 @@
                                 <div class="col-sm-4 mt-2">
                                     <div class="row mb-2">
                                         <div class="col-10 p-0">
-                                            <div class="label-warning-PlnStaff text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">` + abbr + `</div>
+                                            <div class="` + abbr + ` text-white rounded h-25px fs-7 d-flex justify-content-center align-items-center text-center mt-3">` + abbr + `</div>
                                         </div>
                                     </div>
                                     <div class="row mb-1">

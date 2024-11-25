@@ -848,6 +848,7 @@ div.timeline-frame div.CKIN {
 /*Trainees*/
 .CKIN-T,
 .GATE-T,
+.LOFO-T,
 .TKTG-T,
 .TRC-T,
 div.timeline-frame div.CKIN-T,
@@ -880,6 +881,12 @@ div.timeline-frame div.TKTG {
 .TRC,
 div.timeline-frame div.TRC {
     background: #8f5e04d1;
+    border-width: 0 !important;
+    padding: 0 !important;
+}
+.QHOST,
+div.timeline-frame div.QHOST {
+    background: #d47a04;
     border-width: 0 !important;
     padding: 0 !important;
 }
@@ -998,6 +1005,7 @@ div.timeline-frame div.TURN {
 /*Trainees*/
 .CKIN-T .IconCircle.bg-white,
 .GATE-T .IconCircle.bg-white,
+.LOFO-T .IconCircle.bg-white,
 .TKTG-T .IconCircle.bg-white,
 .TRC-T .IconCircle.bg-white,
 div.timeline-frame div.CKIN-T .IconCircle.bg-white,

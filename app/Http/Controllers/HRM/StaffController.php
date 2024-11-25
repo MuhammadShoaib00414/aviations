@@ -638,7 +638,6 @@ class StaffController extends Controller
 
     public function edit($id)
     {
-
         $id = Crypt::decrypt($id);
 
         // if (\Auth::user()->can('Edit Employee')) {
@@ -763,6 +762,15 @@ class StaffController extends Controller
             ->orwhere('to_date_time', '!=', null)
             ->orderBy('time_index')
             ->get();
+        //     dd($employeenotavailabilityDate,$id);
+        $employeenotavailabilityDate = EmployeeNotAvailability::where('employee_id', $id)
+            ->where(function ($query) {
+                $query->where('from_date_time', '!=', null)
+                    ->orWhere('to_date_time', '!=', null);
+            })
+            ->orderBy('time_index')
+            ->get();
+// dd($employeenotavailabilityDate,$id);
         $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
         $allLeaveQuery = LocalLeave::query()
@@ -1033,6 +1041,7 @@ class StaffController extends Controller
             ->orwhere('to_date_time', '!=', null)
             ->orderBy('time_index')
             ->get();
+       
         $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
         $allLeaveQuery = LocalLeave::query()

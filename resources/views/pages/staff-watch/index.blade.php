@@ -53,7 +53,7 @@
             }
 
             .timeline-event.timeline-event-range.ui-widget.ui-state-default {
-                min-width: 40px !important;
+                min-width: 38px !important;
                 font-family: sans-serif;
             }
 
@@ -619,26 +619,8 @@
                                 });
                             }
                         }
-                        if (key === "view") {
-                            $.ajax({
-                                url: "{{url('api/staff-watch/view-flight-details')}}",
-                                method: 'GET',
-                                success: function (data) {
-                                    $("#viewStaffModalMain").removeClass('Width60');
-                                    $("#viewStafffFormBody").html(data);
-                                    $("#viewStaffModalMain").modal('show');
-                                    $('#loader').hide();
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
-                        }
                     },
                     items: {
-                        "view": {name: "View ALL SLA", icon: "paste"},
                         "new": {name: "Assign Staff", icon: "add"}
                     }
                 });
@@ -805,7 +787,7 @@
                                 url: "{{url('api/staff-watch/view-flight-staff-details')}}",
                                 method: 'GET',
                                 success: function (data) {
-                                    $("#viewStaffModalMain").addClass('Width60');
+                                    // $("#viewStaffModalMain").removeClass('Width60');
                                     $("#viewStafffFormBody").html(data);
                                     $("#viewStaffModalMain").modal('show');
                                     $('#loader').hide();
@@ -819,7 +801,7 @@
                         }
                     },
                     items: {
-                        "view": {name: "View ALL SLA", icon: "paste"},
+                        // "view": {name: "View ALL SLA", icon: "paste"},
                         "new": {name: "Edit SLA", icon: "add"},
                         "remove": {name: "Remove SLA", icon: "delete"}
                     }

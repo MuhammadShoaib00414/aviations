@@ -354,21 +354,50 @@
             return `${year}-${month}-${day}`;
         }
 
-        function openModal() {
-            $.ajax({
-                url: "{{url('api/staff-watch/view-flight-details')}}",
-                method: 'GET',
-                success: function (data) {
-                    $("#viewStafffFormBody").html(data);
-                    $("#viewStaffModalMain").modal('show');
-                    $('#loader').hide();
-                },
-                error: function (xhr, status, error) {
-                    $('#loader').hide();
-                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                }
-            });
+        function openModal(element) {
+            let airline_id = $(element).attr('data-airline_id');
+            if (airline_id) {
+                $('#loader').show();
+                let date = $('.dateFilter').val()
+                let airport_id = $('#airport').find(":selected").val()
+                let airport_name = $('#airport').find(":selected").text();
+                $.ajax({
+                    url: "{{url('api/staff-watch/view-flight-details')}}",
+                    method: 'GET',
+                    data: {
+                        'airline_id': airline_id,
+                        'airport_id': airport_id,
+                        'airport_name': airport_name,
+                        'date': date
+                    },
+                    success: function (data) {
+                        $("#viewStafffFormBody").html(data);
+                        $("#viewStaffModalMain").modal('show');
+                        $('#loader').hide();
+                    },
+                    error: function (xhr, status, error) {
+                        $('#loader').hide();
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            }else{
+                $.ajax({
+                                url: "{{url('api/staff-watch/view-flight-staff-details')}}",
+                                method: 'GET',
+                                success: function (data) {
+                                    // $("#viewStaffModalMain").removeClass('Width60');
+                                    $("#viewStafffFormBody").html(data);
+                                    $("#viewStaffModalMain").modal('show');
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
+            }
         }
 
         $(function() {

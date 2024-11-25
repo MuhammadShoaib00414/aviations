@@ -190,7 +190,7 @@
                                             @endphp
 
                                             @php
-                                                $index = 1;
+                                                $indexData = 1;
                                             @endphp
                                             @foreach ($employeeRostersGrouped as $date => $rosters)
                                                 @php
@@ -348,7 +348,7 @@
                                                     data-bs-target="#collapse_{{ $date }}_{{ $employeeId }}"
                                                     aria-expanded="false"
                                                     aria-controls="collapse_{{ $date }}_{{ $employeeId }}">
-                                                    <td style="padding: 3px 8px!important;">{{ $index }}</td>
+                                                    <td style="padding: 3px 8px!important;">{{ $indexData }}</td>
                                                     <td style="padding: 3px 8px!important;">
                                                         <div class="deleteBtn rounded py-1 w-75px">Night</div>
                                                     </td>
@@ -380,7 +380,9 @@
                                                     <td style="padding: 3px 8px!important;">
                                                         {{ $rosters->first()->roster->min_res_time ?? '0' }}</td>
                                                 </tr>
-
+                                                @php
+                                                    $indexData++;
+                                                @endphp
                                                 <tr class="collapse"
                                                     id="collapse_{{ $date }}_{{ $employeeId }}">
                                                     <td style="padding: 3px 8px!important;" colspan="10">
