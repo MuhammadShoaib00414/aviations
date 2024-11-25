@@ -959,11 +959,12 @@
                                 ids: [selectedId],
                                 _token: "{{ csrf_token() }}"
                             },
-                            success: function (data) {
-                                delayTable.ajax.reload();
-                                $('body').append(response.flasher);
-
-
+                            success: function (response) {
+                                if (response.success)
+                                {
+                                    delayTable.ajax.reload();
+                                    $('#flash-message-container').html(response.flasher);
+                                }
                             },
                             error: function (xhr, status, error) {
                                 console.error(xhr.responseText);

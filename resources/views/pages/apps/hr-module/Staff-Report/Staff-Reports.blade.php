@@ -370,6 +370,89 @@
                 {{-- Hours Report Tab --}}
                 <div class="tab-pane fade show active" id="Hours-Report" role="tabpanel"
                      aria-labelledby="flightsTab-tab">
+                    <div class="row mb-2 mt-4">
+                        <div class="col ms-0 searchCol ps-lg-10">
+                            <div class="d-flex align-items-center position-relative my-1">
+
+                                <input type="text" data-kt-docs-table-filter="search" id="hoursSearch" name="datatables-search"
+                                       class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                            </div>
+                        </div>
+                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-11">
+                            <div class="d-flex justify-content-end exportBtns s9">
+                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
+                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                    <i class="ki-duotone ki-exit-up fs-2">
+                                        <span class="path1"></span>
+                                        <span class="path2"></span>
+                                    </i>
+                                    Export
+                                </button>
+                                <div id="kt_datatable_export_menu"
+                                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                     data-kt-menu="true">
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                            clipboard</a>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                            Excel</a>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                            CSV</a>
+                                    </div>
+                                    <div class="menu-item px-3">
+                                        <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                            PDF</a>
+                                    </div>
+                                </div>
+                                <div id="kt_datatable_export_buttons" class="d-none"></div>
+                                <div data-kt-docs-table-toolbar="base">
+                                    <button type="button" class="btn btn-primary btn-sm w-95px"
+                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                        <i class="ki-duotone ki-filter fs-2">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                        Filters
+                                    </button>
+                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
+                                         data-kt-menu="true" id="kt-toolbar-filter">
+                                        <div class="px-7 py-5">
+                                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                        </div>
+                                        <div class="separator border-gray-200"></div>
+                                        <div class="px-7 py-5">
+                                            <section class="mb-10">
+                                                <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                                <div class="d-flex flex-column flex-wrap fw-semibold">
+                                                    <select class="form-select form-select-sm form-select-solid"
+                                                            name="filter_status" id="filter_status">
+                                                        <option selected="" value="Y">Online</option>
+                                                        <option value="N">Offline</option>&gt;
+                                                    </select>
+                                                </div>
+                                            </section>
+
+                                            <div class="d-flex justify-content-end">
+                                                <button
+                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                    data-kt-menu-dismiss="true"
+                                                    data-kt-docs-table-filter="reset">Reset
+                                                </button>
+                                                <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                        data-kt-menu-dismiss="true"
+                                                        data-kt-docs-table-filter="filter">Apply
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                     <div class="data-table table-responsive  ">
                         <table id="rosterHoursReportTable"
                                class="table dataTable tableStandard table-bordered border-dark mt-0 align-middle">
@@ -418,11 +501,8 @@
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+
+                                <input type="text" data-kt-docs-table-filter="search" id="exportTableSearch" name="datatables-search"
                                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
@@ -538,11 +618,8 @@
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+
+                                <input type="text" data-kt-docs-table-filter="search" id="sattAllocationSearch" name="datatables-search"
                                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
@@ -648,11 +725,8 @@
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+
+                                <input type="text" data-kt-docs-table-filter="search" id="byStaffSearch" name="datatables-search"
                                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
@@ -813,11 +887,8 @@
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+
+                                <input type="text" data-kt-docs-table-filter="search" id="offlicDutySearch" name="datatables-search"
                                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
@@ -939,11 +1010,7 @@
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                <input type="text" data-kt-docs-table-filter="search" id="airlineSearch" name="datatables-search"
                                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
@@ -1047,11 +1114,8 @@
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+
+                                <input type="text" data-kt-docs-table-filter="search" id="byFlightSearch" name="datatables-search"
                                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
@@ -1154,8 +1218,8 @@
                     <div class="row mb-2 mt-4">
                         <div class="col ms-0 searchCol ps-lg-10">
                             <div class="d-flex align-items-center position-relative my-1">
-                              
-                                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+
+                                <input type="text" data-kt-docs-table-filter="search" id="flightDateSearch" name="datatables-search"
                                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
@@ -1487,7 +1551,7 @@
             }
 
             // Initialize the DataTable with the new form data
-            $('#rosterHoursReportTable').DataTable({
+           var hoursTable= $('#rosterHoursReportTable').DataTable({
                 processing: true,
                 searching: true,
                 paging: true,
@@ -1599,6 +1663,11 @@
                 ],
 
             });
+
+            // Search functionality for the by Staff table
+            $('#hoursSearch').on('keyup', function() {
+                hoursTable.search($('#hoursSearch').val()).draw();
+            });
         }
 
 
@@ -1613,7 +1682,7 @@
             }
 
             // Initialize DataTable if it hasn't been initialized already
-            $('#staffExportRosterTable').DataTable({
+          var staffExportTable =  $('#staffExportRosterTable').DataTable({
                 processing: true,
                 searching: true,
                 paging: true,
@@ -1623,7 +1692,7 @@
                     [10, 25, 50, 100, 500, "All"]
                 ],
                 fixedHeader: true,
-                scrollX: true,
+                // scrollX: true,
                 fixedColumns: {
                     leftColumns: 4
                 },
@@ -1654,6 +1723,10 @@
                 }]
             });
 
+            // Search functionality for the by Staff table
+            $('#exportTableSearch').on('keyup', function() {
+                staffExportTable.search($('#exportTableSearch').val()).draw();
+            });
 
 
             // });
@@ -1669,7 +1742,7 @@
                     $('#staffAllocationTable').DataTable().destroy();
                 }
 
-                $('#staffAllocationTable').DataTable({
+             var staffAllocationTable=   $('#staffAllocationTable').DataTable({
                         processing: true,
                         searching: true,
                         paging: true,
@@ -1679,7 +1752,7 @@
                             [10, 25, 50, 100, 500, "All"]
                         ],
                         fixedHeader: true,
-                        scrollX: true,
+                        // scrollX: true,
                         fixedColumns: {
                             leftColumns: 3
                         },
@@ -1714,6 +1787,11 @@
                         }]
                     });
 
+                // Search functionality for the by Staff table
+                $('#sattAllocationSearch').on('keyup', function() {
+                    staffAllocationTable.search($('#sattAllocationSearch').val()).draw();
+                });
+
             // });
         }
 
@@ -1726,7 +1804,7 @@
                     $('#byStaffTable').DataTable().destroy(); // Destroy previous instance if it exists
                 }
 
-                $('#byStaffTable').DataTable({
+             var byStafftable =  $('#byStaffTable').DataTable({
                     processing: true,
                     searching: true,
                     paging: true,
@@ -1814,6 +1892,11 @@
                     ]
                 });
 
+            // Search functionality for the by Staff table
+            $('#byStaffSearch').on('keyup', function() {
+                byStafftable.search($('#byStaffSearch').val()).draw();
+            });
+
             // });
         }
 
@@ -1826,7 +1909,7 @@
                         .destroy(); // Destroy previous instance if it exists
                 }
 
-                $('#officeDutyTable').DataTable({
+               var officeDutyTable = $('#officeDutyTable').DataTable({
                     processing: true,
                     searching: true,
                     paging: true,
@@ -1918,6 +2001,11 @@
                     ]
                 });
 
+                // Search functionality for the Airline table
+                $('#offlicDutySearch').on('keyup', function() {
+                    officeDutyTable.search($('#offlicDutySearch').val()).draw();
+                });
+
             // });
         }
 
@@ -1931,7 +2019,7 @@
                         .destroy(); // Destroy previous instance if it exists
                 }
 
-                $('#airlineDataTable').DataTable({
+              var airlineTable =  $('#airlineDataTable').DataTable({
                     processing: true,
                     searching: true,
                     paging: true,
@@ -1979,6 +2067,11 @@
                     ]
                 });
 
+                // Search functionality for the Airline table
+                $('#airlineSearch').on('keyup', function() {
+                    airlineTable.search($('#airlineSearch').val()).draw();
+                });
+
             // });
 
         }
@@ -2009,10 +2102,6 @@
                         url: '/get-flight-data',
                         type: 'GET',
                         data: formData,
-                        // dataSrc: function (json) {
-                        //     console.log(json);  // Log response to verify structure
-                        //     return json.data;   // Ensure 'data' key is an array
-                        // },
                         error: function (xhr, status, error) {
                             console.error('Error fetching flight data:', error);
                         }
@@ -2038,9 +2127,10 @@
 
 
                 // Search functionality for the flight table
-                $('#flightSearch').on('keyup', function () {
-                    flighttable.search(this.value).draw(); // Trigger the search
+                $('#byFlightSearch').on('keyup', function() {
+                    flighttable.search($('#byFlightSearch').val()).draw();
                 });
+
 
             // });
 
@@ -2117,8 +2207,8 @@
                     ]
                 });
 
-                $('#byFlightDateSearchField').on('keyup', function () {
-                    byFlightDate.search($('#byFlightDateSearchField').val()).draw();
+                $('#flightDateSearch').on('keyup', function() {
+                    byFlightDate.search($('#flightDateSearch').val()).draw();
                 });
 
 
