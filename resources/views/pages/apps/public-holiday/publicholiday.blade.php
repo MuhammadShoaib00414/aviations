@@ -266,34 +266,29 @@ hr {
                                                                 value="{{ old('abbr', $data->abbr) }}">
                                                         </div>
                                                     </div>
-                                                    <!-- <div class="col-sm-12 d-flex mt-4">
-                                                        <label class="w-175px">Station</label>
-                                                        <div class="input-group">
-                                                            <select required name="station_id" class="input rounded">
-                                                                <option value="">Select Station/Airport</option>
-                                                                <option value="0"
-                                                                    {{ old('station_id', $data->station_id) == 0 ? 'selected' : '' }}>
-                                                                    No</option>
-                                                                <option value="1"
-                                                                    {{ old('station_id', $data->station_id) == 1 ? 'selected' : '' }}>
-                                                                    Yes</option>
-                                                            </select>
-
-                                                        </div>
-                                                    </div> -->
                                                     <div class="col-sm-12 d-flex mt-4">
-                                                        <label class="w-175px">Station</label>
-                                                    
-                                                        <div class="input-group">
-                                                        <select class="multiselect" name="airline_ids[]" multiple="multiple">
-                                                                @foreach ($airports as $airport)
-                                                                    <option value="{{ $airport->id }}">
-                                                                            {{ $airport->icao_code }} | {{ $airport->iata_code }}
-                                                                    </option>
-                                                                @endforeach
-                                                            </select>
-                                                        </div>
-                                                    </div>
+    <label class="w-175px">Station</label>
+    <div class="input-group">
+        <select class="multiselect" name="airline_ids[]" multiple="multiple">
+            @php
+                // Decode station_id into an array, or default to an empty array if null
+                $stationIds = $data->station_id ? json_decode($data->station_id, true) : [];
+
+                // Fetch all airports for the dropdown
+                $allAirports = App\Models\Admin\Airport::where('handling_airport', 1)->get();
+            @endphp
+            @foreach ($allAirports as $airport)
+                <option value="{{ $airport->id }}" 
+                    @if (in_array($airport->id, old('airline_ids', $stationIds)))
+                        selected
+                    @endif>
+                    {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                </option>
+            @endforeach
+        </select>
+    </div>
+</div>
+
                                                     
                                                     <div class="col-sm-12 d-flex mt-4">
                                                         <label class="w-175px">Date</label>
