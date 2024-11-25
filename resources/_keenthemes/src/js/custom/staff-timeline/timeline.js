@@ -293,7 +293,7 @@ function drawVisualization() {
                             showMessage(data.message, "Success!", MESSAGE_SUCCESS, messageBlock);
                             if (flightData.type == T_FLIGHT) {
                                 // clear the bottom form
-                                clearFlightForm();
+                                //clearFlightForm();
                             } else if (flightData.type == T_LEAVE) {
                                 //
                             }
@@ -2390,7 +2390,7 @@ function fillFlightForm(data) {
     });
 
     // clean form from old values
-    clearFlightForm();
+//    clearFlightForm();
 
     $("#flight_restore_btn").hide();
 
@@ -2867,7 +2867,7 @@ $(document).on("click touchstart", ".timeline-event", function () {
 
     if (!flightData ||
         (!flightData.flight_id && !flightData.airline_service_id && !flightData.leave)) {
-        clearFlightForm();
+        //clearFlightForm();
         $("#flight_panel").hide();
         $("#save_panel").hide();
 

@@ -784,7 +784,6 @@
                         }
                         if (key === "view") {
                             let airline_id = $(this).attr('data-airline_id');
-                            console.log(airline_id)
                             if (airline_id) {
                                 $('#loader').show();
                                 let airport_id = $('#airport').find(":selected").val()
