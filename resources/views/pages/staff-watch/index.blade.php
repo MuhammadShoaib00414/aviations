@@ -783,25 +783,36 @@
                             $('#loader').hide();
                         }
                         if (key === "view") {
-                            $.ajax({
-                                url: "{{url('api/staff-watch/view-flight-staff-details')}}",
-                                method: 'GET',
-                                success: function (data) {
-                                    // $("#viewStaffModalMain").removeClass('Width60');
-                                    $("#viewStafffFormBody").html(data);
-                                    $("#viewStaffModalMain").modal('show');
-                                    $('#loader').hide();
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
+                            let airline_id = $(this).attr('data-airline_id');
+                            console.log(airline_id)
+                            if (airline_id) {
+                                $('#loader').show();
+                                let airport_id = $('#airport').find(":selected").val()
+                                let airport_name = $('#airport').find(":selected").text();
+                                $.ajax({
+                                    url: "{{url('api/staff-watch/view-flight-details')}}",
+                                    method: 'GET',
+                                    data: {
+                                        'airline_id': airline_id,
+                                        'airport_id': airport_id,
+                                        'airport_name': airport_name
+                                    },
+                                    success: function (data) {
+                                        $("#viewStafffFormBody").html(data);
+                                        $("#viewStaffModalMain").modal('show');
+                                        $('#loader').hide();
+                                    },
+                                    error: function (xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
                         }
                     },
                     items: {
-                        // "view": {name: "View ALL SLA", icon: "paste"},
+                        "view": {name: "View All SLA", icon: "paste"},
                         "new": {name: "Edit SLA", icon: "add"},
                         "remove": {name: "Remove SLA", icon: "delete"}
                     }

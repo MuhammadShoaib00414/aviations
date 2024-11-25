@@ -358,7 +358,6 @@
             let airline_id = $(element).attr('data-airline_id');
             if (airline_id) {
                 $('#loader').show();
-                let date = $('.dateFilter').val()
                 let airport_id = $('#airport').find(":selected").val()
                 let airport_name = $('#airport').find(":selected").text();
                 $.ajax({
@@ -367,8 +366,7 @@
                     data: {
                         'airline_id': airline_id,
                         'airport_id': airport_id,
-                        'airport_name': airport_name,
-                        'date': date
+                        'airport_name': airport_name
                     },
                     success: function (data) {
                         $("#viewStafffFormBody").html(data);
