@@ -727,7 +727,9 @@ class RosterController extends Controller
 
                             // Get flight and service details for time calculations
                             $flight = \App\Models\Admin\Flight::find($flightId);
+                         
                             $service = \DB::table('airline_sla_services')->find($serviceId);
+                          
                             // Determine the base time (arrival or departure time)
                             // $baseTime = $service && $service->arrival_service == 1
                             //     ? \Carbon\Carbon::parse($flight->scheduled_arrival_time)
@@ -797,7 +799,27 @@ class RosterController extends Controller
                                         $timeOut = $releaseTime > 0 ? $baseTime->copy()->subMinutes($releaseTime) : $baseTime;
                                     }
 
-                                } elseif ($checkFlight->flight_type == 'departureflight' && $service->departure_service == 1) {
+                                }elseif($checkFlight->flight_type == 'arrivalflight' && $service->departure_service == 1){
+                                    $baseTime = \Carbon\Carbon::parse($flight->std);
+                                    
+                                    // Calculate report time for departure
+                                    if ($service->dep_report_type == 'After Departure') {
+                                        $reportTime = intval($service->dep_report_time);
+                                        $timeIn = $baseTime->copy()->addMinutes($reportTime);
+                                    } elseif ($service->dep_report_type == 'Before Departure') {
+                                        $reportTime = intval($service->dep_report_time);
+                                        $timeIn = $baseTime->copy()->subMinutes($reportTime);
+                                    }
+                                   
+                                    // Calculate release time for departure
+                                    if ($service->dep_release_type == 'After Departure') {
+                                        $releaseTime = intval($service->dep_release_time);
+                                        $timeOut = $releaseTime > 0 ? $baseTime->copy()->addMinutes($releaseTime) : $baseTime;
+                                    } elseif ($service->dep_release_type == 'Before Departure') {
+                                        $releaseTime = intval($service->dep_release_time);
+                                        $timeOut = $releaseTime > 0 ? $baseTime->copy()->subMinutes($releaseTime) : $baseTime;
+                                    }
+                                }elseif ($checkFlight->flight_type == 'departureflight' && $service->departure_service == 1) {
                                     $baseTime = \Carbon\Carbon::parse($flight->std);
                                     
                                     // Calculate report time for departure
@@ -819,15 +841,13 @@ class RosterController extends Controller
                                     }
                                      // Formatting date and time regardless of flight type
                                    
-                                }else{
-                                    $formattedTimeIn = null;
                                 }
-
                                 $formattedDate = $timeIn->format('Y-m-d');
                                 $formattedTimeIn = $timeIn->format('Y-m-d H:i');
                                 $formattedTimeOut = $timeOut->format('Y-m-d H:i');
                                
                             }
+                           
                             // Save RosterServiceClient records
                             if (isset($request->users_ids[$flightId][$serviceId])) {
                                 $uniqueUserIds = array_unique($request->users_ids[$flightId][$serviceId]);
@@ -1396,21 +1416,18 @@ class RosterController extends Controller
     {
         $flightId = $request->input('flight_id');
         $serviceId = $request->input('service_id');
-
         $flight = Flight::find($flightId);
         // $service = Service::find($serviceId);
-
         // Fetch employees related to the flight and service
         $employees = User::where('airport_id', $request->airport_id)
             ->select('id', 'name') // Select only 'id' and 'name' columns
             ->get();
-
         $employeeDetails = Employee::whereIn('user_id', $employees->pluck('id'))
+            ->orderBy('first_name', 'asc')
             ->get()
             ->keyBy('user_id');
 
         $availableEmployees = [];
-
         foreach ($employeeDetails as $employee) {
             $flightDateTime = Carbon::parse($flight->flight_datetime);
             // $emp = \DB::table('hrm_employees')->where('user_id', $employee->id)->first();

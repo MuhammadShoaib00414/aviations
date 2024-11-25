@@ -968,7 +968,7 @@
 
                             },
                             error: function() {
-                                alert('Something went wrong! Please try again.');
+                                // alert('Something went wrong! Please try again.');
                                 $('#loadMoreBtn').text('Load More').attr('disabled',
                                     false); // Re-enable the button on error
                             }

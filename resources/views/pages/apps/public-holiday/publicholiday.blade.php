@@ -1,6 +1,32 @@
 <x-default-layout>
+@push('styles')
+<style>
+    .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
+        transform: translateY(0%) scale(0.8);
+    }
 
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
+            transform: translateY(0%) scale(0.8);
+        }
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
+            transform: translateY(0%) scale(0.8);
+        }
+    .deleteBtn.w-25px.h-25px.d-flex.align-items-center.justify-content-center.rounded.me-2 {
+        cursor: pointer;
+    }
+hr {
+    margin-top: 18px !important;
+}
+</style>
+@endpush
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <link rel="stylesheet" href="{{asset('multiselect/jquery.multiselect.css')}}">
     @section('title')
         Public Holiday
     @endsection
@@ -112,25 +138,29 @@
                             $i = 1;
                         @endphp
                         @foreach ($publicHolidays as $data)
+                        @php
+                                // Decode station_id into an array, or default to an empty array if null
+                                $stationIds = $data->station_id ? json_decode($data->station_id, true) : [];
+
+                                // Check if stationIds is valid and is an array
+                                if (!is_array($stationIds) || empty($stationIds)) {
+                                    $airportNames = 'No station available';
+                                } else {
+                                    // Fetch airports matching the station IDs
+                                    $airports = App\Models\Admin\Airport::whereIn('id', $stationIds)->get();
+
+                                    // Prepare a string of airport codes
+                                    $airportNames = $airports->map(function ($airport) {
+                                        return "{$airport->icao_code} | {$airport->iata_code}";
+                                    })->implode(', ');
+                                }
+                            @endphp
                             <tr>
                                 <td>{{ $i++ }}</td>
                                 <td>{{ $data->name }}</td>
                                 <td>{{ $data->date }}</td>
-                                @if ($data->station_id == 1)
-                                    <td class="text-center align-middle"><svg xmlns="http://www.w3.org/2000/svg"
-                                            fill="currentColor" class="bi bi-check-lg text-success h-15px w-15px"
-                                            viewBox="0 0 16 16">
-                                            <path
-                                                d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                            </path>
-                                        </svg></td>
-                                @else
-                                    <td  class="text-center align-middle">
-                                        <i style="color: #ff0000;">
-                                            <span class="">x</span>
-                                        </i>
-                                    </td>
-                                @endif
+                                <td>{{ $airportNames }}</td>
+                              
                                 @php
                                     $createdAt = $data->created_at;
                                     $updatedAt = $data->updated_at;
@@ -236,7 +266,7 @@
                                                                 value="{{ old('abbr', $data->abbr) }}">
                                                         </div>
                                                     </div>
-                                                    <div class="col-sm-12 d-flex mt-4">
+                                                    <!-- <div class="col-sm-12 d-flex mt-4">
                                                         <label class="w-175px">Station</label>
                                                         <div class="input-group">
                                                             <select required name="station_id" class="input rounded">
@@ -250,7 +280,21 @@
                                                             </select>
 
                                                         </div>
+                                                    </div> -->
+                                                    <div class="col-sm-12 d-flex mt-4">
+                                                        <label class="w-175px">Station</label>
+                                                    
+                                                        <div class="input-group">
+                                                        <select class="multiselect" name="airline_ids[]" multiple="multiple">
+                                                                @foreach ($airports as $airport)
+                                                                    <option value="{{ $airport->id }}">
+                                                                            {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
                                                     </div>
+                                                    
                                                     <div class="col-sm-12 d-flex mt-4">
                                                         <label class="w-175px">Date</label>
                                                         <div class="input-group">
@@ -333,16 +377,18 @@
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Station</label>
+                              
                                 <div class="input-group">
-                                    <select required name="station_id" class="input rounded">
-                                        <option value="">Select Station/Airport</option>
-                                        <option value="0">No</option>
-                                        <option value="1">Yes</option>
-
-
+                                <select class="multiselect" name="airline_ids[]" multiple="multiple">
+                                        @foreach ($airports as $airport)
+                                            <option value="{{ $airport->id }}">
+                                                    {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                                            </option>
+                                        @endforeach
                                     </select>
-                                </div>
+                                 </div>
                             </div>
+                            
 
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Date</label>
@@ -367,8 +413,42 @@
         </div>
     </form>
 
+ 
+    
+@push('scripts')
+{{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
+<script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
 
-</x-default-layout>
+    <script>
+         $('.multiselect').multiselect({
+        search: true,
+        selectAll: true,
+        placeholder: 'Select options',
+        selectAllText: 'Select All',
+        maxHeight: 200,
+        buttonWidth: '100%'
+    });
+        $(document).ready(function() {
+            $('.multiselect').multiselect({
+                columns: 1,
+                texts: {
+                    placeholder: 'Select',
+                    search: 'Search'
+                },
+                search: true,
+                selectAll: true
+            });
+
+        });
+
+        $(document).ready(function() {
+            $(".toggleTable").hide();
+            $(".toggleRow").click(function() {
+                $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
+            });
+        });
+    </script>
+@endpush
 <script>
     $(document).ready(function() {
         var now = new Date();
@@ -387,3 +467,5 @@
 
     });
 </script>
+
+</x-default-layout>

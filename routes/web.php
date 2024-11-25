@@ -275,6 +275,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
 
+        Route::post('/hr/update-user-profile', [UserController::class, 'updateUserProfile']);
         Route::post('/hr/edit-profile', [UserController::class, 'editprofile'])->name('update.account');
         Route::post('picture', [UserController::class, 'updatePicture'])->name('update.picture');
         Route::post('/hr/edit-day-off', [UserController::class, 'editprofileDayOff'])->name('update.account.day-off');
