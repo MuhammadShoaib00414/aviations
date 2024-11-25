@@ -381,6 +381,22 @@
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
+            }else{
+                $.ajax({
+                                url: "{{url('api/staff-watch/view-flight-staff-details')}}",
+                                method: 'GET',
+                                success: function (data) {
+                                    // $("#viewStaffModalMain").removeClass('Width60');
+                                    $("#viewStafffFormBody").html(data);
+                                    $("#viewStaffModalMain").modal('show');
+                                    $('#loader').hide();
+                                },
+                                error: function (xhr, status, error) {
+                                    $('#loader').hide();
+                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                }
+                            });
             }
         }
 

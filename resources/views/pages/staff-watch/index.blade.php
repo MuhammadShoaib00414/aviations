@@ -787,7 +787,7 @@
                                 url: "{{url('api/staff-watch/view-flight-staff-details')}}",
                                 method: 'GET',
                                 success: function (data) {
-                                    $("#viewStaffModalMain").removeClass('Width60');
+                                    // $("#viewStaffModalMain").removeClass('Width60');
                                     $("#viewStafffFormBody").html(data);
                                     $("#viewStaffModalMain").modal('show');
                                     $('#loader').hide();
@@ -801,7 +801,7 @@
                         }
                     },
                     items: {
-                        "view": {name: "View ALL SLA", icon: "paste"},
+                        // "view": {name: "View ALL SLA", icon: "paste"},
                         "new": {name: "Edit SLA", icon: "add"},
                         "remove": {name: "Remove SLA", icon: "delete"}
                     }
