@@ -130,7 +130,7 @@
                                                         class="input rounded multiselect h-20px" data-flight-id="{{ $flight->id }}"
                                                         data-service-id="{{ $service->id }}" data-airport-id="{{ $airportId }}" required>
                                                         <!-- AJAX will populate options here -->
-                                                         <option value=""> loading....</option>
+                                                        
                                                     </select>
                                                 </div>
                                             </div>

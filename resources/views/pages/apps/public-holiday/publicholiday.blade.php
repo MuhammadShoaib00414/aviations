@@ -267,29 +267,28 @@ hr {
                                                         </div>
                                                     </div>
                                                     <div class="col-sm-12 d-flex mt-4">
-    <label class="w-175px">Station</label>
-    <div class="input-group">
-        <select class="multiselect" name="airline_ids[]" multiple="multiple">
-            @php
-                // Decode station_id into an array, or default to an empty array if null
-                $stationIds = $data->station_id ? json_decode($data->station_id, true) : [];
+                                                        <label class="w-175px">Station</label>
+                                                        <div class="input-group">
+                                                            <select class="multiselect" name="airline_ids[]" multiple="multiple">
+                                                                @php
+                                                                    // Decode station_id into an array, or default to an empty array if null
+                                                                    $stationIds = $data->station_id ? json_decode($data->station_id, true) : [];
 
-                // Fetch all airports for the dropdown
-                $allAirports = App\Models\Admin\Airport::where('handling_airport', 1)->get();
-            @endphp
-            @foreach ($allAirports as $airport)
-                <option value="{{ $airport->id }}" 
-                    @if (in_array($airport->id, old('airline_ids', $stationIds)))
-                        selected
-                    @endif>
-                    {{ $airport->icao_code }} | {{ $airport->iata_code }}
-                </option>
-            @endforeach
-        </select>
-    </div>
-</div>
+                                                                    // Fetch all airports for the dropdown
+                                                                    $allAirports = App\Models\Admin\Airport::where('handling_airport', 1)->get();
+                                                                @endphp
+                                                                @foreach ($allAirports as $airport)
+                                                                    <option value="{{ $airport->id }}" 
+                                                                        @if (in_array($airport->id, old('airline_ids', $stationIds)))
+                                                                            selected
+                                                                        @endif>
+                                                                        {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                                                                    </option>
+                                                                @endforeach
+                                                            </select>
+                                                        </div>
+                                                    </div>
 
-                                                    
                                                     <div class="col-sm-12 d-flex mt-4">
                                                         <label class="w-175px">Date</label>
                                                         <div class="input-group">
