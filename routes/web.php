@@ -61,6 +61,7 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\RolesPermissionsController;
+use App\Http\Controllers\OCC\MonthlyStaticsController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 
@@ -490,7 +491,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/admin/aircraft-type', AircraftTypeController::class);
         Route::get('/admin/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');
         //library-crud
-        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index')->middleware('can:Library List View');
+        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index');
         Route::get('/Library/airline', [LibraryController::class, 'airlines_index'])->name('library.airlines')->middleware('can:Library Airline View');
         Route::get('/fold-structure', [LibraryController::class, 'get_folders'])->middleware('can:Folder Structure View');
         Route::post('library/upload_document', [LibraryController::class, 'upload_document'])->name('upload_document');
@@ -611,7 +612,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Uld-report', 'pages.apps.occ.uld-report');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
         Route::view('/Scm-report', 'pages.apps.occ.scm-report');
-        Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
+        // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report', 'pages.apps.occ.pax-report');
         Route::view('/Pax-detailed-report', 'pages.apps.occ.pax-detailed');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
@@ -623,6 +624,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Organisation', 'pages.apps.organisation.organisation');
         Route::view('/Telephone-Directory', 'pages.apps.telephone-directory.index');
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
+        Route::view('/Document', 'pages.apps.library.document');
         // Route::view('/Department','pages.apps.Department.index');
         // Route::view('/Department-position','pages.apps.Department.inner-position');
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
@@ -737,7 +739,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('fth-flight-messages', [FlightTrackerController::class, 'flightTrackerHistoryFlightMessages'])->name('flight-tracker.flightTrackerHistoryFlightMessages');
 
         //Flight Tracker End
-
+        Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('monthlystatics');
+        Route::get('/Monthly-Statics-data', [MonthlyStaticsController::class, 'getMonthlyStaticsData'])->name('monthly.statics.data');
         Route::view('/User-Tracking', 'pages.apps.user-tracking.index');
         // Route::get('modulespermissions',function(){
 
@@ -757,7 +760,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Uld-report', 'pages.apps.occ.uld-report');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
         Route::view('/Scm-report', 'pages.apps.occ.scm-report');
-        Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
+        // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report', 'pages.apps.occ.pax-report');
         Route::view('/Pax-detailed-report', 'pages.apps.occ.pax-detailed');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');

@@ -14,7 +14,8 @@
             border-bottom: 1px solid #efebeb !important;
             transition: background-color 0.3s;
         }
-/* 
+
+        /*
         .sidebar ul.menu li a:hover,
         .sidebar ul.menu li a.active {
             background-color: #ffc !important;
@@ -133,13 +134,12 @@
                         <button class="submitButton submitButton-red ">Back</button>
                     </div>
                     <li class="darkbluebg text-white"><a href="#" id="gsrm-library"
-                            class="p-2 d-flex align-items-center text-decoration-none text-white"><svg xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 448 512" class="h-20px"
-                            fill="white"><!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
-                            <path
-                                d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
-                        </svg><span
-                                class="ms-2">GSRM Library</span></a></li>
+                            class="p-2 d-flex align-items-center text-decoration-none text-white"><svg
+                                xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px"
+                                fill="white"><!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
+                                <path
+                                    d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
+                            </svg><span class="ms-2">GSRM Library</span></a></li>
                     <li class="BlueBg text-white"><a href="#" id="airline-library"
                             class="p-2 d-flex align-items-center text-decoration-none text-white"> <svg
                                 xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px"
@@ -351,24 +351,7 @@
                                 </ul>
                             </div>
                         </div> --}}
-                        {{-- <ul class="nav nav-tabs nav-line-tabs " role="tablist">
-                            @can('Library Gsrm View')
-                                <li class="nav-item-inner" role="presentation">
-                                    <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
-                                        GSRM
-                                    </a>
-                                </li>
-                            @endcan
-                            @can('Library Airline View')
-                                <li class="nav-item-inner" role="presentation">
-                                    <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        role="tab" aria-selected="false" href="#tabairline" data-bs-toggle="tab" tabindex="-1">
-                                        Airline
-                                    </a>
-                                </li>
-                            @endcan
-                        </ul> --}}
+
                         <div class="tab-content">
                             @can('Library Gsrm View')
                                 <div class="tab-pane fade show active tableStandard" role="tabpanel"
@@ -438,152 +421,266 @@
                                             </ul>
                                         </div>
                                     </div>
-                                    <div class="row">
-                                        <div class="col ms-0 searchCol">
-                                            <div class="d-flex align-items-center position-relative my-1">
-                                                <i>
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i>
-                                                <input type="text" data-kt-docs-table-filter="search"
-                                                    name="datatables-search" class="input rounded py-2 w-250px ps-4 my-2"
-                                                    placeholder="Search Library">
-                                            </div>
-                                        </div>
-                                        <div class="col-sm-5 mt-1 m-t-1">
-                                            <div class="d-flex justify-content-end exportBtns">
-                                                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
-                                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                                    <i class="ki-duotone ki-exit-up fs-2">
-                                                        <span class="path1"></span>
-                                                        <span class="path2"></span>
-                                                    </i>
-                                                    Export
-                                                </button>
-                                                <div id="kt_datatable_export_menu"
-                                                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                                    data-kt-menu="true">
-                                                    <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3"
-                                                            data-kt-export="copy">Copy to
-                                                            clipboard</a>
-                                                    </div>
-                                                    <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3"
-                                                            data-kt-export="excel">Export as
-                                                            Excel</a>
-                                                    </div>
-                                                    <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3"
-                                                            data-kt-export="csv">Export as
-                                                            CSV</a>
-                                                    </div>
-                                                    <div class="menu-item px-3">
-                                                        <a href="#" class="menu-link px-3"
-                                                            data-kt-export="pdf">Export as
-                                                            PDF</a>
-                                                    </div>
-                                                </div>
-                                                <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                                <div data-kt-docs-table-toolbar="base">
-                                                    <button type="button" class="btn btn-primary btn-sm w-95px"
-                                                        data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                                        <i class="ki-duotone ki-filter fs-2">
+                                    <ul class="nav nav-tabs nav-line-tabs " role="tablist">
+                                        <li class="nav-item-inner" role="presentation">
+                                            <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#taball"
+                                                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
+                                                List
+                                            </a>
+                                        </li>
+                                        <li class="nav-item-inner" role="presentation">
+                                            <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                                role="tab" aria-selected="false" href="#documentView"
+                                                data-bs-toggle="tab" tabindex="-1">
+                                                Document View
+                                            </a>
+                                        </li>
+                                    </ul>
+
+                                    <div class="tab-content">
+
+                                        <div class="tab-pane fade show active" id="taball" role="tabpanel"
+                                            aria-labelledby="flightsTab-tab">
+                                            <div class="row">
+                                                <div class="col ms-0 searchCol">
+                                                    <div class="d-flex align-items-center position-relative my-1">
+                                                        <i>
                                                             <span class="path1"></span>
                                                             <span class="path2"></span>
                                                         </i>
-                                                        Filters
-                                                    </button>
-                                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                        data-kt-menu="true" id="kt-toolbar-filter">
-                                                        <div class="px-7 py-5">
-                                                            <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                                                        <input type="text" data-kt-docs-table-filter="search"
+                                                            name="datatables-search" class="input rounded py-2 w-250px ps-4 my-2"
+                                                            placeholder="Search Library">
+                                                    </div>
+                                                </div>
+                                                <div class="col-sm-5 mt-1 m-t-1">
+                                                    <div class="d-flex justify-content-end exportBtns">
+                                                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
+                                                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                            <i class="ki-duotone ki-exit-up fs-2">
+                                                                <span class="path1"></span>
+                                                                <span class="path2"></span>
+                                                            </i>
+                                                            Export
+                                                        </button>
+                                                        <div id="kt_datatable_export_menu"
+                                                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                                                            data-kt-menu="true">
+                                                            <div class="menu-item px-3">
+                                                                <a href="#" class="menu-link px-3"
+                                                                    data-kt-export="copy">Copy to
+                                                                    clipboard</a>
+                                                            </div>
+                                                            <div class="menu-item px-3">
+                                                                <a href="#" class="menu-link px-3"
+                                                                    data-kt-export="excel">Export as
+                                                                    Excel</a>
+                                                            </div>
+                                                            <div class="menu-item px-3">
+                                                                <a href="#" class="menu-link px-3"
+                                                                    data-kt-export="csv">Export as
+                                                                    CSV</a>
+                                                            </div>
+                                                            <div class="menu-item px-3">
+                                                                <a href="#" class="menu-link px-3"
+                                                                    data-kt-export="pdf">Export as
+                                                                    PDF</a>
+                                                            </div>
                                                         </div>
-                                                        <div class="separator border-gray-200"></div>
-                                                        <div class="px-7 py-5">
-                                                            <section class="mb-10">
-                                                                <label
-                                                                    class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                                <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                                    <select
-                                                                        class="form-select form-select-sm form-select-solid"
-                                                                        name="filter_status" id="filter_status">
-                                                                        <option selected="" value="Y">Online
-                                                                        </option>
-                                                                        <option value="N">Offline</option>&gt;
-                                                                    </select>
+                                                        <div id="kt_datatable_export_buttons" class="d-none"></div>
+                                                        <div data-kt-docs-table-toolbar="base">
+                                                            <button type="button" class="btn btn-primary btn-sm w-95px"
+                                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                                                                <i class="ki-duotone ki-filter fs-2">
+                                                                    <span class="path1"></span>
+                                                                    <span class="path2"></span>
+                                                                </i>
+                                                                Filters
+                                                            </button>
+                                                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
+                                                                data-kt-menu="true" id="kt-toolbar-filter">
+                                                                <div class="px-7 py-5">
+                                                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                                                 </div>
-                                                            </section>
+                                                                <div class="separator border-gray-200"></div>
+                                                                <div class="px-7 py-5">
+                                                                    <section class="mb-10">
+                                                                        <label
+                                                                            class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                                                        <div class="d-flex flex-column flex-wrap fw-semibold">
+                                                                            <select
+                                                                                class="form-select form-select-sm form-select-solid"
+                                                                                name="filter_status" id="filter_status">
+                                                                                <option selected="" value="Y">Online
+                                                                                </option>
+                                                                                <option value="N">Offline</option>&gt;
+                                                                            </select>
+                                                                        </div>
+                                                                    </section>
 
-                                                            <div class="d-flex justify-content-end">
-                                                                <button
-                                                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                                    data-kt-menu-dismiss="true"
-                                                                    data-kt-docs-table-filter="reset">Reset</button>
-                                                                <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                                    data-kt-menu-dismiss="true"
-                                                                    data-kt-docs-table-filter="filter">Apply</button>
+                                                                    <div class="d-flex justify-content-end">
+                                                                        <button
+                                                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                                                            data-kt-menu-dismiss="true"
+                                                                            data-kt-docs-table-filter="reset">Reset</button>
+                                                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                                                            data-kt-menu-dismiss="true"
+                                                                            data-kt-docs-table-filter="filter">Apply</button>
+                                                                    </div>
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
                                                 </div>
                                             </div>
+                                            <div class="data-table table-responsive  ">
+                                                <table class="table align-middle" id="kt_table_library">
+                                                    <thead class="text-center">
+                                                        <tr class="align-middle">
+
+                                                            <th class="px-5 align-middle text-center" nowrap="nowrap"
+                                                                rowspan="2">
+                                                                No.</th>
+                                                            <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
+                                                            <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
+                                                            <th class="px-5" nowrap="nowrap" rowspan="2">Category
+                                                            </th>
+                                                            <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign
+                                                            </th>
+                                                            <th class="px-5" nowrap="nowrap" rowspan="2">Location
+                                                            </th>
+                                                            <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date
+                                                            </th>
+                                                            <th class="px-5" nowrap="nowrap" rowspan="2">Effected
+                                                                Date
+                                                            </th>
+                                                            <th class="px-5" nowrap="nowrap" rowspan="2">Edition No
+                                                            </th>
+                                                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                                                                Created
+                                                            </th>
+                                                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                                                                Uploaded
+                                                            </th>
+                                                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                                                                Updated
+                                                            </th>
+
+                                                            <th class="px-5" nowrap="nowrap" rowspan="2">Attachments
+                                                            </th>
+                                                            <th class="px-5" nowrap="nowrap" rowspan="2">Actions
+                                                            </th>
+                                                        </tr>
+                                                        <tr>
+                                                            <th class="px-5">Datetime
+                                                            </th>
+                                                            <th class="px-5">User
+                                                            </th>
+                                                            <th class="px-5">Datetime
+                                                            </th>
+                                                            <th class="px-5">User
+                                                            </th>
+                                                            <th class="px-5">Datetime
+                                                            </th>
+                                                            <th class="px-5">User
+                                                            </th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane fade" id="documentView" role="tabpanel"
+                                            aria-labelledby="flightsTab-tab">
+                                            <div class="row mt-5">
+                                                <div class="col-6">
+                                                    <div class="card p-3">
+                                                        <h3 class="mb-0">Documents</h3>
+                                                        <div class="row">
+                                                            <div class="col-3 mt-3">
+                                                                <div class="mx-2 border position-relative">
+                                                                    <img class="w-100"
+                                                                        src="{{ asset('storage/attachment/1723030421_certificate04.jpg') }}">
+                                                                    <button
+                                                                        class="greenBtn rounded position-absolute top-0 end-0">
+                                                                        View
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3 mt-3">
+                                                                <div class="mx-2 border position-relative">
+                                                                    <img class="w-100"
+                                                                        src="{{ asset('storage/attachment/1723030421_certificate04.jpg') }}">
+                                                                    <button
+                                                                        class="greenBtn rounded position-absolute top-0 end-0">
+                                                                        View
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3 mt-3">
+                                                                <div class="mx-2 border position-relative">
+                                                                    <img class="w-100"
+                                                                        src="{{ asset('storage/attachment/1723030421_certificate04.jpg') }}">
+                                                                    <button
+                                                                        class="greenBtn rounded position-absolute top-0 end-0">
+                                                                        View
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3 mt-3">
+                                                                <div class="mx-2 border position-relative">
+                                                                    <img class="w-100"
+                                                                        src="{{ asset('storage/attachment/1723030421_certificate04.jpg') }}">
+                                                                    <button
+                                                                        class="greenBtn rounded position-absolute top-0 end-0">
+                                                                        View
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3 mt-3">
+                                                                <div class="mx-2 border position-relative">
+                                                                    <img class="w-100"
+                                                                        src="{{ asset('storage/attachment/1723030421_certificate04.jpg') }}">
+                                                                    <button
+                                                                        class="greenBtn rounded position-absolute top-0 end-0">
+                                                                        View
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3 mt-3">
+                                                                <div class="mx-2 border position-relative">
+                                                                    <img class="w-100"
+                                                                        src="{{ asset('storage/attachment/1723030421_certificate04.jpg') }}">
+                                                                    <button
+                                                                        class="greenBtn rounded position-absolute top-0 end-0">
+                                                                        View
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                            <div class="col-3 mt-3">
+                                                                <div class="mx-2 border position-relative">
+                                                                    <img class="w-100"
+                                                                        src="{{ asset('storage/attachment/1723030421_certificate04.jpg') }}">
+                                                                    <button
+                                                                        class="greenBtn rounded position-absolute top-0 end-0">
+                                                                        View
+                                                                    </button>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-6">
+                                                    <div class="card">
+                                                        <div class="imagePreview">
+                                                            <img class="w-100"
+                                                                src="{{ asset('storage/attachment/1723030421_certificate04.jpg') }}">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
 
-                                    <div class="tab-pane fade show active" id="taball" role="tabpanel"
-                                        aria-labelledby="flightsTab-tab">
-
-                                        <div class="data-table table-responsive  ">
-                                            <table class="table align-middle" id="kt_table_library">
-                                                <thead class="text-center">
-                                                    <tr class="align-middle">
-
-                                                        <th class="px-5 align-middle text-center" nowrap="nowrap"
-                                                            rowspan="2">
-                                                            No.</th>
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign
-                                                        </th>
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date
-                                                        </th>
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Edition No</th>
-                                                        <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                                            Created
-                                                        </th>
-                                                        <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                                            Uploaded
-                                                        </th>
-                                                        <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                                            Updated
-                                                        </th>
-
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Attachments
-                                                        </th>
-                                                        <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
-                                                    </tr>
-                                                    <tr>
-                                                        <th class="px-5">Datetime
-                                                        </th>
-                                                        <th class="px-5">User
-                                                        </th>
-                                                        <th class="px-5">Datetime
-                                                        </th>
-                                                        <th class="px-5">User
-                                                        </th>
-                                                        <th class="px-5">Datetime
-                                                        </th>
-                                                        <th class="px-5">User
-                                                        </th>
-                                                    </tr>
-                                                </thead>
-                                            </table>
-                                        </div>
-                                    </div>
                                 </div>
                             @endcan
                             <div class="tab-pane fade" id="tabairline" role="tabpanel">
