@@ -250,12 +250,12 @@
 
                                 // Check permissions for edit
                                 if (row.can_edit) {
-                                    buttons += '<button id="' + editBtnId + '" class="editBtn rounded-start" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>';
+                                    buttons += '<button id="' + editBtnId + '" class="editBtn rounded-start w-45px" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>';
                                 }
 
                                 // Check permissions for delete
                                 if (row.can_delete) {
-                                    buttons += '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end" data-id="' + row.id + '">Delete</button>';
+                                    buttons += '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end w-45px" data-id="' + row.id + '">Delete</button>';
                                 }
 
                                 return buttons;

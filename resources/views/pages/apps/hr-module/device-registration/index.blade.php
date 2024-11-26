@@ -130,16 +130,16 @@
                             <td class="">Techno Camon 19</td>
                             <td class="">023145</td>
                             <td class="">Android</td>
-                            <td class=""><span
+                            <td class="text-center"><span
                                     class="label-warning-PlnStaff text-light text-center rounded w-75px fs-8 me-2 px-2">Active</span>
                             </td>
                             <td class="">
                                 <div class="btn-group btn-group-sm" role="group">
                                 @can('Shifts Edit')
-                                    <button class="editBtn rounded-start">Edit</button>
+                                    <button class="editBtn rounded-start w-45px">Edit</button>
                                     @endcan
                                     @can('Shifts Delete')
-                                    <button class="deleteBtn rounded-end">Delete</button>
+                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
                                     @endcan
                                 </div>
                             </td>

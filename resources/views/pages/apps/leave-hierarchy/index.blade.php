@@ -175,7 +175,7 @@
                             <td class="text-center align-middle">
                             @can('Leave Hierarchy Edit')
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
+                                    <button type="button" class="editBtn rounded w-45px" data-bs-toggle="modal"
                                         data-bs-target="#editPositionModal"
                                         data-id="{{ $position->id }}">Edit</button>
                                 </div>

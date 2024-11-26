@@ -3,22 +3,22 @@
            id="employeeTable">
         <thead class="text-center">
         <tr>
-            <th class="text-dark px-3">No</th>
-            <th class="text-dark px-5">Picture</th>
-            <th class="text-dark px-5" nowrap="nowrap">First Name</th>
-            <th nowrap="nowrap" class="text-dark px-5">Last Name</th>
-            <th class="text-dark px-5">Location</th>
-            <th class="text-dark px-5">Station</th>
-            <th class="text-dark px-5">Company</th>
-            <th class="text-dark px-5">Department</th>
-            <th class="text-dark px-5">Position</th>
-            <th nowrap="nowrap" class="text-dark px-5">Staff No</th>
-            <th class="text-dark px-5">Email</th>
-            <th class="text-dark px-5">DOJ</th>
-            <th nowrap="nowrap" class="text-dark px-5">Min Hrs</th>
-            <th nowrap="nowrap" class="text-dark px-5">Max Hrs</th>
-            <th nowrap="nowrap" class="text-dark px-5">Annual Leave</th>
-            <th class="text-dark px-5">Actions</th>
+            <th style="line-height:2" class="text-dark px-3">No</th>
+            <th style="line-height:2" class="text-dark px-5">Picture</th>
+            <th style="line-height:2" class="text-dark px-5" nowrap="nowrap">First Name</th>
+            <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Last Name</th>
+            <th style="line-height:2" class="text-dark px-5">Location</th>
+            <th style="line-height:2" class="text-dark px-5">Station</th>
+            <th style="line-height:2" class="text-dark px-5">Company</th>
+            <th style="line-height:2" class="text-dark px-5">Department</th>
+            <th style="line-height:2" class="text-dark px-5">Position</th>
+            <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Staff No</th>
+            <th style="line-height:2" class="text-dark px-5">Email</th>
+            <th style="line-height:2" class="text-dark px-5">DOJ</th>
+            <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Min Hrs</th>
+            <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Max Hrs</th>
+            <th nowrap="nowrap" style="line-height:2" class="text-dark px-5">Annual Leave</th>
+            <th style="line-height:2" class="text-dark px-5">Actions</th>
         </tr>
 
         </thead>
