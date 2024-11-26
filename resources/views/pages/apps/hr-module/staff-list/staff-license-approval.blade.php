@@ -41,8 +41,7 @@
         @if(\Auth::user()->type === 'user')
                     @include('pages.apps.hr-module.staff-list.user-profile.employee-header')
                 @elseif(\Auth::user()->type === 'roaster')
-                @include('pages.apps.hr-module.staff-list.profile.employee-header')
-                    <!-- @include('pages.apps.hr-module.staff-list.roaster-profile.employee-header') -->
+                    @include('pages.apps.hr-module.staff-list.roaster-profile.employee-header')
                 @else
                      @include('pages.apps.hr-module.staff-list.profile.employee-header')
                  @endif

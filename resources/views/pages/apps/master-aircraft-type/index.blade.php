@@ -167,7 +167,7 @@
                             </div>
                             <label class="w-150px" for="cInput">C</label>
                             <div class="input-group">
-                                <input type="number" class="rounded input w-85px me-2" id="cInput">
+                                <input type="number" class="rounded input w-85px me-2" id="cInput" value="0">
                             </div>
                             <label class="w-150px" for="wInput">W</label>
                             <div class="input-group">
@@ -175,7 +175,7 @@
                             </div>
                             <label class="w-150px" for="yInput">Y</label>
                             <div class="input-group">
-                                <input type="number" class="rounded input w-85px" id="yInput">
+                                <input type="number" class="rounded input w-85px" id="yInput" value="120">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
@@ -250,12 +250,12 @@
 
                                 // Check permissions for edit
                                 if (row.can_edit) {
-                                    buttons += '<button id="' + editBtnId + '" class="editBtn rounded-start" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>';
+                                    buttons += '<button id="' + editBtnId + '" class="editBtn rounded-start w-45px" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>';
                                 }
 
                                 // Check permissions for delete
                                 if (row.can_delete) {
-                                    buttons += '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end" data-id="' + row.id + '">Delete</button>';
+                                    buttons += '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end w-45px" data-id="' + row.id + '">Delete</button>';
                                 }
 
                                 return buttons;
@@ -288,7 +288,7 @@
                             },
                             error: function (xhr, status, error) {
                                 console.error('Error deleting aircraft Type:', error);
-                                toastr.error("Failed to delete aircraft Type.");
+                                // toastr.error("Failed to delete aircraft Type.");
                             }
                         });
                     }
@@ -378,13 +378,18 @@
                             location.reload();
                             $('#flash-message-container').html(response.flasher);
                         }
+                        else
+                        {
+                            $('#flash-message-container').html(response.flasher);
+                        }
                         // setTimeout(function () {
                         //     location.reload();
                         // }, 1000);
                     },
-                    error: function (xhr, status, error) {
-                        console.error('Error' + (id ? 'update' : 'save') + 'aircraft Type:', error);
-                        toastr.error('Failed to ' + (id ? 'update' : 'save') + ' aircraft type');
+                    error: function (response) {
+                        if(response.error){
+                            $('#flash-message-container').html(response.flasher);
+                        }
                     }
                 });
             }

@@ -5,6 +5,7 @@ namespace App\Models\HRM;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Admin\Airport;
+use App\Models\AirportTerminal;
 class Roster extends Model
 {
     use HasFactory;
@@ -39,6 +40,11 @@ class Roster extends Model
     public function airport()
     {
         return $this->belongsTo(Airport::class, 'airport_id', 'id');
+    }
+    
+    public function airportTerminals()
+    {
+        return $this->hasMany(AirportTerminal::class,'airport_id', 'id');
     }
 
     /**

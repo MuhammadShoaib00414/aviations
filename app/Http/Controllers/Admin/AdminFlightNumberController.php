@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Admin\FlightNumber;
 use App\Models\Admin\Flighttype;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Spatie\Permission\Models\Role;
 use Yajra\DataTables\Facades\DataTables;
@@ -73,11 +74,11 @@ class AdminFlightNumberController extends Controller
                         $actions = '<div class="btn-group btn-group-sx" style="padding: 0px;">';
 
                         if (auth()->user()->can('Flight Numbers Edit')) {
-                            $actions .= '<button type="button" id="editBtn_' . $row->id . '" class="editBtn editFlightNumber rounded-start" data-id="' . $row->id . '">Edit</button>';
+                            $actions .= '<button type="button" id="editBtn_' . $row->id . '" class="editBtn editFlightNumber w-45px rounded-start" data-id="' . $row->id . '">Edit</button>';
                         }
 
                         if (auth()->user()->can('Flight Numbers Delete')) {
-                            $actions .= '<button type="button" id="deleteBtn_' . $row->id . '" class="deleteBtn deleteFlightNumber rounded-end" data-id="' . $row->id . '">Delete</button>';
+                            $actions .= '<button type="button" id="deleteBtn_' . $row->id . '" class="deleteBtn deleteFlightNumber w-45px rounded-end" data-id="' . $row->id . '">Delete</button>';
                         }
                         $actions .= '</div>';
 
@@ -179,54 +180,36 @@ class AdminFlightNumberController extends Controller
                 ]);
                 if (!empty($flight_number)) {
                     $reply  =   1;
-                    $msg    =   "Flight number added successfully";
+                    Flasher::addSuccess('Flight number added successfully!');
                 } else {
-                    $msg    =   "Flight number not creat.";
+                    Flasher::addError('Flight number not creat!');
                 }
             } else {
-                $msg    =   "Flight number Already exist";
+                Flasher::addError('Flight number Already exist!');
             }
 
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
-        /*try {
-            $id = $request->input('id');
-            $data = [
-                'id' => $request->id,
-                'flight_type_id' => $request->flight_type_id,
-                'airline_id' => $request->airline_id,
-                'flight_number' => $request->flight_number,
-                'departure_airport_id' => $request->departure_airport_id,
-                'arrival_airport_id' => $request->arrival_airport_id,
-                'bound' => $request->bound,
-                'duration' => $request->duration,
-                'distance' => $request->distance,
-            ];
 
-            if ($id) {
-                FlightNumber::where('id', $id)->update($data);
-                $message = 'Flight Number updated successfully';
-            } else {
-                FlightNumber::create($data);
-                $message = 'Flight Number created successfully';
-            }
-
-
-            return response()->json(['message' => 'Flight Number created successfully']);
-        } catch (\Exception $e) {
-
-            return response()->json(['message' => 'Error creating record: ' . $e->getMessage()], 500);
-        }*/
     }
 
     public function edit($id) {
@@ -325,27 +308,36 @@ class AdminFlightNumberController extends Controller
                     ]);
                     if (!empty($flight_number)) {
                         $reply  =   1;
-                        $msg    =   "Flight number update successfully";
+                        Flasher::addSuccess('Flight number added successfully!');
                     } else {
-                        $msg    =   "Flight number not update.";
+                        Flasher::addError('Flight number not creat!');
                     }
                 // } else {
                 //     $msg    =   "Flight number Already exist";
                 // }
             } else {
-                $msg    =   "No flight number found.";
+                Flasher::addError('No flight number found!');
             }
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
     }
 
@@ -360,21 +352,30 @@ class AdminFlightNumberController extends Controller
             if (!empty($FlightNumber)) {
                 $FlightNumber->delete();
                 $reply = 1;
-                $msg = "Flight Number has been deleted.";
+                Flasher::addSuccess('Flight number deleted successfully!');
             } else {
-                $msg = "Flight number not found.";
+                Flasher::addError('Flight number not found!');
             }
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
 
         // $flight_number = FlightNumber::find($id);
@@ -409,31 +410,26 @@ class AdminFlightNumberController extends Controller
         $reply  =   0;
         $data   =   [];
         DB::beginTransaction();
-        try {
             $ids = $request->input('ids');
             FlightNumber::whereIn('id', $ids)->delete();
             $reply = 1;
-            $msg = "Flight Number has been deleted.";
-        } catch (\Exception $e) {
-            DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
-        }
+            Flasher::addSuccess('Flight number deleted successfully!');
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            Flasher::addError('Flight number not found!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
-        /*try {
-            $ids = $request->input('ids');
-            FlightNumber::whereIn('id', $ids)->delete();
-            return response()->json(['success' => true, 'message' => 'Selected data deleted successfully']);
-        } catch (\Exception $e) {
-            Log::error($e->getMessage());
-            return response()->json(['success' => false, 'message' => 'Error deleting selected data']);
-        }*/
+
     }
 
 

@@ -118,11 +118,10 @@ class LeaveController extends Controller
             return response()->json(['error' => __('Permission denied.')], 401);
         }
     }
-
     public function store(Request $request)
     {
         // dd($request->all());
-        if (\Auth::user()->can('Create Leave')) {
+        // if (\Auth::user()->can('Create Leave')) {
             $validator = \Validator::make(
                 $request->all(),
                 [
@@ -296,9 +295,9 @@ class LeaveController extends Controller
             } else {
                 return redirect()->back()->with('error', 'Leave type ' . $leave_type->title . ' is provide maximum ' . $leave_type->days . "  days please make sure your selected days is under " . $leave_type->days . ' days..');
             }
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
 

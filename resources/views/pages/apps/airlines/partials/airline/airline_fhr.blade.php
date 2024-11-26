@@ -36,9 +36,10 @@
                     <div class="col mx-4 mt-4  ">
                         <label class="mb-0 w-60px">Airport</label>
 
-                        <select class="input rounded h-25px" name="airport_id">
+                        <select class="input rounded h-25px" name="airport_id" id="airport_field">
+                            <option value="" disabled selected>Select Airport</option>
                             @forelse($airport1 as $airport)
-                                <option value="{{ $airport->id }}">
+                                <option value="{{$airport->iata_code}}">
                                     {{ $airport->icao_code }}  | {{ $airport->iata_code }}
                             </option> @empty
                                 <option value="" disabled>No airports available</option>
@@ -50,13 +51,12 @@
                             <label class=" fs-7 my-0 ms-lg-9">From</label>
                         </div>
                         <div class="d-flex">
-                            <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                            <input class="datepicker  input  rounded h-25px ms-2  ">
+                            <input id="fromDate" class="datepicker input rounded h-25px ms-2" name="fromDate">
                         </div>
                     </div>
                     <div class="col mx-4 mt-4   ">
                         <label class="my-0 ms-2">To </label>
-                        <input class="datepicker input  rounded h-25px" id="input4">
+                        <input id="toDate" class="datepicker input  rounded h-25px" name="toDate">
                     </div>
                     <div class="col mx-4 mt-4  ">
 
@@ -75,10 +75,10 @@
                 </div>
                 <div class="col-lg-6 col-sm-6 ">
                     <div class="d-flex justify-content-end pe-2 ">
-                        <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5" fdprocessedid="fqx5rw">
+                        <button type="submit" id="reset_fhr" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5" fdprocessedid="fqx5rw">
                             Reset
                             <i class="fa-refresh  fa-solid"></i> </button>
-                        <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center ms-0 w-95px" fdprocessedid="69pauh">
+                        <button type="submit" id="generate_fhr" class="submitButton h-30px d-flex justify-content-between align-items-center ms-0 w-95px" fdprocessedid="69pauh">
                             Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
 
                                 <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
@@ -130,7 +130,7 @@
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
-            <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search"
+            <input type="text" data-kt-docs-table-filter="search" id="airlineFhrSearch" name="datatables-search"
                  class="input rounded py-2 w-250px ps-4" placeholder="Search" fdprocessedid="1ijwd">
         </div>
     </div>
@@ -203,7 +203,7 @@
 </div>
 
 <div class="data-table table-responsive align-middle">
-    <table class="table mt-4 align-middle">
+    <table class="table mt-4 align-middle" id="airlineFHRTable">
         <thead class="text-center">
             <tr class="align-middle">
 
@@ -222,53 +222,51 @@
                 <th rowspan="2" class="text-nowrap px-5">ATA</th>
                 <th rowspan="2" class="text-nowrap px-5">ATD</th>
                 <th colspan="2" class="text-nowrap px-5">DL Code</th>
-                <th colspan="6" class="text-nowrap px-5">PAX</th>
+                <th colspan="4" class="text-nowrap px-5">PAX</th>
                 <th rowspan="2" class="text-nowrap px-5">FHR</th>
             <tr>
                 <th class="px-5">Code</th>
                 <th class="px-5">Time</th>
                 <th class="px-5">IN </th>
                 <th class="px-5">INF</th>
-                <th class="px-5">TRA</th>
-                <th class="px-5">INF </th>
                 <th class="px-5"> OUT</th>
                 <th class="px-5">INF</th>
             </tr>
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+{{--            <tr>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
 
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
 
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
 
 
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td>
-                    <a href="{{ url('/FHR-Report') }}">
-                        FHR
-                    </a>
-                </td>
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td></td>--}}
+{{--                <td>--}}
+{{--                    <a href="{{ url('/FHR-Report') }}">--}}
+{{--                        FHR--}}
+{{--                    </a>--}}
+{{--                </td>--}}
 
-            </tr>
+{{--            </tr>--}}
 
         </tbody>
     </table>
@@ -279,6 +277,7 @@
 
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
     <script>
+
         jQuery(document).ready(function() {
             // 'use strict';
 
@@ -287,5 +286,108 @@
                 timepicker: true
             });
         });
+
     </script>
+    <script>
+        $(document).ready(function () {
+
+
+            const fhrTable = $('#airlineFHRTable').DataTable({
+                processing: true,
+                paging: true,
+                pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    fixedHeader: true,
+                     scrollX: true,   // Enable horizontal scrolling
+                    fixedColumns: {
+                        leftColumns: 2,
+                    },
+
+                ajax: {
+                    url: "{{ route('admin.airlineFHR.data', ['id' => $id, 'mode' => $mode]) }}",
+                    type: 'GET',
+                    data: function (d) {
+                        // Add filter values to the request
+                        d.airport_iata = $('#airport_field').val();
+                        d.fromDate = $('#fromDate').val();
+                        d.toDate = $('#toDate').val();
+                    },
+                },
+
+                columns: [
+                    { data: 'flight_datetime', name: 'flight_datetime'},
+                    { data: 'departure_airport_code', name: 'departure_airport_code' }, // Station
+                    { data: 'flight_info', name: 'flight_info' },               // DEP FLT No
+                    { data: 'arrival_airport_code', name: 'arrival_airport_code' }, // TO
+                    { data: 'std', name: 'std',
+                        render: function(data, type, row) {
+                            return new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+                        }
+                    },
+                    { data: 'fo', name: 'fo' },                                 // ARR FLT No
+                    {data: 'arrival_airport_code', name: 'arrival_airport_code'},
+                    { data: 'statime', name: 'statime' ,
+                        render: function(data, type, row) {
+                            return new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+                        }
+                    },
+                    { data: 'ACR', name: 'ACR' },                               // A/C Reg
+                    { data: 'aircraft_type', name: 'aircraft_type' },
+                    { data: 'atatime', name: 'atatime',
+                        render: function(data, type, row) {
+                            return data ? new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
+                        }
+                    },
+                    { data: 'atd', name: 'atd',
+                        render: function(data, type, row) {
+                            return data ? new Date(data).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : '';
+                        }
+                    },
+                    { data: 'delay_type',
+                        render: function(data, type, row) {
+                            if(data){
+                                return `${row.delay_type} ${row.delay_code}`;
+                            }
+                            return data || 'N/A';
+                        }, name: 'delay_type'
+                    },
+                    { data: 'delay_time', name: 'delay_time',
+                        render: function(data, type, row) {
+                            if (data && data.length === 4) {
+                                return `${data.substring(0, 2)}:${data.substring(2, 4)}`; // Format to 00:28
+                            }
+                            return data || 'N/A'; // Return original value or fallback
+                        },
+                    },
+                    {data: 'pax_y_actual', name: 'pax_y_actual'},
+                    {data: 'pax_inf_actual', name: 'pax_inf_actual'},
+                    {data: 'pax_mvt_total', name: 'pax_mvt_total'},           // PAX - OUT
+                    {data: 'pax_mvt_inf', name: 'pax_mvt_inf'},
+                    {data: 'fhr', name: 'fhr',
+                        render: function(data, type, row) {
+                            return `<a href="{{ url('/FHR-Report') }}?id=${row.id}">FHR</a>`;
+                        }
+                    },
+                ],
+            });
+
+            // Trigger table reload on search button click
+            $('#generate_fhr').on('click', function () {
+                fhrTable.ajax.reload();
+            });
+
+            $('#reset_fhr').on('click', function () {
+                $('#airport_field').val('');
+                $('#fromDate').val('');
+                $('#toDate').val('');
+                fhrTable.ajax.reload();
+            });
+
+            // Search functionality for the Airline table
+            $('#airlineFhrSearch').on('keyup', function() {
+                fhrTable.search($('#airlineFhrSearch').val()).draw();
+            });
+        });
+    </script>
+
 @endpush

@@ -94,7 +94,7 @@ class AirportController extends Controller
                 })
                 ->addColumn('handling_airports',function($row) {
                     return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -107,7 +107,7 @@ class AirportController extends Controller
                             </div>';
                     }else{
                         return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -118,7 +118,7 @@ class AirportController extends Controller
 
                     }else{
                         return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -126,7 +126,7 @@ class AirportController extends Controller
                 })
                 ->addColumn('email_fordwarding',function($row) {
                     return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -328,8 +328,8 @@ class AirportController extends Controller
                 })
                 ->addColumn('actions', function ($row) {
                     $actions = '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start editBtn text-nowrap editAirport">Edit</button>
-                                    <button type="button" class="deleteBtn deleteAirport btn-disable text-nowrap rounded-end" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
+                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start editBtn text-nowrap editAirport editAirport w-45px">Edit</button>
+                                    <button type="button" class="deleteBtn deleteAirport btn-disable text-nowrap rounded-end w-45px" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
                                 </div>';
 
                     return $actions;
@@ -1041,7 +1041,7 @@ class AirportController extends Controller
     //             })
     //             ->addColumn('handling_airports',function($row) {
     //                 return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';
@@ -1054,7 +1054,7 @@ class AirportController extends Controller
     //                         </div>';
     //                 }else{
     //                 return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';
@@ -1065,7 +1065,7 @@ class AirportController extends Controller
 
     //                 }else{
     //                     return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';
@@ -1073,7 +1073,7 @@ class AirportController extends Controller
     //             })
     //             ->addColumn('email_fordwarding',function($row) {
     //                 return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';

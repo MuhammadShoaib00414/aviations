@@ -166,20 +166,20 @@ class AirlineLibraryController extends Controller
                 })
                 ->addColumn('actions', function ($row) {
                     $buttons = '';
-                
+
                     // Check if the user has permission to edit
                     if (auth()->user()->can('Airline Detail Library Edit')) {
-                        $buttons .= '<button class="editBtn rounded-start" id="editLib" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>Edit</button>';
+                        $buttons .= '<button class="editBtn rounded-start w-45px" id="editLib" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>Edit</button>';
                     }
-                
+
                     // Check if the user has permission to delete
                     if (auth()->user()->can('Airline Detail Library Delete')) {
-                        $buttons .= '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                        $buttons .= '<button class="deleteBtn rounded-end w-45px" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
                     }
-                
+
                     return $buttons;
                 })
-                
+
                 ->rawColumns(['actions'])
                 ->make(true);
         }
@@ -295,37 +295,37 @@ class AirlineLibraryController extends Controller
             'description' => 'nullable',
             'parent_id' => 'nullable|exists:libraries_folders,id',
         ]);
-    
+
         try {
             if ($request->id !== null) {
                 // Update the existing folder
                 $folder = LibraryClosure::findOrFail($request->id);
                 $oldParentId = $folder->parent_id;
                 $folder->update($validatedData);
-    
+
                 if ($oldParentId !== $validatedData['parent_id']) {
                     // Update subfolders if the parent folder is changed
                     $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
                 }
-    
+
                 $message = 'Folder updated successfully';
             } else {
                 // Create a new folder
                 $folder = LibraryClosure::create($validatedData);
                 $message = $request->filled('parent_id') ? 'Subfolder successfully created' : 'Folder successfully created';
             }
-    
+
             Flasher::addSuccess($message);
-    
+
             return response()->json([
                 'success' => true,
                 'message' => $message,
                 'folder' => $folder,
             ], 201);
-    
+
         } catch (\Exception $e) {
             Flasher::addError('Error saving folder: ' . $e->getMessage());
-    
+
             return response()->json([
                 'success' => false,
                 'message' => 'Error saving folder',

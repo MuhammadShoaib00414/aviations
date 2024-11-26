@@ -376,6 +376,8 @@
 <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="imageEditorModalLabel"
      aria-hidden="true">
     <div class="modal-dialog modal-lg">
+    <input type="hidden" name="user_profile_image" value="profile_image">
+    <input type="hidden" name="email" id="email" value="{{ $userDetail->id }}">
         <div class="modal-content">
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-light" id="imageEditorModalLabel">
@@ -589,37 +591,55 @@
         const saveButton = document.getElementById('save-button');
         const avatarPreview = document.getElementById('blah');
 
-        saveButton.addEventListener('click', function() {
+        saveButton.addEventListener('click', function () {
             if (cropper) {
                 const canvas = cropper.getCroppedCanvas({
                     width: 800,
-                    height: 800
+                    height: 800,
                 });
 
-                const dataURL = canvas.toDataURL('image/png');
+                // Convert canvas to blob
+                canvas.toBlob(function (blob) {
+                    const formData = new FormData();
+                    formData.append('profile', blob, 'profile.png'); // Appending the cropped image
 
-                avatarPreview.src = dataURL;
-                avatarPreview.style.display = 'block';
+                     // Retrieve hidden input values
+                        const userProfile = document.querySelector('input[name="user_profile_image"]').value;
+                        const email = document.querySelector('#email').value;
 
-                imageSaved = true;
+                        // Append hidden input values to FormData
+                        formData.append('user_profile_image', userProfile);
+                        formData.append('email', email);
 
-                $('#imageEditorModal').modal('hide');
+                    // Make the AJAX request
+                    $.ajax({
+                        url: '/hr/update-user-profile', // Adjust to match your route
+                        method: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        },
+                        success: function (response) {
+                            if (response.is_success) {
+                                avatarPreview.src = canvas.toDataURL('image/png');
+                                avatarPreview.style.display = 'block';
+                                $('#imageEditorModal').modal('hide');
+                                
+                            } else {
 
-                canvas.toBlob(function(blob) {
-                    const editedFile = new File([blob], fileInput.files[0].name, {
-                        type: 'image/png'
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            alert('An error occurred: ' + xhr.responseText);
+                        },
                     });
-
-                    const dataTransfer = new DataTransfer();
-                    dataTransfer.items.add(editedFile);
-                    fileInput.files = dataTransfer.files;
                 });
-
-                cropper.destroy();
-                cropper = null;
             }
         });
-        $('.closeBtn').click(function() {
+
+        $('.closeBtn').click(function () {
             $('#imageEditorModal').modal('hide');
         });
     </script>

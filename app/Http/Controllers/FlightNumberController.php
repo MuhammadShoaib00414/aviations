@@ -74,12 +74,12 @@ class FlightNumberController extends Controller
 
                         // Check if the user has permission to edit flight numbers
                         if (auth()->user()->can('Airline Detail Flight Numbers Edit')) {
-                            $editButton = '<button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber rounded-start" data-id="'.$row->id.'">Edit</button>';
+                            $editButton = '<button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber w-45px rounded-start" data-id="'.$row->id.'">Edit</button>';
                         }
 
                         // Check if the user has permission to delete flight numbers
                         if (auth()->user()->can('Airline Detail Flight Numbers Delete')) {
-                            $deleteButton = '<button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber rounded-end" data-id="'.$row->id.'">Delete</button>';
+                            $deleteButton = '<button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber w-45px rounded-end" data-id="'.$row->id.'">Delete</button>';
                         }
 
                         // Only return buttons that the user has permission for
@@ -443,18 +443,28 @@ class FlightNumberController extends Controller
             $ids = $request->input('ids');
             FlightNumber::whereIn('id', $ids)->delete();
             $reply = 1;
-            $msg = "Flight Number has been deleted.";
+            Flasher::addSuccess('Flight number deleted successfully!');
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            Flasher::addError('Flight number not found!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
         /*try {
             $ids = $request->input('ids');

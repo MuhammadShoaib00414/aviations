@@ -13,6 +13,7 @@
             background-color: rgb(240, 160, 11);
             color: white;
             border: none;
+            padding: 5.5px 13px !important;
         }
 
         /*#serviceSettingModal .ms-options-wrap .ms-options {
@@ -897,7 +898,6 @@
                 // processing: true,
                 serverSide: false,
                 searching: true,
-                scrollY: '600px',
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
@@ -1083,13 +1083,13 @@
                                 //     .id);
                                 @if(auth()->user()->can('Airline Detail SLA Edit'))
                                 actions +=
-                                    '<a href="javascript:void(0);" class="editBtn-sla p-1 rounded-start" data-id="' +row.id+ '">Edit</a>';
+                                    '<a href="javascript:void(0);" class="editBtn-sla p-1 w-45px h-25px rounded-start" data-id="' +row.id+ '">Edit</a>';
                                 var deleteUrl = "{{ route('admin.airline.delete-sla', ':id') }}".replace(':id',
                                     row.id);
                                     @endif
                                     @if(auth()->user()->can('Airline Detail SLA Delete'))
                                 actions +=
-                                    '<a href="javascript:void(0);" class="deleteBtn p-1 deleteBtn-sla rounded-end" data-url="' +deleteUrl+'">Delete</a>';
+                                    '<a href="javascript:void(0);" class="deleteBtn p-1 deleteBtn-sla w-45px h-25px rounded-end" style="padding: 5.5px 6px !important;" data-url="' +deleteUrl+'">Delete</a>';
                                     @endif
                                 return actions;
 

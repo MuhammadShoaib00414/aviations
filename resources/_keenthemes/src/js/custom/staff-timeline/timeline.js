@@ -293,7 +293,7 @@ function drawVisualization() {
                             showMessage(data.message, "Success!", MESSAGE_SUCCESS, messageBlock);
                             if (flightData.type == T_FLIGHT) {
                                 // clear the bottom form
-                                clearFlightForm();
+                                //clearFlightForm();
                             } else if (flightData.type == T_LEAVE) {
                                 //
                             }
@@ -683,11 +683,11 @@ function updateTimeline () {
     var now = new Date();
 
     var timeObj = timeline.getVisibleChartRange();
-
+    var dateFilter = $(document).find(".dateFilter").val();
     var start_visible_time = moment(timeObj.start).format("YYYY-MM-DD HH:mm:ss"),
         end_visible_time = moment(timeObj.end).format("YYYY-MM-DD HH:mm:ss"),
-        start_visible_date_time = moment(timeObj.start).format("YYYY-MM-DD") + ' 00:00:00',
-        end_visible_date_time = moment(timeObj.start).format("YYYY-MM-DD") + ' 23:59:59',
+        start_visible_date_time = moment(dateFilter).format("YYYY-MM-DD") + ' 00:00:00',
+        end_visible_date_time = moment(dateFilter).format("YYYY-MM-DD") + ' 23:59:59',
         start_visible_date = moment(timeObj.start),
         end_visible_date = moment(timeObj.end),
         todays_date = moment(now);
@@ -2390,7 +2390,7 @@ function fillFlightForm(data) {
     });
 
     // clean form from old values
-    clearFlightForm();
+//    clearFlightForm();
 
     $("#flight_restore_btn").hide();
 
@@ -2867,7 +2867,7 @@ $(document).on("click touchstart", ".timeline-event", function () {
 
     if (!flightData ||
         (!flightData.flight_id && !flightData.airline_service_id && !flightData.leave)) {
-        clearFlightForm();
+        //clearFlightForm();
         $("#flight_panel").hide();
         $("#save_panel").hide();
 

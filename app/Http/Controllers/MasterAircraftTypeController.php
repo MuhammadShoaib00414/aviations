@@ -41,33 +41,46 @@ class MasterAircraftTypeController extends Controller
 
     public function save(Request $request)
     {
-        // try {
-            $validatedData = $request->validate([
-                'name' => 'required|string',
-                'iata' => 'required|string',
-                'icao' => 'required|string',
-                'f' => 'nullable|integer',
-                'c' => 'nullable|integer',
-                'w' => 'nullable|integer',
-                'y' => 'nullable|integer',
-                'fcmMin' => 'nullable|string',
-                'fcmPolicy' => 'nullable|string',
-                'ccmMin' => 'nullable|string',
-                'ccmPolicy' => 'nullable|string',
-            ]);
+            if($request->name == null){
+                Flasher::addError('Name field is required!');
+                $response = [
+                    'flasher' => Flasher::render(),
+                    'success' => false,
+                ];
+                return response()->json($response);
+            }
+
+            if($request->iata == null){
+                Flasher::addError('IATA field is required!');
+                $response = [
+                    'flasher' => Flasher::render(),
+                    'success' => false,
+                ];
+                return response()->json($response);
+            }
+
+            if($request->icao == null){
+                Flasher::addError('ICAO field is required!');
+                $response = [
+                    'flasher' => Flasher::render(),
+                    'success' => false,
+                ];
+                return response()->json($response);
+            }
+
 
             $masterAircraftType = new MasterAircraftType();
-            $masterAircraftType->name = $validatedData['name'];
-            $masterAircraftType->iata = $validatedData['iata'];
-            $masterAircraftType->icao = $validatedData['icao'];
-            $masterAircraftType->config_a = $validatedData['f'];
-            $masterAircraftType->config_c = $validatedData['c'];
-            $masterAircraftType->config_w = $validatedData['w'];
-            $masterAircraftType->config_y = $validatedData['y'];
-            $masterAircraftType->min_fcm = $validatedData['fcmMin'];
-            $masterAircraftType->policy_fcm = $validatedData['fcmPolicy'];
-            $masterAircraftType->min_ccm = $validatedData['ccmMin'];
-            $masterAircraftType->policy_ccm = $validatedData['ccmPolicy'];
+            $masterAircraftType->name = $request->name;
+            $masterAircraftType->iata = $request->iata;
+            $masterAircraftType->icao = $request->icao;
+            $masterAircraftType->config_a = $request->f;
+            $masterAircraftType->config_c = $request->c;
+            $masterAircraftType->config_w = $request->w;
+            $masterAircraftType->config_y = $request->y;
+            $masterAircraftType->min_fcm = $request->fcmMin;
+            $masterAircraftType->policy_fcm = $request->fcmPolicy;
+            $masterAircraftType->min_ccm = $request->ccmMin;
+            $masterAircraftType->policy_ccm = $request->ccmPolicy;
 
             $masterAircraftType->save();
 
@@ -78,10 +91,7 @@ class MasterAircraftTypeController extends Controller
             ];
 
             return response()->json($response);
-        // }
-        // catch (\Exception $e) {
-        //     return response()->json(['error' => 'Internal server error'], 500);
-        // }
+
     }
 
     public function edit($id)

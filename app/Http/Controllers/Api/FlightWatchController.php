@@ -13,6 +13,7 @@ use App\Models\Admin\Messages;
 use App\Models\Catering;
 use App\Models\FlightSectorLdm;
 use App\Models\ZoneSeating;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -198,7 +199,7 @@ class FlightWatchController extends Controller
 
             $depBlueBlink           =   "";
             $arrBlueBlink           =   "";
-            
+
             if ($schedule->flight?->update_atd) {
                 $depBlueBlink  =   "&nbsp;<div class='custom-spinner' role='status'><span class='visually-hidden'>Loading...</span></div>";
             }
@@ -366,7 +367,7 @@ class FlightWatchController extends Controller
                         }
                         if (!empty($delayTime)) {
                             $delayTime = "<span> ".$delayTime."</span>";
-                        } 
+                        }
                         $delays_html    .= '<div class="text-danger">'.$flight_delays.$delayTime.'</div>';
                     } else {
                         if (!empty($delayTime)) {
@@ -390,7 +391,7 @@ class FlightWatchController extends Controller
                         $staC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->sta)['time']);
                         $ataC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->ata)['time']);
                         $delayTime = $staC->diff($ataC)->format('%H:%I');
-                      
+
                         if ($ataC->greaterThan($staC)) {
                             $delay_color = 'text-danger';
                             $text_clr_class =   'text-danger';
@@ -412,7 +413,7 @@ class FlightWatchController extends Controller
                         $staC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->sta)['time']);
                         $etaC = \Carbon\Carbon::createFromTimeString(formatTimestamps($schedule->flight?->eta)['time']);
                         $delayTime = $staC->diff($etaC)->format('%H:%I');
-                      
+
                         if ($etaC->greaterThan($staC)) {
                             $delay_color = 'text-danger';
                         } else {
@@ -460,7 +461,7 @@ class FlightWatchController extends Controller
                         }
                         if (!empty($delayTime)) {
                             $delayTime = '<span class="'.$delay_color.'"> '.$delayTime."</span>";
-                        } 
+                        }
                         $delays_html    .= '<div class="text-danger">'.$flight_delays.$delayTime.'</div>';
                     } else {
                         if (!empty($delayTime)) {
@@ -572,7 +573,7 @@ class FlightWatchController extends Controller
         $departure_flights_all  = [];
         $arrival_flights_all    = [];
         $flights_all            = [];
-        
+
         $flightSchedules        = FlightSequences::with('flight','departureAirport', 'arrivalAirport', 'airline', 'aircraft', 'aircraft.aircraftType:id,icao')
             ->where(function ($query) use ($startDate, $endDate) {
                 $query->where('scheduled_arrival_time', '>=', $startDate)
@@ -2635,7 +2636,7 @@ class FlightWatchController extends Controller
             ]);
 
         $flight_details     = FlightWatchModalResource::make($flightSchedules)->toArray($request);
-       
+
         $flight_messages    = Messages::with('mergeMessage')->where('flight_id', $flight_id)->orderBy('received_datetime', 'DESC')->get();
         $flight_messages    = collect($flight_messages->toArray());
         // $flight_delays      = FlightDelays::where('flight_id', '=', $flight_id)->get();
@@ -2666,7 +2667,7 @@ class FlightWatchController extends Controller
         return view('partials.modals.flight_details_popup_data', compact('flight_details', 'flight_messages', 'flight_delays', 'tab'));
     }
 
-    
+
     public function addNewFormPopup(Request $request)
     {
         $flight     =   Flight::select('airline_id')->where('id', $request->flight_id)->first();
@@ -3535,7 +3536,7 @@ class FlightWatchController extends Controller
 
 
         $flight_details         = FlightWatchModalResource::make($flightSchedules)->toArray($request);
-        
+
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
             ->where('active', '=', 'Y')
             ->orderBy('name', 'asc')
@@ -3669,10 +3670,10 @@ class FlightWatchController extends Controller
         //     ->whereIn('user_id', $employees->pluck('id'))
         //     ->get()
         //     ->keyBy('id');
-       
+
         // $include_roster_staff = $request->include_roster_staff;
         // $airportName = Airport::find($airportId);
-      
+
         // $flightID = $request->FlightID;
 
         // $fromDate = $rosterData->from??"";
@@ -3709,9 +3710,9 @@ class FlightWatchController extends Controller
         $flightId   =   $request->flightId;
 
         $flightSchedules = Flight::where('id', $flightId)->first();
-        
+
         $flight_details         = FlightWatchModalResource::make($flightSchedules)->toArray($request);
-        
+
         $flight = Flight::where('id', $flightSchedules['arrival_airport_id'])
             ->orWhere('id', $flightSchedules['departure_airport_id'])
             ->first();
@@ -3808,10 +3809,10 @@ class FlightWatchController extends Controller
             ->whereIn('user_id', $employees->pluck('id'))
             ->get()
             ->keyBy('id');
-       
+
         $include_roster_staff = $request->include_roster_staff;
         $airportName = Airport::find($airportId);
-      
+
         $flightID = $request->flightId;
 
         $fromDate = $rosterData->from??"";
@@ -3828,7 +3829,7 @@ class FlightWatchController extends Controller
                 // 'flight_delays',
                 // 'trc',
                 // 'airport',
-                
+
                 'flightID',
                 'departureCombinedData',
                 'employees',
@@ -4299,7 +4300,7 @@ class FlightWatchController extends Controller
             ->where('airline_id', '!=', -1)
             ->where('type', 1)
             ->first();
-      
+
             $checkRosterdata = RosterService::where('flight_id', $flightSchedules->id)
             ->where('flight_id', '!=', -1)
             ->first();
@@ -4322,7 +4323,7 @@ class FlightWatchController extends Controller
         //     'start_time_pln' => 'nullable|date_format:H:i',
         //     'start_time_act' => 'nullable|date_format:H:i',
         // ]);
-       
+
 
         if ($checkRoster && $checkRosterdata) {
             foreach ($employeeData as $key => $data) {
@@ -4354,7 +4355,7 @@ class FlightWatchController extends Controller
             //     $existingRosters = RosterServiceClient::where('employee_id', $data['employee_id'])
             //     ->where('roster_service_id', $service->id)
             //     ->get(); // Use get() to retrieve all matching records
-            
+
             // if ($existingRosters->isNotEmpty()) {
             //     foreach ($existingRosters as $roster) {
             //         // Update is_active to 0 for each matching roster
@@ -4374,14 +4375,14 @@ class FlightWatchController extends Controller
                         'roster_service_id' => $service->id,
                         'employee_id' => $employee_id,
                         'date' => $date,
-            
+
                         'time_in' => $startSlaDate,
                         'time_out' => $releaseSlaDate,
                         'sla_time_in' => $startPlannedTime,
                         'sla_time_out' => $releasePlannedTime,
                         'actual_time_in' => $startActualTime,
                         'actual_time_out' => $releaseActualTime,
-            
+
                         'dep_service' => $service->dep_service,
                         'arr_service' => $service->arr_service,
                         'turn_around_service' => 0,
@@ -4393,9 +4394,9 @@ class FlightWatchController extends Controller
                     ]
                 );
             }
-            
-            
-                
+
+
+
                 // RosterServiceClient::updateOrCreate(
                 //     [
                 //         'roster_service_id' => $service->id,
@@ -4407,7 +4408,7 @@ class FlightWatchController extends Controller
                 //         'roster_service_id' => $service->id,
                 //         'employee_id' => $data['employee_id'],
                 //         'date' => $date,
-                        
+
                 //         'time_in' => $startSlaDate,
                 //         'time_out' => $releaseSlaDate,
                 //         'sla_time_in' => $startPlannedTime,
@@ -4493,7 +4494,7 @@ class FlightWatchController extends Controller
                     continue; // Skip to the next iteration
                 }
                 // Format start SLA date
-                
+
                 $startSlaDate = $start_sla_date[$key] ? Carbon::parse($start_sla_date[$key])->format('j-M-y H:i') : null;
 
                 // Format planned and actual times
@@ -4522,7 +4523,7 @@ class FlightWatchController extends Controller
                         'roster_service_id' => $rosterService->id,
                         'employee_id' => (int) $data['employee_id'],
                         'date' => $date,
-                        
+
                         'time_in' => $startSlaDate,
                         'time_out' => $releaseSlaDate,
                         'sla_time_in' => $startPlannedTime,
@@ -5020,18 +5021,33 @@ class FlightWatchController extends Controller
             }
 
             $reply      =   1;
-            $msg        =   "Flights cancel successfully";
+            Flasher::addSuccess('Flights cancel successfully!');
+//            $msg        =   "Flights cancel successfully";
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            Flasher::addError('Flight number not found!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+//            return ajax_form_response([], true, $msg);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            Flasher::addError('Flight number not found!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 

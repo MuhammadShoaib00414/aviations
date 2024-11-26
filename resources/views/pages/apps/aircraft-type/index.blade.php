@@ -420,7 +420,7 @@
         fixedHeader: true,
         scrollX: true,
         fixedColumns: {
-            leftColumns: 2,
+            leftColumns: 4,
         },
         "columns": [
             {
@@ -504,10 +504,10 @@
                 "render": function(data, type, row) {
                     var buttons = '';
                     if (canEdit) {
-                        buttons += '<button id="editBtn_' + row.id + '" class="px-2 py-1 rounded-start editBtn" onclick="editAircraftType(' + row.id + ')">Edit</button>';
+                        buttons += '<button id="editBtn_' + row.id + '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' + row.id + ')">Edit</button>';
                     }
                     if (canDelete) {
-                        buttons += '<button id="deleteBtn_' + row.id + '" class="px-2 py-1 rounded-end deleteBtn" data-id="' + row.id + '">Delete</button>';
+                        buttons += '<button id="deleteBtn_' + row.id + '" class="w-45px rounded-end deleteBtn" data-id="' + row.id + '">Delete</button>';
                     }
                     return buttons || '-'; // Return '-' if no buttons
                 }

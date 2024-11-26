@@ -573,7 +573,7 @@
                             data: 'document_id',
                             name: 'attachments',
                             class: 'text-nowrap',
-                            @can('Attachment')
+                            @can('Attach')
                             render: function (data, type, row, meta) {
                                 if (data === null) {
                                     return '<button class="blueBtn rounded" data-id="' + row.id + '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
@@ -663,11 +663,9 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-
                         success: function (response) {
-                            location.reload();
-                            // console.log(response);
-                            // LibraryTable.ajax.reload();
+                            console.log(response);
+                            LibraryTable.ajax.reload();
                         },
                         error: function (xhr, status, error) {
                             console.error(xhr.responseText);

@@ -61,6 +61,7 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\RolesPermissionsController;
+use App\Http\Controllers\OCC\MonthlyStaticsController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 
@@ -74,7 +75,7 @@ use GuzzleHttp\Middleware;
 | contains the "web" middleware group. Now create something great!
 |
 */
- 
+
 Route::get('/clear-cache', function () {
 
     Artisan::call('config:clear');
@@ -166,6 +167,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/users-admin', [UserManagementController::class, 'userAdminList'])->name('admin-list');
     Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
     Route::get('/user/{id}/logs', [UserManagementController::class, 'viewUserLog'])->name('user.logs');
+    Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions'])->name('get-role-permissions');
+
+
 
 
 
@@ -174,11 +178,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::group(['middleware' => 'auth'], function () {
             Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff List');
+            Route::get('get-employee-data', [StaffController::class, 'getEmployeeData'])->name('get-employee-data');
+            // ->middleware('can:Staff List Create');
             Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Add New Staff');
-            Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store')->middleware('can:Staff List Create');
+            Route::post('/hr/staff', [StaffController::class, 'store'])->name('staff.store');
             Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
             Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List Edit');
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List Delete');
+
+
         });
 
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -215,7 +223,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::get('/hr/my-leave/{id}', [StaffController::class, 'hrLeaveDetails']);
 
-        
+
         //Attach License
         Route::get('/hr/license-approvals/{id}', [StaffController::class, 'hrLicenseApprovals'])->name('hr-licenseapprovals');
         Route::post('/hr/attach-license', [StaffController::class, 'hrAttachLicense'])->name('hrattachLicense');
@@ -268,6 +276,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::resource('/hr/working-hours', WorkinghourConroller::class);
 
+        Route::post('/hr/update-user-profile', [UserController::class, 'updateUserProfile']);
         Route::post('/hr/edit-profile', [UserController::class, 'editprofile'])->name('update.account');
         Route::post('picture', [UserController::class, 'updatePicture'])->name('update.picture');
         Route::post('/hr/edit-day-off', [UserController::class, 'editprofileDayOff'])->name('update.account.day-off');
@@ -390,6 +399,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::match(['get', 'post'], 'admin/airline/list/{id}', [GeneralController::class, 'update'])->name('airline.general');
         Route::get('/admin/airline/service', [AirlineController::class, 'airline_service'])->name('airline-service.index');
 
+        //Airline Fhr
+//        Route::get('/admin/airline/fhr/{id}', [MonthlyStaticsController::class, 'getAirlineFhrData'])->name('airline-fhr.index');
+        Route::get('/airline-fhr-data/{id}', [MonthlyStaticsController::class, 'getAirlineFHRData'])->name('airlineFHR.data');
+
         //Delaycode-Crud Operation
         Route::get('/admin/airline/delaycodes', [DelayCodeController::class, 'index'])->name('airline.delaycodes.index');
         Route::post('/admin/airline/delaycodes', [AdminDelayCodeController::class, 'store'])->name('airline.delaycodes.aminDelayCodeStore');
@@ -483,7 +496,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/admin/aircraft-type', AircraftTypeController::class);
         Route::get('/admin/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');
         //library-crud
-        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index')->middleware('can:Library List View');
+        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index');
         Route::get('/Library/airline', [LibraryController::class, 'airlines_index'])->name('library.airlines')->middleware('can:Library Airline View');
         Route::get('/fold-structure', [LibraryController::class, 'get_folders'])->middleware('can:Folder Structure View');
         Route::post('library/upload_document', [LibraryController::class, 'upload_document'])->name('upload_document');
@@ -537,6 +550,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // roles
         Route::resource('roles', RolesPermissionsController::class);
         Route::get('/roles-permissions', [RolesPermissionsController::class, 'create'])->name('roles-permissions.create');
+        // Route::get('/roles/{id}/permissions', [RolesPermissionsController::class, 'getRolePermissions'])->name('roles.permissions');
+        // Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions']);
+        // Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions'])->name('get-role-permissions');
+
+
 
 
 
@@ -599,7 +617,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Uld-report', 'pages.apps.occ.uld-report');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
         Route::view('/Scm-report', 'pages.apps.occ.scm-report');
-        Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
+        // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report', 'pages.apps.occ.pax-report');
         Route::view('/Pax-detailed-report', 'pages.apps.occ.pax-detailed');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
@@ -611,6 +629,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Organisation', 'pages.apps.organisation.organisation');
         Route::view('/Telephone-Directory', 'pages.apps.telephone-directory.index');
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
+        Route::view('/Open-Library', 'pages.apps.library.OpenLibrary');
         // Route::view('/Department','pages.apps.Department.index');
         // Route::view('/Department-position','pages.apps.Department.inner-position');
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
@@ -725,7 +744,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('fth-flight-messages', [FlightTrackerController::class, 'flightTrackerHistoryFlightMessages'])->name('flight-tracker.flightTrackerHistoryFlightMessages');
 
         //Flight Tracker End
-
+        Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('monthlystatics');
+        Route::get('/Monthly-Statics-data', [MonthlyStaticsController::class, 'getMonthlyStaticsData'])->name('monthly.statics.data');
         Route::view('/User-Tracking', 'pages.apps.user-tracking.index');
         // Route::get('modulespermissions',function(){
 
@@ -745,7 +765,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Uld-report', 'pages.apps.occ.uld-report');
         Route::view('/Report', 'pages.apps.occ.uld-inner');
         Route::view('/Scm-report', 'pages.apps.occ.scm-report');
-        Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
+        // Route::view('/Monthly-Statics', 'pages.apps.occ.monthly-statics');
         Route::view('/Pax-report', 'pages.apps.occ.pax-report');
         Route::view('/Pax-detailed-report', 'pages.apps.occ.pax-detailed');
         Route::view('/Pax-report-detail', 'pages.apps.occ.pax-report-detail');
@@ -757,6 +777,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::view('/Organisation', 'pages.apps.organisation.organisation');
         Route::view('/Telephone-Directory', 'pages.apps.telephone-directory.index');
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
+
         // Route::view('/Department','pages.apps.Department.index');
         // Route::view('/Department-position', 'pages.apps.Department.inner-position');
         // Route::view('/Department-organisation', 'pages.apps.Department.inner-organisation');
@@ -1686,8 +1707,10 @@ use Spatie\Permission\Models\Role;
 Route::get('assign-role-to-user/{id}', function ($id) {
     $user = \App\Models\User::find($id);
     $role = Role::where('id',1)->first();
+    // dd($role);
     if (!empty($role)) {
-        $user->assignRole($role->name);
+        $result = $user->assignRole($role->name);
+        // return $result;
     }
 });
 

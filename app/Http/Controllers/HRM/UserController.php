@@ -251,52 +251,92 @@ class UserController extends Controller
 
         return view('user.profile')->with('userDetail', $userDetail);
     }
-
-    public function editprofile(Request $request)
+    public function updateUserProfile(Request $request)
     {
-        // dd($request->all());
-        $employee = Employee::where('email', $request->email)->first();
-//        $id = $employee['id'];
-        $userDetail = \Auth::user();
-        $employeeUser = User::find($employee->user_id);
+        // Fetch employee details using email
 
+        $employeeData = Employee::where('id', $request->email)->first();
 
-        if ($request->hasFile('profile')) {
+        $employeeUser = User::where('id', $employeeData->user_id)->first();
+        if (!$employeeUser) {
+            return response()->json(['is_success' => false, 'message' => 'Employee not found'], 404);
+        }
 
+        // Fetch associated user
+        // $employeeUser = User::find($employee->user_id);
+        // if (!$employeeUser) {
+        //     return response()->json(['is_success' => false, 'message' => 'User not found'], 404);
+        // }
+
+        // Check for file upload and profile image key
+        if ($request->hasFile('profile') && $request->user_profile_image == 'profile_image') {
             $dir = 'uploads/avatar';
-
-            // Get the current avatar path
             $oldImagePath = public_path($dir . '/' . $employeeUser->avatar);
 
-            // Delete old file if it exists
+            // Delete old avatar if it exists
             if (File::exists($oldImagePath)) {
                 File::delete($oldImagePath);
             }
 
-            // Upload the new file
-            // $filenameWithExt = $request->file('profile')->getClientOriginalName();
-            // $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
-            // $extension = $request->file('profile')->getClientOriginalExtension();
-            // $fileNameToStore = $filename . '_' . time() . '.' . $extension;
-            // $path = $request->file('profile')->storeAs($dir, $fileNameToStore, 'public');
-
+            // Process new file
             $file = $request->file('profile');
-            $filenameWithExt = $file->getClientOriginalName();
-            $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+            $filename = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
             $extension = $file->getClientOriginalExtension();
             $fileNameToStore = $filename . '_' . time() . '.' . $extension;
-            $path = public_path($dir . '/' . $fileNameToStore);
 
             // Move the file to the specified directory
             $file->move(public_path($dir), $fileNameToStore);
 
-        }
-        if (!empty($request->profile)) {
+            // Update the employee's avatar
             $employeeUser->avatar = $fileNameToStore;
+            $employeeUser->save();
+
+            return response()->json(['is_success' => true, 'message' => 'Profile updated successfully'], 200);
         }
-        $employeeUser->save();
+
+        return response()->json(['is_success' => false, 'message' => 'No file uploaded or invalid request'], 400);
+    }
+
+
+    public function editprofile(Request $request)
+    {
+        $employee = Employee::where('email', $request->email)->first();
+        //        $id = $employee['id'];
+        $userDetail = \Auth::user();
+        $employeeUser = User::find($employee->user_id);
+
+
+        // if ($request->hasFile('profile') && $request->user_profile_image == 'profile_image') {
+
+        //     $employeeUsers = auth()->user();
+        //     $dir = 'uploads/avatar';
+
+        //     // Get the current avatar path
+        //     $oldImagePath = public_path($dir . '/' . $employeeUsers->avatar);
+
+        //     // Delete old file if it exists
+        //     if (File::exists($oldImagePath)) {
+        //         File::delete($oldImagePath);
+        //     }
+
+        //     $file = $request->file('profile');
+        //     $filenameWithExt = $file->getClientOriginalName();
+        //     $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+        //     $extension = $file->getClientOriginalExtension();
+        //     $fileNameToStore = $filename . '_' . time() . '.' . $extension;
+        //     $path = public_path($dir . '/' . $fileNameToStore);
+
+        //     // Move the file to the specified directory
+        //     $file->move(public_path($dir), $fileNameToStore);
+        //     if (!empty($request->profile)) {
+        //         $employeeUser->avatar = $fileNameToStore;
+        //     }
+        //     $employeeUser->save();
+        //     return response()->json(['is_success' => true], 200);
+        // }
+
         $previousUrl = URL::previous();
-        // dd($employee);
+
         $name = $request->input('first_name') . ' ' . $request->input('last_name');
         if ($employee && $request->user_profile == 'profile_info') {
             $validator = \Validator::make(
@@ -465,7 +505,7 @@ class UserController extends Controller
                     'from_date_time.*' => 'nullable|required|date',
                     'to_date_time.*' => 'nullable|required|date|after_or_equal:To Date.*',
                     'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
-                   
+
                 ]
             );
             // $request->validate([
@@ -474,7 +514,7 @@ class UserController extends Controller
             // ], [
             //     'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
             // ]);
-            
+
             if ($validator->fails()) {
                 $messages = $validator->getMessageBag();
                 return redirect()->back()->with('error', $messages->first());
@@ -522,25 +562,25 @@ class UserController extends Controller
             }
 
             EmployeeNotAvailability::where('employee_id', $staffId)
-            ->where('time_index', '=', 2)
-            ->delete();
+                ->where('time_index', '=', 2)
+                ->delete();
 
             $fromDateTimes = $request->input('from_date_time'); // Get 'from_date_time' array
             $toDateTimes = $request->input('to_date_time');     // Get 'to_date_time' array
             $staffId = $request->input('staff_id');            // Get 'staff_id'
             $days = $request->input('days');                  // Get 'days'
-            
+
             if (is_array($fromDateTimes) && is_array($toDateTimes) && count($fromDateTimes) === count($toDateTimes)) {
                 foreach ($fromDateTimes as $timeIndex => $fromdatetime) {
                     $todatetime = $toDateTimes[$timeIndex] ?? null; // Match index for 'to_date_time'
-            
+
                     // Skip if either value is missing
                     if (empty($fromdatetime) || empty($todatetime)) {
                         continue;
                     }
-            
+
                     $day = $days[$timeIndex] ?? null; // Match 'days' array to the current index, if applicable
-            
+
                     EmployeeNotAvailability::updateOrCreate(
                         [
                             'employee_id' => $staffId,
@@ -558,12 +598,12 @@ class UserController extends Controller
                 // Handle invalid or mismatched input
                 // throw new \Exception('Invalid input: from_date_time or to_date_time is not an array or counts do not match.');
             }
-            
 
 
-            
+
+
             return redirect($previousUrl)->with(['success' => 'Employee Not availability updated successfully']);
-        }else if($employee && $request->user_profile == 'day_off'){
+        } else if ($employee && $request->user_profile == 'day_off') {
             $data = [
                 'off_days' => $request->days, // No need to use json_encode here
             ];
