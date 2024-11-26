@@ -7706,6 +7706,30 @@ if (!function_exists('decimalToTime')) {
                                                 $p = $nextFlight;
                                                 // break;
                                         } 
+
+                                        else if (
+                                            $nextFlight->scheduled_departure_time > $p->scheduled_arrival_time &&
+                                            $nextFlight->departure_airport_id == $p->arrival_airport_id 
+                                            && $nextFlight->arrival_airport_id == $p->departure_airport_id
+                                            && ($nextFlight->aircraft_id != 0 || $p->aircraft_id != 0)
+                                            && !array_key_exists($nextFlight->id,$records)
+                                        ) {
+                                            
+                                                $records[$nextFlight->id] = $nextFlight;
+                                                if (
+                                                    ($p->arrival_airport_id == $nextFlight->departure_airport_id)
+                                                    && (in_array($p->arrival_airport_id,$h_airports) && in_array($nextFlight->departure_airport_id,$h_airports))
+                                                ) {
+                                                    $records[$nextFlight->id]->paired_id = $p->id;
+                                                } else {
+                                                    $records[$nextFlight->id]->paired_id = null;
+                                                }
+                                                $nextFlight->row = $row;
+                                                ++$col;
+                                                $nextFlight->col = $col;
+                                                $p = $nextFlight;
+                                                // break;
+                                        } 
                                         
                                         /*else if (
                                             $nextFlight->scheduled_departure_time > $p->scheduled_arrival_time
@@ -7728,11 +7752,11 @@ if (!function_exists('decimalToTime')) {
                     }
                 }
 
-                /*foreach ($records as $key => $record) {
+                foreach ($records as $key => $record) {
                     $paired_id = $record->paired_id??"NULL";
                     echo $record->id.'.....'.$record->flight_info.'....'.$paired_id.'....'.$record->row.'.....'.$record->col;
                     echo "<br>";
-                }*/
+                }
                 
                 //Insert Or Update in Flight Sequence Begin
                     foreach ($records as $key => $flight) {
@@ -7774,7 +7798,7 @@ if (!function_exists('decimalToTime')) {
                         }
                     }
                 //Insert Or Update in Flight Sequence Begin
-                spacesNew($startDate,$endDate);
+                // spacesNew($startDate,$endDate);
             }
         }
     }
