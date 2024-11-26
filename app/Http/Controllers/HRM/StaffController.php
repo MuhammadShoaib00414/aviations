@@ -1041,7 +1041,7 @@ class StaffController extends Controller
             ->orwhere('to_date_time', '!=', null)
             ->orderBy('time_index')
             ->get();
-       
+
         $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
         $allLeaveQuery = LocalLeave::query()
@@ -2361,8 +2361,10 @@ class StaffController extends Controller
         $user_id = Auth::user();
         $employee = Employee::where('user_id', $user_id->id)->first();
 
+
         // Default date range: last 30 days
         $from_date = $request->from_date ? Carbon::parse($request->from_date) : Carbon::now()->subDays(30);
+//        dd($from_date);
         $to_date = $request->to_date ? Carbon::parse($request->to_date) : Carbon::now();
 
         $from_date_leave = $from_date->copy();
@@ -2377,81 +2379,82 @@ class StaffController extends Controller
 
         while ($currentDate->lte($to_date)) {
             $currentDayOfWeek = $currentDate->format('l'); // 'l' returns full day name (e.g., "Saturday")
-            $duty = RosterServiceClient::where('employee_id', $employee->id)
-                ->with(['rosterService.flight', 'rosterService.slaService'])
-                ->whereHas('roster', function ($query) {
-                    $query->where('status', '1');
-                })
+
+            $duties = RosterServiceClient::where('employee_id', $employee->id)
+                ->where('is_active', 1)
                 ->whereDate('date', $currentDate->format('Y-m-d'))
-                ->first();
+                ->with(['rosterService.flight', 'rosterService.slaService'])
+                ->get();
 
-            if ($duty) {
-                $roster = Roster::where('id', $duty->roster_id)->first();
-                if ($roster->type == 1) {
-                    $flight = $duty->rosterService->flight;
-                    $flight_info = $flight->flight_info;
+            if ($duties->isNotEmpty()) {
+                foreach ($duties as $duty) {
+                    $roster = Roster::where('id', $duty->roster_id)->first();
+                    if ($roster->type == 1) {
+                        $flight = $duty->rosterService->flight;
+                        $flight_info = $flight->flight_info;
 
-                    $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
-                    $arrivalAirport = Airport::where('id', $flight->arrival_airport_id)->first();
+                        $departureAirport = Airport::where('id', $flight->departure_airport_id)->first();
+                        $arrivalAirport = Airport::where('id', $flight->arrival_airport_id)->first();
 
-                    $slaService = $duty->rosterService->slaService;
-                    if ($slaService->turnaround_service == 1) {
-                        $serviceType = 'TURNAROUND';
-                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
-                    } elseif ($slaService->departure_service == 1) {
-                        $serviceType = 'DEPARTURE';
-                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
-                    } elseif ($slaService->arrival_service == 1) {
-                        $serviceType = 'ARRIVAL';
-                        $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
+                        $slaService = $duty->rosterService->slaService;
+                        if ($slaService->turnaround_service == 1) {
+                            $serviceType = 'TURNAROUND';
+                            $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+                        } elseif ($slaService->departure_service == 1) {
+                            $serviceType = 'DEPARTURE';
+                            $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_departure_time));
+                        } elseif ($slaService->arrival_service == 1) {
+                            $serviceType = 'ARRIVAL';
+                            $scheduledTime = date('d-M-Y h:i', strtotime($flight->scheduled_arrival_time));
+                        }
+
+                        $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
+                            '<div class="d-flex">' .
+                            '<div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">' .
+                            $serviceType . '</div>' . $scheduledTime . '</div>';
+
+                        $airline = Airline::where('id', $flight->airline_id)->first();
+                        $airline_icao = $airline->icao ?? '-';
+                        $service_abbr = $slaService->abbr ?? '-';
+                    } else {
+                        $condition = Condition::where('id', $duty->condition_id)->first();
+                        $condition_name = $condition->name ?? '-';
+                        $detail = $condition_name;
+
+                        $airline = Airline::where('id', $duty->airline_id)->first();
+                        $airline_icao = $airline->icao ?? '-';
+                        $service = Service::where('id', $duty->sla_id)->first();
+                        $service_abbr = $service->abbr ?? '-';
                     }
 
-                    $detail = $flight_info . ' ' . $departureAirport->iata_code . ' - ' . $arrivalAirport->iata_code . '<br>' .
-                        '<div class="d-flex">' .
-                        '<div class="label-warning-ActStaff text-light text-center rounded w-75px fs-8 me-2 ">' .
-                        $serviceType . '</div>' . $scheduledTime . '</div>';
+                    $timeIn = date('d-M-Y h:i', strtotime($duty->time_in));
+                    $actualTimeIn = $duty->actual_time_in ? date('d-M-Y h:i', strtotime($duty->actual_time_in)) : '-';
+                    $timeOut = date('d-M-Y h:i', strtotime($duty->time_out));
+                    $actualTimeOut = $duty->actual_time_out ? date('d-M-Y h:i', strtotime($duty->actual_time_out)) : '-';
 
-                    $airline = Airline::where('id', $flight->airline_id)->first();
-                    $airline_icao = $airline->icao ?? '-';
-                    $service_abbr = $slaService->abbr ?? '-';
-                } else {
-                    $condition = Condition::where('id', $duty->condition_id)->first();
-                    $condition_name = $condition->name ?? '-';
-                    $detail = $condition_name;
+                    $totalBreakMinutes = 0;
+                    $breaks = StaffBreak::where('roster_service_employee_id', $duty->id)->get();
+                    foreach ($breaks as $break) {
+                        $breakStart = Carbon::parse($break->from);
+                        $breakEnd = Carbon::parse($break->to);
+                        $totalBreakMinutes += $breakEnd->diffInMinutes($breakStart);
+                    }
+                    $totalBreakTime = sprintf('%02d:%02d', floor($totalBreakMinutes / 60), $totalBreakMinutes % 60);
+                    $isDayOff = in_array($currentDayOfWeek, $offDays);
 
-                    $airline = Airline::where('id', $duty->airline_id)->first();
-                    $airline_icao = $airline->icao ?? '-';
-                    $service = Service::where('id', $duty->sla_id)->first();
-                    $service_abbr = $service->abbr ?? '-';
+                    $data[] = [
+                        'date' => $currentDate->format('d-M-Y') . ($isDayOff ? ' (Day Off)' : ''),
+                        'detail' => $detail,
+                        'airline' => $airline_icao,
+                        'service' => $service_abbr,
+                        'pln_start_datetime' => $timeIn,
+                        'act_start_datetime' => $actualTimeIn,
+                        'pln_release_datetime' => $timeOut,
+                        'act_release_datetime' => $actualTimeOut,
+                        'break_time' => $totalBreakTime,
+                        'rmks' => $duty->remark ?? '-',
+                    ];
                 }
-
-                $timeIn = date('d-M-Y h:i', strtotime($duty->time_in));
-                $actualTimeIn = $duty->actual_time_in ? date('d-M-Y h:i', strtotime($duty->actual_time_in)) : '-';
-                $timeOut = date('d-M-Y h:i', strtotime($duty->time_out));
-                $actualTimeOut = $duty->actual_time_out ? date('d-M-Y h:i', strtotime($duty->actual_time_out)) : '-';
-
-                $totalBreakMinutes = 0;
-                $breaks = StaffBreak::where('roster_service_employee_id', $duty->id)->get();
-                foreach ($breaks as $break) {
-                    $breakStart = Carbon::parse($break->from);
-                    $breakEnd = Carbon::parse($break->to);
-                    $totalBreakMinutes += $breakEnd->diffInMinutes($breakStart);
-                }
-                $totalBreakTime = sprintf('%02d:%02d', floor($totalBreakMinutes / 60), $totalBreakMinutes % 60);
-                $isDayOff = in_array($currentDayOfWeek, $offDays);
-
-                $data[] = [
-                    'date' => $currentDate->format('d-M-Y') . ($isDayOff ? ' (Day Off)' : ''),
-                    'detail' => $detail,
-                    'airline' => $airline_icao,
-                    'service' => $service_abbr,
-                    'pln_start_datetime' => $timeIn,
-                    'act_start_datetime' => $actualTimeIn,
-                    'pln_release_datetime' => $timeOut,
-                    'act_release_datetime' => $actualTimeOut,
-                    'break_time' => $totalBreakTime,
-                    'rmks' => $duty->remark ?? '-',
-                ];
             } else {
                 // Handle day off or leave
                 if (in_array($currentDayOfWeek, $offDays)) {
