@@ -1194,6 +1194,10 @@ Route::get('pairing_flight_numbers', function () {
     pairingFlightNumbers();
     die("Done");
 });
+Route::get('pairing_flight_verify', function () {
+    flightNumberVerify();
+    die("Done");
+});
 
 Route::get('flight-sequences-show', function () {
     $flights = App\Models\Admin\Flight::select(
