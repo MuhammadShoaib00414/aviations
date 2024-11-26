@@ -74,12 +74,12 @@ class FlightNumberController extends Controller
 
                         // Check if the user has permission to edit flight numbers
                         if (auth()->user()->can('Airline Detail Flight Numbers Edit')) {
-                            $editButton = '<button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber rounded-start" data-id="'.$row->id.'">Edit</button>';
+                            $editButton = '<button type="button" id="editBtn_'.$row->id.'" class="editBtn editFlightNumber w-45px rounded-start" data-id="'.$row->id.'">Edit</button>';
                         }
 
                         // Check if the user has permission to delete flight numbers
                         if (auth()->user()->can('Airline Detail Flight Numbers Delete')) {
-                            $deleteButton = '<button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber rounded-end" data-id="'.$row->id.'">Delete</button>';
+                            $deleteButton = '<button type="button" id="deleteBtn_'.$row->id.'" class="deleteBtn deleteFlightNumber w-45px rounded-end" data-id="'.$row->id.'">Delete</button>';
                         }
 
                         // Only return buttons that the user has permission for

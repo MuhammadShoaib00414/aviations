@@ -119,33 +119,33 @@ class FlightController extends Controller
                 ->addColumn('actions', function ($row) {
                     if (request()->has('flightsFor') && request('flightsFor') == 'Cancel') {
                         $actions = '<div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
-                                    <button type="button" class="blueBtn rounded-start restoreFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>
-                                    <button type="button" class="editBtn rounded-end removeFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" remove-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Remove</button>
+                                    <button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>
+                                    <button type="button" class="editBtn h-25px w-60px rounded-end removeFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" remove-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Remove</button>
                                 </div>';
                     } elseif(request()->has('flightsFor') && request('flightsFor') == 'Remove') {
                         $actions =      '<div class="btn-group btn-group-sx p-0" role="group" >';
 
-                        $actions .=     '<button type="button" class="blueBtn rounded-start restoreFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>';
+                        $actions .=     '<button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>';
 
-                        $actions .=     '<button type="button" class="deleteBtn rounded-end cancelFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
+                        $actions .=     '<button type="button" class="deleteBtn h-25px w-60px rounded-end cancelFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
 
                         $actions .=     '</div>';
                     } else {
                         $actions    =   '<div class="btn-group btn-group-sx p-0" role="group">';
 
                         if ($row->status == "Removed" || $row->status == "Cancelled") {
-                            $actions .=     '<button type="button" class="blueBtn rounded-start restoreFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>';
+                            $actions .=     '<button type="button" class="blueBtn h-25px w-60px rounded-start restoreFlight  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" restore-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Restore</button>';
                         } else {
 
-                            $actions    .=  '<button type="button" class="py-1 greenBtn rounded-start editFlight" data-id="'.$row->id.'" edit-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Edit</button>';
+                            $actions    .=  '<button type="button" class="py-1 greenBtn h-25px w-60px rounded-start editFlight  data-id="'.$row->id.'" edit-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Edit</button>';
                         }
 
                         if ($row->status != "Cancelled") {
-                            $actions    .=  '<button type="button" class="py-1 deleteBtn cancelFlight" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
+                            $actions    .=  '<button type="button" class="py-1 deleteBtn cancelFlight h-25px w-60px"  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" cancel-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Cancel</button>';
                         }
 
                         if ($row->status != "Removed") {
-                            $actions    .=  '<button type="button" class="py-1 removeFlight editBtn  rounded-end" data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" remove-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Remove</button>';
+                            $actions    .=  '<button type="button" class="py-1 removeFlight editBtn  h-25px w-60px rounded-end  data-id="'.$row->id.'" data-date="'.$row->flight_datetime.'" remove-from="'.request('flightsFor').'" flight-info="'.$row->flight_info.'">Remove</button>';
                         }
 
 

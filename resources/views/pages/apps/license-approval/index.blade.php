@@ -520,11 +520,11 @@
 
 
                                     if (canEdit) {
-                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                        action += '<button id="' + editBtnId + '" class="w-45px rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
                                     }
 
                                     if (canDelete) {
-                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                        action += '<button id="' + deleteBtnId + '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
                                     }
 
                                     return action;
@@ -615,11 +615,11 @@
 
 
                                     if (canEdit) {
-                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                        action += '<button id="' + editBtnId + '" class="w-45px rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
                                     }
 
                                     if (canDelete) {
-                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                        action += '<button id="' + deleteBtnId + '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
                                     }
 
                                     return action;
@@ -708,11 +708,11 @@
 
 
                                     if (canEdit) {
-                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                        action += '<button id="' + editBtnId + '" class="w-45px rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
                                     }
 
                                     if (canDelete) {
-                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                        action += '<button id="' + deleteBtnId + '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
                                     }
 
                                     return action;
@@ -798,11 +798,11 @@
 
 
                                     if (canEdit) {
-                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                        action += '<button id="' + editBtnId + '" class="w-45px rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
                                     }
 
                                     if (canDelete) {
-                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                        action += '<button id="' + deleteBtnId + '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
                                     }
 
                                     return action;
@@ -883,11 +883,11 @@
 
 
                                     if (canEdit) {
-                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                        action += '<button id="' + editBtnId + '" class="w-45px rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
                                     }
 
                                     if (canDelete) {
-                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                        action += '<button id="' + deleteBtnId + '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
                                     }
 
                                     return action;

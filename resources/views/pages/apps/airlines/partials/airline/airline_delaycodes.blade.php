@@ -603,12 +603,12 @@
                                     .replace(':id', row.id);
                                     @if(auth()->user()->can('Airline Detail Delay Codes Edit'))
                                 actions +=
-                                    '<button  class="editBtn rounded-start" id="edit-delay" data-toggle="modal" data-target="#Editnewdelaymodal" data-id="' +
+                                    '<button  class="editBtn rounded-start w-45px" id="edit-delay" data-toggle="modal" data-target="#Editnewdelaymodal" data-id="' +
                                     row.id + '">Edit</button>';
                                     @endif
                                     @if(auth()->user()->can('Airline Detail Delay Codes Delete'))
                                 actions += '<button id="delaydlt-btn_' + row.id +
-                                    '" class="deleteBtn rounded-end" data-id="' + row.id +
+                                    '" class="deleteBtn rounded-end w-45px" data-id="' + row.id +
                                     '">Delete</button>';
                                     @endif
                                 return actions;

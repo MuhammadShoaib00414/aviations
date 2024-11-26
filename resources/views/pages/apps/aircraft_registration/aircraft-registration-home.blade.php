@@ -1402,12 +1402,12 @@
 
                                 if (canEdit) {
                                     action += '<button id="' + editBtnId +
-                                        '" class="editBtn" onclick="editAircraftreg(' + row.id +
+                                        '" class="editBtn w-50px" onclick="editAircraftreg(' + row.id +
                                         ')">Edit</button>';
                                 }
 
                                 if(view){
-                                    action += '<button type="button" class="greenBtn">View</button>';
+                                    action += '<button type="button" class="greenBtn w-50px">View</button>';
                                 }
 
                                 if (canDelete) {
