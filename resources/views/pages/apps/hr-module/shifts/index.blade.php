@@ -117,7 +117,7 @@
                     <td class="text-center">
                         <div class="btn-group btn-group-sm" role="group">
                             @can('Departments Shifts Edit')
-                            <button class="editBtn rounded-start" data-bs-toggle="modal"
+                            <button class="editBtn rounded-start w-45px" data-bs-toggle="modal"
                                 data-id="{{ $shift->id }}" data-name="{{ $shift->shift_name }}"
                                 data-type="{{ $shift->shift_type }}"
                                 data-start="{{ \Carbon\Carbon::parse($shift->start_time)->format('Y-m-d H:i') }}"
@@ -126,7 +126,7 @@
                             </button>
                             @endcan
                             @can('Departments Shifts Delete')
-                            <button class="deleteBtn rounded-end" data-bs-toggle="modal"
+                            <button class="deleteBtn rounded-end w-45px" data-bs-toggle="modal"
                                 data-bs-target="#">Delete</button>
                                 @endcan
                         </div>

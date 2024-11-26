@@ -119,7 +119,7 @@ class StaffController extends Controller
 
                 // Check permissions for Edit
                 if (auth()->user()->can('Staff List Edit')) {
-                    $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded px-2 py-0pu' data-bs-original-title='Edit'>Edit</a>";
+                    $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded w-45px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
                 }
 
                 // Check permissions for Delete
@@ -1041,7 +1041,7 @@ class StaffController extends Controller
             ->orwhere('to_date_time', '!=', null)
             ->orderBy('time_index')
             ->get();
-       
+
         $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
         $allLeaveQuery = LocalLeave::query()

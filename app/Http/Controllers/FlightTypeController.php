@@ -41,10 +41,10 @@ class FlightTypeController extends Controller
                     ->addColumn('actions', function ($row) {
                         $actions = '<div class="btn-group btn-group-sm" role="group">';
                         if (auth()->user()->can('Flight Type Edit')) {
-                            $actions .= '<button type="button" class="editBtn editFlightType rounded-start" data-id="' . $row->id . '" style="width: 148%;">Edit</button>';
+                            $actions .= '<button type="button" class="editBtn editFlightType rounded-start w-45px" data-id="' . $row->id . '" style="width: 148%;">Edit</button>';
                         }
                         if (auth()->user()->can('Flight Type Delete')) {
-                            $actions .= '<button type="button" class="deleteBtn deleteFlightType rounded-end" data-id="' . $row->id . '">Delete</button>';
+                            $actions .= '<button type="button" class="deleteBtn deleteFlightType rounded-end w-45px" data-id="' . $row->id . '">Delete</button>';
                         }
 
                         $actions .= '</div>';

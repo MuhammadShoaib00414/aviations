@@ -625,7 +625,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Organisation', 'pages.apps.organisation.organisation');
         Route::view('/Telephone-Directory', 'pages.apps.telephone-directory.index');
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
-        Route::view('/Document', 'pages.apps.library.document');
+        Route::view('/Open-Library', 'pages.apps.library.OpenLibrary');
         // Route::view('/Department','pages.apps.Department.index');
         // Route::view('/Department-position','pages.apps.Department.inner-position');
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');

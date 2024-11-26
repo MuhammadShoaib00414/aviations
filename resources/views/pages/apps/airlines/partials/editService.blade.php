@@ -40,21 +40,26 @@
                     </div>
                 </div>
 
-                <div class="row border-bottom border-dark pb-3">
-                    <div class="col d-flex">
+                <div class="row border-bottom border-dark pb-3 justify-content-between">
+                    <div class="col d-flex align-items-center pt-2">
                         <label class="text-danger ps-2">Include all Station</label>
                         <div class="form-check form-check-inline h-20px ms-5 mt-1">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" {{ $service->include_all_stations == 1 ? 'checked' : '' }}
                                 id="yes" value="yes">
-                            <label class="form-check-label serviceLabel mt-2" for="yes">Yes</label>
+                            <label class="form-check-label serviceLabel" for="yes">Yes</label>
                         </div>
                         <div class="form-check form-check-inline h-20px mt-1">
                             <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                 name="include_all_stations" {{ $service->include_all_stations == 0 ? 'checked' : '' }}
                                 id="no" value="no">
-                            <label class="form-check-label serviceLabel mt-2" for="no">No</label>
+                            <label class="form-check-label serviceLabel" for="no">No</label>
                         </div>
+                    </div>
+                    <div class="col-1">
+                        <button
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center text-nowrap w-115px px-1 float-end me-0"
+                        type="button" id="btnsla">Save Changes<i class="fa-save fa-solid"></i></button>
                     </div>
                 </div>
 
@@ -69,14 +74,14 @@
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                         name="arrival_service" id="arrival_service_yes"
                                         {{ $service->arrival_service == 1 ? 'checked' : '' }} value="1">
-                                    <label class="form-check-label serviceLabel mt-2"
+                                    <label class="form-check-label serviceLabel"
                                         for="arrival_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                         name="arrival_service" id="arrival_service_no"
                                         {{ $service->arrival_service == 0 ? 'checked' : '' }} value="0">
-                                    <label class="form-check-label serviceLabel mt-2"
+                                    <label class="form-check-label serviceLabel"
                                         for="arrival_service_no">No</label>
                                 </div>
                             </div>
@@ -178,7 +183,7 @@
                                         name="turnaround_service"
                                         {{ $service->turnaround_service == 1 ? 'checked' : '' }}
                                         id="turnaround_service_yes" value="1">
-                                    <label class="form-check-label serviceLabel mt-2"
+                                    <label class="form-check-label serviceLabel"
                                         for="turnaround_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
@@ -186,7 +191,7 @@
                                         name="turnaround_service"
                                         {{ $service->turnaround_service == 0 ? 'checked' : '' }}
                                         id="turnaround_service_no" value="0">
-                                    <label class="form-check-label serviceLabel mt-2"
+                                    <label class="form-check-label serviceLabel"
                                         for="turnaround_service_no">No</label>
                                 </div>
                             </div>
@@ -285,7 +290,7 @@
                                     <input class="h-15px w-15px form-check-input serviceCheck" type="radio"
                                         name="departure_service" {{ $service->departure_service == 1 ? 'checked' : '' }}
                                         id="departure_service_yes" value="1">
-                                    <label class="form-check-label serviceLabel mt-2"
+                                    <label class="form-check-label serviceLabel"
                                         for="departure_service_yes">Yes</label>
                                 </div>
                                 <div class="form-check form-check-inline h-20px ms-5 mt-1">
@@ -293,7 +298,7 @@
                                         name="departure_service"
                                         {{ $service->departure_service == 0 ? 'checked' : '' }}id="departure_service_no"
                                         value="0">
-                                    <label class="form-check-label serviceLabel mt-2"
+                                    <label class="form-check-label serviceLabel"
                                         for="departure_service_no">No</label>
                                 </div>
                             </div>
