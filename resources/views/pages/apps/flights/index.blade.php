@@ -2,6 +2,10 @@
     @section('title')
         Flights
     @endsection
+        <div id="flash-message-container">
+            {!! Flasher::render() !!}
+            <!-- Initial message rendering if available -->
+        </div>
 
     @push('styles')
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -218,7 +222,7 @@
             </a>
         </li>
         @endcan
-    </ul> 
+    </ul>
 
     <div class="tab-content">
         <div class="tab-pane fade active show" id="liveFlights" role="tabpanel" aria-labelledby="flightsTab-tab">
@@ -810,12 +814,11 @@
                             'sod_completed': sod_completed,
                             'updated_by_id': "{{ \Auth::user()->id }}"
                         },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("Error", data.message, '');
-                            } else {
+                        success: function (response) {
+                            if (response.success)
+                            {
                                 $("#cancelMultipleFlightModal").modal('hide');
-                                toastr.success("Success", data.message, '');
+                                $('#flash-message-container').html(response.flasher);
                                 $("#cancel_multiple_flight_form")[0].reset();
                                 $("." + action_from + "-selectAllCheckbox").prop('checked', false);
                                 if (action_from == "Live") {
@@ -829,6 +832,25 @@
                                 }
                             }
                         },
+                        // success: function(data) {
+                        //     if (data.status == false) {
+                        //         toastr.error("Error", data.message, '');
+                        //     } else {
+                        //         $("#cancelMultipleFlightModal").modal('hide');
+                        //         toastr.success("Success", data.message, '');
+                        //         $("#cancel_multiple_flight_form")[0].reset();
+                        //         $("." + action_from + "-selectAllCheckbox").prop('checked', false);
+                        //         if (action_from == "Live") {
+                        //             loadLiveFlights();
+                        //         } else if (action_from == "Cancel") {
+                        //             loadCancelFlights();
+                        //         } else if (action_from == "AutoCreated") {
+                        //             loadAutoCreatedlights();
+                        //         } else if (action_from == "Remove") {
+                        //             loadRemoveFlights();
+                        //         }
+                        //     }
+                        // },
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                                 .responseJSON.message : "Failed to remove flight";
