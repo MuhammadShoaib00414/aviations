@@ -78,7 +78,7 @@
                                 /{{ $isDeparture ? 'DEP' : ($isArrival ? 'ARR' : 'TA') }}/{{ $flight->flight_info }}
                                 ({{ $departure_airport->iata_code ?? 'N/A' }} -
                                 {{ $arrival_airport->iata_code ?? 'N/A' }})
-                                {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y H:i') }}
+                                {{ \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-Y') }}
 
                              
                              
