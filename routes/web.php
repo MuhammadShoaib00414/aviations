@@ -1714,7 +1714,17 @@ Route::get('assign-role-to-user/{id}', function ($id) {
     }
 });
 
-Route::get('test', function () {
+Route::get('test/{date}', function ($date) {
+
+    $flight_sequences =  App\Models\Admin\FlightSequences::whereDate('flight_date',$date)->get();
+    foreach ($flight_sequences as $key => $flight_sequence) {
+        $flight = App\Models\Admin\Flight::where('id',$flight_sequence->flight_id)->first();
+        if (empty($flight)) {
+            $flight_sequence->delete();
+            echo $flight_sequence->flight_info."<br>";
+        }
+    }
+    die();
     $module = \App\Models\Module::where('name','Airline')->with(['childModules.permission'])->first();
     $user = auth()->user();
     $hasPermission = $user->hasPermissionTo($module->name) || $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
