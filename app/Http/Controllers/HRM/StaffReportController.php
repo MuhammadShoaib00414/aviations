@@ -617,9 +617,9 @@ class StaffReportController extends Controller
                     }
                 }elseif ($assignedCount > $requiredStaff) {
                     foreach (array_slice($employeeList, $requiredStaff) as $i => $extra) {
-                        $employeeList[$requiredStaff + $i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $extra . '</span>';
-                        $timeInList[$requiredStaff + $i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $timeInList[$requiredStaff + $i] . '</span>';
-                        $timeOutList[$requiredStaff + $i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $timeOutList[$requiredStaff + $i] . '</span>';
+                        $employeeList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $extra . '</span>';
+                        $timeInList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $timeInList[$requiredStaff + $i] . '</span>';
+                        $timeOutList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $timeOutList[$requiredStaff + $i] . '</span>';
                     }
 
                 }
@@ -821,7 +821,7 @@ class StaffReportController extends Controller
                     }
                 } elseif ($assignedCount > $requiredStaff) {
                     foreach (array_slice($employeeList, $requiredStaff) as $i => $extra) {
-                        $employeeList[$requiredStaff + $i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $extra . '</span>';
+                        $employeeList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $extra . '</span>';
                     }
                 }
 

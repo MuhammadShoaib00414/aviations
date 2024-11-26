@@ -170,10 +170,14 @@ if (!function_exists('timeDiff')) {
     }
 }
 if (!function_exists('timeformate')) {
-    function timeformate($minutes)
+    function timeformate($minutes, $isTime=true)
     {
-        $time = Carbon::createFromTime(0, 0)->addMinutes($minutes);
-        $time=$time->format('H:i');
+        if($isTime){
+            $time = Carbon::createFromTime(0, 0)->addMinutes($minutes);
+            $time=$time->format('H:i');
+        }else{
+            $time= $minutes;
+        }
         $carbonTime = Carbon::createFromFormat('H:i', str_replace(' ', ':', $time));
 
         $hours = (int)$carbonTime->format('G'); 

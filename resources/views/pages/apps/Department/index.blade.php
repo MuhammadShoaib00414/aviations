@@ -120,10 +120,6 @@
 
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
                         <input type="text" id="search-input"  class="input rounded py-2 w-250px ps-4"
                             placeholder="Search">
                     </div>
@@ -250,10 +246,10 @@
 
                                     </td>
                                     <td class="text-start">{{ $department->updated_at->format('Y-m-d H:i') }}</td>
-                                    <td class="text-start">
+                                    <td class="text-center">
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
-                                            
+
                                             @can('Department Organization View')
                                             <a href="{{ url('organisation-department/' . $department->id) }}">
                                                 <button type="button"
@@ -261,7 +257,7 @@
                                             </a>
                                             @endcan
                                             @can('Department Edit')
-                                            <button type="button" class="editBtn" data-bs-toggle="modal"
+                                            <button type="button" class="editBtn w-65px" data-bs-toggle="modal"
                                                 data-bs-target="#editDepartment{{ $department->id }}">Edit</button>
                                             @endcan
                                             @if ($department->sub_department)
@@ -271,12 +267,12 @@
                                             @endif
                                             @can('Department Position View')
                                             <a href="{{ url('positions-department/' . $department->id) }}">
-                                                <button type="button" class="greenBtn">Positions</button>
+                                                <button type="button" class="greenBtn w-65px">Positions</button>
                                             </a>
                                             @endcan
 
                                             @can('Department Delete')
-                                            <button type="button" class="deleteBtn rounded-end"
+                                            <button type="button" class="deleteBtn rounded-end w-65px"
                                                 data-bs-toggle="modal"
                                                 data-bs-target="#confirmDelete{{ $department->id }}">Delete</button>
                                             @endcan

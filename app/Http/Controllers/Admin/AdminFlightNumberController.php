@@ -74,11 +74,11 @@ class AdminFlightNumberController extends Controller
                         $actions = '<div class="btn-group btn-group-sx" style="padding: 0px;">';
 
                         if (auth()->user()->can('Flight Numbers Edit')) {
-                            $actions .= '<button type="button" id="editBtn_' . $row->id . '" class="editBtn editFlightNumber rounded-start" data-id="' . $row->id . '">Edit</button>';
+                            $actions .= '<button type="button" id="editBtn_' . $row->id . '" class="editBtn editFlightNumber w-45px rounded-start" data-id="' . $row->id . '">Edit</button>';
                         }
 
                         if (auth()->user()->can('Flight Numbers Delete')) {
-                            $actions .= '<button type="button" id="deleteBtn_' . $row->id . '" class="deleteBtn deleteFlightNumber rounded-end" data-id="' . $row->id . '">Delete</button>';
+                            $actions .= '<button type="button" id="deleteBtn_' . $row->id . '" class="deleteBtn deleteFlightNumber w-45px rounded-end" data-id="' . $row->id . '">Delete</button>';
                         }
                         $actions .= '</div>';
 

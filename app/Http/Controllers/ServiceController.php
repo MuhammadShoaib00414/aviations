@@ -151,12 +151,12 @@ class ServiceController extends Controller
                     // Check if the user has permission to edit
 
                     if (auth()->user()->can('Services Edit')) {
-                        $editButton = '<button type="button" class="editBtn rounded-start" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '" style="width: 148%;">Edit</button>';
+                        $editButton = '<button type="button" class="editBtn rounded-start h-25px w-45px" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '" style="width: 148%;">Edit</button>';
                     }
 
                     // Check if the user has permission to delete
                     if (auth()->user()->can('Services Delete')) {
-                        $deleteButton = '<button type="button" class="deleteBtn rounded-end" id="Delete_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>';
+                        $deleteButton = '<button type="button" class="deleteBtn rounded-end h-25px w-45px" id="Delete_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>';
                     }
 
                     return '<td>

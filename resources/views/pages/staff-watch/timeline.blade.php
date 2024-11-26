@@ -355,10 +355,12 @@
         }
 
         function openModal(element) {
-            let airline_id = $(element).attr('data-airline_id');
-            if (airline_id) {
+            let idString = $(element).attr('id');
+            let parts = idString.split('-');
+            let prefix = parts[0];
+            if (prefix == 'flight') {
+                let airline_id = $(element).attr('data-airline_id');
                 $('#loader').show();
-                let date = $('.dateFilter').val()
                 let airport_id = $('#airport').find(":selected").val()
                 let airport_name = $('#airport').find(":selected").text();
                 $.ajax({
@@ -367,11 +369,49 @@
                     data: {
                         'airline_id': airline_id,
                         'airport_id': airport_id,
-                        'airport_name': airport_name,
-                        'date': date
+                        'airport_name': airport_name
                     },
                     success: function (data) {
                         $("#viewStafffFormBody").html(data);
+                        $("#viewStaffModalMain").modal('show');
+                        $('#loader').hide();
+                    },
+                    error: function (xhr, status, error) {
+                        $('#loader').hide();
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            }else if(prefix == 'employee') {
+                $('#loader').show()            
+                let name = $(element).attr('data-name');
+                let department_id = $(element).attr('data-department_id');
+                let date = $('.dateFilter').val()
+                let airport_id = $('#airport').find(":selected").val()
+                let airport_name = $('#airport').find(":selected").text();
+                let employee_name = name;
+                let employee_id = parts[1];
+                $.ajax({
+                    url: "{{url('api/staff-watch/view-flight-staff-details')}}",
+                    method: 'GET',
+                    data: {
+                        'employee_id': employee_id,
+                        'employee_name': employee_name,
+                        'department_id': department_id,
+                        'date': date,
+                        'airport_id': airport_id,
+                        'airport_name': airport_name
+                    },
+                    success: function (data) {
+                        $("#viewStafffFormBody").html(data);
+                        $('select[data-control="select2"]').each(function () {
+                            $(this).select2({
+                                dropdownParent: $('.viewStaffModalMain'),
+                                closeOnSelect: $(this).data('close-on-select') === true,
+                                placeholder: $(this).data('placeholder'),
+                                allowClear: $(this).data('allow-clear') === true
+                            });
+                        });
                         $("#viewStaffModalMain").modal('show');
                         $('#loader').hide();
                     },

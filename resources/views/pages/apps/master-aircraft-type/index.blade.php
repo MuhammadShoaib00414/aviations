@@ -250,12 +250,12 @@
 
                                 // Check permissions for edit
                                 if (row.can_edit) {
-                                    buttons += '<button id="' + editBtnId + '" class="editBtn rounded-start" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>';
+                                    buttons += '<button id="' + editBtnId + '" class="editBtn rounded-start w-45px" onclick="editMasterAircraftType(' + row.id + ')">Edit</button>';
                                 }
 
                                 // Check permissions for delete
                                 if (row.can_delete) {
-                                    buttons += '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end" data-id="' + row.id + '">Delete</button>';
+                                    buttons += '<button id="' + deleteBtnId + '" class="deleteBtn rounded-end w-45px" data-id="' + row.id + '">Delete</button>';
                                 }
 
                                 return buttons;
@@ -378,13 +378,18 @@
                             location.reload();
                             $('#flash-message-container').html(response.flasher);
                         }
+                        else
+                        {
+                            $('#flash-message-container').html(response.flasher);
+                        }
                         // setTimeout(function () {
                         //     location.reload();
                         // }, 1000);
                     },
-                    error: function (xhr, status, error) {
-                        console.error('Error' + (id ? 'update' : 'save') + 'aircraft Type:', error);
-                        // toastr.error('Failed to ' + (id ? 'update' : 'save') + ' aircraft type');
+                    error: function (response) {
+                        if(response.error){
+                            $('#flash-message-container').html(response.flasher);
+                        }
                     }
                 });
             }

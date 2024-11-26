@@ -479,14 +479,14 @@
             var plannedStartDate = plannedStart.split(' ')[0];
 
             // Compare today's date with the planned start date
-            if (plannedStartDate === today) {
+            if (plannedStartDate <=  today) {
                 document.getElementById('actual-start').value = plannedStart;
                 document.getElementById('actual-start').disabled = false;
 
                 // Reinitialize DateTimePicker with the correct range
                 initDateTimePicker(plannedStart, plannedEnd);
             } else {
-                alert('Start time can only be set for today.');
+                alert('Start time can only be set for today or earlier..');
             }
         });
 
@@ -500,14 +500,14 @@
             var plannedStartDate = plannedStart.split(' ')[0];
 
             // Compare today's date with the planned start date
-            if (plannedStartDate === today) {
+            if (plannedStartDate <=  today) {
                 document.getElementById('actual-end').value = plannedEnd;
                 document.getElementById('actual-end').disabled = false; // Enable the actual end field
 
                 // Reinitialize DateTimePicker with the correct range
                 initDateTimePicker(plannedStart, plannedEnd, '#from', '#to');
             }else {
-                alert('Release time can only be set for today.');
+                alert('Release time can only be set for today or earlier.');
             }
 
         });
