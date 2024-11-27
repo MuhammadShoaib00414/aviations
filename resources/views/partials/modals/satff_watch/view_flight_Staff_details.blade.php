@@ -138,7 +138,7 @@
     // Initialize the first calendar
     const calendar1 = new FullCalendar.Calendar(calendarEl1, {
         //initialView: 'dayGridMonth',
-        height: 450,
+        height: 430,
         headerToolbar: {
             left: 'title',
             //left: 'prev,next today',
@@ -189,7 +189,7 @@
     // Initialize the second calendar
     const calendar2 = new FullCalendar.Calendar(calendarEl2, {
        // initialView: 'dayGridMonth',
-        height: 450,
+        height: 430,
         headerToolbar: {
             left: 'title', // No navigation for the second calendar
             center: '',
