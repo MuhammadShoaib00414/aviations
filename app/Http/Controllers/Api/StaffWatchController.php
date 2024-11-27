@@ -543,48 +543,25 @@ class StaffWatchController extends Controller
         $startDate  = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d') . ' 00:00:00';
         $endDate    = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d') . ' 23:59:59';
 
-        // $firstQuery = DB::table('airline_sla')
-        // ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
-        // ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
-        // ->select('flights.departure_airport_id', 'flights.arrival_airport_id', 'flights.flight_info', 'flights.itinerary', 'flights.std', 'flights.sta', 'flights.id as flight_id')
-        // ->where('airport_id', $airport_id)
-        //     ->where('flights.flight_datetime', '>=', $startDate)
-        //     ->where('flights.flight_datetime', '<=', $endDate)
-        //     ->where('flights.departure_airport_id', $airport_id)
-        //     ->where('airline_sla_services.dep_staff_req', '>', 0)
-        //     ->groupBy('flights.id');
-        // $secondQuery = DB::table('airline_sla')
-        // ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
-        // ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
-        // ->select('flights.departure_airport_id', 'flights.arrival_airport_id', 'flights.flight_info', 'flights.itinerary', 'flights.std', 'flights.sta', 'flights.id as flight_id')
-        // ->where('airport_id', $airport_id)
-        //     ->where('flights.flight_datetime', '>=', $startDate)
-        //     ->where('flights.flight_datetime', '<=', $endDate)
-        //     ->where('flights.arrival_airport_id', $airport_id)
-        //     ->where('airline_sla_services.arr_staff_req', '>', 0)
-        //     ->groupBy('flights.id');
-        // $thirdQuery = DB::table('airline_sla')
-        // ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
-        // ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
-        // ->select('flights.departure_airport_id', 'flights.arrival_airport_id', 'flights.flight_info', 'flights.itinerary', 'flights.std', 'flights.sta', 'flights.id as flight_id')
-        // ->where('airport_id', $airport_id)
-        //     ->where('flights.flight_datetime', '>=', $startDate)
-        //     ->where('flights.flight_datetime', '<=', $endDate)
-        //     ->where('flights.departure_airport_id', $airport_id)
-        //     ->where('airline_sla_services.turn_staff_req', '>', 0)
-        //     ->groupBy('flights.id');
-        // $flights = $firstQuery->unionAll($secondQuery)->unionAll($thirdQuery)->orderBy('flight_info')->get();
         $date         = Carbon::parse($date)->format('Y-m-d');
         $roster = Roster::where('rosters.airport_id', $airport_id)
             ->where('rosters.from', $date)
             ->where('rosters.to', $date)
             ->select('rosters.id')
             ->first();
+
+        $startOfMonth = Carbon::now()->startOfMonth();
+        $endOfMonth = Carbon::now()->endOfMonth();
+
+        $actual_minuts = RosterServiceClient::where('employee_id', $employee_id)
+                                            ->whereBetween('actual_time_in', [$startOfMonth, $endOfMonth])
+                                            ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, actual_time_in, actual_time_out)) AS total_difference_in_minutes'))
+                                            ->value('total_difference_in_minutes');
         $employeeDetails = Employee::where('id', $employee_id)->first();
 
         $airlines = Airline::get();
 
-        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('employeeDetails', 'employee_id', 'airlines', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id'));
+        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('actual_minuts','employeeDetails', 'employee_id', 'airlines', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id'));
         //return view('partials.modals.add_staff_employe_form_popup', compact('flights', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id'));
 
     }

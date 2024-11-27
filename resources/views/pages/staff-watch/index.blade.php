@@ -394,7 +394,9 @@
                 left: 0;
                 display: none;
             }
-
+            .w-190{
+                width: 190px;
+            }
             .stLoader {
                 width: 85px;
                 padding: 17px;

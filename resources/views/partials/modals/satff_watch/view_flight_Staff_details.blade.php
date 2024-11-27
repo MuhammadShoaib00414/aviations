@@ -29,19 +29,20 @@
                             Max Monthly:
                             <div class="oceanText fw-bold">{{ $employeeDetails->max_hours??0 }} Hrs</div>
                         </div>
-                        <div class="w-45px h-40px fs-7 fw-bold ps-1">
+                        <div class="w-60px h-40px fs-7 fw-bold ps-1">
                             Actual:
-                            <div class="oceanText fw-bold">00:00</div>
+                            <div class="oceanText fw-bold">{{ formatMinutes($actual_minuts??0) }}</div>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center flex-column mt-3 w-175px">
+                    <div class="d-flex align-items-center flex-column mt-3 w-190">
                         <div
-                            class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-175px mt-auto mb-2 fs-7 fw-bold">
+                            class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-190 mt-auto mb-2 fs-7 fw-bold">
                             <span>Monthly Progress</span>
-                            <span>10.2%</span>
+                            <span> @php( $total=($actual_minuts/(($employeeDetails->max_hours)*60))*100) {{ $total }}%</span>
                         </div>
-                        <div class="h-8px w-175px bg-dark bg-opacity-25 rounded">
-                            <div class="oceanBg rounded h-8px" role="progressbar" style="width: 10.2%;"
+                        <div class="h-8px w-190 bg-dark bg-opacity-25 rounded">
+                            @if($total>100) @php($total=100) @endif
+                            <div class="oceanBg rounded h-8px" role="progressbar" style="width: {{ $total }}%;"
                                 aria-valuenow="10.2" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
                     </div>
