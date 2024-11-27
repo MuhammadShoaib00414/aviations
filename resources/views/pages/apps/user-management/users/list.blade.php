@@ -186,8 +186,16 @@
 
                         </span>
                     </td>
-                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->first_name }}</td>
-                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->last_name }}</td>
+                    <td class="text-center align-middle text-nowrap px-5">
+                        <a href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
+                            {{ $employee->first_name }}
+                        </a>
+                    </td>
+                    <td class="text-center align-middle text-nowrap px-5">
+                        <a href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
+                            {{ $employee->last_name }}
+                        </a>
+                    </td>
                     <td class="text-center align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
                     <td class="text-center align-middle text-nowrap px-5">
                         @php

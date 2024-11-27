@@ -300,7 +300,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/hr/update-license-date', [StaffReportController::class, 'updateLicenseDate'])->name('updateLicenseDate');
 
         // Roster Hour Report
-//        Route::post('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
         Route::get('/get-roster-hours-report', [StaffReportController::class, 'getRosterHoursReport']);
         //Export Roster Report
         Route::get('/export-report', [StaffReportController::class, 'getExportRosterReport']);

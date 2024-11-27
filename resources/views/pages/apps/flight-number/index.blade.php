@@ -310,6 +310,7 @@
                     {
                         data: 'airline_name',
                         class: 'text-nowrap'
+
                     },
                     {
                         data: 'flight_info',

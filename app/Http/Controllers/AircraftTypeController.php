@@ -25,21 +25,21 @@ class AircraftTypeController extends Controller
                 ->addColumn('airline', function ($row) {
                     $airline = "-";
                     if (!empty($row->airline)) {
-                        $airline = $row->airline->name;
+                        $airline = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . $row->airline->name . '</a>';
                     }
                     return $airline;
                 })
                 ->addColumn('airline_iata', function ($row) {
                     $airline_iata = "-";
                     if (!empty($row->airline)) {
-                        $airline_iata = $row->airline->iata??'-';
+                        $airline_iata = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . ($row->airline->iata ?? '-') . '</a>';
                     }
                     return $airline_iata;
                 })
                 ->addColumn('airline_icao', function ($row) {
                     $airline_icao = "-";
                     if (!empty($row->airline)) {
-                        $airline_icao = $row->airline->icao??'-';
+                        $airline_icao = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . ($row->airline->icao ?? '-') . '</a>';
                     }
                     return $airline_icao;
                 })
