@@ -189,7 +189,7 @@
     // Initialize the second calendar
     const calendar2 = new FullCalendar.Calendar(calendarEl2, {
        // initialView: 'dayGridMonth',
-        height: 500,
+        height: 450,
         headerToolbar: {
             left: 'title', // No navigation for the second calendar
             center: '',
