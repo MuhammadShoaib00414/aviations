@@ -5,6 +5,7 @@
         </div>
         <div class="oceanBg text-light mt-2 rounded w-55px text-center">
             {{ explode('|',$employee_name)[0] }}
+            <input type="hidden" class="airport_name" value="{{ $airport_name }}">
         </div>
 
     </div>
@@ -15,7 +16,7 @@
                 <div class="fs-7 fw-bold text-start text-wrap">
                     <p class="mb-0">{{ $employee_name }}</p>
                     Max Weekly:
-                    <span class="oceanText fw-bold">{{ $employeeDetails->max_hours/4 }} Hrs</span><br>
+                    <span class="oceanText fw-bold">{{ $employeeDetails->max_hours/4 }}h</span><br>
                     Shifts:
                     <span class="oceanText fw-bold">3</span>
                     <p class="mb-0 text-start">{{ $employeeDetails->position->name??'' }}
@@ -27,7 +28,7 @@
                     <div class="d-flex">
                         <div class="w-125px h-40px fs-7 fw-bold me-2">
                             Max Monthly:
-                            <div class="oceanText fw-bold">{{ $employeeDetails->max_hours??0 }} Hrs</div>
+                            <div class="oceanText fw-bold">{{ $employeeDetails->max_hours??0 }}h</div>
                         </div>
                         <div class="w-60px h-40px fs-7 fw-bold ps-1">
                             Actual:
@@ -38,7 +39,7 @@
                         <div
                             class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-190 mt-auto mb-2 fs-7 fw-bold">
                             <span>Monthly Progress</span>
-                            <span> @php( $total=($actual_minuts/(($employeeDetails->max_hours)*60))*100) {{ $total }}%</span>
+                            <span> @php( $total=($actual_minuts/(($employeeDetails->max_hours)*60))*100) {{ round($total, 2) }}%</span>
                         </div>
                         <div class="h-8px w-190 bg-dark bg-opacity-25 rounded">
                             @if($total>100) @php($total=100) @endif
@@ -63,7 +64,7 @@
     </div>
 </div>
 <div class="airlineData"></div>
-
+<hr>
 @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id))
 @if($rosterServices)
     <div class="row">
@@ -72,13 +73,13 @@
         @foreach ($rosterServices as $rosterService)
         <div class="col-lg-3 col-sm-6 mt-3 text-center">
             <h5 class="mb-0">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</h5>
-            <div class="{{ $rosterService->service->sla_service->abbr }} p-2 text-white text-center rounded d-flex justify-content-between"  style="padding:0.5rem !important;">
+            <div class="{{ $rosterService->service->sla_service->abbr }} p-2 text-white text-center rounded d-flex justify-content-between"  style="min-width: max-content; padding:0.5rem !important;">
                 <span class="d-flex">
                     <span class="IconCircle h-20px w-20px pt-0">@if($rosterService->dep_service > 0) D @elseif($rosterService->arr_service > 0) A @elseif($rosterService->turn_around_service > 0) T @else @endif</span>
                     <span class="ms-1">T-1</span>
                 </span>
 
-                <span>{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }}</span>
+                <span class="px-1">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }}</span>
             </div>
             <p class="mb-0 fs-8">{{ timeformate(timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out), false) }}</p>
         </div>
@@ -301,13 +302,21 @@
             $('#loader').show()
             let airline_id = $(this).val()
             let airport_id = $('.airport_id').val()
+            let airport_name = $('.airport_name').val()
             $.ajax({
-                url: "{{url('api/staff-watch/get-airline-details')}}",
-                method: 'GET',
-                data: {
-                    'airline_id' : airline_id,
-                    'airport_id' : airport_id
-                },
+                // url: "{{url('api/staff-watch/get-airline-details')}}",
+                // method: 'GET',
+                // data: {
+                //     'airline_id' : airline_id,
+                //     'airport_id' : airport_id
+                // },
+                url: "{{url('api/staff-watch/view-flight-details')}}",
+                    method: 'GET',
+                    data: {
+                        'airline_id': airline_id,
+                        'airport_id': airport_id,
+                        'airport_name': airport_name
+                    },
                 success: function(data) {
                     $('#loader').hide();
                     $(".airlineData").html(data);

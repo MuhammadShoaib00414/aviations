@@ -1,11 +1,8 @@
 <div class="row justify-content-between">
     <div class="col-lg-8 col-sm-6">
         <div class="d-flex">
-            <img class="w-90px" src="{{ asset('storage/airline_img/'.$sla[0]->airline_picture) }}">
-            <div class="d-flex flex-column">
-                <h4 class="mb-0">{{ $sla[0]->airline_name }}</h4>
-                <h6 class="mb-0 fw-normal fs-7">{{ $sla[0]->airline_icao }} | {{ $sla[0]->airline_iata }}</h6>
-            </div>
+            <img style="max-width: 80px; max-height: 35px;" src="{{ asset('storage/airline_img/'.$sla[0]->airline_picture) }}">
+            
         </div>
     </div>
     <div class="col-lg-2 col-sm-6">
