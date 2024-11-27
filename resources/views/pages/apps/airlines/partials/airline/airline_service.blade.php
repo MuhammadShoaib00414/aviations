@@ -1,7 +1,11 @@
 @php
     $services = \App\Models\Admin\Service::select('id', 'abbr')->get();
 @endphp
-
+<style>
+    #kt_table_handling_airline_service tr{
+        background-color: white !important
+    }
+</style>
 <div class="data-table table-responsive align-middle">
     <table class="table mt-4 align-middle" id="kt_table_handling_airline_service">
         <thead>
