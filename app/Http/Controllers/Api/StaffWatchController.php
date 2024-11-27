@@ -342,6 +342,8 @@ class StaffWatchController extends Controller
                         ->where('flights.departure_airport_id', $airport_id)
                         ->where('airline_sla.airport_id', $airport_id)
                         ->where('airline_sla_services.dep_staff_req', '>=', 1)
+                        ->where('airline_sla_services.status', 'Active')
+                        ->where('flights.status','!=', 'Removed')
                         ->whereNull('flights.deleted_at');
         $secondQuery = DB::table('flights')
                 ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -351,6 +353,8 @@ class StaffWatchController extends Controller
                 ->where('flights.arrival_airport_id', $airport_id)
                 ->where('airline_sla.airport_id', $airport_id)
                 ->where('airline_sla_services.arr_staff_req', '>=', 1)
+                ->where('airline_sla_services.status', 'Active')
+                ->where('flights.status','!=', 'Removed')
                 ->whereNull('flights.deleted_at');
         $thirdQuery = DB::table('flights')
                 ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
@@ -360,6 +364,8 @@ class StaffWatchController extends Controller
                 ->where('flights.departure_airport_id', $airport_id)
                 ->where('airline_sla.airport_id', $airport_id)
                 ->where('airline_sla_services.turn_staff_req', '>=', 1)
+                ->where('airline_sla_services.status', 'Active')
+                ->where('flights.status','!=', 'Removed')
                 ->whereNull('flights.deleted_at');
         
         $flights = $firstQuery->unionAll($secondQuery)->unionAll($thirdQuery)->get();
@@ -407,6 +413,8 @@ class StaffWatchController extends Controller
                         ->where('flights.flight_datetime', '<=', $endDate)
                         ->where('flights.departure_airport_id', $airport_id)
                         ->where('airline_sla_services.dep_staff_req', '>', 0)
+                        ->where('airline_sla_services.status', 'Active')
+                        ->where('flights.status','!=', 'Removed')
                         ->groupBy('flights.id');
         $secondQuery = DB::table('airline_sla')
                         ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
@@ -417,6 +425,8 @@ class StaffWatchController extends Controller
                         ->where('flights.flight_datetime', '<=', $endDate)
                         ->where('flights.arrival_airport_id', $airport_id)
                         ->where('airline_sla_services.arr_staff_req', '>', 0)
+                        ->where('airline_sla_services.status', 'Active')
+                        ->where('flights.status','!=', 'Removed')
                         ->groupBy('flights.id');
         $thirdQuery = DB::table('airline_sla')
                         ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
@@ -427,6 +437,8 @@ class StaffWatchController extends Controller
                         ->where('flights.flight_datetime', '<=', $endDate)
                         ->where('flights.departure_airport_id', $airport_id)
                         ->where('airline_sla_services.turn_staff_req', '>', 0)
+                        ->where('airline_sla_services.status', 'Active')
+                        ->where('flights.status','!=', 'Removed')
                         ->groupBy('flights.id');
         $flights = $firstQuery->unionAll($secondQuery)->unionAll($thirdQuery)->orderBy('flight_info')->get();
         $date         = Carbon::parse($date)->format('Y-m-d');
@@ -463,23 +475,27 @@ class StaffWatchController extends Controller
         ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
         ->select('airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.abbr', 'airline_sla_services.name', 'airline_sla_services.dep_staff_req', 'airline_sla_services.arr_staff_req', 'flights.itinerary', 'flights.flight_info', 'flights.airline_id', 'flights.id as flight_id', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'airline_sla_services.id as service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
         ->where('airport_id', $airport_id)
-            ->where('flights.flight_datetime', '>=', $startDate)
-            ->where('flights.flight_datetime', '<=', $endDate)
-            ->where('flights.departure_airport_id', $airport_id)
-            ->where('flights.id', $flight_id)
-            ->where('airline_sla_services.dep_staff_req', '>=', 1)
-            ->whereNull('flights.deleted_at');
+        ->where('airline_sla_services.status', 'Active')
+        ->where('flights.status', '!=', 'Removed')
+        ->where('flights.flight_datetime', '>=', $startDate)
+        ->where('flights.flight_datetime', '<=', $endDate)
+        ->where('flights.departure_airport_id', $airport_id)
+        ->where('flights.id', $flight_id)
+        ->where('airline_sla_services.dep_staff_req', '>=', 1)
+        ->whereNull('flights.deleted_at');
 
         $secondQuery = DB::table('airline_sla')
             ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
             ->select('airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.abbr', 'airline_sla_services.name','airline_sla_services.dep_staff_req', 'airline_sla_services.arr_staff_req', 'flights.itinerary', 'flights.flight_info', 'flights.airline_id', 'flights.id as flight_id', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'airline_sla_services.id as service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
             ->where('airport_id', $airport_id)
-                ->where('flights.flight_datetime', '>=', $startDate)
-                ->where('flights.flight_datetime', '<=', $endDate)
-                ->where('flights.arrival_airport_id', $airport_id)
-                ->where('flights.id', $flight_id)
-                ->where('airline_sla_services.arr_staff_req', '>=', 1)
+            ->where('airline_sla_services.status', 'Active')
+            ->where('flights.status', '!=', 'Removed')
+            ->where('flights.flight_datetime', '>=', $startDate)
+            ->where('flights.flight_datetime', '<=', $endDate)
+            ->where('flights.arrival_airport_id', $airport_id)
+            ->where('flights.id', $flight_id)
+            ->where('airline_sla_services.arr_staff_req', '>=', 1)
             ->whereNull('flights.deleted_at');
 
         $thirdQuery = DB::table('airline_sla')
@@ -487,12 +503,14 @@ class StaffWatchController extends Controller
             ->join('flights', 'flights.airline_id', '=', 'airline_sla.airline_id')
             ->select('airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.abbr', 'airline_sla_services.name','airline_sla_services.dep_staff_req', 'airline_sla_services.arr_staff_req', 'flights.itinerary', 'flights.flight_info', 'flights.airline_id', 'flights.id as flight_id', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'airline_sla_services.id as service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
             ->where('airport_id', $airport_id)
-                ->where('flights.flight_datetime', '>=', $startDate)
-                ->where('flights.flight_datetime', '<=', $endDate)
-                ->where('flights.departure_airport_id', $airport_id)
-                ->where('flights.id', $flight_id)
-                ->where('airline_sla_services.turn_staff_req', '>=', 1)
-                ->whereNull('flights.deleted_at');
+            ->where('airline_sla_services.status', 'Active')
+            ->where('flights.status', '!=', 'Removed')
+            ->where('flights.flight_datetime', '>=', $startDate)
+            ->where('flights.flight_datetime', '<=', $endDate)
+            ->where('flights.departure_airport_id', $airport_id)
+            ->where('flights.id', $flight_id)
+            ->where('airline_sla_services.turn_staff_req', '>=', 1)
+            ->whereNull('flights.deleted_at');
         $flights = $firstQuery->unionAll($secondQuery)->unionAll($thirdQuery)->orderBy('flight_info')->get();
 
         return view('partials.modals.add_staff_employe_data', compact('flights', 'employee_id', 'department_id', 'roster_id', 'startDate', 'endDate'));
@@ -514,6 +532,7 @@ class StaffWatchController extends Controller
             ->select('airline.name as airline_name', 'airline.picture as airline_picture', 'airline.iata as airline_iata', 'airline.icao as airline_icao', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time',  'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
             ->where('airline_sla.airport_id', $airport_id)
             ->where('airline_sla.airline_id', $airline_id)
+            ->where('airline_sla_services.status', 'Active')
             ->where(function ($query) {
                 $query->where('airline_sla_services.turn_staff_req', '>', 0)
                     ->orWhere('airline_sla_services.dep_staff_req', '>', 0)
@@ -562,9 +581,7 @@ class StaffWatchController extends Controller
 
         $airlines = Airline::get();
 
-        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('actual_minuts','employeeDetails', 'employee_id', 'airlines', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id'));
-        //return view('partials.modals.add_staff_employe_form_popup', compact('flights', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id'));
-
+        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('actual_minuts','employeeDetails', 'employee_id', 'airlines', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id')); 
     }
 
     public function getAirlineDetails(Request $request)
@@ -581,7 +598,8 @@ class StaffWatchController extends Controller
         ->join('airline', 'airline_sla.airline_id', '=', 'airline.id')
         ->select('airline.name as airline_name', 'airline.picture as airline_picture', 'airline.iata as airline_iata', 'airline.icao as airline_icao', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time',  'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
         ->where('airline_sla.airport_id', $airport_id)
-            ->where('airline_sla.airline_id', $airline_id)
+        ->where('airline_sla.airline_id', $airline_id)
+        ->where('airline_sla_services.status', 'Active')
             ->where(function ($query) {
                 $query->where('airline_sla_services.turn_staff_req', '>', 0)
                 ->orWhere('airline_sla_services.dep_staff_req', '>', 0)

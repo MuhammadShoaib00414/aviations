@@ -81,6 +81,7 @@ class FilghtSlaService
         }
         $turn_paired = $turn_paired->where('airline_sla_services.turnaround_service', 1)
         ->where('airline_sla_services.turn_staff_req', '>', 0)
+        ->where('airline_sla_services.status', 'Active')
             ->whereBetween('flights.flight_datetime', [$startDate, $endDate])
             ->first();
         return $turn_paired;
@@ -149,6 +150,8 @@ class FilghtSlaService
                     ->on('available_staff.service_id', '=', 'airline_sla_services.id');
                 }
             )
+            ->where('flights.status','!=', 'Removed')
+            ->where('airline_sla_services.status', 'Active')
             ->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.departure_airport_id', $airportId_id)
             ->where('airline_sla_services.dep_staff_req', '>', 0)
@@ -215,6 +218,8 @@ class FilghtSlaService
                     ->on('available_staff.service_id', '=', 'airline_sla_services.id');
                 }
             )
+            ->where('airline_sla_services.status', 'Active')
+            ->where('flights.status', '!=', 'Removed')
             ->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.arrival_airport_id', $airportId_id)
             ->where('airline_sla_services.arr_staff_req', '>', 0)
@@ -282,6 +287,8 @@ class FilghtSlaService
                     ->on('available_staff.service_id', '=', 'airline_sla_services.id');
                 }
             )
+            ->where('airline_sla_services.status', 'Active')
+            ->where('flights.status', '!=', 'Removed')
             ->where('airline_sla.airport_id', $airportId_id)
             ->where('flights.departure_airport_id', $airportId_id)
             ->where('airline_sla_services.turn_staff_req', '>', 0)
