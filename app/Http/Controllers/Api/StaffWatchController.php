@@ -580,10 +580,11 @@ class StaffWatchController extends Controller
             ->where('rosters.to', $date)
             ->select('rosters.id')
             ->first();
+        $employeeDetails = Employee::where('id', $employee_id)->first();
 
         $airlines = Airline::get();
 
-        return view('partials.modals.satff_watch.view_flight_Staff_details', compact( 'employee_id', 'airlines', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id'));
+        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('employeeDetails', 'employee_id', 'airlines', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id'));
         //return view('partials.modals.add_staff_employe_form_popup', compact('flights', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id'));
 
     }

@@ -4,7 +4,7 @@
             <img src="/storage/uploads/avatar/avatar.png" height="70px" class="align-self-start rounded">
         </div>
         <div class="oceanBg text-light mt-2 rounded w-55px text-center">
-            STR
+            {{ explode('|',$employee_name)[0] }}
         </div>
 
     </div>
@@ -13,12 +13,12 @@
         <div class="row">
             <div class="col-lg-7 col-sm-6 ps-2">
                 <div class="fs-7 fw-bold text-start text-wrap">
-                    <p class="mb-0">Birgit BrÃ¤ckle</p>
+                    <p class="mb-0">{{ $employee_name }}</p>
                     Max Weekly:
-                    <div class="oceanText fw-bold">20 Hrs</div>
+                    <span class="oceanText fw-bold">{{ $employeeDetails->max_hours/4 }} Hrs</span><br>
                     Shifts:
                     <span class="oceanText fw-bold">3</span>
-                    <p class="mb-0 text-start"> Passenger Handling - Passenger Service Agent
+                    <p class="mb-0 text-start">{{ $employeeDetails->position->name??'' }}
                     </p>
                 </div>
             </div>
@@ -27,8 +27,7 @@
                     <div class="d-flex">
                         <div class="w-125px h-40px fs-7 fw-bold me-2">
                             Max Monthly:
-                            <div class="oceanText fw-bold">80:00
-                            </div>
+                            <div class="oceanText fw-bold">{{ $employeeDetails->max_hours??0 }} Hrs</div>
                         </div>
                         <div class="w-45px h-40px fs-7 fw-bold ps-1">
                             Actual:
@@ -67,7 +66,8 @@
 @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id))
 @if($rosterServices)
     <div class="row">
-        <h4 class="mb-0"> Selected Services (05hr 15mins)</h4>
+        {{-- <h4 class="mb-0"> Selected Services (05hr 15mins)</h4> --}}
+        <h4 class="mb-0"> Selected Services</h4>
         @foreach ($rosterServices as $rosterService)
         <div class="col-lg-3 col-sm-6 mt-3 text-center">
             <h5 class="mb-0">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</h5>
