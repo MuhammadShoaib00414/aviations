@@ -17,8 +17,6 @@
                     <p class="mb-0">{{ $employee_name }}</p>
                     Max Weekly:
                     <span class="oceanText fw-bold">{{ $employeeDetails->max_hours/4 }}h</span><br>
-                    Shifts:
-                    <span class="oceanText fw-bold">3</span>
                     <p class="mb-0 text-start">{{ $employeeDetails->position->name??'' }}
                     </p>
                 </div>
@@ -35,7 +33,7 @@
                             <div class="oceanText fw-bold">{{ formatMinutes($actual_minuts??0) }}</div>
                         </div>
                     </div>
-                    <div class="d-flex align-items-center flex-column mt-3 w-190">
+                    <div class="d-flex align-items-center flex-column w-190">
                         <div
                             class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-190 mt-auto mb-2 fs-7 fw-bold">
                             <span>Monthly Progress</span>
