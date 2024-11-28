@@ -419,24 +419,24 @@
                     transform: rotate(1turn)
                 }
             }
-.oceanText{
-    color: #016064d6 !important
-}
-.w-95{
-    width: 95%;
-}
-.Width60 .modal-dialog{
-    min-width: 500px !important;
-}
-.blueShade2{
-    background-color: #0089c0
-}
-.blueShade3{
-    background-color: #006790
-}
-.blueShade4{
-    background-color: #02435f
-}
+            .oceanText{
+                color: #016064d6 !important
+            }
+            .w-95{
+                width: 95%;
+            }
+            .Width60 .modal-dialog{
+                min-width: 500px !important;
+            }
+            .blueShade2{
+                background-color: #0089c0
+            }
+            .blueShade3{
+                background-color: #006790
+            }
+            .blueShade4{
+                background-color: #02435f
+            }
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">

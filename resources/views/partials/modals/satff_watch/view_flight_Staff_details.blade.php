@@ -88,8 +88,9 @@
     <div class="col-12">
         <input type="hidden" value="{{ $airport_id }}" class="airport_id">
         <select class="form-select fs-8 h-25px input rounded airline"  data-close-on-select="true"  data-control="select2" data-placeholder="Select Airline">
-            @foreach ($airlines as $airline)
-                <option value="{{ $airline->id }}">{{ $airline->name }}</option>
+         
+            @foreach ($employeeDetails->user->staffAirlineServices as $staffAirlineService)
+                <option value="{{ $staffAirlineService->airline->id }}">{{ $staffAirlineService->airline->icao }} | {{ $staffAirlineService->airline->iata }} | {{ $staffAirlineService->airline->name }}</option>
             @endforeach
         </select>
     </div>
