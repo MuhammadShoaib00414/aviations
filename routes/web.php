@@ -403,6 +403,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::match(['get', 'post'], 'admin/airline/list/{id}', [GeneralController::class, 'update'])->name('airline.general');
         Route::get('/admin/airline/service', [AirlineController::class, 'airline_service'])->name('airline-service.index');
 
+        //Airline Fhr
+//        Route::get('/admin/airline/fhr/{id}', [MonthlyStaticsController::class, 'getAirlineFhrData'])->name('airline-fhr.index');
+        Route::get('/airline-fhr-data/{id}', [MonthlyStaticsController::class, 'getAirlineFHRData'])->name('airlineFHR.data');
+
         //Delaycode-Crud Operation
         Route::get('/admin/airline/delaycodes', [DelayCodeController::class, 'index'])->name('airline.delaycodes.index');
         Route::post('/admin/airline/delaycodes', [AdminDelayCodeController::class, 'store'])->name('airline.delaycodes.aminDelayCodeStore');
@@ -1194,6 +1198,10 @@ Route::get('pairing_flight_numbers', function () {
     pairingFlightNumbers();
     die("Done");
 });
+Route::get('pairing_flight_verify', function () {
+    flightNumberVerify();
+    die("Done");
+});
 
 Route::get('flight-sequences-show', function () {
     $flights = App\Models\Admin\Flight::select(
@@ -1710,7 +1718,17 @@ Route::get('assign-role-to-user/{id}', function ($id) {
     }
 });
 
-Route::get('test', function () {
+Route::get('test/{date}', function ($date) {
+
+    $flight_sequences =  App\Models\Admin\FlightSequences::whereDate('flight_date',$date)->get();
+    foreach ($flight_sequences as $key => $flight_sequence) {
+        $flight = App\Models\Admin\Flight::where('id',$flight_sequence->flight_id)->first();
+        if (empty($flight)) {
+            $flight_sequence->delete();
+            echo $flight_sequence->flight_info."<br>";
+        }
+    }
+    die();
     $module = \App\Models\Module::where('name','Airline')->with(['childModules.permission'])->first();
     $user = auth()->user();
     $hasPermission = $user->hasPermissionTo($module->name) || $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));

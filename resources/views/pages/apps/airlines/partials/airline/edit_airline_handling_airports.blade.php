@@ -6,7 +6,6 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
 
     table.terminalsTable tr td {
         white-space: nowrap;
-        border: 1px solid #ddd !important;
         padding:4px;
     }
 

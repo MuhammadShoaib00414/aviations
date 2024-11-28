@@ -22,7 +22,7 @@ class Kernel extends ConsoleKernel
         $schedule->command('app:flight-sequences '.$today->copy()->subDays(3)->toDateString())->everyFiveMinutes();
         $schedule->command('app:flight-sequences '.$today->copy()->subDays(2)->toDateString())->everyFiveMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->subDay(1)->toDateString())->everyFiveMinutes();
-        $schedule->command('app:flight-sequences '.$today->toDateString())->everyMinute();
+        $schedule->command('app:flight-sequences '.$today->toDateString())->everyTwoMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->addDays(1)->toDateString())->everyFiveMinutes();
         $schedule->command('app:flight-sequences '.$today->copy()->addDays(2)->toDateString())->everyFiveMinutes();
         $schedule->command('app:flight-sequences '.$today->copy()->addDays(3)->toDateString())->everyFiveMinutes();
@@ -49,7 +49,8 @@ class Kernel extends ConsoleKernel
 
         $schedule->command('app:update-flight-numbers')->everyThirtyMinutes();
         $schedule->command('app:flight-colors-process')->everyMinute();
-        $schedule->command('app:flight-numbers-pairing')->everyFiveMinutes();
+        $schedule->command('app:flight-numbers-pairing')->everyTenMinutes();
+        $schedule->command('app:flight-number-verify')->everyTwoHours();
 
         $schedule->command('app:parse-imap-skipped-message')->everyThirtyMinutes();
 
