@@ -133,6 +133,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     });
+    
 
     Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay');
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
