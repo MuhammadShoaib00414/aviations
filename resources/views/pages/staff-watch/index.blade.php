@@ -480,7 +480,7 @@
 
         <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog"
              aria-labelledby="toddlersLabel" aria-modal="true">
-            <div class="modal-dialog" role="document">
+            <div class=" modal-dialog" role="document" style="min-width: 850px !important;">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
                         <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">

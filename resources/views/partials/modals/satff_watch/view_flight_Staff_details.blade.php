@@ -1,35 +1,38 @@
 <style>
-    .important-event {
-        background-color: #f39c12 !important; /* Orange background */
-        color: #fff !important;             /* White text */
-        border: none !important;            /* Remove default border */
-    }
-
-    .casual-event {
-        background-color: #3498db !important; /* Light blue background */
-        color: #fff !important;              /* White text */
-    }
-    .highlight-date {
-        background-color: #ffeb3b !important; /* Yellow background */
-        color: #000 !important;               /* Black text */
-    }
-    .highlighted-date {
-    background-color: #ffeb3b !important; /* Yellow background */
-    color: #000 !important;  
-}             /* Black text */
     
 .not-available {
-    background-color: red !important;
+    background-color: #eb2e31 !important;
 }
 .leave {
-    background-color: lightskyblue !important;
+    background-color: #00abf1 !important;
 }
 .today {
-    background-color: green !important;
+    background-color: #29787c !important;
 }
 .fc-event-title {
     font-size: 10px !important;
 }
+
+.fc-daygrid-day {
+    background-color: #dcdcdc;
+}
+.fc-daygrid-day-number {
+    color: #555555;
+}
+
+.fc-daygrid-day:hover {
+    background-color: #b0b0b0;
+}
+.fc-daygrid-day {
+    min-width: 50px;
+    width: 50px;
+}
+
+.fc-col-header-cell {
+    min-width: 50px;
+    width: 50px;
+}
+
 </style>
 <div class="row">
     <div class="col-2 d-flex justify-content-between flex-column align-items-center">
@@ -118,14 +121,11 @@
         @endforeach
     </div>
 @endif
-{{-- 
-<div id="calendar"></div>
- --}}
 
-
+<hr>
 <div style="display: flex; justify-content: space-around;">
-    <div id="calendar1" style="width: 45%;"></div>
-    <div id="calendar2" style="width: 45%;"></div>
+    <div id="calendar1" style="width: 50%; margin-right:2px;"></div>
+    <div id="calendar2" style="width: 50%; margin-left:2px;"></div>
 </div>
 
 
@@ -138,13 +138,12 @@
 
     // Initialize the first calendar
     const calendar1 = new FullCalendar.Calendar(calendarEl1, {
-        //initialView: 'dayGridMonth',
         height: 430,
         headerToolbar: {
-            left: 'title',
+            left: '',
             //left: 'prev,next today',
-            center: '',
-            right: '', // No switching for this example
+            center: 'title',
+            right: '',
         },
         dayCellDidMount: function(info) {
             const formattedDate = info.date.toISOString().split('T')[0];
@@ -156,6 +155,7 @@
             }
             if (formattedDate === '2024-11-07' || formattedDate === '2024-11-13') {
                 info.el.classList.add('leave');
+                dateNumberElement.style.color = '#fff'
                 info.el.style.fontWeight = 'bold'; 
             }
             if (info.isToday) {
@@ -183,20 +183,19 @@
         eventsSet: function () {
             setTimeout(() => {
                 calendar1.changeView('dayGridMonth');
-            }, 10); // Small delay to ensure smooth transition
+            }, 10);
         },
     });
 
     // Initialize the second calendar
     const calendar2 = new FullCalendar.Calendar(calendarEl2, {
-       // initialView: 'dayGridMonth',
         height: 430,
         headerToolbar: {
-            left: 'title', // No navigation for the second calendar
-            center: '',
+            left: '',
+            center: 'title',
             right: '',
         },
-        initialDate: '2024-12-01', // Set to the next month
+        initialDate: '2024-12-01',
         dayCellDidMount: function(info) {
             const formattedDate = info.date.toISOString().split('T')[0];
             const dateNumberElement = info.el.querySelector('.fc-daygrid-day-number');
@@ -207,6 +206,7 @@
             }
             if (formattedDate === '2024-12-07' || formattedDate === '2024-12-13') {
                 info.el.classList.add('leave');
+                dateNumberElement.style.color = '#fff'
                 info.el.style.fontWeight = 'bold'; 
             }
         },
