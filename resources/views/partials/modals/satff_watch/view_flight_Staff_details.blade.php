@@ -247,19 +247,19 @@
             let airport_id = $('.airport_id').val()
             let airport_name = $('.airport_name').val()
             $.ajax({
-                // url: "{{url('api/staff-watch/get-airline-details')}}",
-                // method: 'GET',
-                // data: {
-                //     'airline_id' : airline_id,
-                //     'airport_id' : airport_id
-                // },
-                url: "{{url('api/staff-watch/view-flight-details')}}",
-                    method: 'GET',
-                    data: {
-                        'airline_id': airline_id,
-                        'airport_id': airport_id,
-                        'airport_name': airport_name
-                    },
+                url: "{{url('api/staff-watch/get-airline-details')}}",
+                method: 'GET',
+                data: {
+                    'airline_id' : airline_id,
+                    'airport_id' : airport_id
+                },
+                // url: "{{url('api/staff-watch/view-flight-details')}}",
+                //     method: 'GET',
+                //     data: {
+                //         'airline_id': airline_id,
+                //         'airport_id': airport_id,
+                //         'airport_name': airport_name
+                //     },
                 success: function(data) {
                     $('#loader').hide();
                     $(".airlineData").html(data);
