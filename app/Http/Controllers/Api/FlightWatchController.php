@@ -2546,6 +2546,7 @@ class FlightWatchController extends Controller
     public function getFlightPopup(Request $request)
     {
         $flight_id          = $request->get('flightId');
+        $current_flight_id          = $request->get('flightId');
         $flightSchedules    = Flight::with(
             'sector_ldm',
             'airline:id,name,iata,icao,callsign,flag_mvt_ldm,picture',
@@ -2664,7 +2665,9 @@ class FlightWatchController extends Controller
         } elseif (in_array($flightSchedules->arrival_airport_id, $h_airports)) {
             $tab = "arrival";
         }
-        return view('partials.modals.flight_details_popup_data', compact('flight_details', 'flight_messages', 'flight_delays', 'tab'));
+        $groupedFlightRosters = RosterService::with(['roster', 'service', 'rosterServiceEmployees'])->get();
+
+        return view('partials.modals.flight_details_popup_data', compact('flight_details', 'flight_messages', 'flight_delays', 'tab','groupedFlightRosters','current_flight_id'));
     }
 
 
