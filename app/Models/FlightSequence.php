@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Admin\Flight;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -30,4 +31,12 @@ class FlightSequence extends Model
         'created_at',
         'updated_at'
     ];
+    // public function pairedFlight()
+    // {
+    //     return $this->belongsTo(Flight::class, 'paired_id', 'id');
+    // }
+    public function pairedFlight()
+{
+    return $this->belongsTo(Flight::class, 'paired_id');
+}
 }
