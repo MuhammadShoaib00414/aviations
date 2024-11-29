@@ -226,7 +226,7 @@ class UserManagementController extends Controller
 
         $user->type = $newRole->name;
         $user->syncRoles([$newRole->name]);
-        $user->save();
+        $user->save(); 
 
         Flasher::addSuccess('New role created and assigned successfully.');
         return response()->json(['success' => true, 'flash' => true]);
