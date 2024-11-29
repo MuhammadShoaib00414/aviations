@@ -35,10 +35,6 @@
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
                         <input type="text" id="search-input"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
@@ -130,16 +126,16 @@
                             <td class="">Techno Camon 19</td>
                             <td class="">023145</td>
                             <td class="">Android</td>
-                            <td class=""><span
+                            <td class="text-center"><span
                                     class="label-warning-PlnStaff text-light text-center rounded w-75px fs-8 me-2 px-2">Active</span>
                             </td>
                             <td class="">
                                 <div class="btn-group btn-group-sm" role="group">
                                 @can('Shifts Edit')
-                                    <button class="editBtn rounded-start">Edit</button>
+                                    <button class="editBtn rounded-start w-45px">Edit</button>
                                     @endcan
                                     @can('Shifts Delete')
-                                    <button class="deleteBtn rounded-end">Delete</button>
+                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
                                     @endcan
                                 </div>
                             </td>
@@ -152,10 +148,6 @@
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
                         <input type="text" id="search-input"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>

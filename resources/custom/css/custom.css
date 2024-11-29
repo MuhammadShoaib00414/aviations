@@ -1044,3 +1044,29 @@ i.bi, i[class^=fonticon-], i[class*=" fonticon-"], i[class^=fa-], i[class^=la-],
 .table > thead {
     height: 35px;
     }
+
+    .step0 {
+        background-color: #72d5fb !important
+    }
+    .step1 {
+        background-color: #7dd7ffd6 !important
+    }
+
+    .step2 {
+        background-color: #00b6ff;
+    }
+
+    .step3 {
+        background-color: #127095;
+        color: white !important
+    }
+    .step4 {
+        background-color: #0d4f68;
+        color: white !important
+    }
+    .oceanBg {
+        background: #016064d6 !important
+    }
+    .innerMenu .menu-item > * {
+        padding-left: 29px;
+    }

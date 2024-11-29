@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\HRM;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Crypt;
 use App\Models\Admin\AirlineSlaService;
 use App\Models\Admin\Department;
 use App\Models\Admin\Flight;
@@ -407,6 +408,7 @@ class StaffReportController extends Controller
             $totalActualHours = $actual_start->diff($actual_end)->format('%h:%i');
 
             return [
+                'airline_id' => $airline->id,
                 'airline_logo' => $airline_logo_url,
                 'flight_number' => $flight_number,
                 'sector' => $sector,
@@ -416,8 +418,8 @@ class StaffReportController extends Controller
                 'atd_type' => 'ATD',
                 'atd_date_time' => $atd,
                 'staff_number' => $staff_number,
-                'first_name' => $first_name,
-                'last_name' => $last_name,
+                'first_name' => '<a href="' . route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
+                'last_name' => '<a href="' . route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
                 'position' => $position_name,
                 'base' => $base,
                 'service' => $service,
@@ -586,7 +588,8 @@ class StaffReportController extends Controller
                     $requiredStaff = $slaService->arr_staff_req ?? 0;
                 }
 
-                $employees = RosterServiceClient::where('flight_id', $flightId)
+                $employees = RosterServiceClient::where('sla_id', $rostServiceClient->sla_id)
+                    ->where('flight_id', $rostServiceClient->flight_id)
                     ->where('is_active', 1)
                     ->get();
 
@@ -616,9 +619,9 @@ class StaffReportController extends Controller
                     }
                 }elseif ($assignedCount > $requiredStaff) {
                     foreach (array_slice($employeeList, $requiredStaff) as $i => $extra) {
-                        $employeeList[$requiredStaff + $i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $extra . '</span>';
-                        $timeInList[$requiredStaff + $i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $timeInList[$requiredStaff + $i] . '</span>';
-                        $timeOutList[$requiredStaff + $i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $timeOutList[$requiredStaff + $i] . '</span>';
+                        $employeeList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $extra . '</span>';
+                        $timeInList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $timeInList[$requiredStaff + $i] . '</span>';
+                        $timeOutList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $timeOutList[$requiredStaff + $i] . '</span>';
                     }
 
                 }
@@ -802,7 +805,8 @@ class StaffReportController extends Controller
 
                 // Fetch employees directly
                 $employeeList = $rosterServiceClients
-                    ->where('flight_id', $flightId)
+                    ->where('sla_id', $rostServiceClient->sla_id)
+                    ->where('flight_id', $rostServiceClient->flight_id)
                     ->pluck('employee_id')
                     ->map(function ($employeeId, $index) {
                         $employee = Employee::find($employeeId);
@@ -819,7 +823,7 @@ class StaffReportController extends Controller
                     }
                 } elseif ($assignedCount > $requiredStaff) {
                     foreach (array_slice($employeeList, $requiredStaff) as $i => $extra) {
-                        $employeeList[$requiredStaff + $i] = '<span class="text-nowrap bg-danger bg-opacity-75">' . $extra . '</span>';
+                        $employeeList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $extra . '</span>';
                     }
                 }
 

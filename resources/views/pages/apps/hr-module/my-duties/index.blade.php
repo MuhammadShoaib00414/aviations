@@ -330,19 +330,22 @@
                                                    readonly>
                                         </div>
                                     </div>
+
+
                                     <div class="col-1">
                                         <div class="col-1">
-                                            <button type="button" class="border-0 bg-transparent px-0"
-                                                    id="arrow-start">
-                                                <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                     viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                                     class="size-6 h-25px">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                          d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
-                                                </svg>
-                                            </button>
+                                                <button type="button" class="border-0 bg-transparent px-0"
+                                                        id="arrow-start">
+                                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none"
+                                                         viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
+                                                         class="size-6 h-25px">
+                                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                                              d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3"/>
+                                                    </svg>
+                                                </button>
                                         </div>
                                     </div>
+
                                     <div class="col d-flex pe-0">
                                         <div class="input-group w-125px">
                                             <input type="text" name="actual_start" id="actual-start"
@@ -469,27 +472,43 @@
 
         // Handle Start Time Arrow Button Click
         document.getElementById('arrow-start').addEventListener('click', function () {
+            var today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
             var plannedStart = document.querySelector("input[name='planned_start']").value;
             var plannedEnd = document.querySelector("input[name='planned_end']").value;
 
-            document.getElementById('actual-start').value = plannedStart;
-            document.getElementById('actual-start').disabled = false; // Enable the actual start field
+            var plannedStartDate = plannedStart.split(' ')[0];
 
-            // Reinitialize DateTimePicker with the correct range
-            initDateTimePicker(plannedStart, plannedEnd, '#from', '#to');
+            // Compare today's date with the planned start date
+            if (plannedStartDate <=  today) {
+                document.getElementById('actual-start').value = plannedStart;
+                document.getElementById('actual-start').disabled = false;
 
+                // Reinitialize DateTimePicker with the correct range
+                initDateTimePicker(plannedStart, plannedEnd);
+            } else {
+                alert('Start time can only be set for today or earlier..');
+            }
         });
+
 
         // Handle Release Time Arrow Button Click
         document.getElementById('arrow-end').addEventListener('click', function () {
+            var today = new Date().toISOString().split('T')[0]; // Get today's date in YYYY-MM-DD format
             var plannedStart = document.querySelector("input[name='planned_start']").value;
             var plannedEnd = document.querySelector("input[name='planned_end']").value;
 
-            document.getElementById('actual-end').value = plannedEnd;
-            document.getElementById('actual-end').disabled = false; // Enable the actual end field
+            var plannedStartDate = plannedStart.split(' ')[0];
 
-            // Reinitialize DateTimePicker with the correct range
-            initDateTimePicker(plannedStart, plannedEnd, '#from', '#to');
+            // Compare today's date with the planned start date
+            if (plannedStartDate <=  today) {
+                document.getElementById('actual-end').value = plannedEnd;
+                document.getElementById('actual-end').disabled = false; // Enable the actual end field
+
+                // Reinitialize DateTimePicker with the correct range
+                initDateTimePicker(plannedStart, plannedEnd, '#from', '#to');
+            }else {
+                alert('Release time can only be set for today or earlier.');
+            }
 
         });
     });

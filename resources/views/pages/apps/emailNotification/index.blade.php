@@ -352,11 +352,11 @@
                                     var canEdit = @json(auth()->user()->can('Delay Diversion Edit'));
                                     var canDelete = @json(auth()->user()->can('Delay Diversion Delete'));
                                     if (canEdit) {
-                                        action += '<button class=" editBtn edit-btn rounded-start" data-id="' + row
+                                        action += '<button class=" editBtn edit-btn rounded-start w-45px" data-id="' + row
                                     .id + '">Edit</button>'
                                      }
                                      if (canDelete) {
-                                        action += '<button class=" deleteBtn delete-btn rounded-end" data-id="' + row
+                                        action += '<button class=" deleteBtn delete-btn rounded-end w-45px" data-id="' + row
                                     .id + '">Delete</button>';
                                     }
                                 // return '<button class=" editBtn edit-btn rounded-start" data-id="' + row

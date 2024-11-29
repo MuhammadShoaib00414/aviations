@@ -53,7 +53,7 @@
             }
 
             .timeline-event.timeline-event-range.ui-widget.ui-state-default {
-                min-width: 47px !important;
+                min-width: 38px !important;
                 font-family: sans-serif;
             }
 
@@ -394,7 +394,9 @@
                 left: 0;
                 display: none;
             }
-
+            .w-190{
+                width: 190px;
+            }
             .stLoader {
                 width: 85px;
                 padding: 17px;
@@ -417,12 +419,24 @@
                     transform: rotate(1turn)
                 }
             }
-.oceanText{
-    color: #016064d6 !important
-}
-.w-95{
-    width: 95%;
-}
+            .oceanText{
+                color: #016064d6 !important
+            }
+            .w-95{
+                width: 95%;
+            }
+            .Width60 .modal-dialog{
+                min-width: 500px !important;
+            }
+            .blueShade2{
+                background-color: #0089c0
+            }
+            .blueShade3{
+                background-color: #006790
+            }
+            .blueShade4{
+                background-color: #02435f
+            }
         </style>
     @endpush
     <div class="row g-5 g-xl-10 mb-5 mb-xl-10">
@@ -466,7 +480,7 @@
 
         <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog"
              aria-labelledby="toddlersLabel" aria-modal="true">
-            <div class="modal-dialog" role="document">
+            <div class=" modal-dialog" role="document" style="min-width: 850px !important;">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
                         <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -607,25 +621,8 @@
                                 });
                             }
                         }
-                        if (key === "view") {
-                            $.ajax({
-                                url: "{{url('api/staff-watch/view-flight-details')}}",
-                                method: 'GET',
-                                success: function (data) {
-                                    $("#viewStafffFormBody").html(data);
-                                    $("#viewStaffModalMain").modal('show');
-                                    $('#loader').hide();
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
-                        }
                     },
                     items: {
-                        "view": {name: "View ALL SLA", icon: "paste"},
                         "new": {name: "Assign Staff", icon: "add"}
                     }
                 });
@@ -643,6 +640,7 @@
                             if (prefix == 'employee') {
                                 $('#loader').show()
                                 let name = $(this).attr('data-name');
+                                let department_id = $(this).attr('data-department_id');
                                 let date = $('.dateFilter').val()
                                 let airport_id = $('#airport').find(":selected").val()
                                 let airport_name = $('#airport').find(":selected").text();
@@ -654,6 +652,7 @@
                                     data: {
                                         'employee_id': employee_id,
                                         'employee_name': employee_name,
+                                        'department_id': department_id,
                                         'date': date,
                                         'airport_id': airport_id,
                                         'airport_name': airport_name
@@ -704,6 +703,7 @@
                             if (prefix == 'employee') {
                                 $('#loader').show()
                                 let name = $(this).attr('data-name');
+                                let department_id = $(this).attr('data-department_id');
                                 let date = $('.dateFilter').val()
                                 let airport_id = $('#airport').find(":selected").val()
                                 let airport_name = $('#airport').find(":selected").text();
@@ -715,6 +715,7 @@
                                     data: {
                                         'employee_id': employee_id,
                                         'employee_name': employee_name,
+                                        'department_id': department_id,
                                         'date': date,
                                         'airport_id': airport_id,
                                         'airport_name': airport_name
@@ -784,24 +785,35 @@
                             $('#loader').hide();
                         }
                         if (key === "view") {
-                            $.ajax({
-                                url: "{{url('api/staff-watch/view-flight-staff-details')}}",
-                                method: 'GET',
-                                success: function (data) {
-                                    $("#viewStafffFormBody").html(data);
-                                    $("#viewStaffModalMain").modal('show');
-                                    $('#loader').hide();
-                                },
-                                error: function (xhr, status, error) {
-                                    $('#loader').hide();
-                                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                                }
-                            });
+                            let airline_id = $(this).attr('data-airline_id');
+                            if (airline_id) {
+                                $('#loader').show();
+                                let airport_id = $('#airport').find(":selected").val()
+                                let airport_name = $('#airport').find(":selected").text();
+                                $.ajax({
+                                    url: "{{url('api/staff-watch/view-flight-details')}}",
+                                    method: 'GET',
+                                    data: {
+                                        'airline_id': airline_id,
+                                        'airport_id': airport_id,
+                                        'airport_name': airport_name
+                                    },
+                                    success: function (data) {
+                                        $("#viewStafffFormBody").html(data);
+                                        $("#viewStaffModalMain").modal('show');
+                                        $('#loader').hide();
+                                    },
+                                    error: function (xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
                         }
                     },
                     items: {
-                        "view": {name: "View ALL SLA", icon: "paste"},
+                        "view": {name: "View All SLA", icon: "paste"},
                         "new": {name: "Edit SLA", icon: "add"},
                         "remove": {name: "Remove SLA", icon: "delete"}
                     }

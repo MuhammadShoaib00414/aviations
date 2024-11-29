@@ -520,11 +520,11 @@
 
 
                                     if (canEdit) {
-                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                        action += '<button id="' + editBtnId + '" class="w-45px rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
                                     }
 
                                     if (canDelete) {
-                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                        action += '<button id="' + deleteBtnId + '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
                                     }
 
                                     return action;
@@ -534,7 +534,7 @@
 
                         ],
 
-                        order: [[1, 'ASC']] // Initial sorting
+                        // order: [[1, 'ASC']] // Initial sorting
                     });
 
                     $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
@@ -615,11 +615,11 @@
 
 
                                     if (canEdit) {
-                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                        action += '<button id="' + editBtnId + '" class="w-45px rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
                                     }
 
                                     if (canDelete) {
-                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                        action += '<button id="' + deleteBtnId + '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
                                     }
 
                                     return action;
@@ -630,7 +630,7 @@
 
                         ],
 
-                        order: [[1, 'ASC']] // Initial sorting
+                        // order: [[1, 'ASC']] // Initial sorting
                     });
 
                     // Show Airport Type Index
@@ -708,11 +708,11 @@
 
 
                                     if (canEdit) {
-                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                        action += '<button id="' + editBtnId + '" class="w-45px rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
                                     }
 
                                     if (canDelete) {
-                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                        action += '<button id="' + deleteBtnId + '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
                                     }
 
                                     return action;
@@ -722,7 +722,7 @@
 
                        ],
 
-                       order: [[1, 'ASC']] // Initial sorting
+                       // order: [[1, 'ASC']] // Initial sorting
                     });
 
                     //Show otherTypeTable Index
@@ -798,11 +798,11 @@
 
 
                                     if (canEdit) {
-                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                        action += '<button id="' + editBtnId + '" class="w-45px rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
                                     }
 
                                     if (canDelete) {
-                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                        action += '<button id="' + deleteBtnId + '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
                                     }
 
                                     return action;
@@ -812,7 +812,7 @@
 
                         ],
 
-                        order: [[1, 'ASC']] // Initial sorting
+                        // order: [[1, 'ASC']] // Initial sorting
                     });
 
                     // Show GSRM Type Index
@@ -883,18 +883,18 @@
 
 
                                     if (canEdit) {
-                                        action += '<button id="' + editBtnId + '" class="px-2 py-1 rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
+                                        action += '<button id="' + editBtnId + '" class="w-45px rounded-start editBtn editLicense" data-id="' + row.id + '">Edit</button>';
                                     }
 
                                     if (canDelete) {
-                                        action += '<button id="' + deleteBtnId + '" class="px-2 py-1 rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
+                                        action += '<button id="' + deleteBtnId + '" class="w-45px rounded-end deleteBtn deleteLicense" data-id="' + row.id + '">Delete</button>';
                                     }
 
                                     return action;
                                 }
                             }
                         ],
-                        "order": [[1, 'ASC']] // Initial sorting
+                        // "order": [[1, 'ASC']] // Initial sorting
                     });
 
 
@@ -1130,29 +1130,19 @@
 
                 $(document).on('click', '.deleteLicense', function () {
                     var id = $(this).data('id');
+                    var result = confirm("Are you sure you want to delete this license approval?");
+                    if (result) {
+                        $.ajax({
+                            url: '/license-approval/delete/' + id,
+                            type: 'DELETE',
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
 
-                    Swal.fire({
-                        title: 'Are you sure?',
-                        text: 'You are about to delete this license approval.',
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#3085d6',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, delete it!',
-                        cancelButtonText: 'Cancel'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            $.ajax({
-                                url: '/license-approval/delete/' + id,
-                                type: 'DELETE',
-                                headers: {
-                                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                                },
+                        });
+                       window.location.reload();
+                    }
 
-                            });
-                            location.reload();
-                        }
-                    });
                 });
 
 

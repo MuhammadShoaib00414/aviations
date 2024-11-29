@@ -24,7 +24,7 @@ class Leave extends Model
         'created_by',
     ];
 
-    public function leaveType()
+public function leaveType()
     {
         return $this->hasOne('App\Models\HRM\LeaveType', 'id', 'leave_type_id');
     }

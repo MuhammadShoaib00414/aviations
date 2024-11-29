@@ -1,7 +1,11 @@
 @php
     $services = \App\Models\Admin\Service::select('id', 'abbr')->get();
 @endphp
-
+<style>
+    #kt_table_handling_airline_service tr{
+        background-color: white !important
+    }
+</style>
 <div class="data-table table-responsive align-middle">
     <table class="table mt-4 align-middle" id="kt_table_handling_airline_service">
         <thead>
@@ -24,7 +28,7 @@
 @push('scripts')
 <script>
     $(document).ready(function() {
-        
+
         $.ajax({
             url: "{{ route('admin.airline-service.index') }}",
             method: "GET",
@@ -37,11 +41,20 @@
 
                     if (row.rowspan > 0) {
                         tableBody += `<td class="text-center" rowspan="${row.rowspan}">${noCounter++}</td>`;
-                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">${row.picture ? '<img src="' + row.picture + '" style="max-width: 80px; max-height: 35px;">' : ''}</td>`;
-                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">${row.name ?? ''}</td>`;
-                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">${row.icao ?? ''}</td>`;
-                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">${row.iata ?? ''}</td>`;
+
+                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">
+                                    <a href="${row.picture_link}" target="_blank">
+                                        ${row.picture ? '<img src="' + row.picture + '" style="max-width: 80px; max-height: 35px;">' : ''}
+                                    </a>
+                                </td>`;
+
+                        tableBody += `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.name_link}" target="_blank">${row.name ?? ''}</a></td>`;
+
+                        tableBody += `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.icao_link}" target="_blank">${row.icao ?? ''}</a></td>`;
+
+                        tableBody += `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.iata_link}" target="_blank">${row.iata ?? ''}</a></td>`;
                     }
+
 
                     tableBody += `<td class="text-center">${row.airport}</td>`;
 
@@ -57,11 +70,7 @@
                 $('#kt_table_handling_airline_service').DataTable({
                     pageLength: 500,
                     lengthMenu: [500, 1000, 2000],
-                    fixedHeader: true,
-                    scrollX: true,
-                    responsive: true,
                     processing: true,
-                    serverSide: true,
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {

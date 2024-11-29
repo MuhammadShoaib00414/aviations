@@ -41,13 +41,32 @@ class MasterAircraftTypeController extends Controller
 
     public function save(Request $request)
     {
+            if($request->name == null){
+                Flasher::addError('Name field is required!');
+                $response = [
+                    'flasher' => Flasher::render(),
+                    'success' => false,
+                ];
+                return response()->json($response);
+            }
 
-        // try {
-            $validatedData = $request->validate([
-                'name' => 'required|string',
-                'iata' => 'required|string',
-                'icao' => 'required|string',
-            ]);
+            if($request->iata == null){
+                Flasher::addError('IATA field is required!');
+                $response = [
+                    'flasher' => Flasher::render(),
+                    'success' => false,
+                ];
+                return response()->json($response);
+            }
+
+            if($request->icao == null){
+                Flasher::addError('ICAO field is required!');
+                $response = [
+                    'flasher' => Flasher::render(),
+                    'success' => false,
+                ];
+                return response()->json($response);
+            }
 
 
             $masterAircraftType = new MasterAircraftType();

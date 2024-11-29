@@ -118,6 +118,7 @@ class AirlineLibraryController extends Controller
                     DB::raw('MAX(library.updated_by_user) as updated_by_user'),
                     DB::raw('MAX(library.uploaded_by_user) as uploaded_by_user'),
                     DB::raw('MAX(library.document_id) as document_id'),
+                    DB::raw('MAX(library.document) as document'),
                     DB::raw('MAX(library.created_at) as created_at'), // Add this line
                     DB::raw('MAX(library.updated_at) as updated_at'), // Add this line
                     DB::raw('CASE WHEN COUNT(read_and_sign.id) > 0 THEN 1 ELSE 0 END AS is_signed')
@@ -166,20 +167,20 @@ class AirlineLibraryController extends Controller
                 })
                 ->addColumn('actions', function ($row) {
                     $buttons = '';
-                
+
                     // Check if the user has permission to edit
                     if (auth()->user()->can('Airline Detail Library Edit')) {
-                        $buttons .= '<button class="editBtn rounded-start" id="editLib" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>Edit</button>';
+                        $buttons .= '<button class="editBtn rounded-start w-45px" id="editLib" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>Edit</button>';
                     }
-                
+
                     // Check if the user has permission to delete
                     if (auth()->user()->can('Airline Detail Library Delete')) {
-                        $buttons .= '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
+                        $buttons .= '<button class="deleteBtn rounded-end w-45px" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
                     }
-                
+
                     return $buttons;
                 })
-                
+
                 ->rawColumns(['actions'])
                 ->make(true);
         }
@@ -295,37 +296,37 @@ class AirlineLibraryController extends Controller
             'description' => 'nullable',
             'parent_id' => 'nullable|exists:libraries_folders,id',
         ]);
-    
+
         try {
             if ($request->id !== null) {
                 // Update the existing folder
                 $folder = LibraryClosure::findOrFail($request->id);
                 $oldParentId = $folder->parent_id;
                 $folder->update($validatedData);
-    
+
                 if ($oldParentId !== $validatedData['parent_id']) {
                     // Update subfolders if the parent folder is changed
                     $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
                 }
-    
+
                 $message = 'Folder updated successfully';
             } else {
                 // Create a new folder
                 $folder = LibraryClosure::create($validatedData);
                 $message = $request->filled('parent_id') ? 'Subfolder successfully created' : 'Folder successfully created';
             }
-    
+
             Flasher::addSuccess($message);
-    
+
             return response()->json([
                 'success' => true,
                 'message' => $message,
                 'folder' => $folder,
             ], 201);
-    
+
         } catch (\Exception $e) {
             Flasher::addError('Error saving folder: ' . $e->getMessage());
-    
+
             return response()->json([
                 'success' => false,
                 'message' => 'Error saving folder',
@@ -334,49 +335,92 @@ class AirlineLibraryController extends Controller
         }
     }
 
-
     public function upload_document(Request $request)
     {
+
+
         $request->validate([
             'airline_id' => 'required|exists:airline,id',
             'document' => 'required|mimes:pdf,doc,docx|max:2048',
             'library_id' => 'required|exists:library,id',
         ]);
 
-        try {
 
-            DB::beginTransaction();
+        $user = Auth::user();
+        $library = Library::findOrFail($request->input('library_id'));
 
+        if ($request->hasFile('document')) {
             $file = $request->file('document');
-            $libraryId = $request->input('library_id');
-            $airline_id = $request->input('airline_id');
-            $path = $file->store('documents');
-
-            $document = Document::create([
-                'path' => $path,
-                'library_id' => $libraryId,
-                'airline_id' => $airline_id,
-            ]);
-
-            $user = Auth::user();
-
-
-            Library::where('id', $libraryId)->update([
-                'uploaded_at' => now(),
-                'uploaded_by_user' => $user->name,
-                'document_id' => $document->id,
-            ]);
-
-            DB::commit();
-
-            return redirect()->back()->with('success', 'File uploaded successfully.');
-        } catch (\Exception $e) {
-            DB::rollBack();
-
-
-            return redirect()->back()->with('error', 'An error occurred while uploading the file.');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('storage/attachment'), $filename);
+            $library->document = $filename;
         }
+
+        $library->uploaded_at = now();
+        $library->uploaded_by_user = $user->name;
+        $library->save();
+
+
+        Flasher::addSuccess('Document Uploaded successfully!');
+        return response()->json([
+            'flasher' =>Flasher::render(),
+            'success' => true,
+        ]);
+
+
+
+
+
+
+
     }
+
+
+//    public function upload_document(Request $request)
+//    {
+//
+//        $request->validate([
+//            'airline_id' => 'required|exists:airline,id',
+//            'document' => 'required|mimes:pdf,doc,docx|max:2048',
+//            'library_id' => 'required|exists:library,id',
+//        ]);
+//
+//        try {
+//
+//            $library = Library::findOrFail($request->input('library_id'));
+//
+//
+//
+//            $file = $request->file('document');
+//            $libraryId = $request->input('library_id');
+//            $airline_id = $request->input('airline_id');
+//            $path = $file->store('documents');
+//
+////            $document = Document::create([
+////                'path' => $path,
+////                'library_id' => $libraryId,
+////                'airline_id' => $airline_id,
+////            ]);
+//
+//            $user = Auth::user();
+//
+//
+//            Library::where('id', $libraryId)->update([
+//                'uploaded_at' => now(),
+//                'uploaded_by_user' => $user->name,
+//                'document_id' => $document->id,
+//            ]);
+//
+//            DB::commit();
+//
+//            return redirect()->back()->with('success', 'File uploaded successfully.');
+//        } catch (\Exception $e) {
+//            DB::rollBack();
+//
+//
+//            return redirect()->back()->with('error', 'An error occurred while uploading the file.');
+//        }
+//    }
     // public function editLibrary($id)
     // {
     //     $library = Library::with('libraryLocations')->findOrFail($id);
@@ -452,11 +496,11 @@ class AirlineLibraryController extends Controller
                 // Update existing library
                 $library = Library::findOrFail($request->input('id'));
                 $library->update($libraryData);
-                $message = 'Library successfully updated';
+                Flasher::addSuccess('Library successfully updated!');
             } else {
                 // Create a new library
                 $library = Library::create($libraryData);
-                $message = 'Library successfully added';
+                Flasher::addSuccess('Library successfully added!');
             }
 
             // Handle library locations
@@ -472,23 +516,19 @@ class AirlineLibraryController extends Controller
 
             // Add read and sign logic here (omitted for brevity)
 
-            DB::commit();
-
-            // Flasher success message
-            Flasher::addSuccess($message);
-
             return response()->json([
-                'success' => true,
-                'message' => $message,
                 'library' => $library,
-            ], 201);
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+
 
         } catch (\Exception $e) {
-            DB::rollback();
+            Flasher::addError('No flight number found!');
             return response()->json([
+                'flasher' =>Flasher::render(),
                 'success' => false,
-                'error' => 'Failed to ' . ($request->filled('id') ? 'update' : 'add') . ' library. Error: ' . $e->getMessage(),
-            ], 500);
+            ]);
         }
     }
 

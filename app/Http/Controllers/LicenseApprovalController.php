@@ -122,13 +122,9 @@ class LicenseApprovalController extends Controller
 
     public function delete($id)
     {
-
-
         $license_approval = LicenseApproval::findOrFail($id);
         $license_approval->delete();
         return redirect()->back()->with('success', 'License approval deleted successfully');
-
-
     }
 
     // Show airline Table Data

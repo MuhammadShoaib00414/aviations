@@ -5,11 +5,15 @@
         .ms-options-wrap>button {
             height: 30px;
         }
+        #ms-list-5,
+        #ms-list-5 button{
+            width: 250px !important;
+        }
     </style>
 
     @if ($mode == 'edit')
-    <div class="add-button px-1 ms-2 col-lg-4 d-flex">
-        <select id="employeeSelection" type="text" class="multiselect border-0 w-100 h-30px bg-opacity-10 bg-primary me-3" multiple>
+    <div class="add-button px-1 ms-2 col-lg-5 d-flex">
+        <select id="employeeSelection" type="text" class="multiselect border-0 w-250px h-30px bg-opacity-10 bg-primary me-3" multiple>
             @foreach($employees_airports as $employee_airport)
             <option value="{{ $employee_airport->employee_id }}"> {{ $employee_airport->airport_iata . ' - ' . $employee_airport->employee_name }} </option>
             @endforeach
@@ -115,8 +119,16 @@
             <tr>
                 <td>{{ $loop->iteration }}</td>
                 <td></td>
-                <td>{{ $employee->first_name }}</td>
-                <td>{{ $employee->last_name }}</td>
+                <td>
+                    <a href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
+                        {{ $employee->first_name }}
+                    </a>
+                </td>
+                <td>
+                    <a href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
+                        {{ $employee->last_name }}
+                    </a>
+                </td>
                 @php
                 if(!empty($employee->user)){
                 if(!empty($employee->user->airport)){

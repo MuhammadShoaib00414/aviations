@@ -13,7 +13,7 @@
                 </div>
                 <div class="row">
                     <div class="col-12 d-flex dynamic-row">
-                    <button class="oceanBg text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mb-3 selectFlight w-100" data-flight_id="{{ $rosterService->service->flight->id }}" style="border: none;">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }} </button>&nbsp;
+                    <button class="{{ $rosterService->service->sla_service->abbr }} text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mb-3 selectFlight w-100" data-flight_id="{{ $rosterService->service->flight->id }}" style="border: none; padding:0.5rem !important;">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }} </button>&nbsp;
                     <button class="rounded deleteBtn removeRowemp h-25px fs-7" data-id="{{ $rosterService->id }}">X </button>
                     </div>
                 </div>
@@ -24,7 +24,7 @@
     <hr>
     <form>
         <input type="hidden" class="roster_id" value="{{$roster->id??0}}">
-        <input type="hidden" class="employee_id" value="{{$employee_id}}">
+        <input type="hidden" class="employee_id" data-department_id="{{ $department_id??0 }}" value="{{$employee_id}}">
         <select class="form-select fs-8 h-25px input rounded flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">
             <option value="" selected disabled>Select Flight</option>
 
@@ -103,6 +103,7 @@
                         dep_report_type          : $(this).data('dep_report_type'),
                         dep_release_type         : $(this).data('dep_release_type'),
                         employee_id              : $(this).data('employee_id'),
+                        department_id            : $(this).data('department_id'),
                         ischecked                : ischecked,
                     };
                 }).get();
@@ -185,6 +186,7 @@
                     method: 'GET',
                     data: {
                         'employee_id'    : $('.employee_id').val(),
+                        'department_id'  : $('.employee_id').data('department_id'),
                         'roster_id'      : $('.roster_id').val(),
                         'date'           : date,
                         'airport_id'     : airport_id,

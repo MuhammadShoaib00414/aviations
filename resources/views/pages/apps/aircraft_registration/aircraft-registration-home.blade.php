@@ -1263,20 +1263,23 @@
                         },
                         {
                             "data": "airline_name",
-                            "class": "text-nowrap px-5  align-middle"
+                            "class": "text-nowrap px-5 align-middle",
+                            "render": function(data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
+                            }
                         },
                         {
                             "data": "airline_iata",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return data ? data : "-";
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
                         {
                             "data": "airline_icao",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return data ? data : "-";
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
 
@@ -1402,12 +1405,12 @@
 
                                 if (canEdit) {
                                     action += '<button id="' + editBtnId +
-                                        '" class="editBtn" onclick="editAircraftreg(' + row.id +
+                                        '" class="editBtn w-50px" onclick="editAircraftreg(' + row.id +
                                         ')">Edit</button>';
                                 }
 
                                 if(view){
-                                    action += '<button type="button" class="greenBtn">View</button>';
+                                    action += '<button type="button" class="greenBtn w-50px">View</button>';
                                 }
 
                                 if (canDelete) {

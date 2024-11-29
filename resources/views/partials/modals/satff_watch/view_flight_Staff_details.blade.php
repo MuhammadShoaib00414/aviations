@@ -1,1 +1,327 @@
-testtttttttttttttttt
+<style>
+    
+.not-available {
+    background-color: #eb2e31 !important;
+}
+.leave {
+    background-color: #00abf1 !important;
+}
+.today {
+    background-color: #dcdcdc !important;
+}
+.off-day {
+    background-color: #d38a2a !important;
+}
+.shift {
+    background-color: #1fb935 !important;
+}
+.partially-available {
+     background: linear-gradient(90deg, #1fb935 50%, #eb2e31 50%) !important;
+    /* background: linear-gradient(45deg, #1fb935, #eb2e31) !important; */
+}
+.fc-event-title {
+    font-size: 10px !important;
+}
+
+.fc-daygrid-day {
+    background-color: #dcdcdc;
+}
+.fc-daygrid-day-number {
+    color: #555555;
+}
+
+.fc-daygrid-day:hover {
+    background-color: #b0b0b0;
+}
+.fc-daygrid-day {
+    min-width: 50px;
+    width: 50px;
+}
+
+.fc-col-header-cell {
+    min-width: 50px;
+    width: 50px;
+}
+ .fc-theme-standard th{
+     border: none !important;
+}
+.fc .fc-scrollgrid{
+    border: none !important;
+}
+
+</style>
+<div class="row">
+    <div class="col-2 d-flex justify-content-between flex-column align-items-center">
+        <div class="staff-img d-flex align-items-start">
+            <img src="/storage/uploads/avatar/avatar.png" height="70px" class="align-self-start rounded">
+        </div>
+        <div class="oceanBg text-light mt-2 rounded w-55px text-center">
+            {{ explode('|',$employee_name)[0] }}
+            <input type="hidden" class="airport_name" value="{{ $airport_name }}">
+            <input type="hidden" class="employee_id" value="{{ $employeeDetails->id }}">
+        </div>
+
+    </div>
+
+    <div class="col-10">
+        <div class="row">
+            <div class="col-lg-7 col-sm-6 ps-2">
+                <div class="fs-7 fw-bold text-start text-wrap">
+                    <p class="mb-0">{{ $employee_name }}</p>
+                    Max Weekly:
+                    <span class="oceanText fw-bold">{{ $employeeDetails->max_hours/4 }}h</span><br>
+                    <p class="mb-0 text-start">{{ $employeeDetails->position->name??'' }}
+                    </p>
+                </div>
+            </div>
+            <div class="col-lg-5 col-sm-6">
+                <div class="d-flex flex-column align-items-end w-100">
+                    <div class="d-flex">
+                        <div class="w-125px h-40px fs-7 fw-bold me-2">
+                            Max Monthly:
+                            <div class="oceanText fw-bold">{{ $employeeDetails->max_hours??0 }}h</div>
+                        </div>
+                        <div class="w-60px h-40px fs-7 fw-bold ps-1">
+                            Actual:
+                            <div class="oceanText fw-bold">{{ formatMinutes($actualMinuts??0) }}</div>
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center flex-column w-190">
+                        <div
+                            class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-190 mt-auto mb-2 fs-7 fw-bold">
+                            <span>Monthly Progress</span>
+                            <span> @php( $total=($actualMinuts/(($employeeDetails->max_hours)*60))*100) {{ round($total, 2) }}%</span>
+                        </div>
+                        <div class="h-8px w-190 bg-dark bg-opacity-25 rounded">
+                            @if($total>100) @php($total=100) @endif
+                            <div class="oceanBg rounded h-8px" role="progressbar" style="width: {{ $total }}%;"
+                                aria-valuenow="10.2" aria-valuemin="0" aria-valuemax="100"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row my-3">
+    <div class="col-12">
+        <input type="hidden" value="{{ $airport_id }}" class="airport_id">
+        <select class="form-select fs-8 h-25px input rounded airline"  data-close-on-select="true"  data-control="select2" data-placeholder="Select Airline">
+            <option value="" selected disabled >Select Airline</option>
+            @foreach ($employeeDetails->user->staffAirlineServices as $staffAirlineService)
+                <option value="{{ $staffAirlineService->airline->id }}">{{ $staffAirlineService->airline->icao }} | {{ $staffAirlineService->airline->iata }} | {{ $staffAirlineService->airline->name }}</option>
+            @endforeach
+        </select>
+    </div>
+</div>
+<div class="airlineData"></div>
+<hr>
+@php($rosterServices=getRosterServices($roster->id??0, null, $employee_id))
+@if($rosterServices)
+    <div class="row">
+        {{-- <h4 class="mb-0"> Selected Services (05hr 15mins)</h4> --}}
+        <h4 class="mb-0"> Selected Services</h4>
+        @foreach ($rosterServices as $rosterService)
+        <div class="col-lg-3 col-sm-6 mt-3 text-center">
+            <h5 class="mb-0">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</h5>
+            <div class="{{ $rosterService->service->sla_service->abbr }} p-2 text-white text-center rounded d-flex justify-content-between"  style="min-width: max-content; padding:0.5rem !important;">
+                <span class="d-flex">
+                    <span class="IconCircle h-20px w-20px pt-0">@if($rosterService->dep_service > 0) D @elseif($rosterService->arr_service > 0) A @elseif($rosterService->turn_around_service > 0) T @else @endif</span>
+                    <span class="ms-1">T-1</span>
+                </span>
+
+                <span class="px-1">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }}</span>
+            </div>
+            <p class="mb-0 fs-8">{{ timeformate(timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out), false) }}</p>
+        </div>
+        @endforeach
+    </div>
+@endif
+
+<hr>
+<div style="display: flex; justify-content: space-around;">
+    <div id="calendar1" style="width: 50%; margin-right:2px;"></div>
+    <div id="calendar2" style="width: 50%; margin-left:2px;"></div>
+</div>
+
+
+
+
+<script>
+    $(document).ready(function () {
+        function formatMinutes(minutes) {
+            if (minutes < 60) {
+                return minutes + 'm';
+            } else {
+                var hours = Math.floor(minutes / 60);
+                var remainingMinutes = minutes % 60;
+                if (remainingMinutes === 0) {
+                    return hours + 'h';
+                } else {
+                    return hours + 'h ' + remainingMinutes + 'm';
+                }
+            }
+        }
+
+        let employee_id =  $('.employee_id').val()
+        $.ajax({
+            url: "{{url('api/staff-watch/get-employee-shift')}}",
+            method: 'GET',
+            data: {'employee_id' : employee_id},
+            success: function(data) {
+                const calendarEl1 = document.getElementById('calendar1');
+                const calendarEl2 = document.getElementById('calendar2');
+
+                const calendar1 = new FullCalendar.Calendar(calendarEl1, {
+                    height: 430,
+                    headerToolbar: {
+                        left: '',
+                        //left: 'prev,next today',
+                        center: 'title',
+                        right: '',
+                    },
+                    dayCellDidMount: function(info) {
+                        const formattedDate = info.date.toLocaleDateString('en-CA');
+                        const dateNumberElement = info.el.querySelector('.fc-daygrid-day-number');
+                        $.each(data['emmployee_service_trisections'], function(index, item) {
+                            if (item.date === formattedDate) {
+                                if (item.is_off === 1) {
+                                    info.el.classList.add('off-day');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_leave === 1) {
+                                    info.el.classList.add('leave');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_not_available === 1) {
+                                    info.el.classList.add('not-available');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_partially_available === 1) {
+                                    info.el.classList.add('partially-available');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                            }
+                        });
+                        const events = [];
+                        $.each(data['serviceMinutes'], function(index, item) {
+                            if (item.day === formattedDate) {
+                                // info.el.classList.add('shift');
+                                // dateNumberElement.style.color = '#fff'
+                                // info.el.style.fontWeight = 'bold'; 
+                                events.push({
+                                    title: formatMinutes(item.total_difference_in_minutes),
+                                    start: formattedDate,
+                                    backgroundColor: '#1fb935',
+                                    borderColor: '#1fb935',
+                                    textColor: '#fff',
+                                });
+                            }
+                        });
+                        if (info.isToday) {
+                            info.el.classList.add('today');
+                            info.el.style.fontWeight = 'bold';
+                            dateNumberElement.style.color = '#000';
+                        }
+                        if (events.length > 0) {
+                            calendar1.addEventSource(events);
+                        }
+                    },
+                    eventsSet: function () {
+                        setTimeout(() => {
+                            calendar1.changeView('dayGridMonth');
+                        }, 10);
+                    },
+                });
+
+                const currentDate = new Date();
+                const nextMonth = new Date(currentDate.setMonth(currentDate.getMonth() + 1));
+                const calendar2 = new FullCalendar.Calendar(calendarEl2, {
+                    height: 430,
+                    headerToolbar: {
+                        left: '',
+                        center: 'title',
+                        right: '',
+                    },
+                    initialDate: nextMonth,
+                    dayCellDidMount: function(info) {
+                        const formattedDate = info.date.toLocaleDateString('en-CA');
+                        const dateNumberElement = info.el.querySelector('.fc-daygrid-day-number');
+                        $.each(data['emmployee_service_trisections_next'], function(index, item) {
+                            if (item.date === formattedDate) {
+                                if (item.is_off === 1) {
+                                    info.el.classList.add('off-day');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_leave === 1) {
+                                    info.el.classList.add('leave');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_not_available === 1) {
+                                    info.el.classList.add('not-available');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_partially_available === 1) {
+                                    info.el.classList.add('partially-available');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                            }
+                        });
+                        
+                    },
+                    eventsSet: function () {
+                        setTimeout(() => {
+                            calendar2.changeView('dayGridMonth');
+                        }, 10);
+                    },
+                });
+                calendar1.render();
+                calendar2.render();
+            },
+            error: function(xhr, status, error) {
+                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+            }
+        });
+    
+        $('.airline').on('change', function () {
+            $('#loader').show()
+            let airline_id = $(this).val()
+            let airport_id = $('.airport_id').val()
+            let airport_name = $('.airport_name').val()
+            $.ajax({
+                url: "{{url('api/staff-watch/get-airline-details')}}",
+                method: 'GET',
+                data: {
+                    'airline_id' : airline_id,
+                    'airport_id' : airport_id
+                },
+                // url: "{{url('api/staff-watch/view-flight-details')}}",
+                //     method: 'GET',
+                //     data: {
+                //         'airline_id': airline_id,
+                //         'airport_id': airport_id,
+                //         'airport_name': airport_name
+                //     },
+                success: function(data) {
+                    $('#loader').hide();
+                    $(".airlineData").html(data);
+                },
+                error: function(xhr, status, error) {
+                    $('#loader').hide();
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                }
+            });
+        });
+    });
+</script>

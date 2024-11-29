@@ -24,68 +24,85 @@
             </div>
         </div>
     </div>
+   
 
     @php $currentDay = null; @endphp
-    @foreach ($employeenotavailability as $availability)
-        @if ($currentDay !== $availability->days)
-            @php        $currentDay = $availability->days; @endphp
-            <div class="row main-container ps-10">
-                <div class="col-lg-2 col-sm-12">
-                    <div class="form-group">
-                        <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
+    @php
+    // Check if $employeenotavailability is null or empty
+    if ($employeenotavailability->isEmpty()) {
+        $employeenotavailability = collect([
+            (object)['days' => 'monday', 'time_index' => 0, 'from' => '', 'to' => ''],
+            (object)['days' => 'tuesday', 'time_index' => 0, 'from' => '', 'to' => ''],
+            (object)['days' => 'wednesday', 'time_index' => 0, 'from' => '', 'to' => ''],
+            (object)['days' => 'thursday', 'time_index' => 0, 'from' => '', 'to' => ''],
+            (object)['days' => 'friday', 'time_index' => 0, 'from' => '', 'to' => ''],
+            (object)['days' => 'saturday', 'time_index' => 0, 'from' => '', 'to' => ''],
+            (object)['days' => 'sunday', 'time_index' => 0, 'from' => '', 'to' => ''],
+        ]);
+    }
+@endphp
+
+@foreach ($employeenotavailability as $availability)
+    @if ($currentDay !== $availability->days)
+        @php $currentDay = $availability->days; @endphp
+        <div class="row main-container ps-10">
+            <div class="col-lg-2 col-sm-12">
+                <div class="form-group">
+                    <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
+                </div>
+            </div>
+            <div class="col-lg-9 col-sm-12 time-ranges">
+    @endif
+    <div class="row time-range my-2">
+        <div class="col-lg-4 col-sm-12">
+            <div class="form-group">
+                <input class="input rounded"
+                    name="days[{{ $availability->days }}][{{ $availability->time_index }}][from]" type="text"
+                    id="timePicker"
+                    value="{{ old("days.{$availability->days}.{$availability->time_index}.from", $availability->from) }}"
+                    autocomplete="off">
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-12">
+            <div class="form-group">
+                <input class="input rounded" id="timePicker"
+                    name="days[{{ $availability->days }}][{{ $availability->time_index }}][to]" type="text"
+                    value="{{ old("days.{$availability->days}.{$availability->time_index}.to", $availability->to) }}"
+                    autocomplete="off">
+            </div>
+        </div>
+        <div class="col-lg-4 col-sm-12">
+            @if ($availability->time_index == 0)
+                <div class="d-flex align-items-center">
+                    <div class="bg-transparent border-0 ms-1 add-time-range">
+                        <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;cursor: pointer;"
+                            viewBox="0 0 24 24" class="icon">
+                            <path
+                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                stroke-width="1.5"></path>
+                            <path d="M8 12H16" stroke-width="1.5"></path>
+                            <path d="M12 16V8" stroke-width="1.5"></path>
+                        </svg>
                     </div>
                 </div>
-                <div class="col-lg-9 col-sm-12 time-ranges">
-                @endif
-                <div class="row time-range my-2">
-                    <div class="col-lg-4 col-sm-12">
-                        <div class="form-group">
-                            <input class="input rounded"
-                                name="days[{{ $availability->days }}][{{ $availability->time_index }}][from]" type="text"
-                                id="timePicker"
-                                value="{{ old("days.{$availability->days}.{$availability->time_index}.from", $availability->from) }}"
-                                autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-12">
-                        <div class="form-group">
-                            <input class="input rounded" id="timePicker"
-                                name="days[{{ $availability->days }}][{{ $availability->time_index }}][to]" type="text"
-                                value="{{ old("days.{$availability->days}.{$availability->time_index}.to", $availability->to) }}"
-                                autocomplete="off">
-                        </div>
-                    </div>
-                    <div class="col-lg-4 col-sm-12">
-                        @if ($availability->time_index == 0)
-                            <div class="d-flex align-items-center">
-                                <div class="bg-transparent border-0 ms-1 add-time-range">
-                                    <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;cursor: pointer;"
-                                        viewBox="0 0 24 24" class="icon">
-                                        <path
-                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                            stroke-width="1.5"></path>
-                                        <path d="M8 12H16" stroke-width="1.5"></path>
-                                        <path d="M12 16V8" stroke-width="1.5"></path>
-                                    </svg>
-                                </div>
-                            </div>
-                        @else
-                            <div class="d-flex align-items-center">
-                                <div class=" bg-transparent border-0 ms-1 remove-time-range">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                        <path stroke-linecap="round" stroke-linejoin="round"
-                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                    </svg>
-                                </div>
-                            </div>
-                        @endif
+            @else
+                <div class="d-flex align-items-center">
+                    <div class=" bg-transparent border-0 ms-1 remove-time-range">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1-18 0Z"></path>
+                        </svg>
                     </div>
                 </div>
-                @if ($loop->last || $availability->days !== $employeenotavailability[$loop->index + 1]->days)
-                        </div>
-                    </div>
-                @endif
-    @endforeach
+            @endif
+        </div>
+    </div>
+    @if ($loop->last || $availability->days !== $employeenotavailability[$loop->index + 1]->days)
+            </div>
+        </div>
+    @endif
+@endforeach
+
     <hr class="ms-9 me-2">
     <div class="row ps-10 ">
         <div class="col-lg-2 col-sm-12">
@@ -100,13 +117,13 @@
                         @foreach ($employeenotavailabilityDate as $index => $datetime)
                             <div class="col-lg-4 col-sm-12 mb-4">
                                 <div class="form-group">
-                                    <input class="input rounded datepicker" type="text" name="from_date_time[]"
+                                    <input class="input rounded datetimepicker-input" type="text" name="from_date_time[]"
                                         autocomplete="off" readonly="readonly" value="{{ $datetime->from_date_time ?? ' ' }}">
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-12 mb-4">
                                 <div class="form-group">
-                                    <input class="input rounded datepicker" type="text" name="to_date_time[]" autocomplete="off"
+                                    <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]" autocomplete="off"
                                         readonly="readonly" value="{{ $datetime->to_date_time  ?? '' }} ">
                                 </div>
                             </div>
@@ -138,16 +155,16 @@
                             </div>
                         @endforeach
                     @else
-                      
+
                         <div class="col-lg-4 col-sm-12 mb-4">
                             <div class="form-group">
-                                <input class="input rounded datepicker" type="text" name="from_date_time[]"
+                                <input class="input rounded datetimepicker-input" type="text" name="from_date_time[]"
                                     autocomplete="off" readonly="readonly" value="">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12 mb-4">
                             <div class="form-group">
-                                <input class="input rounded datepicker" type="text" name="to_date_time[]" autocomplete="off"
+                                <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]" autocomplete="off"
                                     readonly="readonly" value="">
                             </div>
                         </div>
@@ -275,21 +292,21 @@
             <div class="row time-range my-2">
                 <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="form-group">
-                        <input class="input rounded datepicker" 
-                               type="text" 
-                               name="from_date_time[]" 
-                               autocomplete="off" 
-                               readonly="readonly" 
+                        <input class="input rounded datepicker"
+                               type="text"
+                               name="from_date_time[]"
+                               autocomplete="off"
+                               readonly="readonly"
                                value="">
                     </div>
                 </div>
                 <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="form-group">
-                        <input class="input rounded datepicker" 
-                               type="text" 
-                               name="to_date_time[]" 
-                               autocomplete="off" 
-                               readonly="readonly" 
+                        <input class="input rounded datepicker"
+                               type="text"
+                               name="to_date_time[]"
+                               autocomplete="off"
+                               readonly="readonly"
                                value="">
                     </div>
                 </div>
@@ -321,23 +338,6 @@
                 }
             });
 
-            // Function to initialize datepickers
-            function initializeDatepickers() {
-                // Assuming you're using a specific date picker library like flatpickr
-                document.querySelectorAll('.datepicker').forEach(function (input) {
-                    if (!input._flatpickr) { // Avoid reinitialization
-                        $('.datepicker').datetimepicker({
-                            format: 'Y-m-d',
-                            timepicker: false
-                        });
-
-                    }
-                });
-                console.log('Datepickers initialized!');
-            }
-
-            // Initial datepicker initialization
-            initializeDatepickers();
         });
 
 
