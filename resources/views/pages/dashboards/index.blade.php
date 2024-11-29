@@ -118,107 +118,10 @@
                     <!--end::Toolbar-->
                 </div>
                 <!--end::Header-->
-
                 <!--begin::Body-->
-                <div class="card-body pt-0 pb-0 d-none" style="display:none">
-                    <!--begin::Item-->
-                    @if($read_and_sign->isEmpty())
-                        <p class="text-center">Data Not Available</p>
-                    @else
-                        @foreach ($read_and_sign as $item)
-
-                            @if($item->library)
-                                <div class="d-flex flex-stack">
-                                    <!--begin::Section-->
-
-
-                                    <!-- <img src="{{ asset($item->library->document ?  $item->library->document : 'storage/attachment/no-images.jpg') }}"
-                                                                            height="50px" width="50px"> -->
-                                    <a href="{{ $item->library->document ? asset($item->library->document) : '#' }}"
-                                        class="text-dark fw-semibold fs-6 me-2" {{ $item->library->document ? 'download' : '' }}>
-                                        <img src="{{ asset('storage/attachment/no-images.jpg') }}" height="50px" width="50px">
-                                    </a>
-
-                                    <a href="{{ $item->library->document ? asset($item->library->document) : '#' }}"
-                                        class="text-dark fw-semibold fs-6 me-2" {{ $item->library->document ? 'download' : '' }}>
-                                        {{ $item->library->name ?? 'Document' }}
-                                    </a>
-                                    <!--end::Section-->
-                                    <!--begin::Action-->
-                                    <a class="text-dark fw-semibold fs-6 me-2">
-                                        {{ $item->library->type ?? 'Type' }}
-                                    </a>
-                                    <!--begin::Action-->
-                                    @if($item->library && $item->library->document)
-                                        <a href="{{ asset($item->library->document) }}" target="_blank"
-                                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                                            <i class="ki-duotone ki-exit-right-corner fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                        </a>
-                                    @else
-                                        <button type="button"
-                                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end"
-                                            disabled>
-                                            <i class="ki-duotone ki-exit-right-corner fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i>
-                                        </button>
-                                    @endif
-
-                                    <!--end::Action-->
-                                    <!--end::Action-->
-                                </div>
-
-                                <div class="separator separator-dashed my-3"></div>
-
-                            @endif
-                        @endforeach
-                    @endif
-
+                <div class="card-body pt-0 pb-0" id="readAndSignContainer">
 
                 </div>
-                <div class="card-body pt-0 pb-0" id="readAndSignContainersss">
-                    @if($read_and_sign->isEmpty())
-                        <p class="text-center">Data Not Available</p>
-                    @else
-                        @foreach ($read_and_sign as $item)
-                            @if($item->library)
-                                <div class="d-flex flex-stack">
-                                    <a href="{{ $item->library->document ? asset($item->library->document) : '#' }}"
-                                        class="text-dark fw-semibold fs-6 me-2" {{ $item->library->document ? 'download' : '' }}>
-                                        <img src="{{ asset('storage/attachment/no-images.jpg') }}" height="50px" width="50px">
-                                    </a>
-                                    <a href="{{ $item->library->document ? asset($item->library->document) : '#' }}"
-                                        class="text-dark fw-semibold fs-6 me-2" {{ $item->library->document ? 'download' : '' }}>
-                                        {{ $item->library->name ?? 'Document' }}
-                                    </a>
-                                    <a class="text-dark fw-semibold fs-6 me-2">
-                                        {{ $item->library->type ?? 'Type' }}
-                                    </a>
-                                    @if($item->library && $item->library->document)
-                                        <a href="{{ asset($item->library->document) }}" target="_blank"
-                                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
-                                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                                    class="path2"></span></i>
-                                        </a>
-                                    @else
-                                        <button type="button"
-                                            class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end"
-                                            disabled>
-                                            <i class="ki-duotone ki-exit-right-corner fs-2"><span class="path1"></span><span
-                                                    class="path2"></span></i>
-                                        </button>
-                                    @endif
-                                </div>
-                                <div class="separator separator-dashed my-3"></div>
-                            @endif
-                        @endforeach
-                    @endif
-                </div>
-
 
                 <!--end::Body-->
             </div>
@@ -2548,15 +2451,39 @@
                 <!--end::Header-->
                 <!--begin::Body-->
                 <div class="card-body pt-0">
+                <div class="d-flex justify-content-around align-item-center">
+                        <!--begin::Section-->
+                        <a class="text-dark text-center fw-bold fs-6 me-2">Leave Type</a>
+                        <a class="text-dark text-center fw-bold fs-6 me-2">Entitlement (Days)</a>
+                        <a class="text-dark text-center fw-bold fs-6 me-2">Used (Days)</a>
+                        <a class="text-dark text-center fw-bold fs-6 me-2">Balance (Days)</a>
+                        <!--end::Section-->
+                    </div>
 
                     @if($leaves && $leaves->isNotEmpty())
                         <div class="separator separator-dashed my-3"></div>
                         @foreach ($leaves as $leave)
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
-                                <a href="#" class="text-dark text-center fw-semibold fs-6 me-2">Unpaid Leaves<br>03</a>
-                                <a href="#"
-                                    class="text-dark text-center fw-semibold fs-6 me-2">{{$leave->leaveType->title}}<br>{{$leave->leaveType->days}}</a>
+                            <a href="#"
+                             class="text-dark text-center fw-semibold fs-6 me-2">{{$leave->leaveType->title}}</a>
+                             <a href="#"
+                             class="text-dark text-center fw-semibold fs-6 me-2">{{$leave->leaveType->days}}</a>
+                                <a href="#" class="text-dark text-center fw-semibold fs-6 me-2">
+                                    @if ($leave->status == 'Approved')
+                                        <td>{{ $leave->total_leave_days }}</td>
+                                    @else
+                                        <td>0</td>
+                                    @endif
+                                </a>
+                                <a href="#" class="text-dark text-center fw-semibold fs-6 me-2">
+                                    @if ($leave->status == 'Approved')
+                                        {{ $leave->leaveType->days - $leave->total_leave_days }}
+                                    @else
+                                        {{ $leave->leaveType->days }}
+                                    @endif
+                                </a>
+                               
                             </div>
                             <!--end::Item-->
 
