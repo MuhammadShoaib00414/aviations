@@ -1067,3 +1067,6 @@ i.bi, i[class^=fonticon-], i[class*=" fonticon-"], i[class^=fa-], i[class^=la-],
     .oceanBg {
         background: #016064d6 !important
     }
+    .innerMenu .menu-item > * {
+        padding-left: 29px;
+    }
