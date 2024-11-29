@@ -9,6 +9,15 @@
 .today {
     background-color: #29787c !important;
 }
+.off-day {
+    background-color: #d38a2a !important;
+}
+.shift {
+    background-color: #1fb935 !important;
+}
+.partially-available {
+    background: linear-gradient(45deg, #1fb935, #eb2e31) !important;
+}
 .fc-event-title {
     font-size: 10px !important;
 }
@@ -146,7 +155,11 @@
             right: '',
         },
         dayCellDidMount: function(info) {
-            const formattedDate = info.date.toISOString().split('T')[0];
+            
+          //  const formattedDate = new Date(info.date).toISOString().split('T')[0];
+                    const formattedDate = info.date.toLocaleDateString('en-CA'); // Outputs YYYY-MM-DD format
+
+
             const dateNumberElement = info.el.querySelector('.fc-daygrid-day-number');
             if (formattedDate === '2024-11-25' || formattedDate === '2024-11-15') {
                 info.el.classList.add('not-available');
@@ -155,6 +168,23 @@
             }
             if (formattedDate === '2024-11-07' || formattedDate === '2024-11-13') {
                 info.el.classList.add('leave');
+                dateNumberElement.style.color = '#fff'
+                info.el.style.fontWeight = 'bold'; 
+            }
+
+            if (formattedDate === '2024-11-06' || formattedDate === '2024-11-23') {
+                info.el.classList.add('off-day');
+                dateNumberElement.style.color = '#fff'
+                info.el.style.fontWeight = 'bold'; 
+            }
+
+            if (formattedDate === '2024-11-10' || formattedDate === '2024-11-12') {
+                info.el.classList.add('shift');
+                dateNumberElement.style.color = '#fff'
+                info.el.style.fontWeight = 'bold'; 
+            }
+            if (formattedDate === '2024-11-14' || formattedDate === '2024-11-28') {
+                info.el.classList.add('partially-available');
                 dateNumberElement.style.color = '#fff'
                 info.el.style.fontWeight = 'bold'; 
             }
@@ -170,14 +200,14 @@
                 start: '2024-11-10',
                 backgroundColor: 'transparent',
                 borderColor: 'transparent',
-                textColor: '#000',
+                textColor: '#fff',
             },
             {
                 title: '06:00',
                 start: '2024-11-12',
                 backgroundColor: 'transparent',
                 borderColor: 'transparent',
-                textColor: '#000',
+                textColor: '#fff',
             },
         ],
         eventsSet: function () {
