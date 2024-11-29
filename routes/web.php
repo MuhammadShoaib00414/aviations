@@ -133,6 +133,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     });
+    
 
     Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay');
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
@@ -151,6 +152,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
     Route::get('/', [DashboardController::class, 'index']);
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::get('/fetch-read-and-sign-records', [DashboardController::class, 'fetchRecords']);
+
+
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch')->middleware('can:Timeline View');
     Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View' );
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');

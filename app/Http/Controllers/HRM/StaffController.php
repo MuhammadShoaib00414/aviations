@@ -1956,7 +1956,7 @@ class StaffController extends Controller
             ->where('id', '!=', $id)
             ->first();
 
-        $readAndSigns = ReadAndSign::where('employee_id', $employee->id)->get();
+        $readAndSigns = ReadAndSign::with('library')->where('employee_id', $employee->id)->get();
 
         return view('pages.apps.hr-module.staff-list.staff-redesign', compact('userDetail', 'employee', 'employeesId', 'employeesReportingTo', 'readAndSigns'));
         // } else {
