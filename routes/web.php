@@ -61,8 +61,8 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\RolesPermissionsController;
-use App\Http\Controllers\OCC\MonthlyStaticsController;
-use App\Http\Controllers\OCC\OpsReportController;
+use App\Http\Controllers\Occ\MonthlyStaticsController;
+use App\Http\Controllers\Occ\OpsReportController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 
