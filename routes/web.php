@@ -517,6 +517,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/positions-by-department', [LibraryController::class, 'getPositionsByDepartment']);
         Route::get('/employees-by-positions', [LibraryController::class, 'getEmployeesByPositions']);
 
+        //Library View
+        Route::get('/open-library', [LibraryController::class, 'openLibrary'])->name('open-library');
+        Route::get('/get-document-library', [LibraryController::class, 'getDocuments']);
+
+
+
         //Aircraft
         Route::get('/aircraft', [AircraftController::class, 'index'])->name('aircraft.index');
         Route::get('/add-aircraft', [AircraftController::class, 'aircraft_save'])->name('aircraft.aircraft_save');
@@ -628,7 +634,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Organisation', 'pages.apps.organisation.organisation');
         Route::view('/Telephone-Directory', 'pages.apps.telephone-directory.index');
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
-        Route::view('/Open-Library', 'pages.apps.library.OpenLibrary');
         // Route::view('/Department','pages.apps.Department.index');
         // Route::view('/Department-position','pages.apps.Department.inner-position');
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');

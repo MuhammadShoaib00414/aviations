@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Admin\Airline;
 use App\Models\Admin\LibraryLocation;
 use App\Models\Admin\ReadAndSign;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Library;
 use App\Models\Admin\LibraryClosure;
@@ -246,59 +247,68 @@ class LibraryController extends Controller
             return redirect()->back()->with('error', 'An error occurred while uploading the file.');
         }
     }
+
+
     public function show_document($libraryId)
     {
         $library = Library::findOrFail($libraryId);
 
-        if ($library->document_id) {
-            $document = Document::findOrFail($library->document_id);
+        if ($library->document) {
+            $filePath = public_path('storage/attachment/' . $library->document);
 
-            $documentPath = str_replace('documents/', '', $document->path);
-
-            $filePath = storage_path("app/documents/{$documentPath}");
-
-            return response()->file($filePath);
+            if (file_exists($filePath)) {
+                return response()->file($filePath, [
+                    'Content-Type' => 'application/pdf'
+                ]);
+            }
         }
 
+        // Return a 404 error if the file is not found
         abort(404, 'Document not found');
     }
+
+
+
     public function download_document($libraryId)
     {
         $library = Library::findOrFail($libraryId);
 
-        if ($library->document_id) {
-            $document = Document::findOrFail($library->document_id);
+        if ($library->document) {
+            $filePath = public_path('storage/attachment/' . $library->document);
 
-            $filePath = storage_path("app/documents/{$document->path}");
-
-            if (!file_exists($filePath)) {
-                dd("File not found at path: $filePath");
+            if (file_exists($filePath)) {
+                return response()->download($filePath, $library->document);
             }
-
-            $response = response()->file($filePath);
-
-            $response->headers->set('Content-Disposition', 'attachment; filename="' . $document->original_filename . '"');
-
-            return $response;
         }
-
+        // If the document is not found, return a 404 response
         abort(404, 'Document not found');
     }
+
 
     public function destroy_document($libraryId)
     {
 
         $library = Library::findOrFail($libraryId);
+        if ($library->document) {
+            $filePath = public_path('storage/attachment/' . $library->document);
 
-        if ($library->document_id) {
-            $document = Document::findOrFail($library->document_id);
-            $document->delete();
+            if (file_exists($filePath)) {
+                unlink($filePath);
+            }
+            $library->document = null;
+            $library->uploaded_at= null;
+            $library->uploaded_by_user= null;
+            $library->save();
 
-            $library->update(['document_id' => null, 'uploaded_at' => null, 'uploaded_by_user' => null]);
+
+            Flasher::addSuccess('Document Removed successfully!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         }
 
 
-        return response()->json(['message' => 'Document deleted successfully.']);
     }
     public function get_folders(Request $request)
     {
@@ -680,6 +690,26 @@ class LibraryController extends Controller
             ->get();
 
         return response()->json($employees);
+    }
+
+    public function openLibrary(){
+        $airlines = Airline::with('folders.subfolders')->orderBy('name')->get();
+        return view('pages.apps.library.OpenLibrary', compact('airlines'));
+    }
+
+    public function getDocuments(Request $request)
+    {
+
+        $folderId = $request->input('folder_id');
+        $airlineId = $request->input('airline_id');
+
+        // Fetch documents related to the folder
+        $documents = Library::where('folder_id', $folderId)
+            ->where('airline_id', $airlineId)
+            ->get();
+
+        return response()->json(['documents' => $documents]);
+
     }
 
 
