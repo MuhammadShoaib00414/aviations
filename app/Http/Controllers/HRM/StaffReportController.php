@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\HRM;
 
 use App\Http\Controllers\Controller;
+use Illuminate\Support\Facades\Crypt;
 use App\Models\Admin\AirlineSlaService;
 use App\Models\Admin\Department;
 use App\Models\Admin\Flight;
@@ -407,6 +408,7 @@ class StaffReportController extends Controller
             $totalActualHours = $actual_start->diff($actual_end)->format('%h:%i');
 
             return [
+                'airline_id' => $airline->id,
                 'airline_logo' => $airline_logo_url,
                 'flight_number' => $flight_number,
                 'sector' => $sector,
@@ -416,8 +418,8 @@ class StaffReportController extends Controller
                 'atd_type' => 'ATD',
                 'atd_date_time' => $atd,
                 'staff_number' => $staff_number,
-                'first_name' => $first_name,
-                'last_name' => $last_name,
+                'first_name' => '<a href="' . route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $first_name . '</a>',
+                'last_name' => '<a href="' . route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) . '">' . $last_name . '</a>',
                 'position' => $position_name,
                 'base' => $base,
                 'service' => $service,

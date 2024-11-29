@@ -33,7 +33,7 @@ class AdminFlightNumberController extends Controller
                     ->addColumn('airline_name', function ($row) {
                         $airline_name = "";
                         if (!empty($row->airline)) {
-                            $airline_name =  $row->airline->name;
+                            $airline_name =  '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . $row->airline->name . '</a>';
                         }
                         return  $airline_name;
                     })

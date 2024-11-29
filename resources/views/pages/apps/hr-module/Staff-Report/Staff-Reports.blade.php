@@ -1590,9 +1590,12 @@
                     {
                         data: 'airline_logo', // Specify the data source
                         name: 'airline_logo', // Name it accordingly
-                        render: function(data) {
-                            return '<img src="' + data +
-                                '" class="w-80px" alt="Airline Logo">'; // Render the image
+                        render: function(data, type, row) {
+                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
+                                '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +
+                                '</a>';
+                            // return '<img src="' + data +
+                            //     '" class="w-80px" alt="Airline Logo">'; // Render the image
                         }
                     },
                     {
@@ -1630,6 +1633,7 @@
                     {
                         data: 'first_name',
                         name: 'first_name'
+
                     },
                     {
                         data: 'last_name',
