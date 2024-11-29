@@ -7,7 +7,7 @@
     background-color: #00abf1 !important;
 }
 .today {
-    background-color: #29787c !important;
+    background-color: #dcdcdc !important;
 }
 .off-day {
     background-color: #d38a2a !important;
@@ -16,7 +16,8 @@
     background-color: #1fb935 !important;
 }
 .partially-available {
-    background: linear-gradient(45deg, #1fb935, #eb2e31) !important;
+     background: linear-gradient(90deg, #1fb935 50%, #eb2e31 50%) !important;
+    /* background: linear-gradient(45deg, #1fb935, #eb2e31) !important; */
 }
 .fc-event-title {
     font-size: 10px !important;
@@ -40,6 +41,12 @@
 .fc-col-header-cell {
     min-width: 50px;
     width: 50px;
+}
+ .fc-theme-standard th{
+     border: none !important;
+}
+.fc .fc-scrollgrid{
+    border: none !important;
 }
 
 </style>
@@ -101,7 +108,7 @@
     <div class="col-12">
         <input type="hidden" value="{{ $airport_id }}" class="airport_id">
         <select class="form-select fs-8 h-25px input rounded airline"  data-close-on-select="true"  data-control="select2" data-placeholder="Select Airline">
-         
+            <option value="" selected disabled >Select Airline</option>
             @foreach ($employeeDetails->user->staffAirlineServices as $staffAirlineService)
                 <option value="{{ $staffAirlineService->airline->id }}">{{ $staffAirlineService->airline->icao }} | {{ $staffAirlineService->airline->iata }} | {{ $staffAirlineService->airline->name }}</option>
             @endforeach
@@ -204,14 +211,14 @@
                         const events = [];
                         $.each(data['serviceMinutes'], function(index, item) {
                             if (item.day === formattedDate) {
-                                info.el.classList.add('shift');
-                                dateNumberElement.style.color = '#fff'
-                                info.el.style.fontWeight = 'bold'; 
+                                // info.el.classList.add('shift');
+                                // dateNumberElement.style.color = '#fff'
+                                // info.el.style.fontWeight = 'bold'; 
                                 events.push({
                                     title: formatMinutes(item.total_difference_in_minutes),
                                     start: formattedDate,
-                                    backgroundColor: 'transparent',
-                                    borderColor: 'transparent',
+                                    backgroundColor: '#1fb935',
+                                    borderColor: '#1fb935',
                                     textColor: '#fff',
                                 });
                             }
@@ -219,7 +226,7 @@
                         if (info.isToday) {
                             info.el.classList.add('today');
                             info.el.style.fontWeight = 'bold';
-                            dateNumberElement.style.color = '#fff';
+                            dateNumberElement.style.color = '#000';
                         }
                         if (events.length > 0) {
                             calendar1.addEventSource(events);
