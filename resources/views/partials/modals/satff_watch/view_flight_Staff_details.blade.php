@@ -51,6 +51,7 @@
         <div class="oceanBg text-light mt-2 rounded w-55px text-center">
             {{ explode('|',$employee_name)[0] }}
             <input type="hidden" class="airport_name" value="{{ $airport_name }}">
+            <input type="hidden" class="employee_id" value="{{ $employeeDetails->id }}">
         </div>
 
     </div>
@@ -75,14 +76,14 @@
                         </div>
                         <div class="w-60px h-40px fs-7 fw-bold ps-1">
                             Actual:
-                            <div class="oceanText fw-bold">{{ formatMinutes($actual_minuts??0) }}</div>
+                            <div class="oceanText fw-bold">{{ formatMinutes($actualMinuts??0) }}</div>
                         </div>
                     </div>
                     <div class="d-flex align-items-center flex-column w-190">
                         <div
                             class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-190 mt-auto mb-2 fs-7 fw-bold">
                             <span>Monthly Progress</span>
-                            <span> @php( $total=($actual_minuts/(($employeeDetails->max_hours)*60))*100) {{ round($total, 2) }}%</span>
+                            <span> @php( $total=($actualMinuts/(($employeeDetails->max_hours)*60))*100) {{ round($total, 2) }}%</span>
                         </div>
                         <div class="h-8px w-190 bg-dark bg-opacity-25 rounded">
                             @if($total>100) @php($total=100) @endif
@@ -142,135 +143,149 @@
 
 <script>
     $(document).ready(function () {
-    const calendarEl1 = document.getElementById('calendar1');
-    const calendarEl2 = document.getElementById('calendar2');
+        function formatMinutes(minutes) {
+            if (minutes < 60) {
+                return minutes + 'm';
+            } else {
+                var hours = Math.floor(minutes / 60);
+                var remainingMinutes = minutes % 60;
+                if (remainingMinutes === 0) {
+                    return hours + 'h';
+                } else {
+                    return hours + 'h ' + remainingMinutes + 'm';
+                }
+            }
+        }
 
-    // Initialize the first calendar
-    const calendar1 = new FullCalendar.Calendar(calendarEl1, {
-        height: 430,
-        headerToolbar: {
-            left: '',
-            //left: 'prev,next today',
-            center: 'title',
-            right: '',
-        },
-        dayCellDidMount: function(info) {
-            
-          //  const formattedDate = new Date(info.date).toISOString().split('T')[0];
-                    const formattedDate = info.date.toLocaleDateString('en-CA'); // Outputs YYYY-MM-DD format
+        let employee_id =  $('.employee_id').val()
+        $.ajax({
+            url: "{{url('api/staff-watch/get-employee-shift')}}",
+            method: 'GET',
+            data: {'employee_id' : employee_id},
+            success: function(data) {
+                const calendarEl1 = document.getElementById('calendar1');
+                const calendarEl2 = document.getElementById('calendar2');
 
+                const calendar1 = new FullCalendar.Calendar(calendarEl1, {
+                    height: 430,
+                    headerToolbar: {
+                        left: '',
+                        //left: 'prev,next today',
+                        center: 'title',
+                        right: '',
+                    },
+                    dayCellDidMount: function(info) {
+                        const formattedDate = info.date.toLocaleDateString('en-CA');
+                        const dateNumberElement = info.el.querySelector('.fc-daygrid-day-number');
+                        $.each(data['emmployee_service_trisections'], function(index, item) {
+                            if (item.date === formattedDate) {
+                                if (item.is_off === 1) {
+                                    info.el.classList.add('off-day');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_leave === 1) {
+                                    info.el.classList.add('leave');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_not_available === 1) {
+                                    info.el.classList.add('not-available');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_partially_available === 1) {
+                                    info.el.classList.add('partially-available');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                            }
+                        });
+                        const events = [];
+                        $.each(data['serviceMinutes'], function(index, item) {
+                            if (item.day === formattedDate) {
+                                info.el.classList.add('shift');
+                                dateNumberElement.style.color = '#fff'
+                                info.el.style.fontWeight = 'bold'; 
+                                events.push({
+                                    title: formatMinutes(item.total_difference_in_minutes),
+                                    start: formattedDate,
+                                    backgroundColor: 'transparent',
+                                    borderColor: 'transparent',
+                                    textColor: '#fff',
+                                });
+                            }
+                        });
+                        if (info.isToday) {
+                            info.el.classList.add('today');
+                            info.el.style.fontWeight = 'bold';
+                            dateNumberElement.style.color = '#fff';
+                        }
+                        if (events.length > 0) {
+                            calendar1.addEventSource(events);
+                        }
+                    },
+                    eventsSet: function () {
+                        setTimeout(() => {
+                            calendar1.changeView('dayGridMonth');
+                        }, 10);
+                    },
+                });
 
-            const dateNumberElement = info.el.querySelector('.fc-daygrid-day-number');
-            if (formattedDate === '2024-11-25' || formattedDate === '2024-11-15') {
-                info.el.classList.add('not-available');
-                dateNumberElement.style.color = '#fff'
-                info.el.style.fontWeight = 'bold'; 
-            }
-            if (formattedDate === '2024-11-07' || formattedDate === '2024-11-13') {
-                info.el.classList.add('leave');
-                dateNumberElement.style.color = '#fff'
-                info.el.style.fontWeight = 'bold'; 
-            }
-
-            if (formattedDate === '2024-11-06' || formattedDate === '2024-11-23') {
-                info.el.classList.add('off-day');
-                dateNumberElement.style.color = '#fff'
-                info.el.style.fontWeight = 'bold'; 
-            }
-
-            if (formattedDate === '2024-11-10' || formattedDate === '2024-11-12') {
-                info.el.classList.add('shift');
-                dateNumberElement.style.color = '#fff'
-                info.el.style.fontWeight = 'bold'; 
-            }
-            if (formattedDate === '2024-11-14' || formattedDate === '2024-11-28') {
-                info.el.classList.add('partially-available');
-                dateNumberElement.style.color = '#fff'
-                info.el.style.fontWeight = 'bold'; 
-            }
-            if (info.isToday) {
-                info.el.classList.add('today');
-                info.el.style.fontWeight = 'bold';
-                dateNumberElement.style.color = '#fff';
-            }
-        },
-        events: [
-             {
-                title: '06:35',
-                start: '2024-11-10',
-                backgroundColor: 'transparent',
-                borderColor: 'transparent',
-                textColor: '#fff',
+                const currentDate = new Date();
+                const nextMonth = new Date(currentDate.setMonth(currentDate.getMonth() + 1));
+                const calendar2 = new FullCalendar.Calendar(calendarEl2, {
+                    height: 430,
+                    headerToolbar: {
+                        left: '',
+                        center: 'title',
+                        right: '',
+                    },
+                    initialDate: nextMonth,
+                    dayCellDidMount: function(info) {
+                        const formattedDate = info.date.toLocaleDateString('en-CA');
+                        const dateNumberElement = info.el.querySelector('.fc-daygrid-day-number');
+                        $.each(data['emmployee_service_trisections_next'], function(index, item) {
+                            if (item.date === formattedDate) {
+                                if (item.is_off === 1) {
+                                    info.el.classList.add('off-day');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_leave === 1) {
+                                    info.el.classList.add('leave');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_not_available === 1) {
+                                    info.el.classList.add('not-available');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                                if (item.is_partially_available === 1) {
+                                    info.el.classList.add('partially-available');
+                                    dateNumberElement.style.color = '#fff';
+                                    info.el.style.fontWeight = 'bold';
+                                }
+                            }
+                        });
+                        
+                    },
+                    eventsSet: function () {
+                        setTimeout(() => {
+                            calendar2.changeView('dayGridMonth');
+                        }, 10);
+                    },
+                });
+                calendar1.render();
+                calendar2.render();
             },
-            {
-                title: '06:00',
-                start: '2024-11-12',
-                backgroundColor: 'transparent',
-                borderColor: 'transparent',
-                textColor: '#fff',
-            },
-        ],
-        eventsSet: function () {
-            setTimeout(() => {
-                calendar1.changeView('dayGridMonth');
-            }, 10);
-        },
-    });
-
-    // Initialize the second calendar
-    const calendar2 = new FullCalendar.Calendar(calendarEl2, {
-        height: 430,
-        headerToolbar: {
-            left: '',
-            center: 'title',
-            right: '',
-        },
-        initialDate: '2024-12-01',
-        dayCellDidMount: function(info) {
-            const formattedDate = info.date.toISOString().split('T')[0];
-            const dateNumberElement = info.el.querySelector('.fc-daygrid-day-number');
-            if (formattedDate === '2024-12-25' || formattedDate === '2024-12-15') {
-                info.el.classList.add('not-available');
-                dateNumberElement.style.color = '#fff'
-                info.el.style.fontWeight = 'bold'; 
+            error: function(xhr, status, error) {
+                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                toastr.error("Error", errorMessage, MESSAGE_ERROR);
             }
-            if (formattedDate === '2024-12-07' || formattedDate === '2024-12-13') {
-                info.el.classList.add('leave');
-                dateNumberElement.style.color = '#fff'
-                info.el.style.fontWeight = 'bold'; 
-            }
-        },
-        events: [
-                         {
-                title: '06:35',
-                start: '2024-12-01',
-                backgroundColor: 'transparent',
-                borderColor: 'transparent',
-                textColor: '#000',
-            },
-            {
-                title: '06:00',
-                start: '2024-12-13',
-                backgroundColor: 'transparent',
-                borderColor: 'transparent',
-                textColor: '#000',
-            },
-        ],
-        eventsSet: function () {
-            setTimeout(() => {
-                calendar2.changeView('dayGridMonth');
-            }, 10); // Small delay to ensure smooth transition
-        },
-    });
-
-    // Render both calendars
-    calendar1.render();
-    calendar2.render();
-});
-
-</script>
-<script>
-    $(document).ready(function () {
+        });
+    
         $('.airline').on('change', function () {
             $('#loader').show()
             let airline_id = $(this).val()

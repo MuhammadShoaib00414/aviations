@@ -27,6 +27,7 @@ Route::get('/flight-watch/airline-filter-changer', [FlightWatchController::class
 Route::get('/staff-watch/add-new-employe-form-popup', [StaffWatchController::class, 'addNewEmployeFormPopup'])->name('addNewEmployeFormPopup');
 Route::get('/staff-watch/add-new-employe-data', [StaffWatchController::class, 'addNewEmployeData'])->name('addNewEmployeData');
 Route::get('/staff-watch/get-airline-details', [StaffWatchController::class, 'getAirlineDetails'])->name('getAirlineDetails');
+Route::get('/staff-watch/get-employee-shift', [StaffWatchController::class, 'getEmployeeShift'])->name('getEmployeeShift');
 Route::get('/staff-watch/view-flight-details', [StaffWatchController::class, 'viewFlightDetails'])->name('viewFlightDetails');
 Route::get('/staff-watch/view-flight-staff-details', [StaffWatchController::class, 'viewFlightStaffDetails'])->name('viewFlightStaffDetails');
 Route::get('/staff-watch/add-new-form-popup', [StaffWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
