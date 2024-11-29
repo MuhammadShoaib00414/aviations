@@ -1,4 +1,4 @@
-<div class="card-body pt-0 pb-0" id="readAndSignContainer">
+
     @if($read_and_sign->isEmpty())
         <p class="text-center">Data Not Available</p>
     @else
@@ -16,6 +16,11 @@
                     <a class="text-dark fw-semibold fs-6 me-2">
                         {{ $item->library->type ?? 'Type' }}
                     </a>
+
+                    <a class="text-dark fw-semibold fs-6 me-2">
+                    {{ \Carbon\Carbon::parse($item->created_at)->format('d M, Y') }}
+                    
+                    </a>
                     @if($item->library && $item->library->document)
                         <a href="{{ asset($item->library->document) }}" target="_blank"
                             class="btn btn-icon btn-sm h-auto btn-color-gray-500 btn-active-color-primary justify-content-end">
@@ -32,4 +37,3 @@
             @endif
         @endforeach
     @endif
-</div>

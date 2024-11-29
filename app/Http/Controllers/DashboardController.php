@@ -58,7 +58,7 @@ class DashboardController extends Controller
         $startDate = $request->start_date;
         $endDate = $request->end_date;
 
-        $employee = Employee::where('user_id', \Auth::user()->id)->first();
+         $employee = Employee::where('user_id', \Auth::user()->id)->first();
 
 
 
@@ -93,10 +93,6 @@ class DashboardController extends Controller
             'read_and_sign',
             'read_and_sign_count'
         ))->render();
-
-        // return view('pages.dashboards.index', compact('read_and_sign','employee'
-        // ,'read_and_sign',
-        // 'read_and_sign_count'))->render();
     }
 
 }
