@@ -416,7 +416,6 @@
                 <table class="table align-middle" id="kt_table_airline_library2">
                     <thead class="text-center">
                         <tr class="align-middle">
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Sel</th>
                             <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
@@ -513,11 +512,11 @@
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Add New Item in Library
+                    <span id="modalLable"> </span>
                 </h5>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-dismiss="modal"
-                    aria-label="Close">
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -530,7 +529,7 @@
                         <label class="w-175px">Location</label>
 
                         <div class="input-group w-100">
-                            <select id="locationMultiselect" class="form-control" multiple="multiple">
+                            <select id="locationMultiselect" class="form-control location_field" multiple="multiple">
                                 @foreach ($locations as $location)
                                     <option value="{{ $location->id }}">
                                         {{ $location->iata_code }}
@@ -1122,11 +1121,13 @@
             $('#timeLimit').val('');
             $('.location-checkbox').prop('checked', false);
             $('#location' + location.location_id).prop('checked', false);
+            $("#modalLable").text("Add Library");
         });
 
         $('#assignForm').submit(function (e) {
             e.preventDefault();
             $('#readAndsignModal').modal('hide');
+
             $('#addnewlibrarymodal').modal('show');
         });
 
@@ -1224,8 +1225,6 @@
 
 
         function editFolder(id) {
-            console.log('Edit folder clicked with id:', id);
-
             $.ajax({
                 type: 'get',
                 url: '/edit-folder',
@@ -1252,9 +1251,8 @@
 
 
         $(document).on('click', '[id^="editLib"]', function () {
-            // Get the ID of the library item to be edited
+
             var LibraryId = $(this).data('id');
-            console.log('Clicked Edit Button. Library ID:', LibraryId);
 
             // Construct the edit route URL using the LibraryId
             var editRoute = "{{ route('admin.airlines.editLibrary', ['id' => ':id']) }}".replace(':id', LibraryId);
@@ -1279,21 +1277,13 @@
                         $('#details').val(response.library.details);
 
                         // Clear previous selections in the multi-select
-                        $('#locationMultiselect').val([]).multiselect('reload');
+                        $('#locationMultiselect').val([]).multiselect('rebuild');
 
                         // Handle selected locations
-                        if (response.library.selected_locations && Array.isArray(response.library
-                            .selected_locations)) {
-                            response.library.selected_locations.forEach(function (locationId) {
-                                console.log('Setting selected for:', locationId);
-                                $('#locationMultiselect option[value="' + locationId + '"]')
-                                    .prop('selected', true);
-                            });
-
-                            // Refresh the multi-select to reflect changes
-                            $('#locationMultiselect').multiselect('reload');
-                        } else {
-                            console.error('selected_locations is undefined or not an array');
+                        console.log('Selected locations:', response.selected_locations);
+                        if (response.selected_locations && Array.isArray(response.selected_locations)) {
+                            // Set selected options
+                            $('#locationMultiselect').val(response.selected_locations).multiselect('reload');
                         }
 
                         // Set the selected folder in the Folder dropdown
@@ -1423,6 +1413,7 @@
                         }
 
                         // Finally, open the edit modal
+                        $("#modalLable").text("Edit Library")
                         $('#addnewlibrarymodal').modal('show');
                     },
                     error: function (error) {
@@ -1532,6 +1523,12 @@
                     processing: true,
                     serverSide: true,
                     searching: false,
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2
+                    },
+
                     ajax: {
                         url: "/admin/airline/library/index",
                         type: "GET",
@@ -1546,16 +1543,7 @@
                         }
                     },
                     pageLength: 500,
-                    columns: [{
-                        data: 'select',
-                        name: 'select',
-                        orderable: false,
-                        searchable: false,
-                        render: function (data, type, row, meta) {
-                            return '<input type="checkbox" class="select-row" data-id="' + row
-                                .id + '">';
-                        }
-                    },
+                    columns: [
                     {
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
@@ -1757,7 +1745,6 @@
         }
 
 
-
         function deleteLibrary(libraryId) {
             if (confirm("Are you sure you want to delete this library?")) {
                 $.ajax({
@@ -1766,16 +1753,29 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function (response) {
-                        console.log(response);
-                        Airlinelibrarytable.ajax.reload();
+
+                    success: function(response) {
+                        if (response.success) {
+                            // Update the UI with the flash message
+                            $('#flash-message-container').html(response.flasher);
+
+                            // Reload the DataTable to reflect the deletion
+                            $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
+                        } else {
+                            // Handle unexpected response
+                            alert('An error occurred while deleting the library.');
+                        }
                     },
-                    error: function (xhr, status, error) {
-                        console.error(xhr.responseText);
+
+                    error: function(xhr, status, error) {
+                        // Handle any Ajax errors (e.g., network issues)
+                        console.error('Error deleting library:', error);
+                        alert('Failed to delete library. Please try again later.');
                     }
                 });
             }
         }
+
 
         function destroy_document(libraryId) {
             if (confirm('Are you sure you want to delete this document?')) {

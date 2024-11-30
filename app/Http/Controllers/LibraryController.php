@@ -322,141 +322,252 @@ class LibraryController extends Controller
 
 
 
-    public function library_save(Request $request)
+//    public function storeLibrary(Request $request)
+//    {
+//
+//        $name = Auth::user()->name;
+//
+//        try {
+//
+//
+//            $validatedData = $request->validate([
+//                'location' => 'required|array',
+//                'name' => 'required|string',
+//                'abbr' => 'nullable|string',
+//                'folder_id' => 'required_without:new_folder|nullable|integer',
+//                'new_folder' => 'required_without:folder_id|nullable|string',
+//                'type' => 'nullable|string',
+//                'issue_date' => 'required|date',
+//                'effective_date' => 'nullable|date',
+//                'edition' => 'nullable|string',
+//                'details' => 'nullable|string',
+//                'timeLimit' => 'nullable|date_format:Y-m-d\TH:i',
+//                'department_id' => 'nullable|integer',
+//                'position_id' => 'nullable|array',
+//                'employee_id' => 'nullable|array',
+//                'id' => 'nullable|integer',
+//            ]);
+//
+//            // Create or update the library record
+//            $libraryData = [
+//                'name' => $validatedData['name'],
+//                'abbr' => $validatedData['abbr'] ?? null,
+//                'type' => $validatedData['type'] ?? null,
+//                'issue_date' => $validatedData['issue_date'],
+//                'effective_date' => $validatedData['effective_date'] ?? null,
+//                'edition_no' => $validatedData['edition'] ?? null,
+//                'details' => $validatedData['details'] ?? null,
+//            ];
+//
+//            if (!is_null($validatedData['new_folder'])) {
+//                $folder = LibraryClosure::create([
+//                    'name' => $validatedData['new_folder'],
+//                    'parent_id' => $validatedData['folder_id'],
+//                ]);
+//                $folderId = $folder->id;
+//                $libraryData['folder_id'] = $folderId;
+//            } else {
+//                $folderId = $validatedData['folder_id'];
+//                $libraryData['folder_id'] = $folderId;
+//            }
+//
+//            if ($request->filled('id')) {
+//                $library = Library::findOrFail($request->input('id'));
+//                $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
+//            } else {
+//                $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
+//            }
+//            // Save the locations
+//            $library->libraryLocations()->delete();  // Remove existing locations
+//            foreach ($validatedData['location'] as $locationId) {
+//                LibraryLocation::create([
+//                    'library_id' => $library->id,
+//                    'location_id' => $locationId,
+//                ]);
+//            }
+//
+//            // Scenario 1: Only Department Selected
+//            if (!empty($validatedData['department_id']) && empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
+//                $library->readAndSign()->delete();
+//                $employees = DB::table('hrm_employees')->where('department_id', $validatedData['department_id'])->get();
+//
+//                foreach ($employees as $employee) {
+//                    ReadAndSign::create([
+//                        'library_id' => $library->id,
+//                        'user_id' => $employee->user_id,
+//                        'time_limit' => $validatedData['timeLimit'],
+//                        'assigned_by' => $request->input('assigned_by'),
+//                        'department_id' => $validatedData['department_id'],
+//                        'employee_id' => $employee->id,
+//                        'position_id' => $employee->designation_id,
+//                    ]);
+//                }
+//            }
+//            // Scenario 2: Department and Positions Selected
+//            elseif (!empty($validatedData['department_id']) && !empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
+//                $library->readAndSign()->delete();
+//                $employees = DB::table('hrm_employees')
+//                    ->where('department_id', $validatedData['department_id'])
+//                    ->whereIn('designation_id', $validatedData['position_id'])
+//                    ->get();
+//
+//                foreach ($employees as $employee) {
+//                    ReadAndSign::create([
+//                        'library_id' => $library->id,
+//                        'user_id' => $employee->user_id,
+//                        'time_limit' => $validatedData['timeLimit'],
+//                        'assigned_by' => $request->input('assigned_by'),
+//                        'department_id' => $validatedData['department_id'],
+//                        'employee_id' => $employee->id,
+//                        'position_id' => $employee->designation_id,
+//                    ]);
+//                }
+//            }
+//            // Scenario 3: Department, Positions, and Employees Selected
+//            elseif (!empty($validatedData['department_id']) && !empty($validatedData['position_id']) && !empty($validatedData['employee_id'])) {
+//                $library->readAndSign()->delete();
+//                foreach ($validatedData['employee_id'] as $employeeId) {
+//                    $employee = DB::table('hrm_employees')->where('id', $employeeId)->first();
+//                    if ($employee) {
+//                        ReadAndSign::create([
+//                            'library_id' => $library->id,
+//                            'user_id' => $employee->user_id,
+//                            'time_limit' => $validatedData['timeLimit'],
+//                            'assigned_by' => $request->input('assigned_by'),
+//                            'department_id' => $validatedData['department_id'],
+//                            'employee_id' => $employee->id,
+//                            'position_id' => $employee->designation_id,
+//                        ]);
+//                    }
+//                }
+//            } else {
+//                dd('Conditions not met for ReadAndSign creation', $validatedData);
+//            }
+//
+//            return redirect()->route('admin.library.index')->with('success', 'Library added successfully');
+//
+//
+//
+//        } catch (\Exception $e) {
+//            DB::rollback();
+//            dd('Failed to save Library and associated Read and Sign data. Error: ' . $e->getMessage());
+//        }
+//    }
+
+
+    public function storeLibrary(Request $request)
     {
-        // dd($request->all());
+        dd($request->all());
         $name = Auth::user()->name;
 
-        try {
-            DB::beginTransaction();
-
-            $validatedData = $request->validate([
-                'location' => 'required|array',
-                'name' => 'required|string',
-                'abbr' => 'nullable|string',
-                'folder_id' => 'required_without:new_folder|nullable|integer',
-                'new_folder' => 'required_without:folder_id|nullable|string',
-                'type' => 'nullable|string',
-                'issue_date' => 'required|date',
-                'effective_date' => 'nullable|date',
-                'edition' => 'nullable|string',
-                'details' => 'nullable|string',
-                'timeLimit' => 'nullable|date_format:Y-m-d\TH:i',
-                'department_id' => 'nullable|integer',
-                'position_id' => 'nullable|array',
-                'employee_id' => 'nullable|array',
-                'id' => 'nullable|integer',
-            ]);
-
-            // Create or update the library record
-            $libraryData = [
-                'name' => $validatedData['name'],
-                'abbr' => $validatedData['abbr'] ?? null,
-                'type' => $validatedData['type'] ?? null,
-                'issue_date' => $validatedData['issue_date'],
-                'effective_date' => $validatedData['effective_date'] ?? null,
-                'edition_no' => $validatedData['edition'] ?? null,
-                'details' => $validatedData['details'] ?? null,
-            ];
-
-            if (!is_null($validatedData['new_folder'])) {
-                $folder = LibraryClosure::create([
-                    'name' => $validatedData['new_folder'],
-                    'parent_id' => $validatedData['folder_id'],
-                ]);
-                $folderId = $folder->id;
-                $libraryData['folder_id'] = $folderId;
-            } else {
-                $folderId = $validatedData['folder_id'];
-                $libraryData['folder_id'] = $folderId;
-            }
-
-            if ($request->filled('id')) {
-                $library = Library::findOrFail($request->input('id'));
-                $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
-            } else {
-                $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
-            }
-            // Save the locations
-            $library->libraryLocations()->delete();  // Remove existing locations
-            foreach ($validatedData['location'] as $locationId) {
-                LibraryLocation::create([
-                    'library_id' => $library->id,
-                    'location_id' => $locationId,
-                ]);
-            }
-
-            // Scenario 1: Only Department Selected
-            if (!empty($validatedData['department_id']) && empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
-                $library->readAndSign()->delete();
-                $employees = DB::table('hrm_employees')->where('department_id', $validatedData['department_id'])->get();
-
-                foreach ($employees as $employee) {
-                    ReadAndSign::create([
-                        'library_id' => $library->id,
-                        'user_id' => $employee->user_id,
-                        'time_limit' => $validatedData['timeLimit'],
-                        'assigned_by' => $request->input('assigned_by'),
-                        'department_id' => $validatedData['department_id'],
-                        'employee_id' => $employee->id,
-                        'position_id' => $employee->designation_id,
-                    ]);
-                }
-            }
-            // Scenario 2: Department and Positions Selected
-            elseif (!empty($validatedData['department_id']) && !empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
-                $library->readAndSign()->delete();
-                $employees = DB::table('hrm_employees')
-                    ->where('department_id', $validatedData['department_id'])
-                    ->whereIn('designation_id', $validatedData['position_id'])
-                    ->get();
-
-                foreach ($employees as $employee) {
-                    ReadAndSign::create([
-                        'library_id' => $library->id,
-                        'user_id' => $employee->user_id,
-                        'time_limit' => $validatedData['timeLimit'],
-                        'assigned_by' => $request->input('assigned_by'),
-                        'department_id' => $validatedData['department_id'],
-                        'employee_id' => $employee->id,
-                        'position_id' => $employee->designation_id,
-                    ]);
-                }
-            }
-            // Scenario 3: Department, Positions, and Employees Selected
-            elseif (!empty($validatedData['department_id']) && !empty($validatedData['position_id']) && !empty($validatedData['employee_id'])) {
-                $library->readAndSign()->delete();
-                foreach ($validatedData['employee_id'] as $employeeId) {
-                    $employee = DB::table('hrm_employees')->where('id', $employeeId)->first();
-                    if ($employee) {
-                        ReadAndSign::create([
-                            'library_id' => $library->id,
-                            'user_id' => $employee->user_id,
-                            'time_limit' => $validatedData['timeLimit'],
-                            'assigned_by' => $request->input('assigned_by'),
-                            'department_id' => $validatedData['department_id'],
-                            'employee_id' => $employee->id,
-                            'position_id' => $employee->designation_id,
-                        ]);
-                    }
-                }
-            } else {
-                dd('Conditions not met for ReadAndSign creation', $validatedData);
-            }
-
-            DB::commit();
-
-            return redirect()->route('admin.library.index')->with('success', 'Library added successfully');
+//            // Validate the incoming request data
+//            $validatedData = $request->validate([
+//                'location' => 'required|array',
+//                'name' => 'required|string',
+//                'abbr' => 'nullable|string',
+//                'folder_id' => 'required_without:new_folder|nullable|integer',
+//                'new_folder' => 'required_without:folder_id|nullable|string',
+//                'type' => 'nullable|string',
+//                'issue_date' => 'required|date',
+//                'effective_date' => 'nullable|date',
+//                'edition' => 'nullable|string',
+//                'details' => 'nullable|string',
+//                'timeLimit' => 'nullable|date_format:Y-m-d\TH:i',
+//                'department_id' => 'nullable|integer',
+//                'position_id' => 'nullable|array',
+//                'employee_id' => 'nullable|array',
+//                'id' => 'nullable|integer',
+//            ]);
 //
-//            $message = 'Library added successfully';
-//            $redirectUrl = url('/Library');
+//            // Prepare the library data
+//            $libraryData = [
+//                'name' => $validatedData['name'],
+//                'abbr' => $validatedData['abbr'] ?? null,
+//                'type' => $validatedData['type'] ?? null,
+//                'issue_date' => $validatedData['issue_date'],
+//                'effective_date' => $validatedData['effective_date'] ?? null,
+//                'edition_no' => $validatedData['edition'] ?? null,
+//                'details' => $validatedData['details'] ?? null,
+//            ];
 //
-//            return response()->json(['message' => $message, 'redirect' => $redirectUrl]);
-        } catch (\Exception $e) {
-            DB::rollback();
-            dd('Failed to save Library and associated Read and Sign data. Error: ' . $e->getMessage());
-        }
+//            // Handle folder creation or selection
+//            $folderId = $validatedData['folder_id'];
+//            if (!is_null($validatedData['new_folder'])) {
+//                $folder = LibraryClosure::create([
+//                    'name' => $validatedData['new_folder'],
+//                    'parent_id' => $folderId,
+//                ]);
+//                $folderId = $folder->id;
+//            }
+//
+//            $libraryData['folder_id'] = $folderId;
+//
+//            // Create or update the library record
+//            if ($request->filled('id')) {
+//                $library = Library::findOrFail($request->input('id'));
+//                $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
+//            } else {
+//                $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
+//            }
+//
+//            // Save the library locations
+//            $library->libraryLocations()->delete(); // Remove existing locations
+//            foreach ($validatedData['location'] as $locationId) {
+//                LibraryLocation::create([
+//                    'library_id' => $library->id,
+//                    'location_id' => $locationId,
+//                ]);
+//            }
+//
+//            // Handle Read and Sign assignments based on the conditions
+//            $library->readAndSign()->delete(); // Clear existing assignments
+//
+//            $employees = collect();
+//
+//            if (!empty($validatedData['department_id'])) {
+//                // Scenario 1: Only Department Selected
+//                if (empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
+//                    $employees = DB::table('hrm_employees')
+//                        ->where('department_id', $validatedData['department_id'])
+//                        ->get();
+//                }
+//                // Scenario 2: Department and Positions Selected
+//                elseif (!empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
+//                    $employees = DB::table('hrm_employees')
+//                        ->where('department_id', $validatedData['department_id'])
+//                        ->whereIn('designation_id', $validatedData['position_id'])
+//                        ->get();
+//                }
+//                // Scenario 3: Department, Positions, and Employees Selected
+//                elseif (!empty($validatedData['position_id']) && !empty($validatedData['employee_id'])) {
+//                    $employees = DB::table('hrm_employees')
+//                        ->whereIn('id', $validatedData['employee_id'])
+//                        ->get();
+//                }
+//
+//                foreach ($employees as $employee) {
+//                    ReadAndSign::create([
+//                        'library_id' => $library->id,
+//                        'user_id' => $employee->user_id,
+//                        'time_limit' => $validatedData['timeLimit'],
+//                        'assigned_by' => $request->input('assigned_by'),
+//                        'department_id' => $validatedData['department_id'],
+//                        'employee_id' => $employee->id,
+//                        'position_id' => $employee->designation_id,
+//                    ]);
+//                }
+//            }
+
+//        return redirect()->to('/Library')->with('success', 'Library added successfully');
+
+        return redirect()->route('admin.library.index_main')->with('success', 'Library added successfully');
+
+
+        // Redirect with success message
+//            return redirect()->route('admin.library.index')->with('success', 'Library added successfully');
+
     }
+
 
 
 

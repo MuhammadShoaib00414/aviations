@@ -61,7 +61,7 @@ use phpseclib3\File\ASN1\Maps\OrganizationName;
 
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\RolesPermissionsController;
-use App\Http\Controllers\OCC\MonthlyStaticsController;
+use App\Http\Controllers\OCC\MonthlyStaticsController as OCCMonthlyStaticsController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 
@@ -133,7 +133,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     });
-    
+
 
     Route::view('admin/upload-delay-codes', 'pages.apps.delay_codes.upload_delay');
     Route::view('/Flight-Schedule', 'pages.apps.flight-schedule.Flight-Schedule');
@@ -405,7 +405,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //Airline Fhr
 //        Route::get('/admin/airline/fhr/{id}', [MonthlyStaticsController::class, 'getAirlineFhrData'])->name('airline-fhr.index');
-        Route::get('/airline-fhr-data/{id}', [MonthlyStaticsController::class, 'getAirlineFHRData'])->name('airlineFHR.data');
+        Route::get('/airline-fhr-data/{id}', [OCCMonthlyStaticsController::class, 'getAirlineFHRData'])->name('airlineFHR.data');
 
         //Delaycode-Crud Operation
         Route::get('/admin/airline/delaycodes', [DelayCodeController::class, 'index'])->name('airline.delaycodes.index');
@@ -500,11 +500,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/admin/aircraft-type', AircraftTypeController::class);
         Route::get('/admin/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');
         //library-crud
-        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index');
+        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index_main');
         Route::get('/Library/airline', [LibraryController::class, 'airlines_index'])->name('library.airlines')->middleware('can:Library Airline View');
         Route::get('/fold-structure', [LibraryController::class, 'get_folders'])->middleware('can:Folder Structure View');
         Route::post('library/upload_document', [LibraryController::class, 'upload_document'])->name('upload_document');
-        Route::post('library/library_save', [LibraryController::class, 'library_save'])->name('library_save')->middleware('can:Add Library Create');
+        Route::post('library/library_save', [LibraryController::class, 'storeLibrary'])->name('store_library')->middleware('can:Add Library Create');
         Route::get('/add-library', [LibraryController::class, 'show_library'])->name('show_library')->middleware('can:Add Library Create');
         Route::post('library/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save')->middleware('can:Folder Structure Create');
         Route::post('fold-structure/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save')->middleware('can:Folder Structure Create');

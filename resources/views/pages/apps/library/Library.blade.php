@@ -494,7 +494,7 @@
                         leftColumns:4,
                     },
                     ajax: {
-                        url: "{{ route('admin.library.index') }}",
+                        url: "{{ route('admin.library.index_main') }}",
                         data: function (d) {
                             d.folder_id = selectedfolderId;
                         },
