@@ -169,7 +169,7 @@ class FlightWatchController extends Controller
 if(isset($schedule->flight->flight_datetime)){
 
 }else{
-    dd($schedule->flight);
+    dd($schedule);
 }
             $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
             $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
