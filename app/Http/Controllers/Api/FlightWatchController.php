@@ -1053,11 +1053,8 @@ class FlightWatchController extends Controller
                 //Delays
                 $flight_delays = '';
                 $delay_code_array = [];
-
-                
                 if (isset($schedule->flight?->flightDelays) && count($schedule->flight?->flightDelays) > 0) {
                     if (count($schedule->flight?->flightDelays) > 1) {
-                        dd('test');
                         foreach ($schedule->flight?->flightDelays as $key => $delay) {
                             if ($key == 0) {
                                 $flight_delays .= $delay->delay_type;
@@ -1068,6 +1065,8 @@ class FlightWatchController extends Controller
                             }
                         }
                     } else {
+
+                        dd('test');
                         foreach ($schedule->flight?->flightDelays as $key => $delay) {
                             $flight_delays .= $delay->delay_type . $delay->delay_code;
                             $delay_date_arrays = explode("/", $delay->delay_date);
