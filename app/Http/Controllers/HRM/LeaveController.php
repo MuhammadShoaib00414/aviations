@@ -23,6 +23,8 @@ use App\Models\LeaveApproval;
 use App\Models\ReviewRequired;
 use App\Models\User;
 use App\Models\LeaveLog;
+use Illuminate\Support\Facades\DB;
+use App\Services\EmployeeServiceTransection;
 
 
 class LeaveController extends Controller
@@ -838,6 +840,7 @@ class LeaveController extends Controller
 
         $leave = LocalLeave::find($request->leave_id);
 
+
         // Current Approval, Final Approver, and Override checks
         $currentApproval = LeaveApproval::where('leave_id', $request->leave_id)
             ->where('leave_approved_by', \Auth::user()->id)
@@ -916,26 +919,66 @@ class LeaveController extends Controller
 
                 if ($currentApproval) {
 
-                    $currentApproval->status = $request->status;
-                    $currentApproval->level = 1;
-                    $currentApproval->save();
+//                    $currentApproval->status = $request->status;
+//                    $currentApproval->level = 1;
+//                    $currentApproval->save();
 
-                    LeaveLog::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
-                        'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
-                        'status' => $request->status,
-                        'level' => 1,
-                    ]);
-                    ReviewRequired::create([
-                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
-                        'leave_id' => $request->leave_id,
-                        'status_notes' => Auth::user()->name . ' approved the leave',
-                        'status' => $request->status,
-                        'level' => 1,
-                    ]);
+//                    LeaveLog::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' approved the leave',
+//                        'status' => $request->status,
+//                        'level' => 1,
+//                    ]);
+//                    ReviewRequired::create([
+//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+//                        'leave_id' => $request->leave_id,
+//                        'status_notes' => Auth::user()->name . ' approved the leave',
+//                        'status' => $request->status,
+//                        'level' => 1,
+//                    ]);
+
+                    // Store Data in EmployeeHistory function
+
+                    $emp_id = $leave->employee_id;
+                    $start_date = $leave->start_date;
+                    $end_date = $leave->end_date;
+
+                    $existingHistory = DB::table('employee_service_transections')
+                        ->where('employee_id', $emp_id)
+                        ->whereDate('date', '>=', $start_date)
+                        ->whereDate('date', '<=', $end_date)
+                        ->first();
+
+
+                    if ($existingHistory) {
+                        // Update the existing record if it exists
+                        DB::table('employee_service_transections')
+                            ->where('id', $existingHistory->id)
+                            ->update([
+                                'is_leave' => true,
+                                'updated_at' => Carbon::now(),
+                            ]);
+                    }else {
+                        // Create a new record if it doesn't exist
+                        $this->saveEmployeeHistory(
+                            $emp_id,
+                            $start_date,
+                            $is_off = false,
+                            $is_leave = true,  // Since it's a leave action
+                            $is_not_available = false,
+                            $is_partially_available = false,
+                            $partially_not_available = null
+                        );
+                    }
+
+
+
+
+
                 }
                  elseif ($final_approver) {
+                    dd('final_app');
 
                     $final_approver->status = $request->status;
                     $final_approver->level = 2;

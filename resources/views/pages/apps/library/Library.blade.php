@@ -3,6 +3,10 @@
     @section('title')
     Library
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -102,7 +106,7 @@
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                        <input type="text" data-kt-docs-table-filter="search" id="librarySearchField" name="datatables-search"
                              class="input rounded py-2 w-250px ps-4" placeholder="Search Airline">
                     </div>
                 </div>
@@ -237,7 +241,7 @@
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                        <input type="text" data-kt-docs-table-filter="search" id="airlneSearchField" name="as-search"
                              class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
@@ -351,7 +355,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Parent directory</label>
                             <div class="input-group">
-                                <select required name="parent_id" id="parent_id" class="input rounded">
+                                <select required name="parent_id"  id="parent_id" class="input rounded" data-control="select2">
                                     <option value="">Select a parent directory</option>
                                     @foreach($folders as $folder)
                                         @if($folder->parent_id === null)
@@ -440,6 +444,11 @@
 
                 });
 
+                $('#parent_id').select2({
+                });
+
+
+
                 function fetchSubfolders(folderId) {
                     $.ajax({
                         url: '/get-subfolders',
@@ -488,6 +497,9 @@
                     processing: true,
                     serverSide: true,
                     searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
@@ -570,7 +582,7 @@
                         },
 
                         {
-                            data: 'document_id',
+                            data: 'document',
                             name: 'attachments',
                             class: 'text-nowrap',
                             @can('Attach')
@@ -581,12 +593,11 @@
                                     var viewUrl = '{{ route("admin.documents.show", ":libraryId") }}';
                                     viewUrl = viewUrl.replace(':libraryId', row.id);
 
-                                    var downloadUrl = '{{ route("admin.documents.download", ":libraryId") }}';
-                                    downloadUrl = downloadUrl.replace(':libraryId', row.id);
+                                    var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
 
                                     return '<div class="btn-group" role="group">' +
                                         '<a href="' + viewUrl + '" target="_blank" class="rounded-start greenBtn px-2">View</a>' +
-                                        '<a href="' + downloadUrl + '" class=" blueBtn px-2">Download</a>' +
+                                        '<button class="downloadBtn blueBtn px-2" data-document="' + downloadUrl + '">Download</button>' +
                                         '<button type="button" class="rounded-end deleteBtn" data-id="' + row.id + '" onclick="destroy_document(' + row.id + ')">Delete</button>' +
                                         '</div>';
                                 }
@@ -601,7 +612,14 @@
                     ],
                     order: [[1, 'asc']],
                     rawColumns: [0, 15],
+
                 });
+
+                $('#librarySearchField').on('keyup', function() {
+                    var table = $('#kt_table_library').DataTable();
+                    table.search($('#librarySearchField').val()).draw();
+                });
+
 
 
 
@@ -616,6 +634,9 @@
 
 
             });
+
+
+
             function upload_document() {
                 var library_id = $('#library_id').val();
                 var documentFile = $('#document')[0].files[0];
@@ -634,22 +655,14 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function (response) {
-                        $('#uploadModal').modal('hide');
-                        LibraryTable.ajax.reload();
-
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'File uploaded successfully!',
-                            showConfirmButton: false,
-                            timer: 1500
-                        });
+                        if (response.success) {
+                            $('#uploadModal').modal('hide');
+                            $('#flash-message-container').html(response.flasher);
+                            $('#document').val('');
+                            LibraryTable.ajax.reload();
+                        }
                     },
                     error: function (error) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error uploading document',
-                            text: 'An error occurred while uploading the file.',
-                        });
                         console.error('Error uploading document:', error);
                     }
                 });
@@ -664,8 +677,10 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function (response) {
-                            console.log(response);
-                            LibraryTable.ajax.reload();
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                LibraryTable.ajax.reload();
+                            }
                         },
                         error: function (xhr, status, error) {
                             console.error(xhr.responseText);
@@ -686,8 +701,12 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function (response) {
-                            console.log('Success:', response);
-                            LibraryTable.ajax.reload();
+                            if (response.success) {
+                                // Update the UI with the flash message
+                                $('#flash-message-container').html(response.flasher);
+                                LibraryTable.ajax.reload();
+                            }
+
                         },
                         error: function (error) {
                             console.error('Error deleting document:', error);
@@ -713,32 +732,19 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function (response) {
-                        console.log(response);
 
-                        if (response.message === 'Folder name saved successfully' || response.message === 'Subfolder is generated') {
-                            Swal.fire({
-                                icon: 'success',
-                                title: response.message,
-                                showConfirmButton: false,
-                                timer: 1500
-                            });
-
+                        if (response.success) {
                             $('#Create-Folder').modal('hide');
-
-                        } else {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error occurred.',
-                                text: response.message || 'Failed to add folder.',
-                            });
+                            $('#flash-message-container').html(response.flasher);
+                            location.reload();
+                        }else{
+                            $('#Create-Folder').modal('hide');
+                            $('#flash-message-container').html(response.flasher);
                         }
+
                     },
                     error: function () {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error occurred.',
-                            text: 'Failed to add folder.',
-                        });
+
                     },
                 });
             }
@@ -748,6 +754,9 @@
                 processing: true,
                 serverSide: true,
                 searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                 ajax: {
                     url: "{{ route('admin.library.airlines') }}",
                     type: "GET",
@@ -765,6 +774,21 @@
                 ],
 
                 order: [[1, 'ASC']]
+            });
+
+            $('#airlneSearchField').on('keyup', function() {
+                var table = $('#kt_table_airline_library').DataTable();
+                table.search($('#airlneSearchField').val()).draw();
+            });
+
+            // Download Document
+            $(document).on('click', '.downloadBtn', function() {
+                var fileUrl = $(this).data('document');
+                alert(fileUrl);
+                var link = document.createElement('a');
+                link.href = fileUrl;
+                link.download = '';
+                link.click();
             });
 
         </script>
