@@ -2,7 +2,14 @@
     @section('title')
         Device Registration
     @endsection
-    @include('pages.apps.inner-navbar')
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">OCC</a></li>
+                <li><a href="#" class="secondStep w-225px">Device Registration</a></li>
+            </ul>
+        </div>
+    </div>
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#RegisteredDevices" data-bs-toggle="tab"

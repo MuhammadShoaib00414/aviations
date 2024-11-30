@@ -97,7 +97,7 @@
                         <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"
                             data-target="#collapse{{ $folder->id }}" aria-expanded="false"
                             aria-controls="collapse{{ $folder->id }}">
-                            <i class="bi bi-folder fs-3 ps-3">{{ $folder->name }}</i>
+                            <i class="bi bi-folder fs-3 ps-3 d-flex align-items-center" style="color: black !important">{{ $folder->name }}</i>
                         </button>
                         <div class="quickAction mt-4 float-end">
                             @can('Folder Structure Edit')
