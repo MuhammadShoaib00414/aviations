@@ -1,9 +1,9 @@
 <x-default-layout>
     @section('title')
-    Dashboard
+        Dashboard
     @endsection
     @section('breadcrumbs')
-    {{ Breadcrumbs::render('dashboard') }}
+        {{ Breadcrumbs::render('dashboard') }}
     @endsection
     <!--begin::Row-->
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
@@ -38,7 +38,8 @@
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
-                        <a href="#" class="text-dark fw-semibold fs-6 me-2">Aircraft and airport employees are trained
+                        <a href="#" class="text-dark fw-semibold fs-6 me-2">Aircraft and airport employees are
+                            trained
                             on security and safety issues, as well as crisis handling procedures.</a>
                         <!--end::Section-->
 
@@ -58,7 +59,8 @@
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
-                        <a href="#" class="text-dark fw-semibold fs-6 me-2">Aircrafts are equipped with emergency exit
+                        <a href="#" class="text-dark fw-semibold fs-6 me-2">Aircrafts are equipped with emergency
+                            exit
                             way and procedures for passengers.</a>
                         <!--end::Section-->
 
@@ -78,7 +80,8 @@
                     <!--begin::Item-->
                     <div class="d-flex flex-stack">
                         <!--begin::Section-->
-                        <a href="#" class="text-dark fw-semibold fs-6 me-2">Non-passengers need to obtain a gate pass
+                        <a href="#" class="text-dark fw-semibold fs-6 me-2">Non-passengers need to obtain a gate
+                            pass
                             and face security checking to enter the secure area of the airport.</a>
                         <!--end::Section-->
 
@@ -99,18 +102,18 @@
         <!--begin::Col-->
         <div class="col-xl-4 mb-md-2 mb-xl-4">
             <!--begin::Card widget 17-->
-            <div class="card card-flush max-height-scrool h-md-100 mb-5 mb-xl-10 max-height-scrool">
+            <div class="card card-flush max-height-scrool h-md-100">
                 <!--begin::Header-->
                 <div class="card-header pt-5">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fw-bold text-gray-900">Read & Sign</span>
-                        <span class="text-gray-500 mt-1 fw-semibold fs-6">{{$read_and_sign_count}} Docs Pending</span>
+                        <span class="text-gray-500 mt-1 fw-semibold fs-6">{{ $read_and_sign_count }} Docs Pending</span>
                     </h3>
                     <div class="card-toolbar bg-light d-flex px-1">
                         <input class="border-0 bg-light fs-8" placeholder="Pick date rage" id="kt_daterangepicker_4" />
 
-                        <i class="ki-duotone ki-calendar-8 fs-1 ms-2 me-0"><span class="path1"></span><span
+                        <i class="ki-duotone ki-calendar-8 fs-1 me-0"><span class="path1"></span><span
                                 class="path2"></span><span class="path3"></span><span class="path4"></span><span
                                 class="path5"></span><span class="path6"></span></i>
 
@@ -156,11 +159,11 @@
                     <!--begin::Separator-->
                     <div class="separator separator-dashed my-3"></div>
                     <!--end::Separator-->
-                    @if($licenceAproval && $licenceAproval->isNotEmpty())
+                    @if ($licenceAproval && $licenceAproval->isNotEmpty())
                         @foreach ($licenceAproval as $license)
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
-                                <a class="text-dark fw-bold fs-6 me-2 w-200px">{{ $license->license->name}}</a>
+                                <a class="text-dark fw-bold fs-6 me-2 w-200px">{{ $license->license->name }}</a>
                                 <a
                                     class="text-dark fw-bold fs-6 me-2 w-100px">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a>
                                 <a
@@ -192,7 +195,7 @@
         <!--begin::Col-->
         <div class="col-xl-4 mb-md-2 mb-xl-4">
             <!--begin::Chart widget 36-->
-            <div class="card card-flush max-height-scrool">
+            <div class="card card-flush">
                 <!--begin::Header-->
                 <div class="card-header pt-0">
                     <!--begin::Title-->
@@ -241,7 +244,7 @@
         <!--begin::Col-->
         <div class="col-xl-8 mb-md-2 mb-xl-4">
             <!--begin::Card widget 17-->
-            <div class="card card-flush max-height-scrool h-md-100 mb-5 mb-xl-10 max-height-scrool">
+            <div class="card card-flush h-md-100 mb-5 mb-xl-10">
                 <!--begin::Header-->
                 <div class="card-header pt-0">
                     <h3 class="card-title align-items-start flex-column">
@@ -1465,7 +1468,8 @@
                 <!--begin::Body-->
                 <div class="card-body px-10 py-1">
                     <span class=" fw-semibold text-dark me-0 fs-7">Updated : Dec 22, 2023</span><br>
-                    <span class="card-label fw-bold text-dark me-0 fs-5 my-10">Boeing delivers first Dreamliner to China
+                    <span class="card-label fw-bold text-dark me-0 fs-5 my-10">Boeing delivers first Dreamliner to
+                        China
                         since 2019: flight data</span>
                     <p>A 787-9 for Juneyao Airlines, a privately owned Chinese carrier, took off from Everett Paine
                         Field in Washington state at 11:24 a.m. Pacific Time and headed toward Shanghai, data from
@@ -1604,8 +1608,8 @@
                         <div class="d-flex flex-column">
                             <a class="text-dark fw-bold fs-6 me-2 w-200px">Loading and unloading bags</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                    class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                    fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
                                     <path
                                         d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0" />
                                 </svg>27 DEC 2023
@@ -1623,8 +1627,8 @@
                         <div class="d-flex flex-column">
                             <a class="text-dark fw-bold fs-6 me-2 w-200px">Directing passengers through security</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                    class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                    fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
                                     <path
                                         d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0" />
                                 </svg>27 DEC 2023
@@ -1643,8 +1647,8 @@
                         <div class="d-flex flex-column">
                             <a class="text-dark fw-bold fs-6 me-2 w-200px">Directing passengers to departure gates</a>
                             <span class="text-gray-600 fw-semibold w-150px mt-1">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor"
-                                    class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                    fill="currentColor" class="bi bi-calendar-plus-fill me-3" viewBox="0 0 16 16">
                                     <path
                                         d="M4 .5a.5.5 0 0 0-1 0V1H2a2 2 0 0 0-2 2v1h16V3a2 2 0 0 0-2-2h-1V.5a.5.5 0 0 0-1 0V1H4zM16 14V5H0v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M8.5 8.5V10H10a.5.5 0 0 1 0 1H8.5v1.5a.5.5 0 0 1-1 0V11H6a.5.5 0 0 1 0-1h1.5V8.5a.5.5 0 0 1 1 0" />
                                 </svg>27 DEC 2023
@@ -2046,7 +2050,8 @@
                         </div>
                         <!--end::Tap pane-->
                         <!--begin::Tap pane-->
-                        <div class="tab-pane fade show active" id="kt_timeline_widget_3_tab_content_3" role="tabpanel">
+                        <div class="tab-pane fade show active" id="kt_timeline_widget_3_tab_content_3"
+                            role="tabpanel">
 
                             <!--begin::Wrapper-->
                             <div class="d-flex align-items-center mb-6">
@@ -2370,68 +2375,78 @@
         <!--begin::Col-->
         <div class="col-md-4 col-lg-4 col-sm-12 mb-md-2 mb-xl-4">
             <!--begin::List widget 26-->
-            <div class="card card-flush max-height-scrool h-lg-100">
+            <div class="card card-flush h-lg-100">
                 <!--begin::Header-->
-                <div class="card-header pt-0">
+                <div class="card-header pt-3 px-5 min-h-20px">
                     <!--begin::Title-->
-                    <h3 class="card-title text-gray-800 fw-bold">Attendence</h3>
+                    <h3 class="card-title text-gray-800 fw-bold h-20px">Attendence</h3>
 
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body pt-0">
-                    <!--begin::Item-->
-                    <div class="d-flex justify-content-between align-items-center">
-                        <!--begin::Section-->
-                        <a class="text-dark fw-bold fs-6 me-2">CKIN</a>
-                        <a class="text-dark fw-bold fs-6 me-2">CKOUT</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Total</a>
-                        <a class="text-dark fw-bold fs-6 me-2">Date</a>
-                        <!--end::Section-->
-                    </div>
-                    <!--end::Item-->
-                    <!--begin::Separator-->
-                    <div class="separator separator-dashed my-3"></div>
-                    <!--end::Separator-->
+                <div class="card-body pt-0 px-3">
+                    <table class="table p-2">
+                        <thead>
+                            <th class="fw-bold text-center oceanBg text-light ps-2">
+                                CHECK-IN
+                            </th>
+                            <th class="fw-bold text-center oceanBg text-light">
+                                CHECK-OUT
+                            </th>
+                            <th class="fw-bold text-center oceanBg text-light">
+                                Total
+                            </th>
+                            <th class="fw-bold text-center oceanBg text-light">
+                                Date
+                            </th>
+                        </thead>
+                        <tbody>
+                            @if ($attendances && $attendances->isNotEmpty())
+                                <!-- Loop through attendance records -->
+                                @foreach ($attendances as $attendance)
+                                    @php
+                                        // Extract time from datetime (HH:MM format)
+                                        $timeIn = \Carbon\Carbon::parse($attendance->time_in)->format('H:i');
+                                        $timeOut = \Carbon\Carbon::parse($attendance->time_out)->format('H:i');
 
-                    <!-- Check if there are any attendances -->
-                    @if($attendances && $attendances->isNotEmpty())
-                                    <!-- Loop through attendance records -->
-                                    @foreach ($attendances as $attendance)
-                                                    @php
-                                                        // Extract time from datetime (HH:MM format)
-                                                        $timeIn = \Carbon\Carbon::parse($attendance->time_in)->format('H:i');
-                                                        $timeOut = \Carbon\Carbon::parse($attendance->time_out)->format('H:i');
+                                        // Calculate the time difference in hours and minutes
+                                        $timeInCarbon = \Carbon\Carbon::parse($attendance->time_in);
+                                        $timeOutCarbon = \Carbon\Carbon::parse($attendance->time_out);
+                                        $diffInMinutes = $timeOutCarbon->diffInMinutes($timeInCarbon);
 
-                                                        // Calculate the time difference in hours and minutes
-                                                        $timeInCarbon = \Carbon\Carbon::parse($attendance->time_in);
-                                                        $timeOutCarbon = \Carbon\Carbon::parse($attendance->time_out);
-                                                        $diffInMinutes = $timeOutCarbon->diffInMinutes($timeInCarbon);
+                                        $hours = floor($diffInMinutes / 60);
+                                        $minutes = $diffInMinutes % 60;
+                                        $totalTime = sprintf('%02d:%02d', $hours, $minutes); // Format as HH:MM
+                                    @endphp
+                                    <tr>
+                                        <td class="px-2 border text-center">
+                                            {{ $timeIn }}
+                                        </td>
+                                        <td class="px-2 border text-center">
+                                            {{ $timeOut }}
+                                        </td>
+                                        <td class="px-2 border text-center">
+                                            {{ $totalTime }}
+                                        </td>
+                                        <td class="px-2 border text-center">
+                                            {{ $attendance->date }}
+                                        </td>
+                                    </tr>
+                                    {{-- <tr>
+                                        <td>
 
-                                                        $hours = floor($diffInMinutes / 60);
-                                                        $minutes = $diffInMinutes % 60;
-                                                        $totalTime = sprintf('%02d:%02d', $hours, $minutes); // Format as HH:MM
-                                                    @endphp
-                                                    <div class="d-flex flex-stack">
-                                                        <a class="text-dark fw-bold fs-6 me-2 d-flex justify-content-end"> {{$timeIn}}</a>
-                                                        <a class="text-dark fw-bold fs-6 me-2 d-flex justify-content-end"> {{$timeOut}}</a>
-                                                        <a class="text-dark fw-bold fs-6 me-2 w-70px pe-2 d-flex justify-content-end">{{$totalTime}}</a>
-                                                        <a
-                                                            class="text-dark fw-bold fs-6 me-2 w-70px pe-2 d-flex justify-content-end">{{$attendance->date}}</a>
-                                                    </div>
-                                                    <div class="separator separator-dashed my-3"></div>
-                                    @endforeach
-                    @else
-                        <!-- Display message if no records are available -->
-                        <div class="d-flex justify-content-center">
-                            <span class="text-dark fw-bold fs-6">No records available</span>
-                        </div>
-                    @endif
-
-
-                    <!--end::Item-->
-
-
+                                            <div class="separator separator-dashed my-3"></div>
+                                        </td>
+                                    </tr> --}}
+                                @endforeach
+                            @else
+                                <!-- Display message if no records are available -->
+                                <div class="d-flex justify-content-center">
+                                    <span class="text-dark fw-bold fs-6">No records available</span>
+                                </div>
+                            @endif
+                        </tbody>
+                    </table>
                 </div>
 
                 <!--end::Body-->
@@ -2443,47 +2458,53 @@
             <!--begin::List widget 26-->
             <div class="card card-flush max-height-scrool h-lg-100">
                 <!--begin::Header-->
-                <div class="card-header pt-0">
+                <div class="card-header px-5 align-items-center">
                     <!--begin::Title-->
                     <h3 class="card-title text-gray-800 fw-bold">My Leaves</h3>
+                    <button data-url="" data-title="{{ __('Apply for Leave') }}" class="submitButton"
+                    data-size="lg" data-bs-toggle="modal" data-bs-target="#applyLeave"
+                    data-bs-toggle="tooltip" data-bs-original-title="{{ __('Apply for Leave') }}"
+                    style="width: 10rem">
+                    Apply For Leave
+                </button>
                     <!--end::Title-->
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body pt-0">
-                <div class="d-flex justify-content-around align-item-center">
+                <div class="card-body pt-0 px-3">
+                    <div class="d-flex justify-content-around align-item-center">
                         <!--begin::Section-->
-                        <a class="text-dark text-center fw-bold fs-6 me-2">Leave Type</a>
-                        <a class="text-dark text-center fw-bold fs-6 me-2">Entitlement (Days)</a>
-                        <a class="text-dark text-center fw-bold fs-6 me-2">Used (Days)</a>
-                        <a class="text-dark text-center fw-bold fs-6 me-2">Balance (Days)</a>
+                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Leave Type</a>
+                        <a class="text-dark text-center w-80px fw-bold fs-6 me-2">Entitlement (Days)</a>
+                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Used (Days)</a>
+                        <a class="text-dark text-center w-75px fw-bold fs-6 me-2">Balance (Days)</a>
                         <!--end::Section-->
                     </div>
 
-                    @if($leaves && $leaves->isNotEmpty())
+                    @if ($leaves && $leaves->isNotEmpty())
                         <div class="separator separator-dashed my-3"></div>
                         @foreach ($leaves as $leave)
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
-                            <a href="#"
-                             class="text-dark text-center fw-semibold fs-6 me-2">{{$leave->leaveType->title}}</a>
-                             <a href="#"
-                             class="text-dark text-center fw-semibold fs-6 me-2">{{$leave->leaveType->days}}</a>
-                                <a href="#" class="text-dark text-center fw-semibold fs-6 me-2">
+                                <a href="#"
+                                    class="text-dark text-center w-75px fw-semibold fs-6 me-2">{{ $leave->leaveType->title }}</a>
+                                <a href="#"
+                                    class="text-dark text-center w-80px fw-semibold fs-6 me-2">{{ $leave->leaveType->days }}</a>
+                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
                                     @if ($leave->status == 'Approved')
                                         <td>{{ $leave->total_leave_days }}</td>
                                     @else
                                         <td>0</td>
                                     @endif
                                 </a>
-                                <a href="#" class="text-dark text-center fw-semibold fs-6 me-2">
+                                <a href="#" class="text-dark text-center w-75px fw-semibold fs-6 me-2">
                                     @if ($leave->status == 'Approved')
                                         {{ $leave->leaveType->days - $leave->total_leave_days }}
                                     @else
                                         {{ $leave->leaveType->days }}
                                     @endif
                                 </a>
-                               
+
                             </div>
                             <!--end::Item-->
 
@@ -2498,16 +2519,6 @@
                         </div>
                     @endif
 
-                    <div class="d-flex justify-content-center align-item-center">
-                        <!--begin::Section-->
-
-                        <button data-url="" data-title="{{ __('Apply for Leave') }}" class="submitButton" data-size="lg"
-                            data-bs-toggle="modal" data-bs-target="#applyLeave" data-bs-toggle="tooltip"
-                            data-bs-original-title="{{ __('Apply for Leave') }}" style="width: 10rem">
-                            Apply For Leave
-                        </button>
-                        <!--end::Section-->
-                    </div>
                     <!--end::Item-->
                 </div>
                 <!--end::Body-->
@@ -2522,7 +2533,8 @@
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
                         <h5 class="modal-title fs-6 text-white fw-ligh">
-                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                                height="35px">
                             Apply for Leave
                         </h5>
                         <button type="button" class="close w-30px rounded-circle  mt-1 deleteBtn"
@@ -2533,10 +2545,12 @@
                         <div class="row">
                             <div class="col-lg-6 col-sm-6">
                                 <input type="hidden" name="employee_id" value="{{ $employee->id }}">
-                                <input type="hidden" name="designation_id" value="{{ $userDetail->designation_id }}">
+                                <input type="hidden" name="designation_id"
+                                    value="{{ $userDetail->designation_id }}">
                                 <div class="form-group">
                                     {{ Form::label('leave_type_id', __('Leave Type*'), ['class' => 'col-form-label pb-0']) }}
-                                    <select name="leave_type_id" id="leave_type_id" class="input rounded h-25px select">
+                                    <select name="leave_type_id" id="leave_type_id"
+                                        class="input rounded h-25px select">
                                         <option value="">{{ __('Select Leave Type') }}</option>
                                         @foreach ($leavetypes as $leave)
                                             <option value="{{ $leave->id }}">{{ $leave->title }} (<p
@@ -2550,7 +2564,8 @@
                             <div class="col-lg-6 col-sm-6">
                                 <div class="form-group mb-0">
                                     {{ Form::label('profile', __('Attach Document'), ['class' => 'col-form-label pb-0']) }}
-                                    <input type="file" class="input rounded h-25px" id="profile" name="profile" />
+                                    <input type="file" class="input rounded h-25px" id="profile"
+                                        name="profile" />
                                 </div>
                             </div>
                         </div>
@@ -2572,7 +2587,8 @@
                             <div class="col-md-12">
                                 <div class="form-group">
                                     {{ Form::label('total_days_show', __('Total Days'), ['class' => 'col-form-label pb-0']) }}
-                                    <input type="text" id="total_days_show" class="input rounded h-25px" readonly>
+                                    <input type="text" id="total_days_show" class="input rounded h-25px"
+                                        readonly>
                                 </div>
                             </div>
                             <div class="col-md-12">
@@ -2586,7 +2602,8 @@
                     <div class="modal-footer">
                         <button type="button" class="submitButton submitButton-red"
                             data-bs-dismiss="modal">{{ __('Close') }}</button>
-                        <input type="submit" value="{{ __('Create') }}" class="submitButton submitButton-green">
+                        <input type="submit" value="{{ __('Create') }}"
+                            class="submitButton submitButton-green">
                     </div>
                 </div>
                 {{ Form::close() }}
@@ -2620,7 +2637,7 @@
                     <!--begin::Separator-->
                     <div class="separator separator-dashed my-3"></div>
                     <!--end::Separator-->
-                    @if($publicHolidays && $publicHolidays->isNotEmpty())
+                    @if ($publicHolidays && $publicHolidays->isNotEmpty())
                         @foreach ($publicHolidays as $holiday)
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
@@ -2657,8 +2674,6 @@
         integrity="sha512-mh+AjlD3nxImTUGisMpHXW03gE6F4WdQyvuFRkjecwuWLwD2yCijw4tKA3NsEFpA1C3neiKhGXPSIGSfCYPMlQ=="
         crossorigin="anonymous" referrerpolicy="no-referrer"></script>
     <script>
-
-
         // var start = moment().subtract(18, "days");
         // var end = moment();
 
@@ -2699,7 +2714,8 @@
                 "Last 7 Days": [moment().subtract(6, "days"), moment()],
                 "Last 30 Days": [moment().subtract(29, "days"), moment()],
                 "This Month": [moment().startOf("month"), moment().endOf("month")],
-                "Last Month": [moment().subtract(1, "month").startOf("month"), moment().subtract(1, "month").endOf("month")]
+                "Last Month": [moment().subtract(1, "month").startOf("month"), moment().subtract(1, "month").endOf(
+                    "month")]
             }
         }, cb);
 
@@ -2710,16 +2726,18 @@
             $.ajax({
                 url: '/fetch-read-and-sign-records',
                 method: 'GET',
-                data: { start_date: startDate, end_date: endDate },
-                success: function (response) {
+                data: {
+                    start_date: startDate,
+                    end_date: endDate
+                },
+                success: function(response) {
                     $("#readAndSignContainer").html(response); // Replace the card body with new records
                 },
-                error: function () {
+                error: function() {
                     alert("Failed to fetch records. Please try again.");
                 }
             });
         }
-
     </script>
 
     <script>
@@ -2727,15 +2745,15 @@
         const $droparea = $('.file-drop-area');
         const $delete = $('.item-delete');
 
-        $fileInput.on('dragenter focus click', function () {
+        $fileInput.on('dragenter focus click', function() {
             $droparea.addClass('is-active');
         });
 
-        $fileInput.on('dragleave blur drop', function () {
+        $fileInput.on('dragleave blur drop', function() {
             $droparea.removeClass('is-active');
         });
 
-        $fileInput.on('change', function () {
+        $fileInput.on('change', function() {
             let filesCount = $(this)[0].files.length;
             let $textContainer = $(this).prev();
 
@@ -2752,7 +2770,7 @@
             }
         });
 
-        $delete.on('click', function () {
+        $delete.on('click', function() {
             $('.file-input').val(null);
             $('.file-msg').text('or drop files here');
             $('.item-delete').css('display', 'none');
@@ -2761,7 +2779,7 @@
 </x-default-layout>
 <style>
     .max-height-scrool {
-        height: 368px !important;
+        height: 325px !important;
         overflow: auto;
     }
 </style>

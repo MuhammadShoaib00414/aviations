@@ -616,7 +616,7 @@ class StaffWatchController extends Controller
         $endOfMonth   = Carbon::now()->endOfMonth();
 
         $currentMonthYear = Carbon::now()->format('Y-m');
-        $emmployee_service_trisections = DB::table('emmployee_service_trisections')
+        $employee_service_transactions = DB::table('employee_service_transactions')
                     ->where('employee_id', $employee_id)
                     ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$currentMonthYear])
                     ->where(function ($query) {
@@ -627,9 +627,9 @@ class StaffWatchController extends Controller
                     })
                     ->get();
 
-        $nextMonthYear = Carbon::now()->addMonth()->format('Y-m'); 
-        
-        $emmployee_service_trisections_next = DB::table('emmployee_service_trisections')
+        $nextMonthYear = Carbon::now()->addMonth()->format('Y-m');
+
+        $employee_service_transactions_next = DB::table('employee_service_transactions')
                                     ->where('employee_id', $employee_id)
                                         ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$nextMonthYear])
                                         ->where(function ($query) {
@@ -646,7 +646,7 @@ class StaffWatchController extends Controller
             ->groupBy(DB::raw('DATE(time_in)'))
             ->where('is_active', 1)
             ->get();
-        $data=['emmployee_service_trisections' => $emmployee_service_trisections, 'emmployee_service_trisections_next'=> $emmployee_service_trisections_next, 'serviceMinutes'=> $serviceMinutes];
+        $data=['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next'=> $employee_service_transactions_next, 'serviceMinutes'=> $serviceMinutes];
         return $data;
     }
 

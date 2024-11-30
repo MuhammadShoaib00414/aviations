@@ -67,6 +67,7 @@ class StaffController extends Controller
 
     public function index()
     {
+        
 
         // $user = auth()->user();
         // dd(\Auth::user()->can('Staff View'));

@@ -17,9 +17,9 @@
                         {{ $item->library->type ?? 'Type' }}
                     </a>
 
-                    <a class="text-dark fw-semibold fs-6 me-2">
+                    <a class="text-dark fw-semibold fs-6 me-2 text-nowrap">
                     {{ \Carbon\Carbon::parse($item->created_at)->format('d M, Y') }}
-                    
+
                     </a>
                     @if($item->library && $item->library->document)
                         <a href="{{ asset($item->library->document) }}" target="_blank"

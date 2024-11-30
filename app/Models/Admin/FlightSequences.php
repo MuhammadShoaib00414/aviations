@@ -35,7 +35,10 @@ class FlightSequences extends Model
         'updated_at'
     ];
 
-
+    public function pairedFlight()
+    {
+        return $this->belongsTo(Flight::class, 'paired_id', 'id');
+    }
     public function flight()
     {
         return $this->belongsTo(Flight::class, 'flight_id');

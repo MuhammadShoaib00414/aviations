@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Admin\Airline;
 use App\Models\Catering;
 use App\Models\ZoneSeating;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
