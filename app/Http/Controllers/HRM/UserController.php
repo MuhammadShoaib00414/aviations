@@ -698,13 +698,15 @@ class UserController extends Controller
 
             return redirect($previousUrl)->with(['success' => 'Employee Not availability updated successfully']);
         } else if ($employee && $request->user_profile == 'day_off') {
-         
+            $requestDays = $request->input('days'); // Retrieve 'days' array from request
+            $employeeId = $request->input('employee_id'); // Retrieve 'employee_id'
+            
             $data = [
                 'off_days' => $request->days, // No need to use json_encode here
             ];
 
-            $daysToFind = [$request->days]; // Days to search for
-            $matchingDates = $this->getDatesForDaysInCurrentMonth($daysToFind);
+           
+            $matchingDates = $this->getDatesForDaysInCurrentMonth($requestDays);
 
             EmployeeOffDay::updateOrCreate(
                 ['employee_id' => $request->employee_id], // Condition to check if the record exists
@@ -712,7 +714,7 @@ class UserController extends Controller
             );
             foreach ($matchingDates as $date) {
                 $this->employeeServiceTransection->saveEmployeeHistory(
-                    employee_id: $request->employee_id,
+                    employee_id: $employeeId,
                     date: $date, // Insert each matching date
                     is_off: true, // Mark as off
                     is_leave: false, // Not a leave day
