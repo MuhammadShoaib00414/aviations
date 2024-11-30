@@ -469,7 +469,7 @@
                             <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"
                                 data-target="#collapse{{ $folder->id }}" aria-expanded="false"
                                 aria-controls="collapse{{ $folder->id }}">
-                                <i class="bi bi-folder fs-3 ps-3">{{ $folder->name }}</i>
+                                <i class="bi bi-folder d-flex align-items-center fs-3 ps-3" style="color: black !important;">{{ $folder->name }}</i>
                             </button>
                             @if ($mode === 'edit')
                                 <div class="quickAction mt-4 float-end">
@@ -485,7 +485,7 @@
                                 @foreach ($folder->children as $subfolder)
                                     <div class=" row">
                                         <div class="col-11">
-                                            <i class="bi bi-folder fs-4 ps-7">{{ $subfolder->name }}</i>
+                                            <i class="bi bi-folder fs-4 ps-7" style="color: black !important;">{{ $subfolder->name }}</i>
                                         </div>
 
                                         <div class="col pe-0">
@@ -703,7 +703,7 @@
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Create Folder
+                    <span id="flodermodalLable"> </span>
                 </h5>
                 <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                     aria-label="Close">
@@ -1235,13 +1235,13 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    console.log(response);
-                    $('#Create-Folder2').modal('show');
-                    window.location.reload();
                     $('#folder_id').val(response.id);
                     $('#parent_id').val(response.parent_id);
                     $('#folder_name').val(response.name);
                     $('#description').val(response.description);
+                    $("#flodermodalLable").text("Edit Folder");
+                    $('#Create-Folder2').modal('show');
+
                 },
                 error: function () {
 
@@ -1804,16 +1804,10 @@
 
 
         function deleteFolder(id) {
-            Swal.fire({
-                title: 'Are you sure?',
-                text: 'You won\'t be able to revert this!',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!'
-            }).then((result) => {
-                if (result.isConfirmed) {
+            var result = confirm("Are you sure you want to delete this folder?");
+
+
+                if (result) {
                     $.ajax({
                         type: 'DELETE',
                         url: "{{ route('admin.deleteFolder') }}",
@@ -1824,35 +1818,18 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function (response) {
-                            console.log(response);
-                            window.location.reload();
-                            if (response.message === 'Folder and its subfolders deleted successfully') {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: response.message,
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
-                                window.location.reload();
-                            } else {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: response.message,
-                                });
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
                                 window.location.reload();
                             }
                         },
 
                         error: function () {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error occurred.',
-                                text: 'Failed to delete folder.',
-                            });
+                            $('#flash-message-container').html(response.flasher);
                         },
                     });
                 }
-            });
+
         }
 
         function folder_save() {
@@ -1875,48 +1852,46 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    console.log(response);
-                    flasher.success(response.message);
+                    if (response.success) {
+                        $('#flash-message-container').html(response.flasher);
+                        var folderSelect = document.getElementById('folder_id');
 
-                    var folderSelect = document.getElementById('folder_id');
+                        var newOption = document.createElement('option');
+                        newOption.value = response.folder.id;
+                        newOption.text = response.folder.name;
 
-                    var newOption = document.createElement('option');
-                    newOption.value = response.folder.id;
-                    newOption.text = response.folder.name;
+                        folderSelect.appendChild(newOption);
 
-                    folderSelect.appendChild(newOption);
+                        folderSelect.value = response.folder.id;
+                        if (!parent_id) {
+                            var folderTabs = document.getElementById('folder-tabs');
 
-                    folderSelect.value = response.folder.id;
+                            var newFolder = document.createElement('li');
+                            newFolder.classList.add('nav-item-inner');
+                            newFolder.setAttribute('role', 'presentation');
 
-                    if (!parent_id) {
-                        var folderTabs = document.getElementById('folder-tabs');
+                            var newFolderLink = document.createElement('a');
+                            newFolderLink.classList.add('nav-link', 'top-button', 'pt-0', 'pb-1', 'px-2', 'fs-6', 'subTab', 'ms-1', 'text-dark', 'rounded', 'border-0');
+                            newFolderLink.setAttribute('role', 'tab');
+                            newFolderLink.setAttribute('data-bs-toggle', 'tab');
+                            newFolderLink.setAttribute('data-folder-id', response.folder.id);
+                            newFolderLink.innerText = response.folder.name;
 
-                        var newFolder = document.createElement('li');
-                        newFolder.classList.add('nav-item-inner');
-                        newFolder.setAttribute('role', 'presentation');
+                            var underlineSpan = document.createElement('span');
+                            underlineSpan.classList.add('underline');
+                            newFolderLink.appendChild(underlineSpan);
 
-                        var newFolderLink = document.createElement('a');
-                        newFolderLink.classList.add('nav-link', 'top-button', 'pt-0', 'pb-1', 'px-2', 'fs-6', 'subTab', 'ms-1', 'text-dark', 'rounded', 'border-0');
-                        newFolderLink.setAttribute('role', 'tab');
-                        newFolderLink.setAttribute('data-bs-toggle', 'tab');
-                        newFolderLink.setAttribute('data-folder-id', response.folder.id);
-                        newFolderLink.innerText = response.folder.name;
+                            newFolder.appendChild(newFolderLink);
 
-                        var underlineSpan = document.createElement('span');
-                        underlineSpan.classList.add('underline');
-                        newFolderLink.appendChild(underlineSpan);
+                            folderTabs.appendChild(newFolder);
+                        }
 
-                        newFolder.appendChild(newFolderLink);
+                        $('#Create-Folder2').modal('hide');
 
-                        folderTabs.appendChild(newFolder);
+                        document.getElementById('folder_name').value = '';
+                        document.getElementById('parent_id').value = '';
+                        document.getElementById('description').value = '';
                     }
-
-                    $('#Create-Folder2').modal('hide');
-
-                    document.getElementById('folder_name').value = '';
-                    document.getElementById('parent_id').value = '';
-                    document.getElementById('description').value = '';
-
                 },
                 error: function (xhr) {
                     var errorMessage = 'Error occurred while saving the folder.';
@@ -1925,7 +1900,7 @@
                         errorMessage = xhr.responseJSON.message;
                     }
 
-                    flasher.error(errorMessage);
+                    $('#flash-message-container').html(response.flasher);
                 }
             });
 
@@ -1934,6 +1909,7 @@
     <script>
         document.getElementById('openCreateFolderModal').addEventListener('click', function () {
 
+            $("#flodermodalLable").text("Create Folder");
             $('#addnewlibrarymodal').modal('show');
 
             $('#Create-Folder2').modal('show');

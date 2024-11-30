@@ -54,7 +54,7 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Parent directory</label>
                             <div class="input-group">
-                                <select required name="parent_id" id="parent_id" class="input rounded">
+                                <select required name="parent_id" id="parent_id" class="input rounded" >
                                     <option value="">Select a parent directory</option>
                                     @foreach ($folders as $folder)
                                         @if ($folder->parent_id === null)
@@ -146,6 +146,13 @@
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 
     </div>
+    <script>
+        $(document).ready(function() {
+            $('#parent_id').select2({
+
+            });
+        });
+    </script>
 
 
     <script>
