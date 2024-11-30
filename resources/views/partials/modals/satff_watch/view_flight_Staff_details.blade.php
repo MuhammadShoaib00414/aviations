@@ -172,6 +172,12 @@
         </div>
         Not available
     </div>
+    <div class="w-125px d-flex align-items-center mt-3">
+        <div class="colorBox me-2 h-15px w-15px" style="background-color: #d38a2a">
+
+        </div>
+        Day off
+    </div>
 </div>
 
 
