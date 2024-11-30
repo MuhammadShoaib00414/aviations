@@ -119,8 +119,16 @@
             <tr>
                 <td>{{ $loop->iteration }}</td>
                 <td></td>
-                <td>{{ $employee->first_name }}</td>
-                <td>{{ $employee->last_name }}</td>
+                <td>
+                    <a href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
+                        {{ $employee->first_name }}
+                    </a>
+                </td>
+                <td>
+                    <a href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
+                        {{ $employee->last_name }}
+                    </a>
+                </td>
                 @php
                 if(!empty($employee->user)){
                 if(!empty($employee->user->airport)){

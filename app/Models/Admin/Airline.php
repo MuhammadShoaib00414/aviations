@@ -111,4 +111,14 @@ class Airline extends Model
         return $this->belongsTo(Airport::class, 'airport_id'); // Adjust foreign key if necessary
     }
    
+
+    public function folders()
+    {
+        return $this->hasMany(LibraryClosure::class, 'airline_id');
+    }
+
+    public function subfolders()
+    {
+        return $this->hasMany(LibraryClosure::class, 'parent_id', 'id');
+    }
 }

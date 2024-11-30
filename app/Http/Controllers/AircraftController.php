@@ -55,7 +55,13 @@ class AircraftController extends Controller
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('airline_name', function ($row) {
-                    return $row->airline ? $row->airline->name : '';
+                    $airline_name =  "-";
+                    if ($row->airline) {
+                        $airline_name = $row->airline->name;
+                        $link = route('admin.airline-list.index', ['id' => $row->airline->id]);
+
+                    }
+                    return $airline_name;
                 })
                 ->addColumn('airline_iata', function ($row) {
                     return $row->airline ? $row->airline->iata : '';

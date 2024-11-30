@@ -1134,7 +1134,6 @@
             // Get the selected locations from the multi-select dropdown
             var selectedLocations = $('#locationMultiselect').val();
 
-            console.log('Selected Locations:', selectedLocations); // Debugging line
 
             // If no locations are selected, show an error
             if (!selectedLocations || selectedLocations.length === 0) {
@@ -1185,7 +1184,6 @@
                 assigned_by: assignedBy,
             };
 
-            console.log("AJAX URL:", "/admin/airline/library/library_save");
 
             $.ajax({
                 type: 'POST',
@@ -1195,19 +1193,15 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    console.log(response);
-
-                    // Hide the modal after successful save
-                    $('#addnewlibrarymodal').modal('hide');
-
-                    flasher.success(response.message);
-                    if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
+                    if (response.success) {
+                        $('#addnewlibrarymodal').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
                         $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
+                        ReadAndSignTable.ajax.reload(null, false);
+                        ReadAndSignTableStaff.ajax.reload(null, false);
+                    } else {
+                        $('#flash-message-container').html(response.flasher);
                     }
-
-                    ReadAndSignTable.ajax.reload(null, false);
-                    ReadAndSignTableStaff.ajax.reload(null, false);
-
                 },
 
                 error: function (xhr) {
@@ -1654,7 +1648,7 @@
                     },
                         @if($mode == 'edit')
                                                 {
-                                data: 'document_id',
+                                data: 'document',
                                 name: 'attachments',
                                 class: 'text-nowrap text-center',
                                 render: function (data, type, row, meta) {
@@ -1744,32 +1738,16 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    $('#uploadModal').modal('hide');
-
-                    // Show success message
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'File uploaded successfully!',
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-
-                    // Reload the DataTable
-                    if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
+                    if (response.success) {
+                        $('#uploadModal').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
                         $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
-                    } else {
-                        console.error('DataTable not initialized');
+                        $uploadButton.prop('disabled', false).text('Upload');
                     }
 
-                    // Re-enable the button and reset the text
-                    $uploadButton.prop('disabled', false).text('Upload');
                 },
                 error: function (error) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error uploading document',
-                        text: 'An error occurred while uploading the file.',
-                    });
+
                     console.error('Error uploading document:', error);
 
                     // Re-enable the button even if there is an error
@@ -1811,30 +1789,13 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function (response) {
-                        console.log('Success:', response);
-
-                        // Show success message
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Document deleted successfully!',
-                            showConfirmButton: false,
-                            timer: 1500
-                        });
-
-                        // **This is the key part - reload the DataTable without page reload**
-                        if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
+                        if (response.success) {
                             $('#kt_table_airline_library2').DataTable().ajax.reload(null,
                                 false); // Reload the table and keep the current page
-                        } else {
-                            console.error('DataTable not initialized');
+                            $('#flash-message-container').html(response.flasher);
                         }
                     },
                     error: function (error) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error deleting document',
-                            text: 'An error occurred while deleting the document.',
-                        });
                         console.error('Error deleting document:', error);
                     }
                 });
