@@ -187,11 +187,11 @@ class FlightWatchController extends Controller
                 $arrivalTime->minute,
                 0
             ];
-
+            if(isset($schedule->flight->aircraft)){
             $departureAirport       = $schedule->departureAirport?->iata_code;
             $arrivalAirport         = $schedule->arrivalAirport?->iata_code ?? '';
             $flight_info            = $schedule->flight_info;
-            $aircraft_regisration   = $schedule->flight->aircraft?->name;
+            $aircraft_regisration   = $schedule->flight->aircraft?->name??'';
             $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '&nbsp;';
             $departure_class        = '';
             $arrival_class          = '';
@@ -199,7 +199,9 @@ class FlightWatchController extends Controller
 
             $depBlueBlink           =   "";
             $arrBlueBlink           =   "";
-
+        }else{
+            return $schedule->flight;
+        }
             if ($schedule->flight?->update_atd) {
                 $depBlueBlink  =   "&nbsp;<div class='custom-spinner' role='status'><span class='visually-hidden'>Loading...</span></div>";
             }
