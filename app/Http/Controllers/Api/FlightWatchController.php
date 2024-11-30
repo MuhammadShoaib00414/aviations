@@ -593,14 +593,15 @@ class FlightWatchController extends Controller
             ->orderBy('column', 'ASC')
             ->get();
 
-            
+            dd($flightSchedules);
+            if(isset($schedule->flight->status)){
+                
+            }else{
+                return ['ssssss',$schedule->flight->status];
+            }
         //Filters for listing flights begin
             $flightSchedules = collect($flightSchedules);
             $flightSchedules = $flightSchedules->filter(function ($schedule) use ($h_airports) {
-            if (isset($schedule->flight->status)) {
-            } else {
-                return ['ssssss', $schedule->flight->status];
-            }
                 return ($schedule->flight->status != "Removed");
             });
 
