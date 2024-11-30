@@ -16,7 +16,8 @@
     background-color: #1fb935 !important;
 }
 .partially-available {
-     background: linear-gradient(90deg, #1fb935 50%, #eb2e31 50%) !important;
+    background-color: #847e87 !important;
+    /* background: linear-gradient(90deg, #1fb935 50%, #eb2e31 50%) !important; */
     /* background: linear-gradient(45deg, #1fb935, #eb2e31) !important; */
 }
 .fc-event-title {
@@ -173,10 +174,12 @@
         Not available
     </div>
     <div class="w-125px d-flex align-items-center mt-3">
-        <div class="colorBox me-2 h-15px w-15px" style="background-color: #d38a2a">
-
-        </div>
+        <div class="colorBox me-2 h-15px w-15px" style="background-color: #d38a2a"></div>
         Day off
+    </div>
+    <div class="w-125px d-flex align-items-center mt-3">
+        <div class="colorBox me-2 h-15px w-15px" style="background-color: #847e87"></div>
+        Partially Available
     </div>
 </div>
 
