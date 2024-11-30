@@ -1053,12 +1053,6 @@ class FlightWatchController extends Controller
                 //Delays
                 $flight_delays = '';
                 $delay_code_array = [];
-                if(isset($schedule->flight?->flightDelays))
-                {
-                    
-                }else{
-                    dd($schedule->flight);
-                }
                 if (isset($schedule->flight?->flightDelays) && count($schedule->flight?->flightDelays) > 0) {
                     if (count($schedule->flight?->flightDelays) > 1) {
                         foreach ($schedule->flight?->flightDelays as $key => $delay) {
@@ -1071,16 +1065,16 @@ class FlightWatchController extends Controller
                             }
                         }
                     } else {
-                        foreach ($schedule->flight?->flightDelays as $key => $delay) {
-                            $flight_delays .= $delay->delay_type . $delay->delay_code;
-                            $delay_date_arrays = explode("/", $delay->delay_date);
-                            foreach ($delay_date_arrays as $key => $delay_date) {
-                                if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 2) {
-                                    $delay_code_array[] = $delay_date;
-                                    $flight_delays .= '/' . $delay_date;
-                                }
-                            }
-                        }
+                        // foreach ($schedule->flight?->flightDelays as $key => $delay) {
+                        //     $flight_delays .= $delay->delay_type . $delay->delay_code;
+                        //     $delay_date_arrays = explode("/", $delay->delay_date);
+                        //     foreach ($delay_date_arrays as $key => $delay_date) {
+                        //         if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 2) {
+                        //             $delay_code_array[] = $delay_date;
+                        //             $flight_delays .= '/' . $delay_date;
+                        //         }
+                        //     }
+                        // }
                     }
                 }
                 $flight_delays = trim($flight_delays, '/');
