@@ -328,8 +328,8 @@
                         });
                         if (info.isToday) {
                             info.el.classList.add('today');
-                            info.el.style.fontWeight = 'bold';
-                            dateNumberElement.style.color = '#000';
+                            // info.el.style.fontWeight = 'bold';
+                            // dateNumberElement.style.color = '#000';
                         }
                         if (events2.length > 0) {
                             calendar2.addEventSource(events2);
