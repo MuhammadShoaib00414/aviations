@@ -1054,11 +1054,10 @@ class FlightWatchController extends Controller
                 $flight_delays = '';
                 $delay_code_array = [];
 
-                if(isset($schedule->flight?->flightDelays)){
-                    dd($schedule->flight?->flightDelays);
-                }
+                
                 if (isset($schedule->flight?->flightDelays) && count($schedule->flight?->flightDelays) > 0) {
                     if (count($schedule->flight?->flightDelays) > 1) {
+                        dd('test');
                         foreach ($schedule->flight?->flightDelays as $key => $delay) {
                             if ($key == 0) {
                                 $flight_delays .= $delay->delay_type;
