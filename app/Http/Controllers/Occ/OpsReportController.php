@@ -167,8 +167,8 @@ class OpsReportController extends Controller
                 'flight_info' => $flight->flight_info,
                 'from' => $flight->departureAirport->iata_code ?? 'N/A',
                 'to' => $flight->arrivalAirport->iata_code ?? 'N/A',
-                'notes' => "notes", // Replace with actual logic
-                'capt' => "CAPT",   // Replace with actual logic if necessary
+                'notes' => "", // Replace with actual logic
+                'capt' => "",   // Replace with actual logic if necessary
                 'A/C' => $flight->aircraft ? $flight->aircraft->icao_code : 'N/A',
                 'std' => $flight->std ? \Carbon\Carbon::parse($flight->std)->format('H:i') : 'N/A',
                 'ptd' => $flight->std ? \Carbon\Carbon::parse($flight->std)->format('H:i') : 'N/A',
