@@ -1053,28 +1053,30 @@ class FlightWatchController extends Controller
                 //Delays
                 $flight_delays = '';
                 $delay_code_array = [];
-                if (isset($schedule->flight?->flightDelays) && count($schedule->flight?->flightDelays) > 0) {
-                    if (count($schedule->flight?->flightDelays) > 1) {
-                        foreach ($schedule->flight?->flightDelays as $key => $delay) {
-                            if ($key == 0) {
-                                $flight_delays .= $delay->delay_type;
+                if(isset($schedule->flight?->flightDelays)){
+                    if (isset($schedule->flight?->flightDelays) && count($schedule->flight?->flightDelays) > 0) {
+                        if (count($schedule->flight?->flightDelays) > 1) {
+                            foreach ($schedule->flight?->flightDelays as $key => $delay) {
+                                if ($key == 0) {
+                                    $flight_delays .= $delay->delay_type;
+                                }
+                                if (!in_array($delay->delay_code, $delay_code_array) && count($delay_code_array) < 4) {
+                                    $delay_code_array[] = $delay->delay_code;
+                                    $flight_delays .= '/' . $delay->delay_code;
+                                }
                             }
-                            if (!in_array($delay->delay_code, $delay_code_array) && count($delay_code_array) < 4) {
-                                $delay_code_array[] = $delay->delay_code;
-                                $flight_delays .= '/' . $delay->delay_code;
+                        } else {
+                            foreach ($schedule->flight?->flightDelays as $key => $delay) {
+                                $flight_delays .= $delay->delay_type . $delay->delay_code;
+                                $delay_date_arrays = explode("/", $delay->delay_date);
+                                foreach ($delay_date_arrays as $key => $delay_date) {
+                                    if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 2) {
+                                        $delay_code_array[] = $delay_date;
+                                        $flight_delays .= '/' . $delay_date;
+                                    }
+                                }
                             }
                         }
-                    } else {
-                        // foreach ($schedule->flight?->flightDelays as $key => $delay) {
-                        //     $flight_delays .= $delay->delay_type . $delay->delay_code;
-                        //     $delay_date_arrays = explode("/", $delay->delay_date);
-                        //     foreach ($delay_date_arrays as $key => $delay_date) {
-                        //         if (!in_array($delay_date, $delay_code_array) && count($delay_code_array) < 2) {
-                        //             $delay_code_array[] = $delay_date;
-                        //             $flight_delays .= '/' . $delay_date;
-                        //         }
-                        //     }
-                        // }
                     }
                 }
                 $flight_delays = trim($flight_delays, '/');
