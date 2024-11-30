@@ -1057,7 +1057,7 @@ class FlightWatchController extends Controller
                 {
                     
                 }else{
-                    dd($schedule->flight);
+                    dd($schedule);
                 }
                 if (isset($schedule->flight?->flightDelays) && count($schedule->flight?->flightDelays) > 0) {
                     if (count($schedule->flight?->flightDelays) > 1) {
