@@ -9,6 +9,9 @@ use App\Mail\LeaveActionSend;
 use App\Models\Position;
 use App\Models\LeaveHierarchy;
 use App\Models\Utility;
+use App\Services\EmployeeServiceTransection;
+use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
+use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -24,11 +27,17 @@ use App\Models\ReviewRequired;
 use App\Models\User;
 use App\Models\LeaveLog;
 use Illuminate\Support\Facades\DB;
-use App\Services\EmployeeServiceTransection;
+
 
 
 class LeaveController extends Controller
 {
+    private EmployeeServiceTransection $employeeServiceTransection;
+    public function __construct()
+    {
+        $this->employeeServiceTransection = new EmployeeServiceTransection();
+    }
+
     public function index(Request $request)
     {
         // if (!\Auth::user()->can('Manage Leave')) {
@@ -839,6 +848,9 @@ class LeaveController extends Controller
     {
 
         $leave = LocalLeave::find($request->leave_id);
+        $emp_id = $leave->employee_id;
+        $start_date = $leave->start_date;
+        $end_date = $leave->end_date;
 
 
         // Current Approval, Final Approver, and Override checks
@@ -919,66 +931,56 @@ class LeaveController extends Controller
 
                 if ($currentApproval) {
 
-//                    $currentApproval->status = $request->status;
-//                    $currentApproval->level = 1;
-//                    $currentApproval->save();
+                    $currentApproval->status = $request->status;
+                    $currentApproval->level = 1;
+                    $currentApproval->save();
 
-//                    LeaveLog::create([
-//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
-//                        'leave_id' => $request->leave_id,
-//                        'status_notes' => Auth::user()->name . ' approved the leave',
-//                        'status' => $request->status,
-//                        'level' => 1,
-//                    ]);
-//                    ReviewRequired::create([
-//                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
-//                        'leave_id' => $request->leave_id,
-//                        'status_notes' => Auth::user()->name . ' approved the leave',
-//                        'status' => $request->status,
-//                        'level' => 1,
-//                    ]);
+                    LeaveLog::create([
+                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'leave_id' => $request->leave_id,
+                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status' => $request->status,
+                        'level' => 1,
+                    ]);
+                    ReviewRequired::create([
+                        'user_id' => Auth::id(), // Auth::id() is a shorthand for Auth::user()->id
+                        'leave_id' => $request->leave_id,
+                        'status_notes' => Auth::user()->name . ' approved the leave',
+                        'status' => $request->status,
+                        'level' => 1,
+                    ]);
 
-                    // Store Data in EmployeeHistory function
 
-                    $emp_id = $leave->employee_id;
-                    $start_date = $leave->start_date;
-                    $end_date = $leave->end_date;
+                    $dateRange = CarbonPeriod::create($start_date, $end_date);
 
-                    $existingHistory = DB::table('employee_service_transections')
+                        $existingHistory = DB::table('employee_service_transections')
                         ->where('employee_id', $emp_id)
                         ->whereDate('date', '>=', $start_date)
                         ->whereDate('date', '<=', $end_date)
                         ->first();
 
+                        if ($existingHistory) {
+                            DB::table('employee_service_transections')
+                                ->where('id', $existingHistory->id)  // Make sure to target the correct row
+                                ->update([
+                                    'is_leave' => true,  // Mark as leave
+                                ]);
+                        } else {
+                            foreach ($dateRange as $date) {
 
-                    if ($existingHistory) {
-                        // Update the existing record if it exists
-                        DB::table('employee_service_transections')
-                            ->where('id', $existingHistory->id)
-                            ->update([
-                                'is_leave' => true,
-                                'updated_at' => Carbon::now(),
-                            ]);
-                    }else {
-                        // Create a new record if it doesn't exist
-                        $this->saveEmployeeHistory(
-                            $emp_id,
-                            $start_date,
-                            $is_off = false,
-                            $is_leave = true,  // Since it's a leave action
-                            $is_not_available = false,
-                            $is_partially_available = false,
-                            $partially_not_available = null
-                        );
-                    }
-
-
-
-
-
+                                $this->employeeServiceTransection->saveEmployeeHistory(
+                                    employee_id: $emp_id,
+                                    date: $date->toDateString(), // Insert each matching date individually
+                                    is_off: false, // Adjust as needed
+                                    is_leave: true, // Adjust as needed
+                                    is_not_available: false, // Mark as not available
+                                    is_partially_available: false, // Adjust based on your logic
+                                    partially_not_available: null
+                                );
+                            }
+                        }
                 }
                  elseif ($final_approver) {
-                    dd('final_app');
 
                     $final_approver->status = $request->status;
                     $final_approver->level = 2;
@@ -997,6 +999,36 @@ class LeaveController extends Controller
                          'status' => $request->status,
                          'level' => 2,
                      ]);
+
+                     $dateRange = CarbonPeriod::create($start_date, $end_date);
+
+                     $existingHistory = DB::table('employee_service_transections')
+                         ->where('employee_id', $emp_id)
+                         ->whereDate('date', '>=', $start_date)
+                         ->whereDate('date', '<=', $end_date)
+                         ->first();
+
+                     if ($existingHistory) {
+                         DB::table('employee_service_transections')
+                             ->where('id', $existingHistory->id)  // Make sure to target the correct row
+                             ->update([
+                                 'is_leave' => true,  // Mark as leave
+                             ]);
+                     } else {
+                         foreach ($dateRange as $date) {
+
+                             $this->employeeServiceTransection->saveEmployeeHistory(
+                                 employee_id: $emp_id,
+                                 date: $date->toDateString(), // Insert each matching date individually
+                                 is_off: false, // Adjust as needed
+                                 is_leave: true, // Adjust as needed
+                                 is_not_available: false, // Mark as not available
+                                 is_partially_available: false, // Adjust based on your logic
+                                 partially_not_available: null
+                             );
+                         }
+                     }
+
                  }
                  elseif ($leave_override) {
 
@@ -1021,6 +1053,35 @@ class LeaveController extends Controller
                         'status' => $request->status,
                         'level' => 3,
                     ]);
+
+                     $dateRange = CarbonPeriod::create($start_date, $end_date);
+
+                     $existingHistory = DB::table('employee_service_transections')
+                         ->where('employee_id', $emp_id)
+                         ->whereDate('date', '>=', $start_date)
+                         ->whereDate('date', '<=', $end_date)
+                         ->first();
+
+                     if ($existingHistory) {
+                         DB::table('employee_service_transections')
+                             ->where('id', $existingHistory->id)  // Make sure to target the correct row
+                             ->update([
+                                 'is_leave' => true,  // Mark as leave
+                             ]);
+                     } else {
+                         foreach ($dateRange as $date) {
+
+                             $this->employeeServiceTransection->saveEmployeeHistory(
+                                 employee_id: $emp_id,
+                                 date: $date->toDateString(), // Insert each matching date individually
+                                 is_off: false, // Adjust as needed
+                                 is_leave: true, // Adjust as needed
+                                 is_not_available: false, // Mark as not available
+                                 is_partially_available: false, // Adjust based on your logic
+                                 partially_not_available: null
+                             );
+                         }
+                     }
                 }
             }else {
 
