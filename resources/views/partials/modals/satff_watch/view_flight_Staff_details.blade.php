@@ -113,8 +113,10 @@
         <select class="form-select fs-8 h-25px input rounded airline"  data-close-on-select="true"  data-control="select2" data-placeholder="Select Airline">
             <option value="" selected disabled >Select Airline</option>
             @foreach ($employeeDetails->user->staffAirlineServices as $staffAirlineService)
+            @if($staffAirlineService->airline)
                 <option value="{{ $staffAirlineService->airline->id }}">{{ $staffAirlineService->airline->icao }} | {{ $staffAirlineService->airline->iata }} | {{ $staffAirlineService->airline->name }}</option>
-            @endforeach
+            @endif
+                @endforeach
         </select>
     </div>
 </div>
