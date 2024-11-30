@@ -166,7 +166,11 @@ class FlightWatchController extends Controller
             ->get();
 
         foreach ($flightSchedules as $schedule) {
+if(isset($schedule->flight->flight_datetime)){
 
+}else{
+    dd($schedule->flight);
+}
             $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
             $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
             $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
@@ -593,18 +597,12 @@ class FlightWatchController extends Controller
             ->orderBy('column', 'ASC')
             ->get();
 
-            // dd($flightSchedules);
-            // if(isset($schedule->flight->status)){
-                
-            // }else{
-            //     return ['ssssss',$schedule->flight->status];
-            // }
         //Filters for listing flights begin
             $flightSchedules = collect($flightSchedules);
-            // $flightSchedules = $flightSchedules->filter(function ($schedule) use ($h_airports) {
-            //     return ($schedule->flight->status != "Removed");
-            // });
-dd($flightSchedules);
+            $flightSchedules = $flightSchedules->filter(function ($schedule) use ($h_airports) {
+                return ($schedule->flight->status != "Removed");
+            });
+
             $flightSchedules = $flightSchedules->sortBy(function ($schedule) use ($h_airports) {
                 if (in_array($schedule->arrival_airport_id, $h_airports)) {
                     return $schedule->scheduled_arrival_time;
