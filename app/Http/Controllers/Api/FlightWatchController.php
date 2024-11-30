@@ -593,18 +593,18 @@ class FlightWatchController extends Controller
             ->orderBy('column', 'ASC')
             ->get();
 
-            dd($flightSchedules);
-            if(isset($schedule->flight->status)){
+            // dd($flightSchedules);
+            // if(isset($schedule->flight->status)){
                 
-            }else{
-                return ['ssssss',$schedule->flight->status];
-            }
+            // }else{
+            //     return ['ssssss',$schedule->flight->status];
+            // }
         //Filters for listing flights begin
             $flightSchedules = collect($flightSchedules);
-            $flightSchedules = $flightSchedules->filter(function ($schedule) use ($h_airports) {
-                return ($schedule->flight->status != "Removed");
-            });
-
+            // $flightSchedules = $flightSchedules->filter(function ($schedule) use ($h_airports) {
+            //     return ($schedule->flight->status != "Removed");
+            // });
+dd($flightSchedules);
             $flightSchedules = $flightSchedules->sortBy(function ($schedule) use ($h_airports) {
                 if (in_array($schedule->arrival_airport_id, $h_airports)) {
                     return $schedule->scheduled_arrival_time;
