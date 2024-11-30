@@ -202,6 +202,7 @@
 
                 const calendar1 = new FullCalendar.Calendar(calendarEl1, {
                     height: 410,
+                    timeZone: 'UTC',
                     headerToolbar: {
                         left: '',
                         //left: 'prev,next today',
@@ -267,7 +268,8 @@
                 });
 
                 const currentDate = new Date();
-                const nextMonth = new Date(currentDate.setMonth(currentDate.getMonth() + 1));
+                const nextMonth= new Date(currentDate);
+                nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1);           
                 const calendar2 = new FullCalendar.Calendar(calendarEl2, {
                     height: 410,
                     headerToolbar: {
