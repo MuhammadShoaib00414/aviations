@@ -4,6 +4,10 @@
     @section('title')
         Edit Library
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     @push('styles')
         <style>
             .input:focus~label,
@@ -341,30 +345,38 @@
 
                 $.ajax({
                     type: 'POST',
-                    url: '{{ route('admin.library_save') }}', // Ensure this route exists
+                    url: '{{ route('admin.store_library') }}', // Ensure this route exists
                     data: data,
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {
-                        console.log(response);
-                        $('#readAndsignModal').modal('hide');
-                        Swal.fire({
-                            icon: 'success',
-                            title: response.message,
-                            confirmButtonText: 'OK',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.location.href = response.redirect;
-                            }
-                        });
+                        if (response.success) {
+                            $('#readAndsignModal').modal('hide');
+
+                            $('#flash-message-container').html(response.flasher);
+
+                            window.location.href = "{{ url('/Library') }}";
+                        }else{
+                            $('#readAndsignModal').modal('hide');
+                            $('#flash-message-container').html(response.flasher);
+
+                        }
+
+                        // console.log(response);
+                        // $('#readAndsignModal').modal('hide');
+                        // Swal.fire({
+                        //     icon: 'success',
+                        //     title: response.message,
+                        //     confirmButtonText: 'OK',
+                        // }).then((result) => {
+                        //     if (result.isConfirmed) {
+                        //         window.location.href = response.redirect;
+                        //     }
+                        // });
                     },
                     error: function() {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error occurred.',
-                            confirmButtonText: 'OK',
-                        });
+
                     },
                 });
             }

@@ -18,83 +18,7 @@ use Flasher\Laravel\Facade\Flasher;
 
 class AirlineLibraryController extends Controller
 {
-    // public function index(Request $request)
-    // {
-    //     // Load necessary JavaScript files
-    //     addJavascriptFile('assets/js/custom/lodash.min.js');
-    //     addJavascriptFile('assets/js/custom/crud.js');
 
-    //     $airline_id = $request->input('airline_id');
-    //     $selectedFolderId = $request->get('folder_id');
-    //     $search = $request->input('search');
-
-    //     if ($request->ajax()) {
-    //         // Fetch library records with Read & Sign status
-    //         $libraries = DB::table('library')
-    //             ->leftJoin('read_and_sign', function ($join) {
-    //                 $join->on('library.id', '=', 'read_and_sign.library_id')
-    //                     ->whereNotNull('read_and_sign.id');
-    //             })
-    //             ->select('library.*', DB::raw('CASE WHEN read_and_sign.id IS NOT NULL THEN 1 ELSE 0 END AS is_signed'))
-    //             ->where('library.airline_id', $airline_id);
-    //             // ->whereNotNull('library.airline_id');
-
-    //         // Filter by folder if selected
-    //         if ($selectedFolderId !== null) {
-    //             $libraries->where('folder_id', $selectedFolderId);
-    //         }
-    //           // Apply search filtering
-    //     if (!empty($search)) {
-    //         $libraries->where(function ($query) use ($search) {
-    //             $query->where('library.name', 'LIKE', "%{$search}%")
-    //                   ->orWhere('library.abbr', 'LIKE', "%{$search}%")
-    //                   ->orWhere('library.type', 'LIKE', "%{$search}%")
-    //                   ->orWhere('library.details', 'LIKE', "%{$search}%")
-    //                   ->orWhere('library.edition_no', 'LIKE', "%{$search}%");
-    //         });
-    //     }
-
-    //         // Get the results (already a collection)
-    //         $data = $libraries->get();
-
-    //         foreach ($data as $library) {
-    //             // Set Read & Sign status
-    //             $library->read_and_sign = $library->is_signed ? '✔️' : '';
-
-    //             // Fetch and format location data
-    //             $locations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
-    //             $locationNames = Airport::whereIn('id', $locations)->get(['icao_code', 'iata_code']);
-    //             $locationNames = $locationNames->map(function ($airport) {
-    //                 return $airport->icao_code . '-' . $airport->iata_code;
-    //             })->toArray();
-
-    //             $handlingAirports = Airport::where('handling_airport', 1)->pluck('name')->toArray();
-
-    //             // Set location field
-    //             if (count($locations) == count($handlingAirports)) {
-    //                 $library->location = "All";
-    //             } else {
-    //                 $library->location = implode(', ', $locationNames);
-    //             }
-    //         }
-
-    //         // Return the processed data to DataTables
-    //         return DataTables::of($data)
-    //             ->addIndexColumn()
-    //             ->addColumn('location', function ($row) {
-    //                 return $row->location;
-    //             })
-    //             ->addColumn('actions', function ($row) {
-    //                 return '<button class="editBtn rounded-start" id="editLib" data-id="' . $row->id . '" data-details=\'' . json_encode($row) . '\'>Edit</button>' .
-    //                     '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
-    //             })
-    //             ->rawColumns(['actions'])
-    //             ->make(true);
-    //     }
-
-    //     // Return the view if not an Ajax request
-    //     return view('pages.apps.airlines.partials.airline.airline_library');
-    // }
     public function index(Request $request)
     {
         $airline_id = $request->input('airline_id');
@@ -115,9 +39,9 @@ class AirlineLibraryController extends Controller
                     DB::raw('MAX(library.effective_date) as effective_date'),
                     DB::raw('MAX(library.edition_no) as edition_no'),
                     DB::raw('MAX(library.created_by_user) as created_by_user'),
+                    DB::raw('MAX(library.uploaded_at) as uploaded_at'),
                     DB::raw('MAX(library.updated_by_user) as updated_by_user'),
                     DB::raw('MAX(library.uploaded_by_user) as uploaded_by_user'),
-                    DB::raw('MAX(library.document_id) as document_id'),
                     DB::raw('MAX(library.document) as document'),
                     DB::raw('MAX(library.created_at) as created_at'), // Add this line
                     DB::raw('MAX(library.updated_at) as updated_at'), // Add this line
@@ -193,51 +117,6 @@ class AirlineLibraryController extends Controller
         return view('pages.apps.airlines.partials.airline.airline_library');
     }
 
-    // function ReadAndSign_filter(Request $request)
-    // {
-    //     if ($request->ajax()) {
-    //         $data = ReadAndSign::join('hrm_employees', 'read_and_sign.user_id', '=', 'hrm_employees.user_id')
-    //             ->join('users', 'users.id', '=', 'hrm_employees.user_id')
-    //             ->join('airports', 'airports.id', '=', 'users.airport_id') // Join with airports table
-    //             ->join('departments', 'hrm_employees.department_id', '=', 'departments.id')
-    //             ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
-    //             ->join('users as assignee', 'read_and_sign.user_id', '=', 'assignee.id')  // For the assigned user
-    //             ->join('users as assigner', 'read_and_sign.assigned_by', '=', 'assigner.id')  // For the user who assigned
-    //             ->select(
-    //                 'read_and_sign.*',
-    //                 // 'airports.name as station', // Use the name column from airports table
-    //                 DB::raw("CONCAT(airports.icao_code, ' | ', airports.iata_code) as station"), // Concatenate icao_code and iata_code
-    //                 'departments.name as department',
-    //                 'positions.name as position',
-    //                 'hrm_employees.name as staff',  // Assigned employee's name
-    //                 'assigner.name as user_name',  // Get the name of the user who assigned the task
-    //                 'read_and_sign.created_at'
-    //             )
-    //             ->get();
-
-    //         return DataTables::of($data)
-    //             ->addIndexColumn()
-    //             ->addColumn('station', function ($row) {
-    //                 return $row->station;
-    //             })
-    //             ->addColumn('department', function ($row) {
-    //                 return $row->department;
-    //             })
-    //             ->addColumn('position', function ($row) {
-    //                 return $row->position;
-    //             })
-    //             ->addColumn('staff', function ($row) {
-    //                 return $row->staff;
-    //             })
-    //             ->addColumn('user_name', function ($row) {  // Show the name of the user who assigned the task
-    //                 return $row->user_name;
-    //             })
-    //             ->addColumn('created_at', function ($row) {
-    //                 return $row->created_at;  // Show the creation date/time
-    //             })
-    //             ->make(true);
-    //     }
-    // }
     function ReadAndSign_filter(Request $request)
     {
         if ($request->ajax()) {
@@ -376,68 +255,14 @@ class AirlineLibraryController extends Controller
     }
 
 
-//    public function upload_document(Request $request)
-//    {
-//
-//        $request->validate([
-//            'airline_id' => 'required|exists:airline,id',
-//            'document' => 'required|mimes:pdf,doc,docx|max:2048',
-//            'library_id' => 'required|exists:library,id',
-//        ]);
-//
-//        try {
-//
-//            $library = Library::findOrFail($request->input('library_id'));
-//
-//
-//
-//            $file = $request->file('document');
-//            $libraryId = $request->input('library_id');
-//            $airline_id = $request->input('airline_id');
-//            $path = $file->store('documents');
-//
-////            $document = Document::create([
-////                'path' => $path,
-////                'library_id' => $libraryId,
-////                'airline_id' => $airline_id,
-////            ]);
-//
-//            $user = Auth::user();
-//
-//
-//            Library::where('id', $libraryId)->update([
-//                'uploaded_at' => now(),
-//                'uploaded_by_user' => $user->name,
-//                'document_id' => $document->id,
-//            ]);
-//
-//            DB::commit();
-//
-//            return redirect()->back()->with('success', 'File uploaded successfully.');
-//        } catch (\Exception $e) {
-//            DB::rollBack();
-//
-//
-//            return redirect()->back()->with('error', 'An error occurred while uploading the file.');
-//        }
-//    }
-    // public function editLibrary($id)
-    // {
-    //     $library = Library::with('libraryLocations')->findOrFail($id);
-    //     return response()->json($library);
-    // }
-//     public function editLibrary($id)
-// {
-//     $library = Library::with(['libraryLocations', 'readAndSign'])->findOrFail($id);
-//     return response()->json($library);
-// }
     public function editLibrary($id)
     {
         // Fetch the library with its associated locations
         $library = Library::with('libraryLocations')->where('id', $id)->first();
 
+
         // Extract the selected location IDs and add it to the library object
-        // $library->selected_locations = $library->libraryLocations->pluck('location_id')->toArray();
+        $selectedLocations = $library->libraryLocations->pluck('location_id')->toArray();
 
         $readAndSign = DB::table('read_and_sign')
             ->leftJoin('positions', 'read_and_sign.position_id', '=', 'positions.id')
@@ -448,6 +273,7 @@ class AirlineLibraryController extends Controller
 
         return response()->json([
             'library' => $library,
+            'selected_locations' => $selectedLocations,
             'read_and_sign' => $readAndSign,
         ]);
     }
@@ -458,8 +284,6 @@ class AirlineLibraryController extends Controller
         $name = Auth::user()->name;
 
         try {
-            DB::beginTransaction();
-
             // Validate the request data
             $validatedData = $request->validate([
                 'airline_id' => 'required|exists:airline,id',
@@ -493,7 +317,6 @@ class AirlineLibraryController extends Controller
             ];
 
             if ($request->filled('id')) {
-                // Update existing library
                 $library = Library::findOrFail($request->input('id'));
                 $library->update($libraryData);
                 Flasher::addSuccess('Library successfully updated!');
@@ -572,14 +395,18 @@ class AirlineLibraryController extends Controller
 
     public function delete_library($id)
     {
-        try {
+
             $library = Library::findOrFail($id);
             Document::where('library_id', $id)->delete();
             $library->delete();
-            return response()->json(['message' => 'Library deleted successfully']);
-        } catch (\Exception $e) {
-            return response()->json(['error' => 'Failed to delete library. Error: ' . $e->getMessage()], 500);
-        }
+
+            Flasher::addSuccess('Library deleted successfully!');
+
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+
     }
 
 

@@ -80,12 +80,12 @@ class LibraryController extends Controller
                     $editUrl = route('admin.editLibrary', $row->id);
 
                     $action = '';
-                    if (auth()->user()->can('Library List Edit')) {
+//                    if (auth()->user()->can('Library List Edit')) {
                         $action = '<button class="editBtn rounded-start" onclick="window.location.href=\'' . $editUrl . '\'">Edit</button>';
-                    }
-                    if (auth()->user()->can('Library List Delete')) {
+//                    }
+//                    if (auth()->user()->can('Library List Delete')) {
                         $action .= '<button class="deleteBtn rounded-end" onclick="deleteLibrary(' . $row->id . ')">Delete</button>';
-                    }
+//                    }
                      return $action;
                 })
                 ->rawColumns(['actions'])
@@ -102,7 +102,13 @@ class LibraryController extends Controller
             $library = Library::findOrFail($id);
             Document::where('library_id', $id)->delete();
             $library->delete();
-         return redirect()->back()->with('success', 'Module deleted successfully');
+
+            Flasher::addSuccess('Library deleted successfully!');
+
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
 
 
 
@@ -175,15 +181,27 @@ class LibraryController extends Controller
                     $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
                 }
 
-                $message = 'Folder updated successfully';
+                Flasher::addSuccess('Folder updated successfully!');
+
             } else {
                 $folder = LibraryClosure::create($validatedData);
-                $message = $request->has('parent_id') ? 'Subfolder is generated' : 'Folder name saved successfully';
+                Flasher::addSuccess('Folder created successfully!');
+//                $message = $request->has('parent_id') ? 'Subfolder is generated' : 'Folder name saved successfully';
             }
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+                'folder' => $folder,
+            ]);
 
-            return response()->json(['message' => $message, 'folder' => $folder], 201);
+//            return response()->json(['message' => $message, 'folder' => $folder], 201);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Error saving folder', 'error' => $e->getMessage()], 500);
+            Flasher::addError('An error occurred while saving the folder');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+                'error' => $e->getMessage(),
+            ]);
         }
     }
 
@@ -207,45 +225,29 @@ class LibraryController extends Controller
         return view('pages.apps.library.add-library', compact('folders', 'locations', 'employees'));
     }
 
-    public function upload_document(Request $request)
+    public function uploadDocument(Request $request)
     {
-        $request->validate([
-            'document' => 'required|mimes:pdf,doc,docx|max:2048',
-            'library_id' => 'required|exists:library,id',
+        $user = Auth::user();
+
+        $library = Library::findOrFail($request->input('library_id'));
+
+        if ($request->hasFile('document')) {
+            $file = $request->file('document');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('storage/attachment'), $filename);
+            $library->document = $filename;
+        }
+
+        $library->uploaded_at = now();
+        $library->uploaded_by_user = $user->name;
+        $library->save();
+
+        Flasher::addSuccess('Document Uploaded successfully!');
+        return response()->json([
+            'flasher' =>Flasher::render(),
+            'success' => true,
         ]);
 
-        try {
-
-            DB::beginTransaction();
-
-            $file = $request->file('document');
-            $libraryId = $request->input('library_id');
-
-            $path = $file->store('documents');
-
-            $document = Document::create([
-                'path' => $path,
-                'library_id' => $libraryId,
-            ]);
-
-            $user = Auth::user();
-
-
-            Library::where('id', $libraryId)->update([
-                'uploaded_at' => now(),
-                'uploaded_by_user' => $user->name,
-                'document_id' => $document->id,
-            ]);
-
-            DB::commit();
-
-            return redirect()->back()->with('success', 'File uploaded successfully.');
-        } catch (\Exception $e) {
-            DB::rollBack();
-
-
-            return redirect()->back()->with('error', 'An error occurred while uploading the file.');
-        }
     }
 
 
@@ -255,6 +257,8 @@ class LibraryController extends Controller
 
         if ($library->document) {
             $filePath = public_path('storage/attachment/' . $library->document);
+            $library->doc_view = 'yes';
+            $library->save();
 
             if (file_exists($filePath)) {
                 return response()->file($filePath, [
@@ -322,14 +326,15 @@ class LibraryController extends Controller
 
 
 
-    public function library_save(Request $request)
+
+
+
+    public function storeLibrary(Request $request)
     {
-        // dd($request->all());
+
         $name = Auth::user()->name;
 
-        try {
-            DB::beginTransaction();
-
+//            // Validate the incoming request data
             $validatedData = $request->validate([
                 'location' => 'required|array',
                 'name' => 'required|string',
@@ -348,7 +353,7 @@ class LibraryController extends Controller
                 'id' => 'nullable|integer',
             ]);
 
-            // Create or update the library record
+            // Prepare the library data
             $libraryData = [
                 'name' => $validatedData['name'],
                 'abbr' => $validatedData['abbr'] ?? null,
@@ -359,26 +364,28 @@ class LibraryController extends Controller
                 'details' => $validatedData['details'] ?? null,
             ];
 
+            // Handle folder creation or selection
+            $folderId = $validatedData['folder_id'];
             if (!is_null($validatedData['new_folder'])) {
                 $folder = LibraryClosure::create([
                     'name' => $validatedData['new_folder'],
-                    'parent_id' => $validatedData['folder_id'],
+                    'parent_id' => $folderId,
                 ]);
                 $folderId = $folder->id;
-                $libraryData['folder_id'] = $folderId;
-            } else {
-                $folderId = $validatedData['folder_id'];
-                $libraryData['folder_id'] = $folderId;
             }
 
+            $libraryData['folder_id'] = $folderId;
+
+            // Create or update the library record
             if ($request->filled('id')) {
                 $library = Library::findOrFail($request->input('id'));
                 $library->update(array_merge($libraryData, ['folder_id' => $folderId], ['updated_by_user' => $name]));
             } else {
                 $library = Library::create(array_merge($libraryData, ['folder_id' => $folderId], ['created_by_user' => $name]));
             }
-            // Save the locations
-            $library->libraryLocations()->delete();  // Remove existing locations
+
+            // Save the library locations
+            $library->libraryLocations()->delete(); // Remove existing locations
             foreach ($validatedData['location'] as $locationId) {
                 LibraryLocation::create([
                     'library_id' => $library->id,
@@ -386,10 +393,31 @@ class LibraryController extends Controller
                 ]);
             }
 
-            // Scenario 1: Only Department Selected
-            if (!empty($validatedData['department_id']) && empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
-                $library->readAndSign()->delete();
-                $employees = DB::table('hrm_employees')->where('department_id', $validatedData['department_id'])->get();
+            // Handle Read and Sign assignments based on the conditions
+            $library->readAndSign()->delete(); // Clear existing assignments
+
+            $employees = collect();
+
+            if (!empty($validatedData['department_id'])) {
+                // Scenario 1: Only Department Selected
+                if (empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
+                    $employees = DB::table('hrm_employees')
+                        ->where('department_id', $validatedData['department_id'])
+                        ->get();
+                }
+                // Scenario 2: Department and Positions Selected
+                elseif (!empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
+                    $employees = DB::table('hrm_employees')
+                        ->where('department_id', $validatedData['department_id'])
+                        ->whereIn('designation_id', $validatedData['position_id'])
+                        ->get();
+                }
+                // Scenario 3: Department, Positions, and Employees Selected
+                elseif (!empty($validatedData['position_id']) && !empty($validatedData['employee_id'])) {
+                    $employees = DB::table('hrm_employees')
+                        ->whereIn('id', $validatedData['employee_id'])
+                        ->get();
+                }
 
                 foreach ($employees as $employee) {
                     ReadAndSign::create([
@@ -403,60 +431,22 @@ class LibraryController extends Controller
                     ]);
                 }
             }
-            // Scenario 2: Department and Positions Selected
-            elseif (!empty($validatedData['department_id']) && !empty($validatedData['position_id']) && empty($validatedData['employee_id'])) {
-                $library->readAndSign()->delete();
-                $employees = DB::table('hrm_employees')
-                    ->where('department_id', $validatedData['department_id'])
-                    ->whereIn('designation_id', $validatedData['position_id'])
-                    ->get();
 
-                foreach ($employees as $employee) {
-                    ReadAndSign::create([
-                        'library_id' => $library->id,
-                        'user_id' => $employee->user_id,
-                        'time_limit' => $validatedData['timeLimit'],
-                        'assigned_by' => $request->input('assigned_by'),
-                        'department_id' => $validatedData['department_id'],
-                        'employee_id' => $employee->id,
-                        'position_id' => $employee->designation_id,
-                    ]);
-                }
-            }
-            // Scenario 3: Department, Positions, and Employees Selected
-            elseif (!empty($validatedData['department_id']) && !empty($validatedData['position_id']) && !empty($validatedData['employee_id'])) {
-                $library->readAndSign()->delete();
-                foreach ($validatedData['employee_id'] as $employeeId) {
-                    $employee = DB::table('hrm_employees')->where('id', $employeeId)->first();
-                    if ($employee) {
-                        ReadAndSign::create([
-                            'library_id' => $library->id,
-                            'user_id' => $employee->user_id,
-                            'time_limit' => $validatedData['timeLimit'],
-                            'assigned_by' => $request->input('assigned_by'),
-                            'department_id' => $validatedData['department_id'],
-                            'employee_id' => $employee->id,
-                            'position_id' => $employee->designation_id,
-                        ]);
-                    }
-                }
-            } else {
-                dd('Conditions not met for ReadAndSign creation', $validatedData);
-            }
+//        return redirect()->to('/Library')->with('success', 'Library added successfully');
 
-            DB::commit();
+//        return redirect()->route('admin.library.index_main')->with('success', 'Library added successfully');
 
-            return redirect()->route('admin.library.index')->with('success', 'Library added successfully');
-//
-//            $message = 'Library added successfully';
-//            $redirectUrl = url('/Library');
-//
-//            return response()->json(['message' => $message, 'redirect' => $redirectUrl]);
-        } catch (\Exception $e) {
-            DB::rollback();
-            dd('Failed to save Library and associated Read and Sign data. Error: ' . $e->getMessage());
-        }
+        Flasher::addSuccess('Library added successfully!');
+        return response()->json([
+            'flasher' =>Flasher::render(),
+            'success' => true,
+        ]);
+
+        // Redirect with success message
+//            return redirect()->route('admin.library.index')->with('success', 'Library added successfully');
+
     }
+
 
 
 
@@ -498,9 +488,18 @@ class LibraryController extends Controller
 
             $this->deleteFolderRecursive($folder);
 
-            return response()->json(['message' => 'Folder and its subfolders, along with associated library records, deleted successfully']);
+            Flasher::addSuccess('Folder Deleted successfully!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } catch (\Exception $e) {
-            return response()->json(['message' => 'Error deleting folder and its subfolders', 'error' => $e->getMessage()], 500);
+            Flasher::addError('An error occurred while deleting the folder');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+                'error' => $e->getMessage(),
+            ]);
         }
     }
 

@@ -501,11 +501,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::resource('/admin/aircraft-type', AircraftTypeController::class);
         Route::get('/admin/aircraft-type', [AircraftTypeController::class, 'index'])->name('aircraft-type.index');
         //library-crud
-        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index');
+        Route::get('/Library', [LibraryController::class, 'index'])->name('library.index_main');
         Route::get('/Library/airline', [LibraryController::class, 'airlines_index'])->name('library.airlines')->middleware('can:Library Airline View');
         Route::get('/fold-structure', [LibraryController::class, 'get_folders'])->middleware('can:Folder Structure View');
-        Route::post('library/upload_document', [LibraryController::class, 'upload_document'])->name('upload_document');
-        Route::post('library/library_save', [LibraryController::class, 'library_save'])->name('library_save')->middleware('can:Add Library Create');
+        Route::post('library/upload_document', [LibraryController::class, 'uploadDocument'])->name('upload_document');
+        Route::post('library/library_save', [LibraryController::class, 'storeLibrary'])->name('store_library')->middleware('can:Add Library Create');
         Route::get('/add-library', [LibraryController::class, 'show_library'])->name('show_library')->middleware('can:Add Library Create');
         Route::post('library/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save')->middleware('can:Folder Structure Create');
         Route::post('fold-structure/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save')->middleware('can:Folder Structure Create');
