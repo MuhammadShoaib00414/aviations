@@ -1235,7 +1235,7 @@ class FlightWatchController extends Controller
 
             foreach ($departure_flights as $schedule) {
 
-                $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
+                $flightDatetime = Carbon::parse($schedule->flight->flight_datetime??'');
                 $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
                 $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
 
