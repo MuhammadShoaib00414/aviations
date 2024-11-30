@@ -1,5 +1,5 @@
 <style>
-    
+
 .not-available {
     background-color: #eb2e31 !important;
 }
@@ -48,18 +48,20 @@
 .fc .fc-scrollgrid{
     border: none !important;
 }
-
+.fc .fc-toolbar.fc-header-toolbar {
+    margin-bottom: 0em !important;
+}
 </style>
 <div class="row">
     <div class="col-2 d-flex justify-content-between flex-column align-items-center">
         <div class="staff-img d-flex align-items-start">
             <img src="/storage/uploads/avatar/avatar.png" height="70px" class="align-self-start rounded">
-        </div>
-        <div class="oceanBg text-light mt-2 rounded w-55px text-center">
-            {{ explode('|',$employee_name)[0] }}
             <input type="hidden" class="airport_name" value="{{ $airport_name }}">
             <input type="hidden" class="employee_id" value="{{ $employeeDetails->id }}">
         </div>
+        {{-- <div class="oceanBg text-light mt-2 rounded w-55px text-center">
+            {{ explode('|',$employee_name)[0] }}
+        </div> --}}
 
     </div>
 
@@ -116,7 +118,7 @@
     </div>
 </div>
 <div class="airlineData"></div>
-<hr>
+<hr class="my-2">
 @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id))
 @if($rosterServices)
     <div class="row">
@@ -140,12 +142,37 @@
 @endif
 
 <hr>
-<div style="display: flex; justify-content: space-around;">
-    <div id="calendar1" style="width: 50%; margin-right:2px;"></div>
-    <div id="calendar2" style="width: 50%; margin-left:2px;"></div>
+<div class="d-flex justify-content-around">
+    <div id="calendar1" class="w-50 me-1"></div>
+    <div id="calendar2" class="w-50 ms-1"></div>
 </div>
 
+<div class="d-flex">
+    <div class="w-125px d-flex align-items-center mt-3">
+        <div class="colorBox me-2 oceanBg h-15px w-15px">
 
+        </div>
+        Current Date
+    </div>
+    <div class="w-75px d-flex align-items-center mt-3">
+        <div class="colorBox me-2 h-15px w-15px" style="background-color: #00abf1">
+
+        </div>
+       Leave
+    </div>
+    <div class="w-75px d-flex align-items-center mt-3">
+        <div class="colorBox me-2 h-15px w-15px" style="background-color: #1fb935">
+
+        </div>
+       Shifts
+    </div>
+    <div class="w-125px d-flex align-items-center mt-3">
+        <div class="colorBox me-2 h-15px w-15px" style="background-color: #eb2e34">
+
+        </div>
+        Not available
+    </div>
+</div>
 
 
 <script>
@@ -174,7 +201,7 @@
                 const calendarEl2 = document.getElementById('calendar2');
 
                 const calendar1 = new FullCalendar.Calendar(calendarEl1, {
-                    height: 430,
+                    height: 410,
                     headerToolbar: {
                         left: '',
                         //left: 'prev,next today',
@@ -213,7 +240,7 @@
                             if (item.day === formattedDate) {
                                 // info.el.classList.add('shift');
                                 // dateNumberElement.style.color = '#fff'
-                                // info.el.style.fontWeight = 'bold'; 
+                                // info.el.style.fontWeight = 'bold';
                                 events.push({
                                     title: formatMinutes(item.total_difference_in_minutes),
                                     start: formattedDate,
@@ -242,7 +269,7 @@
                 const currentDate = new Date();
                 const nextMonth = new Date(currentDate.setMonth(currentDate.getMonth() + 1));
                 const calendar2 = new FullCalendar.Calendar(calendarEl2, {
-                    height: 430,
+                    height: 410,
                     headerToolbar: {
                         left: '',
                         center: 'title',
@@ -276,7 +303,7 @@
                                 }
                             }
                         });
-                        
+
                     },
                     eventsSet: function () {
                         setTimeout(() => {
@@ -292,7 +319,7 @@
                 toastr.error("Error", errorMessage, MESSAGE_ERROR);
             }
         });
-    
+
         $('.airline').on('change', function () {
             $('#loader').show()
             let airline_id = $(this).val()
