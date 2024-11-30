@@ -156,7 +156,7 @@
                     @foreach ($airlines as $airline)
                         <li>
                             <a href="#" class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox">
-                                <img class="ops-airline-logo w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
+                                <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
                             </a>
 
                             <div id="tree-container-{{ $airline->id }}" class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card">
@@ -227,7 +227,7 @@
                                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
                                 data-bs-toggle="tab" href="#library" aria-selected="true" role="tab"
                                 tabindex="-1">
-                                Library
+                                Documents
                             </button>
                         </li>
                         <li class="nav-item-inner px-0" role="presentation">
@@ -255,10 +255,13 @@
                                            fdprocessedid="fvnlp">
                                 </div>
                             </div>
+                            <div class="col d-flex justify-content-end">
+                                <img class="w-90px" src="{{ asset('storage/airline_img/British Airways - BA2.png') }}" >
+                            </div>
                         </div>
                         <div class="content card p-4 mt-2">
                             <div class="row mt-5">
-                                <div class="col-lg-8 col-sm-6">
+                                <div class="col-lg-7 col-sm-6">
                                     <div class="card p-3">
                                         <div class="d-flex align-items-center">
                                             <h3 class="mb-0 me-3">Documents</h3>
@@ -281,15 +284,15 @@
 
                                 {{-- PDF View--}}
 
-{{--                                <div class="col-lg-4 col-md-6">--}}
-{{--                                    <div class="card" style="width: 18rem;">--}}
+                              <div class="col-lg-5 col-md-6">
+                                  <div class="card">
 
-{{--                                            <object id="pdfViewer" data="" type="application/pdf" style="width: -webkit-fill-available; height: 500px;"></object>--}}
+                                    <object id="pdfViewer" data="" type="application/pdf" style="width: 100%; height: 550px;">
+                                    </object>
 
 
-
-{{--                                    </div>--}}
-{{--                                </div>--}}
+                                    </div>
+                              </div>
 
                             </div>
                         </div>
@@ -302,7 +305,7 @@
         </div>
     </div>
 
-    <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
+    {{-- <div class="modal fade" id="pdfModal" tabindex="-1" aria-labelledby="pdfModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content">
                 <div class="modal-header">
@@ -310,12 +313,11 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <object id="pdfViewer" data="" type="application/pdf" style="width: 100%; height: 500px;">
-                    </object>
+
                 </div>
             </div>
         </div>
-    </div>
+    </div> --}}
 
     <div class="modal fade" id="moreDerails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
          aria-hidden="true">
@@ -493,7 +495,7 @@
                                         // Show PDF in an iframe if document is a PDF
                                         documentHtml = `
                                 <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
-                                    <div class="card" style="width: 18rem;">
+                                    <div class="card">
                                         <iframe src="{{ asset('storage/attachment/${document.document}') }}" class="card-img-top" style="height: 250px;" frameborder="0"></iframe>
                                          <div class="card-body p-2">
                                                             <div class="d-flex align-items-center">
@@ -507,20 +509,15 @@
                                                                     class="fs-8">${document.name}</label>
                                                             </div>
                                                             <div class="d-flex align-items-center">
-                                                                <h5 class="card-title fs-8 fw-bold me-2">Abbr:</h5><label
-                                                                    class="fs-8">${document.abbr ?? ''} </label>
-                                                                <h5 class="card-title fs-8 fw-bold me-2 ms-5">Edition
+                                                                <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5><label
+                                                                    class="fs-9 text-nowrap">${document.issue_date} </label>
+                                                                <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition
                                                                     No:</h5>
-                                                                <label class="fs-8">${document.edition_no}</label>
-                                                            </div>
-                                                            <div class="d-flex align-items-center">
-                                                                <h5 class="card-title fs-8 fw-bold me-2">Issue Date:</h5>
-                                                                <label
-                                                                    class="fs-8">${document.issue_date}</label>
+                                                                <label class="fs-9">${document.edition_no}</label>
                                                             </div>
                                                             <hr class="my-1">
                                                             <div class="d-flex">
-                                                                <button class="viewBtn BlueBg text-white rounded h-30px pt-2 d-inline-block w-75 text-center me-2" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
+                                                                <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-75 text-center me-2 border-0" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
 
                                                                 <button class="downloadBtn   step2 text-white rounded h-30px pt-2 d-inline-block border-0"
                                                                     style="width:20%" data-document="{{ asset('storage/attachment/${document.document}') }}"  ><i class="fa-download fa-solid fs-2">
@@ -567,7 +564,7 @@
                 var documentUrl = $(this).data('document');
                 // Update the modal's object tag to load the PDF
                 $('#pdfViewer').attr('data', documentUrl);
-                $('#pdfModal').modal('show');
+                // $('#pdfModal').modal('show');
             });
 
 

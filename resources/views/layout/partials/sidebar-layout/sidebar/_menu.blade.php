@@ -228,7 +228,7 @@
                                 <span class="menu-title">Email Notifications</span>
                                 <span class="menu-arrow"></span>
                             </span>
-                        <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209"
+                        <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"
                              style="display: none; overflow: hidden;">
 
                             <div class="menu-item pt-1">
@@ -374,7 +374,7 @@
 
 
 
-                            <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209"
+                            <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"
                                  style="display: none; overflow: hidden;">
 
                                 <div class="menu-item pt-1">
@@ -1075,7 +1075,7 @@
                             <span class="menu-title">OTP</span>
                             <span class="menu-arrow"></span>
                         </span>
-                        <div class="menu-sub menu-sub-accordion menu-active-bg" kt-hidden-height="209"
+                        <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"
                              style="display: none; overflow: hidden;">
                             <div class="menu-item pt-1">
                                 <a class="menu-link border border-light pe-2 rounded-0" href="{{url('By-station')}}"
