@@ -311,7 +311,21 @@
                                 }
                             }
                         });
-
+                        const events2 = [];
+                        $.each(data['serviceMinutesNextMounth'], function(index, item) {
+                            if (item.day === formattedDate) {
+                                events2.push({
+                                    title: formatMinutes(item.total_difference_in_minutes),
+                                    start: formattedDate,
+                                    backgroundColor: '#1fb935',
+                                    borderColor: '#1fb935',
+                                    textColor: '#fff',
+                                });
+                            }
+                        });
+                        if (events2.length > 0) {
+                            calendar2.addEventSource(events2);
+                        }
                     },
                     eventsSet: function () {
                         setTimeout(() => {

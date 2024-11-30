@@ -646,7 +646,19 @@ class StaffWatchController extends Controller
             ->groupBy(DB::raw('DATE(time_in)'))
             ->where('is_active', 1)
             ->get();
-        $data=['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next'=> $employee_service_transactions_next, 'serviceMinutes'=> $serviceMinutes];
+
+        $currentDate = Carbon::now();
+        $startOfNextMonth = $currentDate->copy()->addMonthNoOverflow()->startOfMonth();
+        $endOfNextMonth = $currentDate->copy()->addMonthNoOverflow()->endOfMonth();
+        $serviceMinutesNextMounth = RosterServiceClient::where('employee_id', $employee_id)
+            ->whereBetween('time_in', [$startOfNextMonth, $endOfNextMonth])
+            ->select(DB::raw('DATE(time_in) as day, SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) AS total_difference_in_minutes'))
+            ->groupBy(DB::raw('DATE(time_in)'))
+            ->where('is_active', 1)
+            ->get();
+
+
+        $data=['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next'=> $employee_service_transactions_next, 'serviceMinutes'=>$serviceMinutes, 'serviceMinutesNextMounth' => $serviceMinutesNextMounth];
         return $data;
     }
 
