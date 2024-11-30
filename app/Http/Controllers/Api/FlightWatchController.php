@@ -167,7 +167,7 @@ class FlightWatchController extends Controller
 
         foreach ($flightSchedules as $schedule) {
 
-            $flightDatetime = Carbon::parse($schedule->flight->flight_datetime??'');
+            $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
             $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
             $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
 
@@ -187,11 +187,11 @@ class FlightWatchController extends Controller
                 $arrivalTime->minute,
                 0
             ];
-            if(isset($schedule->flight->aircraft)){
+
             $departureAirport       = $schedule->departureAirport?->iata_code;
             $arrivalAirport         = $schedule->arrivalAirport?->iata_code ?? '';
             $flight_info            = $schedule->flight_info;
-            $aircraft_regisration   = $schedule->flight->aircraft?->name??'';
+            $aircraft_regisration   = $schedule->flight->aircraft?->name;
             $aircraft_type_icao     = $schedule->flight->aircraftType?->icao ? '(' . $schedule->flight->aircraftType?->icao . ')' : '&nbsp;';
             $departure_class        = '';
             $arrival_class          = '';
@@ -199,9 +199,7 @@ class FlightWatchController extends Controller
 
             $depBlueBlink           =   "";
             $arrBlueBlink           =   "";
-        }else{
-            return $schedule->flight;
-        }
+
             if ($schedule->flight?->update_atd) {
                 $depBlueBlink  =   "&nbsp;<div class='custom-spinner' role='status'><span class='visually-hidden'>Loading...</span></div>";
             }
@@ -595,10 +593,15 @@ class FlightWatchController extends Controller
             ->orderBy('column', 'ASC')
             ->get();
 
+            
         //Filters for listing flights begin
             $flightSchedules = collect($flightSchedules);
             $flightSchedules = $flightSchedules->filter(function ($schedule) use ($h_airports) {
-                return ($schedule->flight->status??'' != "Removed");
+            if (isset($schedule->flight->status)) {
+            } else {
+                return ['ssssss', $schedule->flight->status];
+            }
+                return ($schedule->flight->status != "Removed");
             });
 
             $flightSchedules = $flightSchedules->sortBy(function ($schedule) use ($h_airports) {
@@ -620,7 +623,7 @@ class FlightWatchController extends Controller
 
             foreach ($arrival_flights as $schedule) {
 
-                $flightDatetime = Carbon::parse($schedule->flight->flight_datetime??'');
+                $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
                 $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
                 $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
 
@@ -1237,7 +1240,7 @@ class FlightWatchController extends Controller
 
             foreach ($departure_flights as $schedule) {
 
-                $flightDatetime = Carbon::parse($schedule->flight->flight_datetime??'');
+                $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
                 $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
                 $arrivalTime    = Carbon::parse($schedule->scheduled_arrival_time);
 
