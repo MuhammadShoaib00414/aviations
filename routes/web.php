@@ -64,7 +64,7 @@ use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\OCC\MonthlyStaticsController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
-
+use App\Http\Controllers\OTPNetworkController;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -614,7 +614,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         // Route::view('/Shifts', 'pages.apps.hr-module.shifts.index');
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
-
+        Route::resource('otpnetwork', OTPNetworkController::class);
+        Route::get('get-opt-data', [OTPNetworkController::class, 'getOPTData'])->name('get-opt-data');
+          
         //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/payroll-hours', 'pages.apps.hr-module.payroll.payroll-hours-report');

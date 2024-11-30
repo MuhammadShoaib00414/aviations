@@ -2451,7 +2451,7 @@
                 <!--end::Header-->
                 <!--begin::Body-->
                 <div class="card-body pt-0">
-                <div class="d-flex justify-content-around align-item-center">
+                    <div class="d-flex justify-content-around align-item-center">
                         <!--begin::Section-->
                         <a class="text-dark text-center fw-bold fs-6 me-2">Leave Type</a>
                         <a class="text-dark text-center fw-bold fs-6 me-2">Entitlement (Days)</a>
@@ -2465,10 +2465,8 @@
                         @foreach ($leaves as $leave)
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
-                            <a href="#"
-                             class="text-dark text-center fw-semibold fs-6 me-2">{{$leave->leaveType->title}}</a>
-                             <a href="#"
-                             class="text-dark text-center fw-semibold fs-6 me-2">{{$leave->leaveType->days}}</a>
+                                <a href="#" class="text-dark text-center fw-semibold fs-6 me-2">{{$leave->leaveType->title}}</a>
+                                <a href="#" class="text-dark text-center fw-semibold fs-6 me-2">{{$leave->leaveType->days}}</a>
                                 <a href="#" class="text-dark text-center fw-semibold fs-6 me-2">
                                     @if ($leave->status == 'Approved')
                                         <td>{{ $leave->total_leave_days }}</td>
@@ -2483,7 +2481,7 @@
                                         {{ $leave->leaveType->days }}
                                     @endif
                                 </a>
-                               
+
                             </div>
                             <!--end::Item-->
 

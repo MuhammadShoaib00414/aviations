@@ -110,4 +110,5 @@ class Airline extends Model
     {
         return $this->belongsTo(Airport::class, 'airport_id'); // Adjust foreign key if necessary
     }
+   
 }
