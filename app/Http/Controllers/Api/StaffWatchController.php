@@ -616,7 +616,7 @@ class StaffWatchController extends Controller
         $endOfMonth   = Carbon::now()->endOfMonth();
 
         $currentMonthYear = Carbon::now()->format('Y-m');
-        $employee_service_transactions = DB::table('employee_service_transactions')
+        $employee_service_transactions = DB::table('employee_service_transections')
                     ->where('employee_id', $employee_id)
                     ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$currentMonthYear])
                     ->where(function ($query) {
@@ -629,7 +629,7 @@ class StaffWatchController extends Controller
 
         $nextMonthYear = Carbon::now()->addMonth()->format('Y-m');
 
-        $employee_service_transactions_next = DB::table('employee_service_transactions')
+        $employee_service_transactions_next = DB::table('employee_service_transections')
                                     ->where('employee_id', $employee_id)
                                         ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$nextMonthYear])
                                         ->where(function ($query) {
