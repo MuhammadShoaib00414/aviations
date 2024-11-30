@@ -595,9 +595,9 @@ class FlightWatchController extends Controller
 
         //Filters for listing flights begin
             $flightSchedules = collect($flightSchedules);
-            $flightSchedules = $flightSchedules->filter(function ($schedule) use ($h_airports) {
-                return ($schedule->flight->status != "Removed");
-            });
+            // $flightSchedules = $flightSchedules->filter(function ($schedule) use ($h_airports) {
+            //     return ($schedule->flight->status != "Removed");
+            // });
 
             $flightSchedules = $flightSchedules->sortBy(function ($schedule) use ($h_airports) {
                 if (in_array($schedule->arrival_airport_id, $h_airports)) {
