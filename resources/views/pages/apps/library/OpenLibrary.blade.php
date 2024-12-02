@@ -3,6 +3,10 @@
     @section('title')
         Library
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     <style>
         .sidebar {
             height: 100vh;
@@ -62,7 +66,7 @@
             display: none;
         }
 
-        .tree ul li details[open]>summary i:before {
+        .tree ul li details[open] > summary i:before {
             content: "\f07c";
         }
 
@@ -122,8 +126,8 @@
         <div class="col-lg-2 col-sm-3  sidebar card position-sticky top-0">
             <div class="d-flex justify-content-center align-items-center py-4">
                 <a href="{{ route('dashboard') }}">
-                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-30px app-sidebar-logo-default" />
-                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-20px app-sidebar-logo-minimize" />
+                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-30px app-sidebar-logo-default"/>
+                    <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-20px app-sidebar-logo-minimize"/>
             </div>
             </a>
             <hr class="mt-0">
@@ -132,51 +136,106 @@
                     <button class="submitButton submitButton-red ">Back</button>
                 </div>
                 <li class="darkbluebg text-white" role="presentation"><a data-bs-toggle="tab" href="#gsrm-libraryTab"
-                        aria-selected="true" role="tab" tabindex="-1" id="gsrm-library"
-                        class="p-2 d-flex align-items-center text-decoration-none text-white">
+                                                                         aria-selected="true" role="tab" tabindex="-1"
+                                                                         id="gsrm-library"
+                                                                         class="p-2 d-flex align-items-center text-decoration-none text-white">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px" fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                             <path
-                                d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
+                                d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/>
                         </svg>
                         <span class="ms-2">GSRM Library</span></a></li>
                 <li class="BlueBg text-white" role="presentation"><a data-bs-toggle="tab" href="#airline-libraryTab"
-                        aria-selected="true" role="tab" tabindex="-1" id="airline-library"
-                        class="p-2 d-flex align-items-center text-decoration-none text-white">
+                                                                     aria-selected="true" role="tab" tabindex="-1"
+                                                                     id="airline-library"
+                                                                     class="p-2 d-flex align-items-center text-decoration-none text-white">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px" fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                             <path
-                                d="M482.3 192c34.2 0 93.7 29 93.7 64c0 36-59.5 64-93.7 64l-116.6 0L265.2 495.9c-5.7 10-16.3 16.1-27.8 16.1l-56.2 0c-10.6 0-18.3-10.2-15.4-20.4l49-171.6L112 320 68.8 377.6c-3 4-7.8 6.4-12.8 6.4l-42 0c-7.8 0-14-6.3-14-14c0-1.3 .2-2.6 .5-3.9L32 256 .5 145.9c-.4-1.3-.5-2.6-.5-3.9c0-7.8 6.3-14 14-14l42 0c5 0 9.8 2.4 12.8 6.4L112 192l102.9 0-49-171.6C162.9 10.2 170.6 0 181.2 0l56.2 0c11.5 0 22.1 6.2 27.8 16.1L365.7 192l116.6 0z" />
+                                d="M482.3 192c34.2 0 93.7 29 93.7 64c0 36-59.5 64-93.7 64l-116.6 0L265.2 495.9c-5.7 10-16.3 16.1-27.8 16.1l-56.2 0c-10.6 0-18.3-10.2-15.4-20.4l49-171.6L112 320 68.8 377.6c-3 4-7.8 6.4-12.8 6.4l-42 0c-7.8 0-14-6.3-14-14c0-1.3 .2-2.6 .5-3.9L32 256 .5 145.9c-.4-1.3-.5-2.6-.5-3.9c0-7.8 6.3-14 14-14l42 0c5 0 9.8 2.4 12.8 6.4L112 192l102.9 0-49-171.6C162.9 10.2 170.6 0 181.2 0l56.2 0c11.5 0 22.1 6.2 27.8 16.1L365.7 192l116.6 0z"/>
                         </svg>
                         <span>Airline Library</span></a></li>
             </ul>
+
+            {{-- GSRM TAB--}}
             <div class="tab-content">
                 <div class="tab-pane fade" role="tabpanel" id="gsrm-libraryTab">
+
                     <ul class="menu flex-column">
-                       <li>G</li>
-                       <li>S</li>
-                       <li>R</li>
-                       <li>M</li>
+                        <div id="tree-container" class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card">
+                            <div class="mt-3 mx-2">
+                                <ul class="mb-1">
+                                    @foreach ($folders as $folder)
+                                        <li class="gsrmBoxes">
+                                            <details>
+                                                <summary class="step1 p-2 rounded gsrmfolder"
+                                                         data-id="{{ $folder->id }}">
+                                                    {{ $folder->name }}
+                                                </summary>
+
+                                                <!-- Check if the folder has subfolders -->
+                                                @if ($folder->subfolders->isNotEmpty())
+                                                    <ul>
+                                                        @foreach ($folder->subfolders as $subfolder)
+                                                            <li>
+                                                                <details>
+                                                                    <summary class="step2 p-2 rounded gsrmsubfolder"
+                                                                             data-id="{{ $subfolder->id }}">
+                                                                        {{ $subfolder->name }}
+                                                                    </summary>
+
+                                                                    <!-- Check if the subfolder has subsubfolders -->
+                                                                    @if ($subfolder->subfolders->isNotEmpty())
+                                                                        <ul>
+                                                                            @foreach ($subfolder->subfolders as $subsubfolder)
+                                                                                <li>
+                                                                                    <details>
+                                                                                        <summary
+                                                                                            class="step3 p-2 rounded gssubsubfolder"
+                                                                                            data-id="{{ $subsubfolder->id }}">
+                                                                                            {{ $subsubfolder->name }}
+                                                                                        </summary>
+                                                                                    </details>
+                                                                                </li>
+                                                                            @endforeach
+                                                                        </ul>
+                                                                    @endif
+                                                                </details>
+                                                            </li>
+                                                        @endforeach
+                                                    </ul>
+                                                @endif
+                                            </details>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
                     </ul>
+
+
                 </div>
+
+                {{--Airline Library--}}
                 <div class="tab-pane fade" role="tabpanel" id="airline-libraryTab">
                     <ul class="menu flex-column">
                         @foreach ($airlines as $airline)
                             <li>
                                 <a href="#"
-                                    class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox">
+                                   class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox">
                                     <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
                                 </a>
 
                                 <div id="tree-container-{{ $airline->id }}"
-                                    class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card">
+                                     class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card">
                                     <div class="mt-3 mx-2">
                                         <ul class="mb-1">
                                             @foreach ($airline->folders as $folder)
                                                 <li>
                                                     <details>
-                                                        <summary class="step1 p-2 rounded" data-folder-id="{{ $folder->id }}"
-                                                            data-airline-id="{{ $airline->id }}">
+                                                        <summary class="step1 p-2 rounded"
+                                                                 data-folder-id="{{ $folder->id }}"
+                                                                 data-airline-id="{{ $airline->id }}">
                                                             {{ $folder->name }}
                                                         </summary>
 
@@ -186,8 +245,8 @@
                                                                     <li>
                                                                         <details>
                                                                             <summary class="step2 p-2 rounded"
-                                                                                data-folder-id="{{ $subfolder->id }}"
-                                                                                data-airline-id="{{ $airline->id }}">
+                                                                                     data-folder-id="{{ $subfolder->id }}"
+                                                                                     data-airline-id="{{ $airline->id }}">
                                                                                 {{ $subfolder->name }}
                                                                             </summary>
 
@@ -196,7 +255,8 @@
                                                                                     @foreach ($subfolder->subfolders as $subsubfolder)
                                                                                         <li>
                                                                                             <details>
-                                                                                                <summary class="step3 p-2 rounded">
+                                                                                                <summary
+                                                                                                    class="step3 p-2 rounded">
                                                                                                     {{ $subsubfolder->name }}
                                                                                                 </summary>
                                                                                             </details>
@@ -253,23 +313,6 @@
                 </div>
                 <div class="tab-content">
                     <div class="tab-pane fade show active" role="tabpanel" id="library">
-                        <div class="row mt-2">
-                            <div class="col searchCol">
-                                <div class="d-flex align-items-center position-relative my-1">
-                                    <i>
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                    <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                        class="input rounded py-2 w-250px ps-4" placeholder="Search"
-                                        fdprocessedid="fvnlp">
-                                </div>
-                            </div>
-                            <div class="col d-flex justify-content-end">
-                                <img class="w-90px"
-                                    src="{{ asset('storage/airline_img/British Airways - BA2.png') }}">
-                            </div>
-                        </div>
                         <div class="content card p-4 mt-2">
                             <div class="row mt-5">
                                 <div class="col-lg-7 col-sm-6">
@@ -298,8 +341,8 @@
                                 <div class="col-lg-5 col-md-6">
                                     <div class="card">
 
-                                        <object id="pdfViewer" data="" type="application/pdf"
-                                            style="width: 100%; height: 550px;">
+                                        <object class="pdfViewer" data="" type="application/pdf"
+                                                style="width: 100%; height: 550px;">
                                         </object>
 
 
@@ -311,13 +354,54 @@
                     </div>
                     <div class="tab-pane fade" role="tabpanel" id="readAndSign">
 
+                        <div class="content card p-4 mt-2">
+                            <div class="row mt-5">
+                                <div class="col-lg-7 col-sm-6">
+                                    <div class="card p-3">
+                                        <div class="d-flex align-items-center">
+                                            <h3 class="mb-0 me-3">Documents</h3>
+                                            <span class="label oceanBg text-white rounded px-2 py-1">Recently
+                                                Added</span>
+                                        </div>
+
+                                        <div class="row">
+
+                                            {{-- Document --}}
+                                            <div class="read-sign-documents-container mt-2">
+
+                                            </div>
+
+                                        </div>
+
+
+                                    </div>
+                                </div>
+
+                                {{-- PDF View --}}
+
+                                <div class="col-lg-5 col-md-6">
+                                    <div class="card">
+
+                                        <object class="pdfViewer" data="" type="application/pdf"
+                                                style="width: 100%; height: 550px;">
+                                        </object>
+
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+
+
                     </div>
                 </div>
             </div>
         </div>
     </div>
     <div class="modal fade" id="moreDerails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+         aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -326,7 +410,7 @@
                         Document Details
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -358,7 +442,7 @@
     </div>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("DOMContentLoaded", function () {
 
             const gsrmLibrary = document.getElementById("gsrm-library");
             const airlineLibrary = document.getElementById("airline-library");
@@ -366,36 +450,40 @@
             const treeContainer = document.getElementById("tree-container");
             const menuItems = document.querySelector(".menu");
             const airlineBoxes = document.querySelectorAll(".airlineBox");
+            const gsrmBoxes = document.querySelectorAll(".gsrmBoxes");
 
             // Event for GSRM Library link
-            gsrmLibrary.addEventListener("click", function(e) {
+            gsrmLibrary.addEventListener("click", function (e) {
                 e.preventDefault();
                 airlineLibrary.parentElement.classList.add("d-none");
                 backButton.classList.remove("d-none");
+                libraryBoxes.forEach(box => {
+                    box.classList.toggle("d-none");
+                });
             });
 
             // Event for Airline Library link
-            airlineLibrary.addEventListener("click", function(e) {
+            airlineLibrary.addEventListener("click", function (e) {
                 e.preventDefault();
                 gsrmLibrary.parentElement.classList.add("d-none");
                 backButton.classList.remove("d-none");
-                airlineBoxes.forEach(box => {
+                gsrmBoxes.forEach(box => {
                     box.classList.toggle("d-none");
                 });
             });
 
             // Hide airlineBoxes when clicking on GSRM Library or other specific links
-            const otherLinks = document.querySelectorAll("#gsrm-library");
-            otherLinks.forEach(link => {
-                link.addEventListener("click", () => {
-                    airlineBoxes.forEach(box => {
-                        box.classList.add("d-none");
-                    });
-                });
-            });
+            // const otherLinks = document.querySelectorAll("#gsrm-library");
+            // otherLinks.forEach(link => {
+            //     link.addEventListener("click", () => {
+            //         airlineBoxes.forEach(box => {
+            //             box.classList.add("d-none");
+            //         });
+            //     });
+            // });
 
             // Event for Back button
-            backButton.addEventListener("click", function() {
+            backButton.addEventListener("click", function () {
                 gsrmLibrary.parentElement.classList.remove("d-none");
                 airlineLibrary.parentElement.classList.remove("d-none");
                 treeContainer.classList.add("d-none");
@@ -425,13 +513,13 @@
     </script>
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             // Get all airline images
             const airlineImages = document.querySelectorAll('.airlineBox');
 
             // Add click event listener to each airline image
             airlineImages.forEach(image => {
-                image.addEventListener('click', function(event) {
+                image.addEventListener('click', function (event) {
                     // Get the airline ID
                     const airlineId = image.closest('li').querySelector('.tree').id.replace(
                         'tree-container-', '');
@@ -457,9 +545,159 @@
 
     @push('scripts')
         <script>
-            $(document).ready(function() {
+            $(document).ready(function () {
+                // GSRM Document
+                $(document).on('click', '.gsrmfolder, .gsrmsubfolder, .gssubsubfolder', function (e) {
+                    e.preventDefault();
+                    var $details = $(this).closest('details');
 
-                $('summary[data-folder-id]').on('click', function() {
+                    // Toggle the <details> open/close
+                    if ($details.attr('open')) {
+                        $details.removeAttr('open');
+                    } else {
+                        $details.attr('open', 'open');
+                    }
+
+                    var folderId = $(this).data('id');
+
+                    $.ajax({
+                        url: '/get-gsrm-documents',
+                        type: 'GET',
+                        data: {
+                            folder_id: folderId
+                        },
+                        success: function (response) {
+                            // Clear previous documents
+                            $('.documents-container').html('');
+
+                            // Check if the documents are returned
+                            if (response.gsrm_document.length > 0) {
+                                // Create a row to wrap all the document cards
+                                    var documentRowHtml = '<div class="row">';
+
+                                    // Loop through the documents and append them as individual cards
+                                    response.gsrm_document.forEach(function (document) {
+                                        var documentHtml = '';
+
+                                        if (document.document) {
+                                            var fileExtension = document.document.split('.').pop().toLowerCase();
+
+                                            // Check if the document is a PDF
+                                            documentHtml = `
+                                                <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                                                    <div class="card">
+                                                        <iframe src="{{ asset('storage/attachment/${document.document}') }}" class="card-img-top" style="height: 250px;" frameborder="0"></iframe>
+                                                        <div class="card-body p-2">
+                                                            <div class="d-flex align-items-center">
+                                                                 <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
+                                                                    <label class="editBtn px-2 rounded me-2 fs-8">
+                                                                        ${document.doc_view === null ? 'Pending' : (document.doc_view === 'yes' ? 'Sign At' : '')}
+                                                                    </label>
+                                                            </div>
+                                                            <div class="d-flex">
+                                                                <h5 class="card-title fs-8 fw-bold me-2">Name:</h5><label class="fs-8">${document.name}</label>
+                                                            </div>
+                                                            <div class="d-flex align-items-center">
+                                                                <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5><label class="fs-9 text-nowrap">${document.issue_date}</label>
+                                                                <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition No:</h5>
+                                                                <label class="fs-9">${document.edition_no}</label>
+                                                            </div>
+                                                            <hr class="my-1">
+                                                            <div class="d-flex">
+                                                                <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-75 text-center me-2 border-0" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
+                                                                <button class="downloadBtn step2 text-white rounded h-30px pt-2 d-inline-block border-0" style="width:20%" data-document="{{ asset('storage/attachment/${document.document}') }}">
+                                                                    <i class="fa-download fa-solid fs-2"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>`;
+                                                        }
+
+                                        // Append the document card to the row
+                                        documentRowHtml += documentHtml;
+                                    });
+
+                                    // Close the row div
+                                    documentRowHtml += '</div>';
+                                    $('.documents-container').html(documentRowHtml); // Clear the container and append the row
+                            } else {
+                                // If no documents, show a message
+                                $('.documents-container').html('<p>No documents found for this folder.</p>');
+                            }
+
+
+                            // Handle Read and Sign Documents
+                            if (response.read_sign_documents.length > 0) {
+                                var readSignRowHtml = '<div class="row">';
+                                response.read_sign_documents.forEach(function(document) {
+                                    var documentHtml = '';
+                                    if (document.document) {
+                                        documentHtml = `
+                        <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                            <div class="card">
+                                <iframe src="{{ asset('storage/attachment/${document.document}') }}" class="card-img-top" style="height: 250px;" frameborder="0"></iframe>
+                                <div class="card-body p-2">
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
+                                       <label class="editBtn px-2 rounded me-2 fs-8">
+                                            ${document.doc_view === null ? 'Pending' : (document.doc_view === 'yes' ? 'Sign At' : '')}
+                                        </label>
+                                    </div>
+                                    <div class="d-flex">
+                                        <h5 class="card-title fs-8 fw-bold me-2">Name:</h5>
+                                        <label class="fs-8">${document.name}</label>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5>
+                                        <label class="fs-9 text-nowrap">${document.issue_date} </label>
+                                        <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition No:</h5>
+                                        <label class="fs-9">${document.edition_no}</label>
+                                    </div>
+                                    <hr class="my-1">
+                                    <div class="d-flex">
+                                        <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-75 text-center me-2 border-0" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
+                                        <button class="downloadBtn step2 text-white rounded h-30px pt-2 d-inline-block border-0" style="width:20%" data-document="{{ asset('storage/attachment/${document.document}') }}">
+                                            <i class="fa-download fa-solid fs-2"></i>
+                                        </button>
+                                    </div>
+
+
+                                        ${document.doc_view ==  null  ? `
+                                            <div class="text-danger text-nowrap mt-3">
+                                                Please view or download the document and then sign it.
+                                            </div>
+                                            <div class="input-group my-2 d-flex">
+                                                <input class="form-check-input h-20px w-20px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                <span class="ms-2 w-250px">Check here to indicate that you have read and signed the document</span>
+                                            </div>
+                                            <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
+                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                            </div>
+                                        ` : ''}
+                                </div>
+                            </div>
+                        </div>`;
+                                    }
+                                    readSignRowHtml += documentHtml;
+                                });
+                                readSignRowHtml += '</div>';
+                                $('.read-sign-documents-container').html(readSignRowHtml); // Show read and sign documents
+                            } else {
+                                $('.read-sign-documents-container').html('<p>No read and sign documents found for this folder.</p>');
+                            }
+
+                        },
+                        error: function (error) {
+                            console.log('Error fetching documents:', error);
+                            $('#document-list').append('<li>There was an error loading the documents.</li>');
+                        }
+                    });
+                });
+
+
+                // Airline Document
+                $('summary[data-folder-id]').on('click', function () {
                     var folderId = $(this).data('folder-id');
                     var airlineId = $(this).data('airline-id');
 
@@ -471,7 +709,7 @@
                             folder_id: folderId,
                             airline_id: airlineId
                         },
-                        success: function(response) {
+                        success: function (response) {
                             // Clear previous documents
                             $('.documents-container').html('');
 
@@ -481,7 +719,7 @@
                                 var documentRowHtml = '<div class="row">';
 
                                 // Loop through the documents and append them as individual cards
-                                response.documents.forEach(function(document) {
+                                response.documents.forEach(function (document) {
                                     var documentHtml = '';
 
                                     if (document.document) {
@@ -491,38 +729,38 @@
 
                                         // Show PDF in an iframe if document is a PDF
                                         documentHtml = `
-                                <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
-                                    <div class="card">
-                                        <iframe src="{{ asset('storage/attachment/${document.document}') }}" class="card-img-top" style="height: 250px;" frameborder="0"></iframe>
-                                         <div class="card-body p-2">
-                                                            <div class="d-flex align-items-center">
-                                                                <h5 class="card-title fs-8 fw-bold me-2">Status:</h5><label
-                                                                    class="editBtn px-2 rounded me-2 fs-8">Pending</label>
-                                                                <label
-                                                                    class="step2 text-white px-2 fs-8 rounded me-2">Viewed</label>
-                                                            </div>
-                                                            <div class="d-flex">
-                                                                <h5 class="card-title fs-8 fw-bold me-2">Name:</h5><label
-                                                                    class="fs-8">${document.name}</label>
-                                                            </div>
-                                                            <div class="d-flex align-items-center">
-                                                                <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5><label
-                                                                    class="fs-9 text-nowrap">${document.issue_date} </label>
-                                                                <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition
-                                                                    No:</h5>
-                                                                <label class="fs-9">${document.edition_no}</label>
-                                                            </div>
-                                                            <hr class="my-1">
-                                                            <div class="d-flex">
-                                                                <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-75 text-center me-2 border-0" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
+                                         <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                                            <div class="card">
+                                                <iframe src="{{ asset('storage/attachment/${document.document}') }}" class="card-img-top" style="height: 250px;" frameborder="0"></iframe>
+                                                 <div class="card-body p-2">
+                                                                    <div class="d-flex align-items-center">
+                                                                         <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
+                                                                            <label class="editBtn px-2 rounded me-2 fs-8">
+                                                                                ${document.doc_view === null ? 'Pending' : (document.doc_view === 'yes' ? 'Sign At' : '')}
+                                                                            </label>
+                                                                    </div>
+                                                                    <div class="d-flex">
+                                                                        <h5 class="card-title fs-8 fw-bold me-2">Name:</h5><label
+                                                                            class="fs-8">${document.name}</label>
+                                                                    </div>
+                                                                    <div class="d-flex align-items-center">
+                                                                        <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5><label
+                                                                            class="fs-9 text-nowrap">${document.issue_date} </label>
+                                                                        <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition
+                                                                            No:</h5>
+                                                                        <label class="fs-9">${document.edition_no}</label>
+                                                                    </div>
+                                                                    <hr class="my-1">
+                                                                    <div class="d-flex">
+                                                                        <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-75 text-center me-2 border-0" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
 
-                                                                <button class="downloadBtn   step2 text-white rounded h-30px pt-2 d-inline-block border-0"
-                                                                    style="width:20%" data-document="{{ asset('storage/attachment/${document.document}') }}"  ><i class="fa-download fa-solid fs-2">
-                                                                    </i></button>
-                                                            </div>
-                                                        </div>
-                                    </div>
-                                </div>`;
+                                                                        <button class="downloadBtn   step2 text-white rounded h-30px pt-2 d-inline-block border-0"
+                                                                            style="width:20%" data-document="{{ asset('storage/attachment/${document.document}') }}"  ><i class="fa-download fa-solid fs-2">
+                                                                            </i></button>
+                                                                    </div>
+                                                                </div>
+                                                      </div>
+                                            </div>`;
 
                                     }
 
@@ -541,8 +779,73 @@
                                 $('.documents-container').html(
                                     '<p>No documents found for this folder.</p>');
                             }
+
+                            // Handle Read and Sign Documents
+                            if (response.read_sign_airline_documents.length > 0) {
+                                var readSignRowHtml = '<div class="row">';
+                                response.read_sign_airline_documents.forEach(function(document) {
+                                    var documentHtml = '';
+                                    if (document.document) {
+                                        documentHtml = `
+                            <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
+                                <div class="card">
+                                    <iframe src="{{ asset('storage/attachment/${document.document}') }}" class="card-img-top" style="height: 250px;" frameborder="0"></iframe>
+                                    <div class="card-body p-2">
+                                        <div class="d-flex align-items-center">
+                                            <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
+                                            <label class="editBtn px-2 rounded me-2 fs-8">
+                                                ${document.doc_view === null ? 'Pending' : (document.doc_view === 'yes' ? 'Sign At' : '')}
+                                            </label>
+                                        </div>
+                                        <div class="d-flex">
+                                            <h5 class="card-title fs-8 fw-bold me-2">Name:</h5>
+                                            <label class="fs-8">${document.name}</label>
+                                        </div>
+                                        <div class="d-flex align-items-center">
+                                            <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5>
+                                            <label class="fs-9 text-nowrap">${document.issue_date}</label>
+                                            <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition No:</h5>
+                                            <label class="fs-9">${document.edition_no}</label>
+                                        </div>
+                                        <hr class="my-1">
+                                        <div class="d-flex">
+                                            <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-75 text-center me-2 border-0" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
+                                            <button class="downloadBtn step2 text-white rounded h-30px pt-2 d-inline-block border-0" style="width:20%" data-document="{{ asset('storage/attachment/${document.document}') }}">
+                                                <i class="fa-download fa-solid fs-2"></i>
+                                            </button>
+                                        </div>
+
+                                        <!-- Show Read and Sign section if doc_view is null -->
+                                        ${document.doc_view === null ? `
+                                            <div class="text-danger text-nowrap mt-3">
+                                                Please view or download the document and then sign it.
+                                            </div>
+                                            <div class="input-group my-2 d-flex">
+                                                <input class="form-check-input h-20px w-20px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                <span class="ms-2 w-250px">Check here to indicate that you have read and signed the document</span>
+                                            </div>
+                                            <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
+                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                            </div>
+                                            ` : ''}
+                                        </div>
+                                    </div>
+                                </div>`;
+                                    }
+                                    readSignRowHtml += documentHtml;
+                                });
+                                readSignRowHtml += '</div>';
+                                $('.read-sign-documents-container').html(readSignRowHtml); // Show read and sign documents
+                            } else {
+                                $('.read-sign-documents-container').html('<p>No read and sign documents found for this folder.</p>');
+                            }
+
+
+
+
+
                         },
-                        error: function(error) {
+                        error: function (error) {
                             console.log("Error loading documents", error);
                         }
                     });
@@ -550,7 +853,7 @@
 
 
                 // Download Document
-                $(document).on('click', '.downloadBtn', function() {
+                $(document).on('click', '.downloadBtn', function () {
                     var fileUrl = $(this).data('document');
                     var link = document.createElement('a');
                     link.href = fileUrl;
@@ -559,15 +862,44 @@
                 });
 
                 // View Button Click Event
-                $(document).on('click', '.viewBtn', function() {
+                $(document).on('click', '.viewBtn', function () {
                     var documentUrl = $(this).data('document');
                     // Update the modal's object tag to load the PDF
-                    $('#pdfViewer').attr('data', documentUrl);
+                    $('.pdfViewer').attr('data', documentUrl);
                     // $('#pdfModal').modal('show');
                 });
 
+                // Click Confirm Button
+                $(document).on('click', '.confirm-btn', function () {
+                    var documentId = $(this).data('id');
+                    var checkbox = $('#read-sign-checkbox-' + documentId);
 
+                    if (checkbox.prop('checked')) {
+                        // Send AJAX request to update the database
+                        $.ajax({
+                            url: '/update-last-viewed-read-sign',
+                            type: 'POST',
+                            data: {
+                                _token: $('meta[name="csrf-token"]').attr('content'),
+                                read_id: documentId
+                            },
+                            success: function (response) {
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    location.reload();
+                                }
 
+                            },
+                            error: function (error) {
+                                // Handle error
+                                console.error('Error updating document view status:', error);
+                            }
+                        });
+                    } else {
+                        // Alert if the checkbox is not checked
+                        alert('Please check the checkbox to confirm that you have read and signed the document.');
+                    }
+                });
 
 
 

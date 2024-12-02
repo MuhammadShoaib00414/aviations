@@ -280,8 +280,10 @@
         <script>
             const ReadAndSignTable = $('#kt_table_read_and_sign_library_filter').DataTable({
                 processing: true,
-                serverSide: true,
                 searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
@@ -329,10 +331,7 @@
                     },
                 ],
 
-                columnDefs: [{
-                    targets: [0],
-                    width: "5%"
-                }, ],
+
                 order: [
                     [1, 'asc']
                 ],
@@ -340,8 +339,10 @@
             });
             const ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTable({
                 processing: true,
-                serverSide: true,
                 searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                 fixedHeader: true,
                 ajax: {
                     url: "{{ route('admin.ReadAndSign_filter.index') }}", // Ensure this route returns the correct data for staff
@@ -374,19 +375,11 @@
                         class: 'text-nowrap'
                     },
                 ],
-                columnDefs: [{
-                        targets: [0],
-                        width: "5%"
-                    },
-                    {
-                        targets: [1],
-                        width: "5%"
-                    },
-                ],
+
                 order: [
                     [1, 'asc']
                 ],
-                rawColumns: [0],
+
             });
         </script>
     @endpush

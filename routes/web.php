@@ -526,7 +526,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //Library View
         Route::get('/open-library', [LibraryController::class, 'openLibrary'])->name('open-library');
+        Route::get('/get-gsrm-documents', [LibraryController::class, 'getGsrmDocuments']);
         Route::get('/get-document-library', [LibraryController::class, 'getDocuments']);
+        Route::post('/update-last-viewed-read-sign', [LibraryController::class, 'updateLastViewedReadSign'])->name('update-last-viewed-read-sign');
+
 
 
 
