@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Admin\Aircraft;
+use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Flight;
@@ -17,8 +19,11 @@ class OTPNetworkController extends Controller
     {
         // Fetch dynamic data
         $airlines = Airline::all(); // Assuming Airline is a model
+       
         $airports = Airport::where('handling_airport', 1)->get(); // Assuming Airport is a model
         $flights = Flight::all(); // Assuming Flight is a model
+        
+
         $types = ['Departure', 'Arrival', 'All'];
         $years = $flights->map(function ($flight) {
             return date('Y', strtotime($flight->flight_datetime));
@@ -44,37 +49,47 @@ class OTPNetworkController extends Controller
     public function getOptData(Request $request)
     {
         // Retrieve flights with airline data
+        $airlines = Airline::all(); // Assuming Airline is a model
+       
         $delayFlights = Flight::with('airline')->get();
 
         $data = $delayFlights->map(function ($flight, $key) {
+            $itineraryParts = explode('-', string: $flight->itinerary ?? '');
+            $aircraft = Aircraft::where('airline_id', $flight->airline_id)->first();
+
+            if ($aircraft) {
+                $aircraft_type = AircraftType::where('id', $aircraft->aircraft_type_id)->first();
+                // Continue processing with $aircraft_type
+            }
+            
             return [
                 'no' => $key + 1,
                 'airline' => [
                     'name' => $flight->airline->name ?? 'N/A',
                     'logo_url' => $flight->airline->picture ?? null, // Add image URL here
                 ],
-                'date' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-y') : 'N/A',
-                'flight_number' => $flight->flight_number ?? 'N/A',
+                'date' => $flight->flight_datetime ? \Carbon\Carbon::parse($flight->flight_datetime)->format('d-M-y') : '---',
+                'flight_number' => $flight->flight_info ?? 'N/A',
                 'note' => $flight->note ?? '',
-                'from' => $flight->departure_airport->code ?? 'N/A',
-                'to' => $flight->arrival_airport->code ?? 'N/A',
-                'ac' => $flight->aircraft ?? 'N/A',
-                'ac_type' => $flight->aircraft_type ?? 'N/A',
-                'std' => $flight->scheduled_departure_time ?? 'N/A',
-                'ptd' => $flight->predicted_departure_time ?? 'N/A',
-                'etd' => $flight->estimated_departure_time ?? 'N/A',
-                'abn' => $flight->abnormalities ?? 'N/A',
+                'from' => $itineraryParts[0] ?? 'N/A', // First part of itinerary is "From"
+                'to' => $itineraryParts[1] ?? 'N/A', // Second part of itinerary is "To"
+                'ac' => $aircraft->name ?? 'N/A',
+                'ac_type' => $aircraft_type->icao ?? 'N/A',
+                'std' => $flight->std ? \Carbon\Carbon::parse($flight->std)->format('d-M-y H:i') : '---',
+                'ptd' => $flight->ptd ? \Carbon\Carbon::parse($flight->ptd)->format('H:i') : '---',
+                'etd' => $flight->etd ? \Carbon\Carbon::parse($flight->etd)->format('H:i') : '---',
+                'abn' => $flight->abn ? \Carbon\Carbon::parse($flight->abn)->format('H:i') : '---',
                 'dl1' => $flight->delay_1 ?? 'N/A',
                 'time1' => $flight->delay_time_1 ?? 'N/A',
                 'dl2' => $flight->delay_2 ?? 'N/A',
                 'time2' => $flight->delay_time_2 ?? 'N/A',
                 'dl3' => $flight->delay_3 ?? 'N/A',
                 'time3' => $flight->delay_time_3 ?? 'N/A',
-                'sta' => $flight->scheduled_arrival_time ?? 'N/A',
-                'pta' => $flight->predicted_arrival_time ?? 'N/A',
-                'eta' => $flight->estimated_arrival_time ?? 'N/A',
-                'ata' => $flight->actual_arrival_time ?? 'N/A',
-                'tdn' => $flight->tail_number ?? 'N/A',
+                'sta' =>  $flight->sta ? \Carbon\Carbon::parse($flight->sta)->format('d-M-y H:i') : '---',
+                'pta' =>  $flight->pta ? \Carbon\Carbon::parse($flight->pta)->format('H:i') : '---',
+                'eta' => $flight->eta ? \Carbon\Carbon::parse($flight->eta)->format('H:i') : '---',
+                'ata' => $flight->ata ? \Carbon\Carbon::parse($flight->ata)->format('H:i') : '---',
+                'tdn' => $flight->tdn ? \Carbon\Carbon::parse($flight->tdn)->format('H:i') : '---',
             ];
         });
 

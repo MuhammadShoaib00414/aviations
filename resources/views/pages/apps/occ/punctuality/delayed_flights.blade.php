@@ -545,7 +545,7 @@
                 processing: true,
                 serverSide: false,
                 paging: true,
-                pageLength: 500,
+                pageLength: 100,
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                 fixedHeader: true,
                 scrollX: true,
@@ -562,17 +562,25 @@
                         data: 'airline',
                         render: function (data) {
                             return `
-                                <div class="d-flex align-items-center">
-                                    ${data.logo_url ? `<img src="/storage/airline_img/${data.logo_url}" alt="${data.name}" class="me-2" style="max-width: 60px; max-height: 40px;">` : ''}
-                                   
-                                </div>
-                            `;
+                                    <div class="d-flex align-items-center">
+                                        ${data.logo_url ? `<img src="/storage/airline_img/${data.logo_url}" alt="${data.name}" class="me-2" style="max-width: 60px; max-height: 40px;">` : ''}
+
+                                    </div>
+                                `;
                         },
                         orderable: false,
                         searchable: true
                     },
                     { data: 'date' },
-                    { data: 'flight_number' },
+                    {
+                        data: 'flight_number',
+                        render: function (data) {
+                            // Replace "#" with the desired URL or dynamic link
+                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                        },
+                        orderable: true,
+                        searchable: true
+                    },
                     { data: 'note' },
                     { data: 'from' },
                     { data: 'to' },
