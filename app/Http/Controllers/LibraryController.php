@@ -16,6 +16,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Admin\Airport;
 use App\Models\User;
+use App\Models\Hrm\Employee;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class LibraryController extends Controller
@@ -127,24 +128,6 @@ class LibraryController extends Controller
     }
 
 
-    // public function editLibrary($id)
-    // {
-    //     // $library = Library::with('libraryLocations')->findOrFail($id);
-    //     $library = Library::with(['libraryLocations', 'readAndSign.user'])->findOrFail($id);
-
-
-    //     $folders = LibraryClosure::whereNull('airline_id')
-    //         ->whereDoesntHave('parent.airline')
-    //         ->get();
-    //     // $users = User::select('id', 'name')->get();
-    //     $employees = DB::table('hrm_employees')->select('user_id as id', 'name')->get();
-    //     $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
-    //         ->where('handling_airport', 1)
-    //         ->get();
-    //     // return view('pages.apps.library.editLibrary', compact('library', 'folders', 'locations', 'users'));
-    //     return view('pages.apps.library.editLibrary', compact('library', 'folders', 'locations', 'employees'));
-
-    // }
     public function editLibrary($id)
     {
         $library = Library::with(['libraryLocations', 'readAndSign.user'])->findOrFail($id);
@@ -332,6 +315,7 @@ class LibraryController extends Controller
     public function storeLibrary(Request $request)
     {
 
+
         $name = Auth::user()->name;
 
 //            // Validate the incoming request data
@@ -346,7 +330,6 @@ class LibraryController extends Controller
                 'effective_date' => 'nullable|date',
                 'edition' => 'nullable|string',
                 'details' => 'nullable|string',
-                'timeLimit' => 'nullable|date_format:Y-m-d\TH:i',
                 'department_id' => 'nullable|integer',
                 'position_id' => 'nullable|array',
                 'employee_id' => 'nullable|array',
@@ -423,7 +406,7 @@ class LibraryController extends Controller
                     ReadAndSign::create([
                         'library_id' => $library->id,
                         'user_id' => $employee->user_id,
-                        'time_limit' => $validatedData['timeLimit'],
+                        'time_limit' => $request->input('time_limit'),
                         'assigned_by' => $request->input('assigned_by'),
                         'department_id' => $validatedData['department_id'],
                         'employee_id' => $employee->id,
@@ -460,6 +443,8 @@ class LibraryController extends Controller
     {
 
         $library = Library::findOrFail($request->libraryId);
+
+
 
         return redirect()->route('admin.show_library')->with(compact('library'));
 
@@ -574,43 +559,6 @@ class LibraryController extends Controller
 
     }
 
-    // function ReadAndSign_filter(Request $request)
-    // {
-    //     if ($request->ajax()) {
-    //         $data = ReadAndSign::join('hrm_employees', 'read_and_sign.user_id', '=', 'hrm_employees.user_id')
-    //             ->join('departments', 'hrm_employees.department_id', '=', 'departments.id')
-    //             ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
-    //             ->join('users as assignee', 'read_and_sign.user_id', '=', 'assignee.id')  // For the assigned user
-    //             ->join('users as assigner', 'read_and_sign.assigned_by', '=', 'assigner.id')  // For the user who assigned
-    //             ->select(
-    //                 'read_and_sign.*',
-    //                 'departments.name as department',
-    //                 'positions.name as position',
-    //                 'hrm_employees.name as staff',
-    //                 'assigner.name as user_name'
-    //             )
-    //             ->get();
-
-    //         return DataTables::of($data)
-    //             ->addIndexColumn()
-    //             ->addColumn('department', function ($row) {
-    //                 return $row->department;
-    //             })
-    //             ->addColumn('position', function ($row) {
-    //                 return $row->position;
-    //             })
-    //             ->addColumn('staff', function ($row) {
-    //                 return $row->staff;
-    //             })
-    //             ->addColumn('user_name', function ($row) {  // Show the name of the user who assigned the task
-    //                 return $row->user_name;
-    //             })
-    //             ->addColumn('created_at', function ($row) {
-    //                 return $row->created_at;  // Show the creation date/time
-    //             })
-    //             ->make(true);
-    //     }
-    // }
     function ReadAndSign_filter(Request $request)
     {
         if ($request->ajax()) {
@@ -692,12 +640,46 @@ class LibraryController extends Controller
     }
 
     public function openLibrary(){
+        $folders = LibraryClosure::whereNull('airline_id')->get();
         $airlines = Airline::with('folders.subfolders')->orderBy('name')->get();
-        return view('pages.apps.library.OpenLibrary', compact('airlines'));
+        return view('pages.apps.library.OpenLibrary', compact('airlines','folders'));
     }
 
+    // GSRM Document
+    public function getGsrmDocuments(Request $request)
+    {
+
+
+        $user_id = Auth::user()->id;
+        $folderId = $request->input('folder_id');
+        $gsrm_document = Library::where('folder_id', $folderId)
+            ->where('airline_id', null)
+            ->get();
+
+
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+
+        // Fetch read and sign documents related to the folder
+        $readSignDocuments = Library::where('folder_id', $folderId)
+            ->whereHas('readAndSign', function($query) use ($employee_id) {
+                $query->where('employee_id', $employee_id);
+            })
+            ->get();
+        return response()->json([
+            'gsrm_document' => $gsrm_document,
+            'read_sign_documents' => $readSignDocuments
+        ]);
+
+
+
+    }
+
+
+    // Airline Document
     public function getDocuments(Request $request)
     {
+        $user_id = Auth::user()->id;
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
         $folderId = $request->input('folder_id');
         $airlineId = $request->input('airline_id');
@@ -707,11 +689,63 @@ class LibraryController extends Controller
             ->where('airline_id', $airlineId)
             ->get();
 
-        return response()->json(['documents' => $documents]);
+        // Fetch read and sign documents related to the folder and airline
+        $readSignAirlineDocuments = Library::where('folder_id', $folderId)
+            ->where('airline_id', $airlineId)
+            ->whereHas('readAndSign', function($query) use ($employee_id) {
+                $query->where('employee_id', $employee_id);
+            })
+            ->get();
+
+
+        return response()->json([
+            'documents' => $documents,
+            'read_sign_airline_documents' => $readSignAirlineDocuments
+        ]);
+
+
+
 
     }
 
 
+    public function updateLastViewedReadSign(Request $request)
+    {
+        $library_id = $request->read_id;
+        $user_id = Auth::user()->id;
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+
+
+
+
+        $readAndSign = ReadAndSign::where('library_id', $library_id)->where('employee_id', $employee_id)
+            ->first();
+
+
+        $library = Library::find($library_id);
+
+        // Ensure the document exists and is not already marked
+        if ($readAndSign) {
+            $readAndSign->viewed_at = now();  // Mark the document as viewed
+            $library->doc_view = 'yes';
+
+            $readAndSign->save();
+            $library->save();
+
+            Flasher::addSuccess('Document marked as viewed!');
+
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+        }
+
+        Flasher::addError('An error occurred while marking the document as viewed');
+        return response()->json([
+            'flasher' =>Flasher::render(),
+            'success' => false,
+        ]);
+    }
 
 
 

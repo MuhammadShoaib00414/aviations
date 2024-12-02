@@ -867,9 +867,14 @@
 
         const ReadAndSignTable = $('#kt_table_read_and_sign_library_filter').DataTable({
             processing: true,
-            serverSide: true,
             searching: true,
             fixedHeader: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            fixedColumns: {
+                leftColumns: 3
+            },
             ajax: {
                 url: "{{ route('admin.Airline_ReadAndSign_filter.index') }}",
                 type: "GET",
@@ -915,20 +920,18 @@
             },
             ],
 
-            columnDefs: [{
-                targets: [0],
-                width: "5%"
-            },],
             order: [
                 [1, 'asc']
             ],
-            rawColumns: [0],
         });
         const ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTable({
             processing: true,
             serverSide: true,
             searching: true,
             fixedHeader: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
             ajax: {
                 url: "{{ route('admin.Airline_ReadAndSign_filter.index') }}", // Ensure this route returns the correct data for staff
                 type: "GET",
@@ -960,19 +963,11 @@
                 class: 'text-nowrap'
             },
             ],
-            columnDefs: [{
-                targets: [0],
-                width: "5%"
-            },
-            {
-                targets: [1],
-                width: "5%"
-            },
-            ],
+
             order: [
                 [1, 'asc']
             ],
-            rawColumns: [0],
+
         });
     </script>
 
@@ -1402,7 +1397,7 @@
 
                             // Show the read and sign modal if it was checked
                             $('#toggleInputButton').prop('checked', true);
-                            $('#readAndsignModal').modal('show');
+
                         } else {
                             // If read_and_sign is empty, reset related fields
                             $('#departmentSelect').val('');
@@ -1424,6 +1419,10 @@
                 console.log('Edit route is not defined.');
             }
         });
+
+
+
+
 
 
 
