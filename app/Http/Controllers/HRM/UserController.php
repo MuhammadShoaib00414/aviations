@@ -554,7 +554,7 @@ class UserController extends Controller
             $staffId = $request->staff_id;
             $userProfile = $request->user_profile;
 
-            EmployeeServiceTransections::where('employee_id', '=' , $staffId)->delete();
+            EmployeeServiceTransections::where('employee_id', '=' , $staffId)->where('is_not_available' , '=',true)->delete();
 
             // Delete all time ranges with time_index not equal to 0
             EmployeeNotAvailability::where('employee_id', $staffId)
@@ -704,14 +704,18 @@ class UserController extends Controller
             $data = [
                 'off_days' => $request->days, // No need to use json_encode here
             ];
-
-           
-            $matchingDates = $this->getDatesForDaysInCurrentMonth($requestDays);
-
+            EmployeeServiceTransections::where('employee_id', '=' ,  $request->employee_id)->where('is_off' , '=',true)->delete();
+          
             EmployeeOffDay::updateOrCreate(
                 ['employee_id' => $request->employee_id], // Condition to check if the record exists
                 $data // Data to update or insert
             );
+            if (empty($requestDays)) {
+                return redirect($previousUrl)->with('error', 'No days provided for processing.');
+              
+            }
+            $matchingDates = $this->getDatesForDaysInCurrentMonth($requestDays);
+
             foreach ($matchingDates as $date) {
                 $this->employeeServiceTransection->saveEmployeeHistory(
                     employee_id: $employeeId,
