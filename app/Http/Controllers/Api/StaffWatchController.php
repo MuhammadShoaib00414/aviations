@@ -65,7 +65,9 @@ class StaffWatchController extends Controller
                                 ->get();
 
         foreach ($flightSchedules as $schedule) {
-            $flights[] = $schedule->flight->toArray();
+            if($schedule->flight){
+                $flights[] = $schedule->flight->toArray();
+            }
         }
 
         $airportId_id   = $airport_id;
@@ -579,7 +581,10 @@ class StaffWatchController extends Controller
                                             ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, actual_time_in, actual_time_out)) AS total_difference_in_minutes'))
                                             ->value('total_difference_in_minutes');
         $employeeDetails = Employee::with('user.staffAirlineServices.airline')->where('id', $employee_id)->first();
-        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('actualMinuts','employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id')); 
+        $groupedServices = $employeeDetails->user->staffAirlineServices->groupBy(function ($service) {
+            return $service->airline ? $service->airline->id : null;
+        });
+        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices','actualMinuts','employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id')); 
     }
 
     public function getAirlineDetails(Request $request)
@@ -594,7 +599,7 @@ class StaffWatchController extends Controller
 
         $sla = Sla::join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
         ->join('airline', 'airline_sla.airline_id', '=', 'airline.id')
-        ->select('airline.name as airline_name', 'airline.picture as airline_picture', 'airline.iata as airline_iata', 'airline.icao as airline_icao', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time',  'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+        ->select('airline.icao', 'airline.iata','airline.name as airline_name', 'airline.picture as airline_picture', 'airline.iata as airline_iata', 'airline.icao as airline_icao', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time',  'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
         ->where('airline_sla.airport_id', $airport_id)
             ->where('airline_sla.airline_id', $airline_id)
             ->where('airline_sla_services.status', 'Active')

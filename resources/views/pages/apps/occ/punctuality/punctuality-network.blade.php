@@ -49,7 +49,7 @@
                     <label class="mb-0 w-60px">Airline</label>
                     <select class="input rounded h-25px" name="airline_id">
                         <option value="" disabled selected>Select Airline</option>
-                        @foreach ($airlines as $airline)
+                        @foreach($airlines as $airline)
                             <option value="{{ $airline->id }}">
                                 {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
                             </option>
@@ -88,9 +88,11 @@
                     <div class="d-flex">
                         <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
                         <select class="input  rounded h-25px ms-2  ">
-                            <option value="airline1">Sector 1</option>
-                            <option value="airline2">Sector 2</option>
-                            <option value="airline3">Sector 3</option>
+                        @foreach ($delayFlights->unique('itinerary') as $data)
+                            <option value="{{ $data->id }}">
+                                {{ $data->itinerary }}
+                            </option>
+                        @endforeach
                         </select>
                     </div>
                 </div>

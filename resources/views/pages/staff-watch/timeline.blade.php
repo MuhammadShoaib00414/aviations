@@ -378,6 +378,8 @@
                         'airport_name': airport_name
                     },
                     success: function (data) {
+                        $("#viewStaffModalMain").addClass('Width60');
+                        $("#viewStaffModalMain").removeClass('Width900');
                         $("#viewStafffFormBody").html(data);
                         $("#viewStaffModalMain").modal('show');
                         $('#loader').hide();
@@ -389,7 +391,7 @@
                     }
                 });
             }else if(prefix == 'employee') {
-                $('#loader').show()            
+                $('#loader').show()
                 let name = $(element).attr('data-name');
                 let department_id = $(element).attr('data-department_id');
                 let date = $('.dateFilter').val()
@@ -409,6 +411,8 @@
                         'airport_name': airport_name
                     },
                     success: function (data) {
+                        $("#viewStaffModalMain").addClass('Width900');
+                        $("#viewStaffModalMain").removeClass('Width60');
                         $("#viewStafffFormBody").html(data);
                         $('select[data-control="select2"]').each(function () {
                             $(this).select2({
