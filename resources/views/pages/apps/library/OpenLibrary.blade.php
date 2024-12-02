@@ -153,10 +153,38 @@
             <div class="tab-content">
                 <div class="tab-pane fade" role="tabpanel" id="gsrm-libraryTab">
                     <ul class="menu flex-column">
-                       <li>G</li>
-                       <li>S</li>
-                       <li>R</li>
-                       <li>M</li>
+                        <div id="tree-container" class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card">
+                            <div class="mt-3 mx-2">
+                                <ul class="mb-1">
+                                    <li>
+                                        <details>
+                                            <summary class="step1 p-2 rounded">
+                                                folder->name
+                                            </summary>
+                                            <ul>
+                                                <li>
+                                                    <details>
+                                                        <summary class="step2 p-2 rounded">
+                                                            subfolder->name
+                                                        </summary>
+
+                                                        <ul>
+                                                            <li>
+                                                                <details>
+                                                                    <summary class="step3 p-2 rounded">
+                                                                        $subsubfolder->name
+                                                                    </summary>
+                                                                </details>
+                                                            </li>
+                                                        </ul>
+                                                    </details>
+                                                </li>
+                                            </ul>
+                                        </details>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
                     </ul>
                 </div>
                 <div class="tab-pane fade" role="tabpanel" id="airline-libraryTab">
@@ -175,7 +203,8 @@
                                             @foreach ($airline->folders as $folder)
                                                 <li>
                                                     <details>
-                                                        <summary class="step1 p-2 rounded" data-folder-id="{{ $folder->id }}"
+                                                        <summary class="step1 p-2 rounded"
+                                                            data-folder-id="{{ $folder->id }}"
                                                             data-airline-id="{{ $airline->id }}">
                                                             {{ $folder->name }}
                                                         </summary>
@@ -196,7 +225,8 @@
                                                                                     @foreach ($subfolder->subfolders as $subsubfolder)
                                                                                         <li>
                                                                                             <details>
-                                                                                                <summary class="step3 p-2 rounded">
+                                                                                                <summary
+                                                                                                    class="step3 p-2 rounded">
                                                                                                     {{ $subsubfolder->name }}
                                                                                                 </summary>
                                                                                             </details>
