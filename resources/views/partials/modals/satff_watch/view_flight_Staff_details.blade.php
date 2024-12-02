@@ -124,9 +124,10 @@
                 <input type="hidden" value="{{ $airport_id }}" class="airport_id">
                 <select class="form-select fs-8 h-25px input rounded airline"  data-close-on-select="true"  data-control="select2" data-placeholder="Select Airline">
                     <option value="" selected disabled >Select Airline</option>
-                    @foreach ($employeeDetails->user->staffAirlineServices as $staffAirlineService)
-                        @if($staffAirlineService->airline)
-                            <option value="{{ $staffAirlineService->airline->id }}">{{ $staffAirlineService->airline->icao }} | {{ $staffAirlineService->airline->iata }} | {{ $staffAirlineService->airline->name }}</option>
+                     @foreach ($groupedServices as $airlineId => $services)
+                        @if($airlineId)
+                            @php($airline = $services->first()->airline)
+                            <option value="{{ $airline->id }}">{{ $airline->icao }} | {{ $airline->iata }} | {{ $airline->name }}</option>
                         @endif
                     @endforeach
                 </select>
@@ -342,8 +343,6 @@
                         });
                         if (info.isToday) {
                             info.el.classList.add('today');
-                            // info.el.style.fontWeight = 'bold';
-                            // dateNumberElement.style.color = '#000';
                         }
                         if (events2.length > 0) {
                             calendar2.addEventSource(events2);
@@ -376,13 +375,6 @@
                     'airline_id' : airline_id,
                     'airport_id' : airport_id
                 },
-                // url: "{{url('api/staff-watch/view-flight-details')}}",
-                //     method: 'GET',
-                //     data: {
-                //         'airline_id': airline_id,
-                //         'airport_id': airport_id,
-                //         'airport_name': airport_name
-                //     },
                 success: function(data) {
                     $('#loader').hide();
                     $(".airlineData").html(data);

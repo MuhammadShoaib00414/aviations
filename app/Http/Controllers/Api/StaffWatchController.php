@@ -65,7 +65,9 @@ class StaffWatchController extends Controller
                                 ->get();
 
         foreach ($flightSchedules as $schedule) {
-            $flights[] = $schedule->flight->toArray();
+            if($schedule->flight){
+                $flights[] = $schedule->flight->toArray();
+            }
         }
 
         $airportId_id   = $airport_id;
@@ -579,7 +581,10 @@ class StaffWatchController extends Controller
                                             ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, actual_time_in, actual_time_out)) AS total_difference_in_minutes'))
                                             ->value('total_difference_in_minutes');
         $employeeDetails = Employee::with('user.staffAirlineServices.airline')->where('id', $employee_id)->first();
-        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('actualMinuts','employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id')); 
+        $groupedServices = $employeeDetails->user->staffAirlineServices->groupBy(function ($service) {
+            return $service->airline ? $service->airline->id : null;
+        });
+        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices','actualMinuts','employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id')); 
     }
 
     public function getAirlineDetails(Request $request)
