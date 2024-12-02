@@ -240,7 +240,7 @@ class LibraryController extends Controller
 
         if ($library->document) {
             $filePath = public_path('storage/attachment/' . $library->document);
-            $library->doc_view = 'yes';
+            // $library->doc_view = 'yes';
             $library->save();
 
             if (file_exists($filePath)) {
