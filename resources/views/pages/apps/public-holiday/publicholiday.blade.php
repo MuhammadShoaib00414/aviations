@@ -147,10 +147,10 @@ hr {
                                     $airportNames = 'No station available';
                                 } else {
                                     // Fetch airports matching the station IDs
-                                    $airports = App\Models\Admin\Airport::whereIn('id', $stationIds)->get();
+                                    $airportss = App\Models\Admin\Airport::whereIn('id', $stationIds)->get();
 
                                     // Prepare a string of airport codes
-                                    $airportNames = $airports->map(function ($airport) {
+                                    $airportNames = $airportss->map(function ($airport) {
                                         return "{$airport->icao_code} | {$airport->iata_code}";
                                     })->implode(', ');
                                 }
