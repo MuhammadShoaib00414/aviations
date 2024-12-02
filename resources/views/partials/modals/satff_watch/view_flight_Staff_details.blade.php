@@ -107,7 +107,8 @@
                         <div
                             class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-225px mt-auto mb-2 fs-7 fw-bold">
                             <span>Monthly Progress</span>
-                            <span> @php( $total=($actualMinuts/(($employeeDetails->max_hours)*60))*100) {{ round($total, 2) }}%</span>
+                            
+                            <span> @php( $total = $actualMinuts > 0 && $employeeDetails->max_hours >0 ? ($actualMinuts/(($employeeDetails->max_hours)*60))*100 : 0 ) {{ round($total, 2) }}%</span>
                         </div>
                         <div class="h-8px w-225px bg-dark bg-opacity-25 rounded">
                             @if($total>100) @php($total=100) @endif
