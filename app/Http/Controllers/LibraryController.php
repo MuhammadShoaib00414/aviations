@@ -692,8 +692,9 @@ class LibraryController extends Controller
     }
 
     public function openLibrary(){
+        $gsrm_libraries = Library::with('folder')->where('airline_id', null)->orderBy('name')->get();
         $airlines = Airline::with('folders.subfolders')->orderBy('name')->get();
-        return view('pages.apps.library.OpenLibrary', compact('airlines'));
+        return view('pages.apps.library.OpenLibrary', compact('airlines', 'gsrm_libraries'));
     }
 
     public function getDocuments(Request $request)
