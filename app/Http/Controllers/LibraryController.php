@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use App\Models\Admin\Airport;
 use App\Models\User;
-use App\Models\Hrm\Employee;
+use App\Models\HRM\Employee;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class LibraryController extends Controller
