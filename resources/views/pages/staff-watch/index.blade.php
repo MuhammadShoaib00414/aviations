@@ -428,6 +428,9 @@
             .Width60 .modal-dialog{
                 min-width: 500px !important;
             }
+            .Width900 .modal-dialog{
+                min-width: 900px !important;
+            }
             .blueShade2{
                 background-color: #0089c0
             }
@@ -480,7 +483,7 @@
 
         <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog"
              aria-labelledby="toddlersLabel" aria-modal="true">
-            <div class=" modal-dialog" role="document" style="min-width: 850px !important;">
+            <div class=" modal-dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
                         <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
@@ -799,6 +802,8 @@
                                         'airport_name': airport_name
                                     },
                                     success: function (data) {
+                                        $("#viewStaffModalMain").addClass('Width60');
+                                        $("#viewStaffModalMain").removeClass('Width900');
                                         $("#viewStafffFormBody").html(data);
                                         $("#viewStaffModalMain").modal('show');
                                         $('#loader').hide();

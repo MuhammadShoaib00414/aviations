@@ -65,7 +65,9 @@ class StaffWatchController extends Controller
                                 ->get();
 
         foreach ($flightSchedules as $schedule) {
-            $flights[] = $schedule->flight->toArray();
+            if($schedule->flight){
+                $flights[] = $schedule->flight->toArray();
+            }
         }
 
         $airportId_id   = $airport_id;
@@ -579,7 +581,10 @@ class StaffWatchController extends Controller
                                             ->select(DB::raw('SUM(TIMESTAMPDIFF(MINUTE, actual_time_in, actual_time_out)) AS total_difference_in_minutes'))
                                             ->value('total_difference_in_minutes');
         $employeeDetails = Employee::with('user.staffAirlineServices.airline')->where('id', $employee_id)->first();
-        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('actualMinuts','employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id')); 
+        $groupedServices = $employeeDetails->user->staffAirlineServices->groupBy(function ($service) {
+            return $service->airline ? $service->airline->id : null;
+        });
+        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices','actualMinuts','employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id')); 
     }
 
     public function getAirlineDetails(Request $request)
@@ -616,7 +621,7 @@ class StaffWatchController extends Controller
         $endOfMonth   = Carbon::now()->endOfMonth();
 
         $currentMonthYear = Carbon::now()->format('Y-m');
-        $employee_service_transactions = DB::table('employee_service_transactions')
+        $employee_service_transactions = DB::table('employee_service_transections')
                     ->where('employee_id', $employee_id)
                     ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$currentMonthYear])
                     ->where(function ($query) {
@@ -629,7 +634,7 @@ class StaffWatchController extends Controller
 
         $nextMonthYear = Carbon::now()->addMonth()->format('Y-m');
 
-        $employee_service_transactions_next = DB::table('employee_service_transactions')
+        $employee_service_transactions_next = DB::table('employee_service_transections')
                                     ->where('employee_id', $employee_id)
                                         ->whereRaw("DATE_FORMAT(date, '%Y-%m') = ?", [$nextMonthYear])
                                         ->where(function ($query) {
@@ -646,7 +651,19 @@ class StaffWatchController extends Controller
             ->groupBy(DB::raw('DATE(time_in)'))
             ->where('is_active', 1)
             ->get();
-        $data=['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next'=> $employee_service_transactions_next, 'serviceMinutes'=> $serviceMinutes];
+
+        $currentDate = Carbon::now();
+        $startOfNextMonth = $currentDate->copy()->addMonthNoOverflow()->startOfMonth();
+        $endOfNextMonth = $currentDate->copy()->addMonthNoOverflow()->endOfMonth();
+        $serviceMinutesNextMounth = RosterServiceClient::where('employee_id', $employee_id)
+            ->whereBetween('time_in', [$startOfNextMonth, $endOfNextMonth])
+            ->select(DB::raw('DATE(time_in) as day, SUM(TIMESTAMPDIFF(MINUTE, time_in, time_out)) AS total_difference_in_minutes'))
+            ->groupBy(DB::raw('DATE(time_in)'))
+            ->where('is_active', 1)
+            ->get();
+
+
+        $data=['emmployee_service_trisections' => $employee_service_transactions, 'emmployee_service_trisections_next'=> $employee_service_transactions_next, 'serviceMinutes'=>$serviceMinutes, 'serviceMinutesNextMounth' => $serviceMinutesNextMounth];
         return $data;
     }
 

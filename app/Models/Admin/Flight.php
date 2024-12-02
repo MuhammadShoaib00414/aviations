@@ -212,7 +212,7 @@ class Flight extends Model
 
     public function flightdelays()
     {
-        return $this->hasOne(FlightDelays::class); // Adjust the model and foreign key if necessary
+        return $this->hasMany(FlightDelays::class);
     }
 
     public function delay()

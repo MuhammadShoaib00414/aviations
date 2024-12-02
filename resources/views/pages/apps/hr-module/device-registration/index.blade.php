@@ -13,14 +13,14 @@
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#RegisteredDevices" data-bs-toggle="tab"
-                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center active"
+               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
                 tabindex="-1">Registered Devices
                 <span class="underline"></span>
             </a>
         </li>
         <li class="nav-item-inner ms-3" role="presentation">
             <a role="tab" aria-selected="false" href="#PendingDevices" data-bs-toggle="tab" id="airline_info"
-                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
+               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                 tabindex="-1">
                 Pending Devices
                 <span class="underline"></span>
