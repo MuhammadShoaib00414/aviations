@@ -705,14 +705,17 @@ class UserController extends Controller
                 'off_days' => $request->days, // No need to use json_encode here
             ];
             EmployeeServiceTransections::where('employee_id', '=' ,  $request->employee_id)->where('is_off' , '=',true)->delete();
-
-           
-            $matchingDates = $this->getDatesForDaysInCurrentMonth($requestDays);
-
+          
             EmployeeOffDay::updateOrCreate(
                 ['employee_id' => $request->employee_id], // Condition to check if the record exists
                 $data // Data to update or insert
             );
+            if (empty($requestDays)) {
+                return redirect($previousUrl)->with('error', 'No days provided for processing.');
+              
+            }
+            $matchingDates = $this->getDatesForDaysInCurrentMonth($requestDays);
+
             foreach ($matchingDates as $date) {
                 $this->employeeServiceTransection->saveEmployeeHistory(
                     employee_id: $employeeId,
