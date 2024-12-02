@@ -144,6 +144,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/sinlgeFlightDetails', 'pages.apps.flight-schedule.sinlgeFlightDetails');
     Route::view('/Flights', 'pages.apps.flights-admin.index');
     Route::view('/Edit-flight', 'pages.apps.flights-admin.Edit-flight');
+    Route::view('/Admin-Assets','pages.apps.assets.index');
 
     // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
     // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
@@ -622,7 +623,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/billingreport', 'pages.apps.Finance.billingreport');
         Route::resource('otpnetwork', OTPNetworkController::class);
         Route::get('get-opt-data', [OTPNetworkController::class, 'getOPTData'])->name('get-opt-data');
-          
+
         //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/payroll-hours', 'pages.apps.hr-module.payroll.payroll-hours-report');
@@ -642,6 +643,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Organisation', 'pages.apps.organisation.organisation');
         Route::view('/Telephone-Directory', 'pages.apps.telephone-directory.index');
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
+
         // Route::view('/Department','pages.apps.Department.index');
         // Route::view('/Department-position','pages.apps.Department.inner-position');
         // Route::view('/Department-organisation','pages.apps.Department.inner-organisation');
@@ -785,7 +787,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Pax-transfer-report', 'pages.apps.occ.pax-transfer-report');
         Route::view('/PTS-report', 'pages.apps.occ.pts-report');
         Route::view('/Licence-Approval', 'pages.apps.license-approval.index');
-        // Route::view('/Modules','pages.apps.modules.index');
         // Route::view('/Organisation', 'pages.apps.organisation.organisation');
         Route::view('/Telephone-Directory', 'pages.apps.telephone-directory.index');
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');

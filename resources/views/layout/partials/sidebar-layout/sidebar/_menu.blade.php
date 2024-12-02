@@ -427,14 +427,24 @@
                     @can('Device Registration')
                     <div class="menu-item pt-1">
                         <a  class="menu-link border border-light pe-2 rounded-0"
-                           href="{{ url('Device-registration') }}">
+                           href="{{ url('Device-registration') }}" target="_blank">
                            <span class="menu-bullet ms-8">
                             <span class="bullet bullet-dot"></span>
                         </span>
-                        <span class="menu-title">                            Device Registration</span>
+                        <span class="menu-title">Device Registration</span>
                         </a>
                     </div>
                     @endcan
+                    <div class="menu-item pt-1">
+                        <a  class="menu-link border border-light pe-2 rounded-0"
+                           href="{{ url('/Admin-Assets') }}" target="_blank">
+                           <span class="menu-bullet ms-8">
+                            <span class="bullet bullet-dot"></span>
+                        </span>
+                        <span class="menu-title">Assets</span>
+                        </a>
+                    </div>
+
                     <div class="menu-item pt-1">
                         @php
                             $module = \App\Models\Module::where('name','Modules')->with(['childModules.permission'])->first();
@@ -488,7 +498,7 @@
 
 
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/users-admin') }}""
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/users-admin') }}"
                         target="_blank">
                         <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
@@ -1151,7 +1161,115 @@
                     </div>
                 </div>
             </div>
+            <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1">
+                <span class="menu-link border border-light pe-2 rounded-0">
+                    <span class="menu-icon">
+                        <i class="fa fa-lg fa-fw fa-folder"></i>
+                    </span>
+                    <span class="menu-title">Operations</span>
+                    <span class="menu-arrow"></span>
+                </span>
 
+                <div class="menu-sub menu-sub-accordion">
+                    <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion">
+                        <span class="menu-link border border-light pe-2 rounded-0">
+                                <span class="menu-bullet ms-8">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">IR-OPS</span>
+                                <span class="menu-arrow"></span>
+                            </span>
+                        <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"
+                             style="display: none; overflow: hidden;">
+
+                            <div class="menu-item pt-1">
+                                <a class="menu-link border border-light pe-2 rounded-0"
+                                   href="" target="_blank">
+                                    <span class="menu-bullet ms-8">
+                                        <span class="bullet bullet-dot"></span>
+                                    </span>
+                                    <span class="menu-title">Delayed Flights Handling</span>
+                                </a>
+                            </div>
+
+
+                            <div class="menu-item pt-1">
+                                <a class="menu-link border border-light pe-2 rounded-0" href=" "
+                                   target="_blank">
+                                    <span class="menu-bullet ms-8">
+                                        <span class="bullet bullet-dot"></span>
+                                    </span>
+                                    <span class="menu-title">Cancelled Flights Handling</span>
+                                </a>
+                            </div>
+
+
+                            <div class="menu-item pt-1">
+                                <a class="menu-link border border-light pe-2 rounded-0"
+                                   href="" target="_blank">
+                                    <span class="menu-bullet ms-8">
+                                        <span class="bullet bullet-dot"></span>
+                                    </span>
+                                    <span class="menu-title">Disruption</span>
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="menu-item pt-1">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('')}}"
+                           target="_blank">
+                            <span class="menu-bullet ms-8">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">GSE Watch</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1">
+                <span class="menu-link border border-light pe-2 rounded-0">
+                    <span class="menu-icon">
+                        <i class="fa fa-lg fa-fw fa-solid fa-shield-halved"></i>
+                        {{-- <i class="fa fa-lg fa-fw fa-assistive-listening-systems"></i> --}}
+                    </span>
+                    <span class="menu-title">System Security</span>
+                    <span class="menu-arrow"></span>
+                </span>
+                <div class="menu-sub menu-sub-accordion">
+                    <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion">
+                        <span class="menu-link border border-light pe-2 rounded-0">
+                                <span class="menu-bullet ms-8">
+                                    <span class="bullet bullet-dot"></span>
+                                </span>
+                                <span class="menu-title">SYSTEM CONTROL</span>
+                                <span class="menu-arrow"></span>
+                            </span>
+                        <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"
+                             style="display: none; overflow: hidden;">
+
+                            <div class="menu-item pt-1">
+                                <a class="menu-link border border-light pe-2 rounded-0"
+                                   href="" target="_blank">
+                                    <span class="menu-bullet ms-8">
+                                        <span class="bullet bullet-dot"></span>
+                                    </span>
+                                    <span class="menu-title">System Access</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-item pt-1">
+                        <a class="menu-link border border-light pe-2 rounded-0" href="{{url('')}}"
+                           target="_blank">
+                            <span class="menu-bullet ms-8">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Security Monitoring</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
 
             {{-- <div class="menu-item pt-1 pe-1 pt-5">
                 <div class="menu-content border-bottom border-light">
