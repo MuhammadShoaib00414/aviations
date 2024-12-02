@@ -65,7 +65,9 @@ class StaffWatchController extends Controller
                                 ->get();
 
         foreach ($flightSchedules as $schedule) {
-            $flights[] = $schedule->flight->toArray();
+            if($schedule->flight){
+                $flights[] = $schedule->flight->toArray();
+            }
         }
 
         $airportId_id   = $airport_id;
