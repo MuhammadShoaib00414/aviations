@@ -541,6 +541,45 @@
 @push('scripts')
     <script>
         $(document).ready(function () {
+            // On click of the Generate button
+            $('#generateBtn').on('click', function (e) {
+                e.preventDefault(); // Prevent form submission
+
+                var filters = {
+                    airline_id: $("select[name='airline_id']").val(),
+                    airport_id: $("select[name='airport_id']").val(),
+                    type: $("select[name='type']").val(),
+                    sector: $("select[name='sector']").val(),
+                    flight_id: $("select[name='flight_id']").val(),
+                    from_date: $("input[name='from_date']").val(),
+                    to_date: $("input[name='to_date']").val(),
+                    year: $("select[name='year']").val(),
+                    month: $("select[name='month']").val(),
+                    period: $("select[name='period']").val(),
+                };
+
+                // AJAX request to fetch filtered data
+                $.ajax({
+                    url: '/get-opt-data', // Your backend route
+                    type: 'GET',
+                    data: filters,
+                    success: function (data) {
+                        // Update the page with the filtered data
+                        $('#filteredResults').html(data); // Assuming your results are inside this container
+                    }
+                });
+            });
+
+            // On click of Reset button
+            $('#resetBtn').on('click', function () {
+                // Reset all filters to default
+                $("select").val('');
+                $("input[type='radio']").prop('checked', false);
+                $(".datepicker").val('');
+            });
+        });
+        
+        $(document).ready(function () {
             var staffList = $('#optnetworkTable').DataTable({
                 processing: true,
                 serverSide: false,
@@ -555,6 +594,19 @@
                 ajax: {
                     url: "{{ url('get-opt-data') }}",
                     type: "GET",
+                    data: function (d) {
+                        // Gather filter data dynamically
+                        d.airline_id = $('select[name="airline_ids[]"]').val();
+                        d.airport_id = $('select[name="airport_id[]"]').val();
+                        d.type = $('select[name="type[]"]').val();
+                        d.sector = $('select[name="itinerary[]"]').val();
+                        d.flight_number = $('select[name="flights[]"]').val();
+                        d.from_date = $('input[name="from_date"]').val();
+                        d.to_date = $('input[name="to_date"]').val();
+                        d.year = $('select[name="year"]').val();
+                        d.month = $('select[name="month"]').val();
+                        d.period = $('select[name="period"]').val();
+                    }
                 },
                 columns: [
                     { data: 'no', orderable: false, searchable: false },
@@ -562,11 +614,11 @@
                         data: 'airline',
                         render: function (data) {
                             return `
-                                    <div class="d-flex align-items-center">
-                                        ${data.logo_url ? `<img src="/storage/airline_img/${data.logo_url}" alt="${data.name}" class="me-2" style="max-width: 60px; max-height: 40px;">` : ''}
+                                                <div class="d-flex align-items-center">
+                                                    ${data.logo_url ? `<img src="/storage/airline_img/${data.logo_url}" alt="${data.name}" class="me-2" style="max-width: 60px; max-height: 40px;">` : ''}
 
-                                    </div>
-                                `;
+                                                </div>
+                                            `;
                         },
                         orderable: false,
                         searchable: true
@@ -590,12 +642,43 @@
                     { data: 'ptd' },
                     { data: 'etd' },
                     { data: 'abn' },
-                    { data: 'dl1' },
-                    { data: 'time1' },
-                    { data: 'dl2' },
-                    { data: 'time2' },
-                    { data: 'dl3' },
-                    { data: 'time3' },
+
+                    {
+                        data: 'dl1',
+                        render: function (data) {
+                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                        }
+                    },
+                    {
+                        data: 'time1',
+                        render: function (data) {
+                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                        }
+                    },
+                    {
+                        data: 'dl2',
+                        render: function (data) {
+                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                        }
+                    },
+                    {
+                        data: 'time2',
+                        render: function (data) {
+                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                        }
+                    },
+                    {
+                        data: 'dl3',
+                        render: function (data) {
+                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                        }
+                    },
+                    {
+                        data: 'time3',
+                        render: function (data) {
+                            return `<a class="text-danger" target="_blank" href="#">${data}</a>`;
+                        }
+                    },
                     { data: 'sta' },
                     { data: 'pta' },
                     { data: 'eta' },
@@ -606,6 +689,9 @@
 
             $('#search-input').on('keyup', function () {
                 staffList.search($(this).val()).draw();
+            });
+            $('.multiselect, .datepicker, input[name="fillter"], .fillter, year').on('change', function () {
+                staffList.ajax.reload();
             });
         });
 

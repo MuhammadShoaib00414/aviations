@@ -1,36 +1,68 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <link rel="stylesheet" href="{{asset('multiselect/jquery.multiselect.css')}}">
     @section('title')
     OTP-Network
     @endsection
-    <style>
-        label {
-            display: inline-block;
-            max-width: 100%;
-            margin-bottom: 5px;
-            margin-top: 0.15rem;
-            font-weight: 500;
-        }
+    @push('styles')
+        <style>
+            label {
+                display: inline-block;
+                max-width: 100%;
+                margin-bottom: 5px;
+                margin-top: 0.15rem;
+                font-weight: 500;
+            }
 
-        .input:focus~label,
-        input:valid~label,
-        select:valid~label,
-        textarea:valid~label {
-            display: inline-block !important;
-            max-width: 100% !important;
-            font-weight: 500 !important;
-            color: black;
-            transform: translateY(0%) scale(0.8);
-        }
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                display: inline-block !important;
+                max-width: 100% !important;
+                font-weight: 500 !important;
+                color: black;
+                transform: translateY(0%) scale(0.8);
+            }
 
-        .mt-1-3 {
-            margin-top: 0.35rem
-        }
+            .mt-1-3 {
+                margin-top: 0.35rem
+            }
 
-        .card {
-            --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
-        }
-    </style>
+            .card {
+                --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
+            }
+
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            .deleteBtn.w-25px.h-25px.d-flex.align-items-center.justify-content-center.rounded.me-2 {
+                cursor: pointer;
+            }
+
+            hr {
+                margin-top: 18px !important;
+            }
+        </style>
+    @endpush
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -47,8 +79,7 @@
                 <hr class="m-0">
                 <div class="col mx-4 mt-4 ">
                     <label class="mb-0 w-60px">Airline</label>
-                    <select class="input rounded h-25px" name="airline_id">
-                        <option value="" disabled selected>Select Airline</option>
+                    <select class="multiselect" name="airline_ids[]" multiple="multiple">
                         @foreach($airlines as $airline)
                             <option value="{{ $airline->id }}">
                                 {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
@@ -59,8 +90,7 @@
 
                 <div class="col mx-4 mt-4  ">
                     <label class="mb-0 w-60px">Airport</label>
-                    <select class="input rounded h-25px" name="airport_id">
-                        <option value="" disabled selected>Select Airport</option>
+                    <select class="multiselect" name="airport_id[]" multiple="multiple">
                         @foreach ($airports as $airport)
                             <option value="{{ $airport->id }}">
                                 {{ $airport->icao_code }} | {{ $airport->iata_code }}
@@ -70,11 +100,11 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Type</label>
+                        <label class="mb-0 w-60px">Type</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <select class="multiselect" name="type[]" multiple="multiple">
                             @foreach ($types as $type)
                                 <option value="{{ $type }}">{{ $type }}</option>
                             @endforeach
@@ -83,27 +113,27 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Sector</label>
+                        <label class="mb-0 w-60px">Sector</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
-                        @foreach ($delayFlights->unique('itinerary') as $data)
-                            <option value="{{ $data->id }}">
-                                {{ $data->itinerary }}
-                            </option>
-                        @endforeach
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"
+                            value="sector1"> -->
+                            <select class="multiselect" name="itinerary[]" multiple="multiple">
+                            @foreach ($delayFlights->unique('itinerary') as $data)
+                                <option value="{{ $data->itinerary }}">
+                                    {{ $data->itinerary }}
+                                </option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
+                        <label class="mb-0 w-60px">Flight Number</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
-                            <option value="" disabled selected>Select Flight</option>
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <select class="multiselect" name="flights[]" multiple="multiple">
                             @foreach ($flights as $flight)
                                 <option value="{{ $flight->id }}">
                                     {{ $flight->flight_info }}
@@ -116,24 +146,24 @@
             <div class="row justify-content-center">
                 <div class="col mx-4 mt-4 ">
                     <div>
-                        <label class=" fs-7 my-0 ms-lg-9">From</label>
+                        <label class="mb-0 w-60px">From</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <input class="datepicker  input  rounded h-25px ms-2  ">
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <input class="datepicker  input  rounded h-25px ms-2" name="from_date">
                     </div>
                 </div>
                 <div class="col mx-4 mt-4   ">
                     <label class="my-0 ms-2">To </label>
-                    <input class="datepicker input  rounded h-25px" id="input4">
+                    <input class="datepicker input  rounded h-25px" id="input4"  name="to_date">
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 my-0 ms-lg-9">Year</label>
+                        <label class="mb-0 w-60px">Year</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <select class="input  rounded h-25px ms-2" name="year" class="fillter">
                             @foreach ($years as $year)
                                 <option value="{{ $year }}">{{ $year }}</option>
                             @endforeach
@@ -142,11 +172,11 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 my-0 ms-lg-9">Month</label>
+                        <label class="mb-0 w-60px">Month</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <select class="input  rounded h-25px ms-2 "  name="fillter"   class="fillter">
                             @foreach ($months as $monthNumber => $monthName)
                                 <option value="{{ $monthNumber }}">{{ $monthName }}</option>
                             @endforeach
@@ -156,11 +186,11 @@
 
                 <div class="col mx-4 mt-4   ">
                     <div>
-                        <label class=" fs-7 my-0 ms-lg-9">Period</label>
+                        <label class="mb-0 w-60px">Period</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <select class="input  rounded h-25px ms-2" name="fillter"  class="fillter">
                             <option>Yearly</option>
                             <option>Monthly</option>
                             <option>Daily</option>
@@ -173,11 +203,12 @@
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
                 <div class="d-flex justify-content-end pe-6">
-                    <button type="submit"
-                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6">
-                        Reset
-                        <i class="fa-refresh  fa-solid"></i> </button>
-                    <button type="submit"
+                    <button type="button"
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6"
+                        id="resetBtn">
+                        Reset <i class="fa-refresh fa-solid"></i>
+                    </button>
+                    <button type="submit" id="generateBtn"
                         class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
                         Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
                             viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
@@ -236,6 +267,7 @@
             <div class="row">
                 <div class="col-6 mt-4">
                     <div class="BlueBg px-2 py-1 text-light">Punctuality</div>
+                    
                     <div class="data-table table-responsive  ">
                         <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
                             <thead>
@@ -535,6 +567,42 @@
 
         </div>
     </div>
+
+    @push('scripts')
+        {{--
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
+        <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+
+        <script>
+            $('.multiselect').multiselect({
+                search: true,
+                selectAll: true,
+                placeholder: 'Select options',
+                selectAllText: 'Select All',
+                maxHeight: 200,
+                buttonWidth: '100%'
+            });
+            $(document).ready(function () {
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
+
+            });
+
+            $(document).ready(function () {
+                $(".toggleTable").hide();
+                $(".toggleRow").click(function () {
+                    $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
+                });
+            });
+        </script>
+    @endpush
 </x-default-layout>
 
 <script src="{{ asset('hrm/assets/js/plugins/simple-datatables.js') }}"></script>
