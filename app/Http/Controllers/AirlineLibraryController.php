@@ -452,9 +452,10 @@ class AirlineLibraryController extends Controller
     public function library_save(Request $request)
     {
         // Debugging: Uncomment for debugging inputs
-        // dd($request->all());
+
 
         $name = Auth::user()->name;
+        $time_limit = date('Y-m-d H:i:s', $request->input('time_limit'));
 
         try {
             // Validate the request data
@@ -469,7 +470,6 @@ class AirlineLibraryController extends Controller
                 'effective_date' => 'nullable|date',
                 'edition' => 'nullable|string|max:20',
                 'details' => 'nullable|string',
-                'time_limit' => 'nullable|date',
                 'department_id' => 'nullable|integer',
                 'position_id' => 'nullable|array',
                 'employee_id' => 'nullable|array',
@@ -522,7 +522,7 @@ class AirlineLibraryController extends Controller
                     ReadAndSign::create([
                         'library_id' => $library->id,
                         'user_id' => $employee->user_id,
-                        'time_limit' => $validatedData['time_limit'] ?? null,
+                        'time_limit' => $time_limit,
                         'assigned_by' => $request->input('assigned_by'),
                         'department_id' => $validatedData['department_id'] ?? null,
                         'employee_id' => $employee->id,

@@ -138,7 +138,7 @@ class LibraryController extends Controller
 
         $departments = DB::table('departments')->select('id', 'name')->get();
         $positions = DB::table('positions')->select('id', 'name')->get();
-        $employees = DB::table('hrm_employees')->select('user_id as id', 'name')->get();
+        $employees = Employee::select('id', 'name')->get();
         $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
             ->where('handling_airport', 1)
             ->get();
@@ -240,7 +240,7 @@ class LibraryController extends Controller
 
         if ($library->document) {
             $filePath = public_path('storage/attachment/' . $library->document);
-            // $library->doc_view = 'yes';
+             $library->doc_view = 'view';
             $library->save();
 
             if (file_exists($filePath)) {
@@ -314,6 +314,7 @@ class LibraryController extends Controller
 
     public function storeLibrary(Request $request)
     {
+        $time_limit = date('Y-m-d H:i:s', $request->input('time_limit'));
 
 
         $name = Auth::user()->name;
@@ -402,11 +403,14 @@ class LibraryController extends Controller
                         ->get();
                 }
 
+
+
+
                 foreach ($employees as $employee) {
                     ReadAndSign::create([
                         'library_id' => $library->id,
                         'user_id' => $employee->user_id,
-                        'time_limit' => $request->input('time_limit'),
+                        'time_limit' => $time_limit,
                         'assigned_by' => $request->input('assigned_by'),
                         'department_id' => $validatedData['department_id'],
                         'employee_id' => $employee->id,
@@ -727,7 +731,9 @@ class LibraryController extends Controller
         // Ensure the document exists and is not already marked
         if ($readAndSign) {
             $readAndSign->viewed_at = now();  // Mark the document as viewed
+            $readAndSign->signed_at = now();
             $library->doc_view = 'yes';
+            $library->signed_at = now();
 
             $readAndSign->save();
             $library->save();

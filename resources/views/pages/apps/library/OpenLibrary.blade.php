@@ -591,8 +591,10 @@
                                                             <div class="d-flex align-items-center">
                                                                  <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
                                                                     <label class="editBtn px-2 rounded me-2 fs-8">
-                                                                        ${document.doc_view === null ? 'Pending' : (document.doc_view === 'yes' ? 'Signed' : '')}
-                                                                    </label>
+                                                                            ${document.doc_view === null ? 'Pending' :
+                                                                            document.doc_view === 'view' ? 'Viewed' :
+                                                                            document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
+                                                                     </label>
                                                             </div>
                                                             <div class="d-flex">
                                                                 <h5 class="card-title fs-8 fw-bold me-2">Name:</h5><label class="fs-8">${document.name}</label>
@@ -642,9 +644,11 @@
                                 <div class="card-body p-2">
                                     <div class="d-flex align-items-center">
                                         <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                       <label class="editBtn px-2 rounded me-2 fs-8">
-                                            ${document.doc_view === null ? 'Pending' : (document.doc_view === 'yes' ? 'Signed' : '')}
-                                        </label>
+                                        <label class="editBtn px-2 rounded me-2 fs-8">
+                                                ${document.doc_view === null ? 'Pending' :
+                                                 document.doc_view === 'view' ? 'Viewed' :
+                                                document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
+                                         </label>
                                     </div>
                                     <div class="d-flex">
                                         <h5 class="card-title fs-8 fw-bold me-2">Name:</h5>
@@ -667,7 +671,7 @@
                                     </div>
 
 
-                                        ${document.doc_view ==  null  ? `
+                                        ${document.signed_at ==  null   ? `
                                             <div class="text-danger text-wrap mt-3 fs-8">
                                                 Please view or download the document and then sign it.
                                             </div>
@@ -739,9 +743,11 @@
                                                  <div class="card-body p-2">
                                                                     <div class="d-flex align-items-center">
                                                                          <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                                                            <label class="editBtn px-2 rounded me-2 fs-8">
-                                                                                ${document.doc_view === null ? 'Pending' : (document.doc_view === 'yes' ? 'Signed' : '')}
-                                                                            </label>
+                                                                         <label class="editBtn px-2 rounded me-2 fs-8">
+                                                                            ${document.doc_view === null ? 'Pending' :
+                                                                              document.doc_view === 'view' ? 'Viewed' :
+                                                                              document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
+                                                                        </label>
                                                                     </div>
                                                                     <div class="d-flex">
                                                                         <h5 class="card-title fs-8 fw-bold me-2">Name:</h5><label
@@ -799,9 +805,11 @@
                                     <div class="card-body p-2">
                                         <div class="d-flex align-items-center">
                                             <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                            <label class="editBtn px-2 rounded me-2 fs-8">
-                                                ${document.doc_view === null ? 'Pending' : (document.doc_view === 'yes' ? 'Signed' : '')}
-                                            </label>
+                                             <label class="editBtn px-2 rounded me-2 fs-8">
+                                                ${document.doc_view === null ? 'Pending' :
+                                                 document.doc_view === 'view' ? 'Viewed' :
+                                                document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
+                                             </label>
                                         </div>
                                         <div class="d-flex">
                                             <h5 class="card-title fs-8 fw-bold me-2">Name:</h5>
@@ -824,7 +832,7 @@
                                         </div>
 
                                         <!-- Show Read and Sign section if doc_view is null -->
-                                        ${document.doc_view === null ? `
+                                        ${document.signed_at === null ? `
                                             <div class="text-danger mt-3 fs-8">
                                                 Please view or download the document and then sign it.
                                             </div>
