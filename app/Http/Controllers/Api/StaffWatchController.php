@@ -176,7 +176,7 @@ class StaffWatchController extends Controller
 
             // Process Not Available
             if($employee->notAvailable->count() > 0) {
-                if ($roster_services->count() > 0) {
+                if (isset($roster_services) && $roster_services->count() > 0) {
                     $group="data-id='{$employee->id}' data-uname='{$employee_name}'";
                 }else{
                     $group="data-uname='{$employee_name}' data-id='{$employee->id}'";
@@ -335,6 +335,7 @@ class StaffWatchController extends Controller
 
         $flight_id    = $validated['flight_id'];
         $airport_id   = $validated['airport_id'];
+        $airline_id   = $request->airline_id;
         $airport_name = $request->airport_name;
         $date         = $request->date;
         $date         = Carbon::parse($date)->format('Y-m-d');
@@ -383,8 +384,14 @@ class StaffWatchController extends Controller
                             ->select('rosters.id')
                             ->first();
 
-        $employees = Employee::with('user')
-                            ->whereHas('user', function ($query) use ($airport_id) {$query->where('airport_id', $airport_id);})
+        $employees = Employee::with('user.staffAirlineServices')
+                           // ->whereHas('user', function ($query) use ($airport_id) {$query->where('airport_id', $airport_id);})
+                        ->whereHas('user', function ($query) use ($airport_id, $airline_id) {
+                            $query->where('airport_id', $airport_id)
+                                ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
+                                    $query->where('airline_id', $airline_id);
+                                });
+                        })
                             ->orderBy('first_name')
                             ->get();
         return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
