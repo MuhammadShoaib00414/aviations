@@ -26,6 +26,9 @@
         .cursor-pointer {
             cursor: pointer;
         }
+        .form-check-input[type=checkbox] {
+    border-radius: 0.25em;
+}
     </style>
 
     <div class="row">
@@ -124,8 +127,8 @@
                                                     <div class="text-danger text-nowrap">
                                                         Please view or download the document and then sign it.
                                                     </div>
-                                                    <div class="input-group my-2 d-flex">
-                                                        <input class="form-check-input h-20px w-20px view-sign-checkbox" type="checkbox">
+                                                    <div class="my-2 d-flex">
+                                                        <input class="form-check-input h-15px w-15px view-sign-checkbox" type="checkbox">
                                                         <span class="ms-2">Check here to indicate that you have read and signed the document</span>
                                                     </div>
                                                     <div class="btn-group confirmBtn btn-group-sx p-0" role="group" aria-label="Basic example">

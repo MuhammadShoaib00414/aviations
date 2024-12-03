@@ -125,7 +125,7 @@
                                         </td>
                                         <td class="fw-bold text-center fs-6">
                                             <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-2">SLA</span>
                                             <span class="label fw-bold fs-9 text-dark ps-3">
                                                 {{ $employeeroster && $employeeroster->sla_time_in
                                                     ? \Carbon\Carbon::parse($employeeroster->sla_time_in)->format('j-M-y H:i')
@@ -134,7 +134,7 @@
                                         </td>
                                         <td class="fw-bold text-center fs-6">
                                             <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-2">SLA</span>
                                             <span
                                                 class="label fw-bold fs-9 text-dark ps-3">{{ $employeeroster && $employeeroster->sla_time_out
                                                     ? \Carbon\Carbon::parse($employeeroster->sla_time_out)->format('j-M-y H:i')
@@ -212,35 +212,35 @@
                                             </td>
                                             <td class="text-center text-nowrap">
 
-                                                <div class="">
+                                                <div class="fs-9 ">
                                                     <span
-                                                        class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-8">PLN</span>
+                                                        class="label label-warning-PlnStaff rounded p-1 text-light fw-normal me-3 fs-9">PLN</span>
                                                     {{ $emp && $emp->time_in ? \Carbon\Carbon::parse($emp->time_in)->format('j-M-y H:i') : '' }}
                                                 </div>
-                                                <div class="mt-2">
+                                                <div class="fs-9 mt-2">
                                                     <span
-                                                        class="label label-warning-ActStaff mt-2 rounded p-1 text-light fw-normal fs-9 ms-8">ACT</span>
+                                                        class="label label-warning-ActStaff mt-2 rounded p-1 text-light fw-normal me-3 fs-9">ACT</span>
                                                     {{ $emp && $emp->actual_time_in ? \Carbon\Carbon::parse($emp->actual_time_in)->format('j-M-y H:i') : '' }}
                                                 </div>
                                             </td>
                                             <td class="text-center text-nowrap">
-                                                <div class="">
+                                                <div class="fs-9 ">
                                                     <span
-                                                        class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-8">PLN</span>
+                                                        class="label label-warning-PlnStaff rounded p-1 text-light fw-normal me-3 fs-9">PLN</span>
                                                     {{ $emp && $emp->time_out ? \Carbon\Carbon::parse($emp->time_out)->format('j-M-y H:i') : '' }}
                                                 </div>
-                                                <div class="mt-2">
+                                                <div class="fs-9 mt-2">
                                                     <span
-                                                        class="label label-warning-ActStaff mt-2 rounded p-1 text-light fw-normal fs-9 ms-8">ACT</span>
+                                                        class="label label-warning-ActStaff mt-2 rounded p-1 text-light fw-normal me-3 fs-9">ACT</span>
                                                     {{ $emp && $emp->actual_time_out ? \Carbon\Carbon::parse($emp->actual_time_out)->format('j-M-y H:i') : '' }}
                                                 </div>
                                             </td>
                                             </td>
                                             <td class="text-center text-nowrap">
-                                                <div class="">
+                                                <div class="fs-9 ">
                                                     {{ $diffInHoursAndMinutesPLN }}
                                                 </div>
-                                                <div class="mt-2">
+                                                <div class="fs-9 mt-2">
                                                     {{ $diffInHoursAndMinutesACT }}
                                                 </div>
                                             </td>
