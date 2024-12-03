@@ -603,7 +603,7 @@
                                                                 <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5><label class="fs-9 text-nowrap">${document.issue_date}</label>
                                                             </div>
                                                             <div class="d-flex align-items-center">
-                                                                <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition No:</h5>
+                                                                <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Edition No:</h5>
                                                                 <label class="fs-9">${document.edition_no}</label>
                                                             </div>
                                                             <hr class="my-1">
@@ -659,7 +659,7 @@
                                         <label class="fs-9 text-nowrap">${document.issue_date} </label>
                                     </div>
                                     <div class="d-flex align-items-center">
-                                        <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition No:</h5>
+                                        <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Edition No:</h5>
                                         <label class="fs-9">${document.edition_no}</label>
                                     </div>
                                     <hr class="my-1">
@@ -820,7 +820,7 @@
                                             <label class="fs-9 text-nowrap">${document.issue_date}</label>
                                         </div>
                                         <div class="d-flex align-items-center">
-                                            <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition No:</h5>
+                                            <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Edition No:</h5>
                                             <label class="fs-9">${document.edition_no}</label>
                                         </div>
                                         <hr class="my-1">
