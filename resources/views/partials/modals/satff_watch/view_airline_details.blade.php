@@ -1,3 +1,4 @@
+@if(isset($sla[0]))
 <div class="row justify-content-between">
     <div class="col-lg-8 col-sm-6">
         <div class="d-flex">
@@ -16,4 +17,4 @@
             </div>
     @endforeach
 </div>
-<hr>
+@endif

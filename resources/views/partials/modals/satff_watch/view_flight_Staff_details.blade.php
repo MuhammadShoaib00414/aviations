@@ -73,6 +73,7 @@
             <img src="/storage/uploads/avatar/avatar.png" height="90px" class="align-self-start rounded">
             <input type="hidden" class="airport_name" value="{{ $airport_name }}">
             <input type="hidden" class="employee_id" value="{{ $employeeDetails->id }}">
+            <input type="hidden" class="staff_id" value="{{ $employeeDetails->user->id }}">
         </div>
         {{-- <div class="oceanBg text-light mt-2 rounded w-55px text-center">
             {{ explode('|',$employee_name)[0] }}
@@ -367,12 +368,14 @@
         $('.airline').on('change', function () {
             $('#loader').show()
             let airline_id = $(this).val()
+            let staff_id =  $('.staff_id').val()
             let airport_id = $('.airport_id').val()
             let airport_name = $('.airport_name').val()
             $.ajax({
                 url: "{{url('api/staff-watch/get-airline-details')}}",
                 method: 'GET',
                 data: {
+                    'staff_id' : staff_id,
                     'airline_id' : airline_id,
                     'airport_id' : airport_id
                 },
