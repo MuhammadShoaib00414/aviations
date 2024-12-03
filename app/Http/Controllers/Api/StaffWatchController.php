@@ -89,8 +89,8 @@ class StaffWatchController extends Controller
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
 
-        foreach ($employees as $employee) {
-            $employee_name  = $airport_name ." | ". $employee->first_name . ' ' . $employee->last_name;
+        foreach ($employees as $key => $employee) {
+            $employee_name  = $key+1 .' '.$airport_name ." | ". $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id??0;
             $is_unassigned  = true;
             $roster_service = null;
@@ -192,7 +192,7 @@ class StaffWatchController extends Controller
                         'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
                         "group" => "<a {$group} class='color-green' target='_blank' href=".route('hr.staff.edit', $employeeId).">{$employee_name}</a>",
                         'className' => "leave",
-                        'content' => "<div class='row fw-flight-item' data-location='{$airport_name}' data-staff='{$employee_name}' data-leave='NOT AVAILABLE' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline=''>
+                        'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='NOT AVAILABLE' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
                                         <div class='col-12 flightStandard'>
                                             <span class='staff_watch_box_center_100'>NOT AVAILABLE</span>
                                         </div>
@@ -211,7 +211,7 @@ class StaffWatchController extends Controller
                     'end_date'      => $end_datetime,
                     "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.staff.edit', $employeeId).">{$employee_name}</a>",
                     'className'     => "unassigned",
-                    'content'       => "<div id='employee-{$employee->id}' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal({$employee->id})'>
+                    'content'       => "<div id='employee-{$employee->id}' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
                                         <span class='staff_watch_box_center_100'>Unassigned</span>
                                     </div>
