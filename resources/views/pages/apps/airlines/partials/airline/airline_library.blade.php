@@ -1629,7 +1629,7 @@
                                 class: 'text-nowrap text-center',
                                 render: function (data, type, row, meta) {
                                     if (data === null) {
-                                        return '<button class="rounded blueBtn" data-id="' +
+                                        return '<button class="rounded blueBtn w-55px" data-id="' +
                                             row.id +
                                             '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
                                     } else {
@@ -1643,10 +1643,10 @@
 
                                         return '<div class="btn-group" role="group">' +
                                             '<a href="' + viewUrl +
-                                            '" target="_blank" class="rounded-start editBtn">View</a>' +
+                                            '" target="_blank" class="rounded-start greenBtn w-60px" style="line-height:2">View</a>' +
                                             '<a href="' + downloadUrl +
-                                            '" class="btn btn-sm btn-outline-secondary blueBtn" download>Download</a>' +
-                                            '<button type="button" class="rounded-end deleteBtn" data-id="' +
+                                            '" class=" blueBtn w-60px" style="line-height:2" download>Download</a>' +
+                                            '<button type="button" class="rounded-end deleteBtn w-60px" data-id="' +
                                             row.id + '" onclick="destroy_document(' + row.id +
                                             ')">Delete</button>' +
                                             '</div>';

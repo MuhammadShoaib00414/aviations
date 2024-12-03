@@ -603,7 +603,7 @@
                                                                 <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5><label class="fs-9 text-nowrap">${document.issue_date}</label>
                                                             </div>
                                                             <div class="d-flex align-items-center">
-                                                                <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition No:</h5>
+                                                                <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Edition No:</h5>
                                                                 <label class="fs-9">${document.edition_no}</label>
                                                             </div>
                                                             <hr class="my-1">
@@ -659,7 +659,7 @@
                                         <label class="fs-9 text-nowrap">${document.issue_date} </label>
                                     </div>
                                     <div class="d-flex align-items-center">
-                                        <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition No:</h5>
+                                        <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Edition No:</h5>
                                         <label class="fs-9">${document.edition_no}</label>
                                     </div>
                                     <hr class="my-1">
@@ -676,10 +676,10 @@
                                                 Please view or download the document and then sign it.
                                             </div>
                                             <div class="my-2 d-flex fs-8">
-                                                <input class="form-check-input h-15px w-25px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                <span class="ms-2 w-250px">Check here to indicate that you have read and signed the document</span>
+                                                <input class="form-check-input h-15px w-35px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
                                             </div>
-                                            <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
+                                            <div class="btn-group btn-group-sx p-0 float-end mt-n6 me-2" role="group" aria-label="Basic example">
                                                 <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
                                             </div>
                                         ` : ''}
@@ -820,7 +820,7 @@
                                             <label class="fs-9 text-nowrap">${document.issue_date}</label>
                                         </div>
                                         <div class="d-flex align-items-center">
-                                            <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition No:</h5>
+                                            <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Edition No:</h5>
                                             <label class="fs-9">${document.edition_no}</label>
                                         </div>
                                         <hr class="my-1">
@@ -837,10 +837,10 @@
                                                 Please view or download the document and then sign it.
                                             </div>
                                             <div class="my-2 d-flex fs-8">
-                                                <input class="form-check-input h-15px w-25px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                <span class="ms-2 w-250px">Check here to indicate that you have read and signed the document</span>
+                                                <input class="form-check-input h-15px w-35px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
                                             </div>
-                                            <div class="btn-group btn-group-sx p-0" role="group" aria-label="Basic example">
+                                            <div class="btn-group btn-group-sx p-0 float-end mt-n6 me-2" role="group" aria-label="Basic example">
                                                 <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
                                             </div>
                                             ` : ''}
