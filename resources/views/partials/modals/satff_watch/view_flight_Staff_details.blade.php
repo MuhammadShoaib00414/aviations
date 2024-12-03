@@ -3,7 +3,7 @@
 .not-available {
     background-color: #eb2e31 !important;
 }
-.leave {
+.emp-leave {
     background-color: #00abf1 !important;
 }
 .today {
@@ -17,8 +17,6 @@
 }
 .partially-available {
     background-color: #847e87 !important;
-    /* background: linear-gradient(90deg, #1fb935 50%, #eb2e31 50%) !important; */
-    /* background: linear-gradient(45deg, #1fb935, #eb2e31) !important; */
 }
 .fc-event-title {
     font-size: 10px !important;
@@ -129,7 +127,7 @@
                      @foreach ($groupedServices as $airlineId => $services)
                         @if($airlineId)
                             @php($airline = $services->first()->airline)
-                            <option value="{{ $airline->id }}">{{ $airline->icao }} | {{ $airline->iata }} | {{ $airline->name }}</option>
+                            <option value="{{ $airline->id }}">{{ $airline->full_name }}</option>
                         @endif
                     @endforeach
                 </select>
@@ -171,32 +169,20 @@
 </div>
 
 <div class="d-flex">
-
     <div class="w-75px d-flex align-items-center mt-3">
-        <div class="colorBox me-2 h-15px w-15px" style="background-color: #00abf1">
-
-        </div>
-       Leave
+        <div class="colorBox me-2 h-15px w-15px emp-leave"></div>Leave
     </div>
     <div class="w-75px d-flex align-items-center mt-3">
-        <div class="colorBox me-2 h-15px w-15px" style="background-color: #1fb935">
-
-        </div>
-       Shifts
+        <div class="colorBox me-2 h-15px w-15px shift"></div>Shifts
     </div>
     <div class="w-125px d-flex align-items-center mt-3">
-        <div class="colorBox me-2 h-15px w-15px" style="background-color: #eb2e34">
-
-        </div>
-        Not available
+        <div class="colorBox me-2 h-15px w-15px not-available"></div>Not available
     </div>
     <div class="w-75px d-flex align-items-center mt-3">
-        <div class="colorBox me-2 h-15px w-15px" style="background-color: #d38a2a"></div>
-        Day off
+        <div class="colorBox me-2 h-15px w-15px off-day"></div>Day off
     </div>
     <div class="w-175px d-flex align-items-center mt-3">
-        <div class="colorBox me-2 h-15px w-15px" style="background-color: #847e87"></div>
-        Partially Available
+        <div class="colorBox me-2 h-15px w-15px partially-available"></div>Partially Available
     </div>
 </div>
 
@@ -246,7 +232,7 @@
                                     info.el.style.fontWeight = 'bold';
                                 }
                                 if (item.is_leave === 1) {
-                                    info.el.classList.add('leave');
+                                    info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
                                 }
@@ -315,7 +301,7 @@
                                     info.el.style.fontWeight = 'bold';
                                 }
                                 if (item.is_leave === 1) {
-                                    info.el.classList.add('leave');
+                                    info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
                                 }
