@@ -226,7 +226,7 @@
                 const calendarEl2 = document.getElementById('calendar2');
 
                 const calendar1 = new FullCalendar.Calendar(calendarEl1, {
-                    height: 350,
+                    height: 360,
                     timeZone: 'UTC',
                     headerToolbar: {
                         left: '',
@@ -296,7 +296,7 @@
                 const nextMonth= new Date(currentDate);
                 nextMonth.setUTCMonth(nextMonth.getUTCMonth() + 1);
                 const calendar2 = new FullCalendar.Calendar(calendarEl2, {
-                    height: 350,
+                    height: 360,
                     headerToolbar: {
                         left: '',
                         center: 'title',
