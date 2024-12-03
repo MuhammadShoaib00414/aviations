@@ -88,9 +88,9 @@ class StaffWatchController extends Controller
                         ->get();
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
-
+        $a=0;
         foreach ($employees as $key => $employee) {
-            $employee_name  = $key+1 .' '.$airport_name ." | ". $employee->first_name . ' ' . $employee->last_name;
+            $employee_name  = $airport_name ." | ". $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id??0;
             $is_unassigned  = true;
             $roster_service = null;
@@ -206,10 +206,11 @@ class StaffWatchController extends Controller
 
             // Add employee to the timeline
             if ($is_unassigned === true) {
+                $conut=$a + 1;
                 $jsonData[] = [
                     'start_date'    => $start_datetime,
                     'end_date'      => $end_datetime,
-                    "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.staff.edit', $employeeId).">{$employee_name}</a>",
+                    "group"         => "<a data-uname='{$employee_name}' data-id='{$employee->id}' class='color-green' target='_blank' href=".route('hr.staff.edit', $employeeId).">{$conut} {$employee_name}</a>",
                     'className'     => "unassigned",
                     'content'       => "<div id='employee-{$employee->id}' data-department_id='{$department_id}' data-name='{$employee_name}' class='row fw-flight-item context-menu-two' onclick='openModal(this)'>
                                     <div class='col-12 flightStandard'>
@@ -217,6 +218,7 @@ class StaffWatchController extends Controller
                                     </div>
                                 </div>"
                 ];
+                $a++;
             }
         }
         
