@@ -577,9 +577,13 @@ class StaffWatchController extends Controller
         $date          = $validated['date'];
         $airport_name  = $request->airport_name;
 
-        $startDate  = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d') . ' 00:00:00';
-        $endDate    = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d') . ' 23:59:59';
-
+        if (Carbon::hasFormat($date, 'd-M-Y')) {
+            $startDate  = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d') . ' 00:00:00';
+            $endDate    = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d') . ' 23:59:59';
+        }else{
+            $startDate  = $date . ' 00:00:00';
+            $endDate    = $date . ' 23:59:59';
+        }
         $date         = Carbon::parse($date)->format('Y-m-d');
         $roster = Roster::where('rosters.airport_id', $airport_id)
             ->where('rosters.from', $date)
@@ -599,7 +603,7 @@ class StaffWatchController extends Controller
         $groupedServices = $employeeDetails->user->staffAirlineServices->groupBy(function ($service) {
             return $service->airline ? $service->airline->id : null;
         });
-        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices','actualMinuts','employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id')); 
+        return view('partials.modals.satff_watch.view_flight_Staff_details', compact('groupedServices','actualMinuts','employeeDetails', 'employee_id', 'employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'date')); 
     }
 
     public function getAirlineDetails(Request $request)

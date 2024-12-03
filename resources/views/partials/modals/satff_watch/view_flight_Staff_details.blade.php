@@ -139,10 +139,9 @@
 <div class="airlineData mt-4"></div>
 <hr class="my-2">
 @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id))
-@if($rosterServices)
-    <div class="row SlaRow gx-10">
-        {{-- <h4 class="mb-0"> Selected Services (05hr 15mins)</h4> --}}
-        <h4 class="mb-0"> Selected Services</h4>
+<div class="row SlaRow gx-10">
+    <h4 class="mb-0"> Selected Services ({{ $date }})</h4>
+    @if($rosterServices)
         @foreach ($rosterServices as $rosterService)
         <div class="col-lg-3 col-sm-6 mt-3 text-center">
             <div class="">
@@ -159,8 +158,8 @@
             </div>
         </div>
         @endforeach
-    </div>
-@endif
+    @endif
+</div>
 
 <hr class="my-2">
 <div class="d-flex justify-content-between">
@@ -271,6 +270,46 @@
                         if (events.length > 0) {
                             calendar1.addEventSource(events);
                         }
+                    },
+                    dateClick: function (info) {
+
+                        $('#loader').show()
+                        let department_id =@json($department_id);
+                        let date = info.dateStr
+                        let airport_id = $('#airport').find(":selected").val()
+                        let airport_name = $('#airport').find(":selected").text();
+                        let employee_name = @json($employee_name);
+                        let employee_id = @json($employee_id);
+                        $.ajax({
+                            url: "{{url('api/staff-watch/view-flight-staff-details')}}",
+                            method: 'GET',
+                            data: {
+                                'employee_id': employee_id,
+                                'employee_name': employee_name,
+                                'department_id': department_id,
+                                'date': date,
+                                'airport_id': airport_id,
+                                'airport_name': airport_name
+                            },
+                            success: function (data) {
+                                $("#viewStafffFormBody").html(data);
+                                $('select[data-control="select2"]').each(function () {
+                                    $(this).select2({
+                                        dropdownParent: $('.viewStaffModalMain'),
+                                        closeOnSelect: $(this).data('close-on-select') === true,
+                                        placeholder: $(this).data('placeholder'),
+                                        allowClear: $(this).data('allow-clear') === true
+                                    });
+                                });
+                                $('#loader').hide();
+                            },
+                            error: function (xhr, status, error) {
+                                $('#loader').hide();
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+
                     },
                     eventsSet: function () {
                         setTimeout(() => {
