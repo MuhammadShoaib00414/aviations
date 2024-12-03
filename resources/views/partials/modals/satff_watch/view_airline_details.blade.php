@@ -3,7 +3,7 @@
     <div class="col-lg-8 col-sm-6">
         <div class="d-flex">
             <img style="max-width: 80px; max-height: 35px;" src="{{ asset('storage/airline_img/'.$airline->picture) }}">
-            &nbsp;{{ $airline->icao }} | {{ $airline->iata }} | {{ $airline->name }}
+            &nbsp;{{ $airline->full_name??'' }}
         </div>
     </div>
 </div>
