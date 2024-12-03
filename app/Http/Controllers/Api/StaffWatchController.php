@@ -6,6 +6,7 @@ use App\Traits\FlightCalculations;
 use App\Http\Controllers\Controller;
 use App\Models\HRM\Employee;
 use App\Models\HRM\Roster;
+use App\Models\HRM\StaffAirlineSla;
 use App\Models\HRM\RosterServiceClient;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
@@ -610,20 +611,17 @@ class StaffWatchController extends Controller
 
         $airline_id  = $validated['airline_id'];
         $airport_id  = $validated['airport_id'];
+        $staff_id  = $request->staff_id;
 
-        $sla = Sla::join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
-        ->join('airline', 'airline_sla.airline_id', '=', 'airline.id')
-        ->select('airline.icao', 'airline.iata','airline.name as airline_name', 'airline.picture as airline_picture', 'airline.iata as airline_iata', 'airline.icao as airline_icao', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time',  'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
-        ->where('airline_sla.airport_id', $airport_id)
-            ->where('airline_sla.airline_id', $airline_id)
-            ->where('airline_sla_services.status', 'Active')
-            ->where(function ($query) {
-                $query->where('airline_sla_services.turn_staff_req', '>', 0)
-                ->orWhere('airline_sla_services.dep_staff_req', '>', 0)
-                ->orWhere('airline_sla_services.arr_staff_req', '>', 0);
-            });
-        $sla = $sla->get();
-        return view('partials.modals.satff_watch.view_airline_details', compact('sla'));
+        $airline= Airline::where('id', $airline_id)->first();
+        $sla= StaffAirlineSla::join('airline_sla', 'staff_airline_slas.service_id', '=', 'airline_sla.service_id')
+                                ->join('airline_sla_services', 'airline_sla_services.airline_sla_id', '=', 'airline_sla.id')
+                                ->where('staff_airline_slas.staff_id', $staff_id)
+                                ->where('staff_airline_slas.airline_id', $airline_id)
+                                ->select('airline_sla_services.abbr', 'staff_airline_slas.service_id')
+                                ->groupBy('staff_airline_slas.service_id', 'airline_sla_services.abbr')
+                                ->get();
+        return view('partials.modals.satff_watch.view_airline_details', compact('sla', 'airline'));
     }
     public function getEmployeeShift(Request $request)
     {
