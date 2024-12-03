@@ -1258,7 +1258,6 @@
                     type: 'GET',
                     url: editRoute,
                     success: function (response) {
-                        console.log('Data returned:', response);
 
                         // Populate the library data into the modal fields
                         $('#library_name').val(response.library.name);
@@ -1272,7 +1271,7 @@
                         $('#details').val(response.library.details);
 
                         // Clear previous selections in the multi-select
-                        $('#locationMultiselect').val([]).multiselect('rebuild');
+                        $('#locationMultiselect').val([]).multiselect('reload');
 
                         // Handle selected locations
                         console.log('Selected locations:', response.selected_locations);
@@ -1293,6 +1292,9 @@
                                 positionValues.push(record.position_id);
                                 employeeValues.push(record.employee_id);
                             });
+
+                            var departmentId = response.read_and_sign[0].department_id;
+
 
                             // Set the positions after the department change
                             $('#departmentSelect').val(response.read_and_sign[0].department_id).trigger(
@@ -1374,23 +1376,10 @@
                             });
 
                             // Trigger the change event for department to load positions and employees
-                            $('#departmentSelect').trigger('change');
+                            // $('#departmentSelect').trigger('change');
+                            $('#departmentSelect').val(departmentId).trigger('change');
 
-                            function debounce(func, delay) {
-                                let debounceTimer;
-                                return function () {
-                                    const context = this;
-                                    const args = arguments;
-                                    clearTimeout(debounceTimer);
-                                    debounceTimer = setTimeout(() => func.apply(context, args),
-                                        delay);
-                                }
-                            }
 
-                            // Use debounce for AJAX calls
-                            $('#departmentSelect').off('change').on('change', debounce(function () {
-                                // Your AJAX call here
-                            }, 300)); // Debounce with 300ms delay
 
                             // Set the time limit for the read and sign
                             $('#timeLimit').val(response.read_and_sign[0].time_limit);
