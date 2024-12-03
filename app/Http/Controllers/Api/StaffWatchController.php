@@ -606,11 +606,10 @@ class StaffWatchController extends Controller
     {
         $validated = $request->validate([
             'airline_id' => 'required',
-            'airport_id' => 'required|exists:airports,id',
+            'staff_id'   => 'required',
         ]);
 
         $airline_id  = $validated['airline_id'];
-        $airport_id  = $validated['airport_id'];
         $staff_id  = $request->staff_id;
 
         $airline= Airline::where('id', $airline_id)->first();
