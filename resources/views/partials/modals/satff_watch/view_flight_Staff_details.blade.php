@@ -139,9 +139,11 @@
 <div class="airlineData mt-4"></div>
 <hr class="my-2">
 @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id))
+<h4 class="mb-0"> Selected Services &nbsp; &nbsp; Date : {{ $date }} &nbsp; &nbsp; Total Time : <b class="totaltime"></b></h4>
 <div class="row SlaRow gx-10">
-    <h4 class="mb-0"> Selected Services ({{ $date }})</h4>
+    @php($totaltime = 0)
     @if($rosterServices)
+        @php($times=[])
         @foreach ($rosterServices as $rosterService)
         <div class="col-lg-3 col-sm-6 mt-3 text-center">
             <div class="">
@@ -154,10 +156,14 @@
 
                     <span class="px-1">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }}</span>
                 </div>
-                <p class="mb-0 fs-8">{{ timeformate(timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out), false) }}</p>
+                @php($timeDiff=timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out))
+                <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
+                @php($times[]=$timeDiff)
             </div>
         </div>
         @endforeach
+        @php($totaltime = timeformate(addTimes($times),false))
+        @php($totaltime = timeformate(addTimes($times),false))
     @endif
 </div>
 
@@ -188,6 +194,7 @@
 
 <script>
     $(document).ready(function () {
+        $('.totaltime').html(@json($totaltime));
         function formatMinutes(minutes) {
             if (minutes < 60) {
                 return minutes + 'm';
