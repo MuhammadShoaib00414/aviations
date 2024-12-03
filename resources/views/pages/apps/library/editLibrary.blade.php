@@ -196,7 +196,7 @@
                                         <option value="">Select Employee</option>
                                         @foreach ($employees as $employee)
                                             <option value="{{ $employee->id }}"
-                                                {{ isset($library->readAndSign->first()->employee_id) && in_array($employee->id, $library->readAndSign->pluck('employee_id')->toArray()) ? 'selected' : '' }}>
+                                                {{ isset($library->readAndSign) && $library->readAndSign->pluck('employee_id')->contains($employee->id) ? 'selected' : '' }}>
                                                 {{ $employee->name }}
                                             </option>
                                         @endforeach
