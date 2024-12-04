@@ -6,19 +6,19 @@
         @if($item->library)
             <div class="d-flex flex-stack">
                 <a href="{{ $item->library->document ? asset($item->library->document) : '#' }}"
-                    class="text-dark fw-semibold fs-6 me-2" {{ $item->library->document ? 'download' : '' }}>
+                    class="text-dark fw-semibold fs-8 me-2" {{ $item->library->document ? 'download' : '' }}>
                     <img src="{{ asset('storage/attachment/no-images.jpg') }}" height="50px" width="50px">
                 </a>
                 <a href="{{ $item->library->document ? asset('storage/attachment/' . $item->library->document) : '#' }}"
-                    class="text-dark fw-semibold fs-6 me-2" target="_black" {{ $item->library->document ? 'download' : '' }}>
+                    class="text-dark fw-semibold fs-8 w-100px me-2" target="_black" {{ $item->library->document ? 'download' : '' }}>
                     {{ $item->library->name ?? 'Document' }}
                 </a>
 
-                <a class="text-dark fw-semibold fs-6 me-2">
+                <a class="text-dark fw-semibold fs-8 me-2 w-35px text-start">
                     {{ $item->library->type ?? 'Type' }}
                 </a>
 
-                <a class="text-dark fw-semibold fs-6 me-2 text-nowrap">
+                <a class="text-dark fw-semibold fs-8 me-2 text-nowrap w-70px">
                     {{ \Carbon\Carbon::parse($item->created_at)->format('d M, Y') }}
 
                 </a>

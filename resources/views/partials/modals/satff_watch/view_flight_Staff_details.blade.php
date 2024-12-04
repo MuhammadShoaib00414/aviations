@@ -107,11 +107,11 @@
                             class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-225px mt-auto mb-2 fs-7 fw-bold">
                             <span>Monthly Progress</span>
 
-                            <span> @php( $total = $actualMinuts > 0 && $employeeDetails->max_hours >0 ? ($actualMinuts/(($employeeDetails->max_hours)*60))*100 : 0 ) {{ round($total, 2) }}%</span>
+                            <span> @php( $total = $actualMinuts > 0 && $employeeDetails->max_hours >0 ? ($actualMinuts/(($employeeDetails->max_hours)*60))*100 : 0 ) {{ round($total) }}%</span>
                         </div>
                         <div class="h-8px w-225px bg-dark bg-opacity-25 rounded">
                             @if($total>100) @php($total=100) @endif
-                            <div class="oceanBg rounded h-8px" role="progressbar" style="width: {{ $total }}%;"
+                            <div class="oceanBg rounded h-8px" role="progressbar" style="width: {{ round($total) }}%;"
                                 aria-valuenow="10.2" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
                     </div>
@@ -257,22 +257,18 @@
                         const events = [];
                         $.each(data['serviceMinutes'], function(index, item) {
                             if (item.day === formattedDate) {
-                                // info.el.classList.add('shift');
-                                // dateNumberElement.style.color = '#fff'
-                                // info.el.style.fontWeight = 'bold';
                                 events.push({
                                     title: formatMinutes(item.total_difference_in_minutes),
                                     start: formattedDate,
-                                    backgroundColor: '#1fb935',
-                                    borderColor: '#1fb935',
-                                    textColor: '#fff',
+                                    backgroundColor: 'transparent',
+                                    borderColor: 'transparent',
+                                    textColor: '#1fb935',
                                 });
                             }
                         });
                         if (info.isToday) {
                             info.el.classList.add('today');
-                            info.el.style.fontWeight = 'bold';
-                            dateNumberElement.style.color = '#000';
+                            info.el.style.border = '2px solid black';
                         }
                         if (events.length > 0) {
                             calendar1.addEventSource(events);

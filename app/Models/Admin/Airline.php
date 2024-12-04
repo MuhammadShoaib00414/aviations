@@ -53,9 +53,8 @@ class Airline extends Model
 
     public function getFullNameAttribute()
     {
-        return "{$this->icao} | {$this->iata} | {$this->name}";
+        return "{$this->iata} | {$this->icao} | {$this->name}";
     }
-
     public function airlineHandlingAirports()
     {
         return $this->hasMany(ClientAirportAirlineMapping::class, 'airline_id');

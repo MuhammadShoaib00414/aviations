@@ -90,6 +90,8 @@ class StaffWatchController extends Controller
 
         $airport_name   = $airportId->iata_code ?? $airportId->icao_code ?? "-";
         $a=0;
+        $i=0;
+        $lastEmpId = null;
         foreach ($employees as $key => $employee) {
             $employee_name  = $airport_name ." | ". $employee->first_name . ' ' . $employee->last_name;
             $department_id  = $employee->department_id??0;
@@ -161,11 +163,16 @@ class StaffWatchController extends Controller
                             $aircraft_type = $roster_flight->aircraftType->icao ?? '';
                             $abbr = $service->abbr ?? '';
                             $airline_id = $roster_flight->airline_id ?? 0;
+                            if ($employee->id !== $lastEmpId) {
+                                $i++;
+                                $numb = $i;
+                                $lastEmpId = $employee->id;
+                            }
                             $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
                             $jsonData[] = [
                                 'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                                 'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
-                                "group" => "<a data-id='{$employee->id}' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.staff.edit', $employeeId) . ">{$employee_name}</a>",
+                                "group" => "<a data-id='{$employee->id}' data-uname='{$employee_name}' class='color-green' target='_blank' href=" . route('hr.staff.edit', $employeeId) . ">{$numb} {$employee_name}</a>",
                                 'className' => $abbr,
                                 'content' => "<div id='employee-{$employee->id}' data-airline_id='{$airline_id}' data-department_id='{$department_id}' data-name='{$employee_name}' data-roster_service_client_id='{$roster_service_data->id}' class='row fw-flight-item context-menu-three' onclick='openModal(this)'>{$display}</div>"
                             ];
@@ -179,8 +186,11 @@ class StaffWatchController extends Controller
             if($employee->notAvailable->count() > 0) {
                 if (isset($roster_services) && $roster_services->count() > 0) {
                     $group="data-id='{$employee->id}' data-uname='{$employee_name}'";
+                    //$i=$i-1;
                 }else{
+                    $numb = $a=$a+1;
                     $group="data-uname='{$employee_name}' data-id='{$employee->id}'";
+                    
                 }
                 foreach ($employee->notAvailable as $not_avilable) {
                     $na_start_time = Carbon::parse($not_avilable->from);
@@ -191,7 +201,7 @@ class StaffWatchController extends Controller
                     $jsonData[] = [
                         'start_date' => [(string)$na_start->year, $na_start->month - 1, (string)$na_start->day, (string)$na_start->hour, $na_start->minute, 0],
                         'end_date' => [(string)$na_end->year, $na_end->month - 1, (string)$na_end->day, (string)$na_end->hour, $na_end->minute, 0],
-                        "group" => "<a {$group} class='color-green' target='_blank' href=".route('hr.staff.edit', $employeeId).">{$employee_name}</a>",
+                        "group" => "<a {$group} class='color-green' target='_blank' href=".route('hr.staff.edit', $employeeId).">{$numb} {$employee_name}</a>",
                         'className' => "leave",
                         'content' => "<div id='employee-{$employee->id}' data-location='{$airport_name}' data-department_id='{$department_id}' data-name='{$employee_name}' data-leave='NOT AVAILABLE' data-from='{$na_start->toDateTimeString()}' data-to='{$na_end->toDateTimeString()}' data-rmks='-' data-airline='' class='row fw-flight-item' onclick='openModal(this)'>
                                         <div class='col-12 flightStandard'>
@@ -201,6 +211,7 @@ class StaffWatchController extends Controller
                     ];
                 }
                 $is_unassigned = false;
+                
             }
 
             
