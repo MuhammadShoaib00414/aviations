@@ -181,9 +181,8 @@ class StaffWatchController extends Controller
             // Process Not Available
             if($employee->notAvailable->count() > 0) {
                 if (isset($roster_services) && $roster_services->count() > 0) {
-                    
                     $group="data-id='{$employee->id}' data-uname='{$employee_name}'";
-                    
+                    $i=$i-1;
                 }else{
                     $conut = $a=$a+1;
                     $group="data-uname='{$employee_name}' data-id='{$employee->id}'";
