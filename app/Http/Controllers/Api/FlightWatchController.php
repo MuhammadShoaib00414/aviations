@@ -170,7 +170,7 @@ if(isset($schedule->flight)){
     
 }
 else{
-dd($schedule);
+dd($schedule->flight);
 }
             $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
             $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
