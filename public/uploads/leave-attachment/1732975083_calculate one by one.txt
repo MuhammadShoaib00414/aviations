@@ -1,0 +1,86 @@
+      $rosterService = RosterService::with(['rosterServiceClients' => function ($query) {
+                $query->where('is_active', 1);
+            }])
+                ->where('flight_id', '!=', -1)
+                ->where('service_id', '!=', -1)
+                ->get();
+
+            $uniqueFlightIDs = $rosterService->pluck('flight_id')->unique();
+
+            $data = $uniqueFlightIDs->map(function ($flightId, $index) use ($rosterService, $request) {
+                $flight = Flight::find($flightId);
+
+                if (!$flight) {
+                    return null; // Skip if flight not found
+                }
+
+                $airline = Airline::find($flight->airline_id);
+
+                if (!$airline) {
+                    return null; // Skip if airline not found
+                }
+
+                $logo = asset('storage/airline_img/' . $airline->picture);
+                $airline_name = $airline->name;
+
+                $plannedHours = 0;
+                $actualHours = 0;
+
+                // Calculate planned and actual hours for flights belonging to this airline
+                foreach ($rosterService as $roster) {
+                    if ($roster->flight_id != $flightId) {
+                        continue; // Skip services that don't belong to the current flight
+                    }
+
+                    $rosterServiceClients = RosterServiceClient::where('roster_id', $roster->roster_id)
+                        ->where('is_active', 1)
+                        ->when($request->from_date && $request->to_date, function ($query) use ($request) {
+                            $query->whereBetween('date', [
+                                Carbon::parse($request->from_date),
+                                Carbon::parse($request->to_date),
+                            ]);
+                        })
+                        ->when($request->month, function ($query) use ($request) {
+                            $query->whereMonth('date', $request->month);
+                        })
+                        ->when($request->year, function ($query) use ($request) {
+                            $query->whereYear('date', $request->year);
+                        })
+                        ->when($request->period, function ($query) use ($request) {
+                            if ($request->period === '1-15') {
+                                $query->whereDay('date', '<=', 15);
+                            } elseif ($request->period === '16-30') {
+                                $query->whereDay('date', '>=', 16);
+                            }
+                        })
+                        ->get();
+
+                    foreach ($rosterServiceClients as $rosterServiceClient) {
+                        // Calculate planned hours
+                        $timeIn = $rosterServiceClient->time_in;
+                        $timeOut = $rosterServiceClient->time_out;
+                        if ($timeIn && $timeOut) {
+                            $plannedHours += round((strtotime($timeOut) - strtotime($timeIn)) / 3600, 2);
+                        }
+
+                        // Calculate actual hours
+                        $actualTimeIn = $rosterServiceClient->actual_time_in;
+                        $actualTimeOut = $rosterServiceClient->actual_time_out;
+                        if ($actualTimeIn && $actualTimeOut) {
+                            $actualHours += round((strtotime($actualTimeOut) - strtotime($actualTimeIn)) / 3600, 2);
+                        }
+                    }
+                }
+
+                return [
+                    'no' => $index + 1,
+                    'logo' => $logo,
+                    'airline' => $airline_name,
+                    'planned_hours' => $plannedHours,
+                    'actual_hours' => $actualHours,
+                ];
+            })->filter(); // Filter out null values from skipped items
+
+            return response()->json([
+                'data' => $data->values() // Reset array indices for clean output
+            ]);

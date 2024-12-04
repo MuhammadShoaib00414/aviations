@@ -445,10 +445,6 @@
             <div class="row">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative mt-2 mb-0">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
                         <input type="text" id="searchFlights" data-kt-docs-table-filter="search"
                                name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search"
                                fdprocessedid="v4yw7m">
@@ -575,10 +571,6 @@
             <div class="row">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative mt-2 mb-0">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
                         <input type="text" id="searchMessages" data-kt-docs-table-filter="search"
                                name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search"
                                fdprocessedid="v4yw7m">

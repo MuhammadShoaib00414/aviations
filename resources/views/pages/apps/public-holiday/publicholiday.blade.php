@@ -45,10 +45,6 @@ hr {
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
                         <input type="text" id="search-input"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
@@ -147,10 +143,10 @@ hr {
                                     $airportNames = 'No station available';
                                 } else {
                                     // Fetch airports matching the station IDs
-                                    $airports = App\Models\Admin\Airport::whereIn('id', $stationIds)->get();
+                                    $airportss = App\Models\Admin\Airport::whereIn('id', $stationIds)->get();
 
                                     // Prepare a string of airport codes
-                                    $airportNames = $airports->map(function ($airport) {
+                                    $airportNames = $airportss->map(function ($airport) {
                                         return "{$airport->icao_code} | {$airport->iata_code}";
                                     })->implode(', ');
                                 }
@@ -160,7 +156,7 @@ hr {
                                 <td>{{ $data->name }}</td>
                                 <td>{{ $data->date }}</td>
                                 <td>{{ $airportNames }}</td>
-                              
+
                                 @php
                                     $createdAt = $data->created_at;
                                     $updatedAt = $data->updated_at;
@@ -278,7 +274,7 @@ hr {
                                                                     $allAirports = App\Models\Admin\Airport::where('handling_airport', 1)->get();
                                                                 @endphp
                                                                 @foreach ($allAirports as $airport)
-                                                                    <option value="{{ $airport->id }}" 
+                                                                    <option value="{{ $airport->id }}"
                                                                         @if (in_array($airport->id, old('airline_ids', $stationIds)))
                                                                             selected
                                                                         @endif>
@@ -343,7 +339,7 @@ hr {
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-light">
                     <div class="modal-header darkbluebg text-white px-2 py-0">
-                        
+
                         <h5 class="modal-title fs-6 text-white fw-light">
                             <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                             Add Holiday
@@ -371,7 +367,7 @@ hr {
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Station</label>
-                              
+
                                 <div class="input-group">
                                 <select class="multiselect" name="airline_ids[]" multiple="multiple">
                                         @foreach ($airports as $airport)
@@ -382,7 +378,7 @@ hr {
                                     </select>
                                  </div>
                             </div>
-                            
+
 
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Date</label>
@@ -407,8 +403,8 @@ hr {
         </div>
     </form>
 
- 
-    
+
+
 @push('scripts')
 {{-- <script src = "https://code.jquery.com/jquery-3.6.0.min.js" ></script> --}}
 <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
