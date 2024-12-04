@@ -16,7 +16,7 @@ use Illuminate\Support\Facades\Mail;     // For sending email
 use App\Mail\ResetPasswordEmail;
 use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
-
+use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role as ModelsRole;
 
@@ -33,35 +33,43 @@ class UserManagementController extends Controller
     public function userAdminList()
     {
         $roles = ModelsRole::all();
-        $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user'])->get();
+        $employees = Employee::with('staffcompany')
+            ->with(['branch', 'department', 'designation', 'user'])
+            ->get();
 
-        // Exclude dynamically created roles based on employee's name
-        $filteredRoles = $roles->filter(function ($role) use ($employees) {
-            foreach ($employees as $employee) {
-                // Check if the role name contains the employee's first or last name
-                if (stripos($role->name, $employee->first_name) !== false || stripos($role->name, $employee->last_name) !== false) {
-                    return false; // Exclude this role
-                }
-            }
-            return true; // Keep the role if it doesn't contain an employee's name
+        $filteredRoles = $roles->filter(function ($role) {
+            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name);
         });
 
         return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles'));
     }
 
-    // Add this method to your UserManagementController
     public function getRolePermissions(Request $request)
     {
         $roleId = $request->role_id;
+        $employeeId = $request->employee_id;
 
-        // Find the role and its permissions
-        $role = Role::find($roleId);
-        $role_has_permissions = DB::table('role_has_permissions')
-            ->where('role_id', $role->id)
-            ->pluck('permission_id')
-            ->toArray();
+        $employee = Employee::with('user')->find($employeeId);
+        $user = $employee->user;
 
-        // Build the permissionsByModule structure
+        $baseRole = Role::find($roleId);
+
+        $customRoleName = $baseRole->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+        $customRole = Role::where('name', $customRoleName)->first();
+
+        $role_has_permissions = [];
+        if ($customRole) {
+            $role_has_permissions = DB::table('role_has_permissions')
+                ->where('role_id', $customRole->id)
+                ->pluck('permission_id')
+                ->toArray();
+        } else {
+            $role_has_permissions = DB::table('role_has_permissions')
+                ->where('role_id', $baseRole->id)
+                ->pluck('permission_id')
+                ->toArray();
+        }
+
         $modules = Module::with('childModules')->where('parent_id', 0)->get();
         $permissionsByModule = [];
 
@@ -178,28 +186,30 @@ class UserManagementController extends Controller
         ]);
     }
 
-
-
-
-
-
     public function updateUserType(Request $request, $id)
     {
         $employee = Employee::findOrFail($id);
         $selectedAction = $request->input('action');
         $roleId = $request->input('privilege');
         $permissions = $request->input('permissions', []);
-        $newRoleName = $request->input('new_role_name');
-        $user = $employee->user;
 
-        if ($selectedAction) {
-            return $this->handleSpecialActions($employee, $selectedAction, $request);
-        }
+
+        // Remove invalid permissions like NaN or null
+        $permissions = array_filter($permissions, function ($permission) {
+            return is_numeric($permission) && Permission::find($permission);
+        });
 
         $role = Role::find($roleId);
         if (!$role) {
             Flasher::addError('Invalid role selected.');
             return response()->json(['success' => false, 'flash' => true]);
+        }
+
+        $newRoleName = $request->input('new_role_name');
+        $user = $employee->user;
+
+        if ($selectedAction) {
+            return $this->handleSpecialActions($employee, $selectedAction, $request);
         }
 
         $currentPermissions = $role->permissions->pluck('id')->toArray();
@@ -218,19 +228,26 @@ class UserManagementController extends Controller
             return response()->json(['success' => true, 'flash' => true]);
         }
 
-        $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
 
+        $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
         $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
 
-        $newRole->syncPermissions($permissions);
+        $newRole->syncPermissions(array_merge($currentPermissions, $permissions));
 
-        $user->type = $newRole->name;
+        $user->type = $role->name;
         $user->syncRoles([$newRole->name]);
-        $user->save(); 
+        $user->save();
 
         Flasher::addSuccess('New role created and assigned successfully.');
-        return response()->json(['success' => true, 'flash' => true]);
+        return response()->json([
+            'success' => true,
+            'flash' => true,
+            'role' => $role->name,
+            'permissions' => $permissions,
+        ]);
     }
+
+
 
     private function handleSpecialActions($employee, $action, $request)
     {
