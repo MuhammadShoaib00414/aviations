@@ -240,9 +240,9 @@ class LibraryController extends Controller
 
         if ($library->document) {
             $filePath = public_path('storage/attachment/' . $library->document);
-             $library->doc_view = 'view';
-
-            $library->save();
+//             $library->doc_view = 'view';
+//
+//            $library->save();
 
             if (file_exists($filePath)) {
                 return response()->file($filePath, [
@@ -802,6 +802,35 @@ class LibraryController extends Controller
             'flasher' =>Flasher::render(),
             'success' => false,
         ]);
+    }
+
+    public function updateLastViewDocument(Request $request)
+    {
+
+        $library_id = $request->id;
+
+        $user_id = Auth::user()->id;
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+
+        $readAndSign = ReadAndSign::where('library_id', $library_id)->where('employee_id', $employee_id)
+            ->first();
+
+        $library = Library::find($library_id);
+
+        // Ensure the document exists and is not already marked
+        if ($readAndSign) {
+            $readAndSign->viewed_at = now();
+            $library->doc_view = 'view';
+
+            $readAndSign->save();
+            $library->save();
+
+            return response()->json([
+                'success' => true,
+            ]);
+        }
+
+
     }
 
 

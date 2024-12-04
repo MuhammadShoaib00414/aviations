@@ -573,11 +573,16 @@
                                                         <div class="card-body p-2">
                                                             <div class="d-flex align-items-center">
                                                                  <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
+                                                                   <label class="editBtn px-2 rounded me-2 fs-8">
+                                                                        ${document.doc_view === null ? 'Pending' : ''}
+                                                                    </label>
+                                                                    <label class="deleteBtn px-2 rounded me-2 fs-8">
+                                                                        ${document.doc_view === 'view' ? 'Viewed' : ''}
+                                                                    </label>
+
                                                                     <label class="editBtn px-2 rounded me-2 fs-8">
-                                                                            ${document.doc_view === null ? 'Pending' :
-                                                                            document.doc_view === 'view' ? 'Viewed' :
-                                                                            document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
-                                                                     </label>
+                                                                        ${document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
+                                                                    </label>
                                                             </div>
                                                             <div class="d-flex">
                                                                 <h5 class="card-title fs-8 fw-bold me-2">Name:</h5><label class="fs-8">${document.name}</label>
@@ -591,7 +596,7 @@
                                                             </div>
                                                             <hr class="my-1">
                                                             <div class="d-flex">
-                                                                <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-50 text-center me-2 border-0" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
+                                                                <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-50 text-center me-2 border-0" data-id="${document.id}" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
                                                                 <button class="downloadBtn step2 text-white rounded h-30px pt-2 d-inline-block border-0" style="width:40%" data-document="{{ asset('storage/attachment/${document.document}') }}">
                                                                     <i class="fa-download fa-solid fs-2"></i>
                                                                 </button>
@@ -629,11 +634,16 @@
                                 <div class="card-body p-2">
                                     <div class="d-flex align-items-center">
                                         <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                        <label class="editBtn px-2 rounded me-2 fs-8">
-                                                ${document.doc_view === null ? 'Pending' :
-                                                 document.doc_view === 'view' ? 'Viewed' :
-                                                document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
-                                         </label>
+                                          <label class="editBtn px-2 rounded me-2 fs-8">
+                                            ${document.doc_view === null ? 'Pending' : ''}
+                                            </label>
+                                            <label class="deleteBtn px-2 rounded me-2 fs-8">
+                                                ${document.doc_view === 'view' ? 'Viewed' : ''}
+                                            </label>
+
+                                            <label class="editBtn px-2 rounded me-2 fs-8">
+                                                ${document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
+                                            </label>
                                     </div>
                                     <div class="d-flex">
                                         <h5 class="card-title fs-8 fw-bold me-2">Name:</h5>
@@ -649,7 +659,7 @@
                                     </div>
                                     <hr class="my-1">
                                     <div class="d-flex">
-                                        <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-50 text-center me-2 border-0" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
+                                        <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-50 text-center me-2 border-0" data-id="${document.id}" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
                                         <button class="downloadBtn step2 text-white rounded h-30px pt-2 d-inline-block border-0" style="width:40%" data-document="{{ asset('storage/attachment/${document.document}') }}">
                                             <i class="fa-download fa-solid fs-2"></i>
                                         </button>
@@ -731,11 +741,16 @@
                                                  <div class="card-body p-2">
                                                                     <div class="d-flex align-items-center">
                                                                          <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                                                         <label class="editBtn px-2 rounded me-2 fs-8">
-                                                                            ${document.doc_view === null ? 'Pending' :
-                                                                              document.doc_view === 'view' ? 'Viewed' :
-                                                                              document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
-                                                                        </label>
+                                                                          <label class="editBtn px-2 rounded me-2 fs-8">
+                                                                            ${document.doc_view === null ? 'Pending' : ''}
+                                                                            </label>
+                                                                            <label class="deleteBtn px-2 rounded me-2 fs-8">
+                                                                                ${document.doc_view === 'view' ? 'Viewed' : ''}
+                                                                            </label>
+
+                                                                            <label class="editBtn px-2 rounded me-2 fs-8">
+                                                                                ${document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
+                                                                            </label>
                                                                     </div>
                                                                     <div class="d-flex">
                                                                         <h5 class="card-title fs-8 fw-bold me-2">Name:</h5><label
@@ -793,11 +808,16 @@
                                     <div class="card-body p-2">
                                         <div class="d-flex align-items-center">
                                             <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                             <label class="editBtn px-2 rounded me-2 fs-8">
-                                                ${document.doc_view === null ? 'Pending' :
-                                                 document.doc_view === 'view' ? 'Viewed' :
-                                                document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
-                                             </label>
+                                            <label class="editBtn px-2 rounded me-2 fs-8">
+                                            ${document.doc_view === null ? 'Pending' : ''}
+                                            </label>
+                                            <label class="deleteBtn px-2 rounded me-2 fs-8">
+                                                ${document.doc_view === 'view' ? 'Viewed' : ''}
+                                            </label>
+
+                                            <label class="editBtn px-2 rounded me-2 fs-8">
+                                                ${document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
+                                            </label>
                                         </div>
                                         <div class="d-flex">
                                             <h5 class="card-title fs-8 fw-bold me-2">Name:</h5>
@@ -869,9 +889,30 @@
 
                 // View Button Click Event
                 $(document).on('click', '.viewBtn', function() {
+                    var id = $(this).data('id');
+
                     var documentUrl = $(this).data('document');
+
+                    if(id){
+                        $.ajax({
+                            url: '/update-last-viewed-of-document',
+                            type: 'POST',
+                            data: {
+                                _token: $('meta[name="csrf-token"]').attr('content'),
+                                 id: id
+                            },
+                            success: function(response) {
+                                $('.pdfViewer').attr('data', documentUrl);
+                            },
+                            error: function(error) {
+                                console.error('Error updating document view status:', error);
+                            }
+                        });
+                    } else {
+                        $('.pdfViewer').attr('data', documentUrl);
+                    }
                     // Update the modal's object tag to load the PDF
-                    $('.pdfViewer').attr('data', documentUrl);
+
                     // $('#pdfModal').modal('show');
                 });
 
