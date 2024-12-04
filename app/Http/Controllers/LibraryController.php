@@ -241,6 +241,7 @@ class LibraryController extends Controller
         if ($library->document) {
             $filePath = public_path('storage/attachment/' . $library->document);
              $library->doc_view = 'view';
+
             $library->save();
 
             if (file_exists($filePath)) {
@@ -308,13 +309,12 @@ class LibraryController extends Controller
     }
 
 
-
-
-
-
     public function storeLibrary(Request $request)
     {
-        $time_limit = date('Y-m-d H:i:s', $request->input('time_limit'));
+        $time_limit = null;
+        if ($request->input('time_limit') != null) {
+            $time_limit = date('Y-m-d H:i:s', $request->input('time_limit'));
+        }
 
 
         $name = Auth::user()->name;
@@ -433,13 +433,6 @@ class LibraryController extends Controller
 //            return redirect()->route('admin.library.index')->with('success', 'Library added successfully');
 
     }
-
-
-
-
-
-
-
 
 
 
@@ -566,47 +559,106 @@ class LibraryController extends Controller
     function ReadAndSign_filter(Request $request)
     {
         if ($request->ajax()) {
-            $data = ReadAndSign::join('hrm_employees', 'read_and_sign.user_id', '=', 'hrm_employees.user_id')
-                ->join('users', 'users.id', '=', 'hrm_employees.user_id')
-                ->join('airports', 'airports.id', '=', 'users.airport_id') // Join with airports table
-                ->join('departments', 'hrm_employees.department_id', '=', 'departments.id')
-                ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
-                ->join('users as assignee', 'read_and_sign.user_id', '=', 'assignee.id')  // For the assigned user
-                ->join('users as assigner', 'read_and_sign.assigned_by', '=', 'assigner.id')  // For the user who assigned
-                ->select(
-                    'read_and_sign.*',
-                    // 'airports.name as station', // Use the name column from airports table
-                    DB::raw("CONCAT(airports.icao_code, ' | ', airports.iata_code) as station"), // Concatenate icao_code and iata_code
-                    'departments.name as department',
-                    'positions.name as position',
-                    'hrm_employees.name as staff',  // Assigned employee's name
-                    'assigner.name as user_name',  // Get the name of the user who assigned the task
-                    'read_and_sign.created_at'
-                )
+            $libraryIds = ReadAndSign::with('library')
+                ->whereHas('library', function ($query) use ($request) {
+                    $query->whereNull('airline_id'); // Filter for null airline_id
+                })
+                ->pluck('library_id')
+                ->unique(); // Ensure uniqueness of library IDs
+
+
+            $data = Library::with('readAndSign', 'libraryLocations')
+                ->whereIn('id', $libraryIds)
                 ->get();
+
+
 
             return DataTables::of($data)
                 ->addIndexColumn()
-                ->addColumn('station', function ($row) {
-                    return $row->station;
+                ->addColumn('library', function ($row) {
+                    return $row->name;
                 })
+                ->addColumn('station', function ($row) {
+                    $locationIds = $row->libraryLocations->pluck('location_id')->toArray();
+
+                    $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
+                    $locationNames = $locationNames->map(function ($airport) {
+                        return $airport->iata_code . ' | ' . $airport->icao_code;
+                    })->toArray();
+                    return implode(', ', $locationNames);
+                })
+
+                ->addColumn('view_staff', function ($row) {
+                    $route_url = route('admin.viewStaff.index', ['id' => $row->id]);
+                    return $route_url;
+                })
+
                 ->addColumn('department', function ($row) {
-                    return $row->department;
+                    $department_id = $row->readAndSign->first()->department_id;
+                    $department = DB::table('departments')->where('id', $department_id)->first();
+                    return $department->name ?? '-';
                 })
                 ->addColumn('position', function ($row) {
-                    return $row->position;
+                    $position_id = $row->readAndSign->first()->position_id;
+                    $position = DB::table('positions')->where('id', $position_id)->first();
+                    return $position->name ?? '-';
                 })
                 ->addColumn('staff', function ($row) {
-                    return $row->staff;
+                    $user_id = $row->readAndSign->first()->user_id;
+                    $user = User::where('id', $user_id)->first();
+                    return $user->name ?? '-';
                 })
                 ->addColumn('user_name', function ($row) {  // Show the name of the user who assigned the task
-                    return $row->user_name;
+                    return $row->created_by_user ?? '-';
                 })
                 ->addColumn('created_at', function ($row) {
                     return $row->created_at;  // Show the creation date/time
                 })
                 ->make(true);
         }
+    }
+
+    public function viewStaff($id, Request $request){
+        $library = Library::findOrFail($id);
+        $readAndSign = ReadAndSign::where('library_id', $id)->get();
+
+        if ($request->ajax()) {
+            return DataTables::of($readAndSign)
+                ->addIndexColumn()
+                ->addColumn('staff', function ($row) {
+                    $employee = Employee::where('user_id', $row->user_id)->first();
+                    return $employee ? $employee->name : 'N/A';
+                })
+                ->addColumn('station', function ($row) {
+                    $locationIds = LibraryLocation::where('library_id', $row->library_id)->pluck('location_id')->toArray();
+                    $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
+                    $locationNames = $locationNames->map(function ($airport) {
+                        return $airport->iata_code . ' | ' . $airport->icao_code;
+                    })->toArray();
+                    return implode(', ', $locationNames);
+                })
+                ->addColumn('viewed_at', function ($row) {
+                    if ($row->viewed_at) {
+                        // Return tick mark and formatted date
+                        return '✔️' . date('d M y H:i', strtotime($row->viewed_at));
+                    } else {
+                        // Return cross mark if not set
+                        return '❌';
+                    }
+                })
+                ->addColumn('signed_at', function ($row) {
+                    if ($row->signed_at) {
+                        // Return tick mark and formatted date
+                        return '✔️' . date('d M y H:i', strtotime($row->signed_at));
+                    } else {
+                        // Return cross mark if not set
+                        return '❌';
+                    }
+                })
+                ->make(true);
+        }
+
+        return view('pages.apps.library.view-staff', compact('library' ));
     }
 
 
@@ -730,7 +782,6 @@ class LibraryController extends Controller
 
         // Ensure the document exists and is not already marked
         if ($readAndSign) {
-            $readAndSign->viewed_at = now();  // Mark the document as viewed
             $readAndSign->signed_at = now();
             $library->doc_view = 'yes';
             $library->signed_at = now();
