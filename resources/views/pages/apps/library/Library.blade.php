@@ -1,7 +1,7 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title')
-    Library
+    Library Settings
     @endsection
     <div id="flash-message-container">
         {!! Flasher::render() !!}
@@ -11,7 +11,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">Library</a></li>
+                <li><a href="#" class="secondStep">Library Settings</a></li>
             </ul>
         </div>
     </div>

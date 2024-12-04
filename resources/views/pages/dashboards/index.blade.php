@@ -104,7 +104,7 @@
             <!--begin::Card widget 17-->
             <div class="card card-flush max-height-scrool h-md-100">
                 <!--begin::Header-->
-                <div class="card-header pt-5">
+                <div class="card-header pt-5 px-5">
                     <!--begin::Title-->
                     <h3 class="card-title align-items-start flex-column">
                         <span class="card-label fw-bold text-gray-900">Read & Sign</span>
@@ -122,7 +122,7 @@
                 </div>
                 <!--end::Header-->
                 <!--begin::Body-->
-                <div class="card-body pt-0 pb-0" id="readAndSignContainer">
+                <div class="card-body py-0 px-4" id="readAndSignContainer">
 
                 </div>
 
@@ -149,9 +149,9 @@
                     <!--begin::Header-->
                     <div class="d-flex justify-content-around align-item-center">
                         <!--begin::Section-->
-                        <a class="text-dark fw-bold fs-6 me-2">Title</a>
-                        <a class="text-dark fw-bold fs-6 me-2">DOI</a>
-                        <a class="text-dark fw-bold fs-6 me-2">DEX</a>
+                        <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">Title</a>
+                        <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DOI</a>
+                        <a class="text-center text-dark fw-bold fs-6 me-2 w-100px">DEX</a>
                         <!--end::Section-->
                     </div>
                     <!--end::Header-->
@@ -163,11 +163,11 @@
                         @foreach ($licenceAproval as $license)
                             <!--begin::Item-->
                             <div class="d-flex flex-stack">
-                                <a class="text-dark fw-bold fs-6 me-2 w-200px">{{ $license->license->name }}</a>
+                                <a class="text-dark fw-bold fs-8 me-2 w-100px text-wrap">{{ $license->license->name }}</a>
                                 <a
-                                    class="text-dark fw-bold fs-6 me-2 w-100px">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a>
+                                    class="text-dark fw-bold fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->doi)->format('d M, Y') }}</a>
                                 <a
-                                    class="text-dark fw-bold fs-6 me-2 w-100px">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
+                                    class="text-dark fw-bold fs-8 me-2 w-100px text-nowrap">{{ \Carbon\Carbon::parse($license->dex)->format('d M, Y') }}</a>
                             </div>
                             <!--end::Item-->
 
