@@ -529,6 +529,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/get-gsrm-documents', [LibraryController::class, 'getGsrmDocuments']);
         Route::get('/get-document-library', [LibraryController::class, 'getDocuments']);
         Route::post('/update-last-viewed-read-sign', [LibraryController::class, 'updateLastViewedReadSign'])->name('update-last-viewed-read-sign');
+        Route::post('/update-last-viewed-of-document', [LibraryController::class, 'updateLastViewDocument']);
 
 
 
@@ -540,9 +541,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/add-aircraft', 'pages.apps.aircraft.add-aircraft');
         Route::view('/add-fleet', 'pages.apps.aircraft.add-fleet');
         Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
-        Route::get('/Read&Sign', [LibraryController::class, 'ReadAndSign_index'])->name('ReadAndSign.index');
+        Route::get('/Read&Sign', [LibraryController::class, 'ReadAndSign_index'])->name('readAndSign.index');
         Route::get('/read-and-sign-filter', [LibraryController::class, 'ReadAndSign_filter'])->name('ReadAndSign_filter.index');
         Route::get('/airline-read-and-sign-filter', [AirlineLibraryController::class, 'ReadAndSign_filter'])->name('Airline_ReadAndSign_filter.index');
+        Route::get('/view-staff/{id}', [LibraryController::class, 'viewStaff'])->name('viewStaff.index');
 
 
         //Modules
