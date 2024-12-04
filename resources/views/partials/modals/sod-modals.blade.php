@@ -13,18 +13,18 @@
     <div class="row">
         <div class="col-lg-12 staff-container p-0 mh-500px min-h-175px" data-type="">
             @if (!empty($rosterservices))
-                <table class="table-responsive border-bottom w-100 tableStandard" id="sodTable">
+                <table class="table-responsive border-bottom w-100 tableStandard" id="sodTable" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                     <thead>
                         <tr>
-                            <th class="fw-bold text-center fs-6 text-dark bg-gray-200">SLA
+                            <th class="fw-light text-center fs-7 text-dark bg-gray-200" style="font-weight: 300 !important">SLA
                             </th>
-                            <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                            <th class="fw-light text-center fs-7 text-dark bg-gray-200" style="font-weight: 300 !important">
                                 Staff</th>
-                            <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                            <th class="fw-light text-center fs-7 text-dark bg-gray-200" style="font-weight: 300 !important">
                                 Start Time</th>
-                            <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                            <th class="fw-light text-center fs-7 text-dark bg-gray-200" style="font-weight: 300 !important">
                                 Release Time</th>
-                            <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                            <th class="fw-light text-center fs-7 text-dark bg-gray-200" style="font-weight: 300 !important">
                                 Duration</th>
                         </tr>
                     </thead>
@@ -111,38 +111,38 @@
                                             ->get();
                                     @endphp
                                     <tr class="bgLightYellow ">
-                                        <td class="fw-bold text-center fs-6"><span
-                                                class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">
+                                        <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;"><span
+                                                class="label font-sm label-warning-ActStaff rounded px-1 text-light fw-normal fs-9">
                                                 {{ $service_name->abbr ?? 'N/A' }}</span>
                                         </td>
-                                        <td class="fw-bold text-center fs-6">
+                                        <td class="fw-bold fs-6">
 
                                             <span
-                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 darkbluebg text-light py-1 rounded">
+                                                class="label label-warning-ActStaff rounded px-1 text-light fw-normal fs-9 darkbluebg text-light rounded">
                                                 {{ $service?->arrival_service == 1 ? 'ARRIVAL' : 'DEPARTURE' }}</span>
                                             <span class="label fw-bold fs-9 text-dark ps-3">Required :
                                                 {{ count($employees) }}</span>
                                         </td>
-                                        <td class="fw-bold text-center fs-6">
+                                        <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                             <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-2">SLA</span>
+                                                class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 ms-2">SLA</span>
                                             <span class="label fw-bold fs-9 text-dark ps-3">
                                                 {{ $employeeroster && $employeeroster->sla_time_in
                                                     ? \Carbon\Carbon::parse($employeeroster->sla_time_in)->format('j-M-y H:i')
                                                     : '' }}
                                             </span>
                                         </td>
-                                        <td class="fw-bold text-center fs-6">
+                                        <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                             <span
-                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-2">SLA</span>
+                                                class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 ms-2">SLA</span>
                                             <span
                                                 class="label fw-bold fs-9 text-dark ps-3">{{ $employeeroster && $employeeroster->sla_time_out
                                                     ? \Carbon\Carbon::parse($employeeroster->sla_time_out)->format('j-M-y H:i')
                                                     : '' }}</span>
                                         </td>
-                                        <td class="fw-bold text-center fs-6">
+                                        <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                             <!-- <span
-                                                                                                                                                                                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span> -->
+                                                                                                                                                                                                                class="label label-warning-ActStaff rounded px-1 text-light fw-normal fs-9 ms-10">ACT</span> -->
                                             <span class="label fw-bold fs-9 text-dark ps-3">
                                                 {{ $durationDifference ?? '0' }}</span>
                                         </td>
@@ -150,24 +150,24 @@
 
 
                                     <tr class="cursor-pointer" style="display:none">
-                                        <td>{{ $j++ }}</td>
-                                        <td>{{ $service_name->abbr ?? 'N/A' }}</td>
-                                        <td>
+                                        <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">{{ $j++ }}</td>
+                                        <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">{{ $service_name->abbr ?? 'N/A' }}</td>
+                                        <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
 
 
                                             {{ $employeeroster && $employeeroster->time_in
                                                 ? \Carbon\Carbon::parse($employeeroster->time_in)->format('j-M-y H:i')
                                                 : '' }}
                                         </td>
-                                        <td>
+                                        <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
 
                                             {{ $employeeroster && $employeeroster->time_out
                                                 ? \Carbon\Carbon::parse($employeeroster->time_out)->format('j-M-y H:i')
                                                 : '' }}
                                         </td>
 
-                                        <td>{{ $durationDifference ?? '0' }}</td>
-                                        <!-- <td>{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
+                                        <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">{{ $durationDifference ?? '0' }}</td>
+                                        <!-- <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">{{ $service_sla_data->dep_staff_req ?? '0' }}</td>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 <td>{{ $service_sla_data->dep_staff_min ?? '0' }}</td>
                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 <td>{{ $employeeCount ?? '0' }}</td> -->
                                     </tr>
@@ -200,8 +200,8 @@
                                                     ->format('%h:%i');
                                             @endphp
 
-                                            <td class="text-center  text-center text-nowrap">{{ $index + 1 }}</td>
-                                            <td class="text-center text-nowrap">
+                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;" class="text-center  text-center text-nowrap">{{ $index + 1 }}</td>
+                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;" class="text-nowrap">
 
                                                 {{ $airport_name->iata_code ?? 'N/A' }} -
 
@@ -210,33 +210,33 @@
 
 
                                             </td>
-                                            <td class="text-center text-nowrap">
+                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;" class="text-center text-nowrap">
 
                                                 <div class="fs-9 ">
                                                     <span
-                                                        class="label label-warning-PlnStaff rounded p-1 text-light fw-normal me-3 fs-9">PLN</span>
+                                                        class="label label-warning-PlnStaff rounded px-1 text-light fw-normal me-3 fs-9">PLN</span>
                                                     {{ $emp && $emp->time_in ? \Carbon\Carbon::parse($emp->time_in)->format('j-M-y H:i') : '' }}
                                                 </div>
                                                 <div class="fs-9 mt-2">
                                                     <span
-                                                        class="label label-warning-ActStaff mt-2 rounded p-1 text-light fw-normal me-3 fs-9">ACT</span>
+                                                        class="label label-warning-ActStaff mt-2 rounded px-1 text-light fw-normal me-3 fs-9">ACT</span>
                                                     {{ $emp && $emp->actual_time_in ? \Carbon\Carbon::parse($emp->actual_time_in)->format('j-M-y H:i') : '' }}
                                                 </div>
                                             </td>
-                                            <td class="text-center text-nowrap">
+                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;" class="text-center text-nowrap">
                                                 <div class="fs-9 ">
                                                     <span
-                                                        class="label label-warning-PlnStaff rounded p-1 text-light fw-normal me-3 fs-9">PLN</span>
+                                                        class="label label-warning-PlnStaff rounded px-1 text-light fw-normal me-3 fs-9">PLN</span>
                                                     {{ $emp && $emp->time_out ? \Carbon\Carbon::parse($emp->time_out)->format('j-M-y H:i') : '' }}
                                                 </div>
                                                 <div class="fs-9 mt-2">
                                                     <span
-                                                        class="label label-warning-ActStaff mt-2 rounded p-1 text-light fw-normal me-3 fs-9">ACT</span>
+                                                        class="label label-warning-ActStaff mt-2 rounded px-1 text-light fw-normal me-3 fs-9">ACT</span>
                                                     {{ $emp && $emp->actual_time_out ? \Carbon\Carbon::parse($emp->actual_time_out)->format('j-M-y H:i') : '' }}
                                                 </div>
                                             </td>
                                             </td>
-                                            <td class="text-center text-nowrap">
+                                            <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;" class="text-center text-nowrap">
                                                 <div class="fs-9 ">
                                                     {{ $diffInHoursAndMinutesPLN }}
                                                 </div>
