@@ -118,7 +118,7 @@
                     <div class="d-flex">
                         <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"
                             value="sector1"> -->
-                            <select class="multiselect" name="itinerary[]" multiple="multiple">
+                        <select class="multiselect" name="itinerary[]" multiple="multiple">
                             @foreach ($delayFlights->unique('itinerary') as $data)
                                 <option value="{{ $data->itinerary }}">
                                     {{ $data->itinerary }}
@@ -129,7 +129,7 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class="mb-0 w-60px">Flight Number</label>
+                        <label class="mb-0 w-90px">Flight Number</label>
                     </div>
                     <div class="d-flex">
                         <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
@@ -155,7 +155,7 @@
                 </div>
                 <div class="col mx-4 mt-4   ">
                     <label class="my-0 ms-2">To </label>
-                    <input class="datepicker input  rounded h-25px" id="input4"  name="to_date">
+                    <input class="datepicker input  rounded h-25px" id="input4" name="to_date">
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
@@ -164,6 +164,7 @@
                     <div class="d-flex">
                         <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
                         <select class="input  rounded h-25px ms-2" name="year" class="fillter">
+                            <option value="">Select Year</option>
                             @foreach ($years as $year)
                                 <option value="{{ $year }}">{{ $year }}</option>
                             @endforeach
@@ -176,7 +177,8 @@
                     </div>
                     <div class="d-flex">
                         <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
-                        <select class="input  rounded h-25px ms-2 "  name="fillter"   class="fillter">
+                        <select class="input  rounded h-25px ms-2 " name="fillter" class="fillter">
+                            <option value="">Select Month</option>
                             @foreach ($months as $monthNumber => $monthName)
                                 <option value="{{ $monthNumber }}">{{ $monthName }}</option>
                             @endforeach
@@ -189,8 +191,10 @@
                         <label class="mb-0 w-60px">Period</label>
                     </div>
                     <div class="d-flex">
+
                         <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
-                        <select class="input  rounded h-25px ms-2" name="fillter"  class="fillter">
+                        <select class="input  rounded h-25px ms-2" name="fillter" class="fillter">
+                            <option value="">Select Period</option>
                             <option>Yearly</option>
                             <option>Monthly</option>
                             <option>Daily</option>
@@ -267,9 +271,9 @@
             <div class="row">
                 <div class="col-6 mt-4">
                     <div class="BlueBg px-2 py-1 text-light">Punctuality</div>
-                    
+
                     <div class="data-table table-responsive  ">
-                        <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
+                        <!-- <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
                             <thead>
                                 <tr>
                                     <th class="text-center align-middle text-nowrap px-5" colspan="2">Time</th>
@@ -326,7 +330,41 @@
                                     <td>100%</td>
                                 </tr>
                             </tbody>
-                        </table>
+                        </table> -->
+
+
+
+                        <!-- <table id="filteredResults" class="table dataTable no-footer mt-4 align-middle tableStandard">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle text-nowrap px-5" colspan="2">Time</th>
+                                    <th class="text-center align-middle text-nowrap px-5">No.</th>
+                                    <th class="text-center align-middle text-nowrap px-5">%</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="4" class="text-center loading-data">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table> -->
+
+                        <div class="data-table table-responsive">
+                            <table class="table table-bordered table-striped align-middle" id="filteredResult">
+                                <thead>
+                                    <tr class="text-center">
+                                        <th></th>
+                                        <th class="text-nowrap px-4">Time</th>
+                                        <th class="text-nowrap px-4">No.</th>
+                                        <th class="text-nowrap px-4">%</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+
+
+
                     </div>
                 </div>
                 <div class="col-6 mt-4">
@@ -408,7 +446,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="data-table table-responsive  ">
+                    <!-- <div class="data-table table-responsive  ">
                         <table class="table  dataTable no-footer mt-4 align-middle tableStandard" style="height: 146px">
                             <thead>
                                 <tr>
@@ -450,7 +488,28 @@
                                 </tr>
                             </tbody>
                         </table>
+                    </div> -->
+
+                    <div class="data-table table-responsive">
+                        <table id="delayCodeTable" class="table dataTable no-footer mt-4 align-middle tableStandard">
+                            <thead>
+                                <tr>
+                                    <th class="text-center align-middle text-nowrap px-5">Code</th>
+                                    <th class="text-center align-middle text-nowrap px-5">Reason</th>
+                                    <th class="text-center align-middle text-nowrap px-5">No.</th>
+                                    <th class="text-center align-middle text-nowrap px-5">%</th>
+                                </tr>
+
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="4" class="text-center loading-data">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
+
+
                 </div>
             </div>
             <div class="row">
@@ -601,6 +660,155 @@
                     $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
                 });
             });
+
+
+            // On click of the Generate button
+            $(document).ready(function () {
+                // On click of the Generate button
+                $('#generateBtn').on('click', function (e) {
+                    e.preventDefault(); // Prevent form submission
+
+                    var filters = {
+                        airline_id: $("select[name='airline_id']").val(),
+                        airport_id: $("select[name='airport_id']").val(),
+                        type: $("select[name='type']").val(),
+                        sector: $("select[name='sector']").val(),
+                        flight_id: $("select[name='flight_id']").val(),
+                        from_date: $("input[name='from_date']").val(),
+                        to_date: $("input[name='to_date']").val(),
+                        year: $("select[name='year']").val(),
+                        month: $("select[name='month']").val(),
+                        period: $("select[name='period']").val(),
+                    };
+
+                    // AJAX request to fetch filtered data
+                    $.ajax({
+                        url: '/get-opt-punctuality-data', // Your backend route
+                        type: 'GET',
+                        data: filters,
+                        success: function (data) {
+                            fetchDataAndInitChart();
+                            // Update the page with the filtered data
+                            $('#filteredResult').html(data); // Assuming your results are inside this container
+                        }
+                    });
+                });
+
+
+            });
+
+            $(document).ready(function () {
+                var staffList = $('#filteredResult').DataTable({
+                    processing: true,
+                    serverSide: false,
+                    paging: false, // No pagination needed for this table
+                    ajax: {
+                        url: "{{ url('get-opt-punctuality-data') }}",
+                        type: "GET",
+                        data: function (d) {
+                            d.airline_id = $('select[name="airline_ids[]"]').val();
+                            d.airport_id = $('select[name="airport_id[]"]').val();
+                            d.type = $('select[name="type[]"]').val();
+                            d.from_date = $('input[name="from_date"]').val();
+                            d.to_date = $('input[name="to_date"]').val();
+                        }
+                    },
+                    columns: [
+                        {
+                            data: 'color_class',
+                            render: function (data) {
+                                return `<div class="colorBox w-60px h-20px ${data}"></div>`;
+                            },
+                            orderable: false,
+                            searchable: false,
+                        },
+                        { data: 'time_category', className: 'text-center align-middle' },
+                        { data: 'count', className: 'text-center align-middle' },
+                        {
+                            data: 'percentage',
+                            className: 'text-center align-middle',
+                            render: function (data) {
+                                return data + '%';
+                            },
+                        },
+                    ],
+                });
+
+
+                $('#search-input').on('keyup', function () {
+                    staffList.search($(this).val()).draw();
+                });
+                $('.multiselect, .datepicker, input[name="fillter"], .fillter, year').on('change', function () {
+                    //  fetchDataAndInitChart();
+                    staffList.ajax.reload();
+                });
+            });
+
+
+            function getBgColorClass(timeCategory) {
+                if (timeCategory === "On-Time") return "bg-success";
+                if (timeCategory === "Within 15 mins") return "bg-success bg-opacity-50";
+                if (timeCategory === "Within 30 mins") return "bg-danger bg-opacity-25";
+                if (timeCategory === "Within 60 mins") return "bg-danger bg-opacity-50";
+                if (timeCategory === "Above 60 mins") return "bg-danger";
+                return "";
+            }
+
+            //     $(document).ready(function () {
+            //         loadDelayCodeData(filters);
+            //         // Bind Generate button click event
+            //         $('#generateBtn').click(function () {
+            //             const filters = {
+            //                 from_date: $('[name="from_date"]').val(),
+            //                 to_date: $('[name="to_date"]').val(),
+            //                 year: $('[name="year"]').val(),
+            //                 month: $('[name="month"]').val(),
+            //             };
+            //             loadDelayCodeData(filters);
+            //         // });
+
+            //         function loadDelayCodeData(filters = {}) {
+            //             const tbody = $('#delayCodeTable tbody');
+
+            //             // Show loading indicator in table
+            //             tbody.html('<tr><td colspan="4" class="text-center loading-data">Loading...</td></tr>');
+
+            //             $.ajax({
+            //                 url: '/get-opt-delaycode-data', // Backend route
+            //                 type: 'GET',
+            //                 data: filters, // Pass filters to the backend
+            //                 success: function (response) {
+            //                     $('.loading-data').hide(); // Hide loading indicator
+            //                     tbody.empty(); // Clear existing rows
+
+            //                     if (response.data.length > 0) {
+            //                         // Populate table with response data
+            //                         response.data.forEach(function (item) {
+            //                             const row = `
+            //                             <tr>
+            //                                 <td class="text-start ps-3 text-nowrap">${item.code}</td>
+            //                                 <td class="text-start text-nowrap">${item.reason}</td>
+            //                                 <td class="text-center">${item.count}</td>
+            //                                 <td class="text-center">${item.percentage}</td>
+            //                             </tr>
+            //                         `;
+            //                             tbody.append(row);
+            //                         });
+            //                     } else {
+            //                         tbody.html('<tr><td colspan="4" class="text-center">No data available</td></tr>');
+            //                     }
+            //                 },
+            //                 error: function (xhr) {
+            //                     console.error('An error occurred while fetching delay code data:', xhr.responseText);
+            //                     tbody.html('<tr><td colspan="4" class="text-center text-danger">Error loading data</td></tr>');
+            //                 }
+            //             });
+            //         }
+            //     });
+            // });
+
+
+
         </script>
     @endpush
 </x-default-layout>
@@ -619,4 +827,172 @@
             });
         });
     });
+
+
+    // Initialize the chart
+    var KTChartsWidget27_5 = function () {
+    var chart = {
+        self: null,
+        rendered: false
+    };
+
+    // Private methods
+    var initChart = function (chart, dynamicData) {
+        var element = document.getElementById("kt_charts_widget_27_5");
+
+        if (!element) {
+            return;
+        }
+
+        var labelColor = KTUtil.getCssVariableValue('--bs-gray-800');
+        var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
+        var maxValue = Math.max(...dynamicData.values);
+
+        var options = {
+            series: [{
+                name: 'Percentage',
+                data: dynamicData.values // Dynamic percentages
+            }],
+            chart: {
+                fontFamily: 'inherit',
+                type: 'bar',
+                height: 250,
+                toolbar: {
+                    show: false
+                }
+            },
+            plotOptions: {
+                bar: {
+                    borderRadius: 2,
+                    horizontal: true,
+                    distributed: true,
+                    barHeight: 30,
+                }
+            },
+            dataLabels: {
+                enabled: true,
+                textAnchor: 'start',
+                offsetX: 0,
+                formatter: function (val) {
+                    return `${val}%`; // Display percentage
+                },
+                style: {
+                    fontSize: '12px',
+                    fontWeight: '600',
+                    align: 'left',
+                }
+            },
+            legend: {
+                show: false
+            },
+            colors: ['#50CD89', '#50cd898f', '#f1416c3d', '#f1416c94', '#f1416c'],
+            xaxis: {
+                categories:  ["On-Time", "Within 15 mins", 'Within 30 mins', 'Within 60 mins', 'Above 60 mins'],//dynamicData.categories, // Dynamic categories
+                labels: {
+                    style: {
+                        colors: labelColor,
+                        fontSize: '14px',
+                        fontWeight: '600',
+                        align: 'left'
+                    }
+                },
+                axisBorder: {
+                    show: false
+                }
+            },
+            yaxis: {
+                labels: {
+                    style: {
+                        colors: labelColor,
+                        fontSize: '14px',
+                        fontWeight: '600'
+                    },
+                    offsetY: 2,
+                    align: 'left'
+                }
+            },
+            grid: {
+                borderColor: borderColor,
+                xaxis: {
+                    lines: {
+                        show: true
+                    }
+                },
+                yaxis: {
+                    lines: {
+                        show: true
+                    }
+                },
+                strokeDashArray: 4
+            },
+            tooltip: {
+                style: {
+                    fontSize: '12px'
+                },
+                y: {
+                    formatter: function (val) {
+                        return `${val}%`;
+                    }
+                }
+            }
+        };
+
+        chart.self = new ApexCharts(element, options);
+
+        setTimeout(function () {
+            chart.self.render();
+            chart.rendered = true;
+        }, 200);
+    };
+
+    // Fetch data from API and initialize chart
+    var fetchDataAndInitChart = function () {
+        fetch("{{ url('get-opt-punctuality-data') }}", {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json'
+            }
+        })
+            .then(response => response.json())
+            .then(response => {
+                console.log(response); // Debug API response
+
+                // Extract necessary data
+                var dynamicData = {
+                    // categories: response.data.slice(0, 5).map(item => item.time_category), // First 5 categories (excluding "Total")
+                    values: response.data.slice(0, 5).map(item => item.percentage) // Corresponding percentages
+                };
+                initChart(chart, dynamicData);
+            })
+            .catch(error => {
+                console.error('Error fetching data:', error);
+            });
+    };
+
+    // Public methods
+    return {
+        init: function () {
+            fetchDataAndInitChart();
+
+            // Update chart on theme mode change
+            KTThemeMode.on("kt.thememode.change", function () {
+                if (chart.rendered) {
+                    chart.self.destroy();
+                }
+
+                fetchDataAndInitChart();
+            });
+        }
+    }
+}();
+
+// Initialize the chart
+// KTChartsWidget27_5.init();
+
+
 </script>
+
+
+<style scoped>
+
+</style>
