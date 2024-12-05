@@ -74,7 +74,7 @@
             position: absolute;
             top: 19px;
             left: 0;
-            width: 10px;
+            width: 7px;
             height: 1px;
             margin: auto;
             content: '';
@@ -126,13 +126,29 @@
             font-size: 0px !important
         }
 
-        details[open] summary{
-            /* Your styles here */
+        .tree summary.active {
             background-color: rgb(244, 244, 112) !important;
         }
-        details[open] summary ul li details summary{
-            /* Your styles here */
-            background-color: rgb(244, 185, 112) !important;
+
+        /* Smooth transition for better effect */
+        .tree summary {
+            transition: all 0.3s ease;
+        }
+
+        #gsrm-library.active:after {
+            position: absolute;
+            top: 124px;
+            bottom: 0;
+            left: 22px;
+            width: 1px;
+            height: 60px;
+            z-index: 9;
+            content: '';
+            background-color: #666;
+        }
+
+        #gsrm-libraryTab.active ul .tree.position-relative.mt-2.py-3.px-0.fs-8.fw-normal.card.d-none {
+            display: block !important;
         }
     </style>
     <div class="row p-2">
@@ -146,8 +162,8 @@
             <hr class="mt-0">
             <ul class="menu flex-column" role="tablist">
                 <div id="back-btn" class="d-none" role="presentation">
-                    <button class="border-0 bg-transparent " data-bs-toggle="tab" href="#backTab"
-                    aria-selected="true" role="tab" tabindex="-1"><i class="fa-arrow-left fa-solid"
+                    <button class="border-0 bg-transparent " data-bs-toggle="tab" href="#backTab" aria-selected="true"
+                        role="tab" tabindex="-1"><i class="fa-arrow-left fa-solid"
                             style="color: red !important"></i></button>
                 </div>
                 <li class="darkbluebg text-white" role="presentation"><a data-bs-toggle="tab" href="#gsrm-libraryTab"
@@ -179,7 +195,8 @@
 
                     <ul class="menu flex-column">
                         <div class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card">
-                            <div class="mt-3 mx-2">
+                            <button class="submitButton submitButton-green ms-6 w-95px">Read & Sign</button>
+                            <div class="mx-2">
                                 <ul class="mb-1">
                                     @foreach ($folders as $folder)
                                         <li class="gsrmBoxes">
@@ -234,6 +251,7 @@
 
                 {{-- Airline Library --}}
                 <div class="tab-pane fade" role="tabpanel" id="airline-libraryTab">
+                    <button class="submitButton submitButton-green ms-6 w-95px">Read & Sign</button>
                     <ul class="menu flex-column">
                         @foreach ($airlines as $airline)
                             <li>
@@ -243,7 +261,9 @@
                                 </a>
 
                                 <div id="tree-container-{{ $airline->id }}"
-                                    class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card">
+                                    class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card d-none">
+                                    <button class="submitButton submitButton-green ms-6 w-95px">Read & Sign</button>
+
                                     <div class="mt-3 mx-2">
                                         <ul class="mb-1">
                                             @foreach ($airline->folders as $folder)
@@ -344,7 +364,35 @@
 
                                             {{-- Document --}}
                                             <div class="documents-container mt-2">
+                                                <div class="table-responsive">
+                                                    <table class="table tableStandard">
+                                                        <thead>
+                                                            <tr>
+                                                                <th>No</th>
+                                                                <th>Name</th>
+                                                                <th>Edition No</th>
+                                                                <th>Issue Date</th>
+                                                                <th>Viewed at</th>
+                                                                <th>Signed at</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>1</td>
 
+                                                                <td>${document.name}</td>
+
+                                                                <td>${document.edition_no}</td>
+
+                                                                <td>${document.issue_date}</td>
+
+                                                                <td></td>
+                                                           
+                                                                <td> ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
 
                                         </div>
@@ -435,7 +483,7 @@
                     <div class="row">
                         <div class="col-sm-12 d-flex mt-2">
                             <label class="w-100px"><b>Status:</b></label><label
-                                class="editBtn px-2 rounded me-2 fs-8">Pending</label>
+                                class="editBtn px-1 rounded fs-8">Pending</label>
                             <label class="step2 text-white px-2 fs-8 rounded me-2">Viewed</label>
                             <label class="deleteBtn px-2 rounded">Expired</label>
                         </div>
@@ -457,76 +505,76 @@
             </div>
         </div>
     </div>
-
-    <script>
-        document.addEventListener("DOMContentLoaded", function() {
-
-            const gsrmLibrary = document.getElementById("gsrm-library");
-            const airlineLibrary = document.getElementById("airline-library");
-            const backButton = document.getElementById("back-btn");
-            const treeContainer = document.getElementById("tree-container");
-            const menuItems = document.querySelector(".menu");
-
-            // Event for GSRM Library link
-            gsrmLibrary.addEventListener("click", function(e) {
-                e.preventDefault();
-                gsrmLibrary.parentElement.classList.remove("d-none");
-                airlineLibrary.parentElement.classList.add("d-none");
-                backButton.classList.remove("d-none");
-            });
-
-            // Event for Airline Library link
-            airlineLibrary.addEventListener("click", function(e) {
-                e.preventDefault();
-                gsrmLibrary.parentElement.classList.add("d-none");
-                backButton.classList.remove("d-none");
-            });
-
-
-            // Event for Back button
-            backButton.addEventListener("click", function() {
-                gsrmLibrary.parentElement.classList.remove("d-none");
-                airlineLibrary.parentElement.classList.remove("d-none");
-                backButton.classList.add("d-none");
-                treeContainer.classList.add("d-none");
-            });
-
-        });
-    </script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Get all airline images
-            const airlineImages = document.querySelectorAll('.airlineBox');
-
-            // Add click event listener to each airline image
-            airlineImages.forEach(image => {
-                image.addEventListener('click', function(event) {
-                    // Get the airline ID
-                    const airlineId = image.closest('li').querySelector('.tree').id.replace(
-                        'tree-container-', '');
-
-                    // Toggle the visibility of the corresponding folder
-                    const folder = document.getElementById('tree-container-' + airlineId);
-
-                    // If the folder is already visible, hide it, otherwise show it
-                    folder.classList.toggle('d-none');
-
-                    // Optionally, hide other folders if you want to show only one at a time
-                    document.querySelectorAll('.tree').forEach(otherFolder => {
-                        if (otherFolder !== folder) {
-                            otherFolder.classList.add('d-none');
-                        }
-                    });
-                });
-            });
-        });
-    </script>
-
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
 
     @push('scripts')
         <script>
+            document.addEventListener("DOMContentLoaded", function() {
+
+                const gsrmLibrary = document.getElementById("gsrm-library");
+                const airlineLibrary = document.getElementById("airline-library");
+                const backButton = document.getElementById("back-btn");
+                const treeContainer = document.getElementById("tree-container");
+                const menuItems = document.querySelector(".menu");
+
+                // Event for GSRM Library link
+                gsrmLibrary.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    gsrmLibrary.parentElement.classList.remove("d-none");
+                    airlineLibrary.parentElement.classList.add("d-none");
+                    backButton.classList.remove("d-none");
+                });
+
+                // Event for Airline Library link
+                airlineLibrary.addEventListener("click", function(e) {
+                    e.preventDefault();
+                    gsrmLibrary.parentElement.classList.add("d-none");
+                    backButton.classList.remove("d-none");
+                });
+
+
+                // Event for Back button
+                backButton.addEventListener("click", function() {
+                    gsrmLibrary.parentElement.classList.remove("d-none");
+                    airlineLibrary.parentElement.classList.remove("d-none");
+                    backButton.classList.add("d-none");
+                    treeContainer.classList.add("d-none");
+                });
+                document.querySelectorAll('.tree summary').forEach(summary => {
+                    summary.addEventListener('click', function(e) {
+                        // Remove the 'active' class from all summaries
+                        document.querySelectorAll('.tree summary').forEach(s => s.classList.remove(
+                            'active'));
+
+                        // Add the 'active' class to the clicked summary
+                        this.classList.add('active');
+                    });
+                });
+                // Get all airline images
+                const airlineImages = document.querySelectorAll('.airlineBox');
+
+                // Add click event listener to each airline image
+                airlineImages.forEach(image => {
+                    image.addEventListener('click', function(event) {
+                        // Get the airline ID
+                        const airlineId = image.closest('li').querySelector('.tree').id.replace(
+                            'tree-container-', '');
+
+                        // Toggle the visibility of the corresponding folder
+                        const folder = document.getElementById('tree-container-' + airlineId);
+
+                        // If the folder is already visible, hide it, otherwise show it
+                        folder.classList.toggle('d-none');
+
+                        // Optionally, hide other folders if you want to show only one at a time
+                        document.querySelectorAll('.tree').forEach(otherFolder => {
+                            if (otherFolder !== folder) {
+                                otherFolder.classList.add('d-none');
+                            }
+                        });
+                    });
+                });
+            });
             $(document).ready(function() {
                 // GSRM Document
                 $(document).on('click', '.gsrmfolder, .gsrmsubfolder, .gssubsubfolder', function(e) {
@@ -567,32 +615,66 @@
 
                                         // Check if the document is a PDF
                                         documentHtml = `
+                                            <div class="table-responsive">
+                                            <table class="table tableStandard">
+                                                <thead>
+                                                    <tr>
+                                                        <th>No</th>
+                                                        <th>Name</th>
+                                                        <th>Edition No</th>
+                                                        <th>Issue Date</th>
+                                                        <th>Viewed at</th>
+                                                        <th>Signed at</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr>
+                                                        <td>1</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>${document.name}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>${document.edition_no}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td>${document.issue_date}</td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td></td>
+                                                    </tr>
+                                                    <tr>
+                                                        <td> ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
                                                 <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
                                                     <div class="card">
                                                         <iframe src="{{ asset('storage/attachment/${document.document}') }}" class="card-img-top" style="height: 175px;" frameborder="0"></iframe>
                                                         <div class="card-body p-2">
                                                             <div class="d-flex align-items-center">
                                                                  <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                                                   <label class="editBtn px-2 rounded me-2 fs-8">
+                                                                   <label class="editBtn px-1 rounded fs-8">
                                                                         ${document.doc_view === null ? 'Pending' : ''}
                                                                     </label>
-                                                                    <label class="deleteBtn px-2 rounded me-2 fs-8">
+                                                                    <label class="blueBtn px-1 rounded fs-8">
                                                                         ${document.doc_view === 'view' ? 'Viewed' : ''}
                                                                     </label>
 
-                                                                    <label class="editBtn px-2 rounded me-2 fs-8">
-                                                                        ${document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
+                                                                    <label class="greenBtn px-1 rounded fs-8">
+                                                                        ${document.doc_view === 'yes' && document.signed_at ? `Signed At:` : ''}
                                                                     </label>
                                                             </div>
                                                             <div class="d-flex">
-                                                                <h5 class="card-title fs-8 fw-bold me-2">Name:</h5><label class="fs-8">${document.name}</label>
+                                                                <h5 class="card-title fs-8 fw-bold me-2">Name:</h5><label class="fs-8"></label>
                                                             </div>
                                                             <div class="d-flex align-items-center">
-                                                                <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5><label class="fs-9 text-nowrap">${document.issue_date}</label>
+                                                                <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5><label class="fs-9 text-nowrap"></label>
                                                             </div>
                                                             <div class="d-flex align-items-center">
                                                                 <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Edition No:</h5>
-                                                                <label class="fs-9">${document.edition_no}</label>
+                                                                <label class="fs-9"></label>
                                                             </div>
                                                             <hr class="my-1">
                                                             <div class="d-flex">
@@ -634,14 +716,14 @@
                                 <div class="card-body p-2">
                                     <div class="d-flex align-items-center">
                                         <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                          <label class="editBtn px-2 rounded me-2 fs-8">
+                                          <label class="editBtn px-1 rounded fs-8">
                                             ${document.doc_view === null ? 'Pending' : ''}
                                             </label>
-                                            <label class="deleteBtn px-2 rounded me-2 fs-8">
+                                            <label class="blueBtn px-1 rounded fs-8">
                                                 ${document.doc_view === 'view' ? 'Viewed' : ''}
                                             </label>
 
-                                            <label class="editBtn px-2 rounded me-2 fs-8">
+                                            <label class="greenBtn px-1 rounded fs-8">
                                                 ${document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
                                             </label>
                                     </div>
@@ -667,17 +749,17 @@
 
 
                                         ${document.signed_at ==  null   ? `
-                                                            <div class="text-danger text-wrap mt-3 fs-8">
-                                                                Please view or download the document and then sign it.
-                                                            </div>
-                                                            <div class="my-2 d-flex fs-8">
-                                                                <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                            </div>
-                                                            <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
-                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
-                                                            </div>
-                                                        ` : ''}
+                                                                                                            <div class="text-danger text-wrap mt-3 fs-8">
+                                                                                                                Please view or download the document and then sign it.
+                                                                                                            </div>
+                                                                                                            <div class="my-2 d-flex fs-8">
+                                                                                                                <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                                            </div>
+                                                                                                            <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
+                                                                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                                                                                            </div>
+                                                                                                        ` : ''}
                                 </div>
                             </div>
                         </div>`;
@@ -741,14 +823,14 @@
                                                  <div class="card-body p-2">
                                                                     <div class="d-flex align-items-center">
                                                                          <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                                                          <label class="editBtn px-2 rounded me-2 fs-8">
+                                                                          <label class="editBtn px-1 rounded fs-8">
                                                                             ${document.doc_view === null ? 'Pending' : ''}
                                                                             </label>
-                                                                            <label class="deleteBtn px-2 rounded me-2 fs-8">
+                                                                            <label class="blueBtn px-1 rounded fs-8">
                                                                                 ${document.doc_view === 'view' ? 'Viewed' : ''}
                                                                             </label>
 
-                                                                            <label class="editBtn px-2 rounded me-2 fs-8">
+                                                                            <label class="greenBtn px-1 rounded fs-8">
                                                                                 ${document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
                                                                             </label>
                                                                     </div>
@@ -808,14 +890,14 @@
                                     <div class="card-body p-2">
                                         <div class="d-flex align-items-center">
                                             <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                            <label class="editBtn px-2 rounded me-2 fs-8">
+                                            <label class="editBtn px-1 rounded fs-8">
                                             ${document.doc_view === null ? 'Pending' : ''}
                                             </label>
-                                            <label class="deleteBtn px-2 rounded me-2 fs-8">
+                                            <label class="blueBtn px-1 rounded fs-8">
                                                 ${document.doc_view === 'view' ? 'Viewed' : ''}
                                             </label>
 
-                                            <label class="editBtn px-2 rounded me-2 fs-8">
+                                            <label class="greenBtn px-1 rounded fs-8">
                                                 ${document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
                                             </label>
                                         </div>
@@ -841,17 +923,17 @@
 
                                         <!-- Show Read and Sign section if doc_view is null -->
                                         ${document.signed_at === null ? `
-                                                            <div class="text-danger mt-3 fs-8">
-                                                                Please view or download the document and then sign it.
-                                                            </div>
-                                                            <div class="my-2 d-flex fs-8">
-                                                                <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                            </div>
-                                                            <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
-                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
-                                                            </div>
-                                                            ` : ''}
+                                                                                                            <div class="text-danger mt-3 fs-8">
+                                                                                                                Please view or download the document and then sign it.
+                                                                                                            </div>
+                                                                                                            <div class="my-2 d-flex fs-8">
+                                                                                                                <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                                            </div>
+                                                                                                            <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
+                                                                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                                                                                            </div>
+                                                                                                            ` : ''}
                                         </div>
                                     </div>
                                 </div>`;
@@ -893,13 +975,13 @@
 
                     var documentUrl = $(this).data('document');
 
-                    if(id){
+                    if (id) {
                         $.ajax({
                             url: '/update-last-viewed-of-document',
                             type: 'POST',
                             data: {
                                 _token: $('meta[name="csrf-token"]').attr('content'),
-                                 id: id
+                                id: id
                             },
                             success: function(response) {
                                 $('.pdfViewer').attr('data', documentUrl);
@@ -946,7 +1028,7 @@
                         // Alert if the checkbox is not checked
                         alert(
                             'Please check the checkbox to confirm that you have read and signed the document.'
-                            );
+                        );
                     }
                 });
 
