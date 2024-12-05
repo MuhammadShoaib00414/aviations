@@ -3,7 +3,7 @@
 .not-available {
     background-color: #eb2e31 !important;
 }
-.leave {
+.emp-leave {
     background-color: #00abf1 !important;
 }
 .today {
@@ -17,8 +17,6 @@
 }
 .partially-available {
     background-color: #847e87 !important;
-    /* background: linear-gradient(90deg, #1fb935 50%, #eb2e31 50%) !important; */
-    /* background: linear-gradient(45deg, #1fb935, #eb2e31) !important; */
 }
 .fc-event-title {
     font-size: 10px !important;
@@ -73,6 +71,7 @@
             <img src="/storage/uploads/avatar/avatar.png" height="90px" class="align-self-start rounded">
             <input type="hidden" class="airport_name" value="{{ $airport_name }}">
             <input type="hidden" class="employee_id" value="{{ $employeeDetails->id }}">
+            <input type="hidden" class="staff_id" value="{{ $employeeDetails->user->id }}">
         </div>
         {{-- <div class="oceanBg text-light mt-2 rounded w-55px text-center">
             {{ explode('|',$employee_name)[0] }}
@@ -108,11 +107,11 @@
                             class="d-flex justify-content-between fw-bold fs-6 text-dark opacity-75 w-225px mt-auto mb-2 fs-7 fw-bold">
                             <span>Monthly Progress</span>
 
-                            <span> @php( $total = $actualMinuts > 0 && $employeeDetails->max_hours >0 ? ($actualMinuts/(($employeeDetails->max_hours)*60))*100 : 0 ) {{ round($total, 2) }}%</span>
+                            <span> @php( $total = $actualMinuts > 0 && $employeeDetails->max_hours >0 ? ($actualMinuts/(($employeeDetails->max_hours)*60))*100 : 0 ) {{ round($total) }}%</span>
                         </div>
                         <div class="h-8px w-225px bg-dark bg-opacity-25 rounded">
                             @if($total>100) @php($total=100) @endif
-                            <div class="oceanBg rounded h-8px" role="progressbar" style="width: {{ $total }}%;"
+                            <div class="oceanBg rounded h-8px" role="progressbar" style="width: {{ round($total) }}%;"
                                 aria-valuenow="10.2" aria-valuemin="0" aria-valuemax="100"></div>
                         </div>
                     </div>
@@ -128,7 +127,7 @@
                      @foreach ($groupedServices as $airlineId => $services)
                         @if($airlineId)
                             @php($airline = $services->first()->airline)
-                            <option value="{{ $airline->id }}">{{ $airline->icao }} | {{ $airline->iata }} | {{ $airline->name }}</option>
+                            <option value="{{ $airline->id }}">{{ $airline->full_name }}</option>
                         @endif
                     @endforeach
                 </select>
@@ -140,10 +139,11 @@
 <div class="airlineData mt-4"></div>
 <hr class="my-2">
 @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id))
-@if($rosterServices)
-    <div class="row SlaRow gx-10">
-        {{-- <h4 class="mb-0"> Selected Services (05hr 15mins)</h4> --}}
-        <h4 class="mb-0"> Selected Services</h4>
+<h4 class="mb-0"> Selected Services &nbsp; &nbsp; Date : {{ $date }} &nbsp; &nbsp; Total Time : <b class="totaltime"></b></h4>
+<div class="row SlaRow gx-10">
+    @php($totaltime = 0)
+    @if($rosterServices)
+        @php($times=[])
         @foreach ($rosterServices as $rosterService)
         <div class="col-lg-3 col-sm-6 mt-3 text-center">
             <div class="">
@@ -156,12 +156,16 @@
 
                     <span class="px-1">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }}</span>
                 </div>
-                <p class="mb-0 fs-8">{{ timeformate(timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out), false) }}</p>
+                @php($timeDiff=timeDiff($rosterService->sla_time_in,$rosterService->sla_time_out))
+                <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
+                @php($times[]=$timeDiff)
             </div>
         </div>
         @endforeach
-    </div>
-@endif
+        @php($totaltime = timeformate(addTimes($times),false))
+        @php($totaltime = timeformate(addTimes($times),false))
+    @endif
+</div>
 
 <hr class="my-2">
 <div class="d-flex justify-content-between">
@@ -170,38 +174,27 @@
 </div>
 
 <div class="d-flex">
-
     <div class="w-75px d-flex align-items-center mt-3">
-        <div class="colorBox me-2 h-15px w-15px" style="background-color: #00abf1">
-
-        </div>
-       Leave
+        <div class="colorBox me-2 h-15px w-15px emp-leave"></div>Leave
     </div>
     <div class="w-75px d-flex align-items-center mt-3">
-        <div class="colorBox me-2 h-15px w-15px" style="background-color: #1fb935">
-
-        </div>
-       Shifts
+        <div class="colorBox me-2 h-15px w-15px shift"></div>Shifts
     </div>
     <div class="w-125px d-flex align-items-center mt-3">
-        <div class="colorBox me-2 h-15px w-15px" style="background-color: #eb2e34">
-
-        </div>
-        Not available
+        <div class="colorBox me-2 h-15px w-15px not-available"></div>Not available
     </div>
     <div class="w-75px d-flex align-items-center mt-3">
-        <div class="colorBox me-2 h-15px w-15px" style="background-color: #d38a2a"></div>
-        Day off
+        <div class="colorBox me-2 h-15px w-15px off-day"></div>Day off
     </div>
     <div class="w-175px d-flex align-items-center mt-3">
-        <div class="colorBox me-2 h-15px w-15px" style="background-color: #847e87"></div>
-        Partially Available
+        <div class="colorBox me-2 h-15px w-15px partially-available"></div>Partially Available
     </div>
 </div>
 
 
 <script>
     $(document).ready(function () {
+        $('.totaltime').html(@json($totaltime));
         function formatMinutes(minutes) {
             if (minutes < 60) {
                 return minutes + 'm';
@@ -245,7 +238,7 @@
                                     info.el.style.fontWeight = 'bold';
                                 }
                                 if (item.is_leave === 1) {
-                                    info.el.classList.add('leave');
+                                    info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
                                 }
@@ -264,26 +257,62 @@
                         const events = [];
                         $.each(data['serviceMinutes'], function(index, item) {
                             if (item.day === formattedDate) {
-                                // info.el.classList.add('shift');
-                                // dateNumberElement.style.color = '#fff'
-                                // info.el.style.fontWeight = 'bold';
                                 events.push({
                                     title: formatMinutes(item.total_difference_in_minutes),
                                     start: formattedDate,
-                                    backgroundColor: '#1fb935',
-                                    borderColor: '#1fb935',
-                                    textColor: '#fff',
+                                    backgroundColor: 'transparent',
+                                    borderColor: 'transparent',
+                                    textColor: '#1fb935',
                                 });
                             }
                         });
                         if (info.isToday) {
                             info.el.classList.add('today');
-                            info.el.style.fontWeight = 'bold';
-                            dateNumberElement.style.color = '#000';
+                            info.el.style.border = '2px solid black';
                         }
                         if (events.length > 0) {
                             calendar1.addEventSource(events);
                         }
+                    },
+                    dateClick: function (info) {
+
+                        $('#loader').show()
+                        let department_id =@json($department_id);
+                        let date = info.dateStr
+                        let airport_id = $('#airport').find(":selected").val()
+                        let airport_name = $('#airport').find(":selected").text();
+                        let employee_name = @json($employee_name);
+                        let employee_id = @json($employee_id);
+                        $.ajax({
+                            url: "{{url('api/staff-watch/view-flight-staff-details')}}",
+                            method: 'GET',
+                            data: {
+                                'employee_id': employee_id,
+                                'employee_name': employee_name,
+                                'department_id': department_id,
+                                'date': date,
+                                'airport_id': airport_id,
+                                'airport_name': airport_name
+                            },
+                            success: function (data) {
+                                $("#viewStafffFormBody").html(data);
+                                $('select[data-control="select2"]').each(function () {
+                                    $(this).select2({
+                                        dropdownParent: $('.viewStaffModalMain'),
+                                        closeOnSelect: $(this).data('close-on-select') === true,
+                                        placeholder: $(this).data('placeholder'),
+                                        allowClear: $(this).data('allow-clear') === true
+                                    });
+                                });
+                                $('#loader').hide();
+                            },
+                            error: function (xhr, status, error) {
+                                $('#loader').hide();
+                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                            }
+                        });
+
                     },
                     eventsSet: function () {
                         setTimeout(() => {
@@ -314,7 +343,7 @@
                                     info.el.style.fontWeight = 'bold';
                                 }
                                 if (item.is_leave === 1) {
-                                    info.el.classList.add('leave');
+                                    info.el.classList.add('emp-leave');
                                     dateNumberElement.style.color = '#fff';
                                     info.el.style.fontWeight = 'bold';
                                 }
@@ -367,12 +396,14 @@
         $('.airline').on('change', function () {
             $('#loader').show()
             let airline_id = $(this).val()
+            let staff_id =  $('.staff_id').val()
             let airport_id = $('.airport_id').val()
             let airport_name = $('.airport_name').val()
             $.ajax({
                 url: "{{url('api/staff-watch/get-airline-details')}}",
                 method: 'GET',
                 data: {
+                    'staff_id' : staff_id,
                     'airline_id' : airline_id,
                     'airport_id' : airport_id
                 },
