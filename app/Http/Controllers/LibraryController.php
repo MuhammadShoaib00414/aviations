@@ -60,7 +60,7 @@ class LibraryController extends Controller
             $locationIds = $library->libraryLocations->pluck('location_id')->toArray();
             $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
             $locationNames = $locationNames->map(function ($airport) {
-                return $airport->icao_code . '-' . $airport->iata_code;
+                return $airport->iata_code . ' | ' . $airport->icao_code;
             })->toArray();
 
             // Display all location names instead of "All"
