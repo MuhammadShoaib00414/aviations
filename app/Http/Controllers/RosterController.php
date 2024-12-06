@@ -98,6 +98,7 @@ class RosterController extends Controller
         }
 
         $conditions = Condition::all();
+        $flights = Flight::all();
         $employees = Employee::with(['user.airport'])->get();
 
         $shifts = Shift::all();
@@ -134,18 +135,14 @@ class RosterController extends Controller
             })
             ->get();
 
-        $listData = RosterServiceClient::join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
-            ->join('airline', 'roster_service_employee.airline_id', '=', 'airline.id')
+        $listData = RosterServiceClient::with(['shift', 'airline'])->join('hrm_employees', 'roster_service_employee.employee_id', '=', 'hrm_employees.id')
             ->join('conditions', 'roster_service_employee.condition_id', '=', 'conditions.id')
             ->join('positions', 'hrm_employees.designation_id', '=', 'positions.id')
-            ->join('shifts', 'roster_service_employee.shift_id', '=', 'shifts.id')
             ->select(
                 'hrm_employees.first_name',
                 'hrm_employees.last_name',
                 'hrm_employees.company as company',
                 'hrm_employees.staff_no as staff_no',
-                'airline.iata as airline_iata_code',
-                'airline.icao as airline_icao_code',
                 'conditions.name as condition_name',
                 'roster_service_employee.time_in as time_in',
                 'roster_service_employee.time_out as time_out',
@@ -155,9 +152,10 @@ class RosterController extends Controller
                 'roster_service_employee.created_at as created_at',
                 'roster_service_employee.updated_at as updated_at',
                 'positions.name as position_name',
-                'shifts.shift_name as shift_name'
+                'roster_service_employee.shift_id',
+                'roster_service_employee.airline_id' 
 
-        )->get();
+        )->where('roster_service_employee.roster_type_id',2)->get();
 
         // Check if the encrypted key is present in the request
         $decryptedId = null;
@@ -197,6 +195,7 @@ class RosterController extends Controller
                     'sla',
                     'QueryTabData',
                     'handling_airlines',
+                    'flights',
 
                 ));
 
@@ -238,7 +237,8 @@ class RosterController extends Controller
                     'listData',
                     'sla',
                     'QueryTabData',
-                    'handling_airlines'// This is the roster fetched using the decrypted ID
+                    'flights',
+                    'handling_airlines' // This is the roster fetched using the decrypted ID
                 ));
 
                 // If needed, pass the selected roster or other details to the view
@@ -276,6 +276,7 @@ class RosterController extends Controller
             'employees',
             'shifts',
             'conditions',
+            'flights',
             'airlines',
             'sla',
             'QueryTabData',
@@ -1224,8 +1225,8 @@ class RosterController extends Controller
         $validatedData = $request->validate([
             'employee_id.*' => 'required',
             'condition_id.*' => 'required|integer',
-            'airline_id.*' => 'required',
-            'shift_id.*' => 'required',
+            //'airline_id.*' => 'required',
+            //'shift_id.*' => 'required',
             'time_in.*' => 'required|date_format:H:i',
             'time_out.*' => 'required|date_format:H:i',
             'remarks.*' => 'nullable',
@@ -1289,11 +1290,14 @@ class RosterController extends Controller
             $employee = \App\Models\Employee::find($employeeId);
             $userId = $employee->user_id;
             $departmentId = $employee->department_id;
-
+            $airlineId = $request->airline_id[$index];
+            if ($airlineId === "null") {
+                $airlineId = null;
+            }
             RosterServiceClient::create([
                 'employee_id' => $employeeId,
                 'condition_id' => $request->condition_id[$index],
-                'airline_id' => $request->airline_id[$index],
+                'airline_id' => $airlineId,
                 'shift_id' => $request->shift_id[$index],
                 'time_in' => $timeIn,
                 'time_out' => $timeOut,
