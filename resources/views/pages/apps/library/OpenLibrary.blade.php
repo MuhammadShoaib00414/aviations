@@ -195,7 +195,7 @@
 
                     <ul class="menu flex-column">
                         <div class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card">
-                            <button class="submitButton submitButton-green ms-6 w-95px">Read & Sign</button>
+                            <button class="submitButton submitButton-green ms-6 w-95px" id="gsrm-read-sign-data">Read & Sign</button>
                             <div class="mx-2">
                                 <ul class="mb-1">
                                     @foreach ($folders as $folder)
@@ -251,7 +251,7 @@
 
                 {{-- Airline Library --}}
                 <div class="tab-pane fade" role="tabpanel" id="airline-libraryTab">
-                    <button class="submitButton submitButton-green ms-6 w-95px">Read & Sign</button>
+                    <button class="submitButton submitButton-green ms-6 w-95px"  id="airline-read-sign-data">Read & Sign</button>
                     <ul class="menu flex-column">
                         @foreach ($airlines as $airline)
                             <li>
@@ -262,7 +262,7 @@
 
                                 <div id="tree-container-{{ $airline->id }}"
                                     class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card d-none">
-                                    <button class="submitButton submitButton-green ms-6 w-95px">Read & Sign</button>
+
 
                                     <div class="mt-3 mx-2">
                                         <ul class="mb-1">
@@ -348,7 +348,7 @@
 
                     </ul>
                 </div>
-                <div class="tab-content">
+                <div class="tab-content" id="myTabContent">
                     <div class="tab-pane fade show active" role="tabpanel" id="library">
                         <div class="content card p-4 mt-2">
                             <div class="row mt-5">
@@ -365,31 +365,18 @@
                                             {{-- Document --}}
                                             <div class="documents-container mt-2">
                                                 <div class="table-responsive">
-                                                    <table class="table tableStandard">
+                                                    <table class="table tableStandard" id="documentsTable">
                                                         <thead>
                                                             <tr>
                                                                 <th>No</th>
                                                                 <th>Name</th>
                                                                 <th>Edition No</th>
+                                                                <th>document</th>
                                                                 <th>Issue Date</th>
-                                                                <th>Viewed at</th>
-                                                                <th>Signed at</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
-                                                            <tr>
-                                                                <td>1</td>
 
-                                                                <td>${document.name}</td>
-
-                                                                <td>${document.edition_no}</td>
-
-                                                                <td>${document.issue_date}</td>
-
-                                                                <td></td>
-                                                           
-                                                                <td> ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}</td>
-                                                            </tr>
                                                         </tbody>
                                                     </table>
                                                 </div>
@@ -417,7 +404,7 @@
                             </div>
                         </div>
                     </div>
-                    <div class="tab-pane fade" role="tabpanel" id="readAndSign">
+                    <div class="tab-pane fade" role="tabpanel" id="readAndSign" aria-labelledby="readAndSign-tab">
 
                         <div class="content card p-4 mt-2">
                             <div class="row mt-5">
@@ -433,7 +420,24 @@
 
                                             {{-- Document --}}
                                             <div class="read-sign-documents-container mt-2">
+                                                <div class="table-responsive">
+                                                    <table class="table tableStandard" id="readSignTable">
+                                                        <thead>
+                                                        <tr>
+                                                            <th>No</th>
+                                                            <th>Name</th>
+                                                            <th>document</th>
+                                                            <th>Issue Date</th>
+                                                            <th>Viewed at</th>
+                                                            <th>Signed at</th>
+                                                            <th>Confirm</th>
+                                                        </tr>
+                                                        </thead>
+                                                        <tbody>
 
+                                                        </tbody>
+                                                    </table>
+                                                </div>
                                             </div>
 
                                         </div>
@@ -596,190 +600,81 @@
                         data: {
                             folder_id: folderId
                         },
-                        success: function(response) {
-                            // Clear previous documents
-                            $('.documents-container').html('');
+                            success: function(response) {
+                                // Clear the table body before appending new rows
+                                $('#documentsTable tbody').empty();
+                                $('#readSignTable tbody').empty();
 
-                            // Check if the documents are returned
-                            if (response.gsrm_document.length > 0) {
-                                // Create a row to wrap all the document cards
-                                var documentRowHtml = '<div class="row">';
+                                // Check if documents are available
+                                if (response.gsrm_document && response.gsrm_document.length > 0) {
+                                    var tableContent = '';
 
-                                // Loop through the documents and append them as individual cards
-                                response.gsrm_document.forEach(function(document) {
-                                    var documentHtml = '';
+                                    // Loop through documents and create table rows
+                                    response.gsrm_document.forEach(function(document, index) {
 
-                                    if (document.document) {
-                                        var fileExtension = document.document.split('.')
-                                            .pop().toLowerCase();
+                                        var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                     tableContent += `
+                                            <tr>
+                                                <td>${index + 1}</td>
+                                                <td>${document.name}</td>
+                                                <td>${document.edition_no || '-'} </td>
+                                                <td>${viewButton}</td>
+                                                <td>${document.issue_date}</td>
+                                            </tr>
+                                            `;
+                                    });
 
-                                        // Check if the document is a PDF
-                                        documentHtml = `
-                                            <div class="table-responsive">
-                                            <table class="table tableStandard">
-                                                <thead>
-                                                    <tr>
-                                                        <th>No</th>
-                                                        <th>Name</th>
-                                                        <th>Edition No</th>
-                                                        <th>Issue Date</th>
-                                                        <th>Viewed at</th>
-                                                        <th>Signed at</th>
-                                                    </tr>
-                                                </thead>
-                                                <tbody>
-                                                    <tr>
-                                                        <td>1</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>${document.name}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>${document.edition_no}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td>${document.issue_date}</td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td></td>
-                                                    </tr>
-                                                    <tr>
-                                                        <td> ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}</td>
-                                                    </tr>
-                                                </tbody>
-                                            </table>
-                                        </div>
-                                                <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
-                                                    <div class="card">
-                                                        <iframe src="{{ asset('storage/attachment/${document.document}') }}" class="card-img-top" style="height: 175px;" frameborder="0"></iframe>
-                                                        <div class="card-body p-2">
-                                                            <div class="d-flex align-items-center">
-                                                                 <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                                                   <label class="editBtn px-1 rounded fs-8">
-                                                                        ${document.doc_view === null ? 'Pending' : ''}
-                                                                    </label>
-                                                                    <label class="blueBtn px-1 rounded fs-8">
-                                                                        ${document.doc_view === 'view' ? 'Viewed' : ''}
-                                                                    </label>
+                                    // Append the rows to the table body
+                                    $('#documentsTable tbody').append(tableContent);
+                                } else {
+                                    // Handle the case when no documents are found
+                                    $('#documentsTable tbody').append('<tr><td colspan="6">No documents found for this folder.</td></tr>');
+                                }
 
-                                                                    <label class="greenBtn px-1 rounded fs-8">
-                                                                        ${document.doc_view === 'yes' && document.signed_at ? `Signed At:` : ''}
-                                                                    </label>
-                                                            </div>
-                                                            <div class="d-flex">
-                                                                <h5 class="card-title fs-8 fw-bold me-2">Name:</h5><label class="fs-8"></label>
-                                                            </div>
-                                                            <div class="d-flex align-items-center">
-                                                                <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5><label class="fs-9 text-nowrap"></label>
-                                                            </div>
-                                                            <div class="d-flex align-items-center">
-                                                                <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Edition No:</h5>
-                                                                <label class="fs-9"></label>
-                                                            </div>
-                                                            <hr class="my-1">
-                                                            <div class="d-flex">
-                                                                <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-50 text-center me-2 border-0" data-id="${document.id}" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
-                                                                <button class="downloadBtn step2 text-white rounded h-30px pt-2 d-inline-block border-0" style="width:40%" data-document="{{ asset('storage/attachment/${document.document}') }}">
-                                                                    <i class="fa-download fa-solid fs-2"></i>
-                                                                </button>
-                                                            </div>
+
+                                if (response.read_sign_documents && response.read_sign_documents.length > 0) {
+                                    var tableContent = '';
+
+                                    // Loop through documents and create table rows
+                                    response.read_sign_documents.forEach(function(document, index) {
+                                        var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+
+                                        tableContent += `
+                                            <tr>
+                                                <td>${index + 1}</td>
+                                                <td>${document.name}</td>
+                                                <td>${viewButton}</td>
+                                                <td>${document.issue_date}</td>
+                                                <td>${document.viewed_at}</td>
+                                                <td>${document.signed_at}</td>
+                                                 <td>
+                                                    ${document.signed_at === null ? `
+                                                        <div class="text-danger mt-3 fs-8">
+                                                            Please view or download the document and then sign it.
                                                         </div>
-                                                    </div>
-                                                </div>`;
-                                    }
+                                                        <div class="my-2 d-flex fs-8">
+                                                            <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                        </div>
+                                                        <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
+                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                                        </div>
+                                                    ` : ''}
+                                                </td>
+                                            </tr>
+                                            `;
+                                    });
 
-                                    // Append the document card to the row
-                                    documentRowHtml += documentHtml;
-                                });
-
-                                // Close the row div
-                                documentRowHtml += '</div>';
-                                $('.documents-container').html(
-                                    documentRowHtml); // Clear the container and append the row
-                            } else {
-                                // If no documents, show a message
-                                $('.documents-container').html(
-                                    '<p>No documents found for this folder.</p>');
+                                    // Append the rows to the table body
+                                    $('#readSignTable tbody').append(tableContent);
+                                } else {
+                                    // Handle the case when no documents are found
+                                    $('#readSignTable tbody').append('<tr><td colspan="6">No read and sign documents found for this folder.</td></tr>');
+                                }
+                            },
+                            error: function(error) {
+                                console.log("Error:", error);
                             }
-
-
-                            // Handle Read and Sign Documents
-                            if (response.read_sign_documents.length > 0) {
-                                var readSignRowHtml = '<div class="row">';
-                                response.read_sign_documents.forEach(function(document) {
-                                    var documentHtml = '';
-                                    if (document.document) {
-                                        documentHtml = `
-                        <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
-                            <div class="card">
-                                <iframe src="{{ asset('storage/attachment/${document.document}') }}" class="card-img-top" style="height: 175px;" frameborder="0"></iframe>
-                                <div class="card-body p-2">
-                                    <div class="d-flex align-items-center">
-                                        <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                          <label class="editBtn px-1 rounded fs-8">
-                                            ${document.doc_view === null ? 'Pending' : ''}
-                                            </label>
-                                            <label class="blueBtn px-1 rounded fs-8">
-                                                ${document.doc_view === 'view' ? 'Viewed' : ''}
-                                            </label>
-
-                                            <label class="greenBtn px-1 rounded fs-8">
-                                                ${document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
-                                            </label>
-                                    </div>
-                                    <div class="d-flex">
-                                        <h5 class="card-title fs-8 fw-bold me-2">Name:</h5>
-                                        <label class="fs-8">${document.name}</label>
-                                    </div>
-                                    <div class="d-flex align-items-center">
-                                        <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5>
-                                        <label class="fs-9 text-nowrap">${document.issue_date} </label>
-                                    </div>
-                                    <div class="d-flex align-items-center">
-                                        <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Edition No:</h5>
-                                        <label class="fs-9">${document.edition_no}</label>
-                                    </div>
-                                    <hr class="my-1">
-                                    <div class="d-flex">
-                                        <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-50 text-center me-2 border-0" data-id="${document.id}" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
-                                        <button class="downloadBtn step2 text-white rounded h-30px pt-2 d-inline-block border-0" style="width:40%" data-document="{{ asset('storage/attachment/${document.document}') }}">
-                                            <i class="fa-download fa-solid fs-2"></i>
-                                        </button>
-                                    </div>
-
-
-                                        ${document.signed_at ==  null   ? `
-                                                                                                            <div class="text-danger text-wrap mt-3 fs-8">
-                                                                                                                Please view or download the document and then sign it.
-                                                                                                            </div>
-                                                                                                            <div class="my-2 d-flex fs-8">
-                                                                                                                <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                                                            </div>
-                                                                                                            <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
-                                                                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
-                                                                                                            </div>
-                                                                                                        ` : ''}
-                                </div>
-                            </div>
-                        </div>`;
-                                    }
-                                    readSignRowHtml += documentHtml;
-                                });
-                                readSignRowHtml += '</div>';
-                                $('.read-sign-documents-container').html(
-                                    readSignRowHtml); // Show read and sign documents
-                            } else {
-                                $('.read-sign-documents-container').html(
-                                    '<p>No read and sign documents found for this folder.</p>');
-                            }
-
-                        },
-                        error: function(error) {
-                            console.log('Error fetching documents:', error);
-                            $('#document-list').append(
-                                '<li>There was an error loading the documents.</li>');
-                        }
                     });
                 });
 
@@ -798,157 +693,70 @@
                             airline_id: airlineId
                         },
                         success: function(response) {
-                            // Clear previous documents
-                            $('.documents-container').html('');
 
-                            // Loop through the response to display documents
-                            if (response.documents.length > 0) {
-                                // Create a row to wrap all the document cards
-                                var documentRowHtml = '<div class="row">';
+                            $('#documentsTable tbody').empty();
+                            $('#readSignTable tbody').empty();
 
-                                // Loop through the documents and append them as individual cards
-                                response.documents.forEach(function(document) {
-                                    var documentHtml = '';
+                            if (response.documents && response.documents.length > 0) {
+                                var tableContent = '';
 
-                                    if (document.document) {
-                                        var fileExtension = document.document.split('.')
-                                            .pop().toLowerCase();
-
-
-                                        // Show PDF in an iframe if document is a PDF
-                                        documentHtml = `
-                                         <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
-                                            <div class="card">
-                                                <iframe src="{{ asset('storage/attachment/${document.document}') }}" class="card-img-top" style="height: 175px;" frameborder="0"></iframe>
-                                                 <div class="card-body p-2">
-                                                                    <div class="d-flex align-items-center">
-                                                                         <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                                                          <label class="editBtn px-1 rounded fs-8">
-                                                                            ${document.doc_view === null ? 'Pending' : ''}
-                                                                            </label>
-                                                                            <label class="blueBtn px-1 rounded fs-8">
-                                                                                ${document.doc_view === 'view' ? 'Viewed' : ''}
-                                                                            </label>
-
-                                                                            <label class="greenBtn px-1 rounded fs-8">
-                                                                                ${document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
-                                                                            </label>
-                                                                    </div>
-                                                                    <div class="d-flex">
-                                                                        <h5 class="card-title fs-8 fw-bold me-2">Name:</h5><label
-                                                                            class="fs-8">${document.name}</label>
-                                                                    </div>
-                                                                    <div class="d-flex align-items-center">
-                                                                        <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5><label
-                                                                            class="fs-9 text-nowrap">${document.issue_date} </label>
-                                                                    </div>
-                                                                    <div class="d-flex align-items-center">
-                                                                        <h5 class="card-title fs-9 fw-bold mx-1 text-nowrap">Edition
-                                                                            No:</h5>
-                                                                        <label class="fs-9">${document.edition_no}</label>
-                                                                    </div>
-                                                                    <hr class="my-1">
-                                                                    <div class="d-flex">
-                                                                        <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-50 text-center me-2 border-0" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
-
-                                                                        <button class="downloadBtn   step2 text-white rounded h-30px pt-2 d-inline-block border-0"
-                                                                            style="width:40%" data-document="{{ asset('storage/attachment/${document.document}') }}"  ><i class="fa-download fa-solid fs-2">
-                                                                            </i></button>
-                                                                    </div>
-                                                                </div>
-                                                      </div>
-                                            </div>`;
-
-                                    }
-
-                                    // Append the document card to the row
-                                    documentRowHtml += documentHtml;
+                                response.documents.forEach(function(document, index) {
+                                    var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                    tableContent += `
+                                        <tr>
+                                            <td>${index + 1}</td>
+                                            <td>${document.name}</td>
+                                            <td>${document.edition_no || '-'} </td>
+                                            <td>${viewButton}</td>
+                                            <td>${document.issue_date}</td>
+                                        </tr>
+                                        `;
                                 });
 
-                                // Close the row div
-                                documentRowHtml += '</div>';
-
-                                // Add the row of documents to the container
-                                $('.documents-container').html(
-                                    documentRowHtml); // Clear the container and append the row
+                                $('#documentsTable tbody').append(tableContent);
                             } else {
-                                // If no documents, show a message
-                                $('.documents-container').html(
-                                    '<p>No documents found for this folder.</p>');
+                                $('#documentsTable tbody').append('<tr><td colspan="6">No documents found for this folder.</td></tr>');
                             }
 
-                            // Handle Read and Sign Documents
-                            if (response.read_sign_airline_documents.length > 0) {
-                                var readSignRowHtml = '<div class="row">';
-                                response.read_sign_airline_documents.forEach(function(document) {
-                                    var documentHtml = '';
-                                    if (document.document) {
-                                        documentHtml = `
-                            <div class="col-lg-4 col-md-6 col-sm-12 mt-3">
-                                <div class="card">
-                                    <iframe src="{{ asset('storage/attachment/${document.document}') }}" class="card-img-top" style="height: 175px;" frameborder="0"></iframe>
-                                    <div class="card-body p-2">
-                                        <div class="d-flex align-items-center">
-                                            <h5 class="card-title fs-8 fw-bold me-2">Status:</h5>
-                                            <label class="editBtn px-1 rounded fs-8">
-                                            ${document.doc_view === null ? 'Pending' : ''}
-                                            </label>
-                                            <label class="blueBtn px-1 rounded fs-8">
-                                                ${document.doc_view === 'view' ? 'Viewed' : ''}
-                                            </label>
+                            if (response.read_sign_airline_documents && response.read_sign_airline_documents.length > 0) {
+                                var tableContent = '';
 
-                                            <label class="greenBtn px-1 rounded fs-8">
-                                                ${document.doc_view === 'yes' && document.signed_at ? `Signed At: ${new Intl.DateTimeFormat('en-GB').format(new Date(document.signed_at))}` : ''}
-                                            </label>
-                                        </div>
-                                        <div class="d-flex">
-                                            <h5 class="card-title fs-8 fw-bold me-2">Name:</h5>
-                                            <label class="fs-8">${document.name}</label>
-                                        </div>
-                                        <div class="d-flex align-items-center">
-                                            <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Issue Date:</h5>
-                                            <label class="fs-9 text-nowrap">${document.issue_date}</label>
-                                        </div>
-                                        <div class="d-flex align-items-center">
-                                            <h5 class="card-title fs-9 fw-bold me-1 text-nowrap">Edition No:</h5>
-                                            <label class="fs-9">${document.edition_no}</label>
-                                        </div>
-                                        <hr class="my-1">
-                                        <div class="d-flex">
-                                            <button class="viewBtn BlueBg text-white rounded h-30px d-inline-block w-50 text-center me-2 border-0" data-document="{{ asset('storage/attachment/${document.document}') }}">View</button>
-                                            <button class="downloadBtn step2 text-white rounded h-30px pt-2 d-inline-block border-0" style="width:40%" data-document="{{ asset('storage/attachment/${document.document}') }}">
-                                                <i class="fa-download fa-solid fs-2"></i>
-                                            </button>
-                                        </div>
+                                // Loop through documents and create table rows
+                                response.read_sign_airline_documents.forEach(function(document, index) {
+                                    var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
 
-                                        <!-- Show Read and Sign section if doc_view is null -->
-                                        ${document.signed_at === null ? `
-                                                                                                            <div class="text-danger mt-3 fs-8">
-                                                                                                                Please view or download the document and then sign it.
-                                                                                                            </div>
-                                                                                                            <div class="my-2 d-flex fs-8">
-                                                                                                                <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                                                            </div>
-                                                                                                            <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
-                                                                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
-                                                                                                            </div>
-                                                                                                            ` : ''}
-                                        </div>
-                                    </div>
-                                </div>`;
-                                    }
-                                    readSignRowHtml += documentHtml;
+                                    tableContent += `
+                                            <tr>
+                                                <td>${index + 1}</td>
+                                                <td>${document.name}</td>
+                                                <td>${viewButton}</td>
+                                                <td>${document.issue_date}</td>
+                                                <td>${document.viewed_at}</td>
+                                                <td>${document.signed_at}</td>
+                                                 <td>
+                                                    ${document.signed_at === null ? `
+                                                        <div class="text-danger mt-3 fs-8">
+                                                            Please view or download the document and then sign it.
+                                                        </div>
+                                                        <div class="my-2 d-flex fs-8">
+                                                            <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                        </div>
+                                                        <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
+                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                                        </div>
+                                                    ` : ''}
+                                                </td>
+                                            </tr>
+                                            `;
                                 });
-                                readSignRowHtml += '</div>';
-                                $('.read-sign-documents-container').html(
-                                    readSignRowHtml); // Show read and sign documents
+
+                                // Append the rows to the table body
+                                $('#readSignTable tbody').append(tableContent);
                             } else {
-                                $('.read-sign-documents-container').html(
-                                    '<p>No read and sign documents found for this folder.</p>');
+                                // Handle the case when no documents are found
+                                $('#readSignTable tbody').append('<tr><td colspan="6">No read and sign documents found for this folder.</td></tr>');
                             }
-
-
 
 
 
@@ -1034,7 +842,158 @@
 
 
 
+
             });
+
+
+
+
+
+            // GSRM All Read Sign Documents
+
+            document.addEventListener("DOMContentLoaded", function() {
+                    const readSignButton = document.getElementById("airline-read-sign-data");
+                    const readAndSignTab = document.getElementById("readAndSign");
+                    const readSignTableBody = document.querySelector("#readSignTable tbody");
+
+                    readSignButton.addEventListener("click", function() {
+                        // Switch to the 'Read & Sign' tab
+                        $('#readAndSign').tab('show');
+
+                        $.ajax({
+                            url: 'get-all-airline-read-sign',
+                            type: 'GET',
+                            success: function(response) {
+
+                                $('#readSignTable tbody').empty();
+
+                                if (response.read_sign && response.read_sign.length > 0) {
+                                    var tableContent = '';
+
+                                    // Loop through documents and create table rows
+                                    response.read_sign.forEach(function(document, index) {
+                                        var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+
+                                        tableContent += `
+                                                <tr>
+                                                    <td>${index + 1}</td>
+                                                    <td>${document.name}</td>
+                                                    <td>${viewButton}</td>
+                                                    <td>${document.issue_date}</td>
+                                                    <td>${document.viewed_at}</td>
+                                                    <td>${document.signed_at}</td>
+                                                     <td>
+                                                        ${document.signed_at === null ? `
+                                                            <div class="text-danger mt-3 fs-8">
+                                                                Please view or download the document and then sign it.
+                                                            </div>
+                                                            <div class="my-2 d-flex fs-8">
+                                                                <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                            </div>
+                                                            <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
+                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                                            </div>
+                                                        ` : ''}
+                                                    </td>
+                                                </tr>
+                                                `;
+                                    });
+
+                                    // Append the rows to the table body
+                                    $('#readSignTable tbody').append(tableContent);
+                                } else {
+                                    // Handle the case when no documents are found
+                                    $('#readSignTable tbody').append('<tr><td colspan="6">No read and sign documents found for this folder.</td></tr>');
+                                }
+
+
+
+                            },
+                            error: function(error) {
+                                console.log("Error:", error);
+                            }
+                        });
+
+                    });
+
+            });
+
+
+
+            // Get All Airline Read Sign Documents
+            document.addEventListener("DOMContentLoaded", function() {
+                const readSignButton = document.getElementById("gsrm-read-sign-data");
+                const readAndSignTab = document.getElementById("readAndSign");
+                const readSignTableBody = document.querySelector("#readSignTable tbody");
+
+                readSignButton.addEventListener("click", function() {
+                    // Switch to the 'Read & Sign' tab
+                    $('#readAndSign').tab('show');
+
+                    $.ajax({
+                        url: 'get-all-gsrm-read-sign',
+                        type: 'GET',
+                        success: function(response) {
+
+                            $('#readSignTable tbody').empty();
+
+                            if (response.read_sign && response.read_sign.length > 0) {
+                                var tableContent = '';
+
+                                // Loop through documents and create table rows
+                                response.read_sign.forEach(function(document, index) {
+                                    var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+
+                                    tableContent += `
+                                                <tr>
+                                                    <td>${index + 1}</td>
+                                                    <td>${document.name}</td>
+                                                    <td>${viewButton}</td>
+                                                    <td>${document.issue_date}</td>
+                                                    <td>${document.viewed_at}</td>
+                                                    <td>${document.signed_at}</td>
+                                                     <td>
+                                                        ${document.signed_at === null ? `
+                                                            <div class="text-danger mt-3 fs-8">
+                                                                Please view or download the document and then sign it.
+                                                            </div>
+                                                            <div class="my-2 d-flex fs-8">
+                                                                <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                            </div>
+                                                            <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
+                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                                            </div>
+                                                        ` : ''}
+                                                    </td>
+                                                </tr>
+                                                `;
+                                });
+
+                                // Append the rows to the table body
+                                $('#readSignTable tbody').append(tableContent);
+                            } else {
+                                // Handle the case when no documents are found
+                                $('#readSignTable tbody').append('<tr><td colspan="6">No read and sign documents found for this folder.</td></tr>');
+                            }
+
+
+
+                        },
+                        error: function(error) {
+                            console.log("Error:", error);
+                        }
+                    });
+
+                });
+
+            });
+
+
+
+
+
         </script>
     @endpush
 </x-fullscreen-layout>

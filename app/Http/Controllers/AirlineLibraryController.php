@@ -72,7 +72,7 @@ class AirlineLibraryController extends Controller
                 $locations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
                 $locationNames = Airport::whereIn('id', $locations)->get(['icao_code', 'iata_code']);
                 $locationNames = $locationNames->map(function ($airport) {
-                    return $airport->icao_code . '-' . $airport->iata_code;
+                    return $airport->iata_code . ' | ' . $airport->icao_code;
                 })->toArray();
 
                 $handlingAirports = Airport::where('handling_airport', 1)->pluck('name')->toArray();
@@ -132,7 +132,7 @@ class AirlineLibraryController extends Controller
                 ->join('library', 'read_and_sign.library_id', '=', 'library.id') // Join with library table
                 ->select(
                     'read_and_sign.*',
-                    DB::raw("CONCAT(airports.icao_code, ' | ', airports.iata_code) as station"), // Concatenate icao_code and iata_code
+                    DB::raw("CONCAT(airports.iata_code , ' | ', airports.icao_code) as station"), // Concatenate icao_code and iata_code
                     'departments.name as department',
                     'positions.name as position',
                     'hrm_employees.name as staff',  // Assigned employee's name
