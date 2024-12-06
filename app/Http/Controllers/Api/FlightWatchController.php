@@ -599,7 +599,7 @@ class FlightWatchController extends Controller
                 if(isset($schedule->flight)){
                     
                 }else{
-                dd($schedule->flight);
+                dd($schedule);
                 }
 
                 return ($schedule->flight->status != "Removed");
