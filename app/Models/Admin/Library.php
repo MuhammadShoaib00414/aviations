@@ -52,6 +52,11 @@ class Library extends Model
         return $this->hasMany(Library::class, 'folder_id');
     }
 
+    public function sigleReadAndSign()
+    {
+        return $this->hasOne(ReadAndSign::class, 'library_id');
+    }
+
 
 
 
