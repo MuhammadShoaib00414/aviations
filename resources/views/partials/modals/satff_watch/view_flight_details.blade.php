@@ -11,14 +11,14 @@
     </div>
     <div class="col-lg-3 col-sm-6 pe-2">
         <div class="d-flex justify-content-end align-items-center h-100">
-            <b>Airport</b> <div class="darkbluebg p-2 rounded ms-2 h-25px text-white lh-1">@php $airport=explode('|',$airport_name);  @endphp {{ $airport[0]??'' }}</div>
+            <div class="darkbluebg p-2 rounded ms-2 h-25px text-white lh-1">@php $airport=explode('|',$airport_name);  @endphp {{ $airport[0]??'' }}</div>
         </div>
     </div>
 </div>
 <div class="row mt-2">
     <div class="col-12">
     <div class="row">
-        <div class="col-lg-3 col-sm-6 mt-3 ">
+        <div class="col-lg-4 col-sm-6 mt-3 ">
             <div class="text-center">
                 SLA
             </div>
@@ -33,7 +33,7 @@
                 End Time
             </div>
         </div>
-        <div class="col-lg-3 col-sm-6 mt-3 ">
+        <div class="col-lg-2 col-sm-6 mt-3 ">
             <div class="text-center">
             Duration
             </div>
@@ -42,7 +42,7 @@
     @foreach ($sla as $key => $row)
 
         <div class="row">
-            <div class="col-lg-3 col-sm-6 mt-2 px-1">
+            <div class="col-lg-4 col-sm-6 mt-2 px-1">
                 <div class="{{ $row->abbr }} p-2 text-white text-center rounded d-flex justify-content-between" style="padding:0.5rem !important;">
                     <span class="d-flex">
                         <span class="IconCircle bg-white h-20px w-20px pt-0">@if($row->departure_service > 0) D @elseif($row->arrival_service > 0) A @elseif($row->turnaround_service > 0) T @else @endif</span>
@@ -64,7 +64,7 @@
                         <h6 class="mb-0 text-white fw-normal fs-9">@if($row->departure_service > 0) {{ $row->dep_release_type }} @elseif($row->arrival_service > 0) {{ $row->arr_release_type }} @elseif($row->turnaround_service > 0) {{ $row->turn_release_type }} @else  @endif </h6>
                 </div>
             </div>
-            <div class="col-lg-3 col-sm-6 mt-2 px-1">
+            <div class="col-lg-2 col-sm-6 mt-2 px-1">
                 <div class="blueShade4 text-white p-1 rounded text-center h-100 pt-3">
                     <h5 class="mb-0 text-white fs-7 h-100">
                         <?php
