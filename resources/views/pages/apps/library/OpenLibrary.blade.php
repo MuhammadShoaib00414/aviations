@@ -376,8 +376,8 @@
                                                             <tr>
                                                                 <th>No</th>
                                                                 <th>Name</th>
-                                                                <th>Edition No</th>
-                                                                <th>document</th>
+                                                                <th class="text-nowrap px-2">Edition No</th>
+                                                                <th>Document</th>
                                                                 <th>Issue Date</th>
                                                                 <th>Status</th>
                                                             </tr>
@@ -619,7 +619,7 @@
                                     // Loop through documents and create table rows
                                     response.gsrm_document.forEach(function(document, index) {
 
-                                        var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        var viewButton = `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
                                      tableContent += `
                                             <tr>
                                                 <td>${index + 1}</td>
@@ -645,7 +645,7 @@
 
                                     // Loop through documents and create table rows
                                     response.read_sign_documents.forEach(function(document, index) {
-                                        var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        var viewButton = `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
 
                                         tableContent += `
                                             <tr>
@@ -657,15 +657,15 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                        <div class="text-danger mt-3 fs-8">
+                                                    <div class="my-2 d-flex fs-8">
+                                                        <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                        <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                        </div>
+                                                        <div class="text-danger ms-7 mt-n2 fs-8">
                                                             Please view or download the document and then sign it.
                                                         </div>
-                                                        <div class="my-2 d-flex fs-8">
-                                                            <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                        </div>
-                                                        <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
-                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                                        <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
                                                         </div>
                                                     ` : ' ✔️ You have read and signed this document'}
                                                 </td>
@@ -709,7 +709,7 @@
                                 var tableContent = '';
 
                                 response.documents.forEach(function(document, index) {
-                                    var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                    var viewButton = `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
                                     tableContent += `
                                         <tr>
                                             <td>${index + 1}</td>
@@ -732,7 +732,7 @@
 
                                 // Loop through documents and create table rows
                                 response.read_sign_airline_documents.forEach(function(document, index) {
-                                    var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                    var viewButton = `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
 
                                     tableContent += `
                                             <tr>
@@ -744,15 +744,15 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                        <div class="text-danger mt-3 fs-8">
+                                                    <div class="my-2 d-flex fs-8">
+                                                        <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                        <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                        </div>
+                                                        <div class="text-danger ms-7 mt-n2 fs-8">
                                                             Please view or download the document and then sign it.
                                                         </div>
-                                                        <div class="my-2 d-flex fs-8">
-                                                            <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                        </div>
-                                                        <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
-                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                                        <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
                                                         </div>
                                                     ` : '✔️ You have read and signed this document'}
                                                 </td>
@@ -882,7 +882,7 @@
 
                                     // Loop through documents and create table rows
                                     response.read_sign.forEach(function(document, index) {
-                                        var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        var viewButton = `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
 
                                         tableContent += `
                                                 <tr>
@@ -894,15 +894,15 @@
                                                     <td>${document.signed_at}</td>
                                                      <td>
                                                         ${document.signed_at === null ? `
-                                                            <div class="text-danger mt-3 fs-8">
+                                                        <div class="my-2 d-flex fs-8">
+                                                            <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                            </div>
+                                                            <div class="text-danger ms-7 mt-n2 fs-8">
                                                                 Please view or download the document and then sign it.
                                                             </div>
-                                                            <div class="my-2 d-flex fs-8">
-                                                                <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                            </div>
-                                                            <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
-                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                                            <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
                                                             </div>
                                                         ` : ''}
                                                     </td>
@@ -953,7 +953,7 @@
 
                                 // Loop through documents and create table rows
                                 response.read_sign.forEach(function(document, index) {
-                                    var viewButton = `<button class="rounded-start editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                    var viewButton = `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
 
                                     tableContent += `
                                                 <tr>
@@ -965,15 +965,15 @@
                                                     <td>${document.signed_at}</td>
                                                      <td>
                                                         ${document.signed_at === null ? `
-                                                            <div class="text-danger mt-3 fs-8">
+                                                        <div class="my-2 d-flex fs-8">
+                                                            <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                            </div>
+                                                            <div class="text-danger ms-7 mt-n2 fs-8">
                                                                 Please view or download the document and then sign it.
                                                             </div>
-                                                            <div class="my-2 d-flex fs-8">
-                                                                <input class="form-check-input h-15px w-55px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                            </div>
-                                                            <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
-                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
+                                                            <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
                                                             </div>
                                                         ` : ''}
                                                     </td>

@@ -28,9 +28,20 @@
                                     </select>
                                 </div>
                                 <div class="col-sm-2 px-1">
+                                    <label>Flights</label>
+                                    <select name="flight[]" id="flight" autocomplete="off" data-control="select2" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                        <option value="" selected>SELECT</option>
+                                        @foreach ($flights as $flight)
+                                            <option value="{{ $flight->id }}">
+                                                {{ $flight->flight_info }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                                <div class="col-sm-2 px-1">
                                     <label>Staff</label>
-                                    <select name="employee_id[]" id="employeeSelect" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
-                                        <option>SELECT</option>
+                                    <select name="employee_id[]" id="employeeSelect" data-close-on-select="true"  data-control="select2" class="employeeSelect input rounded h-25px border border-dark fs-8 border-opacity-50" data-placeholder="Select Staff">
+                                    <option value="" selected disabled></option>
                                     </select>
                                 </div>
                                 <div class="col-sm-2 px-1">
@@ -66,7 +77,7 @@
                                 <div class="col-sm-2 px-1">
                                     <label >SLA</label>
                                     <select autocomplete="off" name="sla_id[]" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
-                                        <option>SELECT</option>
+                                        <option value="">SELECT</option>
                                         @foreach ($sla as $data)
                                             <option value="{{ $data->id }}">{{ $data->abbr }}</option>
                                         @endforeach
@@ -79,7 +90,7 @@
                                 <div class="col-sm-2 px-1">
                                     <label>Airline</label>
                                     <select name="airline_id[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
-                                        <option value="" selected disabled>SELECT</option>
+                                        <option value="" selected >SELECT</option>
                                         @foreach ($airlines as $airline)
                                             <option value="{{ $airline->id }}">
                                                 {{ $airline->iata }} | {{ $airline->icao }}
@@ -88,11 +99,11 @@
                                     </select>
                                 </div>
                                 
-                                <div class="col-sm-2 px-1 mt-2">
+                                <div class="col-sm-2 px-1">
                                     <label>Date</label>
                                     <input type="text" name="dates[]" id="multiDatePicker" placeholder="Select dates" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
                                 </div>
-                                <div class="col-sm-2 px-1 mt-2">
+                                <div class="col-sm-2 px-1">
                                     <label>Shift</label>
                                     <select name="shift_id[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 shiftDropdown">
                                         <option value="" data-start="" data-end="">SELECT</option>
@@ -104,15 +115,15 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="col-sm-1 px-1 mt-2">
+                                <div class="col-sm-1 px-1">
                                     <label>Start</label>
                                     <input required="" type="text" name="time_in[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 fromField" value="">
                                 </div>
-                                <div class="col-sm-1 px-1 mt-2">
+                                <div class="col-sm-1 px-1">
                                     <label>End</label>
                                     <input required="" type="text" name="time_out[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50 toField" value="">
                                 </div>
-                                <div class="col-sm-6 mt-5 px-0">
+                                <div class="col-sm-4 mt-5 px-0">
                                     <button type="button" class="submitButton h-30px w-85px d-flex justify-content-between align-items-center addRow ms-0" style="float: right">Add
                                     <i class="ki-duotone ki-plus-circle fs-2 text-white">
                                         <span class="path1"></span>
@@ -135,6 +146,7 @@
                                 <thead>
                                     <tr>
                                         <th>Staff</th>
+                                        <th>Flight</th>
                                         <th>Condition</th>
                                         <th>SLA</th>
                                         <th>Remarks</th>
@@ -197,6 +209,14 @@
         $(document).ready(function() {
            
             $('.addOfficeDuties').on('click', function (e) {
+                $('select[data-control="select2"]').each(function () {
+                            $(this).select2({
+                                dropdownParent: $('.officeDutiesModal'),
+                                closeOnSelect: $(this).data('close-on-select') === true,
+                                placeholder: $(this).data('placeholder'),
+                                allowClear: $(this).data('allow-clear') === true
+                            });
+                        });
                 $("#officeDutiesModal").modal('show');
             })
             flatpickr("#multiDatePicker", {
@@ -338,9 +358,10 @@
 
                 function addRowToHiddenFields(staffId, staffName, conditionId, conditionName, slaId,
                     slaName, remarks, airlineId, airlineName, year, month, dateFormatted, shiftId,
-                    shiftName, time_in, time_out, notAvailableTime = null) {
+                    shiftName, time_in, time_out, notAvailableTime = null, flightId) {
                     var rowHtml = `
                         <input type="hidden" name="employee_id[]" value="${staffId}">
+                        <input type="hidden" name="flight_id[]" value="${flightId}">
                         <input type="hidden" name="condition_id[]" value="${conditionId}">
                         <input type="hidden" name="sla_id[]" value="${slaId}">
                         <input type="hidden" name="remarks[]" value="${remarks}">
@@ -360,6 +381,15 @@
                     var staffId = staffSelect.val();
                     var staffName = staffSelect.find('option:selected').text();
 
+
+                    var flightSelect = $(this).closest('.data-row').find(
+                        'select[name="flight[]"]');
+                    var flightId = flightSelect.val();
+                    var flightName = flightSelect.find('option:selected').text();
+                    if(flightName=='SELECT'){
+                        var flightName ='';
+                    }
+
                     var conditionSelect = $(this).closest('.data-row').find(
                         'select[name="condition_id[]"]');
                     var conditionId = conditionSelect.val();
@@ -369,7 +399,9 @@
                     var slaSelect = $(this).closest('.data-row').find('select[name="sla_id[]"]');
                     var slaId = slaSelect.val();
                     var slaName = slaSelect.find('option:selected').text();
-
+                    if(slaName=='SELECT'){
+                        var slaName ='';
+                    }
                     var remarks = $(this).closest('.data-row').find('input[name="remarks[]"]')
                         .val();
 
@@ -377,14 +409,18 @@
                         'select[name="airline_id[]"]');
                     var airlineId = airlineSelect.val();
                     var airlineName = airlineSelect.find('option:selected').text();
-
+                    if(airlineName=='SELECT'){
+                        var airlineName ='';
+                    }
                     var selectedDates = $('#multiDatePicker').val();
                     selectedDates = selectedDates.split(',');
                     var shiftSelect = $(this).closest('.data-row').find(
                         'select[name="shift_id[]"]');
                     var shiftId = shiftSelect.val();
                     var shiftName = shiftSelect.find('option:selected').text();
-
+                    if(shiftName=='SELECT'){
+                        var shiftName ='';
+                    }
                     var time_in = $(this).closest('.data-row').find('input[name="time_in[]"]')
                         .val();
                     var time_out = $(this).closest('.data-row').find('input[name="time_out[]"]')
@@ -421,6 +457,7 @@
                         var previewRow = `
                                     <tr>
                                         <td>${staffName}</td>
+                                        <td>${flightName}</td>
                                         <td>${conditionName}</td>
                                         <td>${slaName}</td>
                                         <td>${remarks}</td>
@@ -463,7 +500,7 @@
                         addRowToHiddenFields(staffId, staffName, conditionId, conditionName,
                             slaId, slaName, remarks, airlineId, airlineName, year,
                             month, dateFormatted, shiftId, shiftName, time_in, time_out,
-                            notAvailableTime);
+                            notAvailableTime,flightId);
                     });
 
                     $('#previewSection').show();
@@ -567,5 +604,43 @@
                 $('#CreateConditionMultiple').modal('show');
             });
         });
-    </script>
+    
+            function loadEmployees(airportId) {
+                // Set the selected airport ID in the hidden input
+                $('#selectedAirportId').val(airportId);
+                $('#multipleAirportId').val(airportId);
+
+                // Remove active class from all tabs
+                $('.nav-link').removeClass('active');
+
+                // Add active class to the clicked tab
+                $('[data-airport-id="' + airportId + '"]').addClass('active');
+
+
+                // Make an AJAX request to fetch employees based on the selected airport
+                $.ajax({
+                    url: '{{ route('admin.getEmployeesByAirport') }}', // Replace with your route
+                    type: 'GET',
+                    data: {
+                        airport_id: airportId
+                    },
+                    success: function(response) {
+
+                        // Update the employees dropdown
+                        let employeeDropdown = $('select[name="employee_id[]"]');
+                        employeeDropdown.empty(); // Clear the dropdown
+                        employeeDropdown.append('<option>SELECT</option>'); // Add default option
+
+                        $.each(response.employees, function(key, employee) {
+                            employeeDropdown.append('<option value="' + employee.id + '">' + employee.user
+                                .airport.iata_code + '-' + employee.first_name + '-' + employee
+                                .last_name + '</option>');
+                        });
+
+                    }
+                });
+            }
+            
+
+        </script>
 @endpush

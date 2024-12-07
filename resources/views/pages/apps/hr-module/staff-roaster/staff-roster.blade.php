@@ -475,17 +475,17 @@
                                                 <td style="text-align:start !important"></td>
                                                 <td style="text-align:start !important" class="text-nowrap">
                                                     {{ $data->company }}</td>
-                                                <td style="text-align:start !important">{{ $data->airline_icao_code }}
+                                                <td style="text-align:start !important">{{ $data->airline->iata??'' }}
                                                 </td>
                                                 <td style="text-align:start !important" class="text-nowrap text-start">
                                                     {{ $data->condition_name }}
                                                 </td>
-                                                <td style="text-align:start !important">{{ $data->airline_icao_code }}
+                                                <td style="text-align:start !important">{{ $data->airline->icao??'' }}
                                                 </td>
                                                 <td style="text-align:start !important" class="text-nowrap">
-                                                    {{ $data->shift_name }}</td>
+                                                    {{ $data->shift->shift_name??'' }}</td>
                                                 <td style="text-align:start !important" class="text-nowrap">
-                                                    {{ $data->time_in }}/td>
+                                                    {{ $data->time_in }}</td>
                                                 <td style="text-align:start !important" class="text-nowrap">
                                                     {{ $data->time_out }}</td>
                                                 <td style="text-align:start !important" class="text-nowrap">
@@ -1151,44 +1151,9 @@
                 //     $('#CreateCondition').modal('show');
                 // });
             });
-        </script>
-
-        <script>
-            function loadEmployees(airportId) {
-                // Set the selected airport ID in the hidden input
-                $('#selectedAirportId').val(airportId);
-                $('#multipleAirportId').val(airportId);
-
-                // Remove active class from all tabs
-                $('.nav-link').removeClass('active');
-
-                // Add active class to the clicked tab
-                $('[data-airport-id="' + airportId + '"]').addClass('active');
-
-
-                // Make an AJAX request to fetch employees based on the selected airport
-                $.ajax({
-                    url: '{{ route('admin.getEmployeesByAirport') }}', // Replace with your route
-                    type: 'GET',
-                    data: {
-                        airport_id: airportId
-                    },
-                    success: function(response) {
-                        // Update the employees dropdown
-                        let employeeDropdown = $('select[name="employee_id[]"]');
-                        employeeDropdown.empty(); // Clear the dropdown
-                        employeeDropdown.append('<option>SELECT</option>'); // Add default option
-
-                        $.each(response.employees, function(key, employee) {
-                            employeeDropdown.append('<option value="' + employee.id + '">' + employee.user
-                                .airport.iata_code + '-' + employee.first_name + '-' + employee
-                                .last_name + '</option>');
-                        });
-                    }
-                });
-            }
             document.getElementById("airlineTabList").style.display = "none";
-
         </script>
+
+        
     @endpush
 </x-fullscreen-layout>

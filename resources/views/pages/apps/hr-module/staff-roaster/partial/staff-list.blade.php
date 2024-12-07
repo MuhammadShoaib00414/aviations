@@ -92,7 +92,7 @@
 
                                     <div class="col-lg-10 col-sm-12">
                                         <div class="row">
-                                            <div class="col-lg-5 col-sm-12 ps-2">
+                                            <div class="col-lg-5 col-sm-12 ps-5">
                                                 <div class="fs-8 text-start text-wrap">
                                                     <p class="mb-0">{{ $employee?->first_name }}
                                                         {{ $employee?->last_name }}</p>
@@ -105,7 +105,7 @@
                                             </div>
                                             <div class="col-lg-7 col-sm-12">
                                                 <div class="d-flex flex-column align-items-center w-100">
-                                                    <div class="d-flex">
+                                                    <div class="d-flex justify-content-between w-100">
                                                         <div class="w-125px h-40px fs-8">
                                                             Max Monthly:
                                                             <div class="text-warning fw-bold">
@@ -117,7 +117,7 @@
                                                             <div class="text-warning fw-bold">00:00</div>
                                                         </div>
                                                     </div>
-                                                    <div class="d-flex align-items-center flex-column mt-3 w-175px">
+                                                    <div class="d-flex align-items-center flex-column mt-3 w-150px">
                                                         @php
                                                             $progressPercentage = min(
                                                                 10,
@@ -125,11 +125,11 @@
                                                             );
                                                         @endphp
                                                         <div
-                                                            class="d-flex justify-content-between fw-bold fs-8 text-dark opacity-75 w-175px mt-auto mb-2">
+                                                            class="d-flex justify-content-between fw-bold fs-8 text-dark opacity-75 w-150px mt-auto mb-2">
                                                             <span>Monthly Progress</span>
                                                             <span>{{ $progressPercentage }}%</span>
                                                         </div>
-                                                        <div class="h-8px mx-3 w-175px bg-dark bg-opacity-50 rounded">
+                                                        <div class="h-8px mx-3 w-150px bg-dark bg-opacity-50 rounded">
                                                             <div class="bg-warning rounded h-8px" role="progressbar"
                                                                 style="width: {{ $progressPercentage }}%;"
                                                                 aria-valuenow="{{ $progressPercentage }}"
@@ -147,8 +147,6 @@
                                 <div class="data-table table-responsive align-middle">
 
                                     <table class="table tableStandard table-bordered border-dark align-middle mb-0">
-
-                                        <thead>
                                             <thead>
                                                 <tr>
                                                     <th rowspan="2" class="align-middle text-nowrap px-5">No</th>
