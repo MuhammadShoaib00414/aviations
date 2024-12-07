@@ -2,7 +2,7 @@
     <div class="row justify-content-between">
         <div class="col-lg-8 col-sm-6">
             <div class="d-flex align-items-center">
-                <div style="border-right: 1.9px solid gray;margin-right: 7px;height:33px;padding-right:7px"
+                <div style="border-right: 1.9px solid gray;margin-right: 7px;height:30px;padding-right:7px"
                     class="row justify-content-between align-items-center">
                     <img style="max-width: 80px; max-height: 35px;padding-right: 0px;"
                         src="{{ asset('storage/airline_img/' . $airline->picture) }}">
