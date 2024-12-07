@@ -200,11 +200,14 @@
                                 <ul class="mb-1">
                                     @foreach ($folders as $folder)
                                         <li class="gsrmBoxes">
+                                            @if($folder->parent_id === null)
                                             <details>
+
                                                 <summary class="step1 p-2 rounded gsrmfolder"
                                                     data-id="{{ $folder->id }}">
                                                     {{ $folder->name }}
                                                 </summary>
+
 
                                                 <!-- Check if the folder has subfolders -->
                                                 @if ($folder->subfolders->isNotEmpty())
@@ -239,6 +242,7 @@
                                                     </ul>
                                                 @endif
                                             </details>
+                                            @endif
                                         </li>
                                     @endforeach
                                 </ul>
@@ -267,7 +271,8 @@
                                     <div class="mt-3 mx-2">
                                         <ul class="mb-1">
                                             @foreach ($airline->folders as $folder)
-                                                <li>
+                                                @if($folder->parent_id === null)
+                                                      <li>
                                                     <details>
                                                         <summary class="step1 p-2 rounded"
                                                             data-folder-id="{{ $folder->id }}"
@@ -307,6 +312,7 @@
                                                         @endif
                                                     </details>
                                                 </li>
+                                                @endif
                                             @endforeach
                                         </ul>
                                     </div>
@@ -373,6 +379,7 @@
                                                                 <th>Edition No</th>
                                                                 <th>document</th>
                                                                 <th>Issue Date</th>
+                                                                <th>Status</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -430,7 +437,7 @@
                                                             <th>Issue Date</th>
                                                             <th>Viewed at</th>
                                                             <th>Signed at</th>
-                                                            <th>Confirm</th>
+                                                            <th> </th>
                                                         </tr>
                                                         </thead>
                                                         <tbody>
@@ -620,6 +627,7 @@
                                                 <td>${document.edition_no || '-'} </td>
                                                 <td>${viewButton}</td>
                                                 <td>${document.issue_date}</td>
+                                                <td>${document.status}</td>
                                             </tr>
                                             `;
                                     });
@@ -645,8 +653,8 @@
                                                 <td>${document.name}</td>
                                                 <td>${viewButton}</td>
                                                 <td>${document.issue_date}</td>
-                                                <td>${document.viewed_at}</td>
-                                                <td>${document.signed_at}</td>
+                                                <td>${document.viewed_at || '-'}</td>
+                                                <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
                                                         <div class="text-danger mt-3 fs-8">
@@ -659,7 +667,7 @@
                                                         <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
                                                             <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
                                                         </div>
-                                                    ` : ''}
+                                                    ` : ' ✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -709,6 +717,7 @@
                                             <td>${document.edition_no || '-'} </td>
                                             <td>${viewButton}</td>
                                             <td>${document.issue_date}</td>
+                                             <td>${document.status}</td>
                                         </tr>
                                         `;
                                 });
@@ -731,8 +740,8 @@
                                                 <td>${document.name}</td>
                                                 <td>${viewButton}</td>
                                                 <td>${document.issue_date}</td>
-                                                <td>${document.viewed_at}</td>
-                                                <td>${document.signed_at}</td>
+                                                <td>${document.viewed_at || '-'}</td>
+                                                <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
                                                         <div class="text-danger mt-3 fs-8">
@@ -745,7 +754,7 @@
                                                         <div class="btn-group btn-group-sx p-0 float-end mt-n me-2" role="group" aria-label="Basic example">
                                                             <button type="button" class="greenBtn rounded-start rounded confirm-btn" data-id="${document.id}">Confirm</button>
                                                         </div>
-                                                    ` : ''}
+                                                    ` : '✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -769,6 +778,7 @@
 
 
                 // Download Document
+
                 $(document).on('click', '.downloadBtn', function() {
                     var fileUrl = $(this).data('document');
                     var link = document.createElement('a');
