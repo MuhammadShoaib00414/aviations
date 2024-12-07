@@ -237,7 +237,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/hr/licenses/upload', [StaffController::class, 'uploadDocument']);
         Route::post('/hr/licenses/remove', [StaffController::class, 'removeDocument']);
         Route::get('hr/attach-licenses/history/{id}', [StaffController::class, 'showHistory']);
-        route::delete('hr/attach-licenses/delete/{id}', [StaffController::class, 'deleteAttachLicense'])->name('attach-license.delete');
+        Route::get('hr/attach-licenses/delete/{id}', [StaffController::class, 'deleteAttachLicense'])->name('attach-license.delete');
 
         // Staff-Roster-Hour
         Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
@@ -726,7 +726,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/license-approval/add', [LicenseApprovalController::class, 'LicenseApprovalSave'])->name('licence-approval.save');
         Route::get('/license-approval/edit/{id}', [LicenseApprovalController::class, 'edit'])->name('license-approval.edit');
         Route::put('/license-approval/update/{id}', [LicenseApprovalController::class, 'update'])->name('license-approval.update');
-        Route::delete('/license-approval/delete/{id}', [LicenseApprovalController::class, 'delete']);
+        Route::get('/license-approval/delete/{id}', [LicenseApprovalController::class, 'delete']);
 
         //show License Tab Data
         Route::get('/airline-index', [LicenseApprovalController::class, 'airlineIndex'])->name('airline-index')->middleware('can:License Airline View');

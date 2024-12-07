@@ -89,15 +89,18 @@
             </div>
         </div>
     </div>
+
     <div id="accordion">
         @foreach ($folders as $folder)
             @if ($folder->parent_id === null && $folder->airline_id === null)
                 <div class="card mt-6">
-                    <div class="ps-3  align-items-center" id="heading{{ $folder->id }}">
+                    <div class="ps-3 align-items-center" id="heading{{ $folder->id }}">
                         <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"
-                            data-target="#collapse{{ $folder->id }}" aria-expanded="false"
-                            aria-controls="collapse{{ $folder->id }}">
-                            <i class="bi bi-folder d-flex align-items-center fs-3 ps-3" style="color: black !important;">{{ $folder->name }}</i>
+                                data-target="#collapse{{ $folder->id }}" aria-expanded="false"
+                                aria-controls="collapse{{ $folder->id }}">
+                            <i class="bi bi-folder d-flex align-items-center fs-3 ps-3" style="color: black !important;">
+                                {{ $folder->name }}
+                            </i>
                         </button>
                         <div class="quickAction mt-4 float-end">
                             @can('Folder Structure Edit')
@@ -105,28 +108,61 @@
                             @endcan
 
                             @can('Folder Structure Delete')
-                             <i class="fas fa-trash icon" onclick="deleteFolder({{ $folder->id }})"></i>
+                                <i class="fas fa-trash icon" onclick="deleteFolder({{ $folder->id }})"></i>
                             @endcan
                         </div>
                     </div>
 
-                    <div id="collapse{{ $folder->id }}" class="collapse"
-                        aria-labelledby="heading{{ $folder->id }}" data-parent="#accordion">
-                        <div class="card-body p-3">
+                    <!-- Parent Folder Collapse -->
+                    <div id="collapse{{ $folder->id }}" class="collapse" aria-labelledby="heading{{ $folder->id }}" data-parent="#accordion">
+                        <div class="card-body">
+                            <!-- Child Folders -->
                             @foreach ($folder->children as $subfolder)
-                                <div class=" row">
-                                    <div class="col-11">
-                                        <i class="bi bi-folder fs-4 ps-7" style="color: black !important;">{{ $subfolder->name }}</i>
-                                    </div>
-                                    <div class="col pe-0">
-                                        <div class="float-end">
-                                            <i class="fas fa-edit icon mx-2"
-                                                onclick="editFolder({{ $subfolder->id }})"></i>
-                                            <i class="fas fa-trash icon"
-                                                onclick="deleteFolder({{ $subfolder->id }})"></i>
+                                    <div class="card mt-4">
+                                        <div class="ps-3 align-items-center" id="heading{{ $subfolder->id }}">
+                                            <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"
+                                                    data-target="#collapse{{ $subfolder->id }}" aria-expanded="false"
+                                                    aria-controls="collapse{{ $subfolder->id }}">
+                                                <i class="bi bi-folder d-flex align-items-center fs-3 ps-3" style="color: black !important;">
+                                                    {{ $subfolder->name }}
+                                                </i>
+                                            </button>
+                                            <div class="col pe-0">
+                                                    <div class="float-end">
+                                                        <i class="fas fa-edit icon mx-2"
+                                                            onclick="editFolder({{ $subfolder->id }})"></i>
+                                                        <i class="fas fa-trash icon"
+                                                            onclick="deleteFolder({{ $subfolder->id }})"></i>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        <!-- Child Folder Collapse -->
+                                        <div id="collapse{{ $subfolder->id }}" class="collapse" aria-labelledby="heading{{ $subfolder->id }}" data-parent="#collapse{{ $folder->id }}">
+                                            <div class="card-body">
+                                                <!-- Sub-child Folders -->
+                                                @foreach ($subfolder->subfolders as $subsubfolder)
+                                                        <div class="ps-4">
+                                                            <i class="bi bi-folder d-flex align-items-center fs-3 ps-3" style="color: black !important;">
+                                                                {{$subsubfolder->name }}
+                                                            </i>
+                                                            <div class="col pe-0">
+                                                                <div class="float-end">
+                                                                    <i class="fas fa-edit icon mx-2"
+                                                                       onclick="editFolder({{ $subsubfolder->id }})"></i>
+                                                                    <i class="fas fa-trash icon"
+                                                                       onclick="deleteFolder({{ $subsubfolder->id }})"></i>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+
+                                                        </div>
+
+                                                @endforeach
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
+
                             @endforeach
                         </div>
                     </div>
@@ -134,6 +170,7 @@
             @endif
         @endforeach
     </div>
+
 
 
 

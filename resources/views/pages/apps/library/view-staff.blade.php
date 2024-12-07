@@ -28,8 +28,10 @@
                     Created On {{ date('d M y H:i', strtotime($library->created_at)) }}
                 </h5>
                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                    <button class="editBtn rounded-start w-75px">View</button>
-                    <button class="blueBtn  rounded-end w-75px">Download</button>
+
+                    <a href="{{ route('admin.documents.show', $library->id) }}" class="editBtn rounded-start w-75px">View</a>
+
+                    <button class="downloadBtn blueBtn  rounded-end w-75px" data-document="{{ asset('storage/attachment/' . $library->document) }}">Download</button>
                 </div>
 
                 <div class="tab-content">
@@ -165,8 +167,11 @@
                     {
                         data: 'staff',
                         name: 'staff',
-                        class: 'text-nowrap'
-                    }, // Use 'staff' instead of 'users.name'
+                        class: 'text-nowrap',
+                        render: function(data, type, row) {
+                            return '<a href="' + data.staff_url + '">' + data.name + '</a>';
+                        }
+                    },
                     {
                         data: 'station',
                         name: 'station',
@@ -184,8 +189,14 @@
                     },
                 ],
 
+            });
 
-
+            $(document).on('click', '.downloadBtn', function() {
+                var fileUrl = $(this).data('document');
+                var link = document.createElement('a');
+                link.href = fileUrl;
+                link.download = '';
+                link.click();
             });
         </script>
     @endpush
