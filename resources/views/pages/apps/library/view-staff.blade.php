@@ -167,8 +167,11 @@
                     {
                         data: 'staff',
                         name: 'staff',
-                        class: 'text-nowrap'
-                    }, // Use 'staff' instead of 'users.name'
+                        class: 'text-nowrap',
+                        render: function(data, type, row) {
+                            return '<a href="' + data.staff_url + '">' + data.name + '</a>';
+                        }
+                    },
                     {
                         data: 'station',
                         name: 'station',

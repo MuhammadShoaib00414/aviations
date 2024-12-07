@@ -346,7 +346,7 @@
                         <li class="nav-item-inner px-0" role="presentation">
                             <button
                                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                                data-bs-toggle="tab" id="service_sla" href="#readAndSign" aria-selected="false"
+                                data-bs-toggle="tab" id="read-sign-tab" href="#readAndSign" aria-selected="false"
                                 role="tab" tabindex="-1">
                                 Read & Sign
                             </button>
@@ -355,7 +355,8 @@
                     </ul>
                 </div>
                 <div class="tab-content" id="myTabContent">
-                    <div class="tab-pane fade show active" role="tabpanel" id="library">
+
+                    <div class="tab-pane fade show active" role="tabpanel" id="library" aria-labelledby="library-tab">
                         <div class="content card p-4 mt-2">
                             <div class="row mt-5">
                                 <div class="col-lg-5 col-sm-6">
@@ -390,8 +391,6 @@
                                             </div>
 
                                         </div>
-
-
                                     </div>
                                 </div>
 
@@ -403,15 +402,14 @@
                                         <object class="pdfViewer" data="" type="application/pdf"
                                             style="width: 100%; height: 550px;">
                                         </object>
-
-
                                     </div>
                                 </div>
 
                             </div>
                         </div>
-                    </div>
-                    <div class="tab-pane fade" role="tabpanel" id="readAndSign" aria-labelledby="readAndSign-tab">
+                </div>
+
+                <div class="tab-pane fade" role="tabpanel" id="readAndSign" aria-labelledby="read-sign-tab">
 
                         <div class="content card p-4 mt-2">
                             <div class="row mt-5">
@@ -858,40 +856,34 @@
 
 
 
+            // Get All GSRM Read Sign Documents
+            document.getElementById('gsrm-read-sign-data').addEventListener('click', function() {
+                // Switch to Read & Sign tab
+                var readSignTab = new bootstrap.Tab(document.getElementById('read-sign-tab'));
+                readSignTab.show();
 
-            // GSRM All Read Sign Documents
+                $.ajax({
+                    url: 'get-all-gsrm-read-sign',
+                    type: 'GET',
+                    success: function(response) {
 
-            document.addEventListener("DOMContentLoaded", function() {
-                    const readSignButton = document.getElementById("airline-read-sign-data");
-                    const readAndSignTab = document.getElementById("readAndSign");
-                    const readSignTableBody = document.querySelector("#readSignTable tbody");
+                        $('#readSignTable tbody').empty();
 
-                    readSignButton.addEventListener("click", function() {
-                        // Switch to the 'Read & Sign' tab
-                        $('#readAndSign').tab('show');
+                        if (response.read_sign && response.read_sign.length > 0) {
+                            var tableContent = '';
 
-                        $.ajax({
-                            url: 'get-all-airline-read-sign',
-                            type: 'GET',
-                            success: function(response) {
+                            // Loop through documents and create table rows
+                            response.read_sign.forEach(function(document, index) {
+                                var viewButton = `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
 
-                                $('#readSignTable tbody').empty();
-
-                                if (response.read_sign && response.read_sign.length > 0) {
-                                    var tableContent = '';
-
-                                    // Loop through documents and create table rows
-                                    response.read_sign.forEach(function(document, index) {
-                                        var viewButton = `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
-
-                                        tableContent += `
+                                tableContent += `
                                                 <tr>
                                                     <td>${index + 1}</td>
                                                     <td>${document.name}</td>
                                                     <td>${viewButton}</td>
                                                     <td>${document.issue_date}</td>
-                                                    <td>${document.viewed_at}</td>
-                                                    <td>${document.signed_at}</td>
+                                                    <td>${document.viewed_at || '-'}</td>
+                                                    <td>${document.signed_at || '-'}</td>
                                                      <td>
                                                         ${document.signed_at === null ? `
                                                         <div class="my-2 d-flex fs-8">
@@ -908,99 +900,89 @@
                                                     </td>
                                                 </tr>
                                                 `;
-                                    });
+                            });
 
-                                    // Append the rows to the table body
-                                    $('#readSignTable tbody').append(tableContent);
-                                } else {
-                                    // Handle the case when no documents are found
-                                    $('#readSignTable tbody').append('<tr><td colspan="6">No read and sign documents found for this folder.</td></tr>');
-                                }
-
-
-
-                            },
-                            error: function(error) {
-                                console.log("Error:", error);
-                            }
-                        });
-
-                    });
-
-            });
-
-
-
-            // Get All Airline Read Sign Documents
-            document.addEventListener("DOMContentLoaded", function() {
-                const readSignButton = document.getElementById("gsrm-read-sign-data");
-                const readAndSignTab = document.getElementById("readAndSign");
-                const readSignTableBody = document.querySelector("#readSignTable tbody");
-
-                readSignButton.addEventListener("click", function() {
-                    // Switch to the 'Read & Sign' tab
-                    $('#readAndSign').tab('show');
-
-                    $.ajax({
-                        url: 'get-all-gsrm-read-sign',
-                        type: 'GET',
-                        success: function(response) {
-
-                            $('#readSignTable tbody').empty();
-
-                            if (response.read_sign && response.read_sign.length > 0) {
-                                var tableContent = '';
-
-                                // Loop through documents and create table rows
-                                response.read_sign.forEach(function(document, index) {
-                                    var viewButton = `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
-
-                                    tableContent += `
-                                                <tr>
-                                                    <td>${index + 1}</td>
-                                                    <td>${document.name}</td>
-                                                    <td>${viewButton}</td>
-                                                    <td>${document.issue_date}</td>
-                                                    <td>${document.viewed_at}</td>
-                                                    <td>${document.signed_at}</td>
-                                                     <td>
-                                                        ${document.signed_at === null ? `
-                                                        <div class="my-2 d-flex fs-8">
-                                                            <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                            </div>
-                                                            <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                Please view or download the document and then sign it.
-                                                            </div>
-                                                            <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                            </div>
-                                                        ` : ''}
-                                                    </td>
-                                                </tr>
-                                                `;
-                                });
-
-                                // Append the rows to the table body
-                                $('#readSignTable tbody').append(tableContent);
-                            } else {
-                                // Handle the case when no documents are found
-                                $('#readSignTable tbody').append('<tr><td colspan="6">No read and sign documents found for this folder.</td></tr>');
-                            }
-
-
-
-                        },
-                        error: function(error) {
-                            console.log("Error:", error);
+                            // Append the rows to the table body
+                            $('#readSignTable tbody').append(tableContent);
+                        } else {
+                            // Handle the case when no documents are found
+                            $('#readSignTable tbody').append('<tr><td colspan="6">No read and sign documents found for this folder.</td></tr>');
                         }
-                    });
 
+                    },
+                    error: function(error) {
+                        console.log("Error:", error);
+                    }
                 });
 
             });
 
 
+
+
+            // Airline All Read Sign Documents
+
+            document.getElementById('airline-read-sign-data').addEventListener('click', function() {
+                // Switch to Read & Sign tab
+                var readSignTab = new bootstrap.Tab(document.getElementById('read-sign-tab'));
+                readSignTab.show();
+
+                $.ajax({
+                    url: 'get-all-airline-read-sign',
+                    type: 'GET',
+                    success: function(response) {
+
+                        $('#readSignTable tbody').empty();
+
+                        if (response.read_sign && response.read_sign.length > 0) {
+                            var tableContent = '';
+
+                            // Loop through documents and create table rows
+                            response.read_sign.forEach(function(document, index) {
+                                var viewButton = `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+
+                                tableContent += `
+                                                <tr>
+                                                    <td>${index + 1}</td>
+                                                    <td>${document.name}</td>
+                                                    <td>${viewButton}</td>
+                                                    <td>${document.issue_date}</td>
+                                                    <td>${document.viewed_at || '-'}</td>
+                                                    <td>${document.signed_at || '-'}</td>
+                                                     <td>
+                                                        ${document.signed_at === null ? `
+                                                        <div class="my-2 d-flex fs-8">
+                                                            <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                            </div>
+                                                            <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                Please view or download the document and then sign it.
+                                                            </div>
+                                                            <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                            </div>
+                                                        ` : ''}
+                                                    </td>
+                                                </tr>
+                                                `;
+                            });
+
+                            // Append the rows to the table body
+                            $('#readSignTable tbody').append(tableContent);
+                        } else {
+                            // Handle the case when no documents are found
+                            $('#readSignTable tbody').append('<tr><td colspan="6">No read and sign documents found for this folder.</td></tr>');
+                        }
+
+
+
+                    },
+                    error: function(error) {
+                        console.log("Error:", error);
+                    }
+                });
+
+            });
 
 
 

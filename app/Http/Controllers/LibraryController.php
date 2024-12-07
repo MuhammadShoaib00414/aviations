@@ -629,7 +629,12 @@ class LibraryController extends Controller
                 ->addIndexColumn()
                 ->addColumn('staff', function ($row) {
                     $employee = Employee::where('user_id', $row->user_id)->first();
-                    return $employee ? $employee->name : 'N/A';
+                    $staff_url = route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]);
+
+                    return [
+                        'staff_url' => $staff_url,
+                        'name' => $employee->name,
+                    ];
                 })
                 ->addColumn('station', function ($row) {
                     $locationIds = LibraryLocation::where('library_id', $row->library_id)->pluck('location_id')->toArray();
