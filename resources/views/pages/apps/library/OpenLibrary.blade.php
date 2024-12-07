@@ -15,16 +15,8 @@
 
         .sidebar ul.menu li a {
             gap: 10px;
-            border-bottom: 1px solid #efebeb !important;
             transition: background-color 0.3s;
         }
-
-        /*
-        .sidebar ul.menu li a:hover,
-        .sidebar ul.menu li a.active {
-            background-color: #ffc !important;
-        } */
-
         .tree span {
             font-size: 13px;
             font-style: italic;
@@ -139,7 +131,7 @@
             position: absolute;
             top: 124px;
             bottom: 0;
-            left: 22px;
+            left: 21px;
             width: 1px;
             height: 60px;
             z-index: 9;
@@ -166,7 +158,7 @@
                         role="tab" tabindex="-1"><i class="fa-arrow-left fa-solid"
                             style="color: red !important"></i></button>
                 </div>
-                <li class="darkbluebg text-white" role="presentation"><a data-bs-toggle="tab" href="#gsrm-libraryTab"
+                <li class="darkbluebg text-white rounded" role="presentation"><a data-bs-toggle="tab" href="#gsrm-libraryTab"
                         aria-selected="true" role="tab" tabindex="-1" id="gsrm-library"
                         class="p-2 d-flex align-items-center text-decoration-none text-white">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px" fill="white">
@@ -175,7 +167,7 @@
                                 d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
                         </svg>
                         <span class="ms-2">GSRM Library</span></a></li>
-                <li class="BlueBg text-white" role="presentation"><a data-bs-toggle="tab" href="#airline-libraryTab"
+                <li class="BlueBg text-white rounded mt-2" role="presentation"><a data-bs-toggle="tab" href="#airline-libraryTab"
                         aria-selected="true" role="tab" tabindex="-1" id="airline-library"
                         class="p-2 d-flex align-items-center text-decoration-none text-white">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px" fill="white">
@@ -194,14 +186,14 @@
                 <div class="tab-pane fade" role="tabpanel" id="gsrm-libraryTab">
 
                     <ul class="menu flex-column">
-                        <div class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card">
+                        <div class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal">
                             <button class="submitButton submitButton-green ms-6 w-95px" id="gsrm-read-sign-data">Read & Sign</button>
                             <div class="mx-2">
                                 <ul class="mb-1">
                                     @foreach ($folders as $folder)
                                         <li class="gsrmBoxes">
                                             <details>
-                                                <summary class="step1 p-2 rounded gsrmfolder"
+                                                <summary class="step1 p-2 rounded gsrmfolder fw-bold"
                                                     data-id="{{ $folder->id }}">
                                                     {{ $folder->name }}
                                                 </summary>
@@ -269,7 +261,7 @@
                                             @foreach ($airline->folders as $folder)
                                                 <li>
                                                     <details>
-                                                        <summary class="step1 p-2 rounded"
+                                                        <summary class="step1 p-2 rounded fw-bold"
                                                             data-folder-id="{{ $folder->id }}"
                                                             data-airline-id="{{ $airline->id }}">
                                                             {{ $folder->name }}
@@ -356,8 +348,6 @@
                                     <div class="card p-3">
                                         <div class="d-flex align-items-center">
                                             <h3 class="mb-0 me-3">Documents</h3>
-                                            <span class="label oceanBg text-white rounded px-2 py-1">Recently
-                                                Added</span>
                                         </div>
 
                                         <div class="row">
@@ -372,7 +362,7 @@
                                                                 <th>Name</th>
                                                                 <th class="text-nowrap px-2">Edition No</th>
                                                                 <th>Document</th>
-                                                                <th>Issue Date</th>
+                                                                <th class="text-nowrap">Issue Date</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -412,8 +402,6 @@
                                     <div class="card p-3">
                                         <div class="d-flex align-items-center">
                                             <h3 class="mb-0 me-3">Documents</h3>
-                                            <span class="label oceanBg text-white rounded px-2 py-1">Recently
-                                                Added</span>
                                         </div>
 
                                         <div class="row">
@@ -427,9 +415,9 @@
                                                             <th>No</th>
                                                             <th>Name</th>
                                                             <th>document</th>
-                                                            <th>Issue Date</th>
-                                                            <th>Viewed at</th>
-                                                            <th>Signed at</th>
+                                                            <th class="text-nowrap px-2">Issue Date</th>
+                                                            <th class="text-nowrap px-2">Viewed at</th>
+                                                            <th class="text-nowrap px-2">Signed at</th>
                                                             <th>Confirm</th>
                                                         </tr>
                                                         </thead>
