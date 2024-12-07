@@ -2,9 +2,9 @@
 <script src="https://example.com/fontawesome/v6.5.2/js/fontawesome.js" data-auto-replace-svg="nest"></script>
 <script src="https://example.com/fontawesome/v6.5.2/js/solid.js"></script>
 <script src="https://example.com/fontawesome/v6.5.2/js/brands.js"></script>
-    {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
-    @csrf
-    <div class="card-body">
+{{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data']) }}
+@csrf
+<div class="card-body">
     <div class="row ps-10">
         <div class="col-lg-2 col-sm-12">
             <div class="form-group">
@@ -24,84 +24,84 @@
             </div>
         </div>
     </div>
-   
+
 
     @php $currentDay = null; @endphp
     @php
-    // Check if $employeenotavailability is null or empty
-    if ($employeenotavailability->isEmpty()) {
-        $employeenotavailability = collect([
-            (object)['days' => 'monday', 'time_index' => 0, 'from' => '', 'to' => ''],
-            (object)['days' => 'tuesday', 'time_index' => 0, 'from' => '', 'to' => ''],
-            (object)['days' => 'wednesday', 'time_index' => 0, 'from' => '', 'to' => ''],
-            (object)['days' => 'thursday', 'time_index' => 0, 'from' => '', 'to' => ''],
-            (object)['days' => 'friday', 'time_index' => 0, 'from' => '', 'to' => ''],
-            (object)['days' => 'saturday', 'time_index' => 0, 'from' => '', 'to' => ''],
-            (object)['days' => 'sunday', 'time_index' => 0, 'from' => '', 'to' => ''],
-        ]);
-    }
-@endphp
+        // Check if $employeenotavailability is null or empty
+        if ($employeenotavailability->isEmpty()) {
+            $employeenotavailability = collect([
+                (object) ['days' => 'monday', 'time_index' => 0, 'from' => '', 'to' => ''],
+                (object) ['days' => 'tuesday', 'time_index' => 0, 'from' => '', 'to' => ''],
+                (object) ['days' => 'wednesday', 'time_index' => 0, 'from' => '', 'to' => ''],
+                (object) ['days' => 'thursday', 'time_index' => 0, 'from' => '', 'to' => ''],
+                (object) ['days' => 'friday', 'time_index' => 0, 'from' => '', 'to' => ''],
+                (object) ['days' => 'saturday', 'time_index' => 0, 'from' => '', 'to' => ''],
+                (object) ['days' => 'sunday', 'time_index' => 0, 'from' => '', 'to' => ''],
+            ]);
+        }
+    @endphp
 
-@foreach ($employeenotavailability as $availability)
-    @if ($currentDay !== $availability->days)
-        @php $currentDay = $availability->days; @endphp
-        <div class="row main-container ps-10">
-            <div class="col-lg-2 col-sm-12">
-                <div class="form-group">
-                    <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
-                </div>
-            </div>
-            <div class="col-lg-9 col-sm-12 time-ranges">
-    @endif
-    <div class="row time-range my-2">
-        <div class="col-lg-4 col-sm-12">
-            <div class="form-group">
-                <input class="input rounded"
-                    name="days[{{ $availability->days }}][{{ $availability->time_index }}][from]" type="text"
-                    id="timePicker"
-                    value="{{ old("days.{$availability->days}.{$availability->time_index}.from", $availability->from) }}"
-                    autocomplete="off">
-            </div>
-        </div>
-        <div class="col-lg-4 col-sm-12">
-            <div class="form-group">
-                <input class="input rounded" id="timePicker"
-                    name="days[{{ $availability->days }}][{{ $availability->time_index }}][to]" type="text"
-                    value="{{ old("days.{$availability->days}.{$availability->time_index}.to", $availability->to) }}"
-                    autocomplete="off">
-            </div>
-        </div>
-        <div class="col-lg-4 col-sm-12">
-            @if ($availability->time_index == 0)
-                <div class="d-flex align-items-center">
-                    <div class="bg-transparent border-0 ms-1 add-time-range">
-                        <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;cursor: pointer;"
-                            viewBox="0 0 24 24" class="icon">
-                            <path
-                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                stroke-width="1.5"></path>
-                            <path d="M8 12H16" stroke-width="1.5"></path>
-                            <path d="M12 16V8" stroke-width="1.5"></path>
-                        </svg>
+    @foreach ($employeenotavailability as $availability)
+        @if ($currentDay !== $availability->days)
+            @php        $currentDay = $availability->days; @endphp
+            <div class="row main-container ps-10">
+                <div class="col-lg-2 col-sm-12">
+                    <div class="form-group">
+                        <label class="col-form-label text-dark">{{ ucfirst($availability->days) }}</label>
                     </div>
                 </div>
-            @else
-                <div class="d-flex align-items-center">
-                    <div class=" bg-transparent border-0 ms-1 remove-time-range">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1-18 0Z"></path>
-                        </svg>
+                <div class="col-lg-9 col-sm-12 time-ranges">
+        @endif
+                <div class="row time-range my-2">
+                    <div class="col-lg-4 col-sm-12">
+                        <div class="form-group">
+                            <input class="input rounded"
+                                name="days[{{ $availability->days }}][{{ $availability->time_index }}][from]" type="text"
+                                id="timePicker"
+                                value="{{ old("days.{$availability->days}.{$availability->time_index}.from", $availability->from) }}"
+                                autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-12">
+                        <div class="form-group">
+                            <input class="input rounded" id="timePicker"
+                                name="days[{{ $availability->days }}][{{ $availability->time_index }}][to]" type="text"
+                                value="{{ old("days.{$availability->days}.{$availability->time_index}.to", $availability->to) }}"
+                                autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-sm-12">
+                        @if ($availability->time_index == 0)
+                            <div class="d-flex align-items-center">
+                                <div class="bg-transparent border-0 ms-1 add-time-range">
+                                    <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;cursor: pointer;"
+                                        viewBox="0 0 24 24" class="icon">
+                                        <path
+                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                            stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        @else
+                            <div class="d-flex align-items-center">
+                                <div class=" bg-transparent border-0 ms-1 remove-time-range">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        @endif
                     </div>
                 </div>
-            @endif
-        </div>
-    </div>
-    @if ($loop->last || $availability->days !== $employeenotavailability[$loop->index + 1]->days)
-            </div>
-        </div>
-    @endif
-@endforeach
+                @if ($loop->last || $availability->days !== $employeenotavailability[$loop->index + 1]->days)
+                        </div>
+                    </div>
+                @endif
+    @endforeach
 
     <hr class="ms-9 me-2">
     <div class="row ps-10 ">
@@ -123,8 +123,8 @@
                             </div>
                             <div class="col-lg-4 col-sm-12 mb-4">
                                 <div class="form-group">
-                                    <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]" autocomplete="off"
-                                        readonly="readonly" value="{{ $datetime->to_date_time  ?? '' }} ">
+                                    <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]"
+                                        autocomplete="off" readonly="readonly" value="{{ $datetime->to_date_time ?? '' }} ">
                                 </div>
                             </div>
                             <div class="col-lg-4 col-sm-12 mb-4">
@@ -164,8 +164,8 @@
                         </div>
                         <div class="col-lg-4 col-sm-12 mb-4">
                             <div class="form-group">
-                                <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]" autocomplete="off"
-                                    readonly="readonly" value="">
+                                <input class="input rounded datetimepicker-input" type="text" name="to_date_time[]"
+                                    autocomplete="off" readonly="readonly" value="">
                             </div>
                         </div>
                         <div class="col-lg-4 col-sm-12 mb-4">
@@ -197,32 +197,32 @@
             </div>
         </div>
     </div>
-    </div>
-    </form>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+</div>
+</form>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 
-    <script>
-        $(document).ready(function () {
-            function initializeFlatpickr(selector) {
-                $(selector).flatpickr({
-                    enableTime: true,
-                    noCalendar: true,
-                    dateFormat: "H:i", // 24-hour format
-                    time_24hr: true
-                });
-            }
+<script>
+    $(document).ready(function () {
+        function initializeFlatpickr(selector) {
+            $(selector).flatpickr({
+                enableTime: true,
+                noCalendar: true,
+                dateFormat: "H:i", // 24-hour format
+                time_24hr: true
+            });
+        }
 
-            // Initialize Flatpickr on existing elements
-            initializeFlatpickr('.time-range input[type="text"]');
+        // Initialize Flatpickr on existing elements
+        initializeFlatpickr('.time-range input[type="text"]');
 
-            $(document).on('click', '.add-time-range', function () {
-                var mainContainer = $(this).parents('.main-container');
-                var timeRangesContainer = mainContainer.find('.time-ranges');
-                var timeRangeContainer = timeRangesContainer.find('.time-range');
-                var day = mainContainer.find('.col-form-label').text().trim().toLowerCase();
-                var timeIndex = timeRangeContainer.length;
-                if (timeIndex <= 3) {
-                    var timeRangeTemplate = `
+        $(document).on('click', '.add-time-range', function () {
+            var mainContainer = $(this).parents('.main-container');
+            var timeRangesContainer = mainContainer.find('.time-ranges');
+            var timeRangeContainer = timeRangesContainer.find('.time-range');
+            var day = mainContainer.find('.col-form-label').text().trim().toLowerCase();
+            var timeIndex = timeRangeContainer.length;
+            if (timeIndex <= 3) {
+                var timeRangeTemplate = `
                     <div class="row time-range my-2">
                         <div class="col-lg-4 col-sm-12">
                             <div class="form-group">
@@ -242,53 +242,53 @@
                     </button>                        </div>
                     </div>
                 `;
-                    timeRangesContainer.last().append(timeRangeTemplate);
-                    initializeFlatpickr(timeRangesContainer.find('.time-picker'));
-                } else {
-                    // show_toastr('error', 'Limit 3 add another time range not allowed!');
-                    alert('Limit 3 add another time range not allowed!');
-                }
-            });
-
-            $(document).on('click', '.remove-time-range', function () {
-                $(this).closest('.time-range').remove();
-            });
-
-        });
-        document.addEventListener("DOMContentLoaded", function () {
-            flatpickr("#timePicker", {
-                enableTime: true,
-                noCalendar: true,
-                dateFormat: "H:i", // 24-hour format
-                time_24hr: true
-            });
+                timeRangesContainer.last().append(timeRangeTemplate);
+                initializeFlatpickr(timeRangesContainer.find('.time-picker'));
+            } else {
+                // show_toastr('error', 'Limit 3 add another time range not allowed!');
+                alert('Limit 3 add another time range not allowed!');
+            }
         });
 
+        $(document).on('click', '.remove-time-range', function () {
+            $(this).closest('.time-range').remove();
+        });
+
+    });
+    document.addEventListener("DOMContentLoaded", function () {
+        flatpickr("#timePicker", {
+            enableTime: true,
+            noCalendar: true,
+            dateFormat: "H:i", // 24-hour format
+            time_24hr: true
+        });
+    });
 
 
-        // Add date range functionality with a limit of 3
-        // Function to initialize datepickers
-        function initializeDatepickers() {
-            // Assuming you're using a library like jQuery UI Datepicker or flatpickr
-            // Example: Flatpickr Initialization
-            // flatpickr(".datepicker", {
-            //     dateFormat: "Y-m-d", // Example format
-            // });
-            $('.datepicker').datetimepicker({
-                format: 'Y-m-d',
-                timepicker: false
-            });
 
-        }
+    // Add date range functionality with a limit of 3
+    // Function to initialize datepickers
+    function initializeDatepickers() {
+        // Assuming you're using a library like jQuery UI Datepicker or flatpickr
+        // Example: Flatpickr Initialization
+        // flatpickr(".datepicker", {
+        //     dateFormat: "Y-m-d", // Example format
+        // });
+        $('.datepicker').datetimepicker({
+            format: 'Y-m-d',
+            timepicker: false
+        });
 
-        // Event delegation for dynamic rows
-        document.addEventListener('DOMContentLoaded', function () {
-            const container = document.querySelector('.date-range-row');
+    }
 
-            // Add new row
-            container.addEventListener('click', function (e) {
-                if (e.target.closest('.add-date-range')) {
-                    const newRow = `
+    // Event delegation for dynamic rows
+    document.addEventListener('DOMContentLoaded', function () {
+        const container = document.querySelector('.date-range-row');
+
+        // Add new row
+        container.addEventListener('click', function (e) {
+            if (e.target.closest('.add-date-range')) {
+                const newRow = `
             <div class="row time-range my-2">
                 <div class="col-lg-4 col-sm-12 mb-4">
                     <div class="form-group">
@@ -320,25 +320,25 @@
                     </div>
                 </div>
             </div>`;
-                    container.insertAdjacentHTML('beforeend', newRow);
+                container.insertAdjacentHTML('beforeend', newRow);
 
-                    // Reinitialize datepickers for new inputs
-                    initializeDatepickers();
-                }
-            });
-
-            // Remove specific row
-            container.addEventListener('click', function (e) {
-                if (e.target.closest('.remove-date-range')) {
-                    const removeButton = e.target.closest('.remove-date-range');
-                    const rowToRemove = removeButton.closest('.row.my-2'); // Get the row to remove
-                    if (rowToRemove) {
-                        rowToRemove.remove();
-                    }
-                }
-            });
-
+                // Reinitialize datepickers for new inputs
+                initializeDatepickers();
+            }
         });
 
+        // Remove specific row
+        container.addEventListener('click', function (e) {
+            if (e.target.closest('.remove-date-range')) {
+                const removeButton = e.target.closest('.remove-date-range');
+                const rowToRemove = removeButton.closest('.row.my-2'); // Get the row to remove
+                if (rowToRemove) {
+                    rowToRemove.remove();
+                }
+            }
+        });
 
-    </script>
+    });
+
+
+</script>

@@ -416,7 +416,6 @@
                 <table class="table align-middle" id="kt_table_airline_library2">
                     <thead class="text-center">
                         <tr class="align-middle">
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Sel</th>
                             <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
@@ -470,7 +469,7 @@
                             <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"
                                 data-target="#collapse{{ $folder->id }}" aria-expanded="false"
                                 aria-controls="collapse{{ $folder->id }}">
-                                <i class="bi bi-folder fs-3 ps-3">{{ $folder->name }}</i>
+                                <i class="bi bi-folder d-flex align-items-center fs-3 ps-3" style="color: black !important;">{{ $folder->name }}</i>
                             </button>
                             @if ($mode === 'edit')
                                 <div class="quickAction mt-4 float-end">
@@ -486,7 +485,7 @@
                                 @foreach ($folder->children as $subfolder)
                                     <div class=" row">
                                         <div class="col-11">
-                                            <i class="bi bi-folder fs-4 ps-7">{{ $subfolder->name }}</i>
+                                            <i class="bi bi-folder fs-4 ps-7" style="color: black !important;">{{ $subfolder->name }}</i>
                                         </div>
 
                                         <div class="col pe-0">
@@ -513,11 +512,11 @@
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Add New Item in Library
+                    <span id="modalLable"> </span>
                 </h5>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-dismiss="modal"
-                    aria-label="Close">
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -530,7 +529,7 @@
                         <label class="w-175px">Location</label>
 
                         <div class="input-group w-100">
-                            <select id="locationMultiselect" class="form-control" multiple="multiple">
+                            <select id="locationMultiselect" class="form-control location_field" multiple="multiple">
                                 @foreach ($locations as $location)
                                     <option value="{{ $location->id }}">
                                         {{ $location->iata_code }}
@@ -704,7 +703,7 @@
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Create Folder
+                    <span id="flodermodalLable"> </span>
                 </h5>
                 <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                     aria-label="Close">
@@ -868,9 +867,14 @@
 
         const ReadAndSignTable = $('#kt_table_read_and_sign_library_filter').DataTable({
             processing: true,
-            serverSide: true,
             searching: true,
             fixedHeader: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            fixedColumns: {
+                leftColumns: 3
+            },
             ajax: {
                 url: "{{ route('admin.Airline_ReadAndSign_filter.index') }}",
                 type: "GET",
@@ -916,20 +920,18 @@
             },
             ],
 
-            columnDefs: [{
-                targets: [0],
-                width: "5%"
-            },],
             order: [
                 [1, 'asc']
             ],
-            rawColumns: [0],
         });
         const ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTable({
             processing: true,
             serverSide: true,
             searching: true,
             fixedHeader: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
             ajax: {
                 url: "{{ route('admin.Airline_ReadAndSign_filter.index') }}", // Ensure this route returns the correct data for staff
                 type: "GET",
@@ -961,19 +963,11 @@
                 class: 'text-nowrap'
             },
             ],
-            columnDefs: [{
-                targets: [0],
-                width: "5%"
-            },
-            {
-                targets: [1],
-                width: "5%"
-            },
-            ],
+
             order: [
                 [1, 'asc']
             ],
-            rawColumns: [0],
+
         });
     </script>
 
@@ -1122,11 +1116,13 @@
             $('#timeLimit').val('');
             $('.location-checkbox').prop('checked', false);
             $('#location' + location.location_id).prop('checked', false);
+            $("#modalLable").text("Add Library");
         });
 
         $('#assignForm').submit(function (e) {
             e.preventDefault();
             $('#readAndsignModal').modal('hide');
+
             $('#addnewlibrarymodal').modal('show');
         });
 
@@ -1134,7 +1130,6 @@
             // Get the selected locations from the multi-select dropdown
             var selectedLocations = $('#locationMultiselect').val();
 
-            console.log('Selected Locations:', selectedLocations); // Debugging line
 
             // If no locations are selected, show an error
             if (!selectedLocations || selectedLocations.length === 0) {
@@ -1185,7 +1180,6 @@
                 assigned_by: assignedBy,
             };
 
-            console.log("AJAX URL:", "/admin/airline/library/library_save");
 
             $.ajax({
                 type: 'POST',
@@ -1195,19 +1189,15 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    console.log(response);
-
-                    // Hide the modal after successful save
-                    $('#addnewlibrarymodal').modal('hide');
-
-                    flasher.success(response.message);
-                    if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
+                    if (response.success) {
+                        $('#addnewlibrarymodal').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
                         $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
+                        ReadAndSignTable.ajax.reload(null, false);
+                        ReadAndSignTableStaff.ajax.reload(null, false);
+                    } else {
+                        $('#flash-message-container').html(response.flasher);
                     }
-
-                    ReadAndSignTable.ajax.reload(null, false);
-                    ReadAndSignTableStaff.ajax.reload(null, false);
-
                 },
 
                 error: function (xhr) {
@@ -1230,8 +1220,6 @@
 
 
         function editFolder(id) {
-            console.log('Edit folder clicked with id:', id);
-
             $.ajax({
                 type: 'get',
                 url: '/edit-folder',
@@ -1242,13 +1230,13 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    console.log(response);
-                    $('#Create-Folder2').modal('show');
-                    window.location.reload();
                     $('#folder_id').val(response.id);
                     $('#parent_id').val(response.parent_id);
                     $('#folder_name').val(response.name);
                     $('#description').val(response.description);
+                    $("#flodermodalLable").text("Edit Folder");
+                    $('#Create-Folder2').modal('show');
+
                 },
                 error: function () {
 
@@ -1258,9 +1246,8 @@
 
 
         $(document).on('click', '[id^="editLib"]', function () {
-            // Get the ID of the library item to be edited
+
             var LibraryId = $(this).data('id');
-            console.log('Clicked Edit Button. Library ID:', LibraryId);
 
             // Construct the edit route URL using the LibraryId
             var editRoute = "{{ route('admin.airlines.editLibrary', ['id' => ':id']) }}".replace(':id', LibraryId);
@@ -1271,7 +1258,6 @@
                     type: 'GET',
                     url: editRoute,
                     success: function (response) {
-                        console.log('Data returned:', response);
 
                         // Populate the library data into the modal fields
                         $('#library_name').val(response.library.name);
@@ -1288,18 +1274,10 @@
                         $('#locationMultiselect').val([]).multiselect('reload');
 
                         // Handle selected locations
-                        if (response.library.selected_locations && Array.isArray(response.library
-                            .selected_locations)) {
-                            response.library.selected_locations.forEach(function (locationId) {
-                                console.log('Setting selected for:', locationId);
-                                $('#locationMultiselect option[value="' + locationId + '"]')
-                                    .prop('selected', true);
-                            });
-
-                            // Refresh the multi-select to reflect changes
-                            $('#locationMultiselect').multiselect('reload');
-                        } else {
-                            console.error('selected_locations is undefined or not an array');
+                        console.log('Selected locations:', response.selected_locations);
+                        if (response.selected_locations && Array.isArray(response.selected_locations)) {
+                            // Set selected options
+                            $('#locationMultiselect').val(response.selected_locations).multiselect('reload');
                         }
 
                         // Set the selected folder in the Folder dropdown
@@ -1314,6 +1292,9 @@
                                 positionValues.push(record.position_id);
                                 employeeValues.push(record.employee_id);
                             });
+
+                            var departmentId = response.read_and_sign[0].department_id;
+
 
                             // Set the positions after the department change
                             $('#departmentSelect').val(response.read_and_sign[0].department_id).trigger(
@@ -1395,30 +1376,17 @@
                             });
 
                             // Trigger the change event for department to load positions and employees
-                            $('#departmentSelect').trigger('change');
+                            // $('#departmentSelect').trigger('change');
+                            $('#departmentSelect').val(departmentId).trigger('change');
 
-                            function debounce(func, delay) {
-                                let debounceTimer;
-                                return function () {
-                                    const context = this;
-                                    const args = arguments;
-                                    clearTimeout(debounceTimer);
-                                    debounceTimer = setTimeout(() => func.apply(context, args),
-                                        delay);
-                                }
-                            }
 
-                            // Use debounce for AJAX calls
-                            $('#departmentSelect').off('change').on('change', debounce(function () {
-                                // Your AJAX call here
-                            }, 300)); // Debounce with 300ms delay
 
                             // Set the time limit for the read and sign
                             $('#timeLimit').val(response.read_and_sign[0].time_limit);
 
                             // Show the read and sign modal if it was checked
                             $('#toggleInputButton').prop('checked', true);
-                            $('#readAndsignModal').modal('show');
+
                         } else {
                             // If read_and_sign is empty, reset related fields
                             $('#departmentSelect').val('');
@@ -1429,6 +1397,7 @@
                         }
 
                         // Finally, open the edit modal
+                        $("#modalLable").text("Edit Library")
                         $('#addnewlibrarymodal').modal('show');
                     },
                     error: function (error) {
@@ -1439,6 +1408,10 @@
                 console.log('Edit route is not defined.');
             }
         });
+
+
+
+
 
 
 
@@ -1538,6 +1511,12 @@
                     processing: true,
                     serverSide: true,
                     searching: false,
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2
+                    },
+
                     ajax: {
                         url: "/admin/airline/library/index",
                         type: "GET",
@@ -1552,16 +1531,7 @@
                         }
                     },
                     pageLength: 500,
-                    columns: [{
-                        data: 'select',
-                        name: 'select',
-                        orderable: false,
-                        searchable: false,
-                        render: function (data, type, row, meta) {
-                            return '<input type="checkbox" class="select-row" data-id="' + row
-                                .id + '">';
-                        }
-                    },
+                    columns: [
                     {
                         data: 'DT_RowIndex',
                         name: 'DT_RowIndex',
@@ -1654,12 +1624,12 @@
                     },
                         @if($mode == 'edit')
                                                 {
-                                data: 'document_id',
+                                data: 'document',
                                 name: 'attachments',
                                 class: 'text-nowrap text-center',
                                 render: function (data, type, row, meta) {
                                     if (data === null) {
-                                        return '<button class="rounded blueBtn" data-id="' +
+                                        return '<button class="rounded blueBtn w-55px" data-id="' +
                                             row.id +
                                             '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
                                     } else {
@@ -1673,10 +1643,10 @@
 
                                         return '<div class="btn-group" role="group">' +
                                             '<a href="' + viewUrl +
-                                            '" target="_blank" class="rounded-start editBtn">View</a>' +
+                                            '" target="_blank" class="rounded-start greenBtn w-60px" style="line-height:2">View</a>' +
                                             '<a href="' + downloadUrl +
-                                            '" class="btn btn-sm btn-outline-secondary blueBtn" download>Download</a>' +
-                                            '<button type="button" class="rounded-end deleteBtn" data-id="' +
+                                            '" class=" blueBtn w-60px" style="line-height:2" download>Download</a>' +
+                                            '<button type="button" class="rounded-end deleteBtn w-60px" data-id="' +
                                             row.id + '" onclick="destroy_document(' + row.id +
                                             ')">Delete</button>' +
                                             '</div>';
@@ -1744,32 +1714,16 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    $('#uploadModal').modal('hide');
-
-                    // Show success message
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'File uploaded successfully!',
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-
-                    // Reload the DataTable
-                    if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
+                    if (response.success) {
+                        $('#uploadModal').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
                         $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
-                    } else {
-                        console.error('DataTable not initialized');
+                        $uploadButton.prop('disabled', false).text('Upload');
                     }
 
-                    // Re-enable the button and reset the text
-                    $uploadButton.prop('disabled', false).text('Upload');
                 },
                 error: function (error) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error uploading document',
-                        text: 'An error occurred while uploading the file.',
-                    });
+
                     console.error('Error uploading document:', error);
 
                     // Re-enable the button even if there is an error
@@ -1777,7 +1731,6 @@
                 }
             });
         }
-
 
 
         function deleteLibrary(libraryId) {
@@ -1788,16 +1741,29 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function (response) {
-                        console.log(response);
-                        Airlinelibrarytable.ajax.reload();
+
+                    success: function(response) {
+                        if (response.success) {
+                            // Update the UI with the flash message
+                            $('#flash-message-container').html(response.flasher);
+
+                            // Reload the DataTable to reflect the deletion
+                            $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
+                        } else {
+                            // Handle unexpected response
+                            alert('An error occurred while deleting the library.');
+                        }
                     },
-                    error: function (xhr, status, error) {
-                        console.error(xhr.responseText);
+
+                    error: function(xhr, status, error) {
+                        // Handle any Ajax errors (e.g., network issues)
+                        console.error('Error deleting library:', error);
+                        alert('Failed to delete library. Please try again later.');
                     }
                 });
             }
         }
+
 
         function destroy_document(libraryId) {
             if (confirm('Are you sure you want to delete this document?')) {
@@ -1811,30 +1777,13 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function (response) {
-                        console.log('Success:', response);
-
-                        // Show success message
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Document deleted successfully!',
-                            showConfirmButton: false,
-                            timer: 1500
-                        });
-
-                        // **This is the key part - reload the DataTable without page reload**
-                        if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
+                        if (response.success) {
                             $('#kt_table_airline_library2').DataTable().ajax.reload(null,
                                 false); // Reload the table and keep the current page
-                        } else {
-                            console.error('DataTable not initialized');
+                            $('#flash-message-container').html(response.flasher);
                         }
                     },
                     error: function (error) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error deleting document',
-                            text: 'An error occurred while deleting the document.',
-                        });
                         console.error('Error deleting document:', error);
                     }
                 });
@@ -1843,16 +1792,10 @@
 
 
         function deleteFolder(id) {
-            Swal.fire({
-                title: 'Are you sure?',
-                text: 'You won\'t be able to revert this!',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!'
-            }).then((result) => {
-                if (result.isConfirmed) {
+            var result = confirm("Are you sure you want to delete this folder?");
+
+
+                if (result) {
                     $.ajax({
                         type: 'DELETE',
                         url: "{{ route('admin.deleteFolder') }}",
@@ -1863,35 +1806,18 @@
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
                         success: function (response) {
-                            console.log(response);
-                            window.location.reload();
-                            if (response.message === 'Folder and its subfolders deleted successfully') {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: response.message,
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
-                                window.location.reload();
-                            } else {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: response.message,
-                                });
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
                                 window.location.reload();
                             }
                         },
 
                         error: function () {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error occurred.',
-                                text: 'Failed to delete folder.',
-                            });
+                            $('#flash-message-container').html(response.flasher);
                         },
                     });
                 }
-            });
+
         }
 
         function folder_save() {
@@ -1914,48 +1840,46 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function (response) {
-                    console.log(response);
-                    flasher.success(response.message);
+                    if (response.success) {
+                        $('#flash-message-container').html(response.flasher);
+                        var folderSelect = document.getElementById('folder_id');
 
-                    var folderSelect = document.getElementById('folder_id');
+                        var newOption = document.createElement('option');
+                        newOption.value = response.folder.id;
+                        newOption.text = response.folder.name;
 
-                    var newOption = document.createElement('option');
-                    newOption.value = response.folder.id;
-                    newOption.text = response.folder.name;
+                        folderSelect.appendChild(newOption);
 
-                    folderSelect.appendChild(newOption);
+                        folderSelect.value = response.folder.id;
+                        if (!parent_id) {
+                            var folderTabs = document.getElementById('folder-tabs');
 
-                    folderSelect.value = response.folder.id;
+                            var newFolder = document.createElement('li');
+                            newFolder.classList.add('nav-item-inner');
+                            newFolder.setAttribute('role', 'presentation');
 
-                    if (!parent_id) {
-                        var folderTabs = document.getElementById('folder-tabs');
+                            var newFolderLink = document.createElement('a');
+                            newFolderLink.classList.add('nav-link', 'top-button', 'pt-0', 'pb-1', 'px-2', 'fs-6', 'subTab', 'ms-1', 'text-dark', 'rounded', 'border-0');
+                            newFolderLink.setAttribute('role', 'tab');
+                            newFolderLink.setAttribute('data-bs-toggle', 'tab');
+                            newFolderLink.setAttribute('data-folder-id', response.folder.id);
+                            newFolderLink.innerText = response.folder.name;
 
-                        var newFolder = document.createElement('li');
-                        newFolder.classList.add('nav-item-inner');
-                        newFolder.setAttribute('role', 'presentation');
+                            var underlineSpan = document.createElement('span');
+                            underlineSpan.classList.add('underline');
+                            newFolderLink.appendChild(underlineSpan);
 
-                        var newFolderLink = document.createElement('a');
-                        newFolderLink.classList.add('nav-link', 'top-button', 'pt-0', 'pb-1', 'px-2', 'fs-6', 'subTab', 'ms-1', 'text-dark', 'rounded', 'border-0');
-                        newFolderLink.setAttribute('role', 'tab');
-                        newFolderLink.setAttribute('data-bs-toggle', 'tab');
-                        newFolderLink.setAttribute('data-folder-id', response.folder.id);
-                        newFolderLink.innerText = response.folder.name;
+                            newFolder.appendChild(newFolderLink);
 
-                        var underlineSpan = document.createElement('span');
-                        underlineSpan.classList.add('underline');
-                        newFolderLink.appendChild(underlineSpan);
+                            folderTabs.appendChild(newFolder);
+                        }
 
-                        newFolder.appendChild(newFolderLink);
+                        $('#Create-Folder2').modal('hide');
 
-                        folderTabs.appendChild(newFolder);
+                        document.getElementById('folder_name').value = '';
+                        document.getElementById('parent_id').value = '';
+                        document.getElementById('description').value = '';
                     }
-
-                    $('#Create-Folder2').modal('hide');
-
-                    document.getElementById('folder_name').value = '';
-                    document.getElementById('parent_id').value = '';
-                    document.getElementById('description').value = '';
-
                 },
                 error: function (xhr) {
                     var errorMessage = 'Error occurred while saving the folder.';
@@ -1964,7 +1888,7 @@
                         errorMessage = xhr.responseJSON.message;
                     }
 
-                    flasher.error(errorMessage);
+                    $('#flash-message-container').html(response.flasher);
                 }
             });
 
@@ -1973,6 +1897,7 @@
     <script>
         document.getElementById('openCreateFolderModal').addEventListener('click', function () {
 
+            $("#flodermodalLable").text("Create Folder");
             $('#addnewlibrarymodal').modal('show');
 
             $('#Create-Folder2').modal('show');

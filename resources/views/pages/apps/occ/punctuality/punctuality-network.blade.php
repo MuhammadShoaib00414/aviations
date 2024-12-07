@@ -1,36 +1,68 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    <link rel="stylesheet" href="{{asset('multiselect/jquery.multiselect.css')}}">
     @section('title')
-        OTP-Network
+    OTP-Network
     @endsection
-    <style>
-        label {
-            display: inline-block;
-            max-width: 100%;
-            margin-bottom: 5px;
-            margin-top: 0.15rem;
-            font-weight: 500;
-        }
+    @push('styles')
+        <style>
+            label {
+                display: inline-block;
+                max-width: 100%;
+                margin-bottom: 5px;
+                margin-top: 0.15rem;
+                font-weight: 500;
+            }
 
-        .input:focus~label,
-        input:valid~label,
-        select:valid~label,
-        textarea:valid~label {
-            display: inline-block !important;
-            max-width: 100% !important;
-            font-weight: 500 !important;
-            color: black;
-            transform: translateY(0%) scale(0.8);
-        }
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                display: inline-block !important;
+                max-width: 100% !important;
+                font-weight: 500 !important;
+                color: black;
+                transform: translateY(0%) scale(0.8);
+            }
 
-        .mt-1-3 {
-            margin-top: 0.35rem
-        }
+            .mt-1-3 {
+                margin-top: 0.35rem
+            }
 
-        .card {
-            --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
-        }
-    </style>
+            .card {
+                --bs-card-box-shadow: 0px 4px 12px 0px rgba(0, 0, 0, .1);
+            }
+
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
+                transform: translateY(0%) scale(0.8);
+            }
+
+            .deleteBtn.w-25px.h-25px.d-flex.align-items-center.justify-content-center.rounded.me-2 {
+                cursor: pointer;
+            }
+
+            hr {
+                margin-top: 18px !important;
+            }
+        </style>
+    @endpush
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -47,156 +79,66 @@
                 <hr class="m-0">
                 <div class="col mx-4 mt-4 ">
                     <label class="mb-0 w-60px">Airline</label>
-                    <select class="input rounded h-25px">
-                        <option value="2">
-                            4R | SEK | Star East Airlines
-                        </option>
-                        <option value="21">
-                            O8 | MTO | Marathon Airlines
-                        </option>
-                        <option value="32">
-                            KK | NGN | Leav Aviation
-                        </option>
-                        <option value="37">
-                            A3 | AEE | Aegean Airlines
-                        </option>
-                        <option value="38">
-                            EI | EIN | Aer Lingus
-                        </option>
-                        <option value="39">
-                            AH | DAH | Air Algerie
-                        </option>
-                        <option value="40">
-                            KC | KZR | Air Astana
-                        </option>
-                        <option value="41">
-                            AC | ACA | Air Canada
-                        </option>
-                        <option value="43">
-                            AI | AIC | Air India
-                        </option>
-                        <option value="44">
-                            YW | ANE | Air Nostrum
-                        </option>
-                        <option value="45">
-                            YP | APZ | Air Premia
-                        </option>
-                        <option value="47">
-                            AA | AAL | American Airlines
-                        </option>
-                        <option value="48">
-                            CJ | CFE | BA CityFlyer
-                        </option>
-                        <option value="49">
-                            BA | BAW | British Airways
-                        </option>
-                        <option value="51">
-                            MS | MSR | Egyptair
-                        </option>
-                        <option value="52">
-                            EY | ETD | Etihad Airways
-                        </option>
-                        <option value="53">
-                            ZQ | GER | German Airways
-                        </option>
-                        <option value="54">
-                            HG | HBN | Hibernian Airlines
-                        </option>
-                        <option value="55">
-                            IB | IBE | Iberia
-                        </option>
-                        <option value="56">
-                            I2 | IBS | IBERIA EXPRESS
-                        </option>
-                        <option value="57">
-                            LA | LAN | LATAM Airlines
-                        </option>
-                        <option value="58">
-                            NE | NMA | Nesma Airlines
-                        </option>
-                        <option value="59">
-                            WY | OMA | Oman Air
-                        </option>
-                        <option value="60">
-                            QR | QTR | Qatar Airways
-                        </option>
-                        <option value="61">
-                            SK | SAS | Scandinavian Airlines
-                        </option>
-                        <option value="62">
-                            QS | TVS | Smartwings
-                        </option>
-                        <option value="63">
-                            6D | TVQ | Smartwings Slovakia
-                        </option>
-                        <option value="65">
-                            TU | TAR | Tunisair
-                        </option>
-                        <option value="66">
-                            HY | UZB | Uzbekistan Airways
-                        </option>
-                        <option value="67">
-                            UK | VTI | Vistara
-                        </option>
-                        <option valgue="68">
-                            VY | VY | Vueling Airlines
-                        </option>
-                        <option value="72">
-                            UX | AEA | Air Europa
-                        </option>
-                        <option value="73">
-                            IV | GPX | GP Aviation
-                        </option>
-                        <option value="74">
-                            VN | HVN | Vietnam Airlines
-                        </option>
+                    <select class="multiselect" name="airline_ids[]" multiple="multiple">
+                        @foreach($airlines as $airline)
+                            <option value="{{ $airline->id }}">
+                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
 
                 <div class="col mx-4 mt-4  ">
                     <label class="mb-0 w-60px">Airport</label>
-                    <select class="input  rounded h-25px">
-                        <option>EDDF | FRA</option>
-                        <option>EDDH | HAM</option>
-                        <option>EDDL | DUS</option>
+                    <select class="multiselect" name="airport_id[]" multiple="multiple">
+                        @foreach ($airports as $airport)
+                            <option value="{{ $airport->id }}">
+                                {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Type</label>
+                        <label class="mb-0 w-60px">Type</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
-                            <option> Departure </option>
-                            <option> Arrival </option>
-                            <option> All </option>
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <select class="multiselect" name="type[]" multiple="multiple">
+                            @foreach ($types as $type)
+                                <option value="{{ $type }}">{{ $type }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Sector</label>
+                        <label class="mb-0 w-60px">Sector</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
-                            <option value="airline1">Sector 1</option>
-                            <option value="airline2">Sector 2</option>
-                            <option value="airline3">Sector 3</option>
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"
+                            value="sector1"> -->
+                            <select class="multiselect" name="itinerary[]" multiple="multiple">
+                            @foreach ($delayFlights->unique('itinerary') as $data)
+                                <option value="{{ $data->itinerary }}">
+                                    {{ $data->itinerary }}
+                                </option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 ms-3 mb-0 mt-1 ms-lg-9">Flight Number</label>
+                        <label class="mb-0 w-60px">Flight Number</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
-                            <option value="airline1">Flight Number 1</option>
-                            <option value="airline2">Flight Number 2</option>
-                            <option value="airline3">Flight Number 3</option>
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <select class="multiselect" name="flights[]" multiple="multiple">
+                            @foreach ($flights as $flight)
+                                <option value="{{ $flight->id }}">
+                                    {{ $flight->flight_info }}
+                                </option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
@@ -204,51 +146,51 @@
             <div class="row justify-content-center">
                 <div class="col mx-4 mt-4 ">
                     <div>
-                        <label class=" fs-7 my-0 ms-lg-9">From</label>
+                        <label class="mb-0 w-60px">From</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <input class="datepicker  input  rounded h-25px ms-2  ">
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <input class="datepicker  input  rounded h-25px ms-2" name="from_date">
                     </div>
                 </div>
                 <div class="col mx-4 mt-4   ">
                     <label class="my-0 ms-2">To </label>
-                    <input class="datepicker input  rounded h-25px" id="input4">
+                    <input class="datepicker input  rounded h-25px" id="input4"  name="to_date">
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 my-0 ms-lg-9">Year</label>
+                        <label class="mb-0 w-60px">Year</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
-                            <option value="flight1">2023</option>
-                            <option value="flight2">2022</option>
-                            <option value="flight3">2021</option>
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <select class="input  rounded h-25px ms-2" name="year" class="fillter">
+                            @foreach ($years as $year)
+                                <option value="{{ $year }}">{{ $year }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <div>
-                        <label class=" fs-7 my-0 ms-lg-9">Month</label>
+                        <label class="mb-0 w-60px">Month</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
-                            <option value="flight1">Jan</option>
-                        <option value="flight2">Feb</option>
-                        <option value="flight3">Mar</option>
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <select class="input  rounded h-25px ms-2 "  name="fillter"   class="fillter">
+                            @foreach ($months as $monthNumber => $monthName)
+                                <option value="{{ $monthNumber }}">{{ $monthName }}</option>
+                            @endforeach
                         </select>
                     </div>
                 </div>
 
                 <div class="col mx-4 mt-4   ">
                     <div>
-                        <label class=" fs-7 my-0 ms-lg-9">Period</label>
+                        <label class="mb-0 w-60px">Period</label>
                     </div>
                     <div class="d-flex">
-                        <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
-                        <select class="input  rounded h-25px ms-2  ">
+                        <!-- <input class="form-check-input w-17px h-15px mt-1-3" type="radio" name="fillter"> -->
+                        <select class="input  rounded h-25px ms-2" name="fillter"  class="fillter">
                             <option>Yearly</option>
                             <option>Monthly</option>
                             <option>Daily</option>
@@ -261,21 +203,27 @@
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
                 <div class="d-flex justify-content-end pe-6">
-                    <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6">
-                        Reset
-                 <i class="fa-refresh  fa-solid"></i>   </button>
-                    <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
-                        Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
+                    <button type="button"
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6"
+                        id="resetBtn">
+                        Reset <i class="fa-refresh fa-solid"></i>
+                    </button>
+                    <button type="submit" id="generateBtn"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0">
+                        Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
+                            viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
+                            preserveAspectRatio="xMidYMid meet">
 
-                                        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
-                                        <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
+                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
+                                <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
                                         40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
                                         -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
                                         20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
                                         45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
                                         -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z"></path>
-                                        <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
+                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
+                                </path>
+                                <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
                                         49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
                                         -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
                                         96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
@@ -283,7 +231,7 @@
                                         24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
                                         -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
                                         115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
-                                        <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
+                                <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
                                         -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
                                         -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
                                         -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
@@ -293,8 +241,8 @@
                                         -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
                                         -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
                                         23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
-                                        </g>
-                                        </svg>
+                            </g>
+                        </svg>
                     </button>
                 </div>
             </div>
@@ -319,6 +267,7 @@
             <div class="row">
                 <div class="col-6 mt-4">
                     <div class="BlueBg px-2 py-1 text-light">Punctuality</div>
+                    
                     <div class="data-table table-responsive  ">
                         <table class="table  dataTable no-footer mt-4 align-middle tableStandard">
                             <thead>
@@ -425,8 +374,8 @@
                                         </i>
                                         Filters
                                     </button>
-                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                        data-kt-menu="true" id="kt-toolbar-filter">
+                                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                        id="kt-toolbar-filter">
                                         <div class="px-7 py-5">
                                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                         </div>
@@ -460,8 +409,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive  ">
-                        <table class="table  dataTable no-footer mt-4 align-middle tableStandard"
-                            style="height: 146px">
+                        <table class="table  dataTable no-footer mt-4 align-middle tableStandard" style="height: 146px">
                             <thead>
                                 <tr>
                                     <th class="text-center align-middle text-nowrap px-5">Code</th>
@@ -540,14 +488,10 @@
         </div>
         <div class="tab-pane fade " id="delayedflights" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
-                <div class="col searchCol">
+                <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i  >
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4"
+                            placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -608,8 +552,7 @@
                                     <div class="d-flex justify-content-end">
                                         <button
                                             class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset</button>
+                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
                                         <button class="btn-filter-apply btn btn-sm btn-primary"
                                             data-kt-menu-dismiss="true"
                                             data-kt-docs-table-filter="filter">Apply</button>
@@ -620,397 +563,60 @@
                     </div>
                 </div>
             </div>
-            <div class="data-table table-responsive  ">
-                <table class="table  dataTable mt-4 tableStandard">
-                    <thead>
-                        <tr>
-                            <th class="px-4">No</th>
-                            <th class="px-4">Airline</th>
-                            <th class="px-4">Date</th>
-                            <th class="px-4 text-nowrap">Flight Number</th>
-                            <th class="px-4">Note</th>
-                            <th class="px-4">From</th>
-                            <th class="px-4">To</th>
-                            <th class="px-4">AC</th>
-                            <th class="px-4 text-nowrap">AC Type</th>
-                            <th class="px-4">STD</th>
-                            <th class="px-4">PTD</th>
-                            <th class="px-4">ETD</th>
-                            <th class="px-4">ATD</th>
-                            <th class="px-4">ABN</th>
-                            <th class="px-4">DL</th>
-                            <th class="px-4">TIME</th>
-                            <th class="px-4">DL</th>
-                            <th class="px-4">TIME</th>
-                            <th class="px-4">DL</th>
-                            <th class="px-4">TIME</th>
-                            <th class="px-4">STA</th>
-                            <th class="px-4">PTA</th>
-                            <th class="px-4">ETA</th>
-                            <th class="px-4">ATA</th>
-                            <th class="px-4">TDN</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
+            @include('pages.apps.occ.punctuality.delayed_flights')
 
-                        <tr>
-                            <td>2</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
-
-                        <tr>
-                            <td>3</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
-
-                        <tr>
-                            <td>4</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
-
-                        <tr>
-                            <td>5</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
-
-                        <tr>
-                            <td>6</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
-
-                        <tr>
-                            <td>7</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
-
-                        <tr>
-                            <td>8</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
-
-                        <tr>
-                            <td>9</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
-
-                        <tr>
-                            <td>10</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
-
-                        <tr>
-                            <td>11</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
-
-                        <tr>
-                            <td>12</td>
-                            <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                            <td class="text-nowrap">01-Sep-23</td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                            <td></td>
-                            <td>DUS</td>
-                            <td>DUB</td>
-                            <td class="text-nowrap">IE-DEP</td>
-                            <td>A320</td>
-                            <td class="text-nowrap">01-Sep-23 08:25</td>
-                            <td>08:25</td>
-                            <td>---</td>
-                            <td>08:39</td>
-                            <td>08:46</td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                            </td>
-                            <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                            <td></td>
-                            <td></td>
-                            <td class="text-nowrap">01-Sep-23 10:20</td>
-                            <td>10:20</td>
-                            <td>10:15</td>
-                            <td>10:15</td>
-                            <td>10:22</td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
         </div>
     </div>
+
+    @push('scripts')
+        {{--
+        <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script> --}}
+        <script src="{{asset('multiselect/jquery.multiselect.js')}}"></script>
+
+        <script>
+            $('.multiselect').multiselect({
+                search: true,
+                selectAll: true,
+                placeholder: 'Select options',
+                selectAllText: 'Select All',
+                maxHeight: 200,
+                buttonWidth: '100%'
+            });
+            $(document).ready(function () {
+                $('.multiselect').multiselect({
+                    columns: 1,
+                    texts: {
+                        placeholder: 'Select',
+                        search: 'Search'
+                    },
+                    search: true,
+                    selectAll: true
+                });
+
+            });
+
+            $(document).ready(function () {
+                $(".toggleTable").hide();
+                $(".toggleRow").click(function () {
+                    $(this).closest('tr').next().find('.toggleTable').slideToggle(500);
+                });
+            });
+        </script>
+    @endpush
 </x-default-layout>
+
+<script src="{{ asset('hrm/assets/js/plugins/simple-datatables.js') }}"></script>
+<script>
+    const dataTable = new simpleDatatables.DataTable("#kt_table_handling_airports");
+</script>
+<script>
+    $(document).ready(function () {
+        // Handle the search functionality
+        $('#search-input').on('keyup', function () {
+            var value = $(this).val().toLowerCase();
+            $('#kt_table_handling_airports tbody tr').filter(function () {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1);
+            });
+        });
+    });
+</script>

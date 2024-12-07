@@ -59,7 +59,7 @@
                                 </div>
                             </div>
                             @endif
-                          
+
                             <br>
                             <div class="data-table table-responsive  ">
                                 <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
@@ -347,27 +347,26 @@
         $(document).on('click', '.delAttachLicense', function () {
             let attachlicenseId = $(this).data('id');
 
-            Swal.fire({
-                title: 'Are you sure?',
-                text: "You won't be able to revert this!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: '/hr/attach-licenses/delete/' + attachlicenseId, // ensure the leading slash is present
-                        method: 'DELETE',
-                        data: {
-                            _token: $('meta[name="csrf-token"]').attr('content'),
-                        },
-                    });
-                    location.reload();
-                }
-            });
+            var result = confirm("Are you sure you want to delete?");
+
+            if (result) {
+                // Make the AJAX request if the user confirms
+                $.ajax({
+                    url: '/hr/attach-licenses/delete/' + attachlicenseId,
+                    method: 'Get',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    success: function(response) {
+                        location.reload();
+                    },
+                    error: function(xhr, status, error) {
+                        alert('Error deleting the attachment: ' + error);
+                    }
+                });
+            }
         });
+
 
 
         // Get Date Calendar for DOI and DEX

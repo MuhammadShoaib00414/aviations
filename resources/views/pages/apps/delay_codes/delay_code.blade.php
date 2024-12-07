@@ -225,7 +225,8 @@
                                 <datalist id="airlineDatalistdelay">
                                     @foreach ($airlines as $airline)
                                         <option data-id="{{ $airline->id }}">
-                                            {{ $airline->icao | $airline->iata | $airline->name }}</option>
+                                            {{ $airline->icao . ' | ' . $airline->iata . ' | ' . $airline->name }}
+                                        </option>
                                     @endforeach
                                 </datalist>
 

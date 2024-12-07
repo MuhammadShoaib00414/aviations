@@ -41,11 +41,20 @@
 
                     if (row.rowspan > 0) {
                         tableBody += `<td class="text-center" rowspan="${row.rowspan}">${noCounter++}</td>`;
-                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">${row.picture ? '<img src="' + row.picture + '" style="max-width: 80px; max-height: 35px;">' : ''}</td>`;
-                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">${row.name ?? ''}</td>`;
-                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">${row.icao ?? ''}</td>`;
-                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">${row.iata ?? ''}</td>`;
+
+                        tableBody += `<td class="text-center" rowspan="${row.rowspan}">
+                                    <a href="${row.picture_link}" target="_blank">
+                                        ${row.picture ? '<img src="' + row.picture + '" style="max-width: 80px; max-height: 35px;">' : ''}
+                                    </a>
+                                </td>`;
+
+                        tableBody += `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.name_link}" target="_blank">${row.name ?? ''}</a></td>`;
+
+                        tableBody += `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.icao_link}" target="_blank">${row.icao ?? ''}</a></td>`;
+
+                        tableBody += `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.iata_link}" target="_blank">${row.iata ?? ''}</a></td>`;
                     }
+
 
                     tableBody += `<td class="text-center">${row.airport}</td>`;
 
@@ -61,11 +70,7 @@
                 $('#kt_table_handling_airline_service').DataTable({
                     pageLength: 500,
                     lengthMenu: [500, 1000, 2000],
-                    fixedHeader: true,
-                    scrollX: true,
-                    responsive: true,
                     processing: true,
-                    serverSide: true,
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {

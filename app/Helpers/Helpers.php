@@ -221,7 +221,17 @@ if (!function_exists('mintsCalc')) {
         return $formattedTime;
     }
 }
-
+if (!function_exists('addTimes')) {
+function addTimes($times){
+    $totalDuration = Carbon::createFromTime(0, 0, 0);
+    foreach ($times as $time) {
+        $totalDuration->addHours(Carbon::parse($time)->hour)
+            ->addMinutes(Carbon::parse($time)->minute)
+            ->addSeconds(Carbon::parse($time)->second);
+    }
+   return $totalDuration->format('H:i');
+}
+}
 if (!function_exists('theme')) {
     function theme()
     {

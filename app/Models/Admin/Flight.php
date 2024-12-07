@@ -14,6 +14,7 @@ use App\Models\TRC;
 use App\Models\FlightSectorLdm;
 use App\Models\ChatSsr;
 use App\Models\Chat;
+use App\Models\FlightSequence;
 use App\Models\User;
 use App\Models\HRM\Roster;
 use App\Models\HRM\RosterService;
@@ -210,9 +211,9 @@ class Flight extends Model
         return $this->hasOne(SSR::class, 'flight_id');
     }
 
-    public function flightDelays()
+    public function flightdelays()
     {
-        return $this->hasMany(FlightDelays::class, 'flight_id');
+        return $this->hasMany(FlightDelays::class);
     }
 
     public function delay()

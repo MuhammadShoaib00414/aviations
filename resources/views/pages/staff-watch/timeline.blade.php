@@ -50,13 +50,10 @@
             </div>
             <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
                 <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
-                        data-allow-clear="true" id="airline" multiple="multiple">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
-                            <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}"
-                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
-                                <span>{{ $airline->icao }}</span> |
-                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
+                            <option value="{{ $airline->id }}" class="airline-option" data-full-name="{{ $airline->full_name }}">
+                                <span>{{ $airline->full_name }}</span> 
                             </option>
                         @endforeach
                     </select>
@@ -123,6 +120,12 @@
     <hr class="my-3">
 </div>
 @include('partials.modals.flight_details_popup')
+<!-- FullCalendar CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.css" rel="stylesheet" />
+
+<!-- FullCalendar JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.js"></script>
+
 @push('scripts')
     <script type="text/javascript">
         function guidGenerator() {
@@ -178,11 +181,7 @@
                     return option.text;
                 }
                 var $option = $(
-                    '<div class="airline-option">' +
-                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                    option.text.split('|')[2].trim() +
-                    '</div>'
+                    '<div class="airline-option">' +option.text +'</div>'
                 );
                 return $option;
             }
@@ -372,6 +371,8 @@
                         'airport_name': airport_name
                     },
                     success: function (data) {
+                        $("#viewStaffModalMain").addClass('Width60');
+                        $("#viewStaffModalMain").removeClass('Width900');
                         $("#viewStafffFormBody").html(data);
                         $("#viewStaffModalMain").modal('show');
                         $('#loader').hide();
@@ -383,7 +384,7 @@
                     }
                 });
             }else if(prefix == 'employee') {
-                $('#loader').show()            
+                $('#loader').show()
                 let name = $(element).attr('data-name');
                 let department_id = $(element).attr('data-department_id');
                 let date = $('.dateFilter').val()
@@ -403,6 +404,8 @@
                         'airport_name': airport_name
                     },
                     success: function (data) {
+                        $("#viewStaffModalMain").addClass('Width900');
+                        $("#viewStaffModalMain").removeClass('Width60');
                         $("#viewStafffFormBody").html(data);
                         $('select[data-control="select2"]').each(function () {
                             $(this).select2({

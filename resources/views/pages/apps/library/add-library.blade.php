@@ -3,6 +3,10 @@
     @section('title')
         Add Library
     @endsection
+        <div id="flash-message-container">
+            {!! Flasher::render() !!}
+            <!-- Initial message rendering if available -->
+        </div>
     @push('styles')
         <style>
             .input:focus~label,
@@ -55,7 +59,7 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4" id="nameDiv">
                     <label class="w-150px">Name</label>
                     <div class="input-group w-200px">
-                        <input required="" type="text" name="text" autocomplete="off"
+                        <input  type="text" name="text" autocomplete="off"
                             class="input rounded w-200px" value="" id="name">
                     </div>
                 </div>
@@ -63,7 +67,7 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Abbr</label>
                     <div class="input-group w-200px">
-                        <input required="" type="text" name="text" autocomplete="off"
+                        <input  type="text" name="text" autocomplete="off"
                             class="input rounded w-200px" value="" id="abbr">
                     </div>
 
@@ -71,19 +75,25 @@
                 <div class="col-sm-12 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Folder</label>
                     <div class="input-group me-6 w-200px">
-                        <select type="text" class="input rounded w-200px" id="folder_id" name="folder_id">
+                        <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id" name="folder_id">
                             <option value="" selected>Select Folder</option>
-                            @foreach ($folders as $folder)
-                                <option value="{{ $folder->id }}">{{ $folder->name }}</option>
-                                @foreach ($folder->children as $child)
-                                    <option value="{{ $child->id }}">-- {{ $child->name }}</option>
-                                @endforeach
+                            @foreach($folders as $folder)
+                                @if($folder->parent_id === null)
+                                    <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                    @foreach ($folder->subfolders as $subfolder)
+                                        <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}</option>
+
+                                        @foreach ($subfolder->subfolders as $subsubfolder)
+                                            <option value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}</option>
+                                        @endforeach
+                                    @endforeach
+                                @endif
                             @endforeach
                         </select>
                     </div>
                     <label class=" w-150px">New Folder</label>
                     <div class="input-group w-200px">
-                        <input required="" type="text" name="text" autocomplete="off"
+                        <input  type="text" name="text" autocomplete="off"
                             class="input rounded w-200px" value="" id="new_folder">
                     </div>
                 </div>
@@ -91,7 +101,7 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Type</label>
                     <div class="input-group w-200px">
-                        <input required="" type="text" name="text" autocomplete="off"
+                        <input  type="text" name="text" autocomplete="off"
                             class="input rounded w-200px" value="" id="type">
                     </div>
 
@@ -100,7 +110,7 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Issue Date</label>
                     <div class="input-group w-200px">
-                        <input required="" type="text" name="text" autocomplete="off"
+                        <input  type="text" name="text" autocomplete="off"
                             class="input rounded w-200px datepicker" value="" id="issue_date">
                     </div>
 
@@ -109,7 +119,7 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Effective Date</label>
                     <div class="input-group w-200px">
-                        <input required="" type="text" name="text" autocomplete="off"
+                        <input  type="text" name="text" autocomplete="off"
                             class="input rounded w-200px datepicker" value="" id="effective_date">
                     </div>
 
@@ -117,7 +127,7 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Read & Sign</label>
                     <div class="input-group ms-1 w-25px">
-                        <input required="" type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
+                        <input  type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
                             class="input rounded w-20px h-20px" value="">
                     </div>
 
@@ -125,7 +135,7 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Edition No</label>
                     <div class="input-group w-200px">
-                        <input required="" type="text" name="text" autocomplete="off"
+                        <input  type="text" name="text" autocomplete="off"
                             class="input rounded w-200px" value="" id="edition">
                     </div>
 
@@ -134,7 +144,7 @@
                 <div class="col-lg-8 col-sm-6 d-flex mt-4">
                     <label class=" w-150px">Details / Notes</label>
                     <div class="input-group w-200px">
-                        <textarea required="" name="text" autocomplete="off" class="input rounded w-200px" id="details"></textarea>
+                        <textarea  name="text" autocomplete="off" class="input rounded w-200px" id="details"></textarea>
                     </div>
 
                 </div>
@@ -182,16 +192,19 @@
                             </div>
                             <div class="col-12 d-flex mt-3">
                                 <label for="timeLimit"class="w-150px">Time Limit:</label>
-                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit">
+                                <input class="input rounded target-time-limit" id="timeLimit">
+{{--                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit">--}}
                             </div>
                         </div>
                         <div class="modal-footer pt-0">
                             <button type="submit" class="submitButton">Assign</button>
                         </div>
+                    </div>
+                </div>
+            </div>
+
         </form>
-    </div>
-    </div>
-    </div>
+
     </div>
 
     @push('scripts')
@@ -283,17 +296,16 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {
-                        console.log(response);
-                        $('#readAndsignModal').modal('hide');
-                        // Swal.fire({
-                        //     icon: 'success',
-                        //     title: response.message,
-                        //     confirmButtonText: 'OK',
-                        // }).then((result) => {
-                        //     if (result.isConfirmed) {
-                        //         window.location.href = response.redirect;
-                        //     }
-                        // });
+                        if (response.success) {
+                            $('#flash-message-container').html(response.flasher);
+                            window.location.href = "{{ url('/Library') }}";
+                        }
+
+                        // // location.reload();
+                        // console.log(response);
+                        // $('#readAndsignModal').modal('hide');
+                        // resetForm();
+                        {{--window.location.href = "{{ url('/Library') }}";--}}
                     },
                     error: function() {
                         // Swal.fire({
@@ -308,6 +320,10 @@
 
         <script>
             $(document).ready(function() {
+                $('#folder_id').select2({
+                    placeholder: "Select Folder",
+                });
+
                 $(document).on('change', '#folder_id', function() {
                     var val = $(this).val();
                     if (val != "") {
@@ -337,6 +353,9 @@
                         $.each(departments, function(key, department) {
                             departmentDropdown.append('<option value="' + department.id + '">' +
                                 department.name + '</option>');
+                        });
+                        departmentDropdown.select2({
+                            placeholder: 'Select Department'
                         });
                     }
                 });
@@ -395,6 +414,12 @@
                     width: '100%',
                     multiple: true,
                     placeholder: 'Select Employees'
+                });
+
+                $('#timeLimit').datetimepicker({
+                    format: 'Y-m-d H:i',
+                    timepicker: true,
+                    todayButton: true,
                 });
             });
         </script>

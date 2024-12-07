@@ -115,7 +115,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
         <thead>
             <tr>
                 <th class="text-center align-middle w-1">No</th>
-                <th class="text-start align-middle py-3 px-5">Airline</th>
+                <th class="text-start align-middle px-5">Airline</th>
                 @forelse($h_airports as $h_airport)
                     <th class="text-center align-middle px-5 text-nowrap">{{ $h_airport->iata_code }}</th>
                 @empty

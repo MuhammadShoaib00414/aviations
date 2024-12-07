@@ -1,21 +1,24 @@
-<div class="row justify-content-between">
-    <div class="col-lg-8 col-sm-6">
+@if(isset($sla[0]))
+<div class="row justify-content-between align-items-center">
+    <div class="col-lg-3 col-sm-6">
         <div class="d-flex">
             <img style="max-width: 80px; max-height: 35px;" src="{{ asset('storage/airline_img/'.$sla[0]->airline_picture) }}">
-            
+
         </div>
     </div>
-    <div class="col-lg-2 col-sm-6">
-        <div class="d-flex justify-content-center align-items-center h-100">
-            <b>Station:</b> <div class="darkbluebg p-2 rounded ms-2 h-25px text-white lh-1">@php $airport=explode('|',$airport_name);  @endphp {{ $airport[0]??'' }}</div>
+    <div class="col-lg-6 col-sm-6 text-center">
+        <h4 class="mb-0 text-center">Service Level Agreement</h4>
+    </div>
+    <div class="col-lg-3 col-sm-6 pe-2">
+        <div class="d-flex justify-content-end align-items-center h-100">
+            <div class="darkbluebg p-2 rounded ms-2 h-25px text-white lh-1">@php $airport=explode('|',$airport_name);  @endphp {{ $airport[0]??'' }}</div>
         </div>
     </div>
 </div>
-<div class="row mt-4">
+<div class="row mt-2">
     <div class="col-12">
     <div class="row">
-        <h4 class="mb-0">Service Level Agreement</h4>
-        <div class="col-lg-3 col-sm-6 mt-3 ">
+        <div class="col-lg-4 col-sm-6 mt-3 ">
             <div class="text-center">
                 SLA
             </div>
@@ -30,16 +33,16 @@
                 End Time
             </div>
         </div>
-        <div class="col-lg-3 col-sm-6 mt-3 ">
+        <div class="col-lg-2 col-sm-6 mt-3 ">
             <div class="text-center">
-            Duration 
+            Duration
             </div>
         </div>
     </div>
     @foreach ($sla as $key => $row)
-          
+
         <div class="row">
-            <div class="col-lg-3 col-sm-6 mt-2 px-1">
+            <div class="col-lg-4 col-sm-6 mt-2 px-1">
                 <div class="{{ $row->abbr }} p-2 text-white text-center rounded d-flex justify-content-between" style="padding:0.5rem !important;">
                     <span class="d-flex">
                         <span class="IconCircle bg-white h-20px w-20px pt-0">@if($row->departure_service > 0) D @elseif($row->arrival_service > 0) A @elseif($row->turnaround_service > 0) T @else @endif</span>
@@ -61,7 +64,7 @@
                         <h6 class="mb-0 text-white fw-normal fs-9">@if($row->departure_service > 0) {{ $row->dep_release_type }} @elseif($row->arrival_service > 0) {{ $row->arr_release_type }} @elseif($row->turnaround_service > 0) {{ $row->turn_release_type }} @else  @endif </h6>
                 </div>
             </div>
-            <div class="col-lg-3 col-sm-6 mt-2 px-1">
+            <div class="col-lg-2 col-sm-6 mt-2 px-1">
                 <div class="blueShade4 text-white p-1 rounded text-center h-100 pt-3">
                     <h5 class="mb-0 text-white fs-7 h-100">
                         <?php
@@ -114,3 +117,4 @@
     @endforeach
     </div>
 </div>
+@endif

@@ -10,7 +10,7 @@ class Library extends Model
     use HasFactory;
 
     protected $table = 'library';
-    
+
     protected $fillable = [
         'name',
         'abbr',
@@ -46,8 +46,18 @@ class Library extends Model
     {
         return $this->hasMany(ReadAndSign::class, 'library_id');
     }
-    
-    
 
-   
+    public function subfolders()
+    {
+        return $this->hasMany(Library::class, 'folder_id');
+    }
+
+    public function sigleReadAndSign()
+    {
+        return $this->hasOne(ReadAndSign::class, 'library_id');
+    }
+
+
+
+
 }

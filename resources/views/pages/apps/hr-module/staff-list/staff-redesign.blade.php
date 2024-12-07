@@ -26,6 +26,9 @@
         .cursor-pointer {
             cursor: pointer;
         }
+        .form-check-input[type=checkbox] {
+    border-radius: 0.25em;
+}
     </style>
 
     <div class="row">
@@ -63,22 +66,36 @@
 
                                         @php
 
-                                            $airline= App\Models\Admin\Airline::where('id',$read->library->airline_id)->first();
-                                            if($airline){
-                                                $airlineName = $airline->name;
-                                            }else{
+//                                                dd($read->library->airline_id == null);
+                                               if ($read->library) {
+                                                // If the library exists, check for the airline_id
+                                                if ($read->library->airline_id == null) {
+                                                    $airlineName = 'N/A';
+                                                } else {
+                                                    // If airline_id is not null, fetch the airline name
+                                                    $airline = App\Models\Admin\Airline::where('id', $read->library->airline_id)->first();
+                                                    if ($airline) {
+                                                        $airlineName = $airline->name;
+                                                    } else {
+                                                        $airlineName = 'N/A';
+                                                    }
+                                                }
+                                            } else {
+                                                // If library is null, set airlineName to 'N/A'
                                                 $airlineName = 'N/A';
                                             }
 
 
+
+
+
 //                                            $document = App\Models\Admin\Document::where('library_id',$read->library->id)->first();
-//                                            $path = $document->path;
-                                        $path='';
+                                             $path = $read->library->document ?? '';
 
                                         @endphp
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
-                                            <td class="text-nowrap text-start">{{$read->library->name}} </td>
+                                            <td class="text-nowrap text-start">{{$read->library->name ?? '-'}} </td>
                                             <td class="text-nowrap text-start">{{$airlineName}} </td>
                                             <td class="text-nowrap">{{date('d-M-Y h:i', strtotime($read->created_at))}}</td>
                                             <td>
@@ -98,13 +115,14 @@
 
                                                 <div class="btn-group btn-group-sx p-0" role="group"
                                                      aria-label="Basic example">
+
                                                     <button type="button" class="editBtn viewBtn rounded-start"
-                                                            onclick="viewDocument('{{ asset('uploads/documents/' . $path) }}',
+                                                            onclick="viewDocument('{{ asset('storage/attachment/' . $path) }}',
                                                                      '{{ $read->id }}')">
                                                         View
                                                     </button>
                                                     <button type="button" class="blueBtn rounded-end"
-                                                            onclick="downloadReadDocument('{{ asset('uploads/documents/' . $path) }}')">Download
+                                                            onclick="downloadReadDocument('{{ asset('storage/attachment/' . $path) }}')">Download
                                                     </button>
                                                 </div>
                                             </td>
@@ -124,8 +142,8 @@
                                                     <div class="text-danger text-nowrap">
                                                         Please view or download the document and then sign it.
                                                     </div>
-                                                    <div class="input-group my-2 d-flex">
-                                                        <input class="form-check-input h-20px w-20px view-sign-checkbox" type="checkbox">
+                                                    <div class="my-2 d-flex">
+                                                        <input class="form-check-input h-15px w-15px view-sign-checkbox" type="checkbox">
                                                         <span class="ms-2">Check here to indicate that you have read and signed the document</span>
                                                     </div>
                                                     <div class="btn-group confirmBtn btn-group-sx p-0" role="group" aria-label="Basic example">

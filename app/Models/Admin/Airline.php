@@ -51,6 +51,10 @@ class Airline extends Model
         'updated_by',
     ];
 
+    public function getFullNameAttribute()
+    {
+        return "{$this->iata} | {$this->icao} | {$this->name}";
+    }
     public function airlineHandlingAirports()
     {
         return $this->hasMany(ClientAirportAirlineMapping::class, 'airline_id');
@@ -109,5 +113,16 @@ class Airline extends Model
     public function airport()
     {
         return $this->belongsTo(Airport::class, 'airport_id'); // Adjust foreign key if necessary
+    }
+   
+
+    public function folders()
+    {
+        return $this->hasMany(LibraryClosure::class, 'airline_id');
+    }
+
+    public function subfolders()
+    {
+        return $this->hasMany(LibraryClosure::class, 'parent_id', 'id');
     }
 }

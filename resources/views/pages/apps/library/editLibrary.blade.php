@@ -4,6 +4,10 @@
     @section('title')
         Edit Library
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     @push('styles')
         <style>
             .input:focus~label,
@@ -51,7 +55,7 @@
             <div class="col-lg-8 col-sm-6 d-flex mt-4" id="nameDiv">
                 <label class="w-175px">Name</label>
                 <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
+                    <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
                         value="{{ $library->name ?? '' }}" id="name">
                 </div>
             </div>
@@ -59,7 +63,7 @@
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Abbr</label>
                 <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
+                    <input type="text" name="text" autocomplete="off" class="input rounded w-200px"
                         value="{{ $library->abbr ?? '' }}" id="abbr">
                 </div>
 
@@ -67,19 +71,32 @@
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-450px">Folder</label>
                 <div class="input-group me-6">
-                    <select type="text" class="input rounded w-200px" id="folder_id" name="folder_id">
+                    <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id" name="folder_id">
                         <option value="" selected>Select Folder</option>
-                        @foreach ($folders as $folder)
-                            <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $folder->id }}">{{ $folder->name }}</option>
-                            @foreach ($folder->children as $child)
-                                <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $child->id }}">-- {{ $child->name }}</option>
-                            @endforeach
+{{--                        @foreach ($folders as $folder)--}}
+{{--                            <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $folder->id }}">{{ $folder->name }}</option>--}}
+{{--                            @foreach ($folder->children as $child)--}}
+{{--                                <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $child->id }}">-- {{ $child->name }}</option>--}}
+{{--                            @endforeach--}}
+{{--                        @endforeach--}}
+
+                        @foreach($folders as $folder)
+                            @if($folder->parent_id === null)
+                                <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                @foreach ($folder->subfolders as $subfolder)
+                                    <option {{($library->folder_id == $subfolder->id)?"selected":""}} value="{{ $subfolder->id }}">-- {{ $subfolder->name }}</option>
+
+                                    @foreach ($subfolder->subfolders as $subsubfolder)
+                                        <option {{($library->folder_id == $subsubfolder->id)?"selected":""}} value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}</option>
+                                    @endforeach
+                                @endforeach
+                            @endif
                         @endforeach
                     </select>
                 </div>
                 <label class=" w-350px">New Folder</label>
                 <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
+                    <input  type="text" name="text" autocomplete="off" class="input rounded w-200px"
                         value="" id="new_folder">
                 </div>
             </div>
@@ -87,7 +104,7 @@
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Type</label>
                 <div class="input-group">
-                    <input required="" type="text" name="text" autocomplete="off" class="input rounded w-200px"
+                    <input  type="text" name="text" autocomplete="off" class="input rounded w-200px"
                         value="{{ $library->type ?? '' }}" id="type">
                 </div>
 
@@ -96,7 +113,7 @@
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Issue Date</label>
                 <div class="input-group">
-                    <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px"
+                    <input  type="date" name="text" autocomplete="off" class="input rounded w-200px"
                         value="{{ $library->issue_date ?? '' }}" id="issue_date">
                 </div>
 
@@ -105,7 +122,7 @@
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Effective Date</label>
                 <div class="input-group">
-                    <input required="" type="date" name="text" autocomplete="off" class="input rounded w-200px"
+                    <input  type="date" name="text" autocomplete="off" class="input rounded w-200px"
                         value="{{ $library->effective_date ?? '' }}" id="effective_date">
                 </div>
 
@@ -113,14 +130,14 @@
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-125px">Read & Sign</label>
                 <div class="input-group ms-6 w-25px">
-                    <input required="" {{!empty($library->readAndSign)?"checked":""}} type="checkbox" id="toggleInputButton" name="text" autocomplete="off" class="input rounded w-20px h-20px" value="">
+                    <input  {{!empty($library->readAndSign)?"checked":""}} type="checkbox" id="toggleInputButton" name="text" autocomplete="off" class="input rounded w-20px h-20px" value="">
                 </div>
 
             </div>
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Edition No</label>
                 <div class="input-group ">
-                    <input required="" type="text" name="text" autocomplete="off"
+                    <input  type="text" name="text" autocomplete="off"
                         class="input rounded w-200px" value="{{ $library->edition_no ?? '' }}" id="edition">
                 </div>
 
@@ -129,7 +146,7 @@
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-175px">Details / Notes</label>
                 <div class="input-group">
-                    <textarea required="" name="text" autocomplete="off" class="input rounded w-200px" id="details">{{ $library->details ?? '' }}</textarea>
+                    <textarea name="text" autocomplete="off" class="input rounded w-200px" id="details">{{ $library->details ?? '' }}</textarea>
                 </div>
 
 
@@ -192,7 +209,7 @@
                                         <option value="">Select Employee</option>
                                         @foreach ($employees as $employee)
                                             <option value="{{ $employee->id }}"
-                                                {{ isset($library->readAndSign->first()->employee_id) && in_array($employee->id, $library->readAndSign->pluck('employee_id')->toArray()) ? 'selected' : '' }}>
+                                                {{ isset($library->readAndSign) && $library->readAndSign->pluck('employee_id')->contains($employee->id) ? 'selected' : '' }}>
                                                 {{ $employee->name }}
                                             </option>
                                         @endforeach
@@ -202,7 +219,8 @@
 
                             <div class="col-12 d-flex mt-3">
                                 <label class="w-150px" for="timeLimit">Time Limit:</label>
-                                <input type="datetime-local" class="input rounded target-time-limit" id="timeLimit"
+
+                                <input  class="input rounded target-time-limit" id="timeLimit"
                                     value="{{ $library->readAndSign->first()->time_limit ?? '' }}">
                             </div>
 
@@ -221,6 +239,10 @@
         <script src="https://demos.codexworld.com/multi-select-dropdown-list-with-checkbox-jquery/js/multiselect/jquery.multiselect.js"></script>
         <script>
             $(document).ready(function() {
+
+                $('#folder_id').select2({
+                    placeholder: "Select Folder",
+                });
 
                 var selectAllCheckbox = document.getElementById('selectAll');
                 var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');
@@ -341,30 +363,38 @@
 
                 $.ajax({
                     type: 'POST',
-                    url: '{{ route('admin.library_save') }}', // Ensure this route exists
+                    url: '{{ route('admin.store_library') }}', // Ensure this route exists
                     data: data,
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function(response) {
-                        console.log(response);
-                        $('#readAndsignModal').modal('hide');
-                        Swal.fire({
-                            icon: 'success',
-                            title: response.message,
-                            confirmButtonText: 'OK',
-                        }).then((result) => {
-                            if (result.isConfirmed) {
-                                window.location.href = response.redirect;
-                            }
-                        });
+                        if (response.success) {
+                            $('#readAndsignModal').modal('hide');
+
+                            $('#flash-message-container').html(response.flasher);
+
+                            window.location.href = "{{ url('/Library') }}";
+                        }else{
+                            $('#readAndsignModal').modal('hide');
+                            $('#flash-message-container').html(response.flasher);
+
+                        }
+
+                        // console.log(response);
+                        // $('#readAndsignModal').modal('hide');
+                        // Swal.fire({
+                        //     icon: 'success',
+                        //     title: response.message,
+                        //     confirmButtonText: 'OK',
+                        // }).then((result) => {
+                        //     if (result.isConfirmed) {
+                        //         window.location.href = response.redirect;
+                        //     }
+                        // });
                     },
                     error: function() {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error occurred.',
-                            confirmButtonText: 'OK',
-                        });
+
                     },
                 });
             }
@@ -451,6 +481,12 @@
                     e.preventDefault();
                     $('#readAndsignModal').modal('hide');
                     $('#addnewlibrarymodal').modal('show');
+                });
+
+                $('#timeLimit').datetimepicker({
+                    format: 'Y-m-d H:i',
+                    timepicker: true,
+                    todayButton: true,
                 });
             });
         </script>
