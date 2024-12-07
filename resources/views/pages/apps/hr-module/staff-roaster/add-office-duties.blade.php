@@ -29,8 +29,8 @@
                                 </div>
                                 <div class="col-sm-2 px-1">
                                     <label>Flights</label>
-                                    <select name="flight" id="flight" autocomplete="off" data-control="select2" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
-                                        <option value="" selected disabled>SELECT</option>
+                                    <select name="flight[]" id="flight" autocomplete="off" data-control="select2" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
+                                        <option value="" selected>SELECT</option>
                                         @foreach ($flights as $flight)
                                             <option value="{{ $flight->id }}">
                                                 {{ $flight->flight_info }}
@@ -90,7 +90,7 @@
                                 <div class="col-sm-2 px-1">
                                     <label>Airline</label>
                                     <select name="airline_id[]" autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
-                                        <option value="" selected disabled>SELECT</option>
+                                        <option value="" selected >SELECT</option>
                                         @foreach ($airlines as $airline)
                                             <option value="{{ $airline->id }}">
                                                 {{ $airline->iata }} | {{ $airline->icao }}
@@ -146,6 +146,7 @@
                                 <thead>
                                     <tr>
                                         <th>Staff</th>
+                                        <th>Flight</th>
                                         <th>Condition</th>
                                         <th>SLA</th>
                                         <th>Remarks</th>
@@ -357,9 +358,10 @@
 
                 function addRowToHiddenFields(staffId, staffName, conditionId, conditionName, slaId,
                     slaName, remarks, airlineId, airlineName, year, month, dateFormatted, shiftId,
-                    shiftName, time_in, time_out, notAvailableTime = null) {
+                    shiftName, time_in, time_out, notAvailableTime = null, flightId) {
                     var rowHtml = `
                         <input type="hidden" name="employee_id[]" value="${staffId}">
+                        <input type="hidden" name="flight_id[]" value="${flightId}">
                         <input type="hidden" name="condition_id[]" value="${conditionId}">
                         <input type="hidden" name="sla_id[]" value="${slaId}">
                         <input type="hidden" name="remarks[]" value="${remarks}">
@@ -378,6 +380,15 @@
                         'select[name="employee_id[]"]');
                     var staffId = staffSelect.val();
                     var staffName = staffSelect.find('option:selected').text();
+
+
+                    var flightSelect = $(this).closest('.data-row').find(
+                        'select[name="flight[]"]');
+                    var flightId = flightSelect.val();
+                    var flightName = flightSelect.find('option:selected').text();
+                    if(flightName=='SELECT'){
+                        var flightName ='';
+                    }
 
                     var conditionSelect = $(this).closest('.data-row').find(
                         'select[name="condition_id[]"]');
@@ -446,6 +457,7 @@
                         var previewRow = `
                                     <tr>
                                         <td>${staffName}</td>
+                                        <td>${flightName}</td>
                                         <td>${conditionName}</td>
                                         <td>${slaName}</td>
                                         <td>${remarks}</td>
@@ -488,7 +500,7 @@
                         addRowToHiddenFields(staffId, staffName, conditionId, conditionName,
                             slaId, slaName, remarks, airlineId, airlineName, year,
                             month, dateFormatted, shiftId, shiftName, time_in, time_out,
-                            notAvailableTime);
+                            notAvailableTime,flightId);
                     });
 
                     $('#previewSection').show();

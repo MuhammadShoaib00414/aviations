@@ -1291,13 +1291,18 @@ class RosterController extends Controller
             $userId = $employee->user_id;
             $departmentId = $employee->department_id;
             $airlineId = $request->airline_id[$index];
+            $flight_id = $request->flight_id[$index];
             if ($airlineId === "null") {
                 $airlineId = null;
+            }
+            if ($flight_id === "null") {
+                $flight_id = null;
             }
             RosterServiceClient::create([
                 'employee_id' => $employeeId,
                 'condition_id' => $request->condition_id[$index],
                 'airline_id' => $airlineId,
+                'flight_id' => $flight_id,
                 'shift_id' => $request->shift_id[$index],
                 'time_in' => $timeIn,
                 'time_out' => $timeOut,
