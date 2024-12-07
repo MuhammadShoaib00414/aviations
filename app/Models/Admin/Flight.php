@@ -165,6 +165,10 @@ class Flight extends Model
         'c_next_week',
     ];
 
+    public function flightSequence()
+    {
+        return $this->hasOne(FlightSequences::class, 'flight_id','id');
+    }
 
     public function departureAirport()
     {
