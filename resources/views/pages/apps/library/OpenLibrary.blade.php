@@ -191,8 +191,8 @@
                             <div class="mx-2">
                                 <ul class="mb-1">
                                     @foreach ($folders as $folder)
+                                        @if($folder->parent_id === null)
                                         <li class="gsrmBoxes">
-                                            @if($folder->parent_id === null)
                                             <details>
                                                 <summary class="step1 p-2 rounded gsrmfolder fw-bold"
                                                     data-id="{{ $folder->id }}">
@@ -233,8 +233,9 @@
                                                     </ul>
                                                 @endif
                                             </details>
-                                            @endif
+
                                         </li>
+                                        @endif
                                     @endforeach
                                 </ul>
                             </div>
