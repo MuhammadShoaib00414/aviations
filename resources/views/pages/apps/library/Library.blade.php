@@ -74,57 +74,46 @@
 
 
 
-             <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
-                 <li class="nav-item-inner" role="presentation">
-                     <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
-                        class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative">
-                         All
-                         <span class="underline"></span>
-                     </a>
-                 </li>
+                         <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
+                             <li class="nav-item-inner" role="presentation">
+                                 <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
+                                     class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
+                                     All
+                                     <span class="underline"></span>
+                                 </a>
+                             </li>
 
-                 @foreach($folders as $folder)
-                     @if($folder->parent_id === null)
-                         <li class="nav-item-inner" role="presentation">
-                             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
-                                href="javascript:void(0);" data-folder-id="{{ $folder->id }}" data-parent-id="{{ $folder->parent_id }}">
-                                 {{ $folder->name }}
-                                 <span class="underline"></span>
-                             </a>
+                             @foreach($folders as $folder)
+                                 @if($folder->parent_id === null)
+                                     <li class="nav-item-inner" role="presentation">
+                                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
+                                             role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
+                                             {{ $folder->name }}
+                                             <span class="underline"></span>
+                                         </a>
+                                     </li>
+                                 @endif
+                             @endforeach
+                         </ul>
+                            {{-- Second Child--}}
+                         <div class="tab-content ">
+                             <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
+                                 <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
+                                 </ul>
+                             </div>
+                         </div>
 
-                             <!-- Subfolder List (Initially Hidden) -->
-                             <ul class="subfolder-list show active" id="subfolder-{{ $folder->id }}" style="display: none;">
-                                 @foreach($folders as $subfolder)
-                                     @if($subfolder->parent_id === $folder->id)
-                                         <li class="nav-item-inner" role="presentation">
-                                             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
-                                                href="javascript:void(0);" data-folder-id="{{ $subfolder->id }}">
-                                                 {{ $subfolder->name }}
-                                                 <span class="underline"></span>
-                                             </a>
+                            {{-- Third Child--}}
 
-                                             <!-- Subfolder List for this subfolder (Initially Hidden) -->
-                                             <ul class="subfolder-list show active" id="subfolder-{{ $subfolder->id }}" style="display: none;">
-                                                 @foreach($folders as $subsubfolder)
-                                                     @if($subsubfolder->parent_id === $subfolder->id)
-                                                         <li class="nav-item-inner" role="presentation">
-                                                             <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
-                                                                href="javascript:void(0);" data-folder-id="{{ $subsubfolder->id }}">
-                                                                 {{ $subsubfolder->name }}
-                                                                 <span class="underline"></span>
-                                                             </a>
-                                                         </li>
-                                                     @endif
-                                                 @endforeach
-                                             </ul>
-                                         </li>
-                                     @endif
-                                 @endforeach
-                             </ul>
-                         </li>
-                     @endif
-                 @endforeach
-             </ul>
+                         <div class="tab-content ">
+                             <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
+                                 <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subChildfoldersTabList">
+                                 </ul>
+                             </div>
+                         </div>
+
+
+
 
              <div class="row">
                 <div class="col ms-0 searchCol">
@@ -518,9 +507,87 @@
                 var selectedfolderId;
                 function renderSubfolders(subfolders) {
                     var subfoldersTabList = $('#subfoldersTabList');
+
                     subfoldersTabList.empty();
 
+                    $.each(subfolders, function (index, subfolder) {
+                        var listItem = $('<li>', {
+                            class: 'nav-item-inner',
+                            role: 'presentation'
+                        });
+
+                        var link = $('<a>', {
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
+                            role: 'tab',
+                            'data-bs-toggle': 'tab',
+                            href: '#subfolder-' + subfolder.id,
+                            text: subfolder.name
+                        });
+
+                        link.on('click', function () {
+                            selectedfolderId = $(this).data('folder-id');
+                            LibraryTable.ajax.reload();
+                        });
+
+                        link.attr('data-folder-id', subfolder.id);
+
+                        listItem.append(link);
+                        subfoldersTabList.append(listItem);
+                    });
+
                 }
+
+                // Third Child Folder
+                $('#subfoldersTabList').on('click', 'a', function (e) {
+
+                    var folderId = $(this).data('folder-id');
+                    $.ajax({
+                        url: '/get-subfolders',
+                        method: 'GET',
+                        data: { folder_id: folderId },
+                        success: function (response) {
+                            renderSubChildfolders(response.subfolders);
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching subfolders:', error);
+                        }
+                    });
+                });
+
+                 function renderSubChildfolders(subfolders) {
+                    var subChildfoldersTabList = $('#subChildfoldersTabList');
+
+                    subChildfoldersTabList.empty();
+
+                    $.each(subfolders, function (index, subfolder) {
+                        var listItem = $('<li>', {
+                            class: 'nav-item-inner',
+                            role: 'presentation'
+                        });
+
+                        var link = $('<a>', {
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
+                            role: 'tab',
+                            'data-bs-toggle': 'tab',
+                            href: '#subfolder-' + subfolder.id,
+                            text: subfolder.name
+                        });
+
+                        link.on('click', function () {
+                            selectedfolderId = $(this).data('folder-id');
+                            LibraryTable.ajax.reload();
+                        });
+
+                        link.attr('data-folder-id', subfolder.id);
+
+                        listItem.append(link);
+                        subChildfoldersTabList.append(listItem);
+                    });
+
+                }
+
+
+
 
                 LibraryTable = $('#kt_table_library').DataTable({
                     processing: true,
