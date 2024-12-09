@@ -315,7 +315,6 @@
                     }
                 });
 
-
             //Flight Information End
 
 
@@ -513,7 +512,12 @@
                 $('.flighInfoHtmlContent select[data-control="select2"]').select2();
                 $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
                 $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
+                $('.dmyDatepicker').datetimepicker({
+                    format:'d-M-Y',
+                    timepicker:false
+                });
                 initializeMultiSelect();
+                initializeAirlineSelect2();
                 initDateTimePicker();
                 loadStaff(flightId);
             }).catch(error => {
@@ -544,30 +548,30 @@
 
         function loadStaff(flightId) {
             jQuery('.staffTabContent').empty()
-            fetch("api/flight-watch/fi-load-staff", {
-                headers: {
-                    "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-                    "Content-Type": "application/json"
-                },
-                method: "POST",
-                body: JSON.stringify({ flightId })
-            }).then(response => {
-                if (!response.ok) {
-                    throw new Error("Network response was not ok " + response.statusText);
-                }
-                return response.text();
-            }).then(htmlContent => {
-                jQuery(".staffTabContent").html(htmlContent);
+            // fetch("api/flight-watch/fi-load-staff", {
+            //     headers: {
+            //         "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
+            //         "Content-Type": "application/json"
+            //     },
+            //     method: "POST",
+            //     body: JSON.stringify({ flightId })
+            // }).then(response => {
+            //     if (!response.ok) {
+            //         throw new Error("Network response was not ok " + response.statusText);
+            //     }
+            //     return response.text();
+            // }).then(htmlContent => {
+            //     jQuery(".staffTabContent").html(htmlContent);
 
-                $('.flighInfoHtmlContent select[data-control="select2"]').select2();
-                $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
-                $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
-                initializeMultiSelect();
-                initDateTimePicker();
-                // loadStaff(flightId);
-            }).catch(error => {
-                console.error("There has been a problem with your fetch operation:", error);
-            });
+            //     $('.flighInfoHtmlContent select[data-control="select2"]').select2();
+            //     $(".flightInfo-date").flatpickr({dateFormat: "d M y"});
+            //     $(".fi-mvt-date").flatpickr({enableTime: true, dateFormat: "d H:i"});
+            //     initializeMultiSelect();
+            //     initDateTimePicker();
+            //     // loadStaff(flightId);
+            // }).catch(error => {
+            //     console.error("There has been a problem with your fetch operation:", error);
+            // });
         }
 
         function initDateTimePicker() {
@@ -1292,6 +1296,7 @@
                 }
             });
         });
+
         $(document).ready(function() {
             // Initially hide the delete icon (for the original template row)
             $('.sla-info-template').find('.iconMinus').hide();
@@ -1334,7 +1339,7 @@
             });
         });
 
-            // Remove cloned template row
+        // Remove cloned template row
         $(document).on('click', '.iconMinus', function() {
             // Find the nearest parent container to remove (e.g., the `.sla-info-template`)
             var templateToRemove = $(this).closest('.sla-info-template');
@@ -1357,7 +1362,6 @@
                 search: true,
                 selectAll: true
             });
-
         });
 
         $(document).ready(function() {
@@ -1439,5 +1443,109 @@
             });
 
         });
+
+
+            function initializeAirlineSelect2() {
+                $('#airline_id').select2({
+                    dropdownAutoWidth: true,
+                    templateResult: formatAirlineOption,
+                    templateSelection: formatAirlineOption
+                });
+
+                function formatAirlineOption(option) {
+                    if (!option.id) {
+                        return option.text;
+                    }
+                    var $option = $(
+                        '<div class="airline-option">' +
+                        '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                        '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                        option.text.split('|')[2].trim() +
+                        '</div>'
+                    );
+                    return $option;
+                }
+            }
+        //Flight information begin
+        $(document).ready(function() {
+            $('.dmyDatepicker').datetimepicker({
+                format:'d-M-Y',
+                timepicker:false
+            });
+
+            initializeAirlineSelect2();
+
+            $(document).on('change','#airline_id',function(){
+            // $("#airline_id").on('change',function(){
+                getAirlineFlights();
+                getAirlineAircraftType();
+                getAirlineAircraft();
+            });
+
+            function getAirlineFlights(){
+                var airline_id = $("#airline_id").val();
+                $.ajax({
+                    url: "{{ route('flight-watch.getAirlineFlights') }}",
+                    method: 'GET',
+                    data: {
+                        airline_id: airline_id,
+                    },
+                    success: function(data) {
+                        var flight_number = $('#flight_number');
+                        flight_number.empty();
+                        flight_number.append(data)
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to add aircraft type";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            }
+
+            function getAirlineAircraftType(){
+                var airline_id = $("#airline_id").val();
+                $.ajax({
+                    url: "{{ route('flight-watch.getAirlineAircraftType') }}",
+                    method: 'GET',
+                    data: {
+                        airline_id: airline_id,
+                    },
+                    success: function(data) {
+                        var aircraft_type_id = $('#aircraft_type_id');
+                        aircraft_type_id.empty();
+                        aircraft_type_id.append(data)
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to add aircraft type";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            }
+
+            function getAirlineAircraft(){
+                var airline_id = $("#airline_id").val();
+                $.ajax({
+                    url: "{{ route('flight-watch.getAirlineAircraft') }}",
+                    method: 'GET',
+                    data: {
+                        airline_id: airline_id,
+                    },
+                    success: function(data) {
+                        var aircraft_id = $('#aircraft_regn_id');
+                        aircraft_id.empty();
+                        aircraft_id.append(data)
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to add aircraft type";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            }
+
+        });
+        //Flight information end
     </script>
 @endpush
