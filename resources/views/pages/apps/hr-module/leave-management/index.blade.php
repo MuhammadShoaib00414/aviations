@@ -186,8 +186,15 @@
                                                      alt="Logo">
                                             @endif
                                         </td>
-                                        <td>{{ $leave->employees?->first_name }}</td>
-                                        <td>{{ $leave->employees?->last_name }}</td>
+                                        <td>
+                                            <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) }}">
+                                                {{ $leave->employee->first_name }}
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) }}">
+                                                {{ $leave->employee->last_name }}
+                                            </a>
                                         <td>
                                             @php
                                                 $airport_name = DB::table('airports')
