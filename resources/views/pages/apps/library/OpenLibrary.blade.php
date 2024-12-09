@@ -24,18 +24,7 @@
             color: #666363;
         }
 
-        .tree .fa-folder-open,
-        .tree .fa-folder {
-            color: #007bff;
-            font-size: 1.2rem
-        }
-
-        .tree .fa-html5 {
-            color: #f21f10;
-        }
-
         .tree ul {
-            padding-left: 5px;
             list-style: none;
         }
 
@@ -43,7 +32,6 @@
             position: relative;
             padding-top: 5px;
             padding-bottom: 5px;
-            padding-left: 7px;
             -webkit-box-sizing: border-box;
             -moz-box-sizing: border-box;
             box-sizing: border-box;
@@ -65,19 +53,32 @@
         .tree ul li:before {
             position: absolute;
             top: 19px;
-            left: 0;
+            left: -8px;
             width: 7px;
             height: 1px;
             margin: auto;
             content: '';
             background-color: #666;
         }
+        .gsrmBoxes:before {
+            width: 0px !important;
+        }
 
+        .gsrmBoxes:after {
+            width: 0px !important;
+        }
+        .innerAirlineBox:before {
+            width: 0px !important;
+        }
+
+        .innerAirlineBox:after {
+            width: 0px !important;
+        }
         .tree ul li:after {
             position: absolute;
             top: 0;
             bottom: 0;
-            left: 0;
+            left: -8px;
             width: 1px;
             height: 100%;
             content: '';
@@ -107,11 +108,8 @@
 
         .pdfPreview iframe {
             width: 100%;
-            /* Ensure it spans the entire width */
             height: 500px;
-            /* Adjust the height */
             border: none;
-            /* Remove border if any */
         }
 
         ::marker {
@@ -125,18 +123,6 @@
         /* Smooth transition for better effect */
         .tree summary {
             transition: all 0.3s ease;
-        }
-
-        #gsrm-library.active:after {
-            position: absolute;
-            top: 124px;
-            bottom: 0;
-            left: 21px;
-            width: 1px;
-            height: 60px;
-            z-index: 9;
-            content: '';
-            background-color: #666;
         }
 
         #gsrm-libraryTab.active ul .tree.position-relative.mt-2.py-3.px-0.fs-8.fw-normal.card.d-none {
@@ -186,10 +172,10 @@
                 <div class="tab-pane fade" role="tabpanel" id="gsrm-libraryTab">
 
                     <ul class="menu flex-column">
-                        <div class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal">
-                            <button class="submitButton submitButton-green ms-6 w-95px" id="gsrm-read-sign-data">Read & Sign</button>
-                            <div class="mx-2">
-                                <ul class="mb-1">
+                        <div class="tree position-relative mt-2 py-3 px-2 fs-8 fw-normal card mx-2">
+                            <button class="submitButton submitButton-green ms-0 w-100" id="gsrm-read-sign-data">Read & Sign</button>
+                            <div class="">
+                                <ul class="mb-1 ps-0">
                                     @foreach ($folders as $folder)
                                         @if($folder->parent_id === null)
                                         <li class="gsrmBoxes">
@@ -205,7 +191,7 @@
                                                     <ul>
                                                         @foreach ($folder->subfolders as $subfolder)
                                                             <li>
-                                                                <details>
+                                                                <details open="open">
                                                                     <summary class="step2 p-2 rounded gsrmsubfolder"
                                                                         data-id="{{ $subfolder->id }}">
                                                                         {{ $subfolder->name }}
@@ -247,8 +233,8 @@
 
                 {{-- Airline Library --}}
                 <div class="tab-pane fade" role="tabpanel" id="airline-libraryTab">
-                    <button class="submitButton submitButton-green ms-6 w-95px"  id="airline-read-sign-data">Read & Sign</button>
-                    <ul class="menu flex-column">
+                    <button class="submitButton submitButton-green ms-0 w-100"  id="airline-read-sign-data">Read & Sign</button>
+                    <ul class="menu flex-column ps-0">
                         @foreach ($airlines as $airline)
                             <li>
                                 <a href="#"
@@ -257,14 +243,14 @@
                                 </a>
 
                                 <div id="tree-container-{{ $airline->id }}"
-                                    class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card d-none">
+                                    class="tree position-relative m-2 py-1 px-2 fs-8 fw-normal card d-none">
 
 
                                     <div class="mt-3 mx-2">
-                                        <ul class="mb-1">
+                                        <ul class="mb-1  ps-0">
                                             @foreach ($airline->folders as $folder)
                                                 @if($folder->parent_id === null)
-                                                      <li>
+                                                      <li class="innerAirlineBox">
                                                     <details>
                                                         <summary class="step1 p-2 rounded fw-bold"
                                                             data-folder-id="{{ $folder->id }}"
@@ -276,7 +262,7 @@
                                                             <ul>
                                                                 @foreach ($folder->subfolders as $subfolder)
                                                                     <li>
-                                                                        <details>
+                                                                        <details >
                                                                             <summary class="step2 p-2 rounded"
                                                                                 data-folder-id="{{ $subfolder->id }}"
                                                                                 data-airline-id="{{ $airline->id }}">
@@ -365,12 +351,12 @@
                                                     <table class="table tableStandard" id="documentsTable">
                                                         <thead>
                                                             <tr>
-                                                                <th>No</th>
-                                                                <th>Name</th>
+                                                                <th class="text-nowrap px-2">No</th>
+                                                                <th class="text-nowrap px-2">Name</th>
                                                                 <th class="text-nowrap px-2">Edition No</th>
-                                                                <th>Document</th>
-                                                                <th>Issue Date</th>
-                                                                <th>Status</th>
+                                                                <th class="text-nowrap px-2">Document</th>
+                                                                <th class="text-nowrap px-2">Issue Date</th>
+                                                                <th class="text-nowrap px-2">Status</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -417,13 +403,13 @@
                                                     <table class="table tableStandard" id="readSignTable">
                                                         <thead>
                                                         <tr>
-                                                            <th>No</th>
-                                                            <th>Name</th>
-                                                            <th>document</th>
-                                                            <th>Issue Date</th>
-                                                            <th>Viewed at</th>
-                                                            <th>Signed at</th>
-                                                            <th> </th>
+                                                            <th class="text-nowrap px-2">No</th>
+                                                            <th class="text-nowrap px-2">Name</th>
+                                                            <th class="text-nowrap px-2">document</th>
+                                                            <th class="text-nowrap px-2">Issue Date</th>
+                                                            <th class="text-nowrap px-2">Viewed at</th>
+                                                            <th class="text-nowrap px-2">Signed at</th>
+                                                            <th class="text-nowrap px-2"> </th>
                                                         </tr>
                                                         </thead>
                                                         <tbody>
@@ -562,13 +548,6 @@
 
                         // If the folder is already visible, hide it, otherwise show it
                         folder.classList.toggle('d-none');
-
-                        // Optionally, hide other folders if you want to show only one at a time
-                        document.querySelectorAll('.tree').forEach(otherFolder => {
-                            if (otherFolder !== folder) {
-                                otherFolder.classList.add('d-none');
-                            }
-                        });
                     });
                 });
             });

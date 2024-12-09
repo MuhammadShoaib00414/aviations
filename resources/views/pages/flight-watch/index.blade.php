@@ -166,9 +166,8 @@
                     <div class="modal-body py-4 px-3" id="removeFlightModalMainBody">
 
                     </div>
-                    <div class="modal-footer py-1">
+                    <div class="modal-footer py-1 px-0">
                         <div class=" d-flex">
-                            <button type="button" aria-hidden="true" class="submitButton " data-bs-dismiss="modal" aria-label="Close">Close</button>
                             <button type="submit" id="removeFlight" class="submitButton submitButton-red">Remove</button>
                         </div>
                     </div>
@@ -225,9 +224,8 @@
                     <div class="modal-body py-4 px-4" id="cancelFlightModalMainBody">
 
                     </div>
-                    <div class="modal-footer py-1">
+                    <div class="modal-footer py-1 px-2">
                         <div class=" d-flex">
-                            <button type="submit" aria-hidden="true" data-bs-dismiss="modal" aria-label="Close" class="submitButton">Close</button>
                             <button type="button" id="cancelFlight" class="submitButton submitButton-red" >Confirm</button>
                         </div>
                     </div>
