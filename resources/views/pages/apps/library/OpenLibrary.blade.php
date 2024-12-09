@@ -234,8 +234,8 @@
                 {{-- Airline Library --}}
                 <div class="tab-pane fade" role="tabpanel" id="airline-libraryTab">
                     <button class="submitButton submitButton-green ms-0 w-100"  id="airline-read-sign-data">Read & Sign</button>
+                    @foreach ($airlines as $airline)
                     <ul class="menu flex-column ps-0">
-                        @foreach ($airlines as $airline)
                             <li class="mainLi">
                                 <a class="px-2 py-1 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox" data-airline-id="{{ $airline->id }}">
                                     <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}" alt="{{ $airline->name }}">
@@ -295,8 +295,8 @@
                                     </div>
                                 </div>
                             </li>
-                        @endforeach
                     </ul>
+                    @endforeach
                 </div>
             </div>
         </div>
