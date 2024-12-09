@@ -133,16 +133,16 @@
                             <td class="">Techno Camon 19</td>
                             <td class="">023145</td>
                             <td class="">Android</td>
-                            <td class="text-center"><span
-                                    class="label-warning-PlnStaff text-light text-center rounded w-75px fs-8 me-2 px-2">Active</span>
+                            <td class="d-flex justify-content-center align-items-center"><p
+                                class="label-warning-PlnStaff text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">Active</p>
                             </td>
                             <td class="">
                                 <div class="btn-group btn-group-sm" role="group">
                                 @can('Shifts Edit')
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
+                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>
                                     @endcan
                                     @can('Shifts Delete')
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
+                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
                                     @endcan
                                 </div>
                             </td>
@@ -246,13 +246,13 @@
                             <td class="">Techno Camon 19</td>
                             <td class="">023145</td>
                             <td class="">Android</td>
-                            <td class=""><span
-                                    class="label-warning-PlnStaff text-light text-center rounded w-75px fs-8 me-2 px-2">Active</span>
+                            <td class="d-flex justify-content-center align-items-center"><p
+                                    class="label-warning-PlnStaff text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">Active</p>
                             </td>
                             <td class="">
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start">Edit</button>
-                                    <button class="deleteBtn rounded-end">Delete</button>
+                                    <button class="editBtn rounded-start h-20px">Edit</button>
+                                    <button class="deleteBtn rounded-end h-20px">Delete</button>
                                 </div>
                             </td>
                         </tr>
@@ -262,11 +262,11 @@
                             <td class="">Apple iPhone X</td>
                             <td class="">03154</td>
                             <td class="">IOS</td>
-                            <td class=""><span
-                                    class="label-red text-light text-center rounded w-75px fs-8 me-2 px-2">Inactive</span></td>
+                            <td class="d-flex justify-content-center align-items-center"><p
+                                    class="label-red text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">Inactive</p></td>
                             <td class="">
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <button class="blueBtn rounded">
+                                    <button class="blueBtn rounded h-20px">
                                         Register
                                     </button>
                                 </div>

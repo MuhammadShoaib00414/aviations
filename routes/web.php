@@ -237,7 +237,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/hr/licenses/upload', [StaffController::class, 'uploadDocument']);
         Route::post('/hr/licenses/remove', [StaffController::class, 'removeDocument']);
         Route::get('hr/attach-licenses/history/{id}', [StaffController::class, 'showHistory']);
-        route::delete('hr/attach-licenses/delete/{id}', [StaffController::class, 'deleteAttachLicense'])->name('attach-license.delete');
+        Route::get('hr/attach-licenses/delete/{id}', [StaffController::class, 'deleteAttachLicense'])->name('attach-license.delete');
 
         // Staff-Roster-Hour
         Route::get('/hr/staff-roster-hour/{id}', [StaffController::class, 'staffRosterHour']);
@@ -529,6 +529,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/get-gsrm-documents', [LibraryController::class, 'getGsrmDocuments']);
         Route::get('/get-document-library', [LibraryController::class, 'getDocuments']);
         Route::post('/update-last-viewed-read-sign', [LibraryController::class, 'updateLastViewedReadSign'])->name('update-last-viewed-read-sign');
+        Route::post('/update-last-viewed-of-document', [LibraryController::class, 'updateLastViewDocument']);
+        Route::get('/get-all-gsrm-read-sign', [LibraryController::class, 'getAllGsrmReadSign']);
+        Route::get('/get-all-airline-read-sign', [LibraryController::class, 'getAllAirlineReadSign']);
 
 
 
@@ -540,9 +543,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/add-aircraft', 'pages.apps.aircraft.add-aircraft');
         Route::view('/add-fleet', 'pages.apps.aircraft.add-fleet');
         Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
-        Route::get('/Read&Sign', [LibraryController::class, 'ReadAndSign_index'])->name('ReadAndSign.index');
+        Route::get('/Read&Sign', [LibraryController::class, 'ReadAndSign_index'])->name('readAndSign.index');
         Route::get('/read-and-sign-filter', [LibraryController::class, 'ReadAndSign_filter'])->name('ReadAndSign_filter.index');
         Route::get('/airline-read-and-sign-filter', [AirlineLibraryController::class, 'ReadAndSign_filter'])->name('Airline_ReadAndSign_filter.index');
+        Route::get('/view-staff/{id}', [LibraryController::class, 'viewStaff'])->name('viewStaff.index');
 
 
         //Modules
@@ -722,7 +726,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/license-approval/add', [LicenseApprovalController::class, 'LicenseApprovalSave'])->name('licence-approval.save');
         Route::get('/license-approval/edit/{id}', [LicenseApprovalController::class, 'edit'])->name('license-approval.edit');
         Route::put('/license-approval/update/{id}', [LicenseApprovalController::class, 'update'])->name('license-approval.update');
-        Route::delete('/license-approval/delete/{id}', [LicenseApprovalController::class, 'delete']);
+        Route::get('/license-approval/delete/{id}', [LicenseApprovalController::class, 'delete']);
 
         //show License Tab Data
         Route::get('/airline-index', [LicenseApprovalController::class, 'airlineIndex'])->name('airline-index')->middleware('can:License Airline View');
@@ -973,243 +977,17 @@ Route::get('getFlightPlaneFinder/{flight_id}', function ($flight_id) {
 
 Route::get('data-scrapper/{date}/{flight}', [FlightWatchController::class, 'getFlightData']);
 
-Route::get('/fn_sequences/{date}', function ($date) {
-    flightSequenceByFlightNumber($date);
-    die("Done");
-    // $date       =   "2024-05-28";
-    $parseDate = Carbon::parse($date);
-    $startDate = $parseDate->startOfDay();
-    $endDate = $parseDate->copy()->endOfDay()->addDays(1);
-    // ->addDays(1)
-    // dd($startDate,$endDate);
-    $airlines = Flight::select('airline_id')
-        ->whereBetween('flight_datetime', [$startDate, $endDate])
-        // ->where('airline_id',49)
-        ->whereNotNull('airline_id')
-        ->distinct()
-        ->pluck('airline_id');
-
-    $h_airports = Airport::where('handling_airport', 1)
-        ->orderBy('iata_code', 'ASC')
-        ->pluck('id')
-        ->toArray();
-    if ($airlines->isNotEmpty()) {
-        $records = [];
-        $custom_index = 0;
-        foreach ($airlines as $airlineId) {
-
-            $row = 0;
-            $col = 1;
-            foreach ($h_airports as $key => $h_airport) {
-                $flights = Flight::select(
-                    'id',
-                    'airline_id',
-                    'master_id',
-                    'flight_day',
-                    'flight_datetime',
-                    'flight_info',
-                    'scheduled_departure_time',
-                    'scheduled_arrival_time',
-                    'departure_airport_id',
-                    'arrival_airport_id',
-                    'aircraft_id',
-                    'aircraft_type_id',
-                    'created_at'
-                )
-                    ->with('flightNumber')
-                    ->where('airline_id', $airlineId)
-                    ->where('status', 'Active')
-                    ->where(function ($query) use ($startDate, $endDate) {
-                        $query->whereBetween('flight_datetime', [$startDate, $endDate])
-                            ->orWhereBetween('scheduled_arrival_time', [$startDate, $endDate]);
-                    })
-                    ->where(function ($query) use ($h_airport) {
-                        $query->where('departure_airport_id', $h_airport)
-                            ->orWhere('arrival_airport_id', $h_airport);
-                    })
-                    ->orderBy('scheduled_departure_time', 'ASC')
-                    ->orderBy('flight_info', 'ASC')
-                    ->get();
-                $p = [];
-                if (isset($flights) && count($flights) > 0) {
-                    // dd($flights);
-                    $flightIds = $flights->pluck('master_id')->toArray();
-
-                    foreach ($flights as $i => $flight) {
-
-                        if (array_key_exists($flight->id, $records)) {
-                            continue;
-                        }
-
-                        ++$row;
-                        $col = 1;
-                        $flight->row = $row;
-                        $flight->col = $col;
-                        $p = $flight;
-                        $records[$flight->id] = $flight;
-
-
-                        for ($j = $i + 1; $j < count($flights); $j++) {
-                            if (!empty($p->flightNumber)) {
-                                $paired = "";
-                                if ($p->flightNumber->paired_id == null) {
-                                    $paired = FlightNumber::where('paired_id', $p->flightNumber->id)->whereIn('id', $flightIds)->first();
-                                } else {
-                                    $paired = FlightNumber::where('paired_id', $p->flightNumber->id)->whereIn('id', $flightIds)->first();
-                                }
-
-                                if ($paired != "") {
-                                    $paired_flight = $flights->where('master_id', $paired->id)
-                                        ->where('airline_id', $airlineId)
-                                        ->where('scheduled_departure_time', '>', $p->scheduled_arrival_time)
-                                        ->first();
-                                    if (
-                                        !empty($paired_flight)
-                                        && !array_key_exists($paired_flight->id, $records)
-                                    ) {
-                                        $records[$paired_flight->id] = $paired_flight;
-                                        $records[$paired_flight->id]->paired_id = $p->id;
-
-                                        $paired_flight->row = $row;
-                                        ++$col;
-                                        $paired_flight->col = $col;
-                                        $p = $paired_flight;
-                                    }
-                                } elseif (
-                                    $flights[$j]->scheduled_departure_time > $p->scheduled_arrival_time
-                                    && !array_key_exists($flights[$j]->id, $records)
-                                ) {
-                                    $records[$flights[$j]->id] = $flights[$j];
-                                    $records[$flights[$j]->id]->custom_index = $custom_index;
-
-                                    $flights[$j]->row = $row;
-                                    ++$col;
-                                    $flights[$j]->col = $col;
-                                    $p = $flights[$j];
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-
-            /*$index_records  =   [];
-            foreach ($records as $key => $record) {
-                $index_records[]    =   $record;
-            }
-
-            $row    =   1;
-            $col    =   1;
-            for ($i=0; $i < (count($index_records)-1); $i++) {
-                if (
-                    $index_records[$i]->departure_airport_id == $index_records[$i+1]->arrival_airport_id &&
-                    $index_records[$i]->arrival_airport_id == $index_records[$i+1]->departure_airport_id
-
-                ) {
-                    if($index_records[$i+1]->scheduled_departure_time > $index_records[$i]->scheduled_arrival_time)
-                    {
-                        $index_records[$i]->row   =   $row;
-                        $index_records[$i+1]->row   =   $row;
-
-                        $index_records[$i]->col   =   $col;
-                        $col++;
-                        $index_records[$i+1]->col   =   $col;
-                    } else {
-                        $row++;
-                        $col    =   1;
-
-                        $index_records[$i+1]->row   =   $row;
-                        $index_records[$i+1]->col   =   $col;
-                    }
-                } else{
-                    if($index_records[$i+1]->scheduled_departure_time > $index_records[$i]->scheduled_arrival_time)
-                    {
-                        $col++;
-                        $index_records[$i+1]->row   =   $row;
-                        $index_records[$i+1]->col   =   $col;
-                    } else{
-                        $row++;
-                        $col = 1;
-
-                    }
-                }
-            }*/
-        }
-
-
-        $r = "";
-        $c = 1;
-        foreach ($records as $key => $record) {
-            if ($record->row != $r) {
-                $r = $record->row;
-                echo "<br>";
-                echo "<br>";
-            }
-            echo $c . "==" . "
-                CUSTOM_ROW: " . $record->custom_index . "
-                ID: " . $record->id . "
-                ==" . " Airline:" . $record->airline_id . "
-                ==" . " Master ID:" . $record->master_id . "
-                == Flight: " . $record->flight_info . "
-                == SDT: " . $record->scheduled_departure_time . "
-                == SAT: " . $record->scheduled_arrival_time . "
-                == DA: " . $record->departure_airport_id . "
-                == AA: " . $record->arrival_airport_id . "
-                == Row: " . $record->row . "
-                == Col: " . $record->col . "
-                == Paired: " . $record->paired_id;
-            echo "<br>";
-            $c++;
-        }
-        // die();
-
-        foreach ($records as $key => $flight) {
-            $existFs = FlightSequences::where('flight_id', $flight['id'])->first();
-            $flight_date = Carbon::parse($flight['scheduled_departure_time'])->format('Y-m-d');
-            if (!empty($existFs)) {
-                $existFs->update([
-                    'paired_id' => $flight['paired_id'] ?? null,
-                    'airline_id' => $flight['airline_id'],
-                    'flight_date' => $flight_date,
-                    'flight_day' => $flight['flight_day'],
-                    'flight_info' => $flight['flight_info'],
-                    'scheduled_departure_time' => $flight['scheduled_departure_time'],
-                    'scheduled_arrival_time' => $flight['scheduled_arrival_time'],
-                    'arrival_airport_id' => $flight['arrival_airport_id'],
-                    'departure_airport_id' => $flight['departure_airport_id'],
-                    'aircraft_type_id' => $flight['aircraft_type_id'],
-                    'aircraft_id' => $flight['aircraft_id'],
-                    'row' => $flight['row'],
-                    'column' => $flight['col'],
-                ]);
-            } else {
-
-                FlightSequences::create([
-                    'flight_id' => $flight['id'],
-                    'paired_id' => $flight['paired_id'] ?? null,
-                    'airline_id' => $flight['airline_id'],
-                    'flight_date' => $flight_date,
-                    'flight_day' => $flight['flight_day'],
-                    'flight_info' => $flight['flight_info'],
-                    'scheduled_departure_time' => $flight['scheduled_departure_time'],
-                    'scheduled_arrival_time' => $flight['scheduled_arrival_time'],
-                    'arrival_airport_id' => $flight['arrival_airport_id'],
-                    'departure_airport_id' => $flight['departure_airport_id'],
-                    'aircraft_type_id' => $flight['aircraft_type_id'],
-                    'aircraft_id' => $flight['aircraft_id'],
-                    'row' => $flight['row'],
-                    'column' => $flight['col'],
-                ]);
-            }
-        }
-        // spaces($startDate,$endDate);
-    }
-});
 
 Route::get('pairing_flight_numbers', function () {
     pairingFlightNumbers();
     die("Done");
 });
+
+Route::get('/fn_sequences/{date}', function ($date) {
+    flightSequenceByFlightNumber($date);
+    die("Done");
+});
+
 Route::get('pairing_flight_verify', function () {
     flightNumberVerify();
     die("Done");

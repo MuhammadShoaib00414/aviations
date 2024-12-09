@@ -60,11 +60,14 @@ class AirlineController extends Controller
                     $airlines = $query->get();
                 
                     $yearlyData = $airlines->map(function ($airline) use ($years) {
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
                         $data = [
                             'id' => $airline->id,
-                            'name' => $airline->name,
-                            'icao' => $airline->icao,
-                            'iata' => $airline->iata,
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                             'flights_count' => $airline->flights()->count(),
                         ];
                 
@@ -116,11 +119,15 @@ class AirlineController extends Controller
                     $airlines = $query->get();
 
                     $dailyData = $airlines->map(function ($airline) use ($selectedYears, $selectedMonths) {
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
                         $data = [
                             'id' => $airline->id,
-                            'name' => $airline->name,
-                            'icao' => $airline->icao,
-                            'iata' => $airline->iata,
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                             'flights_count' => 0,
                         ];
 
@@ -157,12 +164,16 @@ class AirlineController extends Controller
                     $airlines = $query->get(); 
 
                     $weekdaysData = $airlines->map(function ($airline) use ($selectedYears, $selectedMonths) {
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
                         $data = [
                             'id' => $airline->id,
-                            'name' => $airline->name,
-                            'icao' => $airline->icao,
-                            'iata' => $airline->iata,
-                            'flights_count' => 0, 
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => 0,
                         ];
 
                         foreach ($selectedYears as $year) {
@@ -200,12 +211,17 @@ class AirlineController extends Controller
                     $columns = [];
 
                     $weeklyData = $airlines->map(function ($airline) use ($selectedMonths, $selectedYear, &$columns) {
+
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
                         $data = [
                             'id' => $airline->id,
-                            'name' => $airline->name,
-                            'icao' => $airline->icao,
-                            'iata' => $airline->iata,
-                            'flights_count' => 0, 
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => 0,
                         ];
 
                         foreach ($selectedMonths as $month) {
@@ -247,12 +263,16 @@ class AirlineController extends Controller
 
                     $airlines = $query->get();
                     $quarterlyData = $airlines->map(function ($airline) use ($selectedYears) {
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
                         $data = [
                             'id' => $airline->id,
-                            'name' => $airline->name,
-                            'icao' => $airline->icao,
-                            'iata' => $airline->iata,
-                            'flights_count' => 0, 
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => 0,
                         ];
 
                         foreach ($selectedYears as $year) {
@@ -288,12 +308,16 @@ class AirlineController extends Controller
 
                     $airlines = $query->get();
                     $yearlyData = $airlines->map(function ($airline) use ($selectedYears) {
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
                         $data = [
                             'id' => $airline->id,
-                            'name' => $airline->name,
-                            'icao' => $airline->icao,
-                            'iata' => $airline->iata,
-                            'flights_count' => $airline->flights()->count(), 
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => $airline->flights()->count(),
                         ];
 
                         foreach ($selectedYears as $year) {
@@ -318,12 +342,17 @@ class AirlineController extends Controller
 
                     $airlines = $query->get();
                     $monthlyData = $airlines->map(function ($airline) use ($selectedMonths, $selectedYears) {
+
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
                         $data = [
                             'id' => $airline->id,
-                            'name' => $airline->name,
-                            'icao' => $airline->icao,
-                            'iata' => $airline->iata,
-                            'flights_count' => 0,  
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => 0,
                         ];
 
                         foreach ($selectedYears as $year) {
@@ -356,12 +385,17 @@ class AirlineController extends Controller
                     $airlines = $query->get();
 
                     $dateFilteredData = $airlines->map(function ($airline) use ($dateFrom, $dateTo) {
+
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
                         $data = [
                             'id' => $airline->id,
-                            'name' => $airline->name,
-                            'icao' => $airline->icao,
-                            'iata' => $airline->iata,
-                            'flights_count' => 0, // Initialize total flights
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => 0,
                         ];
 
                         foreach (range($dateFrom->year, $dateTo->year) as $year) {

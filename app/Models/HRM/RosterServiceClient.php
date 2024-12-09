@@ -86,4 +86,14 @@ class RosterServiceClient extends Model
         return $this->belongsTo(Employee::class, 'employee_id', 'id');
     }
 
+    public function shift()
+    {
+        return $this->belongsTo(Shift::class, 'shift_id');
+    }
+
+    public function airline()
+    {
+        return $this->belongsTo(Airline::class, 'airline_id');
+    }
+
 }

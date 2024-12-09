@@ -72,7 +72,7 @@ class AirlineLibraryController extends Controller
                 $locations = LibraryLocation::where('library_id', $library->id)->pluck('location_id')->toArray();
                 $locationNames = Airport::whereIn('id', $locations)->get(['icao_code', 'iata_code']);
                 $locationNames = $locationNames->map(function ($airport) {
-                    return $airport->icao_code . '-' . $airport->iata_code;
+                    return $airport->iata_code . ' | ' . $airport->icao_code;
                 })->toArray();
 
                 $handlingAirports = Airport::where('handling_airport', 1)->pluck('name')->toArray();
@@ -132,7 +132,7 @@ class AirlineLibraryController extends Controller
                 ->join('library', 'read_and_sign.library_id', '=', 'library.id') // Join with library table
                 ->select(
                     'read_and_sign.*',
-                    DB::raw("CONCAT(airports.icao_code, ' | ', airports.iata_code) as station"), // Concatenate icao_code and iata_code
+                    DB::raw("CONCAT(airports.iata_code , ' | ', airports.icao_code) as station"), // Concatenate icao_code and iata_code
                     'departments.name as department',
                     'positions.name as position',
                     'hrm_employees.name as staff',  // Assigned employee's name
@@ -315,139 +315,7 @@ class AirlineLibraryController extends Controller
 
 
 
-//    public function library_save(Request $request)
-//    {
-//        dd($request->all());
-//        $name = Auth::user()->name;
-//
-//        try {
-//            // Validate the request data
-//            $validatedData = $request->validate([
-//                'airline_id' => 'required|exists:airline,id',
-//                'location' => 'required|array',
-//                'name' => 'required|string|max:255',
-//                'abbr' => 'nullable|string|max:10',
-//                'folder_id' => 'required',
-//                'type' => 'nullable|string|max:50',
-//                'issue_date' => 'required|date',
-//                'effective_date' => 'nullable|date',
-//                'edition' => 'nullable|string|max:20',
-//                'details' => 'nullable|string',
-//                'timeLimit' => 'nullable|date',
-//                'department_id' => 'nullable|integer',
-//                'position_id' => 'nullable|array',
-//                'employee_id' => 'nullable|array',
-//                'id' => 'nullable|integer',
-//            ]);
-//
-//            // Prepare library data for create or update
-//            $libraryData = [
-//                'airline_id' => $validatedData['airline_id'],
-//                'name' => $validatedData['name'],
-//                'abbr' => $validatedData['abbr'] ?? null,
-//                'type' => $validatedData['type'] ?? null,
-//                'issue_date' => $validatedData['issue_date'],
-//                'effective_date' => $validatedData['effective_date'] ?? null,
-//                'edition_no' => $validatedData['edition'] ?? null,
-//                'created_by_user' => $name,
-//                'details' => $validatedData['details'] ?? null,
-//                'folder_id' => $validatedData['folder_id'],
-//            ];
-//
-//            if ($request->filled('id')) {
-//                $library = Library::findOrFail($request->input('id'));
-//                $libraryData['updated_by_user'] = $name;
-//                $library->update($libraryData);
-//
-//                //  Update Location
-//                LibraryLocation::where('library_id', $library
-//                ->id)->delete();
-//                foreach ($validatedData['location'] as $locationId) {
-//                    LibraryLocation::create([
-//                        'library_id' => $library->id,
-//                        'location_id' => $locationId,
-//                    ]);
-//                }
-//
-//                // Update Read and Sign
-//                $employees = DB::table('hrm_employees')
-//                    ->whereIn('id', $validatedData['employee_id'])
-//                    ->get();
-//
-//                ReadAndSign::where('library_id', $library
-//                ->id)->delete();
-//                foreach ($employees as $employee) {
-//                    ReadAndSign::create([
-//                        'library_id' => $library->id,
-//                        'user_id' => $employee->user_id,
-//                        'time_limit' => $request->input('time_limit'),
-//                        'assigned_by' => $request->input('assigned_by'),
-//                        'department_id' => $validatedData['department_id'],
-//                        'employee_id' => $employee->id,
-//                        'position_id' => $employee->designation_id,
-//                    ]);
-//                }
-//
-//
-//                Flasher::addSuccess('Library successfully updated!');
-//            } else {
-//                // Create a new library
-//                $library = Library::create($libraryData);
-//
-//                // Create Locatiom
-//                foreach ($validatedData['location'] as $locationId) {
-//                    LibraryLocation::create([
-//                        'library_id' => $library->id,
-//                        'location_id' => $locationId,
-//                    ]);
-//                }
-//
-//                // Create Read and Sign
-//                foreach ($employees as $employee) {
-//                    ReadAndSign::create([
-//                        'library_id' => $library->id,
-//                        'user_id' => $employee->user_id,
-//                        'time_limit' => $request->input('time_limit'),
-//                        'assigned_by' => $request->input('assigned_by'),
-//                        'department_id' => $validatedData['department_id'],
-//                        'employee_id' => $employee->id,
-//                        'position_id' => $employee->designation_id,
-//                    ]);
-//                }
-//
-//
-//                Flasher::addSuccess('Library successfully added!');
-//            }
-//
-//            // Handle library locations
-//            if (!empty($validatedData['location'])) {
-//                LibraryLocation::where('library_id', $library->id)->delete();
-//                foreach ($validatedData['location'] as $locationId) {
-//                    LibraryLocation::create([
-//                        'library_id' => $library->id,
-//                        'location_id' => $locationId,
-//                    ]);
-//                }
-//            }
-//
-//
-//
-//
-//            return response()->json([
-//                'library' => $library,
-//                'flasher' =>Flasher::render(),
-//                'success' => true,
-//            ]);
-//
-//
-//        } catch (\Exception $e) {
-//            Flasher::addError('No flight number found!');
-//            return response()->json([
-//                'flasher' =>Flasher::render(),
-//                'success' => false,
-//            ]);
-//        }
-//    }
+
 
     public function library_save(Request $request)
     {
@@ -455,7 +323,12 @@ class AirlineLibraryController extends Controller
 
 
         $name = Auth::user()->name;
-        $time_limit = date('Y-m-d H:i:s', $request->input('time_limit'));
+
+        $time_limit = null;
+        if ($request->input('time_limit') != null) {
+            $time_limit = date('Y-m-d H:i:s', $request->input('time_limit'));
+        }
+
 
         try {
             // Validate the request data

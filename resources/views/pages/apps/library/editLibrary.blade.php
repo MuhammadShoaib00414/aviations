@@ -71,13 +71,26 @@
             <div class="col-lg-8 col-sm-6 d-flex mt-4">
                 <label class=" w-450px">Folder</label>
                 <div class="input-group me-6">
-                    <select type="text" class="input rounded w-200px" id="folder_id" name="folder_id">
+                    <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id" name="folder_id">
                         <option value="" selected>Select Folder</option>
-                        @foreach ($folders as $folder)
-                            <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $folder->id }}">{{ $folder->name }}</option>
-                            @foreach ($folder->children as $child)
-                                <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $child->id }}">-- {{ $child->name }}</option>
-                            @endforeach
+{{--                        @foreach ($folders as $folder)--}}
+{{--                            <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $folder->id }}">{{ $folder->name }}</option>--}}
+{{--                            @foreach ($folder->children as $child)--}}
+{{--                                <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $child->id }}">-- {{ $child->name }}</option>--}}
+{{--                            @endforeach--}}
+{{--                        @endforeach--}}
+
+                        @foreach($folders as $folder)
+                            @if($folder->parent_id === null)
+                                <option {{($library->folder_id == $folder->id)?"selected":""}} value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                @foreach ($folder->subfolders as $subfolder)
+                                    <option {{($library->folder_id == $subfolder->id)?"selected":""}} value="{{ $subfolder->id }}">-- {{ $subfolder->name }}</option>
+
+                                    @foreach ($subfolder->subfolders as $subsubfolder)
+                                        <option {{($library->folder_id == $subsubfolder->id)?"selected":""}} value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}</option>
+                                    @endforeach
+                                @endforeach
+                            @endif
                         @endforeach
                     </select>
                 </div>
@@ -226,6 +239,10 @@
         <script src="https://demos.codexworld.com/multi-select-dropdown-list-with-checkbox-jquery/js/multiselect/jquery.multiselect.js"></script>
         <script>
             $(document).ready(function() {
+
+                $('#folder_id').select2({
+                    placeholder: "Select Folder",
+                });
 
                 var selectAllCheckbox = document.getElementById('selectAll');
                 var locationCheckboxes = document.querySelectorAll('.dropdown-item:not(#selectAll)');

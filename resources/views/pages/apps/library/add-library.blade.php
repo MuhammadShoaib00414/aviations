@@ -77,11 +77,17 @@
                     <div class="input-group me-6 w-200px">
                         <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id" name="folder_id">
                             <option value="" selected>Select Folder</option>
-                            @foreach ($folders as $folder)
-                                <option value="{{ $folder->id }}">{{ $folder->name }}</option>
-                                @foreach ($folder->children as $child)
-                                    <option value="{{ $child->id }}">-- {{ $child->name }}</option>
-                                @endforeach
+                            @foreach($folders as $folder)
+                                @if($folder->parent_id === null)
+                                    <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                    @foreach ($folder->subfolders as $subfolder)
+                                        <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}</option>
+
+                                        @foreach ($subfolder->subfolders as $subsubfolder)
+                                            <option value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}</option>
+                                        @endforeach
+                                    @endforeach
+                                @endif
                             @endforeach
                         </select>
                     </div>

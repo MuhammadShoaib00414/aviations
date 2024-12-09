@@ -1559,8 +1559,7 @@
                             return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
                                 '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +
                                 '</a>';
-                            // return '<img src="' + data +
-                            //     '" class="w-80px" alt="Airline Logo">'; // Render the image
+
                         }
                     },
                     {
@@ -2042,7 +2041,10 @@
                         class: 'text-center',
                         title: 'Logo',
                         render: function(data, type, row) {
-                            return `<img class="ops-airline-logo w-70px" src="${data}" />`;
+                            return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' +
+                                '<img src="' + data + '" class="w-80px" alt="Airline Logo">' +
+                                '</a>';
+
                         }
                     },
                     {

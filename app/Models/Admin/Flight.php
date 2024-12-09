@@ -165,11 +165,12 @@ class Flight extends Model
         'comment',
         'c_next_week',
     ];
+
     public function flightSequence()
     {
-        return $this->hasOne(FlightSequence::class, 'flight_id');
+        return $this->hasOne(FlightSequences::class, 'flight_id','id');
     }
-    
+
     public function departureAirport()
     {
         return $this->belongsTo(Airport::class, 'departure_airport_id');

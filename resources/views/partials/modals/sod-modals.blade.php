@@ -4,11 +4,6 @@
     use Carbon\CarbonInterval;
     $rosterservices = \DB::table('roster_services')->where('flight_id', $current_flight_id)->first();
 @endphp
-<style>
-    #sodTable tr {
-        background-color: white !important
-    }
-</style>
 <div class="container">
     <div class="row">
         <div class="col-lg-12 staff-container p-0 mh-500px min-h-175px" data-type="">
@@ -126,7 +121,7 @@
                                         <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                             <span
                                                 class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 ms-2">SLA</span>
-                                            <span class="label fw-bold fs-9 text-dark ps-3">
+                                            <span class="label fw-bold fs-9 text-dark ps-0">
                                                 {{ $employeeroster && $employeeroster->sla_time_in
                                                     ? \Carbon\Carbon::parse($employeeroster->sla_time_in)->format('j-M-y H:i')
                                                     : '' }}
@@ -136,14 +131,14 @@
                                             <span
                                                 class="label label-warning-slaStaff rounded px-1 text-light fw-normal fs-9 ms-2">SLA</span>
                                             <span
-                                                class="label fw-bold fs-9 text-dark ps-3">{{ $employeeroster && $employeeroster->sla_time_out
+                                                class="label fw-bold fs-9 text-dark ps-0">{{ $employeeroster && $employeeroster->sla_time_out
                                                     ? \Carbon\Carbon::parse($employeeroster->sla_time_out)->format('j-M-y H:i')
                                                     : '' }}</span>
                                         </td>
                                         <td class="fw-bold text-center fs-6" style="border: 1px solid rgba(221, 221, 221, 0.867) !important;">
                                             <!-- <span
                                                                                                                                                                                                                 class="label label-warning-ActStaff rounded px-1 text-light fw-normal fs-9 ms-10">ACT</span> -->
-                                            <span class="label fw-bold fs-9 text-dark ps-3">
+                                            <span class="label fw-bold fs-9 text-dark ps-0">
                                                 {{ $durationDifference ?? '0' }}</span>
                                         </td>
                                     </tr>
@@ -214,24 +209,24 @@
 
                                                 <div class="fs-9 ">
                                                     <span
-                                                        class="label label-warning-PlnStaff rounded px-1 text-light fw-normal me-3 fs-9">PLN</span>
+                                                        class="label label-warning-PlnStaff rounded px-1 text-light fw-normal me-0 fs-9">PLN</span>
                                                     {{ $emp && $emp->time_in ? \Carbon\Carbon::parse($emp->time_in)->format('j-M-y H:i') : '' }}
                                                 </div>
-                                                <div class="fs-9 mt-2">
+                                                <div class="fs-9 mt-1">
                                                     <span
-                                                        class="label label-warning-ActStaff mt-2 rounded px-1 text-light fw-normal me-3 fs-9">ACT</span>
+                                                        class="label label-warning-ActStaff mt-2 rounded px-1 text-light fw-normal me-0 fs-9">ACT</span>
                                                     {{ $emp && $emp->actual_time_in ? \Carbon\Carbon::parse($emp->actual_time_in)->format('j-M-y H:i') : '' }}
                                                 </div>
                                             </td>
                                             <td style="border: 1px solid rgba(221, 221, 221, 0.867) !important;" class="text-center text-nowrap">
                                                 <div class="fs-9 ">
                                                     <span
-                                                        class="label label-warning-PlnStaff rounded px-1 text-light fw-normal me-3 fs-9">PLN</span>
+                                                        class="label label-warning-PlnStaff rounded px-1 text-light fw-normal me-0 fs-9">PLN</span>
                                                     {{ $emp && $emp->time_out ? \Carbon\Carbon::parse($emp->time_out)->format('j-M-y H:i') : '' }}
                                                 </div>
-                                                <div class="fs-9 mt-2">
+                                                <div class="fs-9 mt-1">
                                                     <span
-                                                        class="label label-warning-ActStaff mt-2 rounded px-1 text-light fw-normal me-3 fs-9">ACT</span>
+                                                        class="label label-warning-ActStaff mt-2 rounded px-1 text-light fw-normal me-0 fs-9">ACT</span>
                                                     {{ $emp && $emp->actual_time_out ? \Carbon\Carbon::parse($emp->actual_time_out)->format('j-M-y H:i') : '' }}
                                                 </div>
                                             </td>
@@ -240,7 +235,7 @@
                                                 <div class="fs-9 ">
                                                     {{ $diffInHoursAndMinutesPLN }}
                                                 </div>
-                                                <div class="fs-9 mt-2">
+                                                <div class="fs-9 mt-1">
                                                     {{ $diffInHoursAndMinutesACT }}
                                                 </div>
                                             </td>

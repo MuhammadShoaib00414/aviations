@@ -7,7 +7,7 @@
     background-color: #00abf1 !important;
 }
 .today {
-    background-color: #dcdcdc !important;
+    background-color: #b4b4b4 !important;
 }
 .off-day {
     background-color: #d38a2a !important;
@@ -23,7 +23,7 @@
 }
 
 .fc-daygrid-day {
-    background-color: #dcdcdc;
+    background-color: #ededed;
 }
 .fc-daygrid-day-number {
     color: #555555;
@@ -64,6 +64,15 @@
 .fc .fc-col-header-cell {
     padding: 0rem 0.5rem !important;
 }
+.fc-theme-standard td{
+    border: 1px solid #d4d4d5 !important;
+}
+.fc .fc-daygrid-block-event .fc-event-title {
+    padding: 0.25rem 0.25rem;
+    width: 100% !important;
+    text-align: center;
+    font-weight: bold;
+}
 </style>
 <div class="row">
     <div class="col-2 d-flex justify-content-between flex-column align-items-center">
@@ -84,7 +93,7 @@
             <div class="col-lg-7 col-sm-6 ps-2">
                 <div class="fs-7 fw-bold text-start text-wrap">
                     <p class="mb-0">{{ $employee_name }}</p>
-                    Max Weekly:
+                    Weekly:
                     <span class="oceanText fw-bold">{{ $employeeDetails->max_hours/4 }}h</span><br>
                     <p class="mb-0 text-start">{{ $employeeDetails->position->name??'' }}
                     </p>
@@ -139,7 +148,10 @@
 <div class="airlineData mt-4"></div>
 <hr class="my-2">
 @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id))
-<h4 class="mb-0"> Selected Services &nbsp; &nbsp; Date : {{ $date }} &nbsp; &nbsp; Total Time : <b class="totaltime"></b></h4>
+<div class="d-flex justify-content-between">
+    <h4 class="mb-0">Assigned Services</h4>
+    <h4 class="mb-0">Date : {{ $date }} &nbsp; &nbsp; Total Time : <b class="totaltime"></b></h4>
+</div>
 <div class="row SlaRow gx-10">
     @php($totaltime = 0)
     @if($rosterServices)
@@ -268,7 +280,6 @@
                         });
                         if (info.isToday) {
                             info.el.classList.add('today');
-                            info.el.style.border = '2px solid black';
                         }
                         if (events.length > 0) {
                             calendar1.addEventSource(events);
