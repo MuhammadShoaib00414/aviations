@@ -128,6 +128,29 @@
         #gsrm-libraryTab.active ul .tree.position-relative.mt-2.py-3.px-0.fs-8.fw-normal.card.d-none {
             display: block !important;
         }
+
+        #airline-libraryTab .menu {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            overflow-y: auto; /* Makes the menu scrollable */
+            max-height: 400px; /* Adjust based on your screen size */
+        }
+
+        .airlineBox {
+            margin-bottom: 10px; /* Space between each airline */
+        }
+
+        .d-none {
+            display: none !important;
+        }
+
+
+
+
+
+
+
     </style>
     <div class="row p-2">
         <div class="col-lg-2 col-sm-3  sidebar card position-sticky top-0">
@@ -237,9 +260,8 @@
                     <ul class="menu flex-column ps-0">
                         @foreach ($airlines as $airline)
                             <li>
-                                <a href="#"
-                                    class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox">
-                                    <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
+                                <a class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox" data-airline-id="{{ $airline->id }}">
+                                    <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}" alt="{{ $airline->name }}">
                                 </a>
 
                                 <div id="tree-container-{{ $airline->id }}"
@@ -518,11 +540,20 @@
 
                 // Event for Back button
                 backButton.addEventListener("click", function() {
+
+
+                    $('.airlineBox').each(function () {
+                        $(this).find('img').removeClass('d-none');  // Show all logos
+                        $('.tree').addClass('d-none');  // Hide all folders
+                    });
+
+                        // Show all tree containers (folders)
                     gsrmLibrary.parentElement.classList.remove("d-none");
                     airlineLibrary.parentElement.classList.remove("d-none");
                     backButton.classList.add("d-none");
                     treeContainer.classList.add("d-none");
                 });
+
                 document.querySelectorAll('.tree summary').forEach(summary => {
                     summary.addEventListener('click', function(e) {
                         // Remove the 'active' class from all summaries
@@ -533,6 +564,7 @@
                         this.classList.add('active');
                     });
                 });
+
                 // Get all airline images
                 const airlineImages = document.querySelectorAll('.airlineBox');
 
@@ -550,8 +582,74 @@
                         folder.classList.toggle('d-none');
                     });
                 });
+
             });
             $(document).ready(function() {
+
+
+                // When an airline logo is clicked
+                // $('.airlineBox').on('click', function(e) {
+                //
+                //
+                //     var airlineId = $(this).data('airline-id'); // Get the clicked airline's ID
+                //
+                //     // Hide all other airline logos and folder trees
+                //     $('.airlineBox').each(function() {
+                //         var otherAirlineId = $(this).data('airline-id');
+                //
+                //         if (otherAirlineId !== airlineId) {
+                //             // Hide the other airline logos
+                //             $(this).find('img').addClass('d-none');
+                //             // Hide the folder trees of the other airlines
+                //             $('#tree-container-' + otherAirlineId).addClass('d-none');
+                //         }
+                //     });
+                //
+                //     // Show the clicked airline's folder tree
+                //     $('#tree-container-' + airlineId).removeClass('d-none');
+                //     // Show the clicked airline logo (in case it was hidden)
+                //     $(this).find('img').removeClass('d-none');
+                //
+                //
+                // });
+
+                // When an airline logo is clicked
+                $('.airlineBox').on('click', function() {
+                    var airlineId = $(this).data('airline-id'); // Get the clicked airline's ID
+                    var airlineMenu = $('#airline-libraryTab .menu'); // Airline menu container
+                    var airlineReadSign = $('#airline-read-sign-data'); // Read & Sign button
+
+                    // Hide all other airline logos and folder trees
+                    $('.airlineBox').each(function() {
+                        var otherAirlineId = $(this).data('airline-id');
+                        if (otherAirlineId !== airlineId) {
+                            $(this).find('img').addClass('d-none'); // Hide the logo
+                            $('#tree-container-' + otherAirlineId).addClass('d-none'); // Hide folder tree
+                        }
+                    });
+
+                    // Show the clicked airline's folder tree and logo
+                    $('#tree-container-' + airlineId).removeClass('d-none');
+                    $(this).find('img').removeClass('d-none');
+
+                    // Scroll the airline logo to just below the "Read & Sign" button
+                    var offsetTop = $(this).offset().top - airlineMenu.offset().top + airlineMenu.scrollTop() - 40; // Adjust -40px for fine-tuning
+                    airlineMenu.animate({
+                        scrollTop: offsetTop
+                    }, 300); // Smooth scroll
+                });
+
+
+
+
+
+
+
+
+
+
+
+
                 // GSRM Document
                 $(document).on('click', '.gsrmfolder, .gsrmsubfolder, .gssubsubfolder', function(e) {
                     e.preventDefault();
