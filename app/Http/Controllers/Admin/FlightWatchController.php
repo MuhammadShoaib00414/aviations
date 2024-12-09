@@ -225,7 +225,8 @@ class FlightWatchController extends Controller
                                 });
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
                                 ->where('active', '=', 'Y')
-                                ->orderBy('name', 'asc')->get();
+                                ->orderByRaw('ISNULL(name), name ASC')
+                                ->get();
         $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao','airline_id')->orderBy('name', 'asc')->get();
         $aircrafts              = Aircraft::select('id', 'name', 'mvt_name')->orderBy('name', 'asc')->get();
 

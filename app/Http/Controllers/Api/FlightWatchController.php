@@ -3541,9 +3541,9 @@ class FlightWatchController extends Controller
         $flight_details         = FlightWatchModalResource::make($flightSchedules)->toArray($request);
 
         $airlines               = Airline::query()->select('id', 'name', 'icao', 'iata')
-            ->where('active', '=', 'Y')
-            ->orderBy('name', 'asc')
-            ->get();
+                                ->where('active', '=', 'Y')
+                                ->orderByRaw('ISNULL(name), name ASC')
+                                ->get();
 
         $aircraftTypes          = AircraftType::select('id', 'name', 'iata_name', 'icao', 'airline_id')
             ->orderBy('name', 'asc')
