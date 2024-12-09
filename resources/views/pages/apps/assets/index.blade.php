@@ -141,7 +141,7 @@
                             <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
                             <th class="text-center align-middle text-nowrap px-5">Employee Assigned to</th>
                             <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Return Date </th>
+                            <th class="text-center align-middle text-nowrap px-5">Review Date </th>
                             <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
                             <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
                             <th class="text-center align-middle text-nowrap px-5">Action</th>
@@ -1156,7 +1156,7 @@
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Return Date</label>
+                            <label class="w-250px">Review Date</label>
                             <div class="input-group">
                                 <input required="" type="text" autocomplete="off" class="input rounded"
                                     value="">

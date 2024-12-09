@@ -24,18 +24,7 @@
             color: #666363;
         }
 
-        .tree .fa-folder-open,
-        .tree .fa-folder {
-            color: #007bff;
-            font-size: 1.2rem
-        }
-
-        .tree .fa-html5 {
-            color: #f21f10;
-        }
-
         .tree ul {
-            padding-left: 5px;
             list-style: none;
         }
 
@@ -43,7 +32,6 @@
             position: relative;
             padding-top: 5px;
             padding-bottom: 5px;
-            padding-left: 7px;
             -webkit-box-sizing: border-box;
             -moz-box-sizing: border-box;
             box-sizing: border-box;
@@ -65,19 +53,32 @@
         .tree ul li:before {
             position: absolute;
             top: 19px;
-            left: 0;
+            left: -8px;
             width: 7px;
             height: 1px;
             margin: auto;
             content: '';
             background-color: #666;
         }
+        .gsrmBoxes:before {
+            width: 0px !important;
+        }
 
+        .gsrmBoxes:after {
+            width: 0px !important;
+        }
+        .innerAirlineBox:before {
+            width: 0px !important;
+        }
+
+        .innerAirlineBox:after {
+            width: 0px !important;
+        }
         .tree ul li:after {
             position: absolute;
             top: 0;
             bottom: 0;
-            left: 0;
+            left: -8px;
             width: 1px;
             height: 100%;
             content: '';
@@ -107,11 +108,8 @@
 
         .pdfPreview iframe {
             width: 100%;
-            /* Ensure it spans the entire width */
             height: 500px;
-            /* Adjust the height */
             border: none;
-            /* Remove border if any */
         }
 
         ::marker {
@@ -127,44 +125,9 @@
             transition: all 0.3s ease;
         }
 
-        #gsrm-library.active:after {
-            position: absolute;
-            top: 124px;
-            bottom: 0;
-            left: 21px;
-            width: 1px;
-            height: 60px;
-            z-index: 9;
-            content: '';
-            background-color: #666;
-        }
-
         #gsrm-libraryTab.active ul .tree.position-relative.mt-2.py-3.px-0.fs-8.fw-normal.card.d-none {
             display: block !important;
         }
-
-        #airline-libraryTab .menu {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            overflow-y: auto; /* Makes the menu scrollable */
-            max-height: 400px; /* Adjust based on your screen size */
-        }
-
-        .airlineBox {
-            margin-bottom: 10px; /* Space between each airline */
-        }
-
-        .d-none {
-            display: none !important;
-        }
-
-
-
-
-
-
-
     </style>
     <div class="row p-2">
         <div class="col-lg-2 col-sm-3  sidebar card position-sticky top-0">
@@ -209,10 +172,10 @@
                 <div class="tab-pane fade" role="tabpanel" id="gsrm-libraryTab">
 
                     <ul class="menu flex-column">
-                        <div class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal">
-                            <button class="submitButton submitButton-green ms-6 w-95px" id="gsrm-read-sign-data">Read & Sign</button>
-                            <div class="mx-2">
-                                <ul class="mb-1">
+                        <div class="tree position-relative mt-2 py-3 px-2 fs-8 fw-normal card mx-2">
+                            <button class="submitButton submitButton-green ms-0 w-100" id="gsrm-read-sign-data">Read & Sign</button>
+                            <div class="">
+                                <ul class="mb-1 ps-0">
                                     @foreach ($folders as $folder)
                                         @if($folder->parent_id === null)
                                         <li class="gsrmBoxes">
@@ -228,7 +191,7 @@
                                                     <ul>
                                                         @foreach ($folder->subfolders as $subfolder)
                                                             <li>
-                                                                <details>
+                                                                <details open="open">
                                                                     <summary class="step2 p-2 rounded gsrmsubfolder"
                                                                         data-id="{{ $subfolder->id }}">
                                                                         {{ $subfolder->name }}
@@ -270,23 +233,23 @@
 
                 {{-- Airline Library --}}
                 <div class="tab-pane fade" role="tabpanel" id="airline-libraryTab">
-                    <button class="submitButton submitButton-green ms-6 w-95px"  id="airline-read-sign-data">Read & Sign</button>
-                    <ul class="menu flex-column">
+                    <button class="submitButton submitButton-green ms-0 w-100"  id="airline-read-sign-data">Read & Sign</button>
+                    <ul class="menu flex-column ps-0">
                         @foreach ($airlines as $airline)
-                            <li>
-                                <a class="p-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox" data-airline-id="{{ $airline->id }}">
+                            <li class="mainLi">
+                                <a class="px-2 py-1 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox" data-airline-id="{{ $airline->id }}">
                                     <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}" alt="{{ $airline->name }}">
                                 </a>
 
                                 <div id="tree-container-{{ $airline->id }}"
-                                    class="tree position-relative mt-2 py-3 px-0 fs-8 fw-normal card d-none">
+                                    class="tree position-relative m-2 py-1 px-2 fs-8 fw-normal card d-none">
 
 
                                     <div class="mt-3 mx-2">
-                                        <ul class="mb-1">
+                                        <ul class="mb-1  ps-0">
                                             @foreach ($airline->folders as $folder)
                                                 @if($folder->parent_id === null)
-                                                      <li>
+                                                      <li class="innerAirlineBox">
                                                     <details>
                                                         <summary class="step1 p-2 rounded fw-bold"
                                                             data-folder-id="{{ $folder->id }}"
@@ -298,7 +261,7 @@
                                                             <ul>
                                                                 @foreach ($folder->subfolders as $subfolder)
                                                                     <li>
-                                                                        <details>
+                                                                        <details >
                                                                             <summary class="step2 p-2 rounded"
                                                                                 data-folder-id="{{ $subfolder->id }}"
                                                                                 data-airline-id="{{ $airline->id }}">
@@ -387,12 +350,12 @@
                                                     <table class="table tableStandard" id="documentsTable">
                                                         <thead>
                                                             <tr>
-                                                                <th>No</th>
-                                                                <th>Name</th>
+                                                                <th class="text-nowrap px-2">No</th>
+                                                                <th class="text-nowrap px-2">Name</th>
                                                                 <th class="text-nowrap px-2">Edition No</th>
-                                                                <th>Document</th>
-                                                                <th>Issue Date</th>
-                                                                <th>Status</th>
+                                                                <th class="text-nowrap px-2">Document</th>
+                                                                <th class="text-nowrap px-2">Issue Date</th>
+                                                                <th class="text-nowrap px-2">Status</th>
                                                             </tr>
                                                         </thead>
                                                         <tbody>
@@ -439,13 +402,13 @@
                                                     <table class="table tableStandard" id="readSignTable">
                                                         <thead>
                                                         <tr>
-                                                            <th>No</th>
-                                                            <th>Name</th>
-                                                            <th>document</th>
-                                                            <th>Issue Date</th>
-                                                            <th>Viewed at</th>
-                                                            <th>Signed at</th>
-                                                            <th> </th>
+                                                            <th class="text-nowrap px-2">No</th>
+                                                            <th class="text-nowrap px-2">Name</th>
+                                                            <th class="text-nowrap px-2">document</th>
+                                                            <th class="text-nowrap px-2">Issue Date</th>
+                                                            <th class="text-nowrap px-2">Viewed at</th>
+                                                            <th class="text-nowrap px-2">Signed at</th>
+                                                            <th class="text-nowrap px-2"> </th>
                                                         </tr>
                                                         </thead>
                                                         <tbody>
@@ -594,13 +557,6 @@
 
                         // If the folder is already visible, hide it, otherwise show it
                         folder.classList.toggle('d-none');
-
-                        // Optionally, hide other folders if you want to show only one at a time
-                        document.querySelectorAll('.tree').forEach(otherFolder => {
-                            if (otherFolder !== folder) {
-                                otherFolder.classList.add('d-none');
-                            }
-                        });
                     });
                 });
 
@@ -609,33 +565,9 @@
 
 
                 // When an airline logo is clicked
-                // $('.airlineBox').on('click', function(e) {
-                //
-                //
-                //     var airlineId = $(this).data('airline-id'); // Get the clicked airline's ID
-                //
-                //     // Hide all other airline logos and folder trees
-                //     $('.airlineBox').each(function() {
-                //         var otherAirlineId = $(this).data('airline-id');
-                //
-                //         if (otherAirlineId !== airlineId) {
-                //             // Hide the other airline logos
-                //             $(this).find('img').addClass('d-none');
-                //             // Hide the folder trees of the other airlines
-                //             $('#tree-container-' + otherAirlineId).addClass('d-none');
-                //         }
-                //     });
-                //
-                //     // Show the clicked airline's folder tree
-                //     $('#tree-container-' + airlineId).removeClass('d-none');
-                //     // Show the clicked airline logo (in case it was hidden)
-                //     $(this).find('img').removeClass('d-none');
-                //
-                //
-                // });
-
-                // When an airline logo is clicked
                 $('.airlineBox').on('click', function() {
+                    const menuItems = document.querySelector(".menu");
+
                     var airlineId = $(this).data('airline-id'); // Get the clicked airline's ID
                     var airlineMenu = $('#airline-libraryTab .menu'); // Airline menu container
                     var airlineReadSign = $('#airline-read-sign-data'); // Read & Sign button
@@ -646,11 +578,13 @@
                         if (otherAirlineId !== airlineId) {
                             $(this).find('img').addClass('d-none'); // Hide the logo
                             $('#tree-container-' + otherAirlineId).addClass('d-none'); // Hide folder tree
+                            $('.mainLi').addClass('d-none'); // Hide folder tree
                         }
                     });
 
                     // Show the clicked airline's folder tree and logo
                     $('#tree-container-' + airlineId).removeClass('d-none');
+                    $('.mainLi').removeClass('d-none');
                     $(this).find('img').removeClass('d-none');
 
                     // Scroll the airline logo to just below the "Read & Sign" button
@@ -659,19 +593,7 @@
                         scrollTop: offsetTop
                     }, 300); // Smooth scroll
                 });
-
-
-
-
-
-
-
-
-
-
-
-
-                // GSRM Document
+    // GSRM Document
                 $(document).on('click', '.gsrmfolder, .gsrmsubfolder, .gssubsubfolder', function(e) {
                     e.preventDefault();
                     var $details = $(this).closest('details');

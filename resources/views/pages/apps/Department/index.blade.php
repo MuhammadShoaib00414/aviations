@@ -7,8 +7,11 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">HR</a></li>
-                <li><a href="/departments" class="secondStep">Department</a></li>
+                <li><a href="/departments" aria-current="page">Settings</a></li>
 
+                @if (Request::is('departments*'))
+                    <li><a href="{{ url('/departments') }}">Departments</a></li>
+                @endif
                 @if (Request::is('leave-hierarchy*'))
                     <li><a href="{{ url('leave-hierarchy') }}">Leave Hierarchy</a></li>
                 @endif

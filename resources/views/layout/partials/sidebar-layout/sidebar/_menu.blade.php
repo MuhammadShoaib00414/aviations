@@ -765,7 +765,7 @@
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
                             </span>
-                            <span class="menu-title">Departments</span>
+                            <span class="menu-title">Settings</span>
                         </a>
                         @php
                             }
@@ -791,6 +791,26 @@
                         @php
                             }
                         @endphp
+                    </div>
+                    <div class="menu-item pt-1">
+
+                        <a class="menu-link border border-light pe-2 rounded-0"
+                           href="{{url('leave-type')}}" target="_blank">
+                            <span class="menu-bullet ms-8">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Leave Type</span>
+                        </a>
+                    </div>
+                    <div class="menu-item pt-1">
+
+                        <a class="menu-link border border-light pe-2 rounded-0"
+                           href="{{url('public-holiday')}}" target="_blank">
+                            <span class="menu-bullet ms-8">
+                                <span class="bullet bullet-dot"></span>
+                            </span>
+                            <span class="menu-title">Public Holiday</span>
+                        </a>
                     </div>
 
 
