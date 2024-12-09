@@ -60,19 +60,18 @@
             <div class="col-xl-3 col-xxl-2 w-xxl-300px col-sm-6 pe-2 mt-3">
                 <div class="table-heading-conf fw-semibold ps-2">Airline / Operator</div>
                 <div class="d-flex">
+                   
+
                     <div class="input-group">
-                        <select class="form-select fs-8 h-25px input rounded" data-control="select2"
-                            data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id">
-                            @foreach ($airlines as $airline)
-                                <option value="{{ $airline->id }}"
-                                    {{ $airline->id == $flight_details['airline_id'] ? 'selected' : '' }}>
-                                    <span class="w-30px"> {{ $airline->icao }}</span>
-                                    |<span class="w-30px"> {{ empty($airline->iata) ? ' ' : $airline->iata }}</span>
-                                    | {{ $airline->name }}
-                                </option>
-                            @endforeach
-                        </select>
-                    </div>
+                            <select autocomplete="off" class="form-select fs-8 h-25px input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id">
+                                @foreach ($airlines as $airline)
+                                    <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}" {{ $airline->id == $flight_details['airline_id'] ? 'selected' : '' }}>
+                                        <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
                     <div class="d-flex align-items-center">
                         <a class="button bg-transparent border-0 ms-1" id="addoperator">
                             <svg xmlns="http://www.w3.org/2000/svg" style="width: 23px; height: 23px;"
@@ -4009,10 +4008,10 @@
 
     $(function() {
 
-        $('.dmyDatepicker').datetimepicker({
+        /*$('.dmyDatepicker').datetimepicker({
             format: 'd-M-Y',
             timepicker: false
-        });
+        });*/
 
         $(document).on('click', '.datetimepicker-view', function() {
             var sl = $(this);
@@ -4126,11 +4125,7 @@
             // parentDiv.find('.utcTimeInput').val(utcTime);
         });
 
-        $("#airline_id").on('change', function() {
-            getAirlineFlights();
-            getAirlineAircraftType();
-            getAirlineAircraft();
-        });
+        
 
         $('.removeButton').click(function() {
             $('#delayRows .row:last').remove();
@@ -4356,7 +4351,12 @@
         return formattedHours + ":" + formattedMinutes;
     }
 
-    function getAirlineFlights() {
+    /*$("#airline_id").on('change', function() {
+            getAirlineFlights();
+            getAirlineAircraftType();
+            getAirlineAircraft();
+        });*/
+    /*function getAirlineFlights() {
         var airline_id = $("#airline_id").val();
         $.ajax({
             url: "{{ route('flight-watch.getAirlineFlights') }}",
@@ -4417,7 +4417,7 @@
                 toastr.error("Error", errorMessage, MESSAGE_ERROR);
             }
         });
-    }
+    }*/
 
     function updateValues() {
         @foreach ($flight_delays as $item)

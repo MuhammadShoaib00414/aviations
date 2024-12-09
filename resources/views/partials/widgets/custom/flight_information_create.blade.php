@@ -32,7 +32,7 @@
                     </div>
                     <div class="d-flex">
                         <div class="input-group">
-                            <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id" multiple="multiple">
+                            <select autocomplete="off" class="form-select fs-8 h-25px input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id">
                                 @foreach ($airlines as $airline)
                                     <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
                                         <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
@@ -2543,12 +2543,12 @@
 @push('scripts')
 <script>
     $(document).ready(function() {
-        $('.dmyDatepicker').datetimepicker({
-            format:'d-M-Y',
-            timepicker:false
-        });
+        // $('.dmyDatepicker').datetimepicker({
+        //     format:'d-M-Y',
+        //     timepicker:false
+        // });
 
-        initDateTimePicker();
+        /*initDateTimePicker();
         function initDateTimePicker() {
             $(".datetimepicker-input").datetimepicker({
                 format:'Y-m-d H:i',
@@ -2564,35 +2564,36 @@
                     $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
                 }
             });
-        }
+        }*/
 
-        $(document).on('click','.datetimepicker-view',function(){
+        /*$(document).on('click','.datetimepicker-view',function(){
             var sl = $(this);
             sl.css('display', 'none');
             sl.addClass("active");
             sl.parent().find('.datetimepicker-input').attr('type', 'text');
             sl.parent().find('.datetimepicker-input').addClass("active");
             sl.closest('.input-group').find('.datetimepicker-input').datetimepicker("show");
-        });
+        });*/
 
-        $('#airline_id').select2({
-                dropdownAutoWidth : true,
-                templateResult: formatAirlineOption,
-                templateSelection: formatAirlineOption
-            });
-            function formatAirlineOption(option) {
-                if (!option.id) {
-                    return option.text;
-                }
-                var $option = $(
-                    '<div class="airline-option">' +
-                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                    option.text.split('|')[2].trim() +
-                    '</div>'
-                );
-                return $option;
+        /*$('#airline_id').select2({
+            dropdownAutoWidth : true,
+            templateResult: formatAirlineOption,
+            templateSelection: formatAirlineOption
+        });
+        function formatAirlineOption(option) {
+            if (!option.id) {
+                return option.text;
             }
+            var $option = $(
+                '<div class="airline-option">' +
+                '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                option.text.split('|')[2].trim() +
+                '</div>'
+            );
+            return $option;
+        }*/
+
         $('#addRowBtn').click(function(e) {
             e.preventDefault();
             var newRow = $('#delayRows .row').first().clone().show();
@@ -2642,7 +2643,7 @@
         });
         //Dates formatting end
 
-        $("#airline_id").on('change',function(){
+        /*$("#airline_id").on('change',function(){
             getAirlineFlights();
             getAirlineAircraftType();
             getAirlineAircraft();
@@ -2709,7 +2710,7 @@
                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
             });
-        }
+        }*/
 
         //Add Aircraft Type Begin
         $("#addAircraftType").on('click',function() {
