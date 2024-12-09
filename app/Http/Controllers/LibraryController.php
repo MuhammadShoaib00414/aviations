@@ -118,10 +118,12 @@ class LibraryController extends Controller
 
     public function getSubfolders(Request $request)
     {
+
         $folderId = $request->input('folder_id');
 
         if ($folderId != null) {
             $subfolders = LibraryClosure::where('parent_id', $folderId)->get();
+
             return response()->json(['subfolders' => $subfolders]);
         } else {
             return response()->json(['subfolders' => null]);
