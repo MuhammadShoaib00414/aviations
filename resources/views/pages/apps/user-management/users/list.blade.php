@@ -292,18 +292,23 @@
     </div>
     @push('scripts')
     <script>
-              $(document).ready(function() {
-            // Count header columns
-            const headerColumns = $('#userTable thead th').length;
-            console.log('Header columns:', headerColumns);
+        //       $(document).ready(function() {
+        //     // Count header columns
+        //     const headerColumns = $('#userTable thead th').length;
+        //     console.log('Header columns:', headerColumns);
 
-            // Count columns in each body row
-            $('#userTable tbody tr').each(function(index) {
-                const rowColumns = $(this).find('td').length;
-                console.log(`Row ${index} columns:`, rowColumns);
-            });
-        });
+        //     // Count columns in each body row
+        //     $('#userTable tbody tr').each(function(index) {
+        //         const rowColumns = $(this).find('td').length;
+        //         console.log(`Row ${index} columns:`, rowColumns);
+        //     });
+        // });
+
+
+
         $(document).ready(function() {
+            $.fn.dataTable.ext.errMode = 'none';
+
             $('#userTable').DataTable({
                 processing: true,
                 searching: true,
@@ -318,10 +323,10 @@
                 fixedColumns: {
                     leftColumns: 2,
                     rightColumns: 3,
-                },
+                }
             });
-
         });
+
 
         $(document).ready(function() {
 
