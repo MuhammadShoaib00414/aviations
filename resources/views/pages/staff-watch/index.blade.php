@@ -458,7 +458,7 @@
     @can('Staff Watch Create')
         <!-- Add new flight modal Begin -->
         <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
-             aria-labelledby="toddlersLabel" aria-modal="true">
+             aria-labelledby="toddlersLabel" aria-modal="true" style="z-index: 10000;">
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
@@ -481,8 +481,7 @@
             </div>
         </div>
 
-        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog"
-             aria-labelledby="toddlersLabel" aria-modal="true">
+        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
             <div class=" modal-dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
@@ -821,8 +820,8 @@
                     },
                     items: {
                         "view": {name: "View All SLA", icon: "paste"},
-                        "new": {name: "Edit SLA", icon: "add"},
-                        "remove": {name: "Remove SLA", icon: "delete"}
+                        "new": {name: "Edit Duty", icon: "add"},
+                        "remove": {name: "Remove Duty", icon: "delete"}
                     }
                 });
 
