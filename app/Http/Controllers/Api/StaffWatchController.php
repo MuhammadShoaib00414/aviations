@@ -146,7 +146,15 @@ class StaffWatchController extends Controller
                             $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
                             $displayStdSta = "";
                             $service_type        = '';
-
+                            if($roster_service_data->roster_type_id==2){
+                                $service_type        = 'F';
+                                $service= $roster_service_data->empService;
+                                $roster_flight       = $roster_service_data->empflight;
+                            
+                                $displayArrivalTime  = Carbon::parse($carbonDateIn)->format('H:i');
+                                $displayDepartureTime  = Carbon::parse($carbonDateOut)->format('H:i');
+                                $displayStdSta = "<b>{$displayArrivalTime}" . '-' . "{$displayDepartureTime}</b>";
+                            }
                             if ($roster_service_data->dep_service > 0) {
                                 $displayStdSta = "<b>{$displayDepartureTime}</b>";
                                 $service_type        = 'D';
