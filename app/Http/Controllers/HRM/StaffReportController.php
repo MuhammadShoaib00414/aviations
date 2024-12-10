@@ -1862,8 +1862,7 @@ class StaffReportController extends Controller
     }
 
 
-    public
-    function staff_turnover_index(Request $request)
+    public function staff_turnover_index(Request $request)
     {
 
         $handling_airlines = Airport::where('handling_airport', 1)->get();
