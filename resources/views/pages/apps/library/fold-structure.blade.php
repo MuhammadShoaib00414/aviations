@@ -148,23 +148,56 @@
             </div>
         </div>
     </div>
+{{--    <div class="accordion-item">--}}
+{{--        <button class="accordion-header" onclick="toggleStep1()">Step 1: Introduction</button>--}}
+{{--        <div class="accordion-content" id="step-1">--}}
+{{--            <!-- Step 2 (always open when Step 1 is toggled) -->--}}
+{{--            <div class="accordion-item nested">--}}
+{{--                <button class="accordion-header">Step 2: Details</button>--}}
+{{--                <div class="accordion-content" id="step-2">--}}
+{{--                    <!-- Step 3 (nested in Step 2) -->--}}
+{{--                    <div class="accordion-item nested">--}}
+{{--                        <button class="accordion-header" onclick="toggleAccordion('step-3', 'step-2')">Step 3: Completion</button>--}}
+{{--                        <div class="accordion-content" id="step-3"></div>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--            </div>--}}
+{{--        </div>--}}
+{{--    </div>--}}
+
+
     <div class="accordion-item">
-        <button class="accordion-header" onclick="toggleStep1()">Step 1: Introduction</button>
-        <div class="accordion-content" id="step-1">
-            <!-- Step 2 (always open when Step 1 is toggled) -->
-            <div class="accordion-item nested">
-                <button class="accordion-header">Step 2: Details</button>
-                <div class="accordion-content always-open" id="step-2">
-                    <!-- Step 3 (nested in Step 2) -->
-                    <div class="accordion-item nested">
-                        <button class="accordion-header" onclick="toggleAccordion('step-3', 'step-2')">Step 3: Completion</button>
-                        <div class="accordion-content" id="step-3"></div>
-                    </div>
+        @foreach ($folders as $folder)
+            @if ($folder->parent_id === null && $folder->airline_id === null)
+                <button class="accordion-header" onclick="toggleAccordion('folder-{{ $folder->id }}')">{{ $folder->name }}</button>
+                <div class="accordion-content" id="folder-{{ $folder->id }}">
+                    <!-- Step 2 (always open when Step 1 is toggled) -->
+                    @foreach ($folders as $subfolder)
+                        @if ($subfolder->parent_id === $folder->id)
+                            <div class="accordion-item nested">
+                                <button class="accordion-header" >{{ $subfolder->name }}</button>
+                                <div class="accordion-content always-open" id="subfolder-{{ $subfolder->id }}">
+                                    <!-- Step 3 (nested in Step 2) -->
+                                    @foreach ($folders as $subchild)
+                                        @if ($subchild->parent_id === $subfolder->id)
+                                            <div class="accordion-item nested">
+                                                <button class="accordion-header" onclick="toggleAccordion('subchild-{{ $subchild->id }}')">{{ $subchild->name }}</button>
+                                                <div class="accordion-content" id="subchild-{{ $subchild->id }}">
+                                                </div>
+                                            </div>
+                                        @endif
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
+                    @endforeach
                 </div>
-            </div>
-        </div>
+            @endif
+        @endforeach
     </div>
-</div>
+
+    </div>
+
     <div id="accordion">
         @foreach ($folders as $folder)
             @if ($folder->parent_id === null && $folder->airline_id === null)
