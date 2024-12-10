@@ -32,47 +32,35 @@
             <button class="downloadBtn blueBtn  rounded-end w-75px"
                 data-document="{{ asset('storage/attachment/' . $library->document) }}">Download</button>
         </div>
-
-
-        </div>
-
-                <div class="tab-content">
-                    <div class="tab-pane fade active show" id="filter" role="tabpanel" aria-labelledby="flightsTab-tab">
-                        <div class="add-search row align-items-center">
-                            <div class="row mt-2">
-                                <div class="col ms-0 searchCol">
-                                    <div class="d-flex align-items-center position-relative my-1">
-                                        <i>
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        <input type="text" data-kt-docs-table-filter="search" id="viewSearchField" name="search"
-                                               class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                                <div class="data-table table-responsive align-middle mt-1">
-                                    <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
-                                        <thead class="text-center">
-                                        <tr class="align-middle">
-                                            <th rowspan="1" class="px-1" style="width: 7%">No</th>
-                                            <th rowspan="1">Staff</th>
-                                            <th rowspan="1">Station</th>
-                                            <th rowspan="1">Last Viewed</th>
-                                            <th rowspan="1">Viewed & Signed</th>
-                                        </tr>
-                                        </thead>
-                                    </table>
-                                </div>
+        <div class="add-search row align-items-center">
+            <div class="row mt-2">
+                <div class="col ms-0 searchCol">
+                    <div class="d-flex align-items-center position-relative my-1">
+                        <i>
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        <input type="text" data-kt-docs-table-filter="search" id="viewSearchField" name="search"
+                            class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
-
                 </div>
-
             </div>
 
         </div>
+        <div class="data-table table-responsive align-middle mt-1">
+            <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
+                <thead class="text-center">
+                    <tr class="align-middle">
+                        <th rowspan="1" class="px-1" style="width: 7%">No</th>
+                        <th rowspan="1">Staff</th>
+                        <th rowspan="1">Station</th>
+                        <th rowspan="1">Last Viewed</th>
+                        <th rowspan="1">Viewed & Signed</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+
 
     </main>
 

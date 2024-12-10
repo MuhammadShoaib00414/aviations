@@ -361,11 +361,11 @@
                             </div>
 
                         </div>
-                        <div class="col">
+                        {{-- <div class="col">
                             <div class="d-flex justify-content-end">
                                 <img class="w-90px" src="{{ asset('storage/airline_img/VY.png') }}">
                             </div>
-                        </div>
+                        </div> --}}
 
                     </div>
 
