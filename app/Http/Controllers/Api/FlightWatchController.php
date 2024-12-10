@@ -31,6 +31,7 @@ use DateTime;
 use App\Models\HRM\Roster;
 use App\Models\HRM\RosterService;
 use App\Models\HRM\RosterServiceClient;
+use App\Models\Admin\SequenceFlag;
 
 use App\Models\User;
 
@@ -38,6 +39,17 @@ use Illuminate\Support\Facades\Log;
 
 class FlightWatchController extends Controller
 {
+
+    public function ajaxSequenceFlag(Request $request)
+    {
+        $sequence_flag = 0;
+        $sf = SequenceFlag::select('sequence_flag')->first();
+        if (!empty($sf)) {
+            $sequence_flag = $sf->sequence_flag;
+        }
+        return $sequence_flag;
+    }
+
     public function getFlightMessagesByDate(Request $request)
     {
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();

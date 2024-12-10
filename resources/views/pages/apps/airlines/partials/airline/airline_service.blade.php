@@ -13,8 +13,8 @@
                 <th class="text-center">No</th>
                 <th class="text-center">Airline</th>
                 <th class="text-center">Name</th>
-                <th class="text-center">ICAO</th>
                 <th class="text-center">IATA</th>
+                <th class="text-center">ICAO</th>
                 <th class="text-center">Airport</th>
                 @foreach($services as $service)
                     <th class="text-center">{{ $service->abbr }}</th>
@@ -50,9 +50,9 @@
 
                         tableBody += `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.name_link}" target="_blank">${row.name ?? ''}</a></td>`;
 
+                        tableBody += `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.iata_link}" target="_blank">${row.iata ?? ''}</a></td>`;
                         tableBody += `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.icao_link}" target="_blank">${row.icao ?? ''}</a></td>`;
 
-                        tableBody += `<td class="text-center" rowspan="${row.rowspan}"><a href="${row.iata_link}" target="_blank">${row.iata ?? ''}</a></td>`;
                     }
 
 
@@ -80,8 +80,8 @@
                         { data: 'DT_RowIndex', className: 'text-center' },
                         { data: 'picture', className: 'text-center', orderable: false },
                         { data: 'name', className: 'text-center' },
-                        { data: 'icao', className: 'text-center' },
                         { data: 'iata', className: 'text-center' },
+                        { data: 'icao', className: 'text-center' },
                         { data: 'airport', className: 'text-center' },
                         ...services.map(service => ({ data: 'service_' + service.id, className: 'text-center checkbox-container', orderable: false }))
                     ]

@@ -594,7 +594,7 @@
                 </span>
                 <div class="menu-sub menu-sub-accordion">
 
-                    <div class="menu-item pt-1">
+
                         @php
                             $module = \App\Models\Module::where('name','Add New Staff')->with(['childModules.permission'])->first();
                             $user = auth()->user();
@@ -602,6 +602,7 @@
                                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
                             if($hasPermission){
                         @endphp
+                        <div class="menu-item pt-1">
                         <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
                            href="{{ route('hr.staff.create') }}">
                             <span class="menu-bullet ms-8">
@@ -609,13 +610,14 @@
                             </span>
                             <span class="menu-title">Add New Staff</span>
                         </a>
+                        </div>
                         @php
                             }
                         @endphp
-                    </div>
 
 
-                    <div class="menu-item pt-1">
+
+
                         @php
                             $module = \App\Models\Module::where('name','Leave Management')->with(['childModules.permission'])->first();
                             $user = auth()->user();
@@ -623,7 +625,7 @@
                                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
                             if($hasPermission){
                         @endphp
-
+                        <div class="menu-item pt-1">
                         <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
                            href="{{ url('/hr/leave-management') }}">
                             <span class="menu-bullet ms-8">
@@ -631,13 +633,14 @@
                             </span>
                             <span class="menu-title">Leave Management</span>
                         </a>
+                        </div>
                         @php
                             }
                         @endphp
-                    </div>
 
 
-                    <div class="menu-item pt-1">
+
+
                         @php
                             $module = \App\Models\Module::where('name','Payroll Hours Report')->with(['childModules.permission'])->first();
                             $user = auth()->user();
@@ -645,6 +648,7 @@
                                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
                             if($hasPermission){
                         @endphp
+                        <div class="menu-item pt-1">
                         <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
                            href="{{url('payroll-hours')}}">
                             <span class="menu-bullet ms-8">
@@ -652,13 +656,14 @@
                             </span>
                             <span class="menu-title">Payroll Hours Report</span>
                         </a>
+                        </div>
                         @php
                             }
                         @endphp
-                    </div>
 
 
-                    <div class="menu-item pt-1">
+
+
                         @php
                             $module = \App\Models\Module::where('name','Staff List')->with(['childModules.permission'])->first();
                             $user = auth()->user();
@@ -666,7 +671,7 @@
                                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
                             if($hasPermission){
                         @endphp
-
+                        <div class="menu-item pt-1">
                         <a target="_blank"
                            class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.staff.index') ? 'active' : '' }}"
                            href="{{ route('hr.staff.index') }}">
@@ -675,10 +680,11 @@
                             </span>
                             <span class="menu-title">Staff List</span>
                         </a>
+                        </div>
                         @php
                             }
                         @endphp
-                    </div>
+
 
 
                     <div class="menu-item pt-1">
@@ -1176,7 +1182,7 @@
                             </div>
                             <div class="menu-item pt-1">
                                 <a class="menu-link border border-light pe-2 rounded-0"
-                                   href="{{url('punctuality-network')}}" target="_blank">
+                                   href="{{url('otpnetwork')}}" target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -1469,7 +1475,7 @@
                     }
                 @endphp
             </div>
-            <div class="menu-item pt-1 pe-1">
+
                 @php
                     $module = \App\Models\Module::where('name','My Duties')->with(['childModules.permission'])->first();
                     $user = auth()->user();
@@ -1477,16 +1483,18 @@
                         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
                     if($hasPermission){
                 @endphp
+                <div class="menu-item pt-1 pe-1">
                 <a class="menu-link border border-light pe-2 rounded-0" href="{{url('/hr/my-duties')}}" target="_blank">
                     <span class="menu-icon">
                         <i class="fa fa-lg fa-fw fa fa-tasks"></i>
                     </span>
                     <span class="menu-title">My Duties</span>
                 </a>
+                </div>
                 @php
                     }
                 @endphp
-            </div>
+
         </div>
     </div>
 </div>

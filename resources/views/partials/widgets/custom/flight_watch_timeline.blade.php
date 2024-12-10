@@ -629,16 +629,22 @@
         let intervalId;
 
         function startInterval() {
-            // Clear any existing interval to avoid multiple intervals running
             if (intervalId) {
                 clearInterval(intervalId);
             }
 
-            // Start a new interval that calls the function every 2 minutes (120000 ms)
             intervalId = setInterval(() => {
-                var selectedDate = $('.dateFilter').val();
-                customMethod(selectedDate);
-            }, 120000);  // 2 minutes interval 120000
+                $.ajax({
+                    type: 'GET',
+                    url: "{{ route('ajaxSequenceFlag') }}",
+                    success: function(data) {
+                        if(data == 1){
+                            var selectedDate = $('.dateFilter').val();
+                            customMethod(selectedDate);
+                        }
+                    }
+                });
+            }, 180000);// 3 minutes interval 120000
         }
 
         async function customMethod(date, airline = [], airport = []) {
@@ -1474,6 +1480,17 @@
             });
 
             initializeAirlineSelect2();
+            
+            $(document).on('click','.resetFiCreate',function(){
+                $("#form_flight_watch")[0].reset();
+                $('[data-control="select2"]').val(null).trigger('change');
+            });
+
+            $(document).on('click','.resetFiUpdate',function() {
+                jQuery('.flighInfoHtmlContent').empty();
+                jQuery('.flighInfoHtmlContent2').show();
+                $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
+            });
 
             $(document).on('change','#airline_id',function(){
             // $("#airline_id").on('change',function(){
@@ -1544,6 +1561,72 @@
                     }
                 });
             }
+
+            // $('.update_flight_data').on('click', function() {
+            $(document).on('click','.update_flight_data', function() {
+                var delayData = [];
+                $('#loop_delay  .row').each(function() {
+                    var delayCode = $(this).find('.delay_code').val();
+                    var delayTime = $(this).find('.delay_time').val();
+                    delayData.push({
+                        delay_code: delayCode,
+                        delay_time: delayTime
+                    });
+                });
+                var formData = {};
+                var inputIds = ['flight_id', 'airline_id', 'flight_number', 'call_sign', 'aircraft_type_id',
+                    'aircraft_regn_id', 'gate', 'pos', 'abn', 'std', 'sta', 'etd', 'ptd',
+                    'atd', 'etot', 'pta', 'eta', 'tobt', 'tdn', 'eibt', 'ata', 'tsat',
+                    'aircraft_config_a', 'aircraft_config_c', 'aircraft_config_w',
+                    'aircraft_config_y', 'cfg_capacity_a', 'cfg_capacity_c', 'cfg_capacity_w',
+                    'cfg_capacity_y', 'aircraft_id', 'pax_a_booked', 'pax_c_booked',
+                    'pax_w_booked', 'pax_y_booked', 'pax_inf_booked', 'pax_a_booked_sector',
+                    'pax_c_booked_sector', 'pax_w_booked_sector', 'pax_y_booked_sector',
+                    'pax_inf_booked_sector', 'pax_a_actual', 'pax_c_actual', 'pax_w_actual',
+                    'pax_y_actual', 'pax_inf_actual', 'pax_a_actual_sector', 'pax_c_actual_sector',
+                    'pax_w_actual_sector', 'pax_y_actual_sector', 'pax_inf_actual_sector',
+                    'pax_adults_actual', 'pax_m_actual', 'pax_f_actual', 'pax_ch_actual',
+                    'pax_inf_actual_pax',
+                    'pax_adults_actual_sector', 'pax_m_actual_sector', 'pax_f_actual_sector',
+                    'pax_ch_actual_sector', 'pax_inf_actual_sector_pax',
+                    'oa', 'ob', 'oc', 'od', 'oe', 'oa_sector', 'ob_sector', 'oc_sector', 'od_sector',
+                    'oe_sector',
+                    'tof_fuel', 'trip', 'eet', 'block', 'rtow', 'mtow', 'doi_trc', 'dow', 'pantry',
+                    'crew',
+                    'baggage', 'baggage_pcs', 'cargo', 'cargo_pcs', 'mail', 'mail_pcs', 'eic_pcs',
+                    'transit_pcs', 'transit', 'eic',
+                    'baggage_sector', 'baggage_pcs_sector', 'cargo_sector', 'cargo_pcs_sector',
+                    'mail_sector', 'mail_pcs_sector', 'eic_pcs_sector', 'transit_pcs_sector',
+                    'transit_sector', 'eic_sector',
+                    'flight_datetime', 'taxi', 'ctot',
+                    'std_meal_f', 'std_meal_c', 'std_meal_w', 'std_meal_y', 'std_meal_inf',
+                    'spcl_meal_f', 'spcl_meal_c', 'spcl_meal_w', 'spcl_meal_y', 'spcl_meal_inf',
+                    'cfg_capacity_s', 'cfg_capacity_m', 'cfg_capacity_j'
+                ];
+                inputIds.forEach(function(id) {
+                    formData[id] = $('#' + id).val();
+                });
+                formData.delay_data = delayData;
+                var flight_datetime = $("#flight_datetime").val();
+                $.ajax({
+                    url: "{{ route('update_flight') }}",
+                    method: 'POST',
+                    data: formData,
+                    success: function(data) {
+                        toastr.success("", data.message, MESSAGE_SUCCESS);
+                        jQuery('.flighInfoHtmlContent').empty();
+                        jQuery('.flighInfoHtmlContent2').show();
+                        $('.flighInfoHtmlContent2 select[data-control="select2"]').select2();
+                        customMethod(flight_datetime)
+                        // my_method(flight_datetime)
+                    },
+                    error: function(xhr, status, error) {
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
+                            .responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            });
 
         });
         //Flight information end

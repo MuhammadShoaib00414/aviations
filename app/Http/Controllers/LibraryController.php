@@ -512,10 +512,14 @@ class LibraryController extends Controller
         if ($request->ajax()) {
             $data = Airline::with('country')->orderByDesc('picture')->get();
 
+
             foreach ($data as $airline) {
-                $documentCount = Document::where('airline_id', $airline->id)->count();
+                $libraryCount = Library::where('airline_id', $airline->id)->count();
+
+
+
                 $lastUpdated = Library::where('airline_id', $airline->id)->max('updated_at');
-                $airline->document_count = $documentCount;
+                $airline->document_count = $libraryCount;
                 $airline->last_updated = $lastUpdated;
             }
 
@@ -664,6 +668,28 @@ class LibraryController extends Controller
                         return '❌';
                     }
                 })
+
+//                ->addColumn('status_color', function ($row) {
+//
+//                    if ($row->viewed_at && !$row->signed_at) {
+//                        return 'background-color: green;'; // Viewed but not signed
+//                    } elseif (!$row->viewed_at && !$row->signed_at) {
+//                        return 'background-color: pink;'; // Not viewed and not signed
+//                    } else {
+//                        return 'background-color: white;'; // Viewed and signed
+//                    }
+//                })
+                ->addColumn('status_color', function ($row) {
+
+                    if (!$row->viewed_at && !$row->signed_at) {
+                        return 'bg-dangerr';
+                    } elseif ($row->viewed_at && !$row->signed_at) {
+                        return 'bg-successs';
+                    } elseif ($row->viewed_at && $row->signed_at) {
+                        return 'bg-whitee';
+                    }
+                })
+                ->rawColumns(['staff', 'station', 'viewed_at', 'signed_at', 'status_color'])
                 ->make(true);
         }
 

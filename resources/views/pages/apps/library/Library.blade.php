@@ -121,8 +121,8 @@
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="librarySearchField" name="datatables-search"
-                             class="input rounded py-2 w-250px ps-4" placeholder="Search Airline">
+                        <input type="text" data-kt-docs-table-filter="search" id="librarySearchField" name="search"
+                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
@@ -256,8 +256,8 @@
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="airlneSearchField" name="as-search"
-                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                        <input type="text" data-kt-docs-table-filter="search" id="airlineSearchField" name="search"
+                               class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
@@ -335,7 +335,7 @@
                 <table class="table align-middle tableStandard" id="kt_table_airline_library">
                     <thead class="text-center">
                         <tr class="align-middle">
-                            <th rowspan="1" class="w-1">No</th>
+                            <th rowspan="1" class="px-5">No</th>
                             <th rowspan="1" class="px-5">Logo</th>
                             <th rowspan="1" class="px-5">Airline</th>
                             <th rowspan="1" class="px-5">IATA</th>
@@ -592,7 +592,6 @@
 
                 LibraryTable = $('#kt_table_library').DataTable({
                     processing: true,
-                    serverSide: true,
                     searching: true,
                     paging: true,
                     pageLength: 500,
@@ -707,15 +706,15 @@
                         { targets: [0], width: "5%" },
                         { targets: [1], width: "5%" },
                     ],
-                    order: [[1, 'asc']],
-                    rawColumns: [0, 15],
+
+
 
                 });
 
                 $('#librarySearchField').on('keyup', function() {
-                    var table = $('#kt_table_library').DataTable();
-                    table.search($('#librarySearchField').val()).draw();
+                    LibraryTable.search($('#librarySearchField').val()).draw();
                 });
+
 
 
 
@@ -849,11 +848,11 @@
 
             LibraryAirlineTable = $('#kt_table_airline_library').DataTable({
                 processing: true,
-                serverSide: true,
                 searching: true,
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                fixedHeader: true,
                 ajax: {
                     url: "{{ route('admin.library.airlines') }}",
                     type: "GET",
@@ -870,13 +869,13 @@
 
                 ],
 
-                order: [[1, 'ASC']]
             });
 
-            $('#airlneSearchField').on('keyup', function() {
-                var table = $('#kt_table_airline_library').DataTable();
-                table.search($('#airlneSearchField').val()).draw();
+            $('#airlineSearchField').on('keyup', function() {
+                LibraryAirlineTable.search($('#airlineSearchField').val()).draw();
             });
+
+
 
             // Download Document
             $(document).on('click', '.downloadBtn', function() {
