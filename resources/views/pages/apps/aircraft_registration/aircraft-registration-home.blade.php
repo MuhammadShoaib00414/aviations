@@ -36,6 +36,9 @@
     @section('title')
         Aircraft Registration
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -45,25 +48,31 @@
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
-        <li class="nav-item-inner px-0" role="presentation">
-            <button
-                class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
-                role="tab" aria-selected="true" href="#aircraft_reg" data-bs-toggle="tab" tabindex="-1">
-                Aircraft
-            </button>
-        </li>
+
+        @can('Aircraft Registration Create')
+            <li class="nav-item-inner px-0" role="presentation">
+                <button
+                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
+                    role="tab" aria-selected="true" href="#aircraft_reg" data-bs-toggle="tab" tabindex="-1">
+                    Aircraft
+                </button>
+            </li>
+        @endcan
+
         <li class="nav-item-inner px-0" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 role="tab" aria-selected="false" href="#certificates" data-bs-toggle="tab" tabindex="-1">
                 Certificates
             </button>
         </li>
+        @can('Engine View')
         <li class="nav-item-inner px-0" role="presentation">
             <button class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 role="tab" aria-selected="false" href="#engine" data-bs-toggle="tab" tabindex="-1">
                 Engine
             </button>
         </li>
+        @endcan
     </ul>
 
     <div class="modal fade" id="addNewaircraftreg" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
@@ -119,7 +128,7 @@
                                         <div class="input-group">
                                             <select type="text" class="input rounded w-200px" data-control="select2"
                                                 id="airline_id">
-                                                <option value="" selected="" disabled="">Airline</option>
+                                                <option value="" selected="" disabled="">Select Airline</option>
                                                 @foreach ($airlines as $airline)
                                                     <option value="{{ $airline->id }}">
                                                         {{ $airline->iata . ' - ' . $airline->icao . ' - ' . $airline->name }}
@@ -157,8 +166,8 @@
 
                                         <label class=" w-325px">Delivery Date</label>
                                         <div class="input-group ">
-                                            <input type="date" id="delivery_date" name="text"
-                                                autocomplete="off" class="input rounded w-200px" value="">
+                                            <input type="text" id="delivery_date" name="text"
+                                                autocomplete="off" class="input rounded w-200px datepicker" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -188,8 +197,8 @@
                                     <div class="col-sm-10 d-flex mt-4">
                                         <label class=" w-325px">First Flight</label>
                                         <div class="input-group">
-                                            <input type="date" id="first_flight" name="text"
-                                                autocomplete="off" class="input rounded w-200px" value="">
+                                            <input type="text" id="first_flight" name="text"
+                                                autocomplete="off" class="input rounded w-200px datepicker" value="">
                                         </div>
                                     </div>
                                     <div class="col-sm-10 d-flex mt-4">
@@ -860,25 +869,27 @@
     <div class="tab-content">
         <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
 
+           @can('Aircraft Registration Create')
             <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
                 <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#quickeditaircraft">
+                    data-bs-target="#addNewaircraftreg">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add New Aircraft
                 </button>
                 <!-- </a> -->
             </div>
+           @endcan
 
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
 
@@ -1026,22 +1037,24 @@
         {{-- Enging Tab --}}
         <div class="tab-pane fade" id="engine" role="tabpanel" aria-labelledby="engine-tab">
             <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#engineModel">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add Engine
-                </button>
+                @can('Engine Create')
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                        data-bs-target="#engineModel">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                        Add Engine
+                    </button>
+                @endcan
             </div>
 
             <div class="row mt-2 mb-4">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search Engine">
+                             class="input rounded py-2 w-250px ps-4" placeholder="Search Engine">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
@@ -1134,10 +1147,15 @@
                                 <td class="text-nowrap">{{ $loop->iteration }}</td>
                                 <td class="text-nowrap">{{ $engine->name }}</td>
                                 <td class="text-nowrap">
+                                    @can('Engine Edit')
                                     <a href="#" class="editBtn"
                                         onclick="editEngine({{ $engine->id }})">Edit</a>
+                                    @endcan
+
+                                    @can('Engine Delete')
                                     <a href="#" class="deleteBtn deleteEngineBtn"
                                         data-id="{{ $engine->id }}">Delete</a>
+                                    @endcanany
                                 </td>
                             </tr>
                         @endforeach
@@ -1245,20 +1263,23 @@
                         },
                         {
                             "data": "airline_name",
-                            "class": "text-nowrap px-5  align-middle"
+                            "class": "text-nowrap px-5 align-middle",
+                            "render": function(data, type, row) {
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
+                            }
                         },
                         {
                             "data": "airline_iata",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return data ? data : "-";
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
                         {
                             "data": "airline_icao",
                             "class": "text-nowrap px-5",
                             "render": function(data, type, row) {
-                                return data ? data : "-";
+                                return '<a href="' + '{{ url('/admin/airlines/list') }}/' + row.airline_id + '">' + data + '</a>';
                             }
                         },
 
@@ -1369,20 +1390,42 @@
                             "render": function(data, type, row) {
                                 var editBtnId = 'editBtn_' + row.id;
                                 var deleteBtnId = 'deleteBtn_' + row.id;
-                                return '<a href="/admin/aircraft_registration/show-flight/' + row.id +
-                                    '" class="blueBtn rounded-start">Show Flight</a>' +
-                                    '<button id="' + editBtnId +
-                                    '" class="editBtn" onclick="editAircraftreg(' + row.id +
-                                    ')">Edit</button>' +
-                                    '<button type="button" class="greenBtn">View</button>' +
-                                    '<button id="' + deleteBtnId +
-                                    '" class="deleteBtn rounded-end" data-id="' + row.id +
-                                    '">Remove</button>';
+
+                                var action = '';
+
+                                var canEdit = @json(auth()->user()->can('Aircraft Registration Edit'));
+                                var canDelete = @json(auth()->user()->can('Aircraft Registration Delete'));
+                                var showFlight= @json(auth()->user()->can('Show Flight View'));
+                                var view = @json(auth()->user()->can('Aircraft Registration View'));
+
+                                if(showFlight){
+                                    action += '<a href="/admin/aircraft_registration/show-flight/' + row.id +
+                                        '" class="blueBtn rounded-start">Show Flight</a>';
+                                }
+
+                                if (canEdit) {
+                                    action += '<button id="' + editBtnId +
+                                        '" class="editBtn w-50px" onclick="editAircraftreg(' + row.id +
+                                        ')">Edit</button>';
+                                }
+
+                                if(view){
+                                    action += '<button type="button" class="greenBtn w-50px">View</button>';
+                                }
+
+                                if (canDelete) {
+                                    action += '<button id="' + deleteBtnId +
+                                        '" class="deleteBtn rounded-end" data-id="' + row.id +
+                                        '">Remove</button>';
+                                }
+
+                                return action;
+
                             }
                         }
+                    ],
 
 
-                    ]
                 });
                 $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
 
@@ -1637,27 +1680,19 @@
                     data: JSON.stringify(payload),
                     contentType: 'application/json',
                     success: function(response) {
-                        $("#aircraftRegForm")[0].reset();
-                        $('#airline_id').val(null).trigger('change');
-                        $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>').trigger(
-                            'change');
-                        $('#kt_table_aircraft_registration').DataTable().ajax.reload();
-                        $('#addNewaircraftreg').modal('hide');
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Success',
-                            text: 'Aircraft ' + (id ? 'updated' : 'Register') + ' successfully',
-                            showConfirmButton: false,
-                            timer: 1500
-                        });
+                        if (response.success) {
+                            $("#aircraftRegForm")[0].reset();
+                            $('#airline_id').val(null).trigger('change');
+                            $('#aircraft_type').html('<option value="" selected disabled>Select Type</option>').trigger(
+                                'change');
+                            $('#kt_table_aircraft_registration').DataTable().ajax.reload();
+                            $('#addNewaircraftreg').modal('hide');
+                            $('#flash-message-container').html(response.flasher);
+                        }
 
                     },
                     error: function(xhr, status, error) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'Failed to ' + (id ? 'update' : 'register') + ' aircraft'
-                        });
+
                     }
                 });
             }

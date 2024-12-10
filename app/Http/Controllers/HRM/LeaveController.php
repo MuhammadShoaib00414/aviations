@@ -9,6 +9,9 @@ use App\Mail\LeaveActionSend;
 use App\Models\Position;
 use App\Models\LeaveHierarchy;
 use App\Models\Utility;
+use App\Services\EmployeeServiceTransection;
+use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
+use Carbon\CarbonPeriod;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
@@ -23,15 +26,23 @@ use App\Models\LeaveApproval;
 use App\Models\ReviewRequired;
 use App\Models\User;
 use App\Models\LeaveLog;
+use Illuminate\Support\Facades\DB;
+
 
 
 class LeaveController extends Controller
 {
+    private EmployeeServiceTransection $employeeServiceTransection;
+    public function __construct()
+    {
+        $this->employeeServiceTransection = new EmployeeServiceTransection();
+    }
+
     public function index(Request $request)
     {
-        if (!\Auth::user()->can('Manage Leave')) {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // if (!\Auth::user()->can('Manage Leave')) {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
 
         $user = \Auth::user();
         $query = LocalLeave::query();
@@ -69,13 +80,13 @@ class LeaveController extends Controller
     public function LeaveApproval()
     {
 
-        if (\Auth::user()->can('Manage Leave')) {
+        // if (\Auth::user()->can('Manage Leave')) {
 
             $leaves = LocalLeave::with(['approvals', 'employees', 'leaveType'])->get();
             return view('leave.leave-approval', compact('leaves'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function LeaveHierarchy()
@@ -87,7 +98,7 @@ class LeaveController extends Controller
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
-        if (\Auth::user()->can('Manage Leave')) {
+        // if (\Auth::user()->can('Manage Leave')) {
             if (\Auth::user()->type == 'employee') {
                 $user = \Auth::user();
                 $employee = Employee::where('user_id', '=', $user->id)->first();
@@ -97,9 +108,9 @@ class LeaveController extends Controller
             }
 
             return view('leave.leave-hierarchy', compact('leaves'));
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
     public function create()
@@ -118,11 +129,10 @@ class LeaveController extends Controller
             return response()->json(['error' => __('Permission denied.')], 401);
         }
     }
-
     public function store(Request $request)
     {
         // dd($request->all());
-        if (\Auth::user()->can('Create Leave')) {
+        // if (\Auth::user()->can('Create Leave')) {
             $validator = \Validator::make(
                 $request->all(),
                 [
@@ -296,9 +306,9 @@ class LeaveController extends Controller
             } else {
                 return redirect()->back()->with('error', 'Leave type ' . $leave_type->title . ' is provide maximum ' . $leave_type->days . "  days please make sure your selected days is under " . $leave_type->days . ' days..');
             }
-        } else {
-            return redirect()->back()->with('error', __('Permission denied.'));
-        }
+        // } else {
+        //     return redirect()->back()->with('error', __('Permission denied.'));
+        // }
     }
 
 
@@ -838,6 +848,10 @@ class LeaveController extends Controller
     {
 
         $leave = LocalLeave::find($request->leave_id);
+        $emp_id = $leave->employee_id;
+        $start_date = $leave->start_date;
+        $end_date = $leave->end_date;
+
 
         // Current Approval, Final Approver, and Override checks
         $currentApproval = LeaveApproval::where('leave_id', $request->leave_id)
@@ -935,6 +949,36 @@ class LeaveController extends Controller
                         'status' => $request->status,
                         'level' => 1,
                     ]);
+
+
+                    $dateRange = CarbonPeriod::create($start_date, $end_date);
+
+                        $existingHistory = DB::table('employee_service_transections')
+                        ->where('employee_id', $emp_id)
+                        ->whereDate('date', '>=', $start_date)
+                        ->whereDate('date', '<=', $end_date)
+                        ->first();
+
+                        if ($existingHistory) {
+                            DB::table('employee_service_transections')
+                                ->where('id', $existingHistory->id)  // Make sure to target the correct row
+                                ->update([
+                                    'is_leave' => true,  // Mark as leave
+                                ]);
+                        } else {
+                            foreach ($dateRange as $date) {
+
+                                $this->employeeServiceTransection->saveEmployeeHistory(
+                                    employee_id: $emp_id,
+                                    date: $date->toDateString(), // Insert each matching date individually
+                                    is_off: false, // Adjust as needed
+                                    is_leave: true, // Adjust as needed
+                                    is_not_available: false, // Mark as not available
+                                    is_partially_available: false, // Adjust based on your logic
+                                    partially_not_available: null
+                                );
+                            }
+                        }
                 }
                  elseif ($final_approver) {
 
@@ -955,6 +999,36 @@ class LeaveController extends Controller
                          'status' => $request->status,
                          'level' => 2,
                      ]);
+
+                     $dateRange = CarbonPeriod::create($start_date, $end_date);
+
+                     $existingHistory = DB::table('employee_service_transections')
+                         ->where('employee_id', $emp_id)
+                         ->whereDate('date', '>=', $start_date)
+                         ->whereDate('date', '<=', $end_date)
+                         ->first();
+
+                     if ($existingHistory) {
+                         DB::table('employee_service_transections')
+                             ->where('id', $existingHistory->id)  // Make sure to target the correct row
+                             ->update([
+                                 'is_leave' => true,  // Mark as leave
+                             ]);
+                     } else {
+                         foreach ($dateRange as $date) {
+
+                             $this->employeeServiceTransection->saveEmployeeHistory(
+                                 employee_id: $emp_id,
+                                 date: $date->toDateString(), // Insert each matching date individually
+                                 is_off: false, // Adjust as needed
+                                 is_leave: true, // Adjust as needed
+                                 is_not_available: false, // Mark as not available
+                                 is_partially_available: false, // Adjust based on your logic
+                                 partially_not_available: null
+                             );
+                         }
+                     }
+
                  }
                  elseif ($leave_override) {
 
@@ -979,6 +1053,35 @@ class LeaveController extends Controller
                         'status' => $request->status,
                         'level' => 3,
                     ]);
+
+                     $dateRange = CarbonPeriod::create($start_date, $end_date);
+
+                     $existingHistory = DB::table('employee_service_transections')
+                         ->where('employee_id', $emp_id)
+                         ->whereDate('date', '>=', $start_date)
+                         ->whereDate('date', '<=', $end_date)
+                         ->first();
+
+                     if ($existingHistory) {
+                         DB::table('employee_service_transections')
+                             ->where('id', $existingHistory->id)  // Make sure to target the correct row
+                             ->update([
+                                 'is_leave' => true,  // Mark as leave
+                             ]);
+                     } else {
+                         foreach ($dateRange as $date) {
+
+                             $this->employeeServiceTransection->saveEmployeeHistory(
+                                 employee_id: $emp_id,
+                                 date: $date->toDateString(), // Insert each matching date individually
+                                 is_off: false, // Adjust as needed
+                                 is_leave: true, // Adjust as needed
+                                 is_not_available: false, // Mark as not available
+                                 is_partially_available: false, // Adjust based on your logic
+                                 partially_not_available: null
+                             );
+                         }
+                     }
                 }
             }else {
 
@@ -1137,7 +1240,7 @@ class LeaveController extends Controller
 
     public function showLeaveRequest(Request $request)
     {
-        if (!\Auth::user()->can('Manage Leave')) {
+        if (!\Auth::user()->can('Leave Requests')) {
             return redirect()->back()->with('error', __('Permission denied.'));
         }
 

@@ -7,13 +7,13 @@
             </h4>
         </div>
         <div class="row justify-content-end rounded"
-            style="border: 1px solid #3378b9;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+            style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
 
             <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
                 <div class="upperDateCol mt-1">
                     <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
                         <div class="input-group input-group-sm upperDate">
-                            <span class="input-group-text nextBtn">
+                            <span class="input-group-text nextBtn"style="background: #016064d6 !important">
                                 <button id="btn_prev_date" class="btn fw-bold p-0" type="button">
                                     {!! getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light') !!}
                                 </button>
@@ -23,12 +23,12 @@
                                 class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
                                 value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
 
-                            <span class="input-group-text rounded-end nextBtn">
+                            <span class="input-group-text rounded-end nextBtn" style="background: #016064d6 !important">
                                 <button id="btn_next_date" class="btn fw-bold p-0" type="button">
                                     {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
                                 </button>
                             </span>
-                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit"
+                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit" style="background: #016064d6 !important"
                                 value="submit">Submit</button>
                         </div>
                     </form>
@@ -38,9 +38,9 @@
                 <div class="d-flex flex-row weeklyDates">
                     <div class="d-flex gap-4 justify-content-center flex-grow-1">
                         @foreach ($dates as $date)
-                            <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date' : '' }}"
-                                style="background-color: #C1DCFF;border-radius:5px; border:1px solid #3378b9;">
-                                <a href="#" class="custom_date_selector" id="{{ $date }}">
+                            <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2' : '' }}"
+                                style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6;">
+                                <a href="#" class="custom_date_selector" id="{{ $date }}" style="color:#016064d6">
                                     <p class="m-0 p-0 fw-bold">{{ $date }}</p>
                                 </a>
                             </div>
@@ -50,13 +50,10 @@
             </div>
             <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
                 <div class="input-group">
-                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder=""
-                        data-allow-clear="true" id="airline" multiple="multiple">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
                         @foreach ($airlines as $airline)
-                            <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}"
-                                data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
-                                <span>{{ $airline->icao }}</span> |
-                                <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
+                            <option value="{{ $airline->id }}" class="airline-option" data-full-name="{{ $airline->full_name }}">
+                                <span>{{ $airline->full_name }}</span> 
                             </option>
                         @endforeach
                     </select>
@@ -92,7 +89,7 @@
             </select>
         </div>
     </div>
-    <div id="fleetwatch_message_block" style="clear: both"></div>
+    {{-- <div id="fleetwatch_message_block" style="clear: both"></div> --}}
     <div id="timeline-container">
         <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
     </div>
@@ -123,6 +120,12 @@
     <hr class="my-3">
 </div>
 @include('partials.modals.flight_details_popup')
+<!-- FullCalendar CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.css" rel="stylesheet" />
+
+<!-- FullCalendar JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.js"></script>
+
 @push('scripts')
     <script type="text/javascript">
         function guidGenerator() {
@@ -178,11 +181,7 @@
                     return option.text;
                 }
                 var $option = $(
-                    '<div class="airline-option">' +
-                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                    option.text.split('|')[2].trim() +
-                    '</div>'
+                    '<div class="airline-option">' +option.text +'</div>'
                 );
                 return $option;
             }
@@ -222,6 +221,7 @@
                 var airport = jQuery(this).val();
                 var airlines = jQuery('#airline').val();
                 customMethod(inputDate, airlines, airport);
+                document.cookie = "staff_timelineAirport=" + airport + ";path=/";
             });
 
             jQuery('#go_to_date_form').on('submit', function(e) {
@@ -318,8 +318,7 @@
                     airport: airport
                 }
             };
-
-            loading.show();
+            $('#loader').show()
             request = $.ajax(requestData);
             request.done(function(data) {
                 if (typeof data.success !== "undefined") {
@@ -335,8 +334,10 @@
                     updateFlightTracker(data);
 
                 }
+                $('#loader').hide();
             });
             request.fail(function(jqXHR, textStatus) {
+                $('#loader').hide();
                 showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
             });
             request.always(function() {
@@ -352,27 +353,78 @@
             return `${year}-${month}-${day}`;
         }
 
-        function openModal() {
-            // var flightId = 1;
-            // jQuery(".popupHtmlContent").empty();
-            // fetch("api/flight-watch/ajax-get-popup", {
-            //     headers: {
-            //         "X-CSRF-TOKEN": $('meta[name="csrf-token"]').attr("content"),
-            //         "Content-Type": "application/json"
-            //     },
-            //     method: "POST",
-            //     body: JSON.stringify({ flightId })
-            // }).then(response => {
-            //     if (!response.ok) {
-            //         throw new Error("Network response was not ok " + response.statusText);
-            //     }
-            //     return response.text();
-            // }).then(htmlContent => {
-            //     jQuery(".popupHtmlContent").html(htmlContent);
-            //     flightInfo(flightId);
-            // }).catch(error => {
-            //     console.error("There has been a problem with your fetch operation:", error);
-            // });
+        function openModal(element) {
+            let idString = $(element).attr('id');
+            let parts = idString.split('-');
+            let prefix = parts[0];
+            if (prefix == 'flight') {
+                let airline_id = $(element).attr('data-airline_id');
+                $('#loader').show();
+                let airport_id = $('#airport').find(":selected").val()
+                let airport_name = $('#airport').find(":selected").text();
+                $.ajax({
+                    url: "{{url('api/staff-watch/view-flight-details')}}",
+                    method: 'GET',
+                    data: {
+                        'airline_id': airline_id,
+                        'airport_id': airport_id,
+                        'airport_name': airport_name
+                    },
+                    success: function (data) {
+                        $("#viewStaffModalMain").addClass('Width60');
+                        $("#viewStaffModalMain").removeClass('Width900');
+                        $("#viewStafffFormBody").html(data);
+                        $("#viewStaffModalMain").modal('show');
+                        $('#loader').hide();
+                    },
+                    error: function (xhr, status, error) {
+                        $('#loader').hide();
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            }else if(prefix == 'employee') {
+                $('#loader').show()
+                let name = $(element).attr('data-name');
+                let department_id = $(element).attr('data-department_id');
+                let date = $('.dateFilter').val()
+                let airport_id = $('#airport').find(":selected").val()
+                let airport_name = $('#airport').find(":selected").text();
+                let employee_name = name;
+                let employee_id = parts[1];
+                $.ajax({
+                    url: "{{url('api/staff-watch/view-flight-staff-details')}}",
+                    method: 'GET',
+                    data: {
+                        'employee_id': employee_id,
+                        'employee_name': employee_name,
+                        'department_id': department_id,
+                        'date': date,
+                        'airport_id': airport_id,
+                        'airport_name': airport_name
+                    },
+                    success: function (data) {
+                        $("#viewStaffModalMain").addClass('Width900');
+                        $("#viewStaffModalMain").removeClass('Width60');
+                        $("#viewStafffFormBody").html(data);
+                        $('select[data-control="select2"]').each(function () {
+                            $(this).select2({
+                                dropdownParent: $('.viewStaffModalMain'),
+                                closeOnSelect: $(this).data('close-on-select') === true,
+                                placeholder: $(this).data('placeholder'),
+                                allowClear: $(this).data('allow-clear') === true
+                            });
+                        });
+                        $("#viewStaffModalMain").modal('show');
+                        $('#loader').hide();
+                    },
+                    error: function (xhr, status, error) {
+                        $('#loader').hide();
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            }
         }
 
         $(function() {

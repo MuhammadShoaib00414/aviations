@@ -32,10 +32,20 @@ use Illuminate\Support\Facades\Crypt;
 use App\Models\HRM\EmployeeNotAvailability;
 use Illuminate\Support\Facades\Validator;
 use App\Http\Controllers\Controller;
+use App\Services\EmployeeServiceTransection;
+use App\Models\EmployeeServiceTransection as EmployeeServiceTransections;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Storage;
-
+use Carbon\CarbonPeriod;
 class UserController extends Controller
 {
+
+    private EmployeeServiceTransection $employeeServiceTransection;
+    public function __construct()
+    {
+        $this->employeeServiceTransection = new EmployeeServiceTransection();
+    }
+
     public function index()
     {
         // dd('sa');
@@ -251,51 +261,93 @@ class UserController extends Controller
 
         return view('user.profile')->with('userDetail', $userDetail);
     }
-
-    public function editprofile(Request $request)
+    public function updateUserProfile(Request $request)
     {
-        $employee = Employee::where('email', $request->email)->first();
-//        $id = $employee['id'];
-        $userDetail = \Auth::user();
-        $employeeUser = User::find($employee->user_id);
+        // Fetch employee details using email
 
+        $employeeData = Employee::where('id', $request->email)->first();
 
-        if ($request->hasFile('profile')) {
+        $employeeUser = User::where('id', $employeeData->user_id)->first();
+        if (!$employeeUser) {
+            return response()->json(['is_success' => false, 'message' => 'Employee not found'], 404);
+        }
 
+        // Fetch associated user
+        // $employeeUser = User::find($employee->user_id);
+        // if (!$employeeUser) {
+        //     return response()->json(['is_success' => false, 'message' => 'User not found'], 404);
+        // }
+
+        // Check for file upload and profile image key
+        if ($request->hasFile('profile') && $request->user_profile_image == 'profile_image') {
             $dir = 'uploads/avatar';
-
-            // Get the current avatar path
             $oldImagePath = public_path($dir . '/' . $employeeUser->avatar);
 
-            // Delete old file if it exists
+            // Delete old avatar if it exists
             if (File::exists($oldImagePath)) {
                 File::delete($oldImagePath);
             }
 
-            // Upload the new file
-            // $filenameWithExt = $request->file('profile')->getClientOriginalName();
-            // $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
-            // $extension = $request->file('profile')->getClientOriginalExtension();
-            // $fileNameToStore = $filename . '_' . time() . '.' . $extension;
-            // $path = $request->file('profile')->storeAs($dir, $fileNameToStore, 'public');
-
+            // Process new file
             $file = $request->file('profile');
-            $filenameWithExt = $file->getClientOriginalName();
-            $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+            $filename = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
             $extension = $file->getClientOriginalExtension();
             $fileNameToStore = $filename . '_' . time() . '.' . $extension;
-            $path = public_path($dir . '/' . $fileNameToStore);
 
             // Move the file to the specified directory
             $file->move(public_path($dir), $fileNameToStore);
 
-        }
-        if (!empty($request->profile)) {
+            // Update the employee's avatar
             $employeeUser->avatar = $fileNameToStore;
+            $employeeUser->save();
+
+            return response()->json(['is_success' => true, 'message' => 'Profile updated successfully'], 200);
         }
-        $employeeUser->save();
+
+        return response()->json(['is_success' => false, 'message' => 'No file uploaded or invalid request'], 400);
+    }
+
+
+    public function editprofile(Request $request)
+    {
+
+        $employee = Employee::where('email', $request->email)->first();
+        //        $id = $employee['id'];
+        $userDetail = \Auth::user();
+        $employeeUser = User::find($employee->user_id);
+
+
+        // if ($request->hasFile('profile') && $request->user_profile_image == 'profile_image') {
+
+        //     $employeeUsers = auth()->user();
+        //     $dir = 'uploads/avatar';
+
+        //     // Get the current avatar path
+        //     $oldImagePath = public_path($dir . '/' . $employeeUsers->avatar);
+
+        //     // Delete old file if it exists
+        //     if (File::exists($oldImagePath)) {
+        //         File::delete($oldImagePath);
+        //     }
+
+        //     $file = $request->file('profile');
+        //     $filenameWithExt = $file->getClientOriginalName();
+        //     $filename = pathinfo($filenameWithExt, PATHINFO_FILENAME);
+        //     $extension = $file->getClientOriginalExtension();
+        //     $fileNameToStore = $filename . '_' . time() . '.' . $extension;
+        //     $path = public_path($dir . '/' . $fileNameToStore);
+
+        //     // Move the file to the specified directory
+        //     $file->move(public_path($dir), $fileNameToStore);
+        //     if (!empty($request->profile)) {
+        //         $employeeUser->avatar = $fileNameToStore;
+        //     }
+        //     $employeeUser->save();
+        //     return response()->json(['is_success' => true], 200);
+        // }
+
         $previousUrl = URL::previous();
-        // dd($employee);
+
         $name = $request->input('first_name') . ' ' . $request->input('last_name');
         if ($employee && $request->user_profile == 'profile_info') {
             $validator = \Validator::make(
@@ -461,10 +513,19 @@ class UserController extends Controller
                     'staff_id' => 'required|integer',
                     'user_profile' => 'required|string',
                     'days.*' => ['array'], // Ensure each day's entry is an array
-                    // 'days.*.*.from' => ['nullable', 'date_format:g:i A'],
-                    // 'days.*.*.to' => ['nullable', 'date_format:g:i A'],
+                    'from_date_time.*' => 'nullable|required|date',
+                    'to_date_time.*' => 'nullable|required|date|after_or_equal:To Date.*',
+                    'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
+
                 ]
             );
+            // $request->validate([
+            //     'from_date_time.*' => 'nullable|required|date',
+            //     'to_date_time.*' => 'nullable|required|date|after_or_equal:from_date_time.*',
+            // ], [
+            //     'to_date_time.*.after_or_equal' => 'The To Date must be the same or later than the From Date.',
+            // ]);
+
             if ($validator->fails()) {
                 $messages = $validator->getMessageBag();
                 return redirect()->back()->with('error', $messages->first());
@@ -493,33 +554,179 @@ class UserController extends Controller
             $staffId = $request->staff_id;
             $userProfile = $request->user_profile;
 
+            EmployeeServiceTransections::where('employee_id', '=' , $staffId)->where('is_not_available' , '=',true)->delete();
+
             // Delete all time ranges with time_index not equal to 0
             EmployeeNotAvailability::where('employee_id', $staffId)
                 ->where('time_index', '!=', 0)
                 ->delete();
-
-            // Loop through each day in the days array and recreate the entries
             foreach ($request->days as $day => $times) {
                 foreach ($times as $timeIndex => $time) {
-                    $toTime = $time['to'];
                     $fromTime = $time['from'];
+                    $toTime = $time['to'];
 
+                    // Skip if 'from' or 'to' is null
+                    if (empty($fromTime) || empty($toTime)) {
+                        continue;
+                    }
+
+                    // Save or update the availability
                     EmployeeNotAvailability::updateOrCreate(
                         ['employee_id' => $staffId, 'days' => $day, 'time_index' => $timeIndex],
                         ['to' => $toTime, 'from' => $fromTime, 'time_index' => $timeIndex]
                     );
+
+                    // Get the matching dates for the current day
+                    $daysToFind = [$day]; // Days to search for
+                    $matchingDates = $this->getDatesForDaysInCurrentMonth($daysToFind);
+
+                    // Loop through each matching date and insert a record
+                    foreach ($matchingDates as $date) {
+                        $this->employeeServiceTransection->saveEmployeeHistory(
+                            employee_id: $staffId,
+                            date: $date, // Insert each matching date individually
+                            is_off: false, // Adjust as needed
+                            is_leave: false, // Adjust as needed
+                            is_not_available: true, // Mark as not available
+                            is_partially_available: false, // Adjust based on your logic
+                            partially_not_available: [
+                                'to' => $toTime,
+                                'from' => $fromTime,
+                            ]
+                        );
+                    }
                 }
             }
+
+            // Loop through each day in the days array and recreate the entries
+            // foreach ($request->days as $day => $times) {
+            //     foreach ($times as $timeIndex => $time) {
+            //         $toTime = $time['to'];
+            //         $fromTime = $time['from'];
+
+            //         EmployeeNotAvailability::updateOrCreate(
+            //             ['employee_id' => $staffId, 'days' => $day, 'time_index' => $timeIndex],
+            //             ['to' => $toTime, 'from' => $fromTime, 'time_index' => $timeIndex]
+            //         );
+            //         $daysToFind = [$day]; // Days to search for
+            //         $matchingDates =   $this->getDatesForDaysInCurrentMonth($daysToFind);
+
+            //         $this->employeeServiceTransection->saveEmployeeHistory(
+            //             employee_id: $staffId,
+            //             date: $matchingDates, // Use the current date or a specific one
+            //             is_off: false, // Adjust as needed
+            //             is_leave: false, // Adjust as needed
+            //             is_not_available: true, // Mark as not available
+            //             is_partially_available: false, // Adjust based on your logic
+            //             partially_not_available: [
+            //                 'to' => $toTime,
+            //                 'from' => $fromTime,
+            //             ]
+            //         );
+
+            //     }
+            // }
+
+            EmployeeNotAvailability::where('employee_id', $staffId)
+                ->where('time_index', '=', 2)
+                ->delete();
+
+            $fromDateTimes = $request->input('from_date_time'); // Get 'from_date_time' array
+            $toDateTimes = $request->input('to_date_time');     // Get 'to_date_time' array
+            $staffId = $request->input('staff_id');            // Get 'staff_id'
+            $days = $request->input('days');                  // Get 'days'
+
+            if (is_array($fromDateTimes) && is_array($toDateTimes) && count($fromDateTimes) === count($toDateTimes)) {
+                foreach ($fromDateTimes as $timeIndex => $fromdatetime) {
+                    $todatetime = $toDateTimes[$timeIndex] ?? null; // Match index for 'to_date_time'
+                    // Skip if either value is missing
+                    if (empty($fromdatetime) || empty($todatetime)) {
+                        continue;
+                    }
+                    $day = $days[$timeIndex] ?? null; // Match 'days' array to the current index, if applicable
+                    // Parse the dates into Carbon objects
+                   $fromDate = Carbon::parse($fromdatetime);
+                   $toDate = Carbon::parse($todatetime);
+                   // Generate all dates between the two
+                    $dateRange = CarbonPeriod::create($fromDate, $toDate);
+                    EmployeeNotAvailability::updateOrCreate(
+                        [
+                            'employee_id' => $staffId,
+                            'days' => null,//$day,
+                            'time_index' => $timeIndex, // Use the loop index as the time index
+                        ],
+                        [
+                            'from_date_time' => $fromdatetime,
+                            'to_date_time' => $todatetime,
+                            'time_index' => 2,
+                        ]
+                    );
+                    // $this->employeeServiceTransection->saveEmployeeHistory(
+                    //     employee_id: $staffId,
+                    //     date: $date, // Insert each matching date individually
+                    //     is_off: false, // Adjust as needed
+                    //     is_leave: false, // Adjust as needed
+                    //     is_not_available: true, // Mark as not available
+                    //     is_partially_available: false, // Adjust based on your logic
+                    //     partially_not_available: [
+                    //         'to' => $toTime,
+                    //         'from' => $fromTime,
+                    //     ]
+                    // );
+
+                    foreach ($dateRange as $date) {
+                        $this->employeeServiceTransection->saveEmployeeHistory(
+                            employee_id: $staffId,
+                            date: $date->toDateString(), // Insert each matching date individually
+                            is_off: false, // Adjust as needed
+                            is_leave: false, // Adjust as needed
+                            is_not_available: true, // Mark as not available
+                            is_partially_available: false, // Adjust based on your logic
+                            partially_not_available: null
+                        );
+                    }
+
+
+                }
+            } else {
+                // Handle invalid or mismatched input
+                // throw new \Exception('Invalid input: from_date_time or to_date_time is not an array or counts do not match.');
+            }
+
+
+
+
             return redirect($previousUrl)->with(['success' => 'Employee Not availability updated successfully']);
-        }else if($employee && $request->user_profile == 'day_off'){
+        } else if ($employee && $request->user_profile == 'day_off') {
+            $requestDays = $request->input('days'); // Retrieve 'days' array from request
+            $employeeId = $request->input('employee_id'); // Retrieve 'employee_id'
+            
             $data = [
                 'off_days' => $request->days, // No need to use json_encode here
             ];
-
+            EmployeeServiceTransections::where('employee_id', '=' ,  $request->employee_id)->where('is_off' , '=',true)->delete();
+          
             EmployeeOffDay::updateOrCreate(
                 ['employee_id' => $request->employee_id], // Condition to check if the record exists
                 $data // Data to update or insert
             );
+            if (empty($requestDays)) {
+                return redirect($previousUrl)->with('error', 'No days provided for processing.');
+              
+            }
+            $matchingDates = $this->getDatesForDaysInCurrentMonth($requestDays);
+
+            foreach ($matchingDates as $date) {
+                $this->employeeServiceTransection->saveEmployeeHistory(
+                    employee_id: $employeeId,
+                    date: $date, // Insert each matching date
+                    is_off: true, // Mark as off
+                    is_leave: false, // Not a leave day
+                    is_not_available: false, // Available but marked off
+                    is_partially_available: false, // No partial availability
+                    partially_not_available: null // No additional details
+                );
+            }
 
             return redirect($previousUrl)->with('success', 'Off Day successfully updated.');
         } else {
@@ -533,6 +740,31 @@ class UserController extends Controller
         // );
         // return redirect($previousUrl)->with('success', 'Profile successfully updated.');
 
+    }
+
+    function getDatesForDaysInCurrentMonth(array $days)
+    {
+        // Normalize input days to lowercase for comparison
+        $days = array_map('strtolower', $days);
+
+        // Get the first and last days of the current month
+        $startOfMonth = Carbon::now()->startOfMonth();
+        $endOfMonth = Carbon::now()->endOfMonth();
+
+        // Create a period from the first to the last day of the month
+        $period = CarbonPeriod::create($startOfMonth, $endOfMonth);
+
+        $matchingDates = [];
+
+        // Iterate through each day in the period
+        foreach ($period as $date) {
+            // Check if the current day matches the input days
+            if (in_array(strtolower($date->format('l')), $days)) {
+                $matchingDates[] = $date->toDateString(); // Add the date to the array
+            }
+        }
+
+        return $matchingDates;
     }
 
 

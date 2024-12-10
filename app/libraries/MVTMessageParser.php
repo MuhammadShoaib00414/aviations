@@ -3,6 +3,7 @@
 namespace App\libraries;
 
 use Carbon\Carbon;
+use Illuminate\Support\Str;
 
 class MVTMessageParser
 {
@@ -24,6 +25,12 @@ class MVTMessageParser
                 $data['message_type'] = $line;
             } elseif (preg_match('/^(\w+\/\d+\.\w+\.\w+)$/', $line, $matches)) {
                 $flightDetails = explode(".", $matches[1]);
+                if(!empty($flightDetails) and isset($flightDetails[0]) and !empty($line)) {
+                    if(Str::contains($flightDetails[0],'EI0352K')) {
+                        $flightDetails[0]   = str_replace('EI0352K','EI0352',$flightDetails[0]);
+                        $line               = str_replace('EI0352K','EI0352',$line);
+                    }
+                }
                 $data['flight_identifier'] = $line;
                 $data['flight_info'] = $flightDetails[0] ?? null;
                 $data['flight_code'] = substr($data['flight_info'],0,3);

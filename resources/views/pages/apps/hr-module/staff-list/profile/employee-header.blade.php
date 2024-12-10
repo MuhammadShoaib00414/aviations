@@ -81,6 +81,7 @@
         min-width: 100px;
         margin: 5px;
     }
+
     #editor-preview-container {
         display: flex;
     }
@@ -144,7 +145,8 @@
         min-width: 100px;
         margin: 5px;
     }
-    .symbol > img {
+
+    .symbol>img {
         width: 140px !important;
         height: 150px !important;
     }
@@ -155,26 +157,24 @@
 <div class="card">
     <div class="card-header pb-2 ps-5 pe-0">
         {{ Form::model($userDetail, ['route' => ['hr.update.account'], 'method' => 'post', 'enctype' => 'multipart/form-data', 'id' => 'myForm']) }}
-
         @csrf
-            <div class="row pt-4">
+        <div class="row pt-4">
             <div class="col-lg-3 col-sm-6">
                 <div class="my-3 d-flex justify-content-center align-items-center">
                     <div class="w-150px symbol symbol-120px symbol-lg-130px flex-column">
                         <img id="blah" width="100" class="uploadBtn w-150px"
-                             onclick="document.getElementById('fileInput').click();"
-                             data-bs-toggle="tooltip" data-bs-placement="bottom"
-                             data-bs-custom-class="custom-tooltip"
-                             data-bs-title="Click here to upload image"
-                             src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('uploads/avatar/' . $userDetail->user->avatar) : $profile . 'no-image.png' }}" />
+                            onclick="document.getElementById('fileInput').click();" data-bs-toggle="tooltip"
+                            data-bs-placement="bottom" data-bs-custom-class="custom-tooltip"
+                            data-bs-title="Click here to upload image"
+                            src="{{ isset($userDetail->user) && !empty($userDetail->user->avatar) ? asset('uploads/avatar/' . $userDetail->user->avatar) : $profile . 'no-image.png' }}" />
                         <input type="file" name="profile" id="fileInput" style="display: none;" />
                         <button type="button" id="delImage" class="deleteBtn rounded mt-2"
-                                data-user-id="{{ $userDetail->user_id }}">
-                                Delete Image
+                            data-user-id="{{ $userDetail->user_id }}">
+                            Delete Image
                             {{-- <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
-                                 stroke-width="1.5" stroke="currentColor" class="size-6 h-20px w-20px">
+                                stroke-width="1.5" stroke="currentColor" class="size-6 h-20px w-20px">
                                 <path stroke-linecap="round" stroke-linejoin="round"
-                                      d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
+                                    d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 0 0-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" />
                             </svg> --}}
                         </button>
 
@@ -319,41 +319,52 @@
             <ul class="nav nav-tabs nav-line-tabs" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a href="/hr/staff/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}/edit#useradd-Readnsign"
-                       class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                        class="{{ request()->is('hr/staff/*/edit*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
                         {{ __('General Info') }}
                     </a>
                 </li>
 
-                <li class="nav-item-inner" role="presentation">
-                    <a href="/hr/read-sign/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                        {{ __('Read & Sign') }}
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a href="/staff-service/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                        {{ __('Services') }}
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a href="/hr/license-approvals/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('hr/license-approvals/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                        {{ __('License Approvals') }}
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a href="{{url('/modulespermissions')}}"
-                       class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                        {{ __('Modules Permissions') }}
-                    </a>
-                </li>
-                <li class="nav-item-inner" role="presentation">
-                    <a href="/hr/staff-roster-hour/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
-                       class="{{ request()->is('hr/staff-roster-hour/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
-                        {{ __('Rosters / Hours') }}
-                    </a>
-                </li>
+                @can('Staff List Read & Sign')
+
+                    <li class="nav-item-inner" role="presentation">
+                        <a href="/hr/read-sign/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
+                            class="{{ request()->is('hr/read-sign/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                            {{ __('Read & Sign') }}
+                        </a>
+                    </li>
+                @endcan
+                @can('Staff List Service')
+                    <li class="nav-item-inner" role="presentation">
+                        <a href="/staff-service/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
+                            class="{{ request()->is('staff-service/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                            {{ __('Services') }}
+                        </a>
+                    </li>
+                @endcan
+                @can('Staff List License Approvals')
+                    <li class="nav-item-inner" role="presentation">
+                        <a href="/hr/license-approvals/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
+                            class="{{ request()->is('hr/license-approvals/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                            {{ __('License Approvals') }}
+                        </a>
+                    </li>
+                @endcan
+                @can('Staff List Modules Permissions')
+                    <li class="nav-item-inner" role="presentation">
+                        <a href="{{url('/modulespermissions')}}"
+                            class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                            {{ __('Modules Permissions') }}
+                        </a>
+                    </li>
+                @endcan
+                @can('Staff List Rosters / Hours')
+                    <li class="nav-item-inner" role="presentation">
+                        <a href="/hr/staff-roster-hour/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
+                            class="{{ request()->is('hr/staff-roster-hour/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                            {{ __('Rosters / Hours') }}
+                        </a>
+                    </li>
+                @endcan
 
             </ul>
         </div>
@@ -363,8 +374,10 @@
 
 </div>
 <div id="imageEditorModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="imageEditorModalLabel"
-     aria-hidden="true">
+    aria-hidden="true">
     <div class="modal-dialog modal-lg">
+        <input type="hidden" name="user_profile_image" value="profile_image">
+        <input type="text" name="email" id="email" value="{{ $userDetail->id }}">
         <div class="modal-content">
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-light" id="imageEditorModalLabel">
@@ -372,7 +385,7 @@
                     Image
                 </h5>
                 <button type="button" class="close closeBtn w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                    aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -382,7 +395,7 @@
                 </div>
                 <div id="editor-preview" style="flex: 1; text-align: center; margin-left: 20px;">
                     <img id="cropped-preview" src="" alt="Cropped Image Preview"
-                         style="max-width: 100%; border: 1px solid #ccc;">
+                        style="max-width: 100%; border: 1px solid #ccc;">
                 </div>
             </div>
             <div class="modal-footer py-3">
@@ -403,10 +416,9 @@
                             <button class="submitButton w-100px" type="button" id="scale-y">Flip Vertical</button>
                         </div>
                         <div class="col-3">
-                            <button class="submitButton submitButton-red" type="button"
-                                    id="reset">Reset</button>
-                            <button class="submitButton submitButton-green w-90px" type="button"
-                                    id="save-button">Save Image</button>
+                            <button class="submitButton submitButton-red" type="button" id="reset">Reset</button>
+                            <button class="submitButton submitButton-green w-90px" type="button" id="save-button">Save
+                                Image</button>
                         </div>
                     </div>
                 </div>
@@ -419,8 +431,8 @@
 <script src="./script.js"></script>
 @push('scripts')
     <script>
-        $(document).ready(function() {
-            $(document).on('click', '#delImage', function(e) {
+        $(document).ready(function () {
+            $(document).on('click', '#delImage', function (e) {
                 e.preventDefault();  // Prevent default form submission or behavior
 
                 // Get the user ID from the button's data attribute
@@ -435,7 +447,7 @@
                             _token: $('meta[name="csrf-token"]').attr(
                                 'content'), // Include the CSRF token
                         },
-                        success: function(response) {
+                        success: function (response) {
                             if (response.success) {
                                 $('#blah').attr('src',
                                     '/storage/uploads/avatar/avatar.png'); // Change to default image
@@ -450,7 +462,7 @@
 
                             }
                         },
-                        error: function(xhr) {
+                        error: function (xhr) {
                             alert('Error: ' + xhr.responseText); // Show error details
                         }
                     });
@@ -466,12 +478,12 @@
         const croppedPreview = document.getElementById('cropped-preview');
 
         // Trigger file input click
-        fileInput.addEventListener('change', function(event) {
+        fileInput.addEventListener('change', function (event) {
             const file = event.target.files[0];
             if (file) {
                 imageSaved = false;
                 const reader = new FileReader();
-                reader.onload = function(e) {
+                reader.onload = function (e) {
                     openModalWithCropper(e.target.result);
                 };
                 reader.readAsDataURL(file);
@@ -482,7 +494,7 @@
         function openModalWithCropper(imageSrc) {
             imageToEdit.src = imageSrc;
             $('#imageEditorModal').modal('show');
-            $('#imageEditorModal').on('shown.bs.modal', function() {
+            $('#imageEditorModal').on('shown.bs.modal', function () {
                 if (cropper) {
                     cropper.destroy();
                 }
@@ -495,7 +507,7 @@
                     movable: true,
                     rotatable: true,
                     responsive: true,
-                    crop: function() {
+                    crop: function () {
                         updatePreview();
                     }
                 });
@@ -516,61 +528,61 @@
 
         function attachCropperEventListeners() {
             // Rotate left
-            document.getElementById('rotate-left').addEventListener('click', function() {
+            document.getElementById('rotate-left').addEventListener('click', function () {
                 if (cropper) cropper.rotate(-90);
             });
 
             // Rotate right
-            document.getElementById('rotate-right').addEventListener('click', function() {
+            document.getElementById('rotate-right').addEventListener('click', function () {
                 if (cropper) cropper.rotate(90);
             });
 
             // Zoom in
-            document.getElementById('zoom-in').addEventListener('click', function() {
+            document.getElementById('zoom-in').addEventListener('click', function () {
                 if (cropper) cropper.zoom(0.1);
             });
 
             // Zoom out
-            document.getElementById('zoom-out').addEventListener('click', function() {
+            document.getElementById('zoom-out').addEventListener('click', function () {
                 if (cropper) cropper.zoom(-0.1);
             });
 
             // Move up
-            document.getElementById('move-up').addEventListener('click', function() {
+            document.getElementById('move-up').addEventListener('click', function () {
                 if (cropper) cropper.move(0, -10);
             });
 
             // Move down
-            document.getElementById('move-down').addEventListener('click', function() {
+            document.getElementById('move-down').addEventListener('click', function () {
                 if (cropper) cropper.move(0, 10);
             });
 
             // Move left
-            document.getElementById('move-left').addEventListener('click', function() {
+            document.getElementById('move-left').addEventListener('click', function () {
                 if (cropper) cropper.move(-10, 0);
             });
 
             // Move right
-            document.getElementById('move-right').addEventListener('click', function() {
+            document.getElementById('move-right').addEventListener('click', function () {
                 if (cropper) cropper.move(10, 0);
             });
 
             // Flip horizontally
             let scaleX = 1;
-            document.getElementById('scale-x').addEventListener('click', function() {
+            document.getElementById('scale-x').addEventListener('click', function () {
                 scaleX = scaleX === 1 ? -1 : 1;
                 if (cropper) cropper.scaleX(scaleX);
             });
 
             // Flip vertically
             let scaleY = 1;
-            document.getElementById('scale-y').addEventListener('click', function() {
+            document.getElementById('scale-y').addEventListener('click', function () {
                 scaleY = scaleY === 1 ? -1 : 1;
                 if (cropper) cropper.scaleY(scaleY);
             });
 
             // Reset
-            document.getElementById('reset').addEventListener('click', function() {
+            document.getElementById('reset').addEventListener('click', function () {
                 if (cropper) cropper.reset();
             });
         }
@@ -578,37 +590,85 @@
         const saveButton = document.getElementById('save-button');
         const avatarPreview = document.getElementById('blah');
 
-        saveButton.addEventListener('click', function() {
+        // saveButton.addEventListener('click', function() {
+        //     if (cropper) {
+        //         const canvas = cropper.getCroppedCanvas({
+        //             width: 800,
+        //             height: 800
+        //         });
+
+        //         const dataURL = canvas.toDataURL('image/png');
+
+        //         avatarPreview.src = dataURL;
+        //         avatarPreview.style.display = 'block';
+
+        //         imageSaved = true;
+
+        //         $('#imageEditorModal').modal('hide');
+
+        //         canvas.toBlob(function(blob) {
+        //             const editedFile = new File([blob], fileInput.files[0].name, {
+        //                 type: 'image/png'
+        //             });
+
+        //             const dataTransfer = new DataTransfer();
+        //             dataTransfer.items.add(editedFile);
+        //             fileInput.files = dataTransfer.files;
+        //         });
+
+        //         cropper.destroy();
+        //         cropper = null;
+        //     }
+        // });
+        saveButton.addEventListener('click', function () {
             if (cropper) {
                 const canvas = cropper.getCroppedCanvas({
                     width: 800,
-                    height: 800
+                    height: 800,
                 });
 
-                const dataURL = canvas.toDataURL('image/png');
+                // Convert canvas to blob
+                canvas.toBlob(function (blob) {
+                    const formData = new FormData();
+                    formData.append('profile', blob, 'profile.png'); // Appending the cropped image
 
-                avatarPreview.src = dataURL;
-                avatarPreview.style.display = 'block';
+                     // Retrieve hidden input values
+                        const userProfile = document.querySelector('input[name="user_profile_image"]').value;
+                        const email = document.querySelector('#email').value;
 
-                imageSaved = true;
+                        // Append hidden input values to FormData
+                        formData.append('user_profile_image', userProfile);
+                        formData.append('email', email);
 
-                $('#imageEditorModal').modal('hide');
+                    // Make the AJAX request
+                    $.ajax({
+                        url: '/hr/update-user-profile', // Adjust to match your route
+                        method: 'POST',
+                        data: formData,
+                        processData: false,
+                        contentType: false,
+                        headers: {
+                            'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        },
+                        success: function (response) {
+                            if (response.is_success) {
+                                avatarPreview.src = canvas.toDataURL('image/png');
+                                avatarPreview.style.display = 'block';
+                                $('#imageEditorModal').modal('hide');
+                                
+                            } else {
 
-                canvas.toBlob(function(blob) {
-                    const editedFile = new File([blob], fileInput.files[0].name, {
-                        type: 'image/png'
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            alert('An error occurred: ' + xhr.responseText);
+                        },
                     });
-
-                    const dataTransfer = new DataTransfer();
-                    dataTransfer.items.add(editedFile);
-                    fileInput.files = dataTransfer.files;
                 });
-
-                cropper.destroy();
-                cropper = null;
             }
         });
-        $('.closeBtn').click(function() {
+
+        $('.closeBtn').click(function () {
             $('#imageEditorModal').modal('hide');
         });
     </script>

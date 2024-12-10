@@ -25,6 +25,7 @@ use Yajra\DataTables\Facades\DataTables;
 use App\Models\Employee;
 use DB;
 use Auth;
+use Flasher\Laravel\Facade\Flasher;
 
 class AirlineController extends Controller
 {
@@ -42,115 +43,384 @@ class AirlineController extends Controller
 
     public function index(Request $request)
     {
-        // $s = Service::query()
-        //         ->orderBy('id', 'asc')
-        //         ->get();
-        // dd($s);
         if ($request->ajax()) {
             if ($request->get('tab') === 'reports') {
-                // Airline records along with flights count for specific years and total flights
-                $query = Airline::withCount([
-                    'flights',
-                    'flights as flights_2018' => function ($query) {
-                        $query->whereYear('departure_date', 2018);
-                    },
-                    'flights as flights_2019' => function ($query) {
-                        $query->whereYear('departure_date', 2019);
-                    },
-                    'flights as flights_2020' => function ($query) {
-                        $query->whereYear('departure_date', 2020);
-                    },
-                    'flights as flights_2021' => function ($query) {
-                        $query->whereYear('departure_date', 2021);
-                    },
-                    'flights as flights_2022' => function ($query) {
-                        $query->whereYear('departure_date', 2022);
-                    },
-                    'flights as flights_2023' => function ($query) {
-                        $query->whereYear('departure_date', 2023);
-                    },
-                    'flights as flights_2024' => function ($query) {
-                        $query->whereYear('departure_date', 2024);
-                    }
-                ]);
+                $type = $request->get('type', 'All');
+                $currentYear = date('Y');
+                $years = range(2018, $currentYear);
+                $groupByAirport = $request->get('group_by_airport') === 'true';
+                // dd($groupByAirport);
+                $query = Airline::withCount('flights');
 
-                // Apply filters for airline, airport, and date range
-                // if ($request->airline) {
-                //     $query->where('id', $request->airline);
-                // }
-                if ($request->airline) {
-                    $query->whereIn('id', $request->airline); // Multiple airline selection handled here
+                $isFilterApplied = $request->has('airline') || $request->has('airport') ||
+                    $request->has('date_from') || $request->has('date_to') ||
+                    $request->has('month') || $request->has('year');
+
+                if (!$isFilterApplied) {
+                    $airlines = $query->get();
+
+                    $yearlyData = $airlines->map(function ($airline) use ($years) {
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+                        $data = [
+                            'id' => $airline->id,
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => $airline->flights()->count(),
+                        ];
+
+                        foreach ($years as $year) {
+                            $yearKey = 'flights_' . $year;
+                            $count = $airline->flights()
+                                ->whereYear('departure_date', $year)
+                                ->count();
+                            $data[$yearKey] = $count;
+                        }
+
+                        return $data;
+                    });
+
+                    return response()->json([
+                        'data' => $yearlyData,
+                    ]);
                 }
 
-                if ($request->airport) {
+
+                if ($request->has('airline') && !empty($request->get('airline'))) {
+                    $query->whereIn('id', $request->get('airline'));
+                }
+
+                if ($request->has('airport') && !empty($request->get('airport'))) {
                     $query->whereHas('flights', function ($q) use ($request) {
-                        // Update this line to use the correct airport column name
-                        $q->where('departure_airport_id', $request->airport); // or 'arrival_airport_id'
+                        $q->whereIn('departure_airport_id', $request->get('airport'));
                     });
                 }
 
 
-                // Apply date range filter
-                if ($request->date_from && $request->date_to) {
-                    $dateFrom = \Carbon\Carbon::createFromFormat('Y-m-d', $request->date_from)->startOfDay();
-                    $dateTo = \Carbon\Carbon::createFromFormat('Y-m-d', $request->date_to)->endOfDay();
-
-                    $query->whereHas('flights', function ($q) use ($dateFrom, $dateTo) {
-                        $q->whereBetween('departure_date', [$dateFrom, $dateTo]);
+                if ($request->has('month') && !empty($request->get('month'))) {
+                    $selectedMonths = $request->get('month');
+                    $query->whereHas('flights', function ($q) use ($selectedMonths) {
+                        $q->whereIn(\DB::raw('MONTH(departure_date)'), $selectedMonths);
                     });
                 }
 
+                // if ($request->has('year') && !empty($request->get('year'))) {
+                //     $selectedYears = $request->get('year');
+                //     $query->whereHas('flights', function ($q) use ($selectedYears) {
+                //         $q->whereIn(\DB::raw('YEAR(departure_date)'), $selectedYears);
+                //     });
+                // } // Weekly Period Logic
+                if ($request->get('period') === 'daily' && $request->has('month') && $request->has('year')) {
+                    $selectedMonths = $request->get('month');
+                    $selectedYears = $request->get('year');
 
-                // Apply type (departure, arrival, all) filter
-                if ($request->type) {
-                    if ($request->type === 'Departure') {
-                        $query->whereHas('flights', function ($q) {
-                            $q->where('type', 'departure');
-                        });
-                    } elseif ($request->type === 'Arrival') {
-                        $query->whereHas('flights', function ($q) {
-                            $q->where('type', 'arrival');
-                        });
-                    }
+                    $airlines = $query->get();
+
+                    $dailyData = $airlines->map(function ($airline) use ($selectedYears, $selectedMonths) {
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
+                        $data = [
+                            'id' => $airline->id,
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => 0,
+                        ];
+
+                        foreach ($selectedYears as $year) {
+                            foreach ($selectedMonths as $month) {
+                                $daysInMonth = Carbon::create($year, $month)->daysInMonth;
+
+                                foreach (range(1, $daysInMonth) as $day) {
+                                    $date = Carbon::create($year, $month, $day);
+                                    $columnKey = $date->format('Y_m_d');
+
+                                    $count = $airline->flights()
+                                        ->whereDate('departure_date', $date->toDateString())
+                                        ->count();
+
+                                    $data[$columnKey] = $count;
+                                    $data['flights_count'] += $count;
+                                }
+                            }
+                        }
+
+                        return $data;
+                    });
+
+                    return response()->json([
+                        'data' => $dailyData,
+                    ]);
                 }
 
-                return DataTables::of($query)
-                    ->addIndexColumn()
-                    ->editColumn('flights_count', function ($row) {
-                        return $row->flights_count ?? 0;
-                    })
-                    ->editColumn('flights_2018', function ($row) {
-                        return $row->flights_2018 ?? 0;
-                    })
-                    ->editColumn('flights_2019', function ($row) {
-                        return $row->flights_2019 ?? 0;
-                    })
-                    ->editColumn('flights_2020', function ($row) {
-                        return $row->flights_2020 ?? 0;
-                    })
-                    ->editColumn('flights_2021', function ($row) {
-                        return $row->flights_2021 ?? 0;
-                    })
-                    ->editColumn('flights_2022', function ($row) {
-                        return $row->flights_2022 ?? 0;
-                    })
-                    ->editColumn('flights_2023', function ($row) {
-                        return $row->flights_2023 ?? 0;
-                    })
-                    ->editColumn('flights_2024', function ($row) {
-                        return $row->flights_2024 ?? 0;
-                    })
-                    ->rawColumns(['name'])
-                    ->make(true);
+                if ($request->get('period') === 'weekdays' && $request->has('month') && $request->has('year')) {
+                    $selectedMonths = $request->get('month');
+                    $selectedYears = $request->get('year');
+
+                    $airlines = $query->get();
+
+                    $weekdaysData = $airlines->map(function ($airline) use ($selectedYears, $selectedMonths) {
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
+                        $data = [
+                            'id' => $airline->id,
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => 0,
+                        ];
+
+                        foreach ($selectedYears as $year) {
+                            foreach ($selectedMonths as $month) {
+                                $daysInMonth = Carbon::create($year, $month)->daysInMonth;
+
+                                foreach (range(1, $daysInMonth) as $day) {
+                                    $date = Carbon::create($year, $month, $day);
+                                    $formattedDate = $date->format('d M l, Y');
+                                    $columnKey = $date->format('Y_m_d');
+
+                                    $count = $airline->flights()
+                                        ->whereDate('departure_date', $date->toDateString())
+                                        ->count();
+
+                                    $data[$columnKey] = $count;
+                                    $data['flights_count'] += $count;
+                                }
+                            }
+                        }
+
+                        return $data;
+                    });
+
+                    return response()->json([
+                        'data' => $weekdaysData,
+                    ]);
+                }
+
+                if ($request->get('period') === 'weekly') {
+                    $selectedMonths = $request->get('month');
+                    $selectedYear = $request->get('year')[0];
+                    $airlines = Airline::withCount('flights')->get();
+
+                    $columns = [];
+
+                    $weeklyData = $airlines->map(function ($airline) use ($selectedMonths, $selectedYear, &$columns) {
+
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
+                        $data = [
+                            'id' => $airline->id,
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => 0,
+                        ];
+
+                        foreach ($selectedMonths as $month) {
+                            $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $month, $selectedYear);
+                            $firstDayOfMonth = Carbon::create($selectedYear, $month, 1);
+                            $weeksInMonth = ceil(($daysInMonth + $firstDayOfMonth->dayOfWeek) / 7);
+
+                            for ($week = 1; $week <= $weeksInMonth; $week++) {
+                                $startOfWeek = $firstDayOfMonth->copy()->addWeeks($week - 1)->startOfWeek();
+                                $endOfWeek = $startOfWeek->copy()->endOfWeek();
+
+                                $startOfWeek = max($startOfWeek, Carbon::create($selectedYear, $month, 1));
+                                $endOfWeek = min($endOfWeek, Carbon::create($selectedYear, $month, $daysInMonth));
+
+                                $key = "week_{$month}_{$week}_{$selectedYear}";
+                                $columns[] = $key;
+
+                                $weeklyCount = $airline->flights()
+                                    ->whereBetween('departure_date', [$startOfWeek, $endOfWeek])
+                                    ->count();
+
+                                $data[$key] = $weeklyCount;
+                                $data['flights_count'] += $weeklyCount;
+                            }
+                        }
+
+                        return $data;
+                    });
+
+
+                    return response()->json([
+                        'data' => $weeklyData,
+                        'all_columns' => $columns
+                    ]);
+                }
+
+                if ($request->get('period') === 'quarterly' && $request->has('year')) {
+                    $selectedYears = $request->get('year');
+
+                    $airlines = $query->get();
+                    $quarterlyData = $airlines->map(function ($airline) use ($selectedYears) {
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
+                        $data = [
+                            'id' => $airline->id,
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => 0,
+                        ];
+
+                        foreach ($selectedYears as $year) {
+                            $yearlyTotal = 0;
+                            for ($quarter = 1; $quarter <= 4; $quarter++) {
+                                $startMonth = ($quarter - 1) * 3 + 1;
+                                $endMonth = $startMonth + 2;
+
+                                $quarterKey = 'flights_Q' . $quarter . '_' . $year;
+                                $count = $airline->flights()
+                                    ->whereYear('departure_date', $year)
+                                    ->whereMonth('departure_date', '>=', $startMonth)
+                                    ->whereMonth('departure_date', '<=', $endMonth)
+                                    ->count();
+
+                                $data[$quarterKey] = $count;
+                                $yearlyTotal += $count;
+                            }
+
+                            $data['flights_count'] = $yearlyTotal;
+                        }
+
+                        return $data;
+                    });
+
+                    return response()->json([
+                        'data' => $quarterlyData,
+                    ]);
+                }
+
+                if ($request->get('period') === 'yearly' && $request->has('year')) {
+                    $selectedYears = $request->get('year');
+
+                    $airlines = $query->get();
+                    $yearlyData = $airlines->map(function ($airline) use ($selectedYears) {
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
+                        $data = [
+                            'id' => $airline->id,
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => $airline->flights()->count(),
+                        ];
+
+                        foreach ($selectedYears as $year) {
+                            $yearKey = 'flights_' . $year;
+                            $count = $airline->flights()
+                                ->whereYear('departure_date', $year)
+                                ->count();
+                            $data[$yearKey] = $count;
+                        }
+
+                        return $data;
+                    });
+
+                    return response()->json([
+                        'data' => $yearlyData,
+                    ]);
+                }
+
+                if ($request->get('period') === 'monthly' && $request->has('month') && $request->has('year')) {
+                    $selectedMonths = $request->get('month');
+                    $selectedYears = $request->get('year');
+
+                    $airlines = $query->get();
+                    $monthlyData = $airlines->map(function ($airline) use ($selectedMonths, $selectedYears) {
+
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
+                        $data = [
+                            'id' => $airline->id,
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => 0,
+                        ];
+
+                        foreach ($selectedYears as $year) {
+                            foreach ($selectedMonths as $month) {
+                                $monthKey = 'flights_' . $month . '_' . $year;
+
+                                $count = $airline->flights()
+                                    ->whereYear('departure_date', $year)
+                                    ->whereMonth('departure_date', $month)
+                                    ->count();
+
+                                $data[$monthKey] = $count;
+                                $data['flights_count'] += $count; // Add monthly count to Total Flights
+                            }
+                        }
+
+                        return $data;
+                    });
+
+                    return response()->json([
+                        'data' => $monthlyData,
+                    ]);
+                }
+
+                if ($request->has('date_from') && $request->has('date_to') && $request->get('period') === 'yearly') {
+                    // Independent From and To filter logic
+                    $dateFrom = Carbon::parse($request->get('date_from'));
+                    $dateTo = Carbon::parse($request->get('date_to'));
+
+                    $airlines = $query->get();
+
+                    $dateFilteredData = $airlines->map(function ($airline) use ($dateFrom, $dateTo) {
+
+                        $airline_name = $airline->name;
+                        $icao = $airline->icao;
+                        $iata = $airline->iata;
+
+                        $data = [
+                            'id' => $airline->id,
+                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                            'flights_count' => 0,
+                        ];
+
+                        foreach (range($dateFrom->year, $dateTo->year) as $year) {
+                            $yearKey = 'flights_' . $year;
+
+                            $count = $airline->flights()
+                                ->whereBetween('departure_date', [$dateFrom->toDateString(), $dateTo->toDateString()])
+                                ->whereYear('departure_date', $year)
+                                ->count();
+
+                            $data[$yearKey] = $count;
+                            $data['flights_count'] += $count;
+                        }
+
+                        return $data;
+                    });
+
+                    return response()->json([
+                        'data' => $dateFilteredData,
+                    ]);
+                }
             }
-
-
-
-
 
             $query = Airline::with('country')
                 ->orderBy('name', 'ASC');
-
 
             if ($request->has('filter_status')) {
                 $query->whereActive($request->get('filter_status'));
@@ -162,21 +432,24 @@ class AirlineController extends Controller
                 ->addIndexColumn()
                 ->addColumn('picture', function ($row) {
                     $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-                    return '<div class="btn-group btn-group-sm" role="group">
-                                <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">
-                                    <img src="' . $image_path . '" alt="' . $row->icao . '" style="max-width: 80px; max-height: 35px;"/>
-                                </a>
-                            </div>';
+                    return '<td data-sort="' . $row->name . '">
+                    <div class="btn-group btn-group-sm" role="group">
+                        <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '">
+                            <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/>
+                        </a>
+                    </div>
+                </td>';
                 })
 
                 ->editColumn('icao', function ($row) {
                     return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
                 })
                 ->editColumn('iata', function ($row) {
+
                     return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
                 ->editColumn('iata_form', function ($row) {
-                    return '--';
+                    return $row->iata_form ?? '--';
                 })
                 ->editColumn('contact1', function ($row) {
                     return ContactGeneral::where('airline_id', $row->id)->first()->phone_no ?? '--';
@@ -195,15 +468,39 @@ class AirlineController extends Controller
                         $q->where("name", $keyword);
                     });
                 })
-                ->addColumn('actions', function ($row) {
+                // ->addColumn('actions', function ($row) {
 
-                    $actions = '
-                    <div class="btn-group btn-group-sm" role="group">
-                    <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" class="greenBtn rounded-start" style=" padding:1px 4px">View</a>
-                    <a href="javascript:void(0);" data-id="'.$row->id.'" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>
-                      </div>';
+                //     $actions = '
+                //     <div class="btn-group btn-group-sm" role="group">
+                //     <a tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn rounded-start text-white" style=" padding:1px 5px">Edit</a>
+                //     <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="greenBtn" style=" padding:1px 4px">View</a>
+                //     <a target="_blank" href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>
+                //       </div>';
+                //     return $actions;
+                // })
+                ->addColumn('actions', function ($row) {
+                    $actions = '<div class="btn-group btn-group-sm" role="group">';
+
+                    // Check if the user has permission to edit
+                    if (auth()->user()->can('Airline Operator Edit')) {
+                        $actions .= '<a tabindex="0" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'edit']) . '" class="editBtn rounded-start text-white" style=" padding:1px 5px">Edit</a>';
+                    }
+
+                    if (auth()->user()->can('Airline Operator View')) {
+                        $actions .= '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id, 'mode' => 'view']) . '" class="greenBtn" style=" padding:1px 4px">View</a>';
+                    }
+
+
+                    // Check if the user has permission to delete
+                    if (auth()->user()->can('Airline Operator Delete')) {
+                        $actions .= '<a target="_blank" href="javascript:void(0);" data-id="' . $row->id . '" class="deleteBtn rounded-end" id="AirlineDelete" style=" padding:1px 4px;color:white;">Delete</a>';
+                    }
+
+                    $actions .= '</div>';
+
                     return $actions;
                 })
+
                 ->rawColumns(['picture', 'name', 'actions', 'icao', 'iata'])
                 ->make(true);
         }
@@ -213,7 +510,6 @@ class AirlineController extends Controller
         $years = range(2018, $currentYear);
         $airports = Airport::where('handling_airport', 1)->get();
         return view('pages.apps.airlines.index', compact('airlines', 'years', 'airports'));
-
     }
     public function store(Request $request)
     {
@@ -280,7 +576,6 @@ class AirlineController extends Controller
                             $airline = $row;
                             $airportTerminals = $h_airport->airportTerminals;
                             $handling_airports[] = view('pages.apps.airlines.partials.airline.airport_terminals_checkboxes', compact('h_airport', 'airportTerminals', 'airline'))->render();
-
                         } else {
                             $hAirports = $row->airlineHandlingAirports;
 
@@ -383,7 +678,6 @@ class AirlineController extends Controller
                     }
                 }
             }
-
         } catch (\Exception $e) {
             DB::rollback();
             return ajax_form_response($e->getMessage(), false, 'error_exception');
@@ -408,40 +702,114 @@ class AirlineController extends Controller
 
     public function list(Request $request, $id)
     {
-        $users = User::select('id', 'name')->get();
-        $generalInfo = ContactGeneral::where('airline_id', $id)->get();
-        $airlineId = Airline::where('id', $id)->first(['id', 'name']);
-        $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
-        $airline = Airline::where('id', $id)->first();
-        $airline_code = Airline::select('iata', 'icao', 'callsign' , 'iata_form')->where('id', $airline->id)->first();
-        $airline_name = Airline::select('name')->where('id', $airline->id)->first();
-        $countries = Country::select('id', 'name')->get();
-        $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
-        $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
 
-        $airport1 = Airport::select('id', 'name', 'iata_code', 'icao_code')
-            ->where('handling_airport', 1)
-            ->get();
+        // dd('sa');
+        if (\Auth::user()->can('Airline Create')) {
 
-        $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id', $id)->pluck('airport_id')->toArray();
+            $users = User::select('id', 'name')->get();
+            $generalInfo = ContactGeneral::where('airline_id', $id)->get();
+            $airlineId = Airline::where('id', $id)->first(['id', 'name']);
+            $airlines = Airline::select('id', 'name', 'alias', 'iata', 'icao', 'callsign', 'country_id', 'picture', 'active')->get();
+            $airline = Airline::where('id', $id)->first();
+            $airline_code = Airline::select('iata', 'icao', 'callsign', 'iata_form')->where('id', $airline->id)->first();
+            $airline_name = Airline::select('name')->where('id', $airline->id)->first();
+            $countries = Country::select('id', 'name')->get();
+            $airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->get();
+            $handling_airports = Airport::select('id', 'name', 'iata_code', 'icao_code', 'latitude', 'longitude')->where('handling_airport', 1)->get();
 
-        $airlineAirports = Airport::select('id', 'name', 'iata_code', 'icao_code')->whereIn('id', $airlineAirportMappingIds)->get();
+            $airport1 = Airport::select('id', 'name', 'iata_code', 'icao_code')
+                ->where('handling_airport', 1)
+                ->get();
 
-        $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
-            ->where('handling_airport', 1)
-            ->get();
-        $countryid = Airline::where('id', $airline->id)->value('country_id');
-        $unique_airport_ids = $airports;
-        $iata_code = Airport::select('iata_code')->get();
-        $services = Service::all();
-        $airlineId = $airlineId->id;
-        $flighttypes = Flighttype::all();
-        $slaData = Sla::where('airline_id', $airlineId)->get();
-        $folders = LibraryClosure::where('airline_id', $id)->get();
+            $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id', $id)->pluck('airport_id')->toArray();
 
-        foreach ($slaData as $sla) {
-            $airport = Airport::find($sla->airport_id);
-            $sla->airport_iata_code = $airport ? $airport->iata_code : null;
+            $airlineAirports = Airport::select('id', 'name', 'iata_code', 'icao_code')->whereIn('id', $airlineAirportMappingIds)->get();
+
+            $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
+                ->where('handling_airport', 1)
+                ->get();
+            $countryid = Airline::where('id', $airline->id)->value('country_id');
+            $unique_airport_ids = $airports;
+            $iata_code = Airport::select('iata_code')->get();
+            $services = Service::all();
+            $airlineId = $airlineId->id;
+            $flighttypes = Flighttype::all();
+            $slaData = Sla::where('airline_id', $airlineId)->get();
+            $folders = LibraryClosure::where('airline_id', $id)->get();
+
+            foreach ($slaData as $sla) {
+                $airport = Airport::find($sla->airport_id);
+                $sla->airport_iata_code = $airport ? $airport->iata_code : null;
+            }
+            $delayCodeGroups = DelayCodeGroup::all();
+            $emailNotificationGroups = EmailNotificationGroup::all();
+            $contact_airline = ContactGeneral::where('airline_id', $id)->get();
+            $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
+
+            $staffAirlineSlaIds = DB::table('staff_airline_slas')
+                ->where('airline_id', $id)
+                ->groupBy('staff_id')
+                ->pluck('staff_id')
+                ->toArray();
+
+            $employees = Employee::with('user')
+                ->whereIn('id', $staffAirlineSlaIds)
+                ->distinct()
+                ->get();
+
+            $employees_airports = DB::table('client_airport_airline_mapping as caam')
+                ->join('airports as a', 'caam.airport_id', '=', 'a.id')
+                ->join('users as u', 'u.airport_id', '=', 'a.id')
+                ->join('hrm_employees as e', 'e.user_id', '=', 'u.id')
+                ->select('e.id as employee_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
+                ->where('caam.airline_id', $airlineId)
+                ->get();
+
+
+
+
+            $staffapproservices = Service::select('name', 'id', 'abbr')->get();
+            // $airportData = DB::table('airports')->pluck('icao_code', 'id');
+            $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
+
+            return view(
+                'pages.apps.airlines.partials.list',
+                [
+                    'mode' => $request->mode,
+                    'users' => $users,
+                    'locations' => $locations,
+                    'folders' => $folders,
+                    'flighttypes' => $flighttypes,
+                    'generalInfo' => $generalInfo,
+                    'slaData' => $slaData,
+                    'id' => $id,
+                    'airlineId' => $airlineId,
+                    'unique_airport_ids' => $unique_airport_ids,
+                    'services' => $services,
+                    'iata_code' => $iata_code,
+                    'airlines' => $airlines,
+                    'airline' => $airline,
+                    'airports' => $airports,
+                    'handling_airports' => $handling_airports,
+                    'airport1' => $airport1,
+                    'airline_name' => $airline_name,
+                    'emailNotificationGroups' => $emailNotificationGroups,
+                    'delayCodeGroups' => $delayCodeGroups,
+                    'airline_code' => $airline_code,
+                    'countryid' => $countryid,
+                    'countries' => $countries,
+                    'contact_airline' => $contact_airline,
+                    'airlineAirports' => $airlineAirports,
+                    'aircraft_types' => $aircraft_types,
+                    'employees' => $employees,
+                    'staffapproservices' => $staffapproservices,
+                    // 'staffAirlineSlas' => $staffAirlineSlas,
+                    'airportData' => $airportData,
+                    'employees_airports' => $employees_airports
+                ]
+            );
+        } else {
+            return redirect()->back()->with('error', __('Permission denied.'));
         }
         $delayCodeGroups = DelayCodeGroup::all();
         $emailNotificationGroups = EmailNotificationGroup::all();
@@ -449,19 +817,56 @@ class AirlineController extends Controller
         $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
 
         $staffAirlineSlaIds = DB::table('staff_airline_slas')
+            ->where('airline_id', $id)
             ->groupBy('staff_id')
             ->pluck('staff_id')
             ->toArray();
 
-        $employees = Employee::with('user')->whereIn('id',$staffAirlineSlaIds)->get();
+        $employees = Employee::with('user')
+            ->whereIn('id', $staffAirlineSlaIds)
+            ->distinct()
+            ->get();
+        // $employees_airports = DB::table('client_airport_airline_mapping as caam')
+        // ->join('airports as a', 'caam.airport_id', '=', 'a.id')
+        // ->join('users as u', 'u.airport_id', '=', 'a.id')
+        // ->join('hrm_employees as e', 'e.user_id', '=', 'u.id')
+        // ->leftJoin('staff_airline_slas as sas', function ($join) use ($airlineId) {
+        //     $join->on('e.id', '=', 'sas.staff_id')
+        //         ->where('sas.airline_id', '=', $airlineId);
+        // })
+        // ->select('e.id as employee_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
+        // ->where('caam.airline_id', $airlineId)
+        // ->whereNull('sas.staff_id')
+        // ->get();
+        $employees_airports = DB::table('hrm_employees as e')
+            ->join('users as u', 'e.user_id', '=', 'u.id')
+            ->join('airports as a', 'u.airport_id', '=', 'a.id')
+            ->select(
+                'e.id as employee_id',
+                'a.iata_code as airport_iata',
+                DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name')
+            )
+            ->whereNotExists(function ($query) use ($airlineId) {
+                $query->select(DB::raw(1))
+                    ->from('staff_airline_slas as sas')
+                    ->whereRaw('sas.staff_id = e.id')
+                    ->where('sas.airline_id', $airlineId);
+            })
+            ->get();
 
-        $staffapproservices = Service::select('name', 'id','abbr')->get();
+
+
+
+
+
+        $staffapproservices = Service::select('name', 'id', 'abbr')->get();
         // $airportData = DB::table('airports')->pluck('icao_code', 'id');
         $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
 
         return view(
             'pages.apps.airlines.partials.list',
             [
+                'mode' => $request->mode,
                 'users' => $users,
                 'locations' => $locations,
                 'folders' => $folders,
@@ -490,10 +895,10 @@ class AirlineController extends Controller
                 'employees' => $employees,
                 'staffapproservices' => $staffapproservices,
                 // 'staffAirlineSlas' => $staffAirlineSlas,
-                'airportData' => $airportData
+                'airportData' => $airportData,
+                'employees_airports' => $employees_airports
             ]
         );
-
     }
 
     public function disable_airline(Airline $airline)
@@ -543,21 +948,7 @@ class AirlineController extends Controller
                 ->editColumn('iata', function ($row) {
                     return '<a target="_blank"   href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
                 })
-                ->addColumn('handling_airport_terminal', function ($row) {
-                    $terminals = ['Terminal 1', 'Terminal 2', 'Terminal 3', 'Terminal 4'];
 
-                    $numTerminals = rand(2, 3);
-
-                    $selectedTerminals = array_rand($terminals, $numTerminals);
-
-                    $selectedTerminalNames = array_map(function ($index) use ($terminals) {
-                        return $terminals[$index];
-                    }, (array) $selectedTerminals);
-
-                    $combinedTerminals = implode(', ', $selectedTerminalNames);
-
-                    return $combinedTerminals;
-                })
 
 
                 ->filterColumn('country', function ($query, $keyword) {
@@ -568,285 +959,264 @@ class AirlineController extends Controller
                 ->rawColumns(['picture', 'name', 'icao', 'iata'])
                 ->make();
         }
-
     }
 
 
-//    public function airline_service(Request $request)
-//    {
-//        addJavascriptFile('assets/js/custom/lodash.min.js');
-//        addJavascriptFile('assets/js/custom/crud.js');
-//
-//        if ($request->ajax()) {
-//            // Fetch airlines and services
-//            $instance = Airline::query()->orderBy('name', 'asc');
-//
-//            // Filter active airlines
-//            if ($request->has('filter_status')) {
-//                $instance->whereActive($request->get('filter_status'));
-//            } else {
-//                $instance->whereActive('Y');
-//            }
-//
-//            // Fetch services and airports
-//            $services = Service::all();
-//            $airports = Airport::where('handling_airport', 1)->get();
-//
-//            return DataTables::of($instance)
-//                ->addIndexColumn()
-//                ->addColumn('picture', function ($row) {
-//                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-//                    return '<div class="btn-group btn-group-sm my-2" role="group">
-//                            <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">
-//                                <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/>
-//                            </a>
-//                        </div>';
-//                })
-//                ->editColumn('name', function ($row) {
-//                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
-//                })
-//                ->editColumn('icao', function ($row) {
-//                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
-//                })
-//                ->editColumn('iata', function ($row) {
-//                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
-//                })
-//                ->addColumn('airport', function($row) use ($airports) {
-//                    // List the airports where this airline operates
-//                    return $airports->map(function($airport) use ($row) {
-//                        return $airport->icao_code . '|' . $airport->iata_code;
-//                    })->implode('<br>');
-//                })
-//                ->addColumn('sla', function ($row) use ($services) {
-//                    $slaData = [];
-//
-//                    // Assuming $row has a relationship named 'airlineSlas'
-//                    $airlineSlas = $row->airlineSlas;
-//
-//
-//                    // Loop through the $services array
-//                    foreach ($services as $service) {
-//                        // Check if the current service is assigned to the current row's airlineSlas
-//                        $serviceAssigned = $airlineSlas->contains('service_id', $service->id);
-//
-//                        // Determine whether the checkbox should be checked or not
-//                        $isChecked = $serviceAssigned ? 'checked' : '';
-//
-//                        // Build an array with HTML checkboxes, styled with inline CSS
-//                        // $checkboxStyle = 'width: 18px; height: 18px; border: 2px solid #3498db; border-radius: 4px; display: inline-block; position: relative;';
-//                        $checkedStyle = $serviceAssigned ? 'background-color: #3498db; border: 2px solid #3498db;' : '';
-//                        $disabledStyle = 'opacity: 0.6; cursor: not-allowed;';
-//
-//                        $slaData[] = '<div class="checkbox-container"><input class="disableInput" type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" aria-disabled="true" disabled></div>';
-//                    }
-//
-//                    // Return the array of checkboxes for the 'sla' column
-//                    return $slaData;
-//                })
-//
-//                ->filterColumn('country', function ($query, $keyword) {
-//                    $query->whereHas("country", function ($q) use ($keyword) {
-//                        $q->where("name", $keyword);
-//                    });
-//                })
-//                ->rawColumns(['picture', 'name', 'icao', 'iata', 'airport', 'sla'])
-//                ->make(true);
-//        }
-//    }
+    //    public function airline_service(Request $request)
+    //    {
+    //        addJavascriptFile('assets/js/custom/lodash.min.js');
+    //        addJavascriptFile('assets/js/custom/crud.js');
+    //
+    //        if ($request->ajax()) {
+    //            // Fetch airlines and services
+    //            $instance = Airline::query()->orderBy('name', 'asc');
+    //
+    //            // Filter active airlines
+    //            if ($request->has('filter_status')) {
+    //                $instance->whereActive($request->get('filter_status'));
+    //            } else {
+    //                $instance->whereActive('Y');
+    //            }
+    //
+    //            // Fetch services and airports
+    //            $services = Service::all();
+    //            $airports = Airport::where('handling_airport', 1)->get();
+    //
+    //            return DataTables::of($instance)
+    //                ->addIndexColumn()
+    //                ->addColumn('picture', function ($row) {
+    //                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
+    //                    return '<div class="btn-group btn-group-sm my-2" role="group">
+    //                            <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">
+    //                                <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/>
+    //                            </a>
+    //                        </div>';
+    //                })
+    //                ->editColumn('name', function ($row) {
+    //                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
+    //                })
+    //                ->editColumn('icao', function ($row) {
+    //                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+    //                })
+    //                ->editColumn('iata', function ($row) {
+    //                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+    //                })
+    //                ->addColumn('airport', function($row) use ($airports) {
+    //                    // List the airports where this airline operates
+    //                    return $airports->map(function($airport) use ($row) {
+    //                        return $airport->icao_code . '|' . $airport->iata_code;
+    //                    })->implode('<br>');
+    //                })
+    //                ->addColumn('sla', function ($row) use ($services) {
+    //                    $slaData = [];
+    //
+    //                    // Assuming $row has a relationship named 'airlineSlas'
+    //                    $airlineSlas = $row->airlineSlas;
+    //
+    //
+    //                    // Loop through the $services array
+    //                    foreach ($services as $service) {
+    //                        // Check if the current service is assigned to the current row's airlineSlas
+    //                        $serviceAssigned = $airlineSlas->contains('service_id', $service->id);
+    //
+    //                        // Determine whether the checkbox should be checked or not
+    //                        $isChecked = $serviceAssigned ? 'checked' : '';
+    //
+    //                        // Build an array with HTML checkboxes, styled with inline CSS
+    //                        // $checkboxStyle = 'width: 18px; height: 18px; border: 2px solid #3498db; border-radius: 4px; display: inline-block; position: relative;';
+    //                        $checkedStyle = $serviceAssigned ? 'background-color: #3498db; border: 2px solid #3498db;' : '';
+    //                        $disabledStyle = 'opacity: 0.6; cursor: not-allowed;';
+    //
+    //                        $slaData[] = '<div class="checkbox-container"><input class="disableInput" type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" aria-disabled="true" disabled></div>';
+    //                    }
+    //
+    //                    // Return the array of checkboxes for the 'sla' column
+    //                    return $slaData;
+    //                })
+    //
+    //                ->filterColumn('country', function ($query, $keyword) {
+    //                    $query->whereHas("country", function ($q) use ($keyword) {
+    //                        $q->where("name", $keyword);
+    //                    });
+    //                })
+    //                ->rawColumns(['picture', 'name', 'icao', 'iata', 'airport', 'sla'])
+    //                ->make(true);
+    //        }
+    //    }
 
 
-//    public function airline_service(Request $request)
-//    {
-//        addJavascriptFile('assets/js/custom/lodash.min.js');
-//        addJavascriptFile('assets/js/custom/crud.js');
-//
-//        if ($request->ajax()) {
-//            // Fetch airlines and services
-//            $instance = Airline::query()->orderBy('name', 'asc');
-//
-//            // Filter active airlines
-//            if ($request->has('filter_status')) {
-//                $instance->whereActive($request->get('filter_status'));
-//            } else {
-//                $instance->whereActive('Y');
-//            }
-//
-//            // Fetch services and airports
-//            $services = Service::all();
-//            $airports = Airport::where('handling_airport', 1)->get();
-//
-//            return DataTables::of($instance)
-//                ->addIndexColumn()
-//                ->addColumn('picture', function ($row) {
-//                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-//                    return '<div class="btn-group btn-group-sm my-2" role="group">
-//                            <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">
-//                                <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/>
-//                            </a>
-//                        </div>';
-//                })
-//                ->editColumn('name', function ($row) {
-//                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
-//                })
-//                ->editColumn('icao', function ($row) {
-//                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
-//                })
-//                ->editColumn('iata', function ($row) {
-//                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
-//                })
-//                ->addColumn('airport', function ($row) use ($airports) {
-//                    // List the airports where this airline operates
-//                    return $airports->map(function ($airport) use ($row) {
-//                        return $airport->icao_code . '|' . $airport->iata_code;
-//                    })->implode('<br>');
-//                })
-//
-//
-//                ->addColumn('sla', function ($row) use ($services, $airports) {
-//                    $slaData = [];
-//
-//                    // Assuming $row has a relationship named 'airlineSlas'
-//                    $airlineSlas = $row->airlineSlas;
-//
-//                    // Loop through each airport
-//                    foreach ($airports as $airport) {
-//                        // Loop through each service for the current airport
-//                        foreach ($services as $service) {
-//                            // Check if the service is assigned to this airline at the current airport
-//                            $serviceAssigned = $airlineSlas->contains(function ($sla) use ($service, $airport, $row) {
-//                                return $sla->service_id == $service->id &&
-//                                    $sla->airport_id == $airport->id &&
-//                                    $sla->airline_id == $row->id;
-//                            });
-//
-//                            // Determine whether the checkbox should be checked or not
-//                            $isChecked = $serviceAssigned ? 'checked' : '';
-//
-//                            // Create the checkbox HTML without a label
-//                            $slaData[] = '<div class="checkbox-container" style="margin-left: 20px;">
-//                            <input class="disableInput" type="checkbox" ' . $isChecked . ' aria-disabled="true" disabled>
-//                          </div>';
-//                        }
-//                    }
-//
-//                    // Return the array of checkboxes for the 'sla' column
-//                    return implode('', $slaData);
-//                })
-//
-//                ->filterColumn('country', function ($query, $keyword) {
-//                    $query->whereHas("country", function ($q) use ($keyword) {
-//                        $q->where("name", $keyword);
-//                    });
-//                })
-//                ->rawColumns(['picture', 'name', 'icao', 'iata', 'airport', 'sla'])
-//                ->make(true);
-//        }
-//    }
-
-
+    //    public function airline_service(Request $request)
+    //    {
+    //        addJavascriptFile('assets/js/custom/lodash.min.js');
+    //        addJavascriptFile('assets/js/custom/crud.js');
+    //
+    //        if ($request->ajax()) {
+    //            // Fetch airlines and services
+    //            $instance = Airline::query()->orderBy('name', 'asc');
+    //
+    //            // Filter active airlines
+    //            if ($request->has('filter_status')) {
+    //                $instance->whereActive($request->get('filter_status'));
+    //            } else {
+    //                $instance->whereActive('Y');
+    //            }
+    //
+    //            // Fetch services and airports
+    //            $services = Service::all();
+    //            $airports = Airport::where('handling_airport', 1)->get();
+    //
+    //            return DataTables::of($instance)
+    //                ->addIndexColumn()
+    //                ->addColumn('picture', function ($row) {
+    //                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
+    //                    return '<div class="btn-group btn-group-sm my-2" role="group">
+    //                    <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">
+    //                        <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/>
+    //                    </a>
+    //                </div>';
+    //                })
+    //                ->editColumn('name', function ($row) {
+    //                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
+    //                })
+    //                ->editColumn('icao', function ($row) {
+    //                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
+    //                })
+    //                ->editColumn('iata', function ($row) {
+    //                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
+    //                })
+    //                ->addColumn('airport', function ($row) use ($airports) {
+    //                    // List the airports where this airline operates
+    //                    return $airports->map(function ($airport) use ($row) {
+    //                        return $airport->icao_code . '|' . $airport->iata_code;
+    //                    })->implode('<br>');
+    //                })
+    //
+    //
+    //                ->addColumn('sla', function ($row) use ($services, $airports) {
+    //                    $slaData = [];
+    //
+    //                    // Assuming $row has a relationship named 'airlineSlas'
+    //                    $airlineSlas = $row->airlineSlas;
+    //
+    //                    // Loop through each airport
+    //                    foreach ($airports as $airport) {
+    //
+    //                        $slaData[] = "<div style='margin-bottom: 10px;'>
+    //
+    //                        <div style='display: flex; gap: 10px;'>";
+    //
+    //
+    //                        foreach ($services as $service) {
+    //                            // Check if the service is assigned to this airline at the current airport
+    //                            $serviceAssigned = $airlineSlas->contains(function ($sla) use ($service, $airport, $row) {
+    //                                return $sla->service_id == $service->id &&
+    //                                    $sla->airport_id == $airport->id &&
+    //                                    $sla->airline_id == $row->id;
+    //                            });
+    //
+    //
+    //                            // Determine whether the checkbox should be checked or not
+    //                            $isChecked = $serviceAssigned ? 'checked' : '';
+    //                            $checkedStyle = $serviceAssigned ? 'background-color: #3498db; border: 2px solid #3498db;' : '';
+    //
+    //                            // Build an array with HTML checkboxes, styled with inline CSS for alignment
+    ////                            $slaData[] = '<div class="checkbox-container" style="display: flex; align-items: center;">
+    ////                            <input type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" disabled>
+    ////                            <span style="margin-left: 8px;">' . $service->abbr . '</span>
+    ////                          </div>';
+    //
+    ////
+    //                            $slaData[] = '<div class="checkbox-container"><input class="disableInput" type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" aria-disabled="true" disabled></div>';
+    //                        }
+    //
+    //                        // Close the div for flexbox alignment
+    //                        $slaData[] = '</div></div>'; // Close airport div
+    //                    }
+    //
+    //                    // Return the SLA data as a string
+    //                    return implode('', $slaData);
+    //                })
+    //
+    //
+    //                ->filterColumn('country', function ($query, $keyword) {
+    //                    $query->whereHas("country", function ($q) use ($keyword) {
+    //                        $q->where("name", $keyword);
+    //                    });
+    //                })
+    //                ->rawColumns(['picture', 'name', 'icao', 'iata', 'airport', 'sla'])
+    //                ->make(true);
+    //        }
+    //    }
 
     public function airline_service(Request $request)
     {
-        addJavascriptFile('assets/js/custom/lodash.min.js');
-        addJavascriptFile('assets/js/custom/crud.js');
+        $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
+        $services = Service::all();
+        $airports = Airport::where('handling_airport', 1)->get();
 
-        if ($request->ajax()) {
-            // Fetch airlines and services
-            $instance = Airline::query()->orderBy('name', 'asc');
+        $data = [];
+        foreach ($airlines as $airline) {
+            $airportCount = 0;
+            $validAirportRows = [];
 
-            // Filter active airlines
-            if ($request->has('filter_status')) {
-                $instance->whereActive($request->get('filter_status'));
-            } else {
-                $instance->whereActive('Y');
+            foreach ($airports as $airport) {
+                $row = [
+                    'DT_RowIndex' => $airportCount + 1, // Added for DataTable index
+                    'id' => null, // Default to null; set if necessary for first valid row
+                    'name' => null,
+                    'iata' => null,
+                    'icao' => null,
+                    'airport' => $airport->icao_code . ' | ' . $airport->iata_code,
+                    'picture' => null,
+                    'rowspan' => 0 // Default; will update for grouped rows
+                ];
+
+                $hasAssignedService = false;
+
+                // Add checkboxes for each service and check if any service is assigned
+                foreach ($services as $service) {
+                    $assigned = $airline->airlineSlas()
+                        ->where('service_id', $service->id)
+                        ->where('airport_id', $airport->id)
+                        ->exists();
+                    $row['service_' . $service->id] = $assigned ? true : false;
+
+                    if ($assigned) {
+                        $hasAssignedService = true;
+                    }
+                }
+
+                // Only add the row if at least one service is assigned
+                if ($hasAssignedService) {
+                    $validAirportRows[] = $row;
+                }
+
+                $airportCount++;
             }
 
-            // Fetch services and airports
-            $services = Service::all();
-            $airports = Airport::where('handling_airport', 1)->get();
+            if (count($validAirportRows) > 0) {
+                $validAirportRows[0]['id'] = $airline->id;
+                $validAirportRows[0]['name'] = $airline->name;
+                $validAirportRows[0]['iata'] = $airline->iata;
+                $validAirportRows[0]['icao'] = $airline->icao;
+                $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+                $validAirportRows[0]['rowspan'] = count($validAirportRows);
 
-            return DataTables::of($instance)
-                ->addIndexColumn()
-                ->addColumn('picture', function ($row) {
-                    $image_path = ($row->picture) ? asset('storage/airline_img/' . $row->picture) : asset('storage/airline_img/no_logo.png');
-                    return '<div class="btn-group btn-group-sm my-2" role="group">
-                    <a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">
-                        <img src="' . $image_path . '" alt="' . $row->name . '" style="max-width: 80px; max-height: 35px;"/>
-                    </a>
-                </div>';
-                })
-                ->editColumn('name', function ($row) {
-                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->name ?: '--') . '</a>';
-                })
-                ->editColumn('icao', function ($row) {
-                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->icao ?: '--') . '</a>';
-                })
-                ->editColumn('iata', function ($row) {
-                    return '<a target="_blank" href="' . route('admin.airline-list.index', ['id' => $row->id]) . '">' . ($row->iata ?: '--') . '</a>';
-                })
-                ->addColumn('airport', function ($row) use ($airports) {
-                    // List the airports where this airline operates
-                    return $airports->map(function ($airport) use ($row) {
-                        return $airport->icao_code . '|' . $airport->iata_code;
-                    })->implode('<br>');
-                })
-
-
-                ->addColumn('sla', function ($row) use ($services, $airports) {
-                    $slaData = [];
-
-                    // Assuming $row has a relationship named 'airlineSlas'
-                    $airlineSlas = $row->airlineSlas;
-
-                    // Loop through each airport
-                    foreach ($airports as $airport) {
-
-                        $slaData[] = "<div style='margin-bottom: 10px;'>
-
-                        <div style='display: flex; gap: 10px;'>";
-
-
-                        foreach ($services as $service) {
-                            // Check if the service is assigned to this airline at the current airport
-                            $serviceAssigned = $airlineSlas->contains(function ($sla) use ($service, $airport, $row) {
-                                return $sla->service_id == $service->id &&
-                                    $sla->airport_id == $airport->id &&
-                                    $sla->airline_id == $row->id;
-                            });
-
-
-                            // Determine whether the checkbox should be checked or not
-                            $isChecked = $serviceAssigned ? 'checked' : '';
-                            $checkedStyle = $serviceAssigned ? 'background-color: #3498db; border: 2px solid #3498db;' : '';
-
-                            // Build an array with HTML checkboxes, styled with inline CSS for alignment
-//                            $slaData[] = '<div class="checkbox-container" style="display: flex; align-items: center;">
-//                            <input type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" disabled>
-//                            <span style="margin-left: 8px;">' . $service->abbr . '</span>
-//                          </div>';
-
-//
-                            $slaData[] = '<div class="checkbox-container"><input class="disableInput" type="checkbox" ' . $isChecked . ' style="' . $checkedStyle . '" aria-disabled="true" disabled></div>';
-                        }
-
-                        // Close the div for flexbox alignment
-                        $slaData[] = '</div></div>'; // Close airport div
-                    }
-
-                    // Return the SLA data as a string
-                    return implode('', $slaData);
-                })
-
-
-                ->filterColumn('country', function ($query, $keyword) {
-                    $query->whereHas("country", function ($q) use ($keyword) {
-                        $q->where("name", $keyword);
-                    });
-                })
-                ->rawColumns(['picture', 'name', 'icao', 'iata', 'airport', 'sla'])
-                ->make(true);
+                $data = array_merge($data, $validAirportRows);
+            }
         }
+
+        return response()->json($data);
     }
+
+
+
+
+
+
+
+
+
 
 
 
@@ -947,6 +1317,7 @@ class AirlineController extends Controller
                     </div>
                 </td>';
                 })
+
 
                 ->rawColumns(['id', 'actions', 'turn_report_time', 'turn_release_time', 'dep_report_time', 'dep_release_time', 'tur_duration', 'dep_duration'])
                 ->make();
@@ -1157,4 +1528,33 @@ class AirlineController extends Controller
         return response()->json(['message' => 'Contact data saved successfully']);
     }
 
+
+    public function authorizeAccess(Request $request)
+    {
+        try {
+            $employeeIds = $request->input('employee_ids');
+            $airlineId = $request->input('airline_id');
+
+            foreach ($employeeIds as $employeeId) {
+                DB::table('staff_airline_slas')->insert([
+                    'staff_id' => $employeeId,
+                    'airline_id' => $airlineId,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]);
+            }
+
+            $newData = Employee::whereIn('id', $employeeIds)
+                ->with(['user.airport'])
+                ->get();
+
+            Flasher::addSuccess('Employees successfully authorized.');
+
+            // Return the response with new data
+            return response()->json(['success' => true, 'data' => $newData]);
+        } catch (\Exception $e) {
+            \Log::error('Error authorizing access: ' . $e->getMessage());
+            return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
+        }
+    }
 }

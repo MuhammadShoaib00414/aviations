@@ -167,12 +167,12 @@
     <div class="row mt-2">
         <div class="col searchCol ps-lg-10">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <i  >
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
             </div>
         </div>
         <div class="col-sm-5 mt-1 ">
@@ -283,8 +283,16 @@
                 @foreach($employees as $staff_data)
                 <tr>
                     <td>{{ $employeeCounter++ }}</td> <!-- Increment counter per month block -->
-                    <td>{{ $staff_data->first_name }}</td>
-                    <td>{{ $staff_data->last_name }}</td>
+                    <td>
+                        <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">
+                            {{ $staff_data->first_name }}
+                        </a>
+                    </td>
+                    <td>
+                        <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">
+                            {{ $staff_data->last_name }}
+                        </a>
+                    </td>
                     <td>{{ $staff_data->user->airport->iata_code ?? 'N/A' }}</td>
                     <td>{{ $staff_data->designation->name ?? 'N/A' }}</td>
                     <td>{{ $staff_data->company_doj }}</td>

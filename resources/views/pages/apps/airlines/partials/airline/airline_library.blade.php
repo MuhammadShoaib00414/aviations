@@ -1,4 +1,5 @@
 <ul class="nav nav-tabs nav-line-tabs " role="tablist">
+    @can('Airline Detail Library')
     <li class="nav-item-inner" role="presentation">
         <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabLibrary"
             class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center">
@@ -6,6 +7,8 @@
             <span class="underline"></span>
         </a>
     </li>
+    @endCan
+    @can('Folder Structure')
     <li class="nav-item-inner ms-2" role="presentation">
         <a class=" nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
             role="tab" aria-selected="false" href="#tabFolderStructure" data-bs-toggle="tab" tabindex="-1">
@@ -13,6 +16,8 @@
             <span class="underline"></span>
         </a>
     </li>
+    @endCan
+    @can('Read & Sign')
     <li class="nav-item-inner ms-2" role="presentation">
         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
             role="tab" aria-selected="false" href="#tabReadAndSign" data-bs-toggle="tab" tabindex="-1">
@@ -20,24 +25,72 @@
             <span class="underline"></span>
         </a>
     </li>
+    @endCan
 </ul>
+
+<style>
+    .accordion-header {
+        width: 100%;
+        padding: 8px;
+        text-align: left;
+        font-weight: bold;
+        border: none;
+        outline: none;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .buttons1 {
+        padding: 6.2px;
+        font-size: 18px;
+        font-weight: bold;
+        color: #fff;
+        outline: none;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+    .accordion-content {
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.3s ease-out;
+        margin-left: 15px;
+    }
+
+    .always-open {
+        max-height: none !important;
+        overflow: visible;
+    }
+
+    .accordion-item.nested .accordion-content {
+        margin-left: 30px;
+    }
+
+    .folder-icons .icon {
+        cursor: pointer;
+        font-size: 16px;
+        /* Adjust the icon size if needed */
+    }
+</style>
 <div class="tab-content">
     <div class="tab-pane fade" role="tabpanel" aria-labelledby="readAndSignTab" id="tabReadAndSign">
         <!-- Start of Read & Sign Content -->
         <div class="col-12">
             <ul class="nav nav-tabs nav-line-tabs my-2" role="tablist">
                 <li class="nav-item" role="presentation">
-                    <a class="nav-link active" data-bs-toggle="tab" aria-selected="true" role="tab"
-                        tabindex="-1">WING 04_2024 views</a>
+                    <a class="nav-link active" data-bs-toggle="tab" aria-selected="true" role="tab" tabindex="-1">WING
+                        04_2024 views</a>
                 </li>
             </ul>
             <h5>
                 Created On 02 Feb 24 12:45
             </h5>
-            <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                <button class="editBtn rounded-start w-75px">View</button>
-                <button class="blueBtn rounded-end w-75px">Download</button>
-            </div>
+            @if ($mode === 'edit')
+                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+                    <button class="editBtn rounded-start w-75px">View</button>
+                    <button class="blueBtn rounded-end w-75px">Download</button>
+                </div>
+            @endif
             <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#filter" data-bs-toggle="tab"
@@ -60,12 +113,12 @@
                         <div class="row my-2">
                             <div class="col ms-0 searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                                    <i>
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
                                     <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 m-t-1">
@@ -169,12 +222,12 @@
                         <div class="row my-2">
                             <div class="col ms-0 searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                                    <i>
                                         <span class="path1"></span>
                                         <span class="path2"></span>
                                     </i>
                                     <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                        class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 m-t-1">
@@ -257,8 +310,7 @@
                         </div>
                     </div>
                     <div class="data-table table-responsive align-middle">
-                        <table class="table align-middle tableStandard mt-0"
-                            id="kt_table_read_and_sign_library_staff">
+                        <table class="table align-middle tableStandard mt-0" id="kt_table_read_and_sign_library_staff">
                             <thead class="text-center">
                                 <tr class="align-middle">
                                     <th rowspan="1">No</th>
@@ -278,17 +330,23 @@
     <div class="tab-pane fade show active" role="tabpanel" aria-labelledby="flightsTab-tab" id="tabLibrary">
         <div class="add-search row align-items-center mt-md-1">
             <div class="add-button px-1 col-11 ms-2 col-lg-4 text-md-start">
+                @if ($mode === 'edit')
+                @can('Airline Detail Library Create')
                 <button id="addLibraryButton" class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2"
                     data-bs-toggle="modal" data-bs-target="#addnewlibrarymodal">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add Library
                 </button>
+                @endCan
+                @can('Airline Detail Library Folder View')
 
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
                     data-bs-target="#Create-Folder2">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
                     Create Folder
                 </button>
+                @endCan
+                @endif
             </div>
         </div>
         <ul id="folder-tabs" class="nav nav-tabs nav-line-tabs border-0" role="tablist">
@@ -300,9 +358,9 @@
             </li>
             @foreach ($folders ?? [] as $folder)
                 @if ($folder->parent_id === null)
-                    <li class="nav-item-inner mt-3" role="presentation"  >
-                        <a class=" nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0" style="margin-top: 1px"
-                            role="tab" data-bs-toggle="tab" data-folder-id="{{ $folder->id }}">
+                    <li class="nav-item-inner mt-3" role="presentation">
+                        <a class=" nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
+                            style="margin-top: 1px" role="tab" data-bs-toggle="tab" data-folder-id="{{ $folder->id }}">
                             {{ $folder->name }}
                         </a>
                     </li>
@@ -310,7 +368,7 @@
             @endforeach
         </ul>
 
-
+        @can('Airline Detail Library View')
         <div class="tab-content">
             <div class="tab-content ">
                 <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
@@ -321,12 +379,12 @@
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i>
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search"
-                            class="input rounded py-2 w-250px ps-15" id="searchlibrary" placeholder="Search Library">
+                        <input type="text" data-kt-docs-table-filter="search" class="input rounded py-2 w-250px ps-4"
+                            id="searchlibrary" placeholder="Search Library">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
@@ -386,8 +444,7 @@
                                     <div class="d-flex justify-content-end">
                                         <button
                                             class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset</button>
+                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
                                         <button class="btn-filter-apply btn btn-sm btn-primary"
                                             data-kt-menu-dismiss="true"
                                             data-kt-docs-table-filter="filter">Apply</button>
@@ -398,11 +455,12 @@
                     </div>
                 </div>
             </div>
+
             <div class="data-table table-responsive align-middle">
+
                 <table class="table align-middle" id="kt_table_airline_library2">
                     <thead class="text-center">
                         <tr class="align-middle">
-                            <th class="px-5" nowrap="nowrap" rowspan="2">Sel</th>
                             <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
                             <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
@@ -441,49 +499,123 @@
                         </tr>
                     </thead>
                 </table>
+
             </div>
+
         </div>
+        @endCan
     </div>
     <div class="tab-pane fade" role="tabpanel" aria-labelledby="flightsTab-tab" id="tabFolderStructure">
+
+
         <div id="accordion">
             @foreach ($folders ?? [] as $folder)
                 @if ($folder->parent_id === null && $folder->airline_id === $airlineId)
-                    <div class="card mt-6">
-                        <div class="ps-3  align-items-center" id="heading{{ $folder->id }}">
-                            <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"
-                                data-target="#collapse{{ $folder->id }}" aria-expanded="false"
-                                aria-controls="collapse{{ $folder->id }}">
-                                <i class="bi bi-folder fs-3 ps-3">{{ $folder->name }}</i>
-                            </button>
-                            <div class="quickAction mt-4 float-end">
-                                <i class="fas fa-edit icon mx-2" onclick="editFolder({{ $folder->id }})"></i>
-                                <i class="fas fa-trash icon" onclick="deleteFolder({{ $folder->id }})"></i>
-                            </div>
-                        </div>
-
-                        <div id="collapse{{ $folder->id }}" class="collapse"
-                            aria-labelledby="heading{{ $folder->id }}" data-parent="#accordion">
-                            <div class="card-body p-3">
-                                @foreach ($folder->children as $subfolder)
-                                    <div class=" row">
-                                        <div class="col-11">
-                                            <i class="bi bi-folder fs-4 ps-7">{{ $subfolder->name }}</i>
-                                        </div>
-                                        <div class="col pe-0">
-                                            <div class="float-end">
-                                                <i class="fas fa-edit icon mx-2"
-                                                    onclick="editFolder({{ $subfolder->id }})"></i>
-                                                <i class="fas fa-trash icon"
-                                                    onclick="deleteFolder({{ $subfolder->id }})"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
+                    <div class="accordion-header-container d-flex justify-content-between align-items-center">
+                        <button class="step1 accordion-header rounded-start mb-2 d-flex"
+                                onclick="toggleAccordion('folder-{{ $folder->id }}')">
+                            <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
+                               style="color: black !important;"></i> {{ $folder->name }}
+                        </button>
+                        <div class="step1 buttons1 rounded-end mb-2">
+                            <div class="folder-icons d-flex align-items-center">
+                                <i class="fas fa-edit icon text-dark mx-2" onclick="editFolder({{ $folder->id }})"></i>
+                                <i class="fas fa-trash icon text-dark" onclick="deleteFolder({{ $folder->id }})"></i>
                             </div>
                         </div>
                     </div>
+                    <div class="accordion-content" id="folder-{{ $folder->id }}">
+                        <!-- Step 2 (always open when Step 1 is toggled) -->
+                        @foreach ($folders as $subfolder)
+                            @if ($subfolder->parent_id === $folder->id)
+                                <div class="accordion-item nested">
+                                    <div
+                                        class="accordion-header-container d-flex justify-content-between align-items-center">
+                                        <button class="step2 accordion-header rounded-start mb-2 d-flex"
+                                                onclick="toggleAccordion('subfolder-{{ $subfolder->id }}')">
+                                            {{ $subfolder->name }}
+                                        </button>
+                                        <div class="step2 buttons1 rounded-end mb-2">
+                                            <div class="folder-icons d-flex align-items-center">
+                                                <i class="fas fa-edit icon text-dark mx-2"
+                                                   onclick="editFolder({{ $subfolder->id }})"></i>
+                                                <i class="fas fa-trash icon text-dark"
+                                                   onclick="deleteFolder({{ $subfolder->id }})"></i>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="accordion-content always-open" id="subfolder-{{ $subfolder->id }}">
+                                        <!-- Step 3 (nested in Step 2) -->
+                                        @foreach ($folders as $subchild)
+                                            @if ($subchild->parent_id === $subfolder->id)
+                                                <div class="accordion-item nested">
+                                                    <div
+                                                        class="accordion-header-container d-flex justify-content-between align-items-center">
+                                                        <button class="step3 accordion-header rounded-start mb-2 d-flex"
+                                                                onclick="toggleAccordion('subchild-{{ $subchild->id }}')">
+                                                            {{ $subchild->name }}
+                                                        </button>
+                                                        <div class="step3 buttons1 rounded-end mb-2">
+                                                            <div class="folder-icons d-flex align-items-center">
+                                                                <i class="fas fa-edit icon text-light mx-2"
+                                                                   onclick="editFolder({{ $subchild->id }})"></i>
+                                                                <i class="fas fa-trash icon text-light"
+                                                                   onclick="deleteFolder({{ $subchild->id }})"></i>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="accordion-content" id="subchild-{{ $subchild->id }}">
+                                                    </div>
+                                                </div>
+                                            @endif
+                                        @endforeach
+                                    </div>
+                                </div>
+                            @endif
+                        @endforeach
+                    </div>
                 @endif
             @endforeach
+{{--            @foreach ($folders ?? [] as $folder)--}}
+{{--                @if ($folder->parent_id === null && $folder->airline_id === $airlineId)--}}
+{{--                    <div class="card mt-6">--}}
+{{--                        <div class="ps-3  align-items-center" id="heading{{ $folder->id }}">--}}
+{{--                            <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"--}}
+{{--                                data-target="#collapse{{ $folder->id }}" aria-expanded="false"--}}
+{{--                                aria-controls="collapse{{ $folder->id }}">--}}
+{{--                                <i class="bi bi-folder d-flex align-items-center fs-3 ps-3" style="color: black !important;">{{ $folder->name }}</i>--}}
+{{--                            </button>--}}
+{{--                            @if ($mode === 'edit')--}}
+{{--                                <div class="quickAction mt-4 float-end">--}}
+{{--                                    <i class="fas fa-edit icon mx-2" onclick="editFolder({{ $folder->id }})"></i>--}}
+{{--                                    <i class="fas fa-trash icon" onclick="deleteFolder({{ $folder->id }})"></i>--}}
+{{--                                </div>--}}
+{{--                            @endif--}}
+{{--                        </div>--}}
+
+{{--                        <div id="collapse{{ $folder->id }}" class="collapse" aria-labelledby="heading{{ $folder->id }}"--}}
+{{--                            data-parent="#accordion">--}}
+{{--                            <div class="card-body p-3">--}}
+{{--                                @foreach ($folder->children as $subfolder)--}}
+{{--                                    <div class=" row">--}}
+{{--                                        <div class="col-11">--}}
+{{--                                            <i class="bi bi-folder fs-4 ps-7" style="color: black !important;">{{ $subfolder->name }}</i>--}}
+{{--                                        </div>--}}
+
+{{--                                        <div class="col pe-0">--}}
+{{--                                            <div class="float-end">--}}
+{{--                                                <i class="fas fa-edit icon mx-2" onclick="editFolder({{ $subfolder->id }})"></i>--}}
+{{--                                                <i class="fas fa-trash icon" onclick="deleteFolder({{ $subfolder->id }})"></i>--}}
+{{--                                            </div>--}}
+{{--                                        </div>--}}
+
+{{--                                    </div>--}}
+{{--                                @endforeach--}}
+{{--                            </div>--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                @endif--}}
+{{--            @endforeach--}}
         </div>
     </div>
 </div>
@@ -494,11 +626,11 @@
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Add New Item in Library
+                    <span id="modalLable"> </span>
                 </h5>
 
-                <button type="button" class="close w-30px rounded-circle deleteBtn" data-dismiss="modal"
-                    aria-label="Close">
+                <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
                     <span class="fs-3 pt-0" aria-hidden="true">×</span>
                 </button>
             </div>
@@ -511,10 +643,10 @@
                         <label class="w-175px">Location</label>
 
                         <div class="input-group w-100">
-                            <select id="locationMultiselect" class="form-control" multiple="multiple">
+                            <select id="locationMultiselect" class="form-control location_field" multiple="multiple">
                                 @foreach ($locations as $location)
                                     <option value="{{ $location->id }}">
-                                        {{ $location->iata_code . '-' . $location->icao_code }}
+                                        {{ $location->iata_code }}
                                     </option>
                                 @endforeach
                             </select>
@@ -524,16 +656,16 @@
                     <div class="col-sm-12 d-flex mt-4" id="nameDiv">
                         <label class="w-175px">Name</label>
                         <div class="input-group">
-                            <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded " value="" id="library_name">
+                            <input required="" type="text" name="text" autocomplete="off" class="input rounded "
+                                value="" id="library_name">
                         </div>
                     </div>
 
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Abbr</label>
                         <div class="input-group">
-                            <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded " value="" id="library_abbr">
+                            <input required="" type="text" name="text" autocomplete="off" class="input rounded "
+                                value="" id="library_abbr">
                         </div>
 
                     </div>
@@ -572,8 +704,8 @@
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Type</label>
                         <div class="input-group">
-                            <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded " value="" id="type">
+                            <input required="" type="text" name="text" autocomplete="off" class="input rounded "
+                                value="" id="type">
                         </div>
 
                     </div>
@@ -581,8 +713,8 @@
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Issue Date</label>
                         <div class="input-group">
-                            <input required="" name="text" autocomplete="off" class="input rounded "
-                                value="" id="issue_date">
+                            <input required="" name="text" autocomplete="off" class="input rounded " value=""
+                                id="issue_date">
                         </div>
 
                     </div>
@@ -590,16 +722,16 @@
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Effective Date</label>
                         <div class="input-group">
-                            <input required="" name="text" autocomplete="off" class="input rounded "
-                                value="" id="effective_date">
+                            <input required="" name="text" autocomplete="off" class="input rounded " value=""
+                                id="effective_date">
                         </div>
 
                     </div>
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-125px">Read & Sign</label>
                         <div class="input-group ms-1 w-25px">
-                            <input required="" type="checkbox" id="toggleInputButton" name="text"
-                                autocomplete="off" class="input rounded w-20px h-20px" value="">
+                            <input required="" type="checkbox" id="toggleInputButton" name="text" autocomplete="off"
+                                class="input rounded w-20px h-20px" value="">
                         </div>
 
                     </div>
@@ -607,8 +739,8 @@
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Edition No</label>
                         <div class="input-group ">
-                            <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded " value="" id="edition">
+                            <input required="" type="text" name="text" autocomplete="off" class="input rounded "
+                                value="" id="edition">
                         </div>
 
                     </div>
@@ -616,7 +748,8 @@
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Details / Notes</label>
                         <div class="input-group">
-                            <textarea required="" name="text" autocomplete="off" class="input rounded " id="details"></textarea>
+                            <textarea required="" name="text" autocomplete="off" class="input rounded "
+                                id="details"></textarea>
                         </div>
 
                     </div>
@@ -624,13 +757,13 @@
             </div>
             <input type="hidden" id="assigned_by" value="{{ Auth::user()->id }}">
             <div class="modal-footer pt-0">
-                <button  class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center" onclick="library_save()">Save <i class="fa-save fa-solid"></i></button>
+                <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"
+                    onclick="library_save()">Save <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>
 </div>
-<div class="modal fade" id="readAndsignModal" tabindex="-1" aria-labelledby="exampleModalLabel"
-    aria-hidden="true">
+<div class="modal fade" id="readAndsignModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -666,8 +799,8 @@
                         </select>
                     </div>
                     <div class="col-12 d-flex mt-3">
-                        <label for="timeLimit"class="w-150px">Time Limit:</label>
-                        <input  class="input rounded target-time-limit" id="timeLimit">
+                        <label for="timeLimit" class="w-150px">Time Limit:</label>
+                        <input class="input rounded target-time-limit" id="timeLimit">
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
@@ -684,7 +817,7 @@
             <div class="modal-header darkbluebg text-white py-0 px-2">
                 <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
                     <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                    Create Folder
+                    <span id="flodermodalLable"> </span>
                 </h5>
                 <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                     aria-label="Close">
@@ -720,8 +853,8 @@
                     <div class="col-sm-12 d-flex mt-4">
                         <label class=" w-175px">Folder</label>
                         <div class="input-group">
-                            <input required="" type="text" name="text" autocomplete="off"
-                                class="input rounded" value="" id="folder_name">
+                            <input required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
+                                id="folder_name">
                         </div>
                     </div>
                     <div class="col-sm-12 d-flex mt-4">
@@ -735,7 +868,9 @@
                 </div>
             </div>
             <div class="modal-footer pt-0">
-                <button onclick="folder_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
+                <button onclick="folder_save()"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                    <i class="fa-save fa-solid"></i></button>
             </div>
         </div>
     </div>
@@ -763,8 +898,7 @@
                 </form>
             </div>
             <div class="modal-footer pt-0">
-                <button type="button" class="submitButton" id="uploadSubmit"
-                    onclick="upload_document()">Upload</button>
+                <button type="button" class="submitButton" id="uploadSubmit" onclick="upload_document()">Upload</button>
             </div>
         </div>
     </div>
@@ -781,12 +915,54 @@
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
     <script
         src="https://demos.codexworld.com/multi-select-dropdown-list-with-checkbox-jquery/js/multiselect/jquery.multiselect.js">
-    </script>
+        </script>
     <!-- <script src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js"></script> -->
     <script src="https://cdn.jsdelivr.net/npm/jquery-datetimepicker@2.5.20/build/jquery.datetimepicker.full.min.js">
     </script>
     <script>
-        $(document).ready(function() {
+        function toggleStep1() {
+            const step1 = document.getElementById('step-1');
+            const isOpen = step1.style.maxHeight;
+
+            // Toggle Step 1
+            if (isOpen) {
+                step1.style.maxHeight = null;
+            } else {
+                step1.style.maxHeight = step1.scrollHeight + "px";
+
+                // Ensure Step 2 is always visible when Step 1 is open
+                const step2 = document.getElementById('step-2');
+                step2.style.maxHeight = step2.scrollHeight + "px";
+            }
+        }
+
+        function toggleAccordion(stepId, parentStepId = null) {
+            const step = document.getElementById(stepId);
+            const isOpen = step.style.maxHeight;
+
+            // Toggle the current step
+            if (isOpen) {
+                step.style.maxHeight = null;
+            } else {
+                step.style.maxHeight = step.scrollHeight + "px";
+
+                // Update parent height dynamically if provided
+                if (parentStepId) {
+                    updateParentHeight(parentStepId);
+                }
+            }
+        }
+
+        function updateParentHeight(parentStepId) {
+            const parentStep = document.getElementById(parentStepId);
+            if (parentStep) {
+                parentStep.style.maxHeight = null; // Reset height
+                parentStep.style.maxHeight = parentStep.scrollHeight + "px"; // Adjust to new content
+            }
+        }
+
+
+        $(document).ready(function () {
             $('#issue_date').datetimepicker({
                 format: 'Y-m-d H:i',
                 timepicker: true,
@@ -805,38 +981,38 @@
         });
     </script>
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             $('#locationMultiselect').multiselect({
                 columns: 1,
                 placeholder: 'Select Location(s)',
                 search: true,
                 selectAll: true,
-                onChange: function(option, checked) {
+                onChange: function (option, checked) {
                     var selectedValues = $('#locationMultiselect').val();
                     console.log('Multi-Select changed. Selected Values:', selectedValues);
                 }
             });
         });
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             $('#locationMultiselect').multiselect({
                 columns: 1,
                 placeholder: 'Select Location(s)',
                 search: true,
                 selectAll: true,
-                onChange: function(option, checked) {
+                onChange: function (option, checked) {
                     var selectedValues = $('#locationMultiselect').val();
                     console.log('Multi-Select changed. Selected Values:', selectedValues);
                 }
             });
 
-            $('#addnewlibrarymodal').on('show.bs.modal', function() {
+            $('#addnewlibrarymodal').on('show.bs.modal', function () {
                 updateMultiselectFromCheckboxes();
             });
 
             function updateMultiselectFromCheckboxes() {
                 var selectedOptions = [];
-                $('.location-checkbox:checked').each(function() {
+                $('.location-checkbox:checked').each(function () {
                     selectedOptions.push($(this).val());
                 });
                 $('#locationMultiselect').val(selectedOptions).multiselect('reload');
@@ -847,118 +1023,113 @@
 
         const ReadAndSignTable = $('#kt_table_read_and_sign_library_filter').DataTable({
             processing: true,
-            serverSide: true,
             searching: true,
             fixedHeader: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            fixedColumns: {
+                leftColumns: 3
+            },
             ajax: {
                 url: "{{ route('admin.Airline_ReadAndSign_filter.index') }}",
                 type: "GET",
-                data: function(d) {
+                data: function (d) {
                     d.airline_id = $('#airline_id').val(); // Add airline_id to the request
                 }
             },
             columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'station',
-                    name: 'station',
-                    class: 'text-nowrap'
-                }, // Station column
-                {
-                    data: 'department',
-                    name: 'department',
-                    class: 'text-nowrap'
-                },
-                {
-                    data: 'position',
-                    name: 'position',
-                    class: 'text-nowrap'
-                },
-                {
-                    data: 'staff',
-                    name: 'staff',
-                    class: 'text-nowrap'
-                },
-                {
-                    data: 'user_name',
-                    name: 'user_name',
-                    class: 'text-nowrap'
-                },
-                {
-                    data: 'created_at',
-                    name: 'created_at',
-                    class: 'text-nowrap'
-                },
+                data: 'DT_RowIndex',
+                name: 'DT_RowIndex',
+                orderable: false,
+                searchable: false
+            },
+            {
+                data: 'station',
+                name: 'station',
+                class: 'text-nowrap'
+            }, // Station column
+            {
+                data: 'department',
+                name: 'department',
+                class: 'text-nowrap'
+            },
+            {
+                data: 'position',
+                name: 'position',
+                class: 'text-nowrap'
+            },
+            {
+                data: 'staff',
+                name: 'staff',
+                class: 'text-nowrap'
+            },
+            {
+                data: 'user_name',
+                name: 'user_name',
+                class: 'text-nowrap'
+            },
+            {
+                data: 'created_at',
+                name: 'created_at',
+                class: 'text-nowrap'
+            },
             ],
 
-            columnDefs: [{
-                targets: [0],
-                width: "5%"
-            }, ],
             order: [
                 [1, 'asc']
             ],
-            rawColumns: [0],
         });
         const ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTable({
             processing: true,
             serverSide: true,
             searching: true,
             fixedHeader: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
             ajax: {
                 url: "{{ route('admin.Airline_ReadAndSign_filter.index') }}", // Ensure this route returns the correct data for staff
                 type: "GET",
             },
             columns: [{
-                    data: 'DT_RowIndex',
-                    name: 'DT_RowIndex',
-                    orderable: false,
-                    searchable: false
-                },
-                {
-                    data: 'staff',
-                    name: 'staff',
-                    class: 'text-nowrap'
-                }, // Use 'staff' instead of 'users.name'
-                {
-                    data: 'station',
-                    name: 'station',
-                    class: 'text-nowrap'
-                },
-                {
-                    data: 'viewed_at',
-                    name: 'viewed_at',
-                    class: 'text-nowrap'
-                },
-                {
-                    data: 'signed_at',
-                    name: 'signed_at',
-                    class: 'text-nowrap'
-                },
+                data: 'DT_RowIndex',
+                name: 'DT_RowIndex',
+                orderable: false,
+                searchable: false
+            },
+            {
+                data: 'staff',
+                name: 'staff',
+                class: 'text-nowrap'
+            }, // Use 'staff' instead of 'users.name'
+            {
+                data: 'station',
+                name: 'station',
+                class: 'text-nowrap'
+            },
+            {
+                data: 'viewed_at',
+                name: 'viewed_at',
+                class: 'text-nowrap'
+            },
+            {
+                data: 'signed_at',
+                name: 'signed_at',
+                class: 'text-nowrap'
+            },
             ],
-            columnDefs: [{
-                    targets: [0],
-                    width: "5%"
-                },
-                {
-                    targets: [1],
-                    width: "5%"
-                },
-            ],
+
             order: [
                 [1, 'asc']
             ],
-            rawColumns: [0],
+
         });
     </script>
 
 
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             // Initialize Select2 when the document is ready
             $('#positionSelect, #employeeSelect').select2({
                 dropdownParent: $('#readAndsignModal'),
@@ -972,12 +1143,12 @@
             $.ajax({
                 url: '/library-departments',
                 method: 'GET',
-                success: function(departments) {
+                success: function (departments) {
                     let departmentDropdown = $('#departmentSelect');
                     departmentDropdown.empty(); // Clear previous options
                     departmentDropdown.append(
                         '<option value="">Select Department</option>'); // Add placeholder option
-                    $.each(departments, function(key, department) {
+                    $.each(departments, function (key, department) {
                         departmentDropdown.append('<option value="' + department.id + '">' +
                             department.name + '</option>');
                     });
@@ -987,13 +1158,13 @@
                         $('#departmentSelect').trigger('change');
                     }
                 },
-                error: function(xhr, status, error) {
+                error: function (xhr, status, error) {
                     console.error('Error fetching departments:', error);
                 }
             });
 
             // Fetch positions when a department is selected
-            $('#departmentSelect').change(function() {
+            $('#departmentSelect').change(function () {
                 let departmentId = $(this).val();
                 if (departmentId) {
                     $.ajax({
@@ -1002,13 +1173,13 @@
                         data: {
                             department_id: departmentId
                         },
-                        success: function(positions) {
+                        success: function (positions) {
                             let positionDropdown = $('#positionSelect');
                             positionDropdown.empty(); // Clear previous options
                             positionDropdown.append(
                                 '<option value="">Select Position</option>'
                             ); // Add placeholder option
-                            $.each(positions, function(key, position) {
+                            $.each(positions, function (key, position) {
                                 positionDropdown.append('<option value="' + position
                                     .id + '">' + position.name + '</option>');
                             });
@@ -1019,7 +1190,7 @@
                                 positionDropdown.val(positionValue).trigger('change');
                             }
                         },
-                        error: function(xhr, status, error) {
+                        error: function (xhr, status, error) {
                             console.error('Error fetching positions:', error);
                         }
                     });
@@ -1027,7 +1198,7 @@
             });
 
             // Fetch employees when positions are selected
-            $('#positionSelect').change(function() {
+            $('#positionSelect').change(function () {
                 let positionIds = $(this).val(); // Get selected position IDs (array)
                 if (positionIds && positionIds.length > 0) {
                     $.ajax({
@@ -1036,13 +1207,13 @@
                         data: {
                             position_ids: positionIds
                         },
-                        success: function(employees) {
+                        success: function (employees) {
                             let employeeDropdown = $('#employeeSelect');
                             employeeDropdown.empty(); // Clear previous options
                             employeeDropdown.append(
                                 '<option value="">Select Employee</option>'
                             ); // Add placeholder option
-                            $.each(employees, function(key, employee) {
+                            $.each(employees, function (key, employee) {
                                 employeeDropdown.append('<option value="' + employee
                                     .id + '">' + employee.name + '</option>');
                             });
@@ -1053,7 +1224,7 @@
                                 employeeDropdown.val(employeeValue).trigger('change');
                             }
                         },
-                        error: function(xhr, status, error) {
+                        error: function (xhr, status, error) {
                             console.error('Error fetching employees:', error);
                         }
                     });
@@ -1061,7 +1232,7 @@
             });
 
             // Set the values after showing the modal
-            $('#readAndsignModal').on('shown.bs.modal', function() {
+            $('#readAndsignModal').on('shown.bs.modal', function () {
                 // Trigger the department change to load positions and employees
                 if ($('#departmentSelect').val()) {
                     $('#departmentSelect').trigger('change');
@@ -1071,7 +1242,7 @@
     </script>
 
     <script>
-        $('#toggleInputButton').change(function() {
+        $('#toggleInputButton').change(function () {
             if ($(this).is(":checked")) {
                 $('#readAndsignModal').modal('show');
             } else {
@@ -1085,7 +1256,7 @@
             document.getElementById('timeLimit').value = '';
         }
         // Add click event handler to the button
-        $('#addLibraryButton').on('click', function() {
+        $('#addLibraryButton').on('click', function () {
 
             $('#library_id').val('');
             $('#library_name').val('');
@@ -1101,11 +1272,13 @@
             $('#timeLimit').val('');
             $('.location-checkbox').prop('checked', false);
             $('#location' + location.location_id).prop('checked', false);
+            $("#modalLable").text("Add Library");
         });
 
-        $('#assignForm').submit(function(e) {
+        $('#assignForm').submit(function (e) {
             e.preventDefault();
             $('#readAndsignModal').modal('hide');
+
             $('#addnewlibrarymodal').modal('show');
         });
 
@@ -1113,7 +1286,6 @@
             // Get the selected locations from the multi-select dropdown
             var selectedLocations = $('#locationMultiselect').val();
 
-            console.log('Selected Locations:', selectedLocations); // Debugging line
 
             // If no locations are selected, show an error
             if (!selectedLocations || selectedLocations.length === 0) {
@@ -1164,7 +1336,6 @@
                 assigned_by: assignedBy,
             };
 
-            console.log("AJAX URL:", "/admin/airline/library/library_save");
 
             $.ajax({
                 type: 'POST',
@@ -1173,23 +1344,19 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function(response) {
-                    console.log(response);
-
-                    // Hide the modal after successful save
-                    $('#addnewlibrarymodal').modal('hide');
-
-                        flasher.success(response.message);
-                        if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
-                            $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
-                        }
-
+                success: function (response) {
+                    if (response.success) {
+                        $('#addnewlibrarymodal').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
+                        $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
                         ReadAndSignTable.ajax.reload(null, false);
                         ReadAndSignTableStaff.ajax.reload(null, false);
-
+                    } else {
+                        $('#flash-message-container').html(response.flasher);
+                    }
                 },
 
-                error: function(xhr) {
+                error: function (xhr) {
                     // Default error message
                     var errorMessage = 'Error occurred while saving the library.';
 
@@ -1209,8 +1376,6 @@
 
 
         function editFolder(id) {
-            console.log('Edit folder clicked with id:', id);
-
             $.ajax({
                 type: 'get',
                 url: '/edit-folder',
@@ -1220,26 +1385,25 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function(response) {
-                    console.log(response);
-                    $('#Create-Folder2').modal('show');
-                    window.location.reload();
+                success: function (response) {
                     $('#folder_id').val(response.id);
                     $('#parent_id').val(response.parent_id);
                     $('#folder_name').val(response.name);
                     $('#description').val(response.description);
+                    $("#flodermodalLable").text("Edit Folder");
+                    $('#Create-Folder2').modal('show');
+
                 },
-                error: function() {
+                error: function () {
 
                 },
             });
         }
 
 
-        $(document).on('click', '[id^="editLib"]', function() {
-            // Get the ID of the library item to be edited
+        $(document).on('click', '[id^="editLib"]', function () {
+
             var LibraryId = $(this).data('id');
-            console.log('Clicked Edit Button. Library ID:', LibraryId);
 
             // Construct the edit route URL using the LibraryId
             var editRoute = "{{ route('admin.airlines.editLibrary', ['id' => ':id']) }}".replace(':id', LibraryId);
@@ -1249,8 +1413,7 @@
                 $.ajax({
                     type: 'GET',
                     url: editRoute,
-                    success: function(response) {
-                        console.log('Data returned:', response);
+                    success: function (response) {
 
                         // Populate the library data into the modal fields
                         $('#library_name').val(response.library.name);
@@ -1267,18 +1430,10 @@
                         $('#locationMultiselect').val([]).multiselect('reload');
 
                         // Handle selected locations
-                        if (response.library.selected_locations && Array.isArray(response.library
-                                .selected_locations)) {
-                            response.library.selected_locations.forEach(function(locationId) {
-                                console.log('Setting selected for:', locationId);
-                                $('#locationMultiselect option[value="' + locationId + '"]')
-                                    .prop('selected', true);
-                            });
-
-                            // Refresh the multi-select to reflect changes
-                            $('#locationMultiselect').multiselect('reload');
-                        } else {
-                            console.error('selected_locations is undefined or not an array');
+                        console.log('Selected locations:', response.selected_locations);
+                        if (response.selected_locations && Array.isArray(response.selected_locations)) {
+                            // Set selected options
+                            $('#locationMultiselect').val(response.selected_locations).multiselect('reload');
                         }
 
                         // Set the selected folder in the Folder dropdown
@@ -1289,16 +1444,19 @@
                             let positionValues = [];
                             let employeeValues = [];
 
-                            response.read_and_sign.forEach(function(record) {
+                            response.read_and_sign.forEach(function (record) {
                                 positionValues.push(record.position_id);
                                 employeeValues.push(record.employee_id);
                             });
+
+                            var departmentId = response.read_and_sign[0].department_id;
+
 
                             // Set the positions after the department change
                             $('#departmentSelect').val(response.read_and_sign[0].department_id).trigger(
                                 'change');
 
-                            $('#departmentSelect').on('change', function() {
+                            $('#departmentSelect').on('change', function () {
                                 let departmentId = $(this).val();
                                 if (departmentId) {
                                     $.ajax({
@@ -1307,14 +1465,14 @@
                                         data: {
                                             department_id: departmentId
                                         },
-                                        success: function(positions) {
+                                        success: function (positions) {
                                             let positionDropdown = $(
                                                 '#positionSelect');
                                             positionDropdown.empty();
                                             positionDropdown.append(
                                                 '<option value="">Select Position</option>'
                                             );
-                                            $.each(positions, function(key,
+                                            $.each(positions, function (key,
                                                 position) {
                                                 positionDropdown.append(
                                                     '<option value="' +
@@ -1326,7 +1484,7 @@
                                             positionDropdown.val(positionValues)
                                                 .trigger('change');
                                         },
-                                        error: function(xhr, status, error) {
+                                        error: function (xhr, status, error) {
                                             console.error(
                                                 'Error fetching positions:',
                                                 error);
@@ -1336,7 +1494,7 @@
                             });
 
                             // Fetch employees based on selected positions
-                            $('#positionSelect').on('change', function() {
+                            $('#positionSelect').on('change', function () {
                                 let positionIds = $(this).val();
                                 if (positionIds && positionIds.length > 0) {
                                     $.ajax({
@@ -1345,14 +1503,14 @@
                                         data: {
                                             position_ids: positionIds
                                         },
-                                        success: function(employees) {
+                                        success: function (employees) {
                                             let employeeDropdown = $(
                                                 '#employeeSelect');
                                             employeeDropdown.empty();
                                             employeeDropdown.append(
                                                 '<option value="">Select Employee</option>'
                                             );
-                                            $.each(employees, function(key,
+                                            $.each(employees, function (key,
                                                 employee) {
                                                 employeeDropdown.append(
                                                     '<option value="' +
@@ -1364,7 +1522,7 @@
                                             employeeDropdown.val(employeeValues)
                                                 .trigger('change');
                                         },
-                                        error: function(xhr, status, error) {
+                                        error: function (xhr, status, error) {
                                             console.error(
                                                 'Error fetching employees:',
                                                 error);
@@ -1374,30 +1532,17 @@
                             });
 
                             // Trigger the change event for department to load positions and employees
-                            $('#departmentSelect').trigger('change');
+                            // $('#departmentSelect').trigger('change');
+                            $('#departmentSelect').val(departmentId).trigger('change');
 
-                            function debounce(func, delay) {
-                                let debounceTimer;
-                                return function() {
-                                    const context = this;
-                                    const args = arguments;
-                                    clearTimeout(debounceTimer);
-                                    debounceTimer = setTimeout(() => func.apply(context, args),
-                                        delay);
-                                }
-                            }
 
-                            // Use debounce for AJAX calls
-                            $('#departmentSelect').off('change').on('change', debounce(function() {
-                                // Your AJAX call here
-                            }, 300)); // Debounce with 300ms delay
 
                             // Set the time limit for the read and sign
                             $('#timeLimit').val(response.read_and_sign[0].time_limit);
 
                             // Show the read and sign modal if it was checked
                             $('#toggleInputButton').prop('checked', true);
-                            $('#readAndsignModal').modal('show');
+
                         } else {
                             // If read_and_sign is empty, reset related fields
                             $('#departmentSelect').val('');
@@ -1408,9 +1553,10 @@
                         }
 
                         // Finally, open the edit modal
+                        $("#modalLable").text("Edit Library")
                         $('#addnewlibrarymodal').modal('show');
                     },
-                    error: function(error) {
+                    error: function (error) {
                         console.log('Error fetching data:', error);
                     }
                 });
@@ -1418,6 +1564,10 @@
                 console.log('Edit route is not defined.');
             }
         });
+
+
+
+
 
 
 
@@ -1434,26 +1584,26 @@
 
 
 
-        $(document).ready(function() {
+        $(document).ready(function () {
             var Airlinelibrarytable;
 
             var selectedfolderId;
 
             $('.nav-tabs a:first').tab('show');
 
-            $('.nav-tabs a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
+            $('.nav-tabs a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
                 var targetTabId = $(e.target).attr('href');
                 $(targetTabId).find('.nav-tabs a:first').tab('show');
             });
 
-            $('.nav-link').on('click', function() {
+            $('.nav-link').on('click', function () {
                 var folderId = $(this).data('folder-id');
                 fetchSubfolders(folderId);
 
                 selectedfolderId = $(this).data('folder-id');
                 Airlinelibrarytable.ajax.reload();
             });
-            $('#searchlibrary').on('keyup', function() {
+            $('#searchlibrary').on('keyup', function () {
 
                 var searchValue = $(this).val();
 
@@ -1467,10 +1617,10 @@
                     data: {
                         folder_id: folderId
                     },
-                    success: function(response) {
+                    success: function (response) {
                         renderSubfolders(response.subfolders);
                     },
-                    error: function(xhr, status, error) {
+                    error: function (xhr, status, error) {
                         console.error('Error fetching subfolders:', error);
                     }
                 });
@@ -1480,7 +1630,7 @@
                 var subfoldersTabList = $('#subfoldersTabList');
                 subfoldersTabList.empty();
 
-                $.each(subfolders, function(index, subfolder) {
+                $.each(subfolders, function (index, subfolder) {
                     var listItem = $('<li>', {
                         class: 'nav-item-inner',
                         role: 'presentation'
@@ -1494,7 +1644,7 @@
                         text: subfolder.name
                     });
 
-                    link.on('click', function() {
+                    link.on('click', function () {
                         selectedfolderId = $(this).data('folder-id');
                         Airlinelibrarytable.ajax.reload();
                     });
@@ -1517,157 +1667,160 @@
                     processing: true,
                     serverSide: true,
                     searching: false,
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 2
+                    },
+
                     ajax: {
                         url: "/admin/airline/library/index",
                         type: "GET",
-                        data: function(d) {
+                        data: function (d) {
                             d.airline_id = airlineId;
                             d.folder_id = selectedfolderId;
                             d.search = $('#searchlibrary').val();
                         },
-                        dataSrc: function(json) {
+                        dataSrc: function (json) {
                             console.log(json);
                             return json.data;
                         }
                     },
                     pageLength: 500,
-                    columns: [{
-                            data: 'select',
-                            name: 'select',
-                            orderable: false,
-                            searchable: false,
-                            render: function(data, type, row, meta) {
-                                return '<input type="checkbox" class="select-row" data-id="' + row
-                                    .id + '">';
-                            }
-                        },
-                        {
-                            data: 'DT_RowIndex',
-                            name: 'DT_RowIndex',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'name',
-                            name: 'name',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'abbr',
-                            name: 'abbr',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'type',
-                            name: 'type',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'read_and_sign',
-                            name: 'read_and_sign',
-                            render: function(data, type, row, meta) {
-                                return data; // This will render either '✔️' or '❌'
-                            }
-                        },
-                        {
-                            data: 'location',
-                            name: 'location',
-                            class: 'text-nowrap',
-                            orderable: false,
-                            searchable: false
-                        },
-                        {
-                            data: 'issue_date',
-                            name: 'issue_date',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'effective_date',
-                            name: 'effective_date',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'edition_no',
-                            name: 'edition_no',
-                            class: 'text-nowrap'
-                        },
-                        {
-                            data: 'created_at',
-                            name: 'created_at',
-                            class: 'text-nowrap',
-                            render: function(data, type, row, meta) {
-                                return row.created_by_user !== null ? data : '';
-                            }
-                        },
-                        {
-                            data: 'created_by_user',
-                            name: 'created_by_user',
-                            class: 'text-nowrap',
-                        },
-                        {
-                            data: 'uploaded_at',
-                            name: 'uploaded_at',
-                            class: 'text-nowrap',
-                            render: function(data, type, row, meta) {
-                                // return row.uploaded_by_user !== null ? data : '';
-                                return data ? data : '';
-                            }
-                        },
-                        {
-                            data: 'uploaded_by_user',
-                            name: 'uploaded_by_user',
-                            class: 'text-nowrap',
-                        },
-                        {
-                            data: 'updated_at',
-                            name: 'updated_at',
-                            class: 'text-nowrap',
-                            render: function(data, type, row, meta) {
-                                return row.updated_by_user !== null ? data : '';
-                            }
-                        },
-                        {
-                            data: 'updated_by_user',
-                            name: 'updated_by_user',
-                            class: 'text-nowrap',
-                        },
-                        {
-                            data: 'document_id',
-                            name: 'attachments',
-                            class: 'text-nowrap text-center',
-                            render: function(data, type, row, meta) {
-                                if (data === null) {
-                                    return '<button class="rounded blueBtn" data-id="' +
-                                        row.id +
-                                        '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
-                                } else {
-                                    var viewUrl =
-                                        '{{ route('admin.documents.show', ':libraryId') }}';
-                                    viewUrl = viewUrl.replace(':libraryId', row.id);
-
-                                    var downloadUrl =
-                                        '{{ route('admin.documents.download', ':libraryId') }}';
-                                    downloadUrl = downloadUrl.replace(':libraryId', row.id);
-
-                                    return '<div class="btn-group" role="group">' +
-                                        '<a href="' + viewUrl +
-                                        '" target="_blank" class="rounded-start editBtn">View</a>' +
-                                        '<a href="' + downloadUrl +
-                                        '" class="btn btn-sm btn-outline-secondary blueBtn" download>Download</a>' +
-                                        '<button type="button" class="rounded-end deleteBtn" data-id="' +
-                                        row.id + '" onclick="destroy_document(' + row.id +
-                                        ')">Delete</button>' +
-                                        '</div>';
-                                }
-                            }
-                        },
-                        {
-                            data: 'actions',
-                            name: 'actions',
-                            class: 'text-nowrap text-center',
-                            orderable: false,
-                            searchable: false
+                    columns: [
+                    {
+                        data: 'DT_RowIndex',
+                        name: 'DT_RowIndex',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'name',
+                        name: 'name',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'abbr',
+                        name: 'abbr',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'type',
+                        name: 'type',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'read_and_sign',
+                        name: 'read_and_sign',
+                        render: function (data, type, row, meta) {
+                            return data; // This will render either '✔️' or '❌'
                         }
+                    },
+                    {
+                        data: 'location',
+                        name: 'location',
+                        class: 'text-nowrap',
+                        orderable: false,
+                        searchable: false
+                    },
+                    {
+                        data: 'issue_date',
+                        name: 'issue_date',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'effective_date',
+                        name: 'effective_date',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'edition_no',
+                        name: 'edition_no',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'created_at',
+                        name: 'created_at',
+                        class: 'text-nowrap',
+                        render: function (data, type, row, meta) {
+                            return row.created_by_user !== null ? data : '';
+                        }
+                    },
+                    {
+                        data: 'created_by_user',
+                        name: 'created_by_user',
+                        class: 'text-nowrap',
+                    },
+                    {
+                        data: 'uploaded_at',
+                        name: 'uploaded_at',
+                        class: 'text-nowrap',
+                        render: function (data, type, row, meta) {
+                            // return row.uploaded_by_user !== null ? data : '';
+                            return data ? data : '';
+                        }
+                    },
+                    {
+                        data: 'uploaded_by_user',
+                        name: 'uploaded_by_user',
+                        class: 'text-nowrap',
+                    },
+                    {
+                        data: 'updated_at',
+                        name: 'updated_at',
+                        class: 'text-nowrap',
+                        render: function (data, type, row, meta) {
+                            return row.updated_by_user !== null ? data : '';
+                        }
+                    },
+                    {
+                        data: 'updated_by_user',
+                        name: 'updated_by_user',
+                        class: 'text-nowrap',
+                    },
+                        @if($mode == 'edit')
+                                                {
+                                data: 'document',
+                                name: 'attachments',
+                                class: 'text-nowrap text-center',
+                                render: function (data, type, row, meta) {
+                                    if (data === null) {
+                                        return '<button class="rounded blueBtn w-55px" data-id="' +
+                                            row.id +
+                                            '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
+                                    } else {
+                                        var viewUrl =
+                                            '{{ route('admin.documents.show', ':libraryId') }}';
+                                        viewUrl = viewUrl.replace(':libraryId', row.id);
+
+                                        var downloadUrl =
+                                            '{{ route('admin.documents.download', ':libraryId') }}';
+                                        downloadUrl = downloadUrl.replace(':libraryId', row.id);
+
+                                        return '<div class="btn-group" role="group">' +
+                                            '<a href="' + viewUrl +
+                                            '" target="_blank" class="rounded-start greenBtn w-60px" style="line-height:2">View</a>' +
+                                            '<a href="' + downloadUrl +
+                                            '" class=" blueBtn w-60px" style="line-height:2" download>Download</a>' +
+                                            '<button type="button" class="rounded-end deleteBtn w-60px" data-id="' +
+                                            row.id + '" onclick="destroy_document(' + row.id +
+                                            ')">Delete</button>' +
+                                            '</div>';
+                                    }
+                                }
+                            },
+                        @endif
+
+
+                                @if($mode == 'edit')
+                                                            {
+                                        data: 'actions',
+                                        name: 'actions',
+                                        class: 'text-nowrap text-center',
+                                        orderable: false,
+                                        searchable: false
+                                    }
+                                   @endif
                     ],
                     columnDefs: [{
                         targets: [0, 1],
@@ -1679,11 +1832,11 @@
                 });
             }
 
-            $('[href="#tablibrary"]').on('shown.bs.tab', function(e) {
+            $('[href="#tablibrary"]').on('shown.bs.tab', function (e) {
                 initializeDataTable();
             });
 
-            $(document).on('click', '#uploadButton', function() {
+            $(document).on('click', '#uploadButton', function () {
                 $('#uploadModal').modal('show');
                 var libraryId = $(this).data('id');
                 $('#library_id').val(libraryId);
@@ -1716,33 +1869,17 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function(response) {
-                    $('#uploadModal').modal('hide');
-
-                    // Show success message
-                    Swal.fire({
-                        icon: 'success',
-                        title: 'File uploaded successfully!',
-                        showConfirmButton: false,
-                        timer: 1500
-                    });
-
-                    // Reload the DataTable
-                    if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
+                success: function (response) {
+                    if (response.success) {
+                        $('#uploadModal').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
                         $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
-                    } else {
-                        console.error('DataTable not initialized');
+                        $uploadButton.prop('disabled', false).text('Upload');
                     }
 
-                    // Re-enable the button and reset the text
-                    $uploadButton.prop('disabled', false).text('Upload');
                 },
-                error: function(error) {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error uploading document',
-                        text: 'An error occurred while uploading the file.',
-                    });
+                error: function (error) {
+
                     console.error('Error uploading document:', error);
 
                     // Re-enable the button even if there is an error
@@ -1750,7 +1887,6 @@
                 }
             });
         }
-
 
 
         function deleteLibrary(libraryId) {
@@ -1761,16 +1897,29 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
+
                     success: function(response) {
-                        console.log(response);
-                        Airlinelibrarytable.ajax.reload();
+                        if (response.success) {
+                            // Update the UI with the flash message
+                            $('#flash-message-container').html(response.flasher);
+
+                            // Reload the DataTable to reflect the deletion
+                            $('#kt_table_airline_library2').DataTable().ajax.reload(null, false);
+                        } else {
+                            // Handle unexpected response
+                            alert('An error occurred while deleting the library.');
+                        }
                     },
+
                     error: function(xhr, status, error) {
-                        console.error(xhr.responseText);
+                        // Handle any Ajax errors (e.g., network issues)
+                        console.error('Error deleting library:', error);
+                        alert('Failed to delete library. Please try again later.');
                     }
                 });
             }
         }
+
 
         function destroy_document(libraryId) {
             if (confirm('Are you sure you want to delete this document?')) {
@@ -1783,31 +1932,14 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function(response) {
-                        console.log('Success:', response);
-
-                        // Show success message
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Document deleted successfully!',
-                            showConfirmButton: false,
-                            timer: 1500
-                        });
-
-                        // **This is the key part - reload the DataTable without page reload**
-                        if ($.fn.DataTable.isDataTable('#kt_table_airline_library2')) {
+                    success: function (response) {
+                        if (response.success) {
                             $('#kt_table_airline_library2').DataTable().ajax.reload(null,
                                 false); // Reload the table and keep the current page
-                        } else {
-                            console.error('DataTable not initialized');
+                            $('#flash-message-container').html(response.flasher);
                         }
                     },
-                    error: function(error) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error deleting document',
-                            text: 'An error occurred while deleting the document.',
-                        });
+                    error: function (error) {
                         console.error('Error deleting document:', error);
                     }
                 });
@@ -1816,16 +1948,10 @@
 
 
         function deleteFolder(id) {
-            Swal.fire({
-                title: 'Are you sure?',
-                text: 'You won\'t be able to revert this!',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!'
-            }).then((result) => {
-                if (result.isConfirmed) {
+            var result = confirm("Are you sure you want to delete this folder?");
+
+
+                if (result) {
                     $.ajax({
                         type: 'DELETE',
                         url: "{{ route('admin.deleteFolder') }}",
@@ -1835,36 +1961,19 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        success: function(response) {
-                            console.log(response);
-                            window.location.reload();
-                            if (response.message === 'Folder and its subfolders deleted successfully') {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: response.message,
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
-                                window.location.reload();
-                            } else {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: response.message,
-                                });
+                        success: function (response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
                                 window.location.reload();
                             }
                         },
 
-                        error: function() {
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Error occurred.',
-                                text: 'Failed to delete folder.',
-                            });
+                        error: function () {
+                            $('#flash-message-container').html(response.flasher);
                         },
                     });
                 }
-            });
+
         }
 
         function folder_save() {
@@ -1874,7 +1983,7 @@
             console.log('Description:', description);
             var airlineId = document.getElementById('airline_id').value; // Assuming you have airline_id in your form
 
-                $.ajax({
+            $.ajax({
                 type: 'POST',
                 url: "{{ route('admin.airline.airline_folder_save') }}",
                 data: {
@@ -1886,10 +1995,9 @@
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
-                success: function(response) {
-                    console.log(response);
-                        flasher.success(response.message);
-
+                success: function (response) {
+                    if (response.success) {
+                        $('#flash-message-container').html(response.flasher);
                         var folderSelect = document.getElementById('folder_id');
 
                         var newOption = document.createElement('option');
@@ -1899,7 +2007,6 @@
                         folderSelect.appendChild(newOption);
 
                         folderSelect.value = response.folder.id;
-
                         if (!parent_id) {
                             var folderTabs = document.getElementById('folder-tabs');
 
@@ -1928,24 +2035,25 @@
                         document.getElementById('folder_name').value = '';
                         document.getElementById('parent_id').value = '';
                         document.getElementById('description').value = '';
-
+                    }
                 },
-                error: function(xhr) {
+                error: function (xhr) {
                     var errorMessage = 'Error occurred while saving the folder.';
 
                     if (xhr.responseJSON && xhr.responseJSON.message) {
                         errorMessage = xhr.responseJSON.message;
                     }
 
-                    flasher.error(errorMessage);
+                    $('#flash-message-container').html(response.flasher);
                 }
             });
 
-}
+        }
     </script>
     <script>
-        document.getElementById('openCreateFolderModal').addEventListener('click', function() {
+        document.getElementById('openCreateFolderModal').addEventListener('click', function () {
 
+            $("#flodermodalLable").text("Create Folder");
             $('#addnewlibrarymodal').modal('show');
 
             $('#Create-Folder2').modal('show');

@@ -6,6 +6,9 @@
     </style>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     @section('title', 'Delay Diversion')
+    <div id="flash-message-container">
+        {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -16,20 +19,23 @@
         </div>
     </div>
     <div class="add-button  col-11  col-lg-3  text-md-start mt-2">
+
+        @can('Delay Diversion Create')
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
         data-bs-target="#{{ $modalId }}">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add New Email Group
         </button>
+        @endcan
     </div>
     <div class="row mt-2">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <i  >
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" data-kt-docs-table-filter="search" id="handlingAirportSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search " fdprocessedid="li852g">
+                <input type="text" data-kt-docs-table-filter="search" id="handlingAirportSearch" name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search " fdprocessedid="li852g">
             </div>
         </div>
         <div class="col-sm-5 mt-1 ">
@@ -263,23 +269,16 @@
                             'X-CSRF-TOKEN': "{{ csrf_token() }}",
                         },
                         data: formData,
-                        success: function(data) {
-                            console.log(data);
-                            $('#{{ $modalId }}').modal('hide');
-                            $('#emailGroupsTable').DataTable().ajax.reload();
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Added Successfully',
-                                text: 'The data has been Added successfully!',
-                            });
+                        success: function(response) {
+                            if (response.success)
+                            {
+                                $('#{{ $modalId }}').modal('hide');
+                                $('#flash-message-container').html(response.flasher);
+                                $('#emailGroupsTable').DataTable().ajax.reload();
+                            }
                         },
                         error: function(xhr, textStatus, errorThrown) {
                             var response = xhr.responseJSON;
-                            Swal.fire({
-                                icon: 'error',
-                                title: 'Something Wrong!!',
-                                text: 'Something Wrong!!',
-                            });
                             if (response.errors) {
                                 console.log(response.errors);
                             } else {
@@ -348,10 +347,23 @@
                             orderable: false,
                             searchable: false,
                             render: function(data, type, row) {
-                                return '<button class=" editBtn edit-btn rounded-start" data-id="' + row
-                                    .id + '">Edit</button>' +
-                                    '<button class=" deleteBtn delete-btn rounded-end" data-id="' + row
+                                var action = '';
+
+                                    var canEdit = @json(auth()->user()->can('Delay Diversion Edit'));
+                                    var canDelete = @json(auth()->user()->can('Delay Diversion Delete'));
+                                    if (canEdit) {
+                                        action += '<button class=" editBtn edit-btn rounded-start w-45px" data-id="' + row
+                                    .id + '">Edit</button>'
+                                     }
+                                     if (canDelete) {
+                                        action += '<button class=" deleteBtn delete-btn rounded-end w-45px" data-id="' + row
                                     .id + '">Delete</button>';
+                                    }
+                                // return '<button class=" editBtn edit-btn rounded-start" data-id="' + row
+                                //     .id + '">Edit</button>' +
+                                //     '<button class=" deleteBtn delete-btn rounded-end" data-id="' + row
+                                //     .id + '">Delete</button>';
+                                return action;
                             }
                         }
                     ],
@@ -418,15 +430,13 @@
                             'X-CSRF-TOKEN': "{{ csrf_token() }}",
                         },
                         data: formData,
-                        success: function(data) {
-                            console.log(data);
-                            $('#editEmailGroupModal').modal('hide');
-                            $('#emailGroupsTable').DataTable().ajax.reload();
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Update Successfully',
-                                text: 'The data has been Update successfully!',
-                            });
+                        success: function(response) {
+                            if (response.success)
+                            {
+                                $('#editEmailGroupModal').modal('hide');
+                                $('#flash-message-container').html(response.flasher);
+                                $('#emailGroupsTable').DataTable().ajax.reload();
+                            }
                         },
                         error: function(xhr, textStatus, errorThrown) {
                             var response = xhr.responseJSON;
@@ -445,39 +455,28 @@
                     var deleteUrl = "{{ route('admin.emailNotificationGroups.destroy', ':id') }}";
                     deleteUrl = deleteUrl.replace(':id', groupId);
 
-                    Swal.fire({
-                        title: 'Are you sure?',
-                        text: 'You won\'t be able to revert this!',
-                        icon: 'warning',
-                        showCancelButton: true,
-                        confirmButtonColor: '#3085d6',
-                        cancelButtonColor: '#d33',
-                        confirmButtonText: 'Yes, delete it!'
-                    }).then((result) => {
-                        if (result.isConfirmed) {
-                            axios.delete(deleteUrl)
-                                .then(function(response) {
-                                    Swal.fire({
-                                        title: 'Deleted!',
-                                        text: 'Your record has been deleted.',
-                                        icon: 'success',
-                                        timer: 1500,
-                                        showConfirmButton: false
-                                    });
+                    var result = confirm ('Are you sure you want to delete this record?');
+
+
+                    if (result) {
+
+                        axios.delete(deleteUrl)
+                            .then(function (response) {
+                                if (response.data.success) { // Ensure response format matches backend
+                                    // Display the flash message
+                                    $('#flash-message-container').html(response.data.flasher);
+
+                                    // Reload the DataTable
                                     $('#emailGroupsTable').DataTable().ajax.reload();
-                                })
-                                .catch(function(error) {
-                                    console.error('Error deleting record:', error);
-                                    Swal.fire({
-                                        title: 'Error!',
-                                        text: 'Failed to delete record.',
-                                        icon: 'error',
-                                        timer: 1500,
-                                        showConfirmButton: false
-                                    });
-                                });
-                        }
-                    });
+                                }
+                            })
+                            .catch(function (error) {
+                                console.error('Error deleting record:', error);
+                                alert('Failed to delete the record. Please try again later.');
+                            });
+
+                    }
+
                 });
 
 

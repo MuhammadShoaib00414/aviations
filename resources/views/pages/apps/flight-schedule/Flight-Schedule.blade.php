@@ -20,16 +20,20 @@ display: none;
             </div>
         </div>
         <div class="">
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="createNew">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                Create Schedule
-            </button>
-
-            <a href="{{ route('occ.uploadFlightSchedule') }}" class="text-dark">
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2">
-                    Upload Schedule
+           @can('Create Schedule Create')
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="createNew">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+                    Create Schedule
                 </button>
-            </a>
+            @endcan
+
+            @can('Upload Schedule Create')
+                <a href="{{ route('occ.uploadFlightSchedule') }}" class="text-dark">
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2">
+                        Upload Schedule
+                    </button>
+                </a>
+            @endcan
         </div>
     </div>
 
@@ -38,12 +42,12 @@ display: none;
         <div class="row">
             <div class="col ms-0 searchCol">
                 <div class="d-flex align-items-center position-relative my-1">
-                    <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                    <i  >
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
                     <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                        class="input rounded py-2 w-250px ps-15" placeholder="Search ">
+                         class="input rounded py-2 w-250px ps-4" placeholder="Search ">
                 </div>
             </div>
 
@@ -117,16 +121,20 @@ display: none;
             </div>
         </div>
         <ul class="nav nav-tabs nav-line-tabs mb-2" role="tablist">
-            <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="false"href="#Active" data-bs-toggle="tab" class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" tabindex="-1">
-                    Active
-                </a>
-            </li>
-            <li class="nav-item-inner" role="presentation">
-                <a id="inactiveFlightSchedule" role="tab" aria-selected="false" href="#Inactive" data-bs-toggle="tab" tabindex="-1" class=" nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" tabindex="-1">
-                    Draft
-                </a>
-            </li>
+            @can('Active View')
+                <li class="nav-item-inner" role="presentation">
+                    <a role="tab" aria-selected="false"href="#Active" data-bs-toggle="tab" class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" tabindex="-1">
+                        Active
+                    </a>
+                </li>
+            @endcan
+            @can('Draft View')
+                <li class="nav-item-inner" role="presentation">
+                    <a id="inactiveFlightSchedule" role="tab" aria-selected="false" href="#Inactive" data-bs-toggle="tab" tabindex="-1" class=" nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" tabindex="-1">
+                        Draft
+                    </a>
+                </li>
+            @endcan
         </ul>
 
         <div class="tab-pane fade show active" id="Active" role="tabpanel" aria-labelledby="flightsTab-tab">

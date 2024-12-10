@@ -13,4 +13,6 @@ class LeaveType extends Model
         'days',
         'created_by',
     ];
+
+   
 }

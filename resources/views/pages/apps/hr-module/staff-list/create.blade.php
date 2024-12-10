@@ -49,7 +49,7 @@
                 @csrf
                 <div class="row">
                     <div class="col-md-6">
-                        <div class="card em-card mt-4">
+                        <div class="card em-card mt-6">
                             <div class="card-header min-h-30px py-3 ">
                                 <h5 class="mb-0">{{ __('Personal Detail') }}</h5>
                             </div>
@@ -57,10 +57,10 @@
                                 <div class="row">
                                     <div class=" col-md-12 px-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {!! Form::label('name', __('First Name'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="new_dev">
                                                     {!! Form::text('first_name', old('first_name'), [
                                                         'class' => 'input h-25px rounded new_class',
@@ -70,12 +70,12 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class=" col-md-12 px-6 mt-4">
+                                    <div class=" col-md-12 px-6 mt-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {!! Form::label('name', __('Last Name'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 {!! Form::text('last_name', old('last_name'), [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => '',
@@ -83,39 +83,41 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class=" col-md-12 px-6 mt-4">
+                                    <div class=" col-md-12 px-6 mt-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {!! Form::label('name', __('Full Name'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
                                             </div>
-                                            <div class="col-lg-9 px-0">
-                                                {!! Form::text('name', old('name'), [
-                                                    'class' => 'input h-25px rounded',
+                                            <div class="col-lg-7 col-sm-6 px-0">
+                                                {!! Form::textarea('name', old('name'), [
+                                                    'class' => 'input rounded',
                                                     'placeholder' => '',
+                                                    'rows' => 1,
+
                                                 ]) !!}
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-12 px-6 mt-4">
+                                    <div class="col-12 px-6 mt-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {{ Form::label('dob', __('Date of Birth'), ['class' => 'col-text-dark']) }}<span
                                                     class="text-danger pl-1"> *</span>
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
-                                                    {{ Form::text('dob', null, ['class' => 'input h-25px rounded d_week current_date datepicker', 'id' => 'datepicker', 'autocomplete' => 'off']) }}
+                                                    {{ Form::text('dob', null, ['class' => 'input h-25px rounded d_week current_date datepicker',  'autocomplete' => 'off']) }}
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-12 px-6 mt-4">
+                                    <div class="col-12 px-6 mt-6">
                                         <div class="row">
-                                            <div class="col-lg-3 pe-0">
+                                            <div class="col-lg-5 col-sm-6 pe-0">
                                                 {{ Form::label('company_doj', __('Date of Joining'), ['class' => 'col-text-dark']) }}
                                                 <span class="text-danger pl-1"> *</span>
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
                                                     {{ Form::text('company_doj', null, ['class' => 'input h-25px rounded d_week current_date datepicker', 'autocomplete' => 'off']) }}
                                                 </div>
@@ -123,12 +125,12 @@
                                         </div>
                                     </div>
 
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {!! Form::label('email', __('Email'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 {!! Form::email('email', old('email'), [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => '',
@@ -136,12 +138,12 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {!! Form::label('password', __('Password'), ['class' => 'text-dark']) !!}<span class="text-danger pl-1"> *</span>
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 {!! Form::password('password', [
                                                     'class' => 'input h-25px rounded',
                                                     'placeholder' => '',
@@ -149,12 +151,12 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class=" col-md-12 px-6 mt-4">
+                                    <div class=" col-md-12 px-6 mt-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {{ Form::label('annual_leave', __('Annual Leave'), ['class' => 'text-dark']) }}
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
                                                     {{ Form::number('annual_leave', $leaveType[0]['days'], ['class' => 'input h-25px rounded', 'placeholder' => __(''), 'step' => '0.01']) }}
                                                 </div>
@@ -162,12 +164,12 @@
                                         </div>
                                     </div>
 
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {{ Form::label('max_hours', __('Max Hours'), ['class' => 'text-dark']) }}
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
                                                     {{ Form::number('max_hours', $maxHour, ['class' => 'input h-25px rounded', 'placeholder' => __(''), 'step' => '0.01']) }}
                                                 </div>
@@ -175,12 +177,12 @@
                                         </div>
                                     </div>
 
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {{ Form::label('min_hours', __('Min Hours'), ['class' => 'text-dark']) }}
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
 
                                                     {{ Form::number('min_hours', $minHours, ['class' => 'input h-25px rounded', 'placeholder' => __(''), 'step' => '0.01']) }}
@@ -192,12 +194,12 @@
 
 
 
-                                    <div class="col-12 px-6 mt-4">
+                                    <div class="col-12 px-6 mt-6">
                                         <div class="row w-100">
-                                            <div class="col-lg-3 pe-0">
+                                            <div class="col-lg-5 col-sm-6 pe-0">
                                                 {!! Form::label('gender', __('Gender'), ['class' => 'text-dark']) !!} <span class="text-danger pl-1"> *</span>
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="d-flex mt-n3">
                                                     <div class="form-check d-flex ps-2">
                                                         <input type="radio" id="g_male" value="Male"
@@ -225,10 +227,10 @@
 
                                     <div class="col-12 px-6 my-2" style="display: none;">
                                         <div class="row w-100">
-                                            <div class="col-lg-3 pe-0">
+                                            <div class="col-lg-5 col-sm-6 pe-0">
                                                 {!! Form::label('Designated Approver', __('Designated Approver'), ['class' => 'text-dark']) !!}
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="d-flex mt-n3">
                                                     <div class="form-check d-flex ps-2">
                                                         {!! Form::radio('designated_approver', '1', false, [
@@ -253,10 +255,10 @@
 
                                     <div class=" col-12 px-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {!! Form::label('name', __('ID Card Number'), ['class' => 'text-dark']) !!}
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 {!! Form::number('id_card', old('id_card'), [
                                                     'class' => 'input h-25px rounded',
 
@@ -265,12 +267,12 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {{ Form::label('id_card_expiry', __('ID Card Expiry'), ['class' => 'col-text-dark']) }}
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 <div class="form-icon-user">
                                                     {{ Form::text('id_card_expiry', null, [
                                                         'class' => 'input h-25px rounded d_week current_date datepicker',
@@ -282,12 +284,12 @@
 
                                         </div>
                                     </div>
-                                    <div class="col-12 px-6 mt-4">
+                                    <div class="col-12 px-6 mt-6">
                                         <div class="row">
-                                            <div class="col-lg-3">
+                                            <div class="col-lg-5 col-sm-6">
                                                 {!! Form::label('address', __('Address'), ['class' => 'text-dark']) !!}
                                             </div>
-                                            <div class="col-lg-9 px-0">
+                                            <div class="col-lg-7 col-sm-6 px-0">
                                                 {!! Form::textarea('address', old('address'), [
                                                     'class' => 'input rounded',
                                                     'rows' => 4,
@@ -301,7 +303,7 @@
                         </div>
                     </div>
                     <div class="col-md-6">
-                        <div class="card em-card mt-4">
+                        <div class="card em-card mt-6">
                             <div class="card-header min-h-30px py-3 ">
                                 <h5 class="mb-0">{{ __('Company Detail') }}</h5>
                             </div>
@@ -322,7 +324,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class=" col-md-12 px-6 mt-4">
+                                    <div class=" col-md-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {!! Form::label('phone', __('Phone'), ['class' => 'text-dark']) !!}
@@ -338,7 +340,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-12 px-6 mt-4 col-md-12 px-6 mt-4">
+                                    <div class="col-12 px-6 mt-6 col-md-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 <label class="col-text-dark text-dark"
@@ -357,7 +359,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-12 px-6 mt-4">
+                                    <div class="col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 <label class="col-text-dark text-dark"
@@ -375,7 +377,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-12 px-6 mt-4">
+                                    <div class="col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 <label class="col-text-dark text-dark"
@@ -388,7 +390,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-12 px-6 mt-4">
+                                    <div class="col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 <label class="col-text-dark text-dark"
@@ -408,10 +410,10 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
-                                                {{ Form::label('department_id', __(''), ['class' => 'text-dark']) }}
+                                                {{ Form::label('department', __(''), ['class' => 'text-dark']) }}
                                                 <span class="text-danger pl-1"> *</span>
                                             </div>
                                             <div class="col-lg-7 col-sm-12 px-0">
@@ -421,7 +423,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="col-md-12 px-6 mt-4">
+                                    <div class="col-md-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {{ Form::label('designation_id', __('Select Position'), ['class' => 'text-dark']) }}
@@ -437,7 +439,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-12 px-6 mt-4">
+                                    <div class="col-md-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {{ Form::label('report_id', __('Reports To'), ['class' => 'text-dark']) }}
@@ -453,7 +455,7 @@
                                         </div>
                                     </div>
 
-                                    <div class="col-md-12 px-6 mt-4">
+                                    <div class="col-md-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {{ Form::label('alternate_report_to', __('Alternate Report To'), ['class' => 'text-dark']) }}
@@ -471,7 +473,7 @@
                                     </div>
 
 
-                                    <div class="col-md-12 px-6 mt-4">
+                                    <div class="col-md-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {{ Form::label('airports_id', __('Select Station/Airport'), ['class' => 'text-dark']) }}<span
@@ -481,6 +483,8 @@
                                                 <div class="form-icon-user">
                                                     <select name="airports_id" id="airports_id"
                                                         class="input h-25px rounded">
+                                                        <option disabled selected value="">
+                                                            {{ __('Select Station/Airport') }}</option>
                                                         @foreach ($airports as $airport)
                                                             <option value="{{ $airport->id }}">
                                                                 {{ $airport->iata_code }}
@@ -492,7 +496,7 @@
                                         </div>
                                     </div>
 
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {{ Form::label('city', __('Enter Location (City)'), ['class' => 'text-dark']) }}
@@ -508,7 +512,7 @@
                                         </div>
                                     </div>
 
-                                    <div class=" col-12 px-6 mt-4" id="companyInput">
+                                    <div class=" col-12 px-6 mt-6" id="companyInput">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {!! Form::label('company', __('Company'), ['class' => 'text-dark']) !!}
@@ -524,7 +528,7 @@
                                     </div>
 
 
-                                    <div class=" col-12 px-6 mt-4" id="companySelect" style="display:none;">
+                                    <div class=" col-12 px-6 mt-6" id="companySelect" style="display:none;">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {{ Form::label('company_id', __('Select Company'), ['class' => 'col-text-dark text-dark']) }}
@@ -584,7 +588,7 @@
                             <div class="card-body employee-detail-create-body">
                                 @foreach ($documents as $key => $document)
                                     <div class="row">
-                                        <div class=" col-12 px-6 mt-4 d-flex">
+                                        <div class=" col-12 px-6 mt-6 d-flex">
                                             <div class="row">
                                                 <div class="col-lg-5 col-sm-12">
                                                     <div class="float-left">
@@ -634,7 +638,7 @@
                             </div>
                             <div class="card-body employee-detail-create-body">
                                 <div class="row">
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {!! Form::label('account_holder_name', __('Account Holder Name'), ['class' => 'text-dark']) !!}
@@ -648,7 +652,7 @@
                                         </div>
 
                                     </div>
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {!! Form::label('account_number', __('Account Number'), ['class' => 'text-dark']) !!}
@@ -662,7 +666,7 @@
                                         </div>
 
                                     </div>
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {!! Form::label('bank_name', __('Bank Name'), ['class' => 'text-dark']) !!}
@@ -676,7 +680,7 @@
                                         </div>
 
                                     </div>
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {!! Form::label('bank_identifier_code', __('Bank Identifier Code'), ['class' => 'text-dark']) !!}
@@ -689,7 +693,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {!! Form::label('branch_location', __('station'), ['class' => 'text-dark']) !!}
@@ -702,7 +706,7 @@
                                             </div>
                                         </div>
                                     </div>
-                                    <div class=" col-12 px-6 mt-4">
+                                    <div class=" col-12 px-6 mt-6">
                                         <div class="row">
                                             <div class="col-lg-5 col-sm-12">
                                                 {!! Form::label('tax_payer_id', __('Tax Payer Id'), ['class' => 'text-dark']) !!}
@@ -722,7 +726,7 @@
                 </div>
             </div>
             <div class="float-end">
-                <button type="button" id="validateAndSubmitBtn" class="submitButton">{{ 'Save' }}</button>
+                <button type="submit" id="validateAndSubmitBtn" class="submitButton">{{ 'Save' }}</button>
             </div>
             </form>
         </div>

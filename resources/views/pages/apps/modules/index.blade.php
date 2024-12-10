@@ -19,6 +19,9 @@
             </ul>
         </div>
     </div>
+        <div id="flash-message-container">
+            {!! Flasher::render() !!} <!-- Initial message rendering if available -->
+        </div>
     <div class="add-button  col-11  col-lg-2 mt-2 text-md-start">
         <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
             data-bs-target="#addNewModule">
@@ -50,12 +53,12 @@
             <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -147,12 +150,12 @@
             <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -1073,7 +1076,7 @@
                         },
                         success: function (response) {
                             if (response.success) {
-                                console.log('success delete', response.data);
+                                $('#flash-message-container').html(response.flasher);
                                 // Refresh the permissions table after deletion
                                 populatePermissionData(response.data);  // Reload data using the module ID
                             } else {
@@ -1231,9 +1234,9 @@
                                 var deleteBtnId = 'deleteBtn_' + row.id;
                                 return `
                                                                                                                                                                                                                             <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                                                                                                                                                                                                                <button id="${editBtnId}" class="editBtn rounded-start" data-bs-toggle="modal" data-bs-target="#editNewModule" onclick="editModule(${row.id})">Edit</button>
+                                                                                                                                                                                                                                <button id="${editBtnId}" class="editBtn w-45px rounded-start" data-bs-toggle="modal" data-bs-target="#editNewModule" onclick="editModule(${row.id})">Edit</button>
                                                                                                                                                                                                                                 <button id="${editPermBtnId}" class="greenBtn" data-module-id="${row.id}" data-bs-toggle="modal" data-bs-target="#editPermissions" onclick="editPermissions(${row.id})">Edit Permissions</button>
-                                                                                                                                                                                                                                <button id="${deleteBtnId}" class="deleteBtn rounded-end" onclick="deleteModule(${row.id})">Delete</button>
+                                                                                                                                                                                                                                <button id="${deleteBtnId}" class="deleteBtn w-45px rounded-end" onclick="deleteModule(${row.id})">Delete</button>
                                                                                                                                                                                                                             </div>`;
                             }
                         }
@@ -1276,13 +1279,13 @@
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
                     success: function (response) {
-                        setTimeout(function () {
+
                             location.reload();
-                        }, 1000);
+
                     },
+
                     error: function (xhr, status, error) {
                         console.error('Error deleting Module:', error);
-                        toastr.error("Failed to delete Module.");
                     }
                 });
             }
@@ -1380,7 +1383,7 @@
 
                     $.ajax({
                         url: `/modules/update/${moduleId}`, // Adjust this URL as necessary for your application
-                        method: 'PUT',
+                        method: 'POST',
                         data: data,
                         success: function (response) {
 

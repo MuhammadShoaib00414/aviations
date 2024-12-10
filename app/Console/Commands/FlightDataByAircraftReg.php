@@ -31,6 +31,7 @@ class FlightDataByAircraftReg extends Command
     {
         $h_airports =   Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $flight     =   Flight::where('is_processed', 0)
+            ->select('id','flight_info','flight_datetime')
             ->whereNotNull('airline_id')
             ->whereNotNull('departure_airport_id')
             ->whereNotNull('arrival_airport_id')

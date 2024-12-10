@@ -1,19 +1,41 @@
 <div class="tab-pane" style="width: 100%">
     <label>Employee:<b> {{ $employee_name??'' }}</b></label>
     <label class="float-end">Airport:<b> {{ $airport_name??'' }}</b></label>
+    @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id))
+    @if($rosterServices)
+        <hr>
+        <div class="row">
+            <label class="float-end"><b> Selected Services</b></label>
+            @foreach ($rosterServices as $rosterService)
+            <div class="col-sm-3">
+                <div class="row">
+                    <div class="col-10 text-center fs-6 ps-4">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</div>
+                </div>
+                <div class="row">
+                    <div class="col-12 d-flex dynamic-row">
+                    <button class="{{ $rosterService->service->sla_service->abbr }} text-white rounded p-2 h-25px fs-7 d-flex justify-content-center align-items-center text-center mb-3 selectFlight w-100" data-flight_id="{{ $rosterService->service->flight->id }}" style="border: none; padding:0.5rem !important;">{{ $rosterService->service->flight->flight_info }} - {{ $rosterService->service->sla_service->abbr }} </button>&nbsp;
+                    <button class="rounded deleteBtn removeRowemp h-25px fs-7" data-id="{{ $rosterService->id }}">X </button>
+                    </div>
+                </div>
+            </div>
+            @endforeach
+        </div>
+    @endif
+    <hr>
     <form>
-        <input type="hidden" class="employee_id" value="{{$employee_id}}">
-        <input type="hidden" class="employee_id" value="{{$employee_id}}">
+        <input type="hidden" class="roster_id" value="{{$roster->id??0}}">
+        <input type="hidden" class="employee_id" data-department_id="{{ $department_id??0 }}" value="{{$employee_id}}">
         <select class="form-select fs-8 h-25px input rounded flight"  data-close-on-select="true" name="flight[]" data-control="select2" data-placeholder="Select Flight">
             <option value="" selected disabled>Select Flight</option>
+
             @foreach ($flights as $flight)
-                <option value="{{ $flight->flight_id }}">{{ $flight->flight_info }}</option>
+                <option value="{{ $flight->flight_id }}" >{{ $flight->flight_info }} {{ $flight->itinerary }}  @if($flight->departure_airport_id==$airport_id) STD:{{dateTimeFormate($flight->std,'H:i')}} @elseif($flight->arrival_airport_id==$airport_id) STA:{{dateTimeFormate($flight->sta,'H:i')}}@endif</option>
             @endforeach
         </select>
-        <div class="row flightData">
+        <div class="row flightData w-100" style="margin-left: 0.10rem">
         </div>
         <hr>
-        <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn">Submit <i class="fa-save fa-solid"></i>
+        <button id="saveReportButton" type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between ms-0 align-items-center manualCreatedMainSubmitBtn  float-end me-0">Save <i class="fa-save fa-solid"></i>
         </button>
     </form>
 </div>
@@ -22,6 +44,39 @@
 
     <script>
         $(document).ready(function () {
+            $('.removeRowemp').on('click', function () {
+                $(this).closest('.dynamic-row').remove();
+                $.ajax({
+                    url: '{{ route('admin.removeEmployeeService') }}',
+                    type: 'POST',
+                    data: {
+                        _token : '{{ csrf_token() }}',
+                        id     : $(this).data('id')
+                    },
+                    success: function (response) {
+                        var inputDate = $(".dateFilter").val();
+                        var airlines    = jQuery('#airline').val();
+                        var airport     = jQuery('#airport').val();
+                        customMethod(inputDate, airlines, airport);
+                        toastr.success("Success", "Employee removed from service successfully.", 'Success');
+                    },
+                    error: function (xhr) {
+                        // Handle error
+                        if (xhr.status === 422) {
+                            let errors = JSON.parse(xhr.responseText).errors;
+                            let errorMessage = '';
+                            for (let key in errors) {
+                                errorMessage += errors[key].join('<br>');
+                            }
+                            $('#reportResult').html('<div class="alert alert-danger">' +
+                                errorMessage + '</div>');
+                        } else {
+                            console.log(xhr.responseText);
+                            alert('An error occurred. Please try again.');
+                        }
+                    }
+                });
+            });
             $('#saveReportButton').on('click', function (event) {
                 event.preventDefault();
                 var services = $('input[name="service_id[]"]').map(function() {
@@ -34,6 +89,7 @@
                         service_id               : $(this).data('service_id'),
                         departure_service        : $(this).data('departure_service'),
                         arrival_service          : $(this).data('arrival_service'),
+                        turnaround_service       : $(this).data('turnaround_service'),
                         dep_release_time         : $(this).data('dep_release_time'),
                         dep_report_time          : $(this).data('dep_report_time'),
                         airline_id               : $(this).data('airline_id'),
@@ -47,6 +103,7 @@
                         dep_report_type          : $(this).data('dep_report_type'),
                         dep_release_type         : $(this).data('dep_release_type'),
                         employee_id              : $(this).data('employee_id'),
+                        department_id            : $(this).data('department_id'),
                         ischecked                : ischecked,
                     };
                 }).get();
@@ -71,8 +128,8 @@
                         releaseTimeAct : releaseTimeAct,
                     });
                 }
-
                 $('#loader').show()
+                if(services !=''){
                     $.ajax({
                         url: '{{ route('admin.assignServiceEmployee') }}',
                         type: 'POST',
@@ -96,6 +153,7 @@
                                 toastr.success("Success", "Roster created successfully.", 'Success');
                         },
                         error: function (xhr) {
+                            $('#loader').hide();
                             // Handle error
                             if (xhr.status === 422) {
                                 let errors = JSON.parse(xhr.responseText).errors;
@@ -111,10 +169,15 @@
                             }
                         }
                     });
+                }
+                $('#loader').hide();
             });
 
-
+             $('.selectFlight').click(function() {
+                $('.flight').val($(this).data('flight_id')).trigger('change');
+            });
             $('.flight').on('change', function () {
+                $('#loader').show()
                 let flight_id      = $(this).val()
                 let date          = $('.dateFilter').val()
                 let airport_id    = $('#airport').find(":selected").val()
@@ -123,11 +186,14 @@
                     method: 'GET',
                     data: {
                         'employee_id'    : $('.employee_id').val(),
+                        'department_id'  : $('.employee_id').data('department_id'),
+                        'roster_id'      : $('.roster_id').val(),
                         'date'           : date,
                         'airport_id'     : airport_id,
-                        'flight_id'   : flight_id
+                        'flight_id'      : flight_id
                     },
                     success: function(data) {
+                        $('#loader').hide();
                         $(".flightData").html(data);
                         $('.dmyDatepicker').datetimepicker({
                             format:'d-M-Y',
@@ -136,6 +202,7 @@
                         initDateTimePicker();
                     },
                     error: function(xhr, status, error) {
+                        $('#loader').hide();
                         var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }

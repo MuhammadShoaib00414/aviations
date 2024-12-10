@@ -389,7 +389,7 @@ td {
 .airlineDetailsTable th {
     font-size: 0.9rem;
     text-align: center !important;
-    font-weight: bold !important;
+    font-weight: 400 !important;
     color: black;
     width: 61px;
     background: #7dd7ff !important;
@@ -399,7 +399,7 @@ td {
 table.dataTable thead tr>.dtfc-fixed-left{
     background: #7dd7ff !important;
     text-align: center !important;
-    font-weight: bold !important;
+    font-weight: 400 !important;
     border: 1px solid #ddd !important;
 }
 .tableStandard tr,
@@ -552,6 +552,7 @@ textarea:valid ~ label {
     fill: #c91508;
     stroke: #f7d1cf;
 }
+
 .flatpickr-calendar {
     width: 70px !important;
     font-size: 0.9rem !important;
@@ -750,11 +751,11 @@ input[type="file"]::file-selector-button {
     display: block;
     clip-path: polygon(
         0% 0%,
-        1rem 50%,
+        1.5rem 50%,
         0% 100%,
-        calc(100% - 1rem) 100%,
+        calc(100% - 1.5rem) 100%,
         100% 50%,
-        calc(100% - 1rem) 0%
+        calc(100% - 1.5rem) 0%
     );
     width: 195px;
 }
@@ -769,13 +770,14 @@ input[type="file"]::file-selector-button {
     background-color: #00abf1 !important;
     clip-path: polygon(
         0% 0%,
-        1rem 50%,
+        1.5rem 50%,
         0% 100%,
         calc(100% - 0rem) 100%,
         100% 50%,
         calc(100% - 0rem) 0%
     );
 }
+
 .bg-warning {
     background-color: rgb(255 136 0) !important;
 }
@@ -914,7 +916,6 @@ table.table-responsive {
 }
 .subTabb {
     background: #d8f4ff !important;
-    color: white !important;
     border-top: 3px solid #d8f4ff !important;
 }
 .dtfh-floatingparenthead {
@@ -924,7 +925,7 @@ table.table-responsive {
     visibility: collapse;
 }
 table.dataTable thead > tr > th.sorting {
-    font-weight: bold;
+    font-weight: 400;
     border: 1px solid #ddd !important;
     background: #7dd7ff !important;
 }
@@ -933,6 +934,8 @@ table.dataTable thead > tr > th.sorting {
     border: 1px solid #032e66 !important;
     background-color: transparent !important;
     padding: 1px 20px 0px 5px !important;
+    border-radius: 0.3rem;
+    height: 25px;
 }
 .lightBlueBtn {
     background: #075aaa !important;
@@ -985,7 +988,7 @@ table.dataTable th {
 table.dataTable th {
     background: #7dd7ff !important;
     border: 1px solid #ddd !important;
-    font-weight: bold !important;
+    font-weight: 400 !important;
     text-align:center !important
 }
 .even {
@@ -1016,6 +1019,7 @@ table.dataTable.table-striped > tbody > tr.odd > * {
 --bs-blue: #3279f5 ;
 --bs-pink: #ff4181;
 }
+
 .bg-green{
 background-color:#24b29a;
 }
@@ -1035,4 +1039,43 @@ i.bi, i[class^=fonticon-], i[class*=" fonticon-"], i[class^=fa-], i[class^=la-],
 }
 .fa-file-plus::before {
     content: "\f319";
+}
+.table > thead {
+height: 35px;
+}
+.step0 {
+    background-color: #72d5fb !important
+}
+.step1 {
+    background-color: #7dd7ffd6 !important
+}
+
+.step2 {
+    background-color: #00b6ff;
+}
+
+.step3 {
+    background-color: #127095;
+    color: white !important
+}
+.step4 {
+    background-color: #0d4f68;
+    color: white !important
+}
+.oceanBg {
+    background: #016064d6 !important
+}
+.innerMenu .menu-item > * {
+    padding-left: 29px;
+}
+#subChildfoldersTabList li a{
+    background-color: #000868 !important;
+    border-top: 3px solid #000868 !important ;
+    margin-top:5px ;
+}
+#subChildfoldersTabList .nav-item-inner .nav-link.active{
+    border-top: 3px solid #00abf1 !important;
+}
+table.dataTable thead > tr > th.sorting:after, table.dataTable thead > tr > th.sorting_asc:after, table.dataTable thead > tr > th.sorting_desc:after, table.dataTable thead > tr > th.sorting_asc_disabled:after, table.dataTable thead > tr > th.sorting_desc_disabled:after, table.dataTable thead > tr > td.sorting:after, table.dataTable thead > tr > td.sorting_asc:after, table.dataTable thead > tr > td.sorting_desc:after, table.dataTable thead > tr > td.sorting_asc_disabled:after, table.dataTable thead > tr > td.sorting_desc_disabled:after {
+    top: 3% !important;
 }

@@ -4,10 +4,12 @@ namespace App\Models\Admin;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class FlightNumber extends Model
 {
     use HasFactory;
+    use SoftDeletes;
 
     protected $fillable = [
         'flight_number',
@@ -18,11 +20,15 @@ class FlightNumber extends Model
         'flight_route_id',
         'departure_airport_id',
         'arrival_airport_id',
+        'flight_datetime',
+        'std',
+        'sta',
         'paired_id',
         'bound',
         'cs',
         'duration',
         'distance',
+        'is_valid',
         'created_by',
         'updated_by',
     ];
@@ -44,6 +50,11 @@ class FlightNumber extends Model
     public function flightType()
     {
         return $this->belongsTo(Flighttype::class,'flight_type_id');
+    }
+
+    public function flights()
+    {
+        return $this->hasMany(Flight::class, 'master_id');
     }
 }
 

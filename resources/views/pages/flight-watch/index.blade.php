@@ -35,20 +35,102 @@
     .tableStandard td, #tabgeneral td, .airlineDetailsTable td{padding: 3px 11px !important;}
     #flightMessagesTab_1 tr{height: 30px !important;}
     .row_fixed.fixed {position: fixed !important;top: 0 !important;left: 160px !important;z-index: 100 !important;}
-    .flight_number_box_right,.flight_number_box_left{width:30%!important;}
+
+    .flight_number_box_right,.flight_number_box_left{width:30%!important;display: flex;place-items: center;}
+    .flight_number_box_left {
+        justify-content: flex-start; /* Align text to the left */
+    }
+    .flight_number_box_right {
+        justify-content: flex-end; /* Align text to the right */
+    }
+
     .flight_number_box_center{width:40%!important}
     .airline-option, .airport-option {font-size: 11px;}
     .airline-option span, .airport-option span {display: inline-block;}
     .airline-option span.airline-option-iata {width: 20px;}
     .airline-option span.airline-option-icao {width: 27px;}
-    span.airport-option-icao {width: 35px;}
-/* Change styles of the select when an option is selected */
-#timeline_range {
-   color:#1b5088
-}
-#timeline_range option{
-   color: black
-}
+    span.airport-option-iata {width: 26px;}
+    /* Change styles of the select when an option is selected */
+    #timeline_range {
+       color:#1b5088
+    }
+    #timeline_range option{
+       color: black
+    }
+
+    .custom-spinner {
+        width: 5px;
+        height: 5px;
+        background-color: white; /* Change color as needed */
+        border-radius: 50%; /* Makes it a circle */
+        display: inline-block;
+        margin-bottom: 1px;
+    }
+
+    .custom-spinner-dark {
+        width: 0;
+        height: 0;
+        border-left: 6px solid transparent;
+        border-right: 6px solid transparent;
+        border-bottom: 8px solid #075aaa;
+        display: inline-block;
+        margin-right: 2px;
+        position: relative;
+        margin-top: -1px;
+    }
+
+    .flight_number_box_center {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between; /* Space evenly between top and bottom */
+        height: 100%;
+    }
+    .flight_info_top {
+        color: #fff;
+        font-size: 9px;
+        font-weight: 700;
+    }
+    .flight_info_bottom {
+        font-size: 8px;
+        font-weight: 400;
+    }
+
+    #loader {
+        text-align: center;
+        background: rgb(0 0 0 / 31%);
+        position: fixed;
+        z-index: 100000;
+        height: 100vh;
+        width: 100%;
+        top: 0px;
+        backdrop-filter: blur(3px);
+        left: 0;
+        display: none;
+    }
+
+    .stLoader {
+        width: 85px;
+        padding: 17px;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #3378b9;
+        --_m: conic-gradient(#0000 10%, #000), linear-gradient(#000 0 0) content-box;
+        -webkit-mask: var(--_m);
+        mask: var(--_m);
+        -webkit-mask-composite: source-out;
+        mask-composite: subtract;
+        animation: l3 1s infinite linear;
+        margin: auto;
+        position: relative;
+        top: 50%;
+    }
+
+    @keyframes l3 {
+        to {
+            transform: rotate(1turn)
+        }
+    }
 
     </style>
     @endpush
@@ -56,6 +138,9 @@
         <div class="col-md-12 col-lg-12 col-xl-12 col-xxl-12 mb-md-5 mb-xl-12 clearfix">
             <div class="card">
                 <div class="card-body">
+                    <div id="loader">
+                        <div class="stLoader"></div>
+                    </div>
                     @include('partials/widgets/custom/flight_watch_timeline')
                 </div>
             </div>
@@ -81,9 +166,8 @@
                     <div class="modal-body py-4 px-3" id="removeFlightModalMainBody">
 
                     </div>
-                    <div class="modal-footer py-1">
+                    <div class="modal-footer py-1 px-0">
                         <div class=" d-flex">
-                            <button type="button" aria-hidden="true" class="submitButton " data-bs-dismiss="modal" aria-label="Close">Close</button>
                             <button type="submit" id="removeFlight" class="submitButton submitButton-red">Remove</button>
                         </div>
                     </div>
@@ -140,9 +224,8 @@
                     <div class="modal-body py-4 px-4" id="cancelFlightModalMainBody">
 
                     </div>
-                    <div class="modal-footer py-1">
+                    <div class="modal-footer py-1 px-2">
                         <div class=" d-flex">
-                            <button type="submit" aria-hidden="true" data-bs-dismiss="modal" aria-label="Close" class="submitButton">Close</button>
                             <button type="button" id="cancelFlight" class="submitButton submitButton-red" >Confirm</button>
                         </div>
                     </div>

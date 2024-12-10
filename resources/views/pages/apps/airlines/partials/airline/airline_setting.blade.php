@@ -22,7 +22,7 @@
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
 
-    <ul class="nav nav-tabs nav-line-tabs" id="airport-filter" role="tablist" style="border-bottom: none;">
+    <ul class="nav nav-tabs nav-line-tabs justify-content-between" id="airport-filter" role="tablist" style="border-bottom: none;">
         <div class="d-flex w-50">
             @foreach ($handling_airports as $index => $handling_airport)
                 <span role="presentation" class="mr-3 nav-item-inner ms-1">
@@ -35,6 +35,10 @@
                 </span>
             @endforeach
         </div>
+        <!-- Save Changes Button -->
+        <button id="save-changes"
+            class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save
+            Changes <i class="fa-save fa-solid"></i></button>
     </ul>
 
 
@@ -75,6 +79,16 @@
                             <option value="PTM">PTM</option>
                             <option value="PAL">PAL</option>
                             <option value="CAL">CAL</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-sm-6">
+                    <div class="form-group mb-3">
+                        <label for="delay-codes">Airline Operations Type</label>
+                        <select class="input rounded h-25px" id="airline_operations_type"
+                            name="airline_operations_type">
+                            <option value="turnaround">Turnaround</option>
+                            <option value="hub_operations">Hub Operations</option>
                         </select>
                     </div>
                 </div>
@@ -483,10 +497,7 @@
 
 
 
-            <!-- Save Changes Button -->
-            <button id="save-changes"
-                class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save
-                Changes <i class="fa-save fa-solid"></i></button>
+
         </div>
     </div>
     @push('scripts')
@@ -545,7 +556,6 @@
                 });
 
                 // Fetch the fields from the database for the selected airport and airline
-                // Fetch the fields from the database for the selected airport and airline
                 function fetchAirportFields(airportId, airlineId) {
                     $.ajax({
                         url: '/get-airport-settings', // Update this URL as needed for your route
@@ -567,6 +577,7 @@
                                 var newOption = new Option(flightNumber, flightNumber, true, true);
                                 $('#flight-no-not-parse').append(newOption).trigger('change');
                             });
+                            $('#airline_operations_type').val(response.airline_operations_type);
 
                             // Set 'Flight auto created by' field
                             var autoCreatedByArray = response.flight_auto_created_by ? response
@@ -583,8 +594,6 @@
                 }
 
                 function populateCabins(cabins) {
-                    console.log("Cabin Data:", cabins); // Debugging line to confirm the cabin structure
-
                     // Set checkboxes for each cabin type based on available data
                     $('#firstClassCheckbox').prop('checked', !!cabins['First Class'] && cabins['First Class'].length >
                         0);
@@ -614,72 +623,67 @@
                             cabinData.forEach(cabin => {
                                 // Create a new row with selected category and symbol
                                 let rowHtml = `
-                    <tr class="dynamicRow">
-                        <td style="padding:2px !important">
-                            <select name="category_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
-                                <option value="">Not Applicable</option>
-                                <option value="L/H" ${cabin.category === 'L/H' ? 'selected' : ''}>Long Haul</option>
-                                <option value="S/H" ${cabin.category === 'S/H' ? 'selected' : ''}>Short Haul</option>
-                                <option value="M/H" ${cabin.category === 'M/H' ? 'selected' : ''}>Mid Haul</option>
-                            </select>
-                        </td>
-                        <td style="padding:3px !important">
-                            <input type="text" name="symbol_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px" value="${cabin.symbol}">
-                        </td>
-                        <td style="padding:3px !important">
-                           <button class="button ms-1 border-0 bg-transparent addRow px-0"  data-class="${cabinTypes[cabinType]}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
-                                                <path d="M8 12H16" stroke-width="1.5"></path>
-                                                <path d="M12 16V8" stroke-width="1.5"></path>
-                                            </svg>
-                                        </button><button class="button border-0 bg-transparent px-0 removeRow">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                            </svg>
-                                        </button>
-                        </td>
-                    </tr>`;
-
-                                // Append the row to the respective cabin class
+                            <tr class="dynamicRow">
+                                <td style="padding:2px !important">
+                                    <select name="category_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
+                                        <option value="">Not Applicable</option>
+                                        <option value="L/H" ${cabin.category === 'L/H' ? 'selected' : ''}>Long Haul</option>
+                                        <option value="S/H" ${cabin.category === 'S/H' ? 'selected' : ''}>Short Haul</option>
+                                        <option value="M/H" ${cabin.category === 'M/H' ? 'selected' : ''}>Mid Haul</option>
+                                    </select>
+                                </td>
+                                <td style="padding:3px !important">
+                                    <input type="text" name="symbol_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px" value="${cabin.symbol}">
+                                </td>
+                                <td style="padding:3px !important">
+                                    <button class="button ms-1 border-0 bg-transparent addRow px-0" data-class="${cabinTypes[cabinType]}">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                            <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </button>
+                                    <button class="button border-0 bg-transparent px-0 removeRow">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                        </svg>
+                                    </button>
+                                </td>
+                            </tr>`;
                                 $(rowsContainer).append(rowHtml);
                             });
                         } else {
-                            // If no cabin data, add a blank row
                             $(rowsContainer).append(`
-                <tr class="dynamicRow">
-                    <td style="padding:3px !important">
-                        <select name="category_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
-                            <option value="">Not Applicable</option>
-                            <option value="L/H">Long Haul</option>
-                            <option value="S/H">Short Haul</option>
-                            <option value="M/H">Mid Haul</option>
-                        </select>
-                    </td>
-                    <td style="padding:3px !important">
-                        <input type="text" name="symbol_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
-                    </td>
-                    <td style="padding:3px !important">
-                           <button class="button ms-1 border-0 bg-transparent addRow px-0"  data-class="${cabinTypes[cabinType]}">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
-                                                <path d="M8 12H16" stroke-width="1.5"></path>
-                                                <path d="M12 16V8" stroke-width="1.5"></path>
-                                            </svg>
-                                        </button><button class="button border-0 bg-transparent px-0 removeRow">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
-                                            </svg>
-                                        </button>
-                    </td>
-                </tr>
-            `);
+                        <tr class="dynamicRow">
+                            <td style="padding:3px !important">
+                                <select name="category_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
+                                    <option value="">Not Applicable</option>
+                                    <option value="L/H">Long Haul</option>
+                                    <option value="S/H">Short Haul</option>
+                                    <option value="M/H">Mid Haul</option>
+                                </select>
+                            </td>
+                            <td style="padding:3px !important">
+                                <input type="text" name="symbol_${cabinType.replace(" ", "_").toLowerCase()}[]" class="input rounded h-25px">
+                            </td>
+                            <td style="padding:3px !important">
+                                <button class="button ms-1 border-0 bg-transparent addRow px-0" data-class="${cabinTypes[cabinType]}">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                        <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </button>
+                                <button class="button border-0 bg-transparent removeRow px-0">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </button>
+                            </td>
+                        </tr>`);
                         }
                     });
                 }
-
-
-
 
                 // Handle the form submission (Save Changes)
                 $('#save-changes').on('click', function() {
@@ -690,6 +694,7 @@
                     var delayTolerance = $('#delay-tolerance').val();
                     var flightNumbers = $('#flight-no-not-parse').val();
                     var delayCodes = $('#delay-codes').val();
+                    var airlineOperationsType = $('#airline_operations_type').val();
                     var flightAutoCreatedBy = $('#flight_auto_created_by').val();
 
                     // Collecting cabin data
@@ -732,6 +737,7 @@
                             delay_tolerance: delayTolerance,
                             flight_numbers: flightNumbers.join(','),
                             delay_codes: delayCodes,
+                            airline_operations_type: airlineOperationsType,
                             flight_auto_created_by: flightAutoCreatedBy.join(','),
 
                             // Cabin data
@@ -750,19 +756,18 @@
                                     $('#flash-message-container').html(flasherHtml);
                                 });
                             }
+                            $('#save-changes').prop('disabled', false).text('Save Changes');
                         },
                         error: function(xhr) {
                             console.error("Error saving changes:", xhr.responseText);
                             alert('Error saving changes.');
+                            $('#save-changes').prop('disabled', false).text('Save Changes');
                         }
                     });
                 });
-
-
-
-
             });
         </script>
+
 
         <script>
             $(document).ready(function() {

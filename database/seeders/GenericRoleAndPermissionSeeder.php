@@ -7,6 +7,8 @@ use Illuminate\Database\Seeder;
 use Spatie\Permission\Models\Role;
 use Spatie\Permission\Models\Permission;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use App\Models\Module;
+use Spatie\Permission\Exceptions\PermissionAlreadyExists;
 
 class GenericRoleAndPermissionSeeder extends Seeder
 {
@@ -15,37 +17,1073 @@ class GenericRoleAndPermissionSeeder extends Seeder
      */
     public function run(): void
     {
-         // Check if the 'administrator' role exists, if not, create it
-         $adminRole = Role::firstOrCreate(['name' => 'admin']);
 
-        // Permissions
-        $permissions = [
-            'airline'    => ['create', 'view', 'edit', 'delete'],
-            'airline/operators'    => ['create', 'view', 'edit', 'delete'],
-            'airline/info' => ['create', 'view', 'edit', 'delete'],
-            'airline/services' => ['create', 'view', 'edit', 'delete'],
-            'airline/handling-airports' => ['create', 'view', 'edit', 'delete'],
+
+        $permission_arrays = [
+            'Admin' => [
+                'Airlines' => [
+                    'Airline' => [
+                        'Create',
+                        'View',
+                        'Delete',
+                    ],
+                    'Airline Operator' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Airline Operator Export' => [
+                        'View',
+                    ],
+                    'Airline Operator Fillter' => [
+                        'View',
+                    ],
+                    'Airline Operator clipboard' => [
+                        'View',
+                    ],
+                    'Airline Info' => [
+                        'View',
+                        'Create',
+                    ],
+                    'Airline Service' => [
+                        'View'
+                    ],
+                    'Airline Handling Airport' => [
+                        'View',
+                        'Edit'
+                    ],
+                    'Services' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Services List' => [
+
+                        'View',
+
+                    ],
+                    'Services Log' => [
+
+                        'View',
+
+                    ],
+                    'Services Export' => [
+                        'View',
+                    ],
+                    'Airline Reports' => [
+                        'View'
+                    ],
+                    'Airline Setting' => [
+                        'Create'
+                    ],
+                    'Airline Detail General' => [
+                        'View',
+                        'Edit'
+                    ],
+                    'Airline Detail SLA' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Airline Detail All Airports' => [
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Airline Detail FHR' => [
+                        'View',
+                    ],
+                    'SLA Settings' => [
+                        'View',
+                        'Create',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Airline Detail FHR Seattings' => [
+                        'Create',
+                        'View'
+                    ],
+                    'Airline Detail Licence Approval' => [
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Airline Detail Approved Staff' => [
+                        'View'
+                    ],
+                    'Airline Detail A/C Type' => [
+                        'View'
+                    ],
+                    'Airline Detail Sub Fleet' => [
+                        'View'
+                    ],
+                    'Airline Detail A/C Registration' => [
+                        'View'
+                    ],
+                    'Airline Detail Delay Codes' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Airline Detail Flight Numbers' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Airline Detail Flight Schedule' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Airline Detail Library' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Airline Detail Library Folder' => [
+                        'Create',
+                    ],
+                    'Airline Detail Contact' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ]
+                ],
+                'Aircraft' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'Master Aircraft Type' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'Aircraft Type' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'Aircraft Registrations' => [
+                    'Aircraft Registration' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+
+
+                    'Bulk Change' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Show Flight'=>[
+                        'View',
+                        'Delete'
+                    ],
+                    'Engine' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                ],
+                'Airports' => [
+                    'Hanling Airport' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Hanling Airlines' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'Staff Location' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'All Airport' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ]
+                ],
+                'Delay Codes' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'Email Notifications' => [
+                    'Delay Diversion' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'FHR' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ]
+                ],
+                'Flight Type' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'Flight Numbers' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'Flight' => [
+                    'Live' => [
+                        'View',
+                        'Delete',
+                    ],
+                    'Cancelled' => [
+                        'View',
+                        'Delete',
+                    ],
+                    'Removed' => [
+                        'View',
+                        'Delete',
+                    ],
+                    'Manually Created' => [
+                        'View',
+                        'Delete',
+
+                    ],
+                    'Auto Created' => [
+                        'View',
+                        'Delete',
+
+                    ],
+                ],
+                'Library' => [
+                    'Library List' => [
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Attachment' => [
+                        'upload',
+                    ],
+                    'Add Library' => [
+                        'Create'
+
+                    ],
+                    'Folder Structure' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Read & Sign' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Library Airline' => [
+                        'View',
+                    ],
+                    'Library Gsrm'=>[
+                        'View'
+                    ]
+                ],
+                'License Approval' => [
+                    'License List' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'License Airline' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'License Airport' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'License GSRM' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'License Others' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ]
+                ],
+                'Modules' => [
+                    'Module List' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Module Map' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Edit Permissions' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ]
+                ],
+                'Public Holiday' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'Telephone Directory' => [
+                    'Airline' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Airport' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Vendor / Suppliers' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Staff' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+
+                    'Staff Export' => [
+                        'View',
+                    ],
+                    'Staff Filters' => [
+                        'View',
+                    ],
+                    'Staff Clipboard' => [
+                        'View',
+                    ],
+                    'All' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ]
+                ],
+                'User Admin' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'User Module' => [
+                    'View',
+                    'Edit',
+                ],
+                'Roles & Permissions' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ]
+            ],
+            'Finance' => [
+                'Billing Report' => [
+                    'View'
+                ]
+            ],
+
+            'HR' => [
+                'Add New Staff' => [
+                    'Create',
+                ],
+                'Leave Management' => [
+                    'Edit',
+                    'Entitlements' => [
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Leave Requests' => [
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ]
+                ],
+                'Payroll Hours Report' => [
+                    'View'
+                ],
+                'Staff Lists' => [
+                    'Staff List' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete',
+                    ],
+                    'Staff List Read & Sign' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Staff List Service' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Staff List License Approvals' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Staff List Modules Permissions' => [
+                        'Create',
+                        'View',
+                    ],
+                    'Staff List Rosters / Hours' => [
+                        'Create',
+                        'View',
+                    ]
+                ],
+
+                'Upload Staff' => [
+                    'Create',
+                ],
+                'Staff reports' => [
+                    'Roster & Hours Reports' => [
+                        'Roster & Hours Report' => [
+                            'View'
+                        ],
+                        'Hours Report' => [
+                            'View'
+                        ],
+                        'Export Roster' => [
+                            'View'
+                        ],
+                        'Staff Allocation Report' => [
+                            'View'
+                        ],
+                        'By Staff' => [
+                            'View'
+                        ],
+                        'Office Duties' => [
+                            'View'
+                        ],
+                        'By Airline' => [
+                            'View'
+                        ],
+                        'By Flight' => [
+                            'View'
+                        ],
+                        'By Flight Date' => [
+                            'View'
+                        ]
+                    ],
+                    'Expiry Reports' => [
+                        'Expiry Report' => [
+                            'View'
+                        ],
+
+                        'Daily Reminder' => [
+                            'View'
+                        ],
+                        '7 Days Reminder' => [
+                            'View'
+                        ],
+                        '14 Days Reminder' => [
+                            'View'
+                        ],
+                        '30 Days Reminder' => [
+                            'View'
+                        ],
+                        '60 Days Reminder' => [
+                            'View'
+                        ],
+                        '90 Days Reminder' => [
+                            'View'
+                        ]
+                    ],
+                    'Expiry Summary Report' => [
+                        'View',
+                    ]
+                ],
+
+                'Staff Roster' => [
+                    'Roster' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                    ],
+                    'Staff List' => [
+                        'View'
+                    ],
+                    'Flights' => [
+                        'View'
+                    ],
+                    'Settings' => [
+                        'View'
+                    ],
+                    'Trainigs And Office Dutie' => [
+                        'Office Dutie List' => [
+                            'View'
+                        ],
+                        'Office Dutie Create' => [
+                            'Create'
+                        ],
+                        'Query' => [
+                            'View',
+                            'Edit'
+                        ],
+                        'Condition' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ]
+                    ],
+                    'Load And Publish' => [
+                        'View'
+                    ]
+                ],
+
+                'Staff Turnover' => [
+                    'View',
+                ],
+                'Upload Staff list' => [
+                    'Create',
+                ],
+                'Departments' => [
+                    'Department' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Department Organization' =>[
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Department Position' =>[
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Positions' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Organization' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Leave Hierarchy' => [
+                        'View',
+                        'Edit'
+                    ],
+                    'Leave Type' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Departments Public Holiday' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Departments Shifts' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'Device Registration' => [
+                        'Shifts' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ],
+                        'Pending Devices' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ]
+                    ],
+                ],
+                'Staff Watch' => [
+                    'Create',
+                    'View',
+                    // 'Add New' => [
+                    //     'Create',
+                    // ],
+                ],
+                'Organisation' => [
+                    'View',
+                ],
+                'My Duties' => [
+                    'View',
+                    'Edit',
+                ],
+            ],
+            'OCC'   =>  [
+                'Flight Comms'    =>  [
+                    'OCC Flights'    =>  [
+                        'View'
+                    ],
+                    'TRC' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'CHECK IN' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'SSR' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'ARR' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'PTS' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'DSR' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'FHR' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'STAFF' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'OCC' => [
+                        'View',
+                        'Edit',
+                    ],
+                    'PIC' => [
+                        'View',
+                    ],
+                    'MVT' => [
+                        'View',
+                    ],
+                    'LDM' => [
+                        'View',
+                    ],
+                    'LIR' => [
+                        'View',
+                    ],
+                    'LDS' => [
+                        'View',
+                    ],
+                    'NOTOC' => [
+                        'View',
+                    ],
+                    'CPM' => [
+                        'View',
+                    ],
+                    'PAL/CAL' => [
+                        'View',
+                    ],
+                    'PSM' => [
+                        'View',
+                    ],
+                    'PTM' => [
+                        'View',
+                    ],
+                    'SOD' => [
+                        'View',
+                    ]
+                ],
+                'Flight Tracker'    =>  [
+                    'Flight Tracker Flights'    =>  [
+                        'View'
+                    ],
+                    'Flights Messages' => [
+                        'View'
+                    ],
+                    'Single Airline Flight Tracker'    =>  [
+                        'Single Airline Flights'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight Messages'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight PRL'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight PNL'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight MVT'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight LDM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight LIR'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight CPM'    =>  [
+                            'View'
+                        ],
+
+                        'Single Airline Flight PSM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight PTM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight LDS'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight NOCTOC'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight PAL CAL'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight OTHS'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight SOD'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight UCM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight TPM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight CREW'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight ACDM'    =>  [
+                            'View'
+                        ],
+                        'Single Airline Flight History'    =>  [
+                            'View'
+                        ],
+
+                    ]
+                ],
+                'Flight Schedule' => [
+                    'Active' => [
+                        'View'
+                    ],
+                    'Draft'    =>  [
+                        'View',
+                    ],
+
+                    'Single Flight Schedule'    =>  [
+                        'Single Flight'    =>  [
+                            'View',
+                        ],
+                        'Single Flight Detail'    =>  [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete',
+                        ],
+                        'Single Flight Detail Delete'=>[
+                            'Delete'
+                        ],
+
+                    ],
+                    'Create Schedule' => [
+                        'Create'
+                    ],
+                    'Upload Schedule' => [
+                        'Create'
+                    ],
+                ],
+                'Flight Watch' => [
+                    'Timeline' => [
+                        'View'
+                    ],
+                    'Flights' => [
+                        'Departure' => [
+                            'View'
+                        ],
+                        'Arrival' => [
+                            'View'
+                        ],
+                        'All' => [
+                            'View'
+                        ]
+                    ],
+                    'Flight Messages' => [
+                        'Messages Recieved' => [
+                            'View'
+                        ],
+                        'Manual Entry' => [
+                            'Cretae'
+                        ]
+                    ],
+                    'Flight Information' => [
+                        'Flight Details' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ],
+                        'Staff' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                            'Delete'
+                        ]
+                    ],
+                    'MVT' => [
+                        'Departure' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                        ],
+                        'Arrival' => [
+                            'Create',
+                            'View',
+                            'Edit',
+                        ]
+                    ],
+                ],
+                'Turnaround Watch' => [
+                    'Turnaround Service' => [
+                        'View'
+                    ],
+                    'Turnaround Details' => [
+                        'View'
+                    ],
+                ],
+                'Monthly Statics' => [
+                    'View'
+                ],
+                'OPS Report' => [
+                    'View'
+                ],
+                'Pax Report' => [
+                    'List' => [
+                        'View'
+                    ],
+                    'PAX Report Detail' => [
+                        'Arrivals' => [
+                            'View'
+                        ],
+                        'Departures' => [
+                            'View'
+                        ]
+                    ],
+                ],
+                'PAX Detailed Report' => [
+                    'View'
+                ],
+                'PTS Report' => [
+                    'View'
+                ],
+                'Pax Transfer Report' => [
+                    'List' => [
+                        'View'
+                    ],
+                    'Summary' => [
+                        'View'
+                    ]
+                ],
+                'OTP' => [
+                    'By Station' => [
+                        'View'
+                    ],
+                    'Network' => [
+                        'Dashboard' => [
+                            'View'
+                        ],
+                        'Delayed Flights' => [
+                            'View'
+                        ],
+                    ],
+                ],
+                'SCM Report' => [
+                    'Create' => [
+                        'Create',
+                        'View',
+                        'Edit',
+                        'Delete'
+                    ],
+                    'SCM' => [
+                        'View'
+                    ],
+                ],
+                'ULD Reports' => [
+                    'ULD Movement' => [
+                        'View'
+                    ],
+                    'ULD Stock by type' => [
+                        'View'
+                    ],
+                    'ULD Stock by ID' => [
+                        'View'
+                    ],
+                    'ULD Search' => [
+                        'View'
+                    ],
+                ]
+            ],
         ];
 
-        // assign permissions to user having role admin first created 
-        foreach ($permissions as $module => $actions) {
-            // Create a slug for the module name
-            // $moduleSlug = Str::slug($module);
-            foreach ($actions as $action) {
-                $permissionName = "{$module}.{$action}";
-                $existingPermission = Permission::where('name', $permissionName)->first();
+        function insertPermission($permissionString)
+        {
+            $permissionArray = explode('-', $permissionString);
 
-                if (!$existingPermission) {
-                    $newPermission = Permission::create(['name' => $permissionName]);
-                    if (!$adminRole->hasPermissionTo($newPermission)) {
-                        $adminRole->givePermissionTo($newPermission);
+            if (count($permissionArray) > 0) {
+                if (count($permissionArray) == 1) {
+                    $name = ucwords($permissionArray[0]);
+                    // Check if permission exists
+                    $exist = Permission::where('name', $name)->first();
+                    if (empty($exist)) {
+                        // Check if module exists
+                        $module = Module::where('name', $name)->first();
+                        if (empty($module)) {
+                            // Create new module
+                            $module = Module::create([
+                                'parent_id' => 0,
+                                'name' => $name,
+                                'subname' => $name,
+                            ]);
+                        }
+                        // Create permission
+                        Permission::create([
+                            'name' => $name,
+                            'name_permission' => Str::slug($name),
+                            'guard_name' => 'web',
+                            'module_id' => $module->id ?? null,
+                        ]);
                     }
                 } else {
-                    if (!$adminRole->hasPermissionTo($existingPermission)) {
-                        $adminRole->givePermissionTo($existingPermission);
+                    $abilities = ['create', 'view', 'edit', 'delete'];
+                    $last = strtolower($permissionArray[count($permissionArray) - 1]);
+                    $secondLast = $permissionArray[count($permissionArray) - 2];
+
+                    if (in_array($last, $abilities)) {
+                        $last = ucwords($last);
+                        // Check if module exists
+                        $module = Module::where('name', $secondLast)->first();
+                        if (empty($module)) {
+                            // Create new module
+                            $module = Module::create([
+                                'parent_id' => 0,
+                                'name' => $secondLast,
+                                'subname' => $secondLast,
+                            ]);
+                        }
+                        // Check if permission already exists
+                        $permission = Permission::where('name', $secondLast . ' ' . $last)->first();
+                        if (empty($permission)) {
+                            // Create permission
+                            Permission::create([
+                                'name' => $secondLast . ' ' . $last,
+                                'name_permission' => Str::slug($secondLast . ' ' . $last),
+                                'guard_name' => 'web',
+                                'module_id' => $module->id ?? null,
+                            ]);
+                        }
+                    } else {
+                        $last = ucwords($last);
+                        // Check if sub-module exists
+                        $module = Module::where('name', $last)->first();
+                        if (empty($module)) {
+                            // Check for parent module
+                            $p_module = Module::where('name', $secondLast)->first();
+                            // Create sub-module
+                            $module = Module::create([
+                                'parent_id' => $p_module->id ?? 0,
+                                'name' => $last,
+                                'subname' => $last,
+                            ]);
+                        }
+                        // Check if permission exists
+                        $permission = Permission::where('name', $last)->first();
+                        if (empty($permission)) {
+                            // Create permission
+                            Permission::create([
+                                'name' => $last,
+                                'name_permission' => Str::slug($last),
+                                'guard_name' => 'web',
+                                'module_id' => $module->id ?? null,
+                            ]);
+                        }
                     }
                 }
             }
         }
+
+        function iteratePermissions($permissions, $prefix = '')
+        {
+            foreach ($permissions as $key => $value) {
+                if (is_array($value)) {
+                    if (is_int($key)) {
+                        $permissionString = $prefix . '-' . $value;
+                        insertPermission($permissionString);
+                    } else {
+                        $permissionString = $prefix ? $prefix . '-' . $key : $key;
+                        insertPermission($permissionString);
+                        iteratePermissions($value, $permissionString);
+                    }
+                } else {
+                    $permissionString = $prefix . '-' . $value;
+                    insertPermission($permissionString);
+                }
+            }
+        }
+
+        iteratePermissions($permission_arrays);
     }
+
 }

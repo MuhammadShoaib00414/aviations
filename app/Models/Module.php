@@ -5,7 +5,9 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
-use Spatie\Permission\Contracts\Permission;
+// use Spatie\Permission\Contracts\Permission;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
 
 class Module extends Model
 {
@@ -45,8 +47,15 @@ class Module extends Model
 
     public function permissions()
     {
-        return $this->hasMany(Permissions::class, 'module_id');
+        return $this->hasMany(Permission::class, 'module_id');
     }
 
-    
+    public function permission()
+    {
+        return $this->hasOne(Permission::class, 'module_id');
+    }
+
+    public function childModules(){
+        return $this->hasMany(Module::class,'parent_id')->with('childModules');
+    }
 }

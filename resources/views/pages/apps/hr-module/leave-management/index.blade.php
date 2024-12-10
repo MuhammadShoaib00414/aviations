@@ -13,18 +13,22 @@
         </div>
     </div>
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+        @can('Entitlements View')
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management') ? 'active' : '' }}"
                role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management') }}'" data-bs-toggle="tab" tabindex="-1" data-bs-toggle="tab">
                 Entitlements
             </a>
         </li>
+        @endcan
+        @can('Leave Requests View')
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 {{ request()->is('hr/leave-management-request') ? 'active' : '' }}"
                role="tab" aria-selected="true" href="javascript:void(0);" onclick="window.location.href='{{ url('/hr/leave-management-request') }}'" data-bs-toggle="tab" tabindex="-1">
                 Leave Requests
             </a>
         </li>
+        @endcan
     </ul>
 
 
@@ -64,7 +68,7 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
@@ -182,8 +186,15 @@
                                                      alt="Logo">
                                             @endif
                                         </td>
-                                        <td>{{ $leave->employees?->first_name }}</td>
-                                        <td>{{ $leave->employees?->last_name }}</td>
+                                        <td>
+                                            <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) }}">
+                                                {{ $leave->employee->first_name }}
+                                            </a>
+                                        </td>
+                                        <td>
+                                            <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($leave->employee->id)]) }}">
+                                                {{ $leave->employee->last_name }}
+                                            </a>
                                         <td>
                                             @php
                                                 $airport_name = DB::table('airports')
@@ -223,10 +234,12 @@
                                         <td>0</td>
                                         <td>{{ $leave->leaveType->days }}</td>
                                         <td>
+                                        @can('Leave Management Edit')
                                             <div class="btn-group btn-group-sx p-0" role="group"
                                                  aria-label="Basic example">
                                                 <button type="button" class="editBtn rounded">Edit</button>
                                             </div>
+                                            @endcan
                                         </td>
 
                                     </tr>

@@ -6,7 +6,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">HR</a></li>
-                <li><a href="/departments" aria-current="page">Department</a></li>
+                <li><a href="/departments" aria-current="page">Settings</a></li>
                 <li><a href="{{ url('department-organisation') }}">Organisation</a></li>
             </ul>
         </div>
@@ -32,7 +32,7 @@
     </div>
     <div class="row">
         <div class="col-lg-3 col-sm-12 mt-5">
-            <div class="border scroll-y h-lg-auto mh-650px p-3" style="display: none;">
+            <div class="border scroll-y h-lg-auto mh-650px p-3" >
                 <h3>
                     Auto Layout Options
                 </h3>

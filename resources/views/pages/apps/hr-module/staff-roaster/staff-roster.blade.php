@@ -41,6 +41,7 @@
                     </a>
                 </li>
             @else
+            @can('Roster')
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="{{ !request()->has('key') ? 'true' : 'false' }}"
                         data-bs-toggle="tab" href="#Roster"
@@ -48,13 +49,17 @@
                         Roster
                     </a>
                 </li>
+            @endcan
             @endif
+            @can('Trainigs And Office Dutie')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="false" href="#TrainingsandOfficeDuties" data-bs-toggle="tab"
                     class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                     Trainings and Office Duties
                 </a>
             </li>
+            @endcan
+            @can('Load And Publish')
             <li class="nav-item-inner" role="presentation">
                 <a role="tab" aria-selected="{{ request()->has('key') ? 'true' : 'false' }}" href="#LoadAndPublish"
                     data-bs-toggle="tab"
@@ -62,539 +67,542 @@
                     Load And Publish
                 </a>
             </li>
+            @endcan
         </ul>
 
         <div class="tab-content">
+             @can('Roster')
             {{-- tab-pane fade show active  --}}
-            <div class="tab-pane fade {{ !request()->has('key') ? 'show active' : '' }}" id="Roster" role="tabpanel"
-                aria-labelledby="flightsTab-tab">
-                <form id="generateReportForm">
-                    @csrf
-                    <div class="row mt-4">
-                        <div class="col-lg-2 mt-2 col-sm-6 d-flex mt-2">
-                            <div class="w-60px mt-0">
-                                Airport
+                <div class="tab-pane fade {{ !request()->has('key') ? 'show active' : '' }}" id="Roster" role="tabpanel"
+                    aria-labelledby="flightsTab-tab">
+                    <form id="generateReportForm">
+                        @csrf
+                        <div class="row mt-4">
+                            <div class="col-lg-2 mt-2 col-sm-6 d-flex mt-2">
+                                <div class="w-60px mt-0">
+                                    Airport
+                                </div>
+                                <div class="input-group">
+                                    <select class="input rounded h-25px" name="airport_id" required>
+                                        <option value="">Select Airport</option>
+                                        @foreach ($airports as $airport)
+                                            <option value="{{ $airport->id }}">
+                                                {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                            <div class="input-group">
-                                <select class="input rounded h-25px" name="airport_id" required>
-                                    <option value="">Select Airport</option>
-                                    @foreach ($airports as $airport)
-                                        <option value="{{ $airport->id }}">
-                                            {{ $airport->icao_code }} | {{ $airport->iata_code }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                            <div class="col-lg-2 mt-2 col-sm-6 d-flex mt-2">
+                                <div class="w-60px mt-0">
+                                    Airline
+                                </div>
+                                <div class="input-group">
+                                    <select name="airline_ids[]" multiple class="input rounded multiselect h-20px" required>
+                                        @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}">
+                                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-lg-2 mt-2 col-sm-6 d-flex mt-2">
-                            <div class="w-60px mt-0">
-                                Airline
+                            <div class="col-lg-2 mt-2 col-sm-6 d-flex">
+                                <div class="w-60px mt-0">
+                                    From
+                                </div>
+                                <div class="input-group">
+                                    <input required type="text" name="from_date" autocomplete="off"
+                                        class="input rounded h-25px current_date datepicker">
+                                </div>
                             </div>
-                            <div class="input-group">
-                                <select name="airline_ids[]" multiple class="input rounded multiselect h-20px" required>
-                                    @foreach ($airlines as $airline)
-                                        <option value="{{ $airline->id }}">
-                                            {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
+                            <div class="col-lg-2 mt-2 col-sm-6 d-flex">
+                                <div class="w-60px mt-0">
+                                    To
+                                </div>
+                                <div class="input-group">
+                                    <input required type="text" name="to_date" autocomplete="off"
+                                        class="input rounded h-25px current_date datepicker">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-lg-2 mt-2 col-sm-6 d-flex">
-                            <div class="w-60px mt-0">
-                                From
+                            <div class="col-lg-1 col-sm-6">
+                                <div class="form-check d-flex">
+                                    <input class="form-check-input h-20px w-20px mt-2" type="radio" name="time_zone"
+                                        value="UTC" checked>
+                                    <p class="form-check-label text-dark fs-6 ms-2 mt-2" for="flexRadioDefault2">
+                                        UTC
+                                    </p>
+                                </div>
                             </div>
-                            <div class="input-group">
-                                <input required type="text" name="from_date" autocomplete="off"
-                                    class="input rounded h-25px current_date datepicker">
-                            </div>
-                        </div>
-                        <div class="col-lg-2 mt-2 col-sm-6 d-flex">
-                            <div class="w-60px mt-0">
-                                To
-                            </div>
-                            <div class="input-group">
-                                <input required type="text" name="to_date" autocomplete="off"
-                                    class="input rounded h-25px current_date datepicker">
-                            </div>
-                        </div>
-                        <div class="col-lg-1 col-sm-6">
-                            <div class="form-check d-flex">
-                                <input class="form-check-input h-20px w-20px mt-2" type="radio" name="time_zone"
-                                    value="UTC" checked>
-                                <p class="form-check-label text-dark fs-6 ms-2 mt-2" for="flexRadioDefault2">
-                                    UTC
-                                </p>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6">
-                            <div class="d-flex g-2" role="group" aria-label="Basic example">
-                                <button type="button"
-                                    class="submitButton h-30px d-flex justify-content-between align-items-center w-95px"
-                                    id="generateReportButton">Generate
-                                    <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
+                            <div class="col-lg-3 col-sm-6">
+                                <div class="d-flex g-2" role="group" aria-label="Basic example">
+                                    <button type="button"
+                                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px"
+                                        id="generateReportButton">Generate
+                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
 
-                                        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
-                                        <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
-                                        40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
-                                        -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
-                                        20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
-                                        45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
-                                        -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z"></path>
-                                        <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
-                                        49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
-                                        -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
-                                        96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
-                                        -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
-                                        24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
-                                        -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
-                                        115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
-                                        <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
-                                        -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
-                                        -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
-                                        -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
-                                        202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
-                                        105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
-                                        154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
-                                        -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
-                                        -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
-                                        23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
-                                        </g>
-                                        </svg>
-                                   </button>
-                                <button type="button"
-                                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-100px">Save
-                                    <i class="fa-save fa-solid"></i>
-                                </button>
-                                <button type="button"
-                                    class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-100px">Reset
-                                    <i class="fa-refresh  fa-solid"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <div id="reportResults" class="mt-4"></div>
-                    <hr>
-                    <div class="row">
-                        <div class="col-lg-2 col-sm-6">
-                            <div class="blueBtn w-100 rounded text-center py-1 fs-6">
-                                Type
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6">
-                            <div class="form-check d-flex">
-                                <input class="form-check-input h-20px w-20px mt-1" type="radio"
-                                    name="flexRadioDefault2" id="flexRadioDefault2">
-                                <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="flexRadioDefault2">
-                                    Auto Roster
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-3 col-sm-6 d-flex">
-                            <div class="form-check d-flex">
-                                <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
-                                    id="manual_roster" name="manual_roster">
-                                <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="manual_roster">
-                                    Manual Roster
-                                </p>
-                            </div>
-                        </div>
-
-                        <div class="col-lg-3 col-sm-6 d-flex">
-                            <div class="form-check d-flex">
-                                <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
-                                    id="include_roster_staff" name="include_roster_staff">
-                                <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="include_roster_staff">
-                                    Include Rostered Staff
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mt-4">
-                        <div class="col-lg-2 col-sm-6">
-                            <div class="blueBtn w-100 rounded text-center py-1 fs-6">
-                                Staff Settings
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 d-flex">
-                            <label class="w-150px mt-1">Max Hours</label>
-                            <div class="input-group">
-                                <input required type="text" name="max_hours" autocomplete="off"
-                                    class="input rounded w-200px h-25px" id="max_hours" value="4">
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 d-flex">
-                            <label class="w-150px mt-1">Min Hours</label>
-                            <div class="input-group">
-                                <input required type="text" name="min_hours" autocomplete="off"
-                                    class="input rounded w-200px h-25px" id="min_hours" value="3">
-                            </div>
-                        </div>
-
-                        <div class="col-lg-4 col-sm-6 d-flex">
-                            <label class="w-200px mt-1">Min Rest Time</label>
-                            <div class="input-group">
-                                <input required type="text" name="min_res_time" autocomplete="off"
-                                    class="input rounded w-200px h-25px" id="min_res_time" value="10.5">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mt-6">
-                        <div class="col-lg-2 col-sm-6">
-                            <div class="blueBtn w-100 rounded text-center py-1 fs-6">
-                                Other Setting
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 d-flex">
-                            <div class="form-check d-flex">
-                                <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
-                                    id="airport_license" name="airport_license">
-                                <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="airport_license">
-                                    Airport License Check
-                                </p>
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 d-flex">
-                            <div class="form-check d-flex">
-                                <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
-                                    id="airline_license" name="airline_license">
-                                <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="airline_license">
-                                    Airline License Check
-                                </p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row mt-4">
-                        <div class="col-lg-2 col-sm-6">
-                            <div class="blueBtn w-100 rounded text-center py-1 fs-6">
-                                Manual Staff Assignment
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 d-flex">
-                            <label class="w-150px mt-1">Date</label>
-                            <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off"
-                                    class="input rounded w-200px h-25px" value="" id="name">
-                            </div>
-                        </div>
-                        <div class="col-lg-3 col-sm-6 d-flex">
-                            <label class="w-100px mt-1">Flights</label>
-                            <div class="input-group w-200px">
-                                <select autocomplete="off" class="input rounded w-200px h-25px">
-
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-sm-6 d-flex">
-                            <div class="mt-n2 d-flex" role="group" aria-label="Basic example">
-                                <button type="button"
-                                    class="submitButton h-30px submitButton-info w-90px d-flex justify-content-between align-items-center ps-3">Load
-                                    Flights
-                                    {{-- <div
-                                        class="icon-box bg-white rounded-circle p-1  d-flex justify-content-center align-items-center ms-1">
-                                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-15px h-15px"  viewBox="0 0 512.000000 512.000000"
-                                        preserveAspectRatio="xMidYMid meet">
-
-                                       <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
-                                       fill="#000000" stroke="none">
-                                       <path d="M2525 5105 c-225 -49 -410 -234 -461 -462 -21 -96 -15 -240 15 -334
-                                       81 -255 349 -434 622 -415 153 10 267 59 378 162 129 119 193 263 194 439 1
-                                       118 -13 183 -60 284 -49 104 -168 224 -273 275 -128 62 -279 81 -415 51z"/>
-                                       <path d="M1051 4424 c-90 -30 -162 -77 -228 -147 -106 -112 -153 -228 -153
-                                       -379 0 -169 48 -286 165 -403 112 -113 236 -165 392 -165 158 0 286 53 399
-                                       166 112 111 164 238 164 397 0 156 -52 280 -165 392 -117 118 -234 165 -405
-                                       165 -75 0 -111 -6 -169 -26z"/>
-                                       <path d="M4028 4136 c-48 -13 -62 -21 -111 -65 -99 -89 -100 -259 -2 -356 57
-                                       -58 117 -79 203 -73 135 10 231 113 232 248 0 166 -162 291 -322 246z"/>
-                                       <path d="M511 2959 c-197 -35 -375 -225 -400 -429 -27 -212 55 -386 243 -513
-                                       104 -70 297 -89 428 -43 149 53 281 191 323 340 20 68 22 212 5 277 -30 110
-                                       -127 239 -229 303 -95 60 -247 87 -370 65z"/>
-                                       <path d="M4584 2736 c-188 -87 -238 -331 -99 -484 20 -23 62 -54 93 -69 76
-                                       -37 182 -39 257 -5 248 113 238 461 -17 567 -59 24 -172 20 -234 -9z"/>
-                                       <path d="M1094 1465 c-191 -60 -324 -241 -324 -440 0 -129 48 -241 141 -330
-                                       103 -98 244 -145 377 -125 118 18 179 48 262 129 247 242 148 651 -186 765
-                                       -57 19 -209 20 -270 1z"/>
-                                       <path d="M3968 1357 c-150 -63 -234 -194 -226 -351 6 -131 82 -244 204 -306
-                                       37 -18 69 -25 134 -28 118 -5 183 19 266 102 83 83 107 148 102 266 -5 97 -27
-                                       154 -91 226 -90 102 -265 143 -389 91z"/>
-                                       <path d="M2565 806 c-75 -19 -132 -52 -192 -112 -232 -232 -102 -630 225 -686
-                                       130 -22 256 19 352 115 81 80 120 173 120 282 0 268 -247 465 -505 401z"/>
-                                       </g>
-                                       </svg>
-                                    </div> --}}
-                                </button>
-                                <button type="button"
-                                    class="submitButton h-30px submitButton w-100px d-flex justify-content-between align-items-center">Add
-                                    Flight
-                                    <i class="ki-duotone ki-plus-circle fs-2 text-white">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                </button>
-                                <button type="button"
-                                    class="submitButton h-30px w-85px d-flex justify-content-between align-items-center">Add
-                                    all
-                                    <i class="ki-duotone ki-plus-circle fs-2 text-white">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                </button>
-                                <button id="saveReportButton"
-                                    class="submitButton h-30px submitButton-green w-125px d-flex justify-content-between align-items-center text-nowrap">Save
-                                    Changes
-                                    <i class="fa-save fa-solid"></i>
-                                </button>
-                                {{-- <button type="button" class="submitButton h-30px w-100px" id="saveReportButton">Save Changes</button> --}}
-
-                            </div>
-                        </div>
-                    </div>
-                </form>
-                <hr>
-                <div class="flights-content px-3">
-                    <div id="loader" style="display:none;text-align: center;">
-                        <img src="https://media0.giphy.com/media/y1ZBcOGOOtlpC/200w.gif?cid=82a1493b7y99egos9cm4yks2287tujcyx51sgri7dhhvmzy1&ep=v1_gifs_related&rid=200w.gif&ct=g"
-                            alt="">
-                    </div>
-                    <div id="reportResult">
-                        @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
-                    </div>
-                    <input type="hidden" name="airport_id" id="airport_id" value="">
-                    <input type="hidden" name="airline_ids[]" id="airline_ids" value="">
-                    <input type="hidden" name="fromDate" id="from_date" value="">
-                    <input type="hidden" name="toDate" id="to_date" value="">
-                    <input type="hidden" name="time_zone" id="time_zone" value="">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <button type="button" id="loadMoreBtn" data-next-page="" class="submitButton"> Load
-                                More</button>
-                        </div>
-                    </div>
-
-                    @include('pages.apps.hr-module.staff-roaster.partial.published-staff-list')
-                </div>
-            </div>
-
-            <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel"
-                aria-labelledby="trainingsTab-tab">
-
-                <ul id="airlineTabList"  class="nav nav-tabs nav-line-tabs mb-3" role="tablist" >
-                    @foreach ($handling_airlines as $handling_airline)
-                        <li class="nav-item-inner ms-2" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
-                                role="tab" aria-selected="false" href="javascript:void(0);"
-                                data-airport-id="{{ $handling_airline->id }}"
-                                onclick="loadEmployees({{ $handling_airline->id }})">
-                                {{ $handling_airline->iata_code }}
-                                <span class="underline"></span>
-                            </a>
-                        </li>
-                    @endforeach
-                </ul>
-                <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative active"
-                        role="tab" aria-selected="true" href="#List" data-bs-toggle="tab">
-                        List
-                   <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#CreateMultiple" data-bs-toggle="tab">
-                        Create
-                   <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#Query" data-bs-toggle="tab">
-                        Query
-                   <span class="underline"></span>
-                    </a>
-                </li>
-                <li class="nav-item-inner ms-2" role="presentation">
-                    <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
-                        role="tab" aria-selected="false" href="#Conditions" data-bs-toggle="tab">
-                        Condition
-                   <span class="underline"></span>
-                    </a>
-                </li>
-            </ul>
-
-                <div class="tab-content">
-                    <div class="tab-pane fade show active" id="List" role="tabpanel"
-                        aria-labelledby="flightsTab-tab">
-
-                        <div class="data-table table-responsive align-middle mb-5">
-                            <table class="table align-middle w-100 tableStandard" id="emailGroupsTable">
-                                <thead class="text-center">
-                                    <tr>
-                                        <th class="px-5">No</th>
-                                        <th class="px-5" nowrap="nowrap">Staff No</th>
-                                        <th class="px-5" nowrap="nowrap">First Name</th>
-                                        <th class="px-5" nowrap="nowrap">Last Name</th>
-                                        <th class="px-5" nowrap="nowrap">Position</th>
-                                        <th class="px-5" nowrap="nowrap">Cost Center</th>
-                                        <th class="px-5 text-nowrap">Company</th>
-                                        <th class="px-5 text-nowrap">Base</th>
-                                        <th class="px-5 text-nowrap">Condition</th>
-                                        <th class="px-5 text-nowrap">Airline</th>
-                                        <th class="px-5 text-nowrap">Shift</th>
-                                        <th class="px-5 text-nowrap">From</th>
-                                        <th class="px-5 text-nowrap">To</th>
-                                        <th class="px-5 text-nowrap">Actual Time In</th>
-                                        <th class="px-5 text-nowrap">Acutal Time Out</th>
-                                        <th class="px-5 text-nowrap">RMKS</th>
-                                        <th class="px-5 text-nowrap">Created at</th>
-                                        <th class="px-5 text-nowrap">Updated by</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    @foreach ($listData as $data)
-                                        <tr>
-                                            <td style="text-align:start !important">{{ $loop->iteration }}</td>
-                                            <td style="text-align:start !important">{{ $data->staff_no }}</td>
-                                            <td style="text-align:start !important" class="text-start">
-                                                {{ $data->first_name }} </td>
-                                            <td style="text-align:start !important" class="text-start">
-                                                {{ $data->last_name }}</td>
-                                            <td style="text-align:start !important" class="text-nowrap text-start">
-                                                {{ $data->position_name }}</td>
-                                            <td style="text-align:start !important"></td>
-                                            <td style="text-align:start !important" class="text-nowrap">
-                                                {{ $data->company }}</td>
-                                            <td style="text-align:start !important">{{ $data->airline_icao_code }}
-                                            </td>
-                                            <td style="text-align:start !important" class="text-nowrap text-start">
-                                                {{ $data->condition_name }}
-                                            </td>
-                                            <td style="text-align:start !important">{{ $data->airline_icao_code }}
-                                            </td>
-                                            <td style="text-align:start !important" class="text-nowrap">
-                                                {{ $data->shift_name }}</td>
-                                            <td style="text-align:start !important" class="text-nowrap">
-                                                {{ $data->time_in }}/td>
-                                            <td style="text-align:start !important" class="text-nowrap">
-                                                {{ $data->time_out }}</td>
-                                            <td style="text-align:start !important" class="text-nowrap">
-                                                {{ $data->actual_time_in }}</td>
-                                            <td style="text-align:start !important" class="text-nowrap">
-                                                {{ $data->actual_time_out }}</td>
-                                            <td style="text-align:start !important">{{ $data->remark }}</td>
-                                            <td style="text-align:start !important" class="text-nowrap">
-                                                {{ $data->created_at ? $data->created_at->format('Y-m-d H:i:s') : 'N/A' }}
-                                            </td>
-                                            <td style="text-align:start !important" class="text-nowrap">
-                                                {{ $data->updated_at ? $data->updated_at->format('Y-m-d H:i:s') : 'N/A' }}
-                                            </td>
-                                        </tr>
-                                    @endforeach
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                    <div class="tab-pane fade show " id="CreateMultiple">
-                                @include('pages.apps.hr-module.staff-roaster.multiple-inputs')
-                            </div>
-
-                            <div class="tab-pane fade" id="Query">
-                                @include('pages.apps.hr-module.staff-roaster.query')
-                            </div>
-
-                            <div class="tab-pane fade" id="Conditions">
-                                <div class="add-button col-11 col-lg-3 mt-2 text-md-start">
-                                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium"
-                                        data-bs-toggle="modal" data-bs-target="#CreateCondition">
-                                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                                        Add New Condition
+                                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
+                                            <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
+                                            40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
+                                            -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
+                                            20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
+                                            45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
+                                            -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
+                                            293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z"></path>
+                                            <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
+                                            49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
+                                            -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
+                                            96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
+                                            -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
+                                            24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
+                                            -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
+                                            115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
+                                            <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
+                                            -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
+                                            -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
+                                            -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
+                                            202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
+                                            105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
+                                            154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
+                                            -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
+                                            -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
+                                            23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
+                                            </g>
+                                            </svg>
+                                    </button>
+                                    <button type="button"
+                                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-100px">Save
+                                        <i class="fa-save fa-solid"></i>
+                                    </button>
+                                    <button type="button"
+                                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-100px">Reset
+                                        <i class="fa-refresh  fa-solid"></i>
                                     </button>
                                 </div>
+                            </div>
+                        </div>
+                        <div id="reportResults" class="mt-4"></div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-lg-2 col-sm-6">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6">
+                                    Type
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6">
+                                <div class="form-check d-flex">
+                                    <input class="form-check-input h-20px w-20px mt-1" type="radio"
+                                        name="flexRadioDefault2" id="flexRadioDefault2">
+                                    <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="flexRadioDefault2">
+                                        Auto Roster
+                                    </p>
+                                </div>
+                            </div>
 
-                                <div class="data-table table-responsive">
-                                    <table class="table dataTable no-footer mt-4 tableStandard" id="conditionsTable">
-                                        <thead>
+                            <div class="col-lg-3 col-sm-6 d-flex">
+                                <div class="form-check d-flex">
+                                    <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
+                                        id="manual_roster" name="manual_roster">
+                                    <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="manual_roster">
+                                        Manual Roster
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-3 col-sm-6 d-flex">
+                                <div class="form-check d-flex">
+                                    <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
+                                        id="include_roster_staff" name="include_roster_staff">
+                                    <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="include_roster_staff">
+                                        Include Rostered Staff
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-lg-2 col-sm-6">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6">
+                                    Staff Settings
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 d-flex">
+                                <label class="w-150px mt-1">Max Hours</label>
+                                <div class="input-group">
+                                    <input required type="text" name="max_hours" autocomplete="off"
+                                        class="input rounded w-200px h-25px" id="max_hours" value="4">
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 d-flex">
+                                <label class="w-150px mt-1">Min Hours</label>
+                                <div class="input-group">
+                                    <input required type="text" name="min_hours" autocomplete="off"
+                                        class="input rounded w-200px h-25px" id="min_hours" value="3">
+                                </div>
+                            </div>
+
+                            <div class="col-lg-4 col-sm-6 d-flex">
+                                <label class="w-200px mt-1">Min Rest Time</label>
+                                <div class="input-group">
+                                    <input required type="text" name="min_res_time" autocomplete="off"
+                                        class="input rounded w-200px h-25px" id="min_res_time" value="10.5">
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-6">
+                            <div class="col-lg-2 col-sm-6">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6">
+                                    Other Setting
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 d-flex">
+                                <div class="form-check d-flex">
+                                    <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
+                                        id="airport_license" name="airport_license">
+                                    <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="airport_license">
+                                        Airport License Check
+                                    </p>
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 d-flex">
+                                <div class="form-check d-flex">
+                                    <input class="form-check-input h-20px w-20px mt-1" type="checkbox" value="1"
+                                        id="airline_license" name="airline_license">
+                                    <p class="form-check-label text-dark fs-6 ms-2 mt-1" for="airline_license">
+                                        Airline License Check
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-lg-2 col-sm-6">
+                                <div class="blueBtn w-100 rounded text-center py-1 fs-6">
+                                    Manual Staff Assignment
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 d-flex">
+                                <label class="w-150px mt-1">Date</label>
+                                <div class="input-group">
+                                    <input required="" type="text" name="text" autocomplete="off"
+                                        class="input rounded w-200px h-25px" value="" id="name">
+                                </div>
+                            </div>
+                            <div class="col-lg-3 col-sm-6 d-flex">
+                                <label class="w-100px mt-1">Flights</label>
+                                <div class="input-group w-200px">
+                                    <select autocomplete="off" class="input rounded w-200px h-25px">
+
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 col-sm-6 d-flex">
+                                <div class="mt-n2 d-flex" role="group" aria-label="Basic example">
+                                    <button type="button"
+                                        class="submitButton h-30px submitButton-info w-90px d-flex justify-content-between align-items-center ps-3">Load
+                                        Flights
+                                        {{-- <div
+                                            class="icon-box bg-white rounded-circle p-1  d-flex justify-content-center align-items-center ms-1">
+                                            <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-15px h-15px"  viewBox="0 0 512.000000 512.000000"
+                                            preserveAspectRatio="xMidYMid meet">
+
+                                        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)"
+                                        fill="#000000" stroke="none">
+                                        <path d="M2525 5105 c-225 -49 -410 -234 -461 -462 -21 -96 -15 -240 15 -334
+                                        81 -255 349 -434 622 -415 153 10 267 59 378 162 129 119 193 263 194 439 1
+                                        118 -13 183 -60 284 -49 104 -168 224 -273 275 -128 62 -279 81 -415 51z"/>
+                                        <path d="M1051 4424 c-90 -30 -162 -77 -228 -147 -106 -112 -153 -228 -153
+                                        -379 0 -169 48 -286 165 -403 112 -113 236 -165 392 -165 158 0 286 53 399
+                                        166 112 111 164 238 164 397 0 156 -52 280 -165 392 -117 118 -234 165 -405
+                                        165 -75 0 -111 -6 -169 -26z"/>
+                                        <path d="M4028 4136 c-48 -13 -62 -21 -111 -65 -99 -89 -100 -259 -2 -356 57
+                                        -58 117 -79 203 -73 135 10 231 113 232 248 0 166 -162 291 -322 246z"/>
+                                        <path d="M511 2959 c-197 -35 -375 -225 -400 -429 -27 -212 55 -386 243 -513
+                                        104 -70 297 -89 428 -43 149 53 281 191 323 340 20 68 22 212 5 277 -30 110
+                                        -127 239 -229 303 -95 60 -247 87 -370 65z"/>
+                                        <path d="M4584 2736 c-188 -87 -238 -331 -99 -484 20 -23 62 -54 93 -69 76
+                                        -37 182 -39 257 -5 248 113 238 461 -17 567 -59 24 -172 20 -234 -9z"/>
+                                        <path d="M1094 1465 c-191 -60 -324 -241 -324 -440 0 -129 48 -241 141 -330
+                                        103 -98 244 -145 377 -125 118 18 179 48 262 129 247 242 148 651 -186 765
+                                        -57 19 -209 20 -270 1z"/>
+                                        <path d="M3968 1357 c-150 -63 -234 -194 -226 -351 6 -131 82 -244 204 -306
+                                        37 -18 69 -25 134 -28 118 -5 183 19 266 102 83 83 107 148 102 266 -5 97 -27
+                                        154 -91 226 -90 102 -265 143 -389 91z"/>
+                                        <path d="M2565 806 c-75 -19 -132 -52 -192 -112 -232 -232 -102 -630 225 -686
+                                        130 -22 256 19 352 115 81 80 120 173 120 282 0 268 -247 465 -505 401z"/>
+                                        </g>
+                                        </svg>
+                                        </div> --}}
+                                    </button>
+                                    <button type="button"
+                                        class="submitButton h-30px submitButton w-100px d-flex justify-content-between align-items-center">Add
+                                        Flight
+                                        <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                    </button>
+                                    <button type="button"
+                                        class="submitButton h-30px w-85px d-flex justify-content-between align-items-center">Add
+                                        all
+                                        <i class="ki-duotone ki-plus-circle fs-2 text-white">
+                                            <span class="path1"></span>
+                                            <span class="path2"></span>
+                                        </i>
+                                    </button>
+                                    <button id="saveReportButton"
+                                        class="submitButton h-30px submitButton-green w-125px d-flex justify-content-between align-items-center text-nowrap">Save
+                                        Changes
+                                        <i class="fa-save fa-solid"></i>
+                                    </button>
+                                    {{-- <button type="button" class="submitButton h-30px w-100px" id="saveReportButton">Save Changes</button> --}}
+
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                    <hr>
+                    <div class="flights-content px-3">
+                        <div id="loader" style="display:none;text-align: center;">
+                            <img src="https://media0.giphy.com/media/y1ZBcOGOOtlpC/200w.gif?cid=82a1493b7y99egos9cm4yks2287tujcyx51sgri7dhhvmzy1&ep=v1_gifs_related&rid=200w.gif&ct=g"
+                                alt="">
+                        </div>
+                        <div id="reportResult">
+                            @include('pages.apps.hr-module.staff-roaster.partial.flights-service')
+                        </div>
+                        <input type="hidden" name="airport_id" id="airport_id" value="">
+                        <input type="hidden" name="airline_ids[]" id="airline_ids" value="">
+                        <input type="hidden" name="fromDate" id="from_date" value="">
+                        <input type="hidden" name="toDate" id="to_date" value="">
+                        <input type="hidden" name="time_zone" id="time_zone" value="">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <button type="button" id="loadMoreBtn" data-next-page="" class="submitButton"> Load
+                                    More</button>
+                            </div>
+                        </div>
+
+                        @include('pages.apps.hr-module.staff-roaster.partial.published-staff-list')
+                    </div>
+                </div>
+            @endcan
+            @can('Trainigs And Office Dutie')
+                <div class="tab-pane fade" id="TrainingsandOfficeDuties" role="tabpanel"
+                    aria-labelledby="trainingsTab-tab">
+                    <button type="button" class="addOfficeDuties btn btn-sm btn-primary" style="float: right;">Create</button>
+                    @include('pages.apps.hr-module.staff-roaster.add-office-duties')
+                    <ul id="airlineTabList"  class="nav nav-tabs nav-line-tabs mb-3" role="tablist" >
+                        @foreach ($handling_airlines as $handling_airline)
+                            <li class="nav-item-inner ms-2" role="presentation">
+                                <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
+                                    role="tab" aria-selected="false" href="javascript:void(0);"
+                                    data-airport-id="{{ $handling_airline->id }}"
+                                    onclick="loadEmployees({{ $handling_airline->id }})">
+                                    {{ $handling_airline->iata_code }}
+                                    <span class="underline"></span>
+                                </a>
+                            </li>
+                        @endforeach
+                    </ul>
+                    <ul class="nav nav-tabs nav-line-tabs mb-3" role="tablist">
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative active"
+                            role="tab" aria-selected="true" href="#List" data-bs-toggle="tab">
+                            List
+                    <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
+                            role="tab" aria-selected="false" href="#CreateMultiple" data-bs-toggle="tab">
+                            Create
+                    <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
+                            role="tab" aria-selected="false" href="#Query" data-bs-toggle="tab">
+                            Query
+                    <span class="underline"></span>
+                        </a>
+                    </li>
+                    <li class="nav-item-inner ms-2" role="presentation">
+                        <a class="nav-link subNav rounded-0 py-2 px-2 bg-transparent fs-6 mt-2 text-dark border-0 position-relative"
+                            role="tab" aria-selected="false" href="#Conditions" data-bs-toggle="tab">
+                            Condition
+                    <span class="underline"></span>
+                        </a>
+                    </li>
+                </ul>
+
+                    <div class="tab-content">
+                        <div class="tab-pane fade show active" id="List" role="tabpanel"
+                            aria-labelledby="flightsTab-tab">
+
+                            <div class="data-table table-responsive align-middle mb-5">
+                                <table class="table align-middle w-100 tableStandard" id="emailGroupsTable">
+                                    <thead class="text-center">
+                                        <tr>
+                                            <th class="px-5">No</th>
+                                            <th class="px-5" nowrap="nowrap">Staff No</th>
+                                            <th class="px-5" nowrap="nowrap">First Name</th>
+                                            <th class="px-5" nowrap="nowrap">Last Name</th>
+                                            <th class="px-5" nowrap="nowrap">Position</th>
+                                            <th class="px-5" nowrap="nowrap">Cost Center</th>
+                                            <th class="px-5 text-nowrap">Company</th>
+                                            <th class="px-5 text-nowrap">Base</th>
+                                            <th class="px-5 text-nowrap">Condition</th>
+                                            <th class="px-5 text-nowrap">Airline</th>
+                                            <th class="px-5 text-nowrap">Shift</th>
+                                            <th class="px-5 text-nowrap">From</th>
+                                            <th class="px-5 text-nowrap">To</th>
+                                            <th class="px-5 text-nowrap">Actual Time In</th>
+                                            <th class="px-5 text-nowrap">Acutal Time Out</th>
+                                            <th class="px-5 text-nowrap">RMKS</th>
+                                            <th class="px-5 text-nowrap">Created at</th>
+                                            <th class="px-5 text-nowrap">Updated by</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @foreach ($listData as $data)
                                             <tr>
-                                                <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                                                <th class="text-start align-middle text-nowrap px-5">Name</th>
-                                                <th class="text-center align-middle text-nowrap px-5 w-25">Action</th>
+                                                <td style="text-align:start !important">{{ $loop->iteration }}</td>
+                                                <td style="text-align:start !important">{{ $data->staff_no }}</td>
+                                                <td style="text-align:start !important" class="text-start">
+                                                    {{ $data->first_name }} </td>
+                                                <td style="text-align:start !important" class="text-start">
+                                                    {{ $data->last_name }}</td>
+                                                <td style="text-align:start !important" class="text-nowrap text-start">
+                                                    {{ $data->position_name }}</td>
+                                                <td style="text-align:start !important"></td>
+                                                <td style="text-align:start !important" class="text-nowrap">
+                                                    {{ $data->company }}</td>
+                                                <td style="text-align:start !important">{{ $data->airline->iata??'' }}
+                                                </td>
+                                                <td style="text-align:start !important" class="text-nowrap text-start">
+                                                    {{ $data->condition_name }}
+                                                </td>
+                                                <td style="text-align:start !important">{{ $data->airline->icao??'' }}
+                                                </td>
+                                                <td style="text-align:start !important" class="text-nowrap">
+                                                    {{ $data->shift->shift_name??'' }}</td>
+                                                <td style="text-align:start !important" class="text-nowrap">
+                                                    {{ $data->time_in }}</td>
+                                                <td style="text-align:start !important" class="text-nowrap">
+                                                    {{ $data->time_out }}</td>
+                                                <td style="text-align:start !important" class="text-nowrap">
+                                                    {{ $data->actual_time_in }}</td>
+                                                <td style="text-align:start !important" class="text-nowrap">
+                                                    {{ $data->actual_time_out }}</td>
+                                                <td style="text-align:start !important">{{ $data->remark }}</td>
+                                                <td style="text-align:start !important" class="text-nowrap">
+                                                    {{ $data->created_at ? $data->created_at->format('Y-m-d H:i:s') : 'N/A' }}
+                                                </td>
+                                                <td style="text-align:start !important" class="text-nowrap">
+                                                    {{ $data->updated_at ? $data->updated_at->format('Y-m-d H:i:s') : 'N/A' }}
+                                                </td>
                                             </tr>
-                                        </thead>
-                                        <tbody>
-                                            @foreach ($conditions as $condition)
-                                                <tr>
-                                                    <td>{{ $loop->iteration }}</td>
-                                                    <td style="text-align: start !important">{{ $condition->name }}
-                                                    </td>
-                                                    <td>
-                                                        <div class="btn-group btn-group-sm" role="group">
-                                                            <button class="editBtn rounded-start editCondition"
-                                                                data-id="{{ $condition->id }}"
-                                                                data-name="{{ $condition->name }}"
-                                                                data-bs-toggle="modal"
-                                                                data-bs-target="#CreateCondition">
-                                                                Edit
-                                                            </button>
-                                                            <button class="deleteBtn rounded-end"
-                                                                data-bs-toggle="modal"
-                                                                data-bs-target="#">Delete</button>
-                                                        </div>
-                                                    </td>
-                                                </tr>
-                                            @endforeach
-                                        </tbody>
-                                    </table>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                                <div class="tab-pane fade" id="Query">
+                                    @include('pages.apps.hr-module.staff-roaster.query')
                                 </div>
 
-                                <!-- Modal for Adding/Editing a Condition -->
-                                <div class="modal fade" id="CreateCondition" tabindex="-1" role="dialog"
-                                    aria-labelledby="conditionLabel" aria-hidden="true">
-                                    <div class="modal-dialog" role="document">
-                                        <div class="modal-content bg-light">
-                                            <form method="POST" id="conditionForm">
-                                                @csrf
-                                                <!-- Hidden input for condition ID (for edit) -->
-                                                <input type="hidden" id="condition_id" name="condition_id">
+                                <div class="tab-pane fade" id="Conditions">
+                                    <div class="add-button col-11 col-lg-3 mt-2 text-md-start">
+                                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium"
+                                            data-bs-toggle="modal" data-bs-target="#CreateCondition">
+                                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                                            Add New Condition
+                                        </button>
+                                    </div>
 
-                                                <div class="modal-header darkbluebg text-white px-2 py-0">
-                                                    <h5 class="modal-title fs-6 text-white fw-bold" id="modalTitle">
-                                                        Add
-                                                        New Conditionnn</h5>
-                                                    <button type="button"
-                                                        class="close w-30px rounded-circle deleteBtn"
-                                                        data-bs-dismiss="modal" aria-label="Close">
-                                                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                                                    </button>
-                                                </div>
+                                    <div class="data-table table-responsive">
+                                        <table class="table dataTable no-footer mt-4 tableStandard" id="conditionsTable">
+                                            <thead>
+                                                <tr>
+                                                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                                                    <th class="text-start align-middle text-nowrap px-5">Name</th>
+                                                    <th class="text-center align-middle text-nowrap px-5 w-25">Action</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                @foreach ($conditions as $condition)
+                                                    <tr>
+                                                        <td>{{ $loop->iteration }}</td>
+                                                        <td style="text-align: start !important">{{ $condition->name }}
+                                                        </td>
+                                                        <td>
+                                                            <div class="btn-group btn-group-sm" role="group">
+                                                                <button class="editBtn rounded-start editCondition"
+                                                                    data-id="{{ $condition->id }}"
+                                                                    data-name="{{ $condition->name }}"
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#CreateCondition">
+                                                                    Edit
+                                                                </button>
+                                                                <button class="deleteBtn rounded-end"
+                                                                    data-bs-toggle="modal"
+                                                                    data-bs-target="#">Delete</button>
+                                                            </div>
+                                                        </td>
+                                                    </tr>
+                                                @endforeach
+                                            </tbody>
+                                        </table>
+                                    </div>
 
-                                                <div class="modal-body py-2">
-                                                    <div class="row">
-                                                        <div class="col-sm-12 d-flex my-5">
-                                                            <label class="w-175px">Condition Name</label>
-                                                            <div class="input-group">
-                                                                <input required="" name="condition_name"
-                                                                    id="condition_name" type="text"
-                                                                    autocomplete="off" class="input rounded">
+                                    <!-- Modal for Adding/Editing a Condition -->
+                                    <div class="modal fade" id="CreateCondition" tabindex="-1" role="dialog"
+                                        aria-labelledby="conditionLabel" aria-hidden="true">
+                                        <div class="modal-dialog" role="document">
+                                            <div class="modal-content bg-light">
+                                                <form method="POST" id="conditionForm">
+                                                    @csrf
+                                                    <!-- Hidden input for condition ID (for edit) -->
+                                                    <input type="hidden" id="condition_id" name="condition_id">
+
+                                                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                                                        <h5 class="modal-title fs-6 text-white fw-bold" id="modalTitle">
+                                                            Add
+                                                            New Conditionnn</h5>
+                                                        <button type="button"
+                                                            class="close w-30px rounded-circle deleteBtn"
+                                                            data-bs-dismiss="modal" aria-label="Close">
+                                                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                                                        </button>
+                                                    </div>
+
+                                                    <div class="modal-body py-2">
+                                                        <div class="row">
+                                                            <div class="col-sm-12 d-flex my-5">
+                                                                <label class="w-175px">Condition Name</label>
+                                                                <div class="input-group">
+                                                                    <input required="" name="condition_name"
+                                                                        id="condition_name" type="text"
+                                                                        autocomplete="off" class="input rounded">
+                                                                </div>
                                                             </div>
                                                         </div>
                                                     </div>
-                                                </div>
 
-                                                <div class="modal-footer pt-0">
-                                                    <button type="button" id="submitCondition" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
-                                                </div>
-                                            </form>
-                                            <div id="response-message" class="alert d-none"></div>
+                                                    <div class="modal-footer pt-0">
+                                                        <button type="button" id="submitCondition" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
+                                                    </div>
+                                                </form>
+                                                <div id="response-message" class="alert d-none"></div>
+                                            </div>
                                         </div>
                                     </div>
+
                                 </div>
 
-                            </div>
-
+                    </div>
                 </div>
-            </div>
+            @endcan
+
             <div class="modal fade" id="EditQuery" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel" aria-hidden="true">
                 <div class="modal-dialog" role="document">
                     <div class="modal-content bg-light">
@@ -667,72 +675,74 @@
                     </div>
                 </div>
             </div>
+            @can('Load And Publish')
             {{-- @dd($selectedRoster); --}}
-            <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish"
-                role="tabpanel" aria-labelledby="publishTab-tab">
+                <div class="tab-pane fade {{ request()->has('key') ? 'show active' : '' }}" id="LoadAndPublish"
+                    role="tabpanel" aria-labelledby="publishTab-tab">
 
-                <div class="row mt-4">
-                    <div class="col-lg-4 col-sm-6 d-flex">
-                        <label class="w-75px">Flights</label>
-                        <div class="input-group">
-                            <select id="flightSelect" class="input rounded h-25px">
-                                @php
-                                    // Get airport IDs and their details
-                                    $airportIdsselected = $draftPublishedAirline->pluck('id')->toArray();
-                                    $airportIds = $draftPublishedAirline->pluck('airport_id');
-                                    $airports = DB::table('airports')->whereIn('id', $airportIds)->get()->keyBy('id');
-                                    $currentDate = \Carbon\Carbon::now()->format('d/M/y');
-                                    $selectedRosterId = $selectedRoster && $selectedRoster->id ?? null;
-                                @endphp
-                                <option value="" selected>Select</option>
-                                @foreach ($draftPublishedAirline as $key => $value)
+                    <div class="row mt-4">
+                        <div class="col-lg-4 col-sm-6 d-flex">
+                            <label class="w-75px">Flights</label>
+                            <div class="input-group">
+                                <select id="flightSelect" class="input rounded h-25px">
                                     @php
-                                        $airport = $airports->get($value->airport_id);
-                                        $statusText = $value->status == 1 ? 'Published' : 'Draft';
-                                        $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
-                                        $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
-                                        $encryptedId = encrypt($value->id);
-
-                                        // Check if the current value is the selected one
-                                        $isSelected = $value->id == $selectedRosterId ? 'selected' : '';
+                                        // Get airport IDs and their details
+                                        $airportIdsselected = $draftPublishedAirline->pluck('id')->toArray();
+                                        $airportIds = $draftPublishedAirline->pluck('airport_id');
+                                        $airports = DB::table('airports')->whereIn('id', $airportIds)->get()->keyBy('id');
+                                        $currentDate = \Carbon\Carbon::now()->format('d/M/y');
+                                        $selectedRosterId = $selectedRoster && $selectedRoster->id ?? null;
                                     @endphp
-                                    <option value="{{ $encryptedId }}" {{ $isSelected }}>
-                                        {{ $selectedRosterId }} - {{ $airport->iata_code }} | {{ $statusText }} on:
-                                        {{ $currentDate }} | From: {{ $fromDate }} To: {{ $toDate }}
-                                    </option>
-                                @endforeach
-                            </select>
+                                    <option value="" selected>Select</option>
+                                    @foreach ($draftPublishedAirline as $key => $value)
+                                        @php
+                                            $airport = $airports->get($value->airport_id);
+                                            $statusText = $value->status == 1 ? 'Published' : 'Draft';
+                                            $fromDate = \Carbon\Carbon::parse($value->from)->format('d/M/y');
+                                            $toDate = \Carbon\Carbon::parse($value->to)->format('d/M/y');
+                                            $encryptedId = encrypt($value->id);
 
+                                            // Check if the current value is the selected one
+                                            $isSelected = $value->id == $selectedRosterId ? 'selected' : '';
+                                        @endphp
+                                        <option value="{{ $encryptedId }}" {{ $isSelected }}>
+                                            {{ $selectedRosterId }} - {{ $airport->iata_code }} | {{ $statusText }} on:
+                                            {{ $currentDate }} | From: {{ $fromDate }} To: {{ $toDate }}
+                                        </option>
+                                    @endforeach
+                                </select>
+
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="col-lg-3 col-sm-6 d-flex">
-                        <div class="mt-n2" role="group" aria-label="Basic example">
+                        <div class="col-lg-3 col-sm-6 d-flex">
+                            <div class="mt-n2" role="group" aria-label="Basic example">
 
-                            <button type="button" id="loadFlightsBtn"
-                                class="submitButton submitButton-yellow w-100px mt-1">Load Flights</button>
-                            @if (isset($selectedRoster))
-                                @php
-                                    $rosterStatus = DB::table('rosters')
-                                        ->where('id', $selectedRoster->id)
-                                        ->where('type', '=', 1)
-                                        ->first();
-                                @endphp
-                                @if ($rosterStatus && $rosterStatus->status == 0)
-                                    <button type="button" id="publishBtn"
-                                        class="submitButton submitButton-green w-100px mt-1">Publish</button>
+                                <button type="button" id="loadFlightsBtn"
+                                    class="submitButton submitButton-yellow w-100px mt-1">Load Flights</button>
+                                @if (isset($selectedRoster))
+                                    @php
+                                        $rosterStatus = DB::table('rosters')
+                                            ->where('id', $selectedRoster->id)
+                                            ->where('type', '=', 1)
+                                            ->first();
+                                    @endphp
+                                    @if ($rosterStatus && $rosterStatus->status == 0)
+                                        <button type="button" id="publishBtn"
+                                            class="submitButton submitButton-green w-100px mt-1">Publish</button>
+                                    @endif
                                 @endif
-                            @endif
 
 
+                            </div>
                         </div>
                     </div>
+                    @if (request()->has('key'))
+                        {{-- Include the specific partial Blade file --}}
+                        @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
+                    @endif
                 </div>
-                @if (request()->has('key'))
-                    {{-- Include the specific partial Blade file --}}
-                    @include('pages.apps.hr-module.staff-roaster.partial.staff-list')
-                @endif
-            </div>
+            @endcan
         </div>
 
     </div>
@@ -958,7 +968,7 @@
 
                             },
                             error: function() {
-                                alert('Something went wrong! Please try again.');
+                                // alert('Something went wrong! Please try again.');
                                 $('#loadMoreBtn').text('Load More').attr('disabled',
                                     false); // Re-enable the button on error
                             }
@@ -1141,44 +1151,9 @@
                 //     $('#CreateCondition').modal('show');
                 // });
             });
-        </script>
-
-        <script>
-            function loadEmployees(airportId) {
-                // Set the selected airport ID in the hidden input
-                $('#selectedAirportId').val(airportId);
-                $('#multipleAirportId').val(airportId);
-
-                // Remove active class from all tabs
-                $('.nav-link').removeClass('active');
-
-                // Add active class to the clicked tab
-                $('[data-airport-id="' + airportId + '"]').addClass('active');
-
-
-                // Make an AJAX request to fetch employees based on the selected airport
-                $.ajax({
-                    url: '{{ route('admin.getEmployeesByAirport') }}', // Replace with your route
-                    type: 'GET',
-                    data: {
-                        airport_id: airportId
-                    },
-                    success: function(response) {
-                        // Update the employees dropdown
-                        let employeeDropdown = $('select[name="employee_id[]"]');
-                        employeeDropdown.empty(); // Clear the dropdown
-                        employeeDropdown.append('<option>SELECT</option>'); // Add default option
-
-                        $.each(response.employees, function(key, employee) {
-                            employeeDropdown.append('<option value="' + employee.id + '">' + employee.user
-                                .airport.iata_code + '-' + employee.first_name + '-' + employee
-                                .last_name + '</option>');
-                        });
-                    }
-                });
-            }
             document.getElementById("airlineTabList").style.display = "none";
-
         </script>
+
+        
     @endpush
 </x-fullscreen-layout>

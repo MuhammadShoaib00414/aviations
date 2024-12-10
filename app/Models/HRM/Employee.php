@@ -417,4 +417,21 @@ class Employee extends Model
 
         return $notAvailable;
     }
+
+    public function hasNotAvailableDate($flightDateTime, $employee)
+    {
+        // Parse the flight date and time
+        $flightTime = \Carbon\Carbon::parse($flightDateTime)->format('Y-m-d');
+       
+
+        // Check if the employee is unavailable on the same day and within the time range
+        $notAvailableDate = \DB::table('hrm_employee_not_availability')
+            ->where('employee_id', $employee->id)
+            ->where('from_date_time', '<=', $flightTime)
+            ->where('to_date_time', '>=', $flightTime)
+            ->exists();
+
+        return $notAvailableDate; // Add the semicolon here
+    }
+
 }

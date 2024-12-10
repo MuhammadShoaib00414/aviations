@@ -37,9 +37,9 @@
 
                         <div class="col-lg-4 col-md-6 col-sm-6">
                             <div class="form-group">
-                                {{ Form::label('amount', __('Amount'), ['class' => 'form-label mb-0']) }}
+                                {{ Form::label('Attach Document', __('Attach Document'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
-                                    {{ Form::number('amount', '', ['class' => 'input rounded h-25px', 'required' => 'required', 'step' => '0.01', 'placeholder' => __('Enter Amount')]) }}
+                                    <input type="file" class="input rounded h-25px"/>
                                 </div>
 
                             </div>
@@ -107,6 +107,24 @@
                                 {{ Form::label('Warranty', __('warranty'), ['class' => 'form-label mb-0']) }}
                                 <div class="form-icon-user">
                                     {{ Form::text('warranty', null, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Warranty')]) }}
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-6 mt-4">
+                            <div class="form-group">
+                                {{ Form::label('Purchase value', __('Purchase value'), ['class' => 'form-label mb-0']) }}
+                                <div class="form-icon-user">
+                                    {{ Form::Number('Purchase value', null, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Purchase value')]) }}
+                                </div>
+
+                            </div>
+                        </div>
+                        <div class="col-lg-4 col-md-6 col-sm-6 mt-4">
+                            <div class="form-group">
+                                {{ Form::label('Current book value', __('Current book value'), ['class' => 'form-label mb-0']) }}
+                                <div class="form-icon-user">
+                                    {{ Form::Number('Current book value', null, ['class' => 'input rounded h-25px', 'placeholder' => __('Enter Current book value')]) }}
                                 </div>
 
                             </div>

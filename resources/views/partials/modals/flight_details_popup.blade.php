@@ -61,7 +61,7 @@
     #kt_modal_scrollable_2 span.label.font-sm.label-primary {color: #fff;background-color: #004dcc !important;border-color: #004dcc !important;}
     #kt_modal_scrollable_2 span.label.label-warning {color: #fff;background-color: #e27d00 !important;border-color: #e27d00 !important;}
     #kt_modal_scrollable_2 span.label.label-success {color: #fff;background-color: #0c9a1b !important;border-color: #0c9a1b !important;}
-    #kt_modal_scrollable_2 .label {display: inline;padding: 0.2em 0.6em 0.3em;font-size: 75%;font-weight: 700;line-height: 1;color: #fff;text-align: center;white-space: nowrap;vertical-align: baseline;border-radius: 0.25em;}
+    #kt_modal_scrollable_2 .label {display: inline;padding: 0em 0.6em;font-size: 75%;font-weight: 700;line-height: 1;color: #fff;text-align: center;white-space: nowrap;vertical-align: baseline;border-radius: 0.25em;}
     #kt_modal_scrollable_2 .table-bordered,
     #kt_modal_scrollable_2 .table-bordered>tbody>tr>td,
     #kt_modal_scrollable_2 .table-bordered>tbody>tr>th,
@@ -74,6 +74,12 @@
     #kt_modal_scrollable_2 table.table>tbody>tr.sla-header>td {background-color: #dbffdc;}
     #kt_modal_scrollable_2 span.label.label-primary {color: #fff;background-color: #004dcc !important;border-color: #004dcc !important;}
     #kt_modal_scrollable_2 .margin-left-10 {margin-left: 10px !important;}
+    #sodTable tr {
+        background-color: white !important
+    }
+    #sodTable td {
+        padding: 1px 11px !important;
+    }
 </style>
 <div class="modal fade modal" tabindex="-1" id="kt_modal_scrollable_2" style="z-index: 9999;">
     <div class="modal-dialog modal-xl modal-dialog-scrollable mobileModal" style="width: 52%;">

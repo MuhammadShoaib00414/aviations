@@ -1,16 +1,29 @@
 <x-default-layout>
     <style>
-        .input:focus ~ label, input:valid ~ label, select:valid ~ label, textarea:valid ~ label {
+        .input:focus~label,
+        input:valid~label,
+        select:valid~label,
+        textarea:valid~label {
             transform: translateY(0%) scale(0.95) !important;
             background-color: #ffffff;
             padding: 0rem;
             color: #032e66;
             height: 7px;
         }
+
+        .select-all-container {
+            text-align: right;
+            /* Align the Select All checkbox to the right */
+        }
     </style>
+
+
     @section('title')
-        User Admin
+    User Admin
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+    </div>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -35,7 +48,7 @@
                 </div>
                 <div class="col mx-4 mt-4  ">
                     <label class="ms-2 mb-0">Department</label>
-                    <select class="input rounded h-25px" >
+                    <select class="input rounded h-25px">
                         <option>Finance</option>
                         <option>HR</option>
                         <option>Management</option>
@@ -58,40 +71,11 @@
                 <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
                     <button type="submit" class="submitButton mx-0 submitButton-red">
                         Reset
-                 <i class="fa-refresh  fa-solid"></i>   </button>
+                    </button>
                 </div>
                 <div class="col-lg-1 col-sm-6 mt-1 px-1">
-                    <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px">
-                        Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
-
-                                        <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
-                                        <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
-                                        40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
-                                        -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
-                                        20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
-                                        45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
-                                        -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z"></path>
-                                        <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
-                                        49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
-                                        -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
-                                        96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
-                                        -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
-                                        24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
-                                        -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
-                                        115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
-                                        <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
-                                        -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
-                                        -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
-                                        -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
-                                        202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
-                                        105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
-                                        154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
-                                        -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
-                                        -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
-                                        23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
-                                        </g>
-                                        </svg>
+                    <button type="submit" class="submitButton mx-0">
+                        Generate
                     </button>
                 </div>
             </div>
@@ -100,27 +84,27 @@
     <div class="row mt-2">
         <div class="col searchCol ms-7">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <i>
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                       class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                    class="input rounded py-2 w-250px ps-4" placeholder="Search">
             </div>
         </div>
         <div class="col-sm-5 mt-1 pe-lg-8">
             <div class="d-flex justify-content-end exportBtns pe-4">
-                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-up fs-2">
+                <button type="button" class="btn btn-primary btn-sm  me-5" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
                     Export
                 </button>
                 <div id="kt_datatable_export_menu"
-                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                     data-kt-menu="true">
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
                     <div class="menu-item px-3">
                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
                     </div>
@@ -136,8 +120,8 @@
                 </div>
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
+                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-filter fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
@@ -145,7 +129,7 @@
                         Filters
                     </button>
                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                         id="kt-toolbar-filter">
+                        id="kt-toolbar-filter">
                         <div class="px-7 py-5">
                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                         </div>
@@ -155,7 +139,7 @@
                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                     <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                            id="filter_status">
+                                        id="filter_status">
 
                                         <option selected="" value="Y">Online</option>
                                         <option value="N">Offline</option>&gt;
@@ -165,9 +149,9 @@
 
                             <div class="d-flex justify-content-end">
                                 <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                        data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
                                 <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                        data-kt-docs-table-filter="filter">Apply</button>
+                                    data-kt-docs-table-filter="filter">Apply</button>
                             </div>
                         </div>
                     </div>
@@ -178,100 +162,482 @@
     <div class="data-table table-responsive  ">
         <table id="userTable" class="table  dataTable no-footer mt-4 align-middle tableStandard">
             <thead>
-            <tr>
-                <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                <th class="text-center align-middle text-nowrap px-5">Picture</th>
-                <th class="text-center align-middle text-nowrap px-5">First Name</th>
-                <th class="text-center align-middle text-nowrap px-5">Last Name</th>
-                <th class="text-center align-middle text-nowrap px-5">Email</th>
-                <th class="text-center align-middle text-nowrap px-5">Base</th>
-                <th class="text-center align-middle text-nowrap px-5">User Role</th>
-                <th class="text-center align-middle text-nowrap px-5">Department</th>
-                <th class="text-center align-middle text-nowrap px-5">Position</th>
-                <th class="text-center align-middle text-nowrap px-5">Status</th>
-                <th class="text-center align-middle text-nowrap px-5">Privilige</th>
-                <th class="text-center align-middle text-nowrap px-5">Modules</th>
-            </tr>
+                <tr>
+                    <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                    <th class="text-center align-middle text-nowrap px-5">Picture</th>
+                    <th class="text-center align-middle text-nowrap px-5">First Name</th>
+                    <th class="text-center align-middle text-nowrap px-5">Last Name</th>
+                    <th class="text-center align-middle text-nowrap px-5">Email</th>
+                    <th class="text-center align-middle text-nowrap px-5">Base</th>
+                    <th class="text-center align-middle text-nowrap px-5">User Role</th>
+                    <th class="text-center align-middle text-nowrap px-5">Department</th>
+                    <th class="text-center align-middle text-nowrap px-5">Position</th>
+                    <th class="text-center align-middle text-nowrap px-5">Status</th>
+                    <th class="text-center align-middle text-nowrap px-5">Privilige</th>
+                    <th class="text-center align-middle text-nowrap px-5">Modules</th>
+                    <th class="text-center align-middle text-nowrap px-5">Action</th>
+                </tr>
             </thead>
             <tbody>
 
                 @foreach($employees as $employee)
 
-                    <tr class="toggleRow">
-                        <td class="text-center align-middle text-nowrap px-5">{{ $loop->iteration }}</td>
-                        <td class="text-center align-middle text-nowrap px-5">
-                            <span class="theme-avtar">
-                                <img id="blah" width="35"
-                                     src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/' . $employee->user->avatar) : asset('uploads/avatar/avatar.png') }}" />
+                <tr class="toggleRow" data-id="{{ $employee->id }}">
+                    <td class="text-center align-middle text-nowrap px-5">{{ $loop->iteration }}</td>
+                    <td class="text-center align-middle text-nowrap px-5">
+                        <span class="theme-avtar">
+                            <img id="blah" width="35"
+                                src="{{ isset($employee->user) && !empty($employee->user->avatar) ? asset('uploads/avatar/' . $employee->user->avatar) : asset('uploads/avatar/avatar.png') }}" />
 
-                           </span>
-                        </td>
-                        <td class="text-center align-middle text-nowrap px-5">{{ $employee->first_name }}</td>
-                        <td class="text-center align-middle text-nowrap px-5">{{ $employee->last_name }}</td>
-                        <td class="text-center align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
-                        <td class="text-center align-middle text-nowrap px-5">
-                            @php
-                                $airport_name = DB::table('airports')
-                                    ->where('id', $employee->user?->airport_id)
-                                    ->first();
-                                if ($airport_name) {
-                                    echo $airport_name->iata_code;
-                                } else {
-                                    echo 'N/A';
-                                }
-                            @endphp
-                        </td>
-                        <td class="text-center align-middle text-nowrap px-5">
-                            {{ $employee->user->type }}
-                        </td>
-                        <td class="text-center align-middle text-nowrap px-5">{{ $employee->department->name ?? '-' }}</td>
-                        <td class="text-center align-middle text-nowrap px-5">{{ $employee->position->name ?? '-'}}</td>
-                        <td class="text-center align-middle text-nowrap px-5">
-                            @if($employee->is_active == 1)
-                                <span class="badge badge-light-success">Activated</span>
-                            @else
-                                <span class="badge badge-light-danger">Deactivated</span>
-                            @endif
-                        </td>
-                        <td class="text-center align-middle text-nowrap px-5">
-{{--                            <form action="{{ url('/update-privilege/'.$employee->id) }}" method="POST">--}}
-{{--                                @csrf--}}
-                                <div class="d-flex justify-content-center align-items-center">
-                                    <select name="privilege" class="form-select form-select-sm w-50">
-                                        <option value="admin" selected>Admin</option>
-                                        <option value="manager" >Manager</option>
-                                        <option value="staff" >Staff</option>
-                                    </select>
-                                    <button type="submit" class="btn btn-sm btn-success ms-2">Save</button>
-                                </div>
-{{--                            </form>--}}
-                        </td>
-                        <td class="text-center align-middle text-nowrap px-5">
-                            <span class="badge badge-primary rounded-pill">12</span>
-                        </td>
-                    </tr>
+                        </span>
+                    </td>
+                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->first_name }}</td>
+                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->last_name }}</td>
+                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->user->email }}</td>
+                    <td class="text-center align-middle text-nowrap px-5">
+                        @php
+                        $airport_name = DB::table('airports')
+                        ->where('id', $employee->user?->airport_id)
+                        ->first();
+                        if ($airport_name) {
+                        echo $airport_name->iata_code;
+                        } else {
+                        echo 'N/A';
+                        }
+                        @endphp
+                    </td>
+                    <td class="text-center align-middle text-nowrap px-5">
+                        {{ $employee->user->type }}
+                    </td>
+                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->department->name ?? '-' }}</td>
+                    <td class="text-center align-middle text-nowrap px-5">{{ $employee->position->name ?? '-'}}</td>
+                    <td class="text-center align-middle text-nowrap px-5">
+                        @if($employee->is_active == 1)
+                        <span class="badge badge-light-success">Activated</span>
+                        @else
+                        <span class="badge badge-light-danger">Deactivated</span>
+                        @endif
+                    </td>
+                    <td class="text-start toggleRow">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select name="privilege" class="input rounded w-200px h-25px" id="privilege_{{ $employee->id }}">
+                                <option value="" disabled selected>Select a role</option>
+                                @foreach($filteredRoles as $role)
+                                <option value="{{ $role->id }}" {{ $employee->user->type == $role->name ? 'selected' : '' }}>
+                                    {{ $role->name }}
+                                </option>
+                                @endforeach
+                            </select>
 
+                            <!-- <button type="button" class="btn btn-sm btn-success ms-2 save-btn" data-id="{{ $employee->id }}">Save</button>
+                              -->
+                            <button type="button" class="submitButton submitButton-green py-2 h-25px w-50px save-btn"
+                                data-id="{{ $employee->id }}"
+                                data-user-id="{{ $employee->user->id }}">Save</button>
+
+                        </div>
+                    </td>
+                    <td class="text-center align-middle text-nowrap px-5">
+                        <span class="badge badge-primary rounded-pill">12</span>
+                    </td>
+                    <td class="text-center align-middle text-nowrap px-5">
+                        <div class="d-flex justify-content-center align-items-center">
+                            <select name="user_actions" class="form-select form-select-sm w-50" id="user_actions_{{ $employee->id }}">
+                                <option value="">Select an action</option>
+                                <option value="Delete staff">Delete staff</option>
+                                <option value="Permanent delete staff">Permanent delete staff</option>
+                                <option value="Activate staff">Activate staff</option>
+                                <option value="Reset password">Reset password</option>
+                                <option value="Forget device">Forget device</option>
+                                <option value="Delete session">Delete session</option>
+                                <option value="Block IP">Block IP</option>
+                                <option value="View Logs">View Logs</option>
+                                <option value="View Demographics">View Demographics</option>
+                            </select>
+                            <!-- <button type="button" class="btn btn-sm btn-success ms-2 save-btn" data-id="{{ $employee->id }}">Save</button> -->
+                            <button type="button" class="btn btn-sm btn-success ms-2 save-btn"
+                                data-id="{{ $employee->id }}"
+                                data-user-id="{{ $employee->user->id }}">Save</button>
+
+                        </div>
+                    </td>
+
+                </tr>
+
+                <tr>
+                    <td colspan="13" class="p-0">
+                        <div class="data-table table-responsive align-top toggleTable">
+                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
+                                <thead>
+                                    <tr>
+                                        <th>Module</th>
+                                        <th>Sub Modules</th>
+                                        <th>Links</th>
+                                        <th>Sub Links</th>
+                                        <th colspan="4">Permissions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <!-- Dynamic permissions will be inserted here -->
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
                 @endforeach
 
             </tbody>
         </table>
     </div>
     @push('scripts')
-        <script>
-            $(document).ready(function() {
-                $('#userTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                    fixedHeader: true,
-                    scrollX: true,   // Enable horizontal scrolling
-                    fixedColumns: {
-                        leftColumns: 2,
+    <script>
+        //       $(document).ready(function() {
+        //     // Count header columns
+        //     const headerColumns = $('#userTable thead th').length;
+        //     console.log('Header columns:', headerColumns);
+
+        //     // Count columns in each body row
+        //     $('#userTable tbody tr').each(function(index) {
+        //         const rowColumns = $(this).find('td').length;
+        //         console.log(`Row ${index} columns:`, rowColumns);
+        //     });
+        // });
+
+
+
+        $(document).ready(function() {
+            $.fn.dataTable.ext.errMode = 'none';
+
+            $('#userTable').DataTable({
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 2,
+                    rightColumns: 3,
+                }
+            });
+        });
+
+
+        $(document).ready(function() {
+
+            $('.save-btn').on('click', function() {
+                let employeeId = $(this).data('id');
+                let selectedRoleId = $('#privilege_' + employeeId).val();
+                let userId = $(this).data('user-id');
+
+                let selectedPermissions = [];
+                $(this)
+                    .closest('tr')
+                    .next()
+                    .find('input[name="permissions[]"]:checked')
+                    .each(function() {
+                        selectedPermissions.push(parseInt($(this).val()));
+                    });
+
+                $.ajax({
+                    url: '{{ url("/update-user-type") }}/' + employeeId,
+                    type: 'POST',
+                    data: {
+                        _token: '{{ csrf_token() }}',
+                        privilege: selectedRoleId,
+                        permissions: selectedPermissions,
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            // alert('Role updated successfully!');
+                            location.reload();
+                        } else {
+                            alert('Failed to update the role.');
+                        }
+                    },
+                    error: function() {
+                        alert('An error occurred.');
                     },
                 });
             });
-        </script>
+
+
+        });
+
+
+        $(document).ready(function() {
+            $(".toggleTable").hide();
+
+            $(".toggleRow").on("click", function(e) {
+                if (!$(e.target).is("select, button, input, label")) {
+                    const permissionRow = $(this).closest("tr").next().find(".toggleTable");
+                    $(".toggleTable").not(permissionRow).slideUp(500);
+                    permissionRow.slideToggle(500);
+                }
+            });
+
+            $('select[name="privilege"]').change(function() {
+                let roleId = $(this).val();
+                let employeeId = $(this).closest("tr").data("id");
+
+                if (!roleId) return;
+
+                $.ajax({
+                    url: "{{ route('get-role-permissions') }}",
+                    method: "POST",
+                    data: {
+                        _token: "{{ csrf_token() }}",
+                        role_id: roleId,
+                        employee_id: employeeId
+                    },
+                    success: function(response) {
+                        if (response.success) {
+                            let permissionsHtml = "";
+
+                            response.permissionsByModule.forEach((module) => {
+                                permissionsHtml += `
+                <tr>
+                    <td rowspan="${module.row_span}">
+                        <input type="checkbox" value="${module.permission_id}" 
+                               name="permissions[]" 
+                               id="module-${module.permission_id}" 
+                               class="module-checkbox"
+                               data-module-id="${module.permission_id}"
+                               ${response.role_has_permissions.includes(module.permission_id) ? 'checked' : ''}>
+                        <label for="module-${module.permission_id}">${module.name}</label>
+                    </td>
+                `;
+
+                                module.children.forEach((subModule, subModuleIndex) => {
+                                    if (subModuleIndex > 0) permissionsHtml += `<tr>`;
+
+                                    permissionsHtml += `
+                    <td rowspan="${subModule.row_span}">
+                        <input type="checkbox" value="${subModule.permission_id}" 
+                               name="permissions[]" 
+                               id="submodule-${subModule.permission_id}" 
+                               class="submodule-checkbox"
+                               data-module-parent="${module.permission_id}"
+                               data-submodule-id="${subModule.permission_id}"
+                               ${response.role_has_permissions.includes(subModule.permission_id) ? 'checked' : ''}>
+                        <label for="submodule-${subModule.permission_id}">${subModule.name}</label>
+                    </td>
+                    `;
+
+                                    subModule.children.forEach((link, linkIndex) => {
+                                        if (linkIndex > 0) permissionsHtml += `<tr>`;
+
+                                        permissionsHtml += `
+                        <td rowspan="${link.row_span}">
+                            <input type="checkbox" value="${link.permission_id}" 
+                                   name="permissions[]" 
+                                   id="link-${link.permission_id}" 
+                                   class="link-checkbox"
+                                   data-module-parent="${module.permission_id}"
+                                   data-submodule-parent="${subModule.permission_id}"
+                                   data-link-id="${link.permission_id}"
+                                   ${response.role_has_permissions.includes(link.permission_id) ? 'checked' : ''}>
+                            <label for="link-${link.permission_id}">${link.name}</label>
+                        </td>
+                        `;
+
+                                        link.children.forEach((subLink, subLinkIndex) => {
+                                            if (subLinkIndex > 0) permissionsHtml += `<tr>`;
+
+                                            permissionsHtml += `
+                            <td>
+                                <input type="checkbox" value="${subLink.permission_id}" 
+                                       name="permissions[]" 
+                                       id="sublink-${subLink.permission_id}" 
+                                       class="sublink-checkbox"
+                                       data-module-parent="${module.permission_id}"
+                                       data-submodule-parent="${subModule.permission_id}"
+                                       data-link-parent="${link.permission_id}"
+                                       data-sublink-id="${subLink.permission_id}"
+                                       ${response.role_has_permissions.includes(subLink.permission_id) ? 'checked' : ''}>
+                                <label for="sublink-${subLink.permission_id}">${subLink.name}</label>
+                            </td>
+                            <td>
+                            `;
+
+                                            subLink.children.forEach((permission) => {
+                                                permissionsHtml += `
+                                <input type="checkbox" value="${permission.permission_id}" 
+                                       name="permissions[]" 
+                                       id="permission-${permission.permission_id}" 
+                                       class="permission-checkbox"
+                                       data-module-parent="${module.permission_id}"
+                                       data-submodule-parent="${subModule.permission_id}"
+                                       data-link-parent="${link.permission_id}"
+                                       data-sublink-parent="${subLink.permission_id}"
+                                       ${response.role_has_permissions.includes(permission.permission_id) ? 'checked' : ''}>
+                                <label for="permission-${permission.permission_id}">${permission.name}</label>
+                                `;
+                                            });
+
+                                            permissionsHtml += `</td>`;
+                                            if (subLinkIndex > 0) permissionsHtml += `</tr>`;
+                                        });
+
+                                        if (linkIndex > 0) permissionsHtml += `</tr>`;
+                                    });
+
+                                    if (subModuleIndex > 0) permissionsHtml += `</tr>`;
+                                });
+
+                                permissionsHtml += `</tr>`;
+                            });
+
+                            // Insert the permissions HTML into the table
+                            $(`#userTable tr[data-id="${employeeId}"]`)
+                                .next()
+                                .find("tbody")
+                                .html(permissionsHtml);
+
+                            addCheckboxHandlers();
+
+                            // Remove empty checkboxes
+                            removeEmptyCheckboxes();
+
+                            $(`#userTable tr[data-id="${employeeId}"]`)
+                                .next()
+                                .find(".toggleTable")
+                                .hide();
+                        } else {
+                            alert("Failed to fetch permissions.");
+                        }
+                    },
+                    error: function() {
+                        alert("An error occurred while fetching permissions.");
+                    },
+                });
+
+            });
+
+            function addCheckboxHandlers() {
+                $('.module-checkbox').on('change', function() {
+                    const moduleId = $(this).data('module-id');
+                    const isChecked = $(this).prop('checked');
+
+                    $(`input[data-module-parent="${moduleId}"]`).prop('checked', isChecked);
+                });
+
+                $('.submodule-checkbox').on('change', function() {
+                    const submoduleId = $(this).data('submodule-id');
+                    const moduleId = $(this).data('module-parent');
+                    const isChecked = $(this).prop('checked');
+
+                    $(`input[data-submodule-parent="${submoduleId}"]`).prop('checked', isChecked);
+
+                    updateParentModuleCheckbox(moduleId);
+                });
+
+                $('.link-checkbox').on('change', function() {
+                    const linkId = $(this).data('link-id');
+                    const moduleId = $(this).data('module-parent');
+                    const submoduleId = $(this).data('submodule-parent');
+                    const isChecked = $(this).prop('checked');
+
+                    $(`input[data-link-parent="${linkId}"]`).prop('checked', isChecked);
+
+                    updateParentSubmoduleCheckbox(submoduleId);
+                    updateParentModuleCheckbox(moduleId);
+                });
+
+                $('.sublink-checkbox').on('change', function() {
+                    const sublinkId = $(this).data('sublink-id');
+                    const moduleId = $(this).data('module-parent');
+                    const submoduleId = $(this).data('submodule-parent');
+                    const linkId = $(this).data('link-parent');
+                    const isChecked = $(this).prop('checked');
+
+                    $(`input[data-sublink-parent="${sublinkId}"]`).prop('checked', isChecked);
+
+                    updateParentLinkCheckbox(linkId);
+                    updateParentSubmoduleCheckbox(submoduleId);
+                    updateParentModuleCheckbox(moduleId);
+                });
+
+                $('.permission-checkbox').on('change', function() {
+                    const moduleId = $(this).data('module-parent');
+                    const submoduleId = $(this).data('submodule-parent');
+                    const linkId = $(this).data('link-parent');
+                    const sublinkId = $(this).data('sublink-parent');
+
+                    updateParentSublinkCheckbox(sublinkId);
+                    updateParentLinkCheckbox(linkId);
+                    updateParentSubmoduleCheckbox(submoduleId);
+                    updateParentModuleCheckbox(moduleId);
+                });
+            }
+
+            function removeEmptyCheckboxes() {
+                $('input[type="checkbox"]').each(function() {
+                    if (!$(this).val()) {
+                        $(this).closest('td').css('visibility', 'hidden'); // Hide the entire <td> containing the checkbox without removing space
+                    }
+                });
+            }
+
+            function updateParentModuleCheckbox(moduleId) {
+                const $moduleCheckbox = $(`input[data-module-id="${moduleId}"]`);
+
+                const $submodules = $(`input.submodule-checkbox[data-module-parent="${moduleId}"]`);
+
+                const anyChecked = $submodules.filter(':checked').length > 0;
+
+                $moduleCheckbox.prop('checked', anyChecked);
+            }
+
+            function updateParentSubmoduleCheckbox(submoduleId) {
+                const $children = $(`input[data-submodule-parent="${submoduleId}"]`);
+                const $submoduleCheckbox = $(`input[data-submodule-id="${submoduleId}"]`);
+
+                const anyChecked = $children.filter(':checked').length > 0;
+
+                $submoduleCheckbox.prop('checked', anyChecked);
+
+                const moduleId = $submoduleCheckbox.data('module-parent');
+                if (moduleId) {
+                    updateParentModuleCheckbox(moduleId);
+                }
+            }
+
+            function updateParentLinkCheckbox(linkId) {
+                const $children = $(`input[data-link-parent="${linkId}"]`);
+                const $linkCheckbox = $(`input[data-link-id="${linkId}"]`);
+
+                const anyChecked = $children.filter(':checked').length > 0;
+
+                $linkCheckbox.prop('checked', anyChecked);
+
+                const submoduleId = $linkCheckbox.data('submodule-parent');
+                if (submoduleId) {
+                    updateParentSubmoduleCheckbox(submoduleId);
+                }
+            }
+
+            function updateParentSublinkCheckbox(sublinkId) {
+                const $children = $(`input[data-sublink-parent="${sublinkId}"]`);
+                const $sublinkCheckbox = $(`input[data-sublink-id="${sublinkId}"]`);
+
+                const anyChecked = $children.filter(':checked').length > 0;
+
+                $sublinkCheckbox.prop('checked', anyChecked);
+
+                const linkId = $sublinkCheckbox.data('link-parent');
+                if (linkId) {
+                    updateParentLinkCheckbox(linkId);
+                }
+            }
+        });
+    </script>
+
+
     @endpush
 </x-default-layout>

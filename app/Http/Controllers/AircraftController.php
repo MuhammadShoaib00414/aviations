@@ -9,6 +9,7 @@ use App\Models\Admin\Flight;
 use App\Models\Admin\AircraftDimension;
 use App\Models\Admin\MasterAircraftType;
 use App\Models\Admin\SubFleet;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Engine;
@@ -46,12 +47,21 @@ class AircraftController extends Controller
 
 
         if ($request->ajax()) {
-            $data = Aircraft::with(['airline', 'aircraft_type.sub_fleet', 'engine'])->get();
+            $data = Aircraft::with(['airline', 'aircraft_type.sub_fleet', 'engine'])
+                ->orderBy('id', 'desc') // Replace 'id' with the column you want to sort by
+                ->get();
+
 
             return DataTables::of($data)
                 ->addIndexColumn()
                 ->addColumn('airline_name', function ($row) {
-                    return $row->airline ? $row->airline->name : '';
+                    $airline_name =  "-";
+                    if ($row->airline) {
+                        $airline_name = $row->airline->name;
+                        $link = route('admin.airline-list.index', ['id' => $row->airline->id]);
+
+                    }
+                    return $airline_name;
                 })
                 ->addColumn('airline_iata', function ($row) {
                     return $row->airline ? $row->airline->iata : '';
@@ -163,7 +173,7 @@ class AircraftController extends Controller
     public function Aircraftreg_save(Request $request)
     {
 
-        try {
+
             $validatedData = $request->validate([
                 'name' => 'required|string|max:255',
                 'airline_id' => 'required',
@@ -270,17 +280,19 @@ class AircraftController extends Controller
                 }
             }
 
-            return response()->json(['message' => 'Aircraft type saved successfully'], 201);
-        } catch (\Exception $e) {
-            return response()->json(['error' => 'Internal server error'], 500);
-        }
+                Flasher::addSuccess('Aircraft saved successfully!');
+                $response = [
+                    'flasher' => Flasher::render(),
+                    'success' => true,
+                ];
+                return response()->json($response);
+
+//            return response()->json(['message' => 'Aircraft saved successfully'], 201);
+
     }
 
     public function Aircraftreg_update(Request $request, $id)
     {
-
-        try {
-
             $validatedData = $request->validate([
                 'name' => 'required|string|max:255',
                  'airline_id' => 'required',
@@ -390,12 +402,13 @@ class AircraftController extends Controller
                 }
             }
 
-            return response()->json(['message' => 'Aircraft type updated successfully'], 200);
-        } catch (\Exception $e) {
-            // Log the error message if needed
-            // Log::error($e->getMessage());
-            return response()->json(['error' => 'Internal server error'], 500);
-        }
+            Flasher::addSuccess('Aircraft updated successfully!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
     }
 
 

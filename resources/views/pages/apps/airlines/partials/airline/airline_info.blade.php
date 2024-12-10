@@ -1,31 +1,17 @@
 
-<table class="table  dataTable no-footer mt-4 align-middle" id="kt_table_handling_airline_info">
-    <thead>
-        <tr>
-            <th rowspan="2" class="text-center align-middle px-0 w-1">No.</th>
-            <th rowspan="2" class="text-center align-middle px-0">Logo</th>
-            <th rowspan="2" class="text-center align-middle px-0">Name</th>
-            <th rowspan="2" class="text-center align-middle px-0">IATA</th>
-            <th rowspan="2" class="text-center align-middle px-0">ICAO</th>
-            <th colspan="4" class="text-center align-middle px-0">Handling Airport (Terminal)</th>
-        </tr>
-        <tr>
-            <th>
-                FRA
-            </th>
-            <th>
-                MUC
-            </th>
-            <th>
-                HAM
-            </th>
-            <th>
-                DUS
-            </th>
-        </tr>
-    </thead>
-    <tbody></tbody>
-</table>
+<div class="table-responsive ">
+    <table class="table  no-footer mt-4 align-middle" id="kt_table_handling_airline_info">
+        <thead>
+            <tr>
+                <th nowrap="nowrap"  class="text-center align-middle px-0 w-1">No.</th>
+                <th nowrap="nowrap"  class="text-center align-middle px-0">Logo</th>
+                <th nowrap="nowrap"  class="text-center align-middle px-0">Name</th>
+                <th nowrap="nowrap" class="text-center align-middle px-0">IATA</th>
+                <th nowrap="nowrap" class="text-center align-middle px-0">ICAO</th>
+            </tr>
+        </thead>
+    </table>
+</div>
 @push('scripts')
 <script>
     $('#airline_info').on('click', function () {
@@ -33,6 +19,9 @@
 
             $('#kt_table_handling_airline_info').DataTable().destroy();
         }
+
+        // var table_1 = $('#kt_table_handling_airline_info').DataTable();
+        // table_1.destroy();
 
         Airline_Info_tables = $('#kt_table_handling_airline_info').DataTable({
             processing: true,
@@ -45,13 +34,16 @@
             paging: false,
             reportName: "Export Handling Airlines Infos",
             lengthChange: false,
-            fixedHeader: true,
-            scrollX: false,
-            fixedColumns: {
-                leftColumns: 3,
-                rightColumns: 1
+            fixedHeader: {
+                header: true,
+                footer: false
             },
-            order: [[2, 'asc']],
+            scrollX: true,
+            // fixedColumns: {
+            //     leftColumns: 3,
+            //     rightColumns: 1
+            // },
+            order: [[2, 'asc']], // Order by the 'name' column (index 2)
 
             ajax: {
                 url: "{{ route('admin.airline-info.index') }}",
@@ -61,15 +53,14 @@
                 type: "GET",
             },
             columns: [
-                { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold p-0' },
-                { data: 'picture', class: ' p-0' },
-                { data: 'name', class: 'w-150px text-start py-3 h-35px' },
-                { data: 'icao' },
-                { data: 'iata' },
-                { data: 'handling_airport_terminal',class: 'w-200px text-start' },
+                { data: 'DT_RowIndex', searchable: false, orderable: false, class: 'fw-bold p-0' }, // Not sortable
+                { data: 'picture', class: 'p-0', orderable: false }, // Not sortable
+                { data: 'name', class: 'w-150px text-start py-3 h-35px' }, // Sortable
+                { data: 'iata' }, // Sortable
+                { data: 'icao' }, // Sortable
             ],
-
         });
+
 
         $('.btn-filter-reset, .btn-filter-apply').on('click', (e) => {
             const btn = $(e.currentTarget);

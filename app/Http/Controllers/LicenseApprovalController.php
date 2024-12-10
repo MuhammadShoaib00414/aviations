@@ -6,7 +6,7 @@ use App\Models\Position;
 use App\Models\Admin\Service;
 use App\Models\Admin\AirlineLicense;
 use App\Models\Admin\Sla;
-
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 
 class LicenseApprovalController extends Controller
@@ -122,13 +122,9 @@ class LicenseApprovalController extends Controller
 
     public function delete($id)
     {
-
-
         $license_approval = LicenseApproval::findOrFail($id);
         $license_approval->delete();
         return redirect()->back()->with('success', 'License approval deleted successfully');
-
-
     }
 
     // Show airline Table Data
@@ -259,8 +255,12 @@ class LicenseApprovalController extends Controller
 
     public function airlineLicenseIndex(Request $request, $id)
     {
+
+        $mode = $request->mode;
         if ($request->ajax()) {
-            $data= Sla::where('airline_id', $id)->with('services')->get();
+            $data = Sla::where('airline_id', $id)->with('services')->get()->unique('service_id');
+
+
 
             return datatables()->of($data)
                 ->addIndexColumn()
@@ -282,14 +282,28 @@ class LicenseApprovalController extends Controller
                     }
                     return '-';
                 })
-                ->addColumn('action', function ($row) {
+                ->addColumn('action', function ($row) use ($mode) {
                     $editBtnId = 'editBtn_' . $row->id;
                     $deleteBtnId = 'deleteBtn_' . $row->id;
+                    if ($mode === 'edit') {
+                        $editButton = '';
+                        $deleteButton = '';
 
-                    return '<button id="' . $editBtnId . '" class="px-2 py-1 rounded-start editLicenseBtn editBtn" ' .
-                        'data-id="' . $row->services?->id . '" data-service-id="' . $row->services?->id. '">Edit/Attach Licenses</button>' .
-                        '<button id="' . $deleteBtnId . '" class="px-2 py-1 rounded-end deleteBtn deleteLicenseBtn" ' .
-                        'data-id="' . $row->services?->id . '">Detach All Licenses</button>';
+                        // Check if the user has permission to edit
+                        if (auth()->user()->can('Airline Detail Licence Approval Edit')) {
+                            $editButton = '<button id="' . $editBtnId . '" class="px-2 py-1 rounded-start editLicenseBtn editBtn" ' .
+                           'data-id="' . $row->services?->id . '" data-service-id="' . $row->services?->id. '">Edit/Attach Licenses</button>';
+                        }
+
+                        // Check if the user has permission to delete
+                        if (auth()->user()->can('Airline Detail Licence Approval Delete')) {
+                            $deleteButton = '<button id="' . $deleteBtnId . '" class="px-2 py-1 rounded-end deleteBtn deleteLicenseBtn" ' .
+                                'data-id="' . $row->services?->id . '">Detach All Licenses</button>';
+                        }
+
+                        return $editButton . $deleteButton;
+                    }
+
                 })
                 ->rawColumns(['action'])
 
@@ -311,6 +325,7 @@ class LicenseApprovalController extends Controller
 
     public function attachLicense(Request $request)
     {
+
         $savedLicense = AirlineLicense::where('service_id', $request->service_id)
             ->where('airline_id', $request->airline_id)->first();
 
@@ -323,10 +338,14 @@ class LicenseApprovalController extends Controller
         $attchLicense->airline_id = $request->airline_id;
         $attchLicense->service_id = $request->service_id;
         $attchLicense->save();
-        return response()->json([
+
+        Flasher::addSuccess('License attached successfully!');
+        $response = [
+            'flasher' => Flasher::render(),
             'success' => true,
-            'message' => 'License updated successfully.'
-        ]);
+        ];
+        return response()->json($response);
+
     }
 
     public function detachLicense($id)
@@ -338,9 +357,16 @@ class LicenseApprovalController extends Controller
                 $airlineLicense->delete();
             }
 
-            return response()->json(['success' => true]);
+            Flasher::addSuccess('License removed successfully!');
+            $response = [
+                'flasher' => Flasher::render(),
+                'success' => true,
+            ];
+            return response()->json($response);
+
+
         } catch (\Exception $e) {
-            return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
+            return response()->json(['error' => 'License remove failed']);
         }
     }
 

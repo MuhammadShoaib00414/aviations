@@ -2,18 +2,25 @@
     @section('title')
         Device Registration
     @endsection
-    @include('pages.apps.inner-navbar')
+    <div class=" d-flex align-items-start">
+        <div aria-label="Breadcrumb" class="steps rounded">
+            <ul class="d-flex mb-0 list-style-none ps-0">
+                <li><a href="#">OCC</a></li>
+                <li><a href="#" class="secondStep w-225px">Device Registration</a></li>
+            </ul>
+        </div>
+    </div>
     <ul class="nav nav-tabs nav-line-tabs" role="tablist">
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#RegisteredDevices" data-bs-toggle="tab"
-                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 text-dark border-0 position-relative text-center active"
+               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
                 tabindex="-1">Registered Devices
                 <span class="underline"></span>
             </a>
         </li>
         <li class="nav-item-inner ms-3" role="presentation">
             <a role="tab" aria-selected="false" href="#PendingDevices" data-bs-toggle="tab" id="airline_info"
-                class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative text-center"
+               class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                 tabindex="-1">
                 Pending Devices
                 <span class="underline"></span>
@@ -22,6 +29,7 @@
     </ul>
     <div class="tab-content">
         <div class="tab-pane fade show active" id="RegisteredDevices"  role="tabpanel">
+        @can('Shifts Create')
             <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                     data-bs-target="#addNewDevice">
@@ -30,14 +38,11 @@
                 </button>
 
             </div>
+            @endcan
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                        <input type="text" id="search-input"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -128,28 +133,17 @@
                             <td class="">Techno Camon 19</td>
                             <td class="">023145</td>
                             <td class="">Android</td>
-                            <td class=""><span
-                                    class="label-warning-PlnStaff text-light text-center rounded w-75px fs-8 me-2 px-2">Active</span>
+                            <td class="d-flex justify-content-center align-items-center"><p
+                                class="label-warning-PlnStaff text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">Active</p>
                             </td>
                             <td class="">
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start">Edit</button>
-                                    <button class="deleteBtn rounded-end">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">2</td>
-                            <td class="">Alex Norph</td>
-                            <td class="">Apple iPhone X</td>
-                            <td class="">03154</td>
-                            <td class="">IOS</td>
-                            <td class=""><span
-                                    class="label-red text-light text-center rounded w-75px fs-8 me-2 px-2">Inactive</span></td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start">Edit</button>
-                                    <button class="deleteBtn rounded-end">Delete</button>
+                                @can('Shifts Edit')
+                                    <button class="editBtn rounded-start w-45px h-20px">Edit</button>
+                                    @endcan
+                                    @can('Shifts Delete')
+                                    <button class="deleteBtn rounded-end w-45px h-20px">Delete</button>
+                                    @endcan
                                 </div>
                             </td>
                         </tr>
@@ -161,11 +155,7 @@
             <div class="row mt-2">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                        <input type="text" id="search-input"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -256,13 +246,13 @@
                             <td class="">Techno Camon 19</td>
                             <td class="">023145</td>
                             <td class="">Android</td>
-                            <td class=""><span
-                                    class="label-warning-PlnStaff text-light text-center rounded w-75px fs-8 me-2 px-2">Active</span>
+                            <td class="d-flex justify-content-center align-items-center"><p
+                                    class="label-warning-PlnStaff text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">Active</p>
                             </td>
                             <td class="">
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start">Edit</button>
-                                    <button class="deleteBtn rounded-end">Delete</button>
+                                    <button class="editBtn rounded-start h-20px">Edit</button>
+                                    <button class="deleteBtn rounded-end h-20px">Delete</button>
                                 </div>
                             </td>
                         </tr>
@@ -272,11 +262,11 @@
                             <td class="">Apple iPhone X</td>
                             <td class="">03154</td>
                             <td class="">IOS</td>
-                            <td class=""><span
-                                    class="label-red text-light text-center rounded w-75px fs-8 me-2 px-2">Inactive</span></td>
+                            <td class="d-flex justify-content-center align-items-center"><p
+                                    class="label-red text-light text-center rounded w-55px fs-8 me-2 px-2 h-20px mb-0 lh-lg">Inactive</p></td>
                             <td class="">
                                 <div class="btn-group btn-group-sm" role="group">
-                                    <button class="blueBtn rounded">
+                                    <button class="blueBtn rounded h-20px">
                                         Register
                                     </button>
                                 </div>

@@ -60,12 +60,12 @@
             <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -711,12 +711,12 @@
             <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -969,12 +969,12 @@
             <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -1051,7 +1051,7 @@
                             <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
                             <th class="text-center align-middle text-nowrap px-5">Company Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Loaction</th>
+                            <th class="text-center align-middle text-nowrap px-5">Location</th>
                             <th class="text-center align-middle text-nowrap px-5">Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Phone</th>
                             <th class="text-center align-middle text-nowrap px-5">Email</th>
@@ -1073,12 +1073,12 @@
             <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -1154,7 +1154,7 @@
                         <tr>
                             <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
                             <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Loaction</th>
+                            <th class="text-center align-middle text-nowrap px-5">Location</th>
                             <th class="text-center align-middle text-nowrap px-5">Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Phone</th>
                             <th class="text-center align-middle text-nowrap px-5">Email</th>
@@ -1169,12 +1169,12 @@
             <div class="row mt-2">
                 <div class="col searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -1251,7 +1251,7 @@
                             <th class="text-center align-middle text-nowrap px-2 w-25px">No</th>
                             <th class="text-center align-middle text-nowrap px-5">Company Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Loaction</th>
+                            <th class="text-center align-middle text-nowrap px-5">Location</th>
                             <th class="text-center align-middle text-nowrap px-5">Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Phone</th>
                             <th class="text-center align-middle text-nowrap px-5">Email</th>
@@ -1288,7 +1288,7 @@
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex  mt-4">
-                            <label class="w-175px">Loaction</label>
+                            <label class="w-175px">Location</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded" value="">
@@ -1318,7 +1318,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -1348,7 +1348,7 @@
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex  mt-4">
-                            <label class="w-175px">Loaction</label>
+                            <label class="w-175px">Location</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded" value="">
@@ -1378,7 +1378,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -1414,7 +1414,7 @@
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex  mt-4">
-                            <label class="w-175px">Loaction</label>
+                            <label class="w-175px">Location</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded" value="">
@@ -1444,7 +1444,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -1503,7 +1503,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
+                    <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>

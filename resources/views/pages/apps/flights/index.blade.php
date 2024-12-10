@@ -2,6 +2,10 @@
     @section('title')
         Flights
     @endsection
+        <div id="flash-message-container">
+            {!! Flasher::render() !!}
+            <!-- Initial message rendering if available -->
+        </div>
 
     @push('styles')
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -134,37 +138,8 @@
                         Reset
                         <i class="fa-refresh  fa-solid"></i> </button>
                     <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px" fdprocessedid="69pauh">
-                        Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px" viewBox="0 0 512.000000 512.000000" fill="white" stroke="white" preserveAspectRatio="xMidYMid meet">
-
-                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
-                                <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
-                                        40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
-                                        -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
-                                        20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
-                                        45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
-                                        -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
-                                </path>
-                                <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
-                                        49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
-                                        -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
-                                        96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
-                                        -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
-                                        24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
-                                        -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
-                                        115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
-                                <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
-                                        -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
-                                        -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
-                                        -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
-                                        202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
-                                        105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
-                                        154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
-                                        -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
-                                        -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
-                                        23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
-                            </g>
-                        </svg>
+                        Search
+                        <i class="fa-search  fa-solid"></i>
                     </button>
                 </div>
             </div>
@@ -173,6 +148,7 @@
 
 
     <ul class="nav nav-tabs nav-line-tabs mt-2" role="tablist">
+         @can('Live')
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="true" href="#liveFlights" id="liveFlightsTab" data-bs-toggle="tab"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active"
@@ -180,7 +156,8 @@
                 Live
             </a>
         </li>
-
+        @endcan
+        @can('Cancelled')
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#cancelFlights" id="cancelFlightsTab" data-bs-toggle="tab"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
@@ -188,7 +165,8 @@
                 Cancelled
             </a>
         </li>
-
+        @endcan
+        @can('Removed')
         <li class="nav-item-inner" role="presentation">
             <a role="tab" aria-selected="false" href="#removeFlights" id="removeFlightsTab" data-bs-toggle="tab"
                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
@@ -196,7 +174,8 @@
                 Removed
             </a>
         </li>
-
+        @endcan
+        @can('Manually Created')
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 role="tab" aria-selected="false" id="manualCreatedFlightsTab" href="#manualCreatedFlights"
@@ -204,7 +183,8 @@
                 Manually Created
             </a>
         </li>
-
+        @endcan
+        @can('Auto Created')
         <li class="nav-item-inner" role="presentation">
             <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                 id="autoCreatedFlightsTab" role="tab" aria-selected="false" href="#autoCreatedFlights"
@@ -212,6 +192,7 @@
                 Auto Created
             </a>
         </li>
+        @endcan
     </ul>
 
     <div class="tab-content">
@@ -289,9 +270,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -353,9 +334,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -399,9 +380,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -446,9 +427,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -488,9 +469,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -529,9 +510,9 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="submit" class="submitButton">Confirm</button>
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                                data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="button" aria-hidden="true" class="submitButton"
+                            data-bs-dismiss="modal" aria-label="Close">Close</button>
+                            <button type="submit" class="submitButton submitButton-red">Confirm</button>
                         </div>
                     </div>
                 </form>
@@ -568,8 +549,6 @@
                     </div>
                     <div class="modal-footer py-1">
                         <div class=" d-flex mt-4">
-                            <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                            data-bs-dismiss="modal" aria-label="Close">Close</button>
                             <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">Save Changes<i class="fa-save fa-solid"></i></button>
                         </div>
                     </div>
@@ -806,12 +785,11 @@
                             'sod_completed': sod_completed,
                             'updated_by_id': "{{ \Auth::user()->id }}"
                         },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("Error", data.message, '');
-                            } else {
+                        success: function (response) {
+                            if (response.success)
+                            {
                                 $("#cancelMultipleFlightModal").modal('hide');
-                                toastr.success("Success", data.message, '');
+                                $('#flash-message-container').html(response.flasher);
                                 $("#cancel_multiple_flight_form")[0].reset();
                                 $("." + action_from + "-selectAllCheckbox").prop('checked', false);
                                 if (action_from == "Live") {
@@ -825,6 +803,25 @@
                                 }
                             }
                         },
+                        // success: function(data) {
+                        //     if (data.status == false) {
+                        //         toastr.error("Error", data.message, '');
+                        //     } else {
+                        //         $("#cancelMultipleFlightModal").modal('hide');
+                        //         toastr.success("Success", data.message, '');
+                        //         $("#cancel_multiple_flight_form")[0].reset();
+                        //         $("." + action_from + "-selectAllCheckbox").prop('checked', false);
+                        //         if (action_from == "Live") {
+                        //             loadLiveFlights();
+                        //         } else if (action_from == "Cancel") {
+                        //             loadCancelFlights();
+                        //         } else if (action_from == "AutoCreated") {
+                        //             loadAutoCreatedlights();
+                        //         } else if (action_from == "Remove") {
+                        //             loadRemoveFlights();
+                        //         }
+                        //     }
+                        // },
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                                 .responseJSON.message : "Failed to remove flight";

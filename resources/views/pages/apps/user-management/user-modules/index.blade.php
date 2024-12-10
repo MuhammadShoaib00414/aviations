@@ -107,12 +107,12 @@
     <div class="row mt-2">
         <div class="col searchCol ms-7">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <i  >
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
             </div>
         </div>
         <div class="col-sm-5 mt-1 pe-lg-8">
@@ -684,7 +684,7 @@
                     <td class="text-start">Lens</td>
                     <td class="text-start">adoralens@gmail.com</td>
                     <td>FRA</td>
-                    <td class="text-start">Department Admin</td>
+                    <td class="text-start">Department Adminnnn</td>
                     <td class="text-start">HR</td>
                     <td class="text-start">HR Assistant
                     </td>
@@ -2828,7 +2828,7 @@
                 </tr>
 
             </tbody>
-        </table>
+        </table> 
     </div>
     @push('scripts')
         <script>

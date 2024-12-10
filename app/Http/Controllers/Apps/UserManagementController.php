@@ -5,8 +5,20 @@ namespace App\Http\Controllers\Apps;
 use App\DataTables\UsersDataTable;
 use App\Http\Controllers\Controller;
 use App\Models\HRM\Employee;
+// use App\Models\Role;
+use Spatie\Permission\Models\Role;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Password; // Add this at the top if not included
+use Illuminate\Support\Facades\Mail;     // For sending email
+use App\Mail\ResetPasswordEmail;
+use App\Models\Module;
+use Flasher\Laravel\Facade\Flasher;
+use Illuminate\Support\Facades\Auth;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role as ModelsRole;
 
 class UserManagementController extends Controller
 {
@@ -18,10 +30,269 @@ class UserManagementController extends Controller
         return $dataTable->render('pages.apps.user-management.users.list');
     }
 
-    public function userAdminList(){
-        $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user'])->get();
-        return view('pages.apps.user-management.users.list', compact('employees'));
+    public function userAdminList()
+    {
+        $roles = ModelsRole::all();
+        $employees = Employee::with('staffcompany')
+            ->with(['branch', 'department', 'designation', 'user'])
+            ->get();
+
+        $filteredRoles = $roles->filter(function ($role) {
+            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name);
+        });
+
+        return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles'));
     }
+
+    public function getRolePermissions(Request $request)
+    {
+        $roleId = $request->role_id;
+        $employeeId = $request->employee_id;
+
+        $employee = Employee::with('user')->find($employeeId);
+        $user = $employee->user;
+
+        $baseRole = Role::find($roleId);
+
+        $customRoleName = $baseRole->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+        $customRole = Role::where('name', $customRoleName)->first();
+
+        $role_has_permissions = [];
+        if ($customRole) {
+            $role_has_permissions = DB::table('role_has_permissions')
+                ->where('role_id', $customRole->id)
+                ->pluck('permission_id')
+                ->toArray();
+        } else {
+            $role_has_permissions = DB::table('role_has_permissions')
+                ->where('role_id', $baseRole->id)
+                ->pluck('permission_id')
+                ->toArray();
+        }
+
+        $modules = Module::with('childModules')->where('parent_id', 0)->get();
+        $permissionsByModule = [];
+
+        foreach ($modules as $module) {
+            $moduleRow = [
+                "name"          => $module->name,
+                "permission_id" => $module->permission ? $module->permission->id : "",
+                "row_span"      => 0,
+            ];
+
+            $childrenLinks = [];
+            foreach ($module->childModules as $child) {
+                $subLinks = [];
+                $childRowSpan = 0;
+                $subLinks1 = [];
+                if ($child->childModules->isNotEmpty()) {
+                    foreach ($child->childModules as $child1) {
+                        $subLinks1 = [];
+                        $child1RowSpan = 0;
+
+                        if ($child1->childModules->isNotEmpty()) {
+                            foreach ($child1->childModules as $child2) {
+                                $permissions = [];
+                                foreach ($child2->permissions as $permission) {
+                                    if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                                        $permissions[] = [
+                                            'permission_id' => $permission->id,
+                                            'name'          => $matches[1],
+                                        ];
+                                    }
+                                }
+
+                                $subLinks1[] = [
+                                    "name"          => $child2->name,
+                                    "permission_id" => $child2->permission ? $child2->permission->id : "",
+                                    "children"      => $permissions,
+                                    "row_span"      => 1,
+                                ];
+                                $child1RowSpan += 1;
+                            }
+                        } else {
+                            $permissions = [];
+                            foreach ($child1->permissions as $permission) {
+                                if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                                    $permissions[] = [
+                                        'permission_id' => $permission->id,
+                                        'name'          => $matches[1],
+                                    ];
+                                }
+                            }
+
+                            $subLinks1[] = [
+                                "name"          => "",
+                                "permission_id" => "",
+                                "children"      => $permissions,
+                                "row_span"      => 1,
+                            ];
+                            $child1RowSpan += 1;
+                        }
+
+                        $subLinks[] = [
+                            "name"          => $child1->name,
+                            "permission_id" => $child1->permission ? $child1->permission->id : "",
+                            "children"      => $subLinks1,
+                            "row_span"      => $child1RowSpan,
+                        ];
+                        $childRowSpan += $child1RowSpan;
+                    }
+                } else {
+                    $permissions = [];
+                    foreach ($child->permissions as $permission) {
+                        if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                            $permissions[] = [
+                                'permission_id' => $permission->id,
+                                'name'          => $matches[1],
+                            ];
+                        }
+                    }
+
+                    $subLinks1[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $permissions,
+                        "row_span"      => 1,
+                    ];
+
+                    $subLinks[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $subLinks1,
+                        "row_span"      => 1,
+                    ];
+
+                    $childRowSpan = 1;
+                }
+
+                $childrenLinks[] = [
+                    "name"          => $child->name,
+                    "permission_id" => $child->permission ? $child->permission->id : "",
+                    "children"      => $subLinks,
+                    "row_span"      => $childRowSpan,
+                ];
+                $moduleRow['row_span'] += $childRowSpan;
+            }
+
+            $moduleRow['children'] = $childrenLinks;
+            $permissionsByModule[] = $moduleRow;
+        }
+
+        return response()->json([
+            'success' => true,
+            'permissionsByModule' => $permissionsByModule,
+            'role_has_permissions' => $role_has_permissions,
+        ]);
+    }
+
+    public function updateUserType(Request $request, $id)
+    {
+        $employee = Employee::findOrFail($id);
+        $selectedAction = $request->input('action');
+        $roleId = $request->input('privilege');
+        $permissions = $request->input('permissions', []);
+
+
+        // Remove invalid permissions like NaN or null
+        $permissions = array_filter($permissions, function ($permission) {
+            return is_numeric($permission) && Permission::find($permission);
+        });
+
+        $role = Role::find($roleId);
+        if (!$role) {
+            Flasher::addError('Invalid role selected.');
+            return response()->json(['success' => false, 'flash' => true]);
+        }
+
+        $newRoleName = $request->input('new_role_name');
+        $user = $employee->user;
+
+        if ($selectedAction) {
+            return $this->handleSpecialActions($employee, $selectedAction, $request);
+        }
+
+        $currentPermissions = $role->permissions->pluck('id')->toArray();
+
+        $permissionsChanged = !(
+            empty(array_diff($permissions, $currentPermissions)) &&
+            empty(array_diff($currentPermissions, $permissions))
+        );
+
+        if (!$permissionsChanged) {
+            $user->type = $role->name;
+            $user->syncRoles([$role->name]);
+            $user->save();
+
+            Flasher::addSuccess('Existing role assigned successfully.');
+            return response()->json(['success' => true, 'flash' => true]);
+        }
+
+
+        $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+        $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
+
+        $newRole->syncPermissions(array_merge($currentPermissions, $permissions));
+
+        $user->type = $role->name;
+        $user->syncRoles([$newRole->name]);
+        $user->save();
+
+        Flasher::addSuccess('New role created and assigned successfully.');
+        return response()->json([
+            'success' => true,
+            'flash' => true,
+            'role' => $role->name,
+            'permissions' => $permissions,
+        ]);
+    }
+
+
+
+    private function handleSpecialActions($employee, $action, $request)
+    {
+        if ($action === 'Reset password') {
+            $this->resetPassword($employee);
+            Flasher::addSuccess('Password reset email sent successfully.');
+        } elseif ($action === 'Delete session') {
+            $this->deleteUserSessions($employee);
+            Flasher::addSuccess('User logged out from all sessions.');
+        } elseif ($action === 'Block IP') {
+            $this->blockUserIp($employee, $request);
+            Flasher::addSuccess('User IP blocked successfully.');
+        } elseif ($action === 'Delete staff') {
+            $employee->is_active = 0;
+            $employee->save();
+            Flasher::addSuccess('Employee deactivated successfully.');
+        } elseif ($action === 'Activate staff') {
+            $employee->is_active = 1;
+            $employee->save();
+            Flasher::addSuccess('Employee activated successfully.');
+        } elseif ($action === 'Permanent delete staff') {
+            $employee->delete();
+            Flasher::addSuccess('Employee permanently deleted.');
+        }
+
+        return response()->json(['success' => true, 'flash' => true]);
+    }
+
+
+
+
+
+
+    public function viewUserLog($userId)
+    {
+        $logs = DB::table('user_logs')
+            ->where('user_id', $userId)
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        return view('pages.user-logs', compact('logs'));
+    }
+
+
+
 
     /**
      * Show the form for creating a new resource.
@@ -71,7 +342,8 @@ class UserManagementController extends Controller
         //
     }
 
-    public function profile() {
+    public function profile()
+    {
         $user = auth()->user();
         return view('pages.apps.user-management.profile', compact('user'));
     }

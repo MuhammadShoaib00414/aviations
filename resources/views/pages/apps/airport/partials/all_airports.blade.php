@@ -9,7 +9,6 @@
     }
     table.terminalsTable tr td {
         white-space: nowrap;
-        border: 1px solid #ddd !important;
         padding: 8px;
     }
 
@@ -46,8 +45,8 @@
 <div class="row">
     <div class="col searchCol">
         <div class="d-flex align-items-center position-relative my-1">
-            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6"></i>
-            <input type="text" data-kt-docs-table-filter="search" id="allAirportSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search ">
+            <i  ></i>
+            <input type="text" data-kt-docs-table-filter="search" id="allAirportSearch" name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search ">
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">
@@ -287,19 +286,18 @@
                     url: url,
                     type: 'POST',
                     data: form_data,
-                    success: function(response) {
-                        if (response.status === false) {
-                            toastr.error(response.message);
-                        } else {
+                    success: function (response) {
+                        if (response.success) {
                             $("#editAirportModal").modal('hide');
                             $('#updateAirportForm')[0].reset();
-                            toastr.success(response.message);
-                            allAirportTable.ajax.reload(); // Reload the DataTable
+                            $('#flash-message-container').html(response.flasher);
+                            allAirportTable.ajax.reload();
+
                         }
                     },
                     error: function(xhr, status, error) {
                         console.error(error);
-                        toastr.error(error);
+                         $('#flash-message-container').html(response.flasher);
                     }
                 });
             })
@@ -330,24 +328,36 @@
             $(document).on('click','.deleteAirport',function(){
                 var id = $(this).attr('data-id');
                 var url = $(this).attr('data-url');
-                $.ajax({
-                    url: url,
-                    type: 'POST',
-                    data: {id:id},
-                    success: function(response) {
-                        if (response.status == false) {
-                            toastr.error(response.message);
-                        } else {
-                            toastr.success(response.message);
-                            allAirportTable.ajax.reload();
+                var result = confirm("Are you sure you want to delete?");
+
+                if(result) {
+                    $.ajax({
+                        url: url,
+                        type: 'POST',
+                        data: {id: id},
+                        success: function (response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                allAirportTable.ajax.reload();
+
+                            }
+                        },
+                        // success: function(response) {
+                        //     if (response.status == false) {
+                        //         toastr.error(response.message);
+                        //     } else {
+                        //         toastr.success(response.message);
+                        //         allAirportTable.ajax.reload();
+                        //     }
+                        // },
+                        error: function (xhr, status, error) {
+                            // Handle the error response
+                            console.error(error);
+                            // toastr.error(error);
+                            $('#flash-message-container').html(response.flasher);
                         }
-                    },
-                    error: function(xhr, status, error) {
-                        // Handle the error response
-                        console.error(error);
-                        toastr.error(error);
-                    }
-                });
+                    });
+                }
             });
 
             $('.aaSelectAllCheckbox').change(function(){

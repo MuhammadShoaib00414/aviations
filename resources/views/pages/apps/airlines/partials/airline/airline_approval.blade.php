@@ -2,11 +2,11 @@
     <div class="row mt-2 pe-0">
         <div class="col searchCol ">
             <div class="d-flex align-items-center position-relative">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <i  >
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" data-kt-docs-table-filter="search" id="licenseApprovalSearch" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                <input type="text" data-kt-docs-table-filter="search" id="licenseApprovalSearch"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
             </div>
         </div>
         <div class="col-sm-5 mt-1 pe-0">
@@ -142,29 +142,6 @@
     <script>
 
         $(document).ready(function () {
-            // Initialize DataTable only once
-            // var licenceapprovaltable = $('#licenseApprovalTable').DataTable({
-            //     "processing": true,
-            //     "serverSide": true,
-            //     fixedHeader: true,
-            //     "pageLength": 500,
-            //     "ajax": "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
-            //     "columns": [
-            //         { "data": "DT_RowIndex", "orderable": true },
-            //         { "data": "name", "class": "text-nowrap" },
-            //         { "data": "abbr", "class": "text-nowrap" },
-            //         { "data": "licence_name", "class": "text-nowrap" },
-            //         { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
-            //     ],
-            //     order: [[1, 'ASC']]
-            // });
-
-            // // Attach search functionality to the DataTable
-            // $('[data-kt-docs-table-filter="search"]').on('keyup', function () {
-            //     var searchText = $(this).val();
-            //     licenceapprovaltable.search(searchText).draw();
-            // });
-
             var licenceapprovaltable;
             function initializeLicenseApprovalTable(){
                 if ($.fn.DataTable.isDataTable('#licenseApprovalTable')) {
@@ -186,18 +163,24 @@
                     pageLength: 500,
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     ajax: {
-                        url: "{{ route('admin.airline-approved.index', ['id' => $id]) }}",
+                        url: "{{ route('admin.airline-approved.index', ['id' => $id,'mode' => $mode]) }}",
 
                         type: "GET",
                     },
                     "columns": [
-                        { "data": "DT_RowIndex", "orderable": true },
+                        {data: null, className: "text-center", orderable: false,
+                            searchable: true},
                         { "data": "name", "class": "text-nowrap" },
                         { "data": "abbr", "class": "text-nowrap" },
                         { "data": "licence_name", "class": "text-nowrap" },
+
                         { "data": "action", "class": "text-nowrap align-middle text-center", "orderable": false, "searchable": false }
+
                     ],
-                    order: [[1, 'ASC']]
+                    order: [[1, 'asc']],
+                    rowCallback: function(row, data, index) {
+                        $('td:eq(0)', row).html(index + 1);
+                    }
                 });
             }
 
@@ -280,20 +263,12 @@
                         license_ids: licenseIds,
                         service_id: serviceId
                     },
+
                     success: function (response) {
                         if (response.success) {
-                            // Close modal and show success message
                             $('#editlicensemodal').modal('hide');
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Success',
-                                text: 'License attached successfully.',
-                                showConfirmButton: false,
-                                timer: 1500
-                            });
-
-                            // Reload the DataTable
                             $('#licenseApprovalTable').DataTable().ajax.reload();
+                            $('#flash-message-container').html(response.flasher);
                         }
                     },
                     complete: function () {
@@ -302,11 +277,7 @@
                     },
                     error: function (error) {
                         console.log('Error updating license:', error);
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Error',
-                            text: 'Failed to update license. Please try again.'
-                        });
+                        toastr.error('Failed to update license. Please try again.');
                     }
                 });
             });
@@ -317,43 +288,29 @@
 
                 var id = $(this).data('id');
 
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You are about to detach all licenses from this approval.',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, detach it!',
-                    cancelButtonText: 'Cancel'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        $.ajax({
-                            url: '/license/detach/' + id,
-                            type: 'DELETE',
-                            headers: {
-                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                            },
-                            success: function (response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Success',
-                                    text: 'License detached successfully.',
-                                    showConfirmButton: false,
-                                    timer: 1500
-                                });
-                                licenceapprovaltable.ajax.reload();
-                            },
-                            error: function (xhr, status, error) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: 'Failed to detach license: ' + error
-                                });
+                var result = confirm ('Are you sure you want to detach all licenses from this approval?');
+
+
+                if (result) {
+                    $.ajax({
+                        url: '/license/detach/' + id,
+                        type: 'DELETE',
+                        headers: {
+                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function (response) {
+                            if (response.success) {
+                                $('#flash-message-container').html(response.flasher);
+                                $('#licenseApprovalTable').DataTable().ajax.reload();
+
                             }
-                        });
-                    }
-                });
+                        },
+                        error: function (xhr, status, error) {
+
+                        }
+                    });
+                }
+
             });
         });
 

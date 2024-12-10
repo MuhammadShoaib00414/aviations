@@ -10,6 +10,7 @@ use App\Models\AirportTerminal;
 use App\Models\TimeZone;
 use App\Models\Admin\Airline;
 use App\Models\Admin\SubFleet;
+use Flasher\Laravel\Facade\Flasher;
 use Validator,DB,Auth;
 
 
@@ -93,7 +94,7 @@ class AirportController extends Controller
                 })
                 ->addColumn('handling_airports',function($row) {
                     return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -106,7 +107,7 @@ class AirportController extends Controller
                             </div>';
                     }else{
                         return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -117,7 +118,7 @@ class AirportController extends Controller
 
                     }else{
                         return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -125,7 +126,7 @@ class AirportController extends Controller
                 })
                 ->addColumn('email_fordwarding',function($row) {
                     return '<div class="text-center">
-                                <i class="fa-solid fa-xmark" style="color: #ff0000;">
+                                <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
                                     <span class="d-none">x</span>
                                 </i>
                             </div>';
@@ -327,8 +328,8 @@ class AirportController extends Controller
                 })
                 ->addColumn('actions', function ($row) {
                     $actions = '<div class="btn-group btn-group-sm" role="group">
-                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start editBtn text-nowrap editAirport">Edit</button>
-                                    <button type="button" class="deleteBtn deleteAirport btn-disable text-nowrap rounded-end" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
+                                    <button type="button" data-id="'.$row->id.'" href="'.route('admin.airport.editAirportForm', $row->id).'" data-title="'.$row->name.'" class="rounded-start editBtn text-nowrap editAirport editAirport w-45px">Edit</button>
+                                    <button type="button" class="deleteBtn deleteAirport btn-disable text-nowrap rounded-end w-45px" data-url="'.route('admin.airport.deleteAirport').'" data-id="'.$row->id.'">Delete</button>
                                 </div>';
 
                     return $actions;
@@ -429,23 +430,37 @@ class AirportController extends Controller
                     }
                 }
 
-                $msg = "Airport update successfully.";
+                Flasher::addSuccess('Airport update successfully!');
+//                $msg = "Airport update successfully.";
                 $reply = 1;
             } else {
-                $msg = "No airport found.";
+                Flasher::addError('No airport found!');
+//                $msg = "No airport found.";
             }
 
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response($data, true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+//            return ajax_form_response($data, true, $msg);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
@@ -521,23 +536,35 @@ class AirportController extends Controller
                     }
                 }
 
-                $msg = "Airport added successfully.";
+                Flasher::addSuccess('Airport added successfully!');
+
                 $reply = 1;
             } else {
-                $msg = "Airport not added.";
+                Flasher::addError('Airport not added!');
+
             }
 
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response($data, true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
     }
 
@@ -562,21 +589,34 @@ class AirportController extends Controller
             $airport = Airport::where('id',$request->id)->first();
             if (!empty($airport)) {
                 $airport->delete();
-                $msg = "Airport delete successfully.";
+                Flasher::addSuccess('Airport delete successfully!');
+//                $msg = "Airport delete successfully.";
                 $reply = 1;
             }
 
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response($data, true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+//            return ajax_form_response($data, true, $msg);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
@@ -636,18 +676,29 @@ class AirportController extends Controller
         try {
             Airport::where('id',$request->id)->update(['handling_airport' => 0]);
             $reply  =   1;
-            $msg    =   "Airport remove from handling airports.";
+            Flasher::addSuccess('Airport remove from handling airports!');
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            Flasher::addError('An error occur!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response($data, true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            Flasher::addError('An error occur!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
     }
 
@@ -693,18 +744,30 @@ class AirportController extends Controller
                 }
             }
             $reply  =   1;
-            $msg    =   "Airport terminals added.";
+            Flasher::addSuccess('Airport terminals added!');
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            Flasher::addError('Flight number not creat!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response($data, true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            Flasher::addError('Flight number not creat!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
         }
     }
 
@@ -978,7 +1041,7 @@ class AirportController extends Controller
     //             })
     //             ->addColumn('handling_airports',function($row) {
     //                 return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';
@@ -991,7 +1054,7 @@ class AirportController extends Controller
     //                         </div>';
     //                 }else{
     //                 return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';
@@ -1002,7 +1065,7 @@ class AirportController extends Controller
 
     //                 }else{
     //                     return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';
@@ -1010,7 +1073,7 @@ class AirportController extends Controller
     //             })
     //             ->addColumn('email_fordwarding',function($row) {
     //                 return '<div class="text-center">
-    //                             <i class="fa-solid fa-xmark" style="color: #ff0000;">
+    //                             <i class="fa-solid fa-xmark" style="color: #ff0000 !important;">
     //                                 <span class="d-none">x</span>
     //                             </i>
     //                         </div>';

@@ -8,11 +8,8 @@
         <div class="row mt-2">
             <div class="col ms-0 searchCol">
                 <div class="d-flex align-items-center position-relative my-1">
-                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                        <span class="path1"></span>
-                        <span class="path2"></span>
-                    </i>
-                    <input type="text" id="search-input" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+
+                    <input type="text" id="search-input"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
                 </div>
             </div>
             <div class="col-sm-5 mt-1 ">
@@ -176,11 +173,13 @@
                             <td class="text-center align-middle">{{ $position->updated_at->format('Y-m-d H:i') }}</td>
 
                             <td class="text-center align-middle">
+                            @can('Leave Hierarchy Edit')
                                 <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                                    <button type="button" class="editBtn rounded" data-bs-toggle="modal"
+                                    <button type="button" class="editBtn rounded w-45px" data-bs-toggle="modal"
                                         data-bs-target="#editPositionModal"
                                         data-id="{{ $position->id }}">Edit</button>
                                 </div>
+                                @endcan
                             </td>
                         </tr>
                         <!-- Edit Position Modal -->

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use App\Models\Admin\Service;
 use Illuminate\Support\Facades\DB;
@@ -47,16 +48,18 @@ class ServiceController extends Controller
                     return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
                 })
                 ->editColumn('tur_duration', function ($row) {
-                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
-                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
-                    $tur_duration =  ($turn_report_time + $turn_release_time);
-                    return formatMinutes($tur_duration);
-                    // if ($turn_report_time && $turn_release_time) {
-                    //     $tur_duration =  ($turn_report_time - $turn_release_time);
-                    //     return formatMinutes($tur_duration);
-                    // } else {
-                    //     return "  ";
-                    // }
+
+                    if($row->turn_release_type == "Before Departure") {
+                        $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
+                        $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
+                        $tur_duration = ($turn_report_time - $turn_release_time);
+                        return formatMinutes($tur_duration);
+                     }else{
+                        $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
+                        $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
+                        $tur_duration =  ($turn_report_time + $turn_release_time);
+                        return formatMinutes($tur_duration);
+                     }
                 })
 
                 ->editColumn('arr_staff_req', function ($row) {
@@ -72,10 +75,20 @@ class ServiceController extends Controller
                     return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
                 })
                 ->addColumn('arr_duration', function ($row) {
-                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
-                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
-                    $arr_duration =  ($arr_report_time + $arr_release_time);
-                    return formatMinutes($arr_duration);
+
+                    if($row->arr_release_type == "Before Arrival"){
+                        $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
+                        $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
+                        $arr_duration =  ($arr_report_time - $arr_release_time);
+                        return formatMinutes($arr_duration);
+                    }else{
+                        $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
+                        $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
+                        $arr_duration =  ($arr_report_time + $arr_release_time);
+                        return formatMinutes($arr_duration);
+                    }
+
+
                     // if ($arr_report_time && $arr_release_time) {
                     //     $arr_duration =  ($arr_report_time - $arr_release_time);
                     //     return formatMinutes($arr_duration);
@@ -97,16 +110,23 @@ class ServiceController extends Controller
                     return $row->dep_release_time?formatMinutes($row->dep_release_time):null;
                 })
                 ->editColumn('dep_duration', function ($row) {
-                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
-                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
-                    $dep_duration =  ($dep_report_time + $dep_release_time);
-                    return formatMinutes($dep_duration);
-                    // if ($dep_report_time && $dep_release_time) {
-                    //     $dep_duration =  ($dep_report_time - $dep_release_time);
-                    //     return formatMinutes($dep_duration);
-                    // } else {
-                    //     return "  ";
-                    // }
+//                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
+//                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+//                    $dep_duration =  ($dep_report_time + $dep_release_time);
+//                    return formatMinutes($dep_duration);
+
+                      if($row->dep_release_type == "Before Departure") {
+                          $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
+                          $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+                          $dep_duration = ($dep_report_time - $dep_release_time);
+                          return formatMinutes($dep_duration);
+                       }else{
+                          $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
+                          $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+                          $dep_duration =  ($dep_report_time + $dep_release_time);
+                          return formatMinutes($dep_duration);
+                       }
+
                 })
 
                 ->editColumn('effective_from', function ($row) {
@@ -115,14 +135,36 @@ class ServiceController extends Controller
                 ->editColumn('effective_to', function ($row) {
                     return $row->effective_to ?: '  ';
                 })
+                // ->addColumn('actions', function ($row) {
+                //     return '<td>
+                //     <div class="btn-group btn-group-sx pt-2" role="group" aria-label="Basic example" style="padding: 0px;">
+                //     <button type="button" class="editBtn rounded-start" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '"
+                //         style="width: 148%;">Edit</button>
+                //     <button type="button" class="deleteBtn rounded-end" id="Delete_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>
+                //     </div>
+                //     </td>';
+                // })
                 ->addColumn('actions', function ($row) {
+                    $editButton = '';
+                    $deleteButton = '';
+
+                    // Check if the user has permission to edit
+
+                    if (auth()->user()->can('Services Edit')) {
+                        $editButton = '<button type="button" class="editBtn rounded-start h-25px w-45px" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '" style="width: 148%;">Edit</button>';
+                    }
+
+                    // Check if the user has permission to delete
+                    if (auth()->user()->can('Services Delete')) {
+                        $deleteButton = '<button type="button" class="deleteBtn rounded-end h-25px w-45px" id="Delete_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>';
+                    }
+
                     return '<td>
-                    <div class="btn-group btn-group-sx pt-2" role="group" aria-label="Basic example" style="padding: 0px;">
-                    <button type="button" class="editBtn rounded-start" id="editBtn_' . $row->id . '" data-service-id="' . $row->id . '"
-                        style="width: 148%;">Edit</button>
-                    <button type="button" class="deleteBtn rounded-end" id="Delete_' . $row->id . '" data-service-id="' . $row->id . '">Delete</button>
-                    </div>
-                    </td>';
+                                <div class="btn-group btn-group-sx pt-2" role="group" aria-label="Basic example" style="padding: 0px;">
+                                    ' . $editButton . '
+                                    ' . $deleteButton . '
+                                </div>
+                            </td>';
                 })
 
 
@@ -206,19 +248,30 @@ class ServiceController extends Controller
         try {
             if ($id) {
                 Service::where('id', $id)->update($data);
-                $message = 'Service successfully updated';
+                Flasher::addSuccess('Service successfully updated!');
+//                $message = 'Service successfully updated';
             } else {
                 Service::create($data);
-                $message = 'Service successfully created';
+                Flasher::addSuccess('Service successfully created!');
+//                $message = 'Service successfully created';
             }
             DB::commit();
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
 
-            return response()->json(['message' => $message, 'redirect' => url('/admin/airlines')]);
+//            return response()->json(['message' => $message, 'redirect' => url('/admin/airlines')]);
         } catch (\Exception $e) {
 
             DB::rollback();
+            Flasher::addError('Error creating/updating record: ' . $e->getMessage());
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'error' => true,
+            ]);
 
-            return response()->json(['message' => 'Error creating/updating record: ' . $e->getMessage()], 500);
+//            return response()->json(['message' => 'Error creating/updating record: ' . $e->getMessage()], 500);
         }
     }
 

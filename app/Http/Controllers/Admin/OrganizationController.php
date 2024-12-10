@@ -18,7 +18,6 @@ class OrganizationController extends Controller
 
         $departments = Department::all();
 
-
         $heads = $positions->get(1) ?? collect();
         $others = $positions->get(0) ?? collect();
         $id = 'all';
@@ -37,10 +36,9 @@ class OrganizationController extends Controller
                 ->get()
                 ->groupBy('is_head');
         }
-
         // Fetch all departments
         $departments = Department::all();
-
+// dd($positions);
         // Group heads and others
         $heads = $positions->get(1) ?? collect();
         $others = $positions->get(0) ?? collect();

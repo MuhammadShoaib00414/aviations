@@ -2,6 +2,10 @@
     @section('title')
         Delay Codes
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -15,27 +19,30 @@
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
                 <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
-                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                        data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
-                        <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                        Add New Delay
-                    </button>
+
+                    @can('Delay Codes Create')
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                                data-bs-target="#addnewdelaymodal1" id="addNewDelayButton">
+                            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                            Add New Delay
+                        </button>
+                    @endcan
                 </div>
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
-            <div class="d-flex justify-content-end exportBtns pe-9">
-                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                    data-kt-menu-placement="bottom-end">
-                    <i class="ki-duotone ki-exit-up fs-2">
+            <div class="d-flex justify-content-end exportBtns">
+                <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                    <i class="ki-duotone ki-exit-down fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
-                    Export
+                    Export Report
                 </button>
                 <div id="kt_datatable_export_menu"
-                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                    data-kt-menu="true">
+                     class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                     data-kt-menu="true">
                     <div class="menu-item px-3">
                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                             clipboard</a>
@@ -55,8 +62,8 @@
                 </div>
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                        data-kt-menu-placement="bottom-end">
+                    <button type="button" class="btn btn-primary btn-sm" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
                         <i class="ki-duotone ki-filter fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
@@ -64,7 +71,7 @@
                         Filters
                     </button>
                     <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                        id="kt-toolbar-filter">
+                         id="kt-toolbar-filter">
                         <div class="px-7 py-5">
                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                         </div>
@@ -74,7 +81,7 @@
                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                 <div class="d-flex flex-column flex-wrap fw-semibold">
                                     <select class="form-select form-select-sm form-select-solid" name="filter_status"
-                                        id="filter_status">
+                                            id="filter_status">
                                         <option selected="" value="Y">Online</option>
                                         <option value="N">Offline</option>&gt;
                                     </select>
@@ -83,9 +90,11 @@
 
                             <div class="d-flex justify-content-end">
                                 <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                        data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
+                                </button>
                                 <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="filter">Apply</button>
+                                        data-kt-docs-table-filter="filter">Apply
+                                </button>
                             </div>
                         </div>
                     </div>
@@ -94,51 +103,51 @@
         </div>
     </div>
 
-    <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-        <div class="col-sm-7 d-flex ps-4">
-            <input class=" border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px " type="checkbox"
-                id="selectAllCheckbox" aria-label="Select All">
-            <p class="pt-5">Select All</p>
-            <button class="material-icons ms-4 text-danger fs-3 rounded  delete-selected-btn bg-transparent border-0 ">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="red" viewBox="0 0 24 24"
-                    stroke-width="1.5" stroke="white" class="w-6 h-6">
-                    <path stroke-linecap="round" stroke-linejoin="round"
-                        d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
-                </svg>
-            </button>
-        </div>
-        <div class="col-lg-5 col-sm-6 mt-5">
-            <div class="d-flex justify-content-end">
-                <label class="w-150px">Notification Group</label>
-                <select name="email_notification_group" class="w-150px input rounded h-30px ms-lg-2">
-                    <option value="" selected>Select</option>
-                    @foreach ($emailNotificationGroups as $group)
-                        <option value="{{ $group->id }}">{{ $group->group_name }}</option>
-                    @endforeach
-                </select>
-                <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-selected-btn">Apply</button>
+    <div class="delete-data fw-medium fs-5 dc-desk row">
+        @can('Delay Codes Delete')
+            <div class="col-sm-7 d-flex ps-4 align-items-center mt-1">
+                <input class=" border border-1 border-black mt-1 me-2 select-all-checkbox h-15px w-15px "
+                       type="checkbox"
+                       id="selectAllCheckbox" aria-label="Select All">
+                <p class="mb-0">Select All</p>
+                <button type="button" class="deleteBtn rounded fs-7 py-1 ms-2 h-25px">Delete selected Delay Codes
+                </button>
             </div>
-        </div>
+        @endcan
+        @can('Delay Codes Edit')
+            <div class="col-lg-5 col-sm-6">
+                <div class="d-flex justify-content-end">
+                    <label class="w-150px">Notification Group</label>
+                    <select name="email_notification_group" class="w-150px input rounded h-30px ms-lg-2">
+                        <option value="" selected>Select</option>
+                        @foreach ($emailNotificationGroups as $group)
+                            <option value="{{ $group->id }}">{{ $group->group_name }}</option>
+                        @endforeach
+                    </select>
+                    <button type="button" class="ms-lg-2 btn btn-primary btn-sm apply-selected-btn">Apply</button>
+                </div>
+            </div>
+        @endcan
     </div>
 
     <div class="data-table table-responsive align-middle">
-        <table class="table mt-4 align-middle" id="kt_table_deley1">
+        <table class="table mt-4 align-middle tableStandard" id="kt_table_deley1">
             <thead class="text-center">
-                <tr class="align-middle">
-                    <th class="px-5" scope="col">Sel</th>
-                    <th class="px-5 align-middle text-center" scope="col">No.</th>
-                    <th class="px-5" scope="col">Group</th>
-                    <th class="px-5" scope="col" nowrap="nowrap">Group (Local)</th>
-                    <th class="px-5" scope="col">Airline</th>
-                    <th class="px-5" scope="col" nowrap="nowrap">Code - Numeric Alpha</th>
-                    <th class="px-5" scope="col" nowrap="nowrap">Code - Alpha</th>
-                    <th class="px-5" scope="col" nowrap="nowrap">Email Notification Group</th>
-                    <th class="px-5" scope="col">Description</th>
-                    <th class="px-5" scope="col" nowrap="nowrap">Description (Local)</th>
-                    <th class="px-5" scope="col">Explanatiom</th>
-                    <th class="px-5" scope="col" nowrap="nowrap">Explanatiom (Local)</th>
-                    <th class="px-5" scope="col">Actions</th>
-                </tr>
+            <tr class="align-middle">
+                <th class="px-5" scope="col">Sel</th>
+                <th class="px-5 align-middle text-center" scope="col">No.</th>
+                <th class="px-5" scope="col">Group</th>
+                <th class="px-5" scope="col" nowrap="nowrap">Group (Local)</th>
+                <th class="px-5" scope="col">Airline</th>
+                <th class="px-5" scope="col" nowrap="nowrap">Code - Numeric Alpha</th>
+                <th class="px-5" scope="col" nowrap="nowrap">Code - Alpha</th>
+                <th class="px-5" scope="col" nowrap="nowrap">Email Notification Group</th>
+                <th class="px-5" scope="col">Description</th>
+                <th class="px-5" scope="col" nowrap="nowrap">Description (Local)</th>
+                <th class="px-5" scope="col">Explanatiom</th>
+                <th class="px-5" scope="col" nowrap="nowrap">Explanatiom (Local)</th>
+                <th class="px-5" scope="col">Actions</th>
+            </tr>
             </thead>
             <tbody>
 
@@ -154,7 +163,7 @@
                         Add New Delay
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -164,7 +173,7 @@
                             <label class=" w-200px">*Code (Numeric)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="numericCode" name="numeric_code"
-                                    autocomplete="off" class="input rounded">
+                                       autocomplete="off" class="input rounded">
 
                             </div>
                         </div>
@@ -172,7 +181,7 @@
                             <label class=" w-200px">Code (Alpha)</label>
                             <div class="input-group">
                                 <input required="" id="alphaCode" name="alpha_code" name="numeric_code"
-                                    autocomplete="off" class="input rounded">
+                                       autocomplete="off" class="input rounded">
 
                             </div>
                         </div>
@@ -180,7 +189,7 @@
                             <label class=" w-200px">Description</label>
                             <div class="input-group">
                                 <input required="" id="description" name="description" name="numeric_code"
-                                    autocomplete="off" class="input rounded">
+                                       autocomplete="off" class="input rounded">
 
                             </div>
                         </div>
@@ -188,7 +197,7 @@
                             <label class=" w-200px">Description (Local)</label>
                             <div class="input-group">
                                 <input required="" id="descriptionLocal" name="description_local"
-                                    name="numeric_code" autocomplete="off" class="input rounded">
+                                       name="numeric_code" autocomplete="off" class="input rounded">
 
                             </div>
                         </div>
@@ -196,7 +205,7 @@
                             <label class=" w-200px">Explanation</label>
                             <div class="input-group">
                                 <input required="" type="text" id="explanation" name="explanation"
-                                    name="numeric_code" autocomplete="off" class="input rounded">
+                                       name="numeric_code" autocomplete="off" class="input rounded">
 
                             </div>
                         </div>
@@ -204,7 +213,7 @@
                             <label class=" w-200px">Explanation (Local)</label>
                             <div class="input-group">
                                 <input required="" type="text" id="explanationLocal" name="explanation_local"
-                                    name="numeric_code" autocomplete="off" class="input rounded">
+                                       name="numeric_code" autocomplete="off" class="input rounded">
 
                             </div>
                         </div>
@@ -212,30 +221,55 @@
                             <label class=" w-200px">Airline</label>
                             <div class="input-group">
                                 <input list="airlineDatalistdelay" name="airlines_delay" id="airlines_delay"
-                                    class="input rounded" placeholder="Select Airline" />
+                                       class="input rounded" placeholder="Select Airline"/>
                                 <datalist id="airlineDatalistdelay">
                                     @foreach ($airlines as $airline)
-                                        <option data-id="{{ $airline->id }}">{{ $airline->icao }} |
-                                            {{ $airline->iata }} | {{ $airline->name }}</option>
+                                        <option data-id="{{ $airline->id }}">
+                                            {{ $airline->icao . ' | ' . $airline->iata . ' | ' . $airline->name }}
+                                        </option>
                                     @endforeach
                                 </datalist>
 
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <!-- <div class="col-sm-12 d-flex mt-2">
                             <label class=" w-200px">Delay Codes</label>
                             <div class="input-group">
                                 <select id="delayCodeGroupsDropdown" name="delay_code_group" type="text"
                                     class="input rounded h-25px">
                                     <option value="">Select Delay Codes</option>
                                     @foreach ($delayCodeGroups as $group)
+                            <option value="{{ $group->id }}">{{ $group->group_name }}</option>
+
+                        @endforeach
+                        </select>
+
+                    </div>
+                </div> -->
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label style="width:217px">Delay Codes</label>
+                            <div class="input-group d-flex">
+                                <select id="delayCodeGroupsDropdown" name="delay_code_group_id"
+                                        class="input rounded h-25px">
+                                    <option value="">Select Delay Codes</option>
+                                    @foreach ($delayCodeGroups as $group)
                                         <option value="{{ $group->id }}">{{ $group->group_name }}</option>
                                     @endforeach
                                 </select>
-
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <a class="button ms-1" id="openNewGroupModal">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon ">
+                                        <path
+                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                            stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </a>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-2">
+                        <!-- <div class="col-sm-12 d-flex mt-2">
                             <label class=" w-200px">New Group</label>
                             <div class="input-group">
                                 <input required="" type="text" id="newGroup" name="new_group"
@@ -251,13 +285,13 @@
                                     name="numeric_code" autocomplete="off" class="input rounded">
 
                             </div>
-                        </div>
+                        </div> -->
 
                         <div class="col-sm-12 d-flex mt-2">
                             <label class=" w-200px">Email Notification</label>
                             <div class="input-group">
                                 <select id="emailNotificationGroupsDropdown" name="email_notification_group_id"
-                                    type="text" class="input rounded h-25px">
+                                        type="text" class="input rounded h-25px">
                                     <option value="" disabled selected>Select Email Notification</option>
                                     @foreach ($emailNotificationGroups as $group)
                                         <option value="{{ $group->id }}">{{ $group->group_name }}</option>
@@ -270,111 +304,120 @@
                     </div>
                 </div>
                 <div class="modal-footer">
-                    <button type="button" class="submitButton float-end" id="add-btn"
-                        data-dismiss="modal">Add</button>
+                    <button type="button" id="add-btn"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                        Save
+                        <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
     </div>
     <div class="modal fade edit-modal" id="Editnewdelaymodal" tabindex="-1" role="dialog"
-        aria-labelledby="toddlersLabel" aria-hidden="true">
+         aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
                     <h5 class="modal-title fs-6 text-white fw-light">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Update Delay
+                        Edit Delay
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                        aria-label="Close">
+                            aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 ">
-                            <div class="input-group mt-4">
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class="w-200px">*Code (Numeric)</label>
+                            <div class="input-group">
                                 <input required="" type="text" id="editnumericCode" name="editnumeric_code"
-                                    autocomplete="off" class="input rounded">
-                                <label class="user-label" for="editnumericCode">*Code (Numeric)</label>
-                            </div>
-                            <div class="input-group mt-4 ">
-                                <input required="" id="editalphaCode" name="editalpha_code" name="numeric_code"
-                                    autocomplete="off" class="input rounded">
-                                <label class="user-label" for="editalphaCode">Code (Alpha)</label>
+                                       autocomplete="off" class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12">
-                            <div class="input-group mt-4">
-                                <input required="" id="editdescription" name="editdescription"
-                                    name="numeric_code" autocomplete="off" class="input rounded">
-                                <label class="user-label" for="editdescription">Description</label>
-                            </div>
-                            <div class="input-group mt-4">
-                                <input required="" id="editdescriptionLocal" name="editdescription_local"
-                                    name="numeric_code" autocomplete="off" class="input rounded">
-                                <label class="user-label" for="editdescriptionLocal">Description (Local)</label>
+                        <!-- Code (Alpha) Field -->
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class="w-200px">Code (Alpha)</label>
+                            <div class="input-group">
+                                <input required="" type="text" id="editalphaCode" name="editalpha_code"
+                                       autocomplete="off" class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12">
-                            <div class="input-group mt-4">
+                        <!-- Description Field -->
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class="w-200px">Description</label>
+                            <div class="input-group">
+                                <input required="" type="text" id="editdescription" name="editdescription"
+                                       autocomplete="off" class="input rounded">
+                            </div>
+                        </div>
+                        <!-- Description (Local) Field -->
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class="w-200px">Description (Local)</label>
+                            <div class="input-group">
+                                <input required="" type="text" id="editdescriptionLocal"
+                                       name="editdescription_local" autocomplete="off" class="input rounded">
+                            </div>
+                        </div>
+                        <!-- Explanation Field -->
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class="w-200px">Explanation</label>
+                            <div class="input-group">
                                 <input required="" type="text" id="editexplanation" name="editexplanation"
-                                    name="numeric_code" autocomplete="off" class="input rounded">
-                                <label class="user-label" for="editexplanation">Explanation</label>
+                                       autocomplete="off" class="input rounded">
                             </div>
                         </div>
-                        <div class="col-sm-12">
-                            <div class="input-group mt-4">
+                        <!-- Explanation (Local) Field -->
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class="w-200px">Explanation (Local)</label>
+                            <div class="input-group">
                                 <input required="" type="text" id="editexplanationLocal"
-                                    name="editexplanation_local" name="numeric_code" autocomplete="off"
-                                    class="input rounded">
-                                <label class="user-label" for="editexplanationLocal">Explanation (Local)</label>
+                                       name="editexplanation_local" autocomplete="off" class="input rounded">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-200px">Airline</label>
                             <div class="input-group" class="input rounded h-25px">
                                 <input list="airlineDatalistdelay2" name="airlines_delay2" id="airlines_delay2"
-                                    class="input rounded" placeholder="Select Airline">
+                                       class="input rounded" placeholder="Select Airline">
                                 <datalist id="airlineDatalistdelay2">
                                     @foreach ($airlines as $airline)
-                                        <option data-id="{{ $airline->id }}">{{ $airline->icao }} |
-                                            {{ $airline->iata }} | {{ $airline->name }}</option>
+                                        <option data-id="{{ $airline->id }}">{{ $airline->icao }}|{{ $airline->iata }}|{{ $airline->name }}</option>
                                     @endforeach
                                 </datalist>
                             </div>
                         </div>
 
+                        <!-- Delay Codes Dropdown -->
                         <div class="col-sm-12 d-flex mt-2">
-
-                            <div class="input-group ">
-                                <select id="editdelayCodeGroupsDropdown" name="editdelay_code_group" type="text"
-                                    class="input rounded h-25px">
+                            <label style="width:217px">Delay Codes</label>
+                            <div class="input-group">
+                                <select id="editdelayCodeGroupsDropdown" name="editdelay_code_group"
+                                        class="input rounded h-25px">
                                     <option value="">Select Delay Codes</option>
                                     @foreach ($delayCodeGroups as $group)
                                         <option value="{{ $group->id }}">{{ $group->group_name }}</option>
                                     @endforeach
                                 </select>
                             </div>
-                        </div>
-                        <div class="col-sm-12">
-                            <div class="input-group mt-4">
-                                <input required="" type="text" id="editnewGroup" name="editnew_group"
-                                    autocomplete="off" class="input rounded">
-                                <label class="user-label" for="editnewGroup">New Group</label>
+                            <div class="d-flex align-items-center">
+                                <a class="button ms-1" id="openNewGroupModalEdit">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon ">
+                                        <path
+                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                            stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </a>
                             </div>
                         </div>
-                        <div class="col-sm-12">
-                            <div class="input-group mt-4">
-                                <input required="" type="text" id="editnewGroupLocal"
-                                    name="editnew_group_local" autocomplete="off" class="input rounded">
-                                <label class="user-label" for="editnewGroupLocal">New Group (Local)</label>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex  mt-2">
+                        <!-- Email Notification Group Dropdown -->
+                        <div class="col-sm-12 d-flex mt-2">
+                            <label class="w-200px">Email Notification</label>
                             <div class="input-group">
                                 <select id="editemailNotificationGroupsDropdown"
-                                    name="editemail_notification_group_id" type="text"
-                                    class="input rounded h-25px">
+                                        name="editemail_notification_group_id" class="input rounded h-25px">
                                     <option value="" disabled selected>Select Email Notification</option>
                                     @foreach ($emailNotificationGroups as $group)
                                         <option value="{{ $group->id }}">{{ $group->group_name }}</option>
@@ -385,20 +428,57 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="button" class="edit-btndelay submitButton float-end" id="edit-btndelay"
-                        data-dismiss="modal">Edit Delay</button>
+                    <button type="button" id="edit-btndelay"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-115px px-1">
+                        Save Changes
+                        <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
     </div>
+    <!-- New Group Modal -->
+    <div class="modal fade" id="newGroupModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Add New Group
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                            aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group d-flex">
+                        <label class="w-200px " for="newGroupName">Group Name</label>
+                        <input type="text" id="newGroupName" class="input rounded">
+                    </div>
+                    <div class="form-group d-flex mt-3">
+                        <label class="w-200px " for="newGroupLocalName">Group Name (Local)</label>
+                        <input type="text" id="newGroupLocalName" class="input rounded">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="saveNewGroupBtn"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                        Save
+                        <i class="fa-save fa-solid"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
     @push('scripts')
         {{-- <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
         <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script> --}}
         <script>
-            $(document).ready(function() {
+            $(document).ready(function () {
                 $('#editnewGroup').prop('disabled', true);
 
-                $('#editdelayCodeGroupsDropdown').change(function() {
+                $('#editdelayCodeGroupsDropdown').change(function () {
                     var selectedGroupId = $(this).val();
                     if (selectedGroupId) {
                         $('#editnewGroup').prop('disabled', true);
@@ -407,7 +487,7 @@
                     }
                 });
 
-                $('#editnewGroup').on('input', function() {
+                $('#editnewGroup').on('input', function () {
                     var newGroupValue = $(this).val();
                     if (newGroupValue) {
                         $('#editdelayCodeGroupsDropdown').prop('disabled', true);
@@ -417,10 +497,7 @@
                 });
 
 
-
-
             });
-
 
 
             function clearFormFields() {
@@ -437,25 +514,23 @@
             }
 
 
-
-            $(document).ready(function() {
+            $(document).ready(function () {
                 $('#editdelayCodeGroupsDropdown, #editnewGroup').prop('disabled', false);
 
-                $('#editdelayCodeGroupsDropdown').on('change', function() {
+                $('#editdelayCodeGroupsDropdown').on('change', function () {
                     var editselectedGroup = $(this).val();
                     $('#editnewGroup').prop('disabled', editselectedGroup !== '');
                 });
 
-                $('#editnewGroup').on('input', function() {
+                $('#editnewGroup').on('input', function () {
                     var newGroupValue = $(this).val();
                     $('#editdelayCodeGroupsDropdown').prop('disabled', newGroupValue !== '');
                 });
 
-                $('#addNewDelayButton').on('click', function() {
+                $('#addNewDelayButton').on('click', function () {
                     autofillActiveAirline();
                     clearFormFields();
                 });
-
 
 
                 var airlineId = window.location.pathname.split('/').pop();
@@ -469,28 +544,30 @@
                     fixedColumns: {
                         leftColumns: 3,
                     },
+                    pageLength: 500, // Set default records per page to 500
+                    lengthMenu: [500], // Limit page length options to 500
                     ajax: {
-                        url: "{{ route('admin.airline.delaycodes.index') }}",
+                        url: "{{ route('admin.airline.admindelaycodes.index') }}",
                         data: {
                             airline_id: airlineId
                         },
-                        data1: function(d) {
+                        data1: function (d) {
                             d.airline_id = airlineId;
 
                         },
                         type: "GET",
                     },
                     columns: [{
-                            data: 'sel',
-                            name: 'sel',
-                            orderable: false,
-                            searchable: false,
-                            className: 'text-center',
-                            render: function(data, type, full, meta) {
-                                return '<input type="checkbox" class="select-checkbox" data-id="' +
-                                    data + '';
-                            }
-                        },
+                        data: 'sel',
+                        name: 'sel',
+                        orderable: false,
+                        searchable: false,
+                        className: 'text-center',
+                        render: function (data, type, full, meta) {
+                            return '<input type="checkbox" class="select-checkbox" data-id="' +
+                                data + '';
+                        }
+                    },
                         {
                             data: 'DT_RowIndex',
                             name: 'DT_RowIndex',
@@ -502,7 +579,7 @@
                             data: 'group',
                             name: 'group',
                             class: 'text-nowrap',
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 return data !== '' ? data : '-';
                             }
                         },
@@ -558,29 +635,35 @@
                             data: null,
                             name: 'Actions',
                             class: 'text-nowrap',
-                            render: function(data, type, row) {
+                            render: function (data, type, row) {
                                 var actions = '';
+                                var canEdit = @json(auth()->user()->can('Delay Codes Edit'));
+                                var canDelete = @json(auth()->user()->can('Delay Codes Delete'));
                                 var editUrl = "{{ route('admin.airline.delaycodes.update', ':id') }}"
                                     .replace(':id', row.id);
-                                actions +=
-                                    '<button  class="editBtn rounded-start" id="edit-delay" data-toggle="modal" data-target="#Editnewdelaymodal" data-id="' +
-                                    row.id + '">Edit</button>';
-                                actions += '<button id="delaydlt-btn_' + row.id +
-                                    '" class="deleteBtn rounded-end" data-id="' + row.id +
-                                    '">Delete</button>';
+                                if (canEdit) {
+                                    actions +=
+                                        '<button  class="editBtn rounded-start w-45px" id="edit-delay" data-toggle="modal" data-target="#Editnewdelaymodal" data-id="' +
+                                        row.id + '">Edit</button>';
+                                }
+                                if (canDelete) {
+                                    actions += '<button id="delaydlt-btn_' + row.id +
+                                        '" class="deleteBtn rounded-end w-45px" data-id="' + row.id +
+                                        '">Delete</button>';
+                                }
                                 return actions;
                             }
                         }
 
                     ],
-                    select: {
-                        style: 'single',
-                    },
-                    createdRow: function(row, data, dataIndex) {
+                    // select: {
+                    //     style: 'single',
+                    // },
+                    createdRow: function (row, data, dataIndex) {
                         $('td:eq(1)', row).html(dataIndex + 1);
                     },
                 });
-                $(document).on('click', '#add-btn', function() {
+                $(document).on('click', '#add-btn', function () {
 
                     var numericCode = $('input[name="numeric_code"]').val();
                     var alphaCode = $('input[name="alpha_code"]').val();
@@ -593,7 +676,7 @@
 
                     function getSelectedAirlineId(inputElement, datalistId) {
                         var enteredValue = inputElement.val().trim().toLowerCase();
-                        var matchingOption = $(datalistId + ' option').filter(function() {
+                        var matchingOption = $(datalistId + ' option').filter(function () {
                             return $(this).val().trim().toLowerCase() === enteredValue;
                         });
 
@@ -612,7 +695,7 @@
                     var emailNotificationGroupId = $('#emailNotificationGroupsDropdown').val();
                     var groupValue = selectedGroup !== '' ? selectedGroup : newGroup;
                     $.ajax({
-                        url: "{{ route('admin.airline.delaycodes.store') }}",
+                        url: "{{ route('admin.airline.delaycodes.aminDelayCodeStore') }}",
                         type: "POST",
                         data: {
                             numeric_code: numericCode,
@@ -627,32 +710,56 @@
                             email_notification_group_id: emailNotificationGroupId,
                             _token: "{{ csrf_token() }}",
                         },
-                        success: function(data) {
-                            var newGroupId = data.delay_code_group_id;
-                            setTimeout(function() {
-                                location.reload();
-                            }, 1000);
-                            $('#addnewdelaymodal1').modal('hide');
+                        success: function (data) {
+                            if (data.success) {
+                                delayTable.ajax.reload();
+                                $('#addnewdelaymodal1').modal('hide');
+                            }
+                            // Display the Flasher message on success
+                            $('body').append(data.flasher);
                         },
-                        error: function(xhr, status, error) {
-                            console.error('Error create Delay Code:', error);
-                            toastr.error("Failed to create Delay Code.");
+                        error: function (xhr) {
+                            console.error(xhr.responseText);
+                            $('body').append(
+                                "<div class='flasher-message'>Mock Error Message for Testing</div>"
+                            );
+
+                            // Check if the response has a Flasher message
+                            if (xhr.responseJSON && xhr.responseJSON.flasher) {
+                                // Append the Flasher message to the body to display it
+                                $('body').append(xhr.responseJSON.flasher);
+                            } else {
+                                // Fallback for unexpected errors
+                                Flasher.add('error',
+                                    'An unexpected error occurred. Please try again.');
+                                Flasher.render();
+                            }
                         }
                     });
+
                 });
 
-                $(document).on('click', '#edit-delay', function() {
+            $(document).on('click', '#edit-delay', function () {
                     var airlines_delay2 = {!! json_encode($airlines) !!};
 
-                    function populateairlineDatalistdelay(datalist, airlines) {
-                        $(datalist).empty();
 
-                        $.each(airlines, function(index, airline) {
-                            var optionText = airline.icao + ' | ' + airline.iata + ' | ' + airline.name;
-                            $(datalist).append('<option data-id="' + airline.id + '">' + optionText +
-                                '</option>');
-                        });
-                    }
+                    // function populateairlineDatalistdelay(datalist, airlines) {
+                    //     $(datalist).empty();
+                    //
+                    //     $.each(airlines, function (index, airline) {
+                    //         var optionText = airline.icao + ' | ' + airline.iata + ' | ' + airline.name;
+                    //         $(datalist).append('<option data-id="' + airline.id + '">' + optionText +
+                    //             '</option>');
+                    //     });
+                    // }
+
+                function populateairlineDatalistdelay(datalist, airlines) {
+                    $(datalist).empty();
+                    $.each(airlines, function (index, airline) {
+                        var optionText = airline.icao +'|'+airline.iata +'|'+ airline.name;
+                        $(datalist).append('<option data-id="' + airline.id + '">' + optionText + '</option>');
+                    });
+                }
 
                     var editId = $(this).data('id');
 
@@ -662,7 +769,7 @@
                         data: {
                             id: editId
                         },
-                        success: function(data) {
+                        success: function (data) {
                             console.log('Fetched data for editing:', data);
                             $('#editnumericCode').val(data.numeric_code);
                             $('#editalphaCode').val(data.alpha_code);
@@ -672,7 +779,7 @@
                             $('#editexplanationLocal').val(data.explanation_local);
 
 
-                            $('#airlineDatalistdelay2 option').each(function() {
+                            $('#airlineDatalistdelay2 option').each(function () {
                                 if ($(this).data('id') == data.airline) {
                                     $('#airlines_delay2').val($(this).text());
                                     return false;
@@ -687,8 +794,10 @@
                             $('#editemailNotificationGroupsDropdown').val(data
                                 .email_notification_group).trigger('change');
                             $('#edit-btndelay').data('edit-id', editId);
+                            $('#Editnewdelaymodal').modal('show');
+
                         },
-                        error: function(xhr, status, error) {
+                        error: function (xhr, status, error) {
                             console.error(xhr.responseText);
                             Swal.fire({
                                 icon: 'error',
@@ -700,8 +809,7 @@
                 });
 
 
-
-                $(document).on('click', '#edit-btndelay', function() {
+                $(document).on('click', '#edit-btndelay', function () {
                     var editId = $('#edit-btndelay').data('edit-id');
                     var selectedGroup = $('#editdelayCodeGroupsDropdown').val();
                     var newGroup = $('#editnewGroup').val();
@@ -712,7 +820,7 @@
 
                     function getSelectedAirlineId(inputElement, datalistId) {
                         var enteredValue = inputElement.val().trim().toLowerCase();
-                        var matchingOption = $(datalistId + ' option').filter(function() {
+                        var matchingOption = $(datalistId + ' option').filter(function () {
                             return $(this).val().trim().toLowerCase() === enteredValue;
                         });
 
@@ -724,6 +832,7 @@
                             return null;
                         }
                     }
+
                     $.ajax({
                         url: "{{ route('admin.airline.delaycodes.update', ['id' => ':id']) }}".replace(
                             ':id', editId),
@@ -743,18 +852,13 @@
                                 .val(),
                             _token: "{{ csrf_token() }}",
                         },
-                        success: function(data) {
+                        success: function (data) {
                             var newGroupId = data.delay_code_group_id;
                             delayTable.ajax.reload();
                             $('#Editnewdelaymodal').modal('hide');
-
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Updated Successfully',
-                                text: 'The data has been Updated successfully!',
-                            });
+                            $('body').append(data.flasher);
                         },
-                        error: function(xhr, status, error) {
+                        error: function (xhr, status, error) {
                             console.error(xhr.responseText);
                             alert(
                                 'An error occurred while processing your request. Please check the console for more details.'
@@ -768,12 +872,12 @@
                     $('select[name="email_notification_group"]').val('');
                 }
 
-                $(document).on('change', '#selectAllCheckbox', function() {
+                $(document).on('change', '#selectAllCheckbox', function () {
                     var isChecked = $(this).prop('checked');
                     $('.select-checkbox').prop('checked', isChecked);
                 });
-                $('.apply-selected-btn').click(function() {
-                    var selectedIds = $('.select-checkbox:checked').map(function() {
+                $('.apply-selected-btn').click(function () {
+                    var selectedIds = $('.select-checkbox:checked').map(function () {
                         return $(this).val();
                     }).get();
 
@@ -787,16 +891,12 @@
                                 email_notification_group: selectedEmailNotificationGroupId,
                                 _token: "{{ csrf_token() }}"
                             },
-                            success: function(data) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'updated Successfully',
-                                    text: 'The data has been updated successfully!',
-                                });
+                            success: function (data) {
                                 delayTable.ajax.reload();
                                 resetForm();
+                                $('body').append(data.flasher);
                             },
-                            error: function(xhr, status, error) {
+                            error: function (xhr, status, error) {
                                 console.error(xhr.responseText);
                                 alert(
                                     'An error occurred while updating delay codes. Please check the console for more details.'
@@ -807,8 +907,8 @@
                         alert('Please select items and an email notification group to apply entries.');
                     }
                 });
-                $('.delete-selected-btn').click(function() {
-                    var selectedIds = $('.select-checkbox:checked').map(function() {
+                $('.delete-selected-btn').click(function () {
+                    var selectedIds = $('.select-checkbox:checked').map(function () {
                         return $(this).val();
                     }).get();
 
@@ -820,29 +920,36 @@
                                 ids: selectedIds,
                                 _token: "{{ csrf_token() }}"
                             },
-                            success: function(data) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Deleted Successfully',
-                                    text: 'The data has been Deleted successfully!',
-                                });
-                                delayTable.ajax.reload();
-                                resetForm();
+                            success: function (data) {
+                                if (data.success) {
+                                    delayTable.ajax.reload();
+                                    resetForm();
+
+                                    // Render the Flasher message if it exists in the response
+                                    if (data.flasher) {
+                                        Flasher.render(data.flasher);
+                                    } else {
+                                        alert(
+                                            "Delay codes deleted successfully!"); // Fallback message if Flasher isn't available
+                                    }
+                                } else {
+                                    alert("Failed to delete delay codes.");
+                                }
                             },
-                            error: function(xhr, status, error) {
+                            error: function (xhr, status, error) {
                                 console.error(xhr.responseText);
                                 alert(
-                                    'An error occurred while deleting delay codes. Please check the console for more details.'
-                                );
+                                    'An error occurred while deleting delay codes. Please check the console for more details.');
                             }
                         });
+
                     } else {
                         alert('Please select items to delete.');
                     }
                 });
 
 
-                $(document).on('click', '[id^="delaydlt-btn_"]', function() {
+                $(document).on('click', '[id^="delaydlt-btn_"]', function () {
                     var selectedId = $(this).data('id');
 
                     if (confirm('Are you sure?')) {
@@ -853,19 +960,93 @@
                                 ids: [selectedId],
                                 _token: "{{ csrf_token() }}"
                             },
-                            success: function(data) {
-                                // Operatortables.ajax.reload();
-                                setTimeout(function() {
-                                    location.reload();
-                                }, 1000);
+                            success: function (response) {
+                                if (response.success)
+                                {
+                                    delayTable.ajax.reload();
+                                    $('#flash-message-container').html(response.flasher);
+                                }
                             },
-                            error: function(xhr, status, error) {
-                                console.error('Error deleting Delay Code:', error);
-                                toastr.error("Failed to delete Delay Code.");
+                            error: function (xhr, status, error) {
+                                console.error(xhr.responseText);
+                                alert(
+                                    'An error occurred while deleting the delay code. Please check the console for more details.'
+                                );
                             }
                         });
                     }
                 })
+            });
+
+
+            $(document).ready(function () {
+                $('#openNewGroupModal').on('click', function () {
+                    $('#newGroupModal').modal('show');
+                });
+                $('#openNewGroupModalEdit').on('click', function () {
+                    $('#newGroupModal').modal('show');
+                });
+                // When the Save Group button is clicked
+                $('#saveNewGroupBtn').on('click', function () {
+                    var newGroupName = $('#newGroupName').val();
+                    var newGroupLocalName = $('#newGroupLocalName').val();
+
+                    // Validate the fields
+                    if (!newGroupName) {
+                        alert('Please enter a new group name.');
+                        return;
+                    }
+
+                    // Send the data to the server to create the new group
+                    $.ajax({
+                        url: "{{ route('admin.airline.delaycodes.addGroup') }}",
+                        type: "POST",
+                        data: {
+                            new_group: newGroupName,
+                            new_group_local: newGroupLocalName,
+                            _token: "{{ csrf_token() }}",
+                        },
+                        success: function (response) {
+                            var newGroup = response.group;
+
+                            // Append the new group to both dropdowns
+                            $('#delayCodeGroupsDropdown').append(
+                                `<option value="${newGroup.id}">${newGroup.group_name}</option>`
+                            );
+                            $('#editdelayCodeGroupsDropdown').append(
+                                `<option value="${newGroup.id}">${newGroup.group_name}</option>`
+                            );
+
+                            // Set the new group as selected in both dropdowns
+                            $('#delayCodeGroupsDropdown').val(newGroup.id).trigger('change');
+                            $('#editdelayCodeGroupsDropdown').val(newGroup.id).trigger('change');
+
+                            // Clear the fields and close the modal
+                            $('#newGroupModal').modal('hide');
+                            $('#newGroupName').val('');
+                            $('#newGroupLocalName').val('');
+
+                            // Render the flasher success message
+                            if (response.flasher) {
+                                $('body').append(response.flasher);
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            console.error(xhr.responseText);
+
+                            // Check if there is a Flasher error message in the response and render it
+                            if (xhr.responseJSON && xhr.responseJSON.flasher) {
+                                $('body').append(xhr.responseJSON.flasher);
+                            } else {
+                                // If there's no Flasher message, use a fallback alert (optional)
+                                Flasher.add('error', 'An error occurred. Please try again.');
+                                Flasher.render();
+                            }
+                        }
+                    });
+
+                });
+
             });
         </script>
     @endpush

@@ -15,6 +15,9 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->string('code');
+            $table->string('description');
+            $table->string('application');
+            $table->string('content');
             $table->timestamps();
         });
     }

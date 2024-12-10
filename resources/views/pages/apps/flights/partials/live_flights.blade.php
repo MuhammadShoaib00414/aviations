@@ -15,11 +15,11 @@
     <div class="row mt-2 pe-0">
         <div class=" ms-7 col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <i  >
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
-                <input type="text" data-kt-docs-table-filter="search" id="live-flight-search" name="live-flight-search" class="input rounded py-2 w-250px ps-15" placeholder="Filter ">
+                <input type="text" data-kt-docs-table-filter="search" id="live-flight-search" name="live-flight-search"  class="input rounded py-2 w-250px ps-4" placeholder="Filter ">
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1 pe-lg-8">

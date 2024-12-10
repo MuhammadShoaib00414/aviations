@@ -25,21 +25,21 @@ class AircraftTypeController extends Controller
                 ->addColumn('airline', function ($row) {
                     $airline = "-";
                     if (!empty($row->airline)) {
-                        $airline = $row->airline->name;
+                        $airline = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . $row->airline->name . '</a>';
                     }
                     return $airline;
                 })
                 ->addColumn('airline_iata', function ($row) {
                     $airline_iata = "-";
                     if (!empty($row->airline)) {
-                        $airline_iata = $row->airline->iata??'-';
+                        $airline_iata = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . ($row->airline->iata ?? '-') . '</a>';
                     }
                     return $airline_iata;
                 })
                 ->addColumn('airline_icao', function ($row) {
                     $airline_icao = "-";
                     if (!empty($row->airline)) {
-                        $airline_icao = $row->airline->icao??'-';
+                        $airline_icao = '<a href="' . route('admin.airline-list.index', ['id' => $row->airline->id]) . '" target="_blank">' . ($row->airline->icao ?? '-') . '</a>';
                     }
                     return $airline_icao;
                 })
@@ -54,7 +54,6 @@ class AircraftTypeController extends Controller
                     return $sub_fleet;
                 })
 
-
                 ->rawColumns(['airline','airline_iata','airline_icao','sub_fleet'])
                 ->make(true);
         }
@@ -62,12 +61,17 @@ class AircraftTypeController extends Controller
         $airlines = Airline::select('id','name','iata','icao')->get();
         $master_aircraft_types = MasterAircraftType::select('id','name','iata','icao')->get();
          $sub_fleets = SubFleet::select('id','name')->get();
+         $canEdit = \Auth::user()->can('Master Aircraft Type Edit');
+         $canDelete = \Auth::user()->can('Master Aircraft Type Delete');
 
         $data   =   [
             'airlines'  =>  $airlines,
             'master_aircraft_types' => $master_aircraft_types,
              'sub_fleets'    =>  $sub_fleets,
+             'canEdit'=> $canEdit,
+             'canDelete'=> $canDelete,
         ];
+
         return view('pages.apps.aircraft-type.index',$data);
     }
 
@@ -192,15 +196,13 @@ class AircraftTypeController extends Controller
     public function update(Request $request,$id)
     {
 
-        try {
-            $validatedData = $request->validate([
-                'airline_id'    =>  'required',
-                'aircraft_type_master_id'    =>  'required',
-                'name' => 'required|string',
-                'iata' => 'required|string',
-                'icao' => 'required|string',
-
-            ]);
+//            $validatedData = $request->validate([
+//                'airline_id'    =>  'required',
+//                'aircraft_type_master_id'    =>  'required',
+//                'iata' => 'required|string',
+//                'icao' => 'required|string',
+//
+//            ]);
 
             $aircraft_type = AircraftType::findOrFail($id);
             $aircraft_type->name = $request->name;
@@ -246,9 +248,7 @@ class AircraftTypeController extends Controller
             }
 
             return redirect()->back()->with('success', 'Aircraft type successfully updated');
-        } catch (\Exception $e) {
-            return response()->json(['error' => 'Internal server error'], 500);
-        }
+
     }
 
     public function delete(Request $request, $id)

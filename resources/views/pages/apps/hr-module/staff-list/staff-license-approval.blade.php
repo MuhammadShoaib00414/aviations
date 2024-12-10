@@ -38,18 +38,29 @@
     <div class="row">
         <div class="col-xl-12">
 
-            @include('pages.apps.hr-module.staff-list.profile.employee-header')
+        @if(\Auth::user()->type === 'user')
+                    @include('pages.apps.hr-module.staff-list.user-profile.employee-header')
+                @elseif(\Auth::user()->type === 'roaster')
+                    @include('pages.apps.hr-module.staff-list.roaster-profile.employee-header')
+                @else
+                     @include('pages.apps.hr-module.staff-list.profile.employee-header')
+                 @endif
             <div class="card p-1">
 
                 <div class="row">
                     <div class="col-12">
-                        <div class="card-header card-body table-border-style p-1">
+                        <div class="">
+                        <!-- card-header card-body table-border-style p-1 -->
+                            @if (\Auth::user()->type === 'admin')
                             <div class="row">
                                 <div class="col">
                                     <button class="submitButton w-175px" id="attachLicenseBtn">Attach License Approval
                                     </button>
                                 </div>
                             </div>
+                            @endif
+
+                            <br>
                             <div class="data-table table-responsive  ">
                                 <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
                                     <thead class="text-center">
@@ -59,9 +70,13 @@
                                         <th class="align-middle px-5">Abbr</th>
                                         <th class="align-middle px-5">DOI</th>
                                         <th class="align-middle px-5">DEX</th>
-                                        <th class="align-middle px-5">Remove</th>
+                                        @if (\Auth::user()->type === 'admin')
+                                            <th class="align-middle px-5">Remove</th>
+                                        @endif
                                         <th class="align-middle px-5">Status</th>
-                                        <th class="align-middle px-5">Actions</th>
+                                        @if (\Auth::user()->type === 'admin')
+                                            <th class="align-middle px-5">Actions</th>
+                                        @endif
                                         <th class="align-middle px-5">Upload</th>
                                         <th class="align-middle px-5">Created</th>
                                         <th class="align-middle px-5">Updated</th>
@@ -96,19 +111,20 @@
                                                     --
                                                 @endif
                                             </td>
-
+                                            @if (\Auth::user()->type === 'admin')
                                             <td>
                                                 <button type="button" class="deleteBtn delAttachLicense rounded"
                                                         data-id="{{ $attachLicense->id }}">Delete
                                                 </button>
                                             </td>
+                                            @endif
                                             <td>
                                                 <button type="button"
                                                         class="{{ $status == 'Valid' ? 'greenBtn' : 'deleteBtn' }} rounded">
                                                     {{ $status }}
                                                 </button>
                                             </td>
-
+                                            @if (\Auth::user()->type === 'admin')
                                             <td>
 
                                                 @if ($attachLicense->document)
@@ -138,6 +154,7 @@
                                                     </button>
                                                 @endif
                                             </td>
+                                            @endif
                                             <td class="text-nowrap">
                                                 @if ($attachLicense->document)
                                                     {{$attachLicense->document}}
@@ -330,27 +347,26 @@
         $(document).on('click', '.delAttachLicense', function () {
             let attachlicenseId = $(this).data('id');
 
-            Swal.fire({
-                title: 'Are you sure?',
-                text: "You won't be able to revert this!",
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#3085d6',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Yes, delete it!'
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    $.ajax({
-                        url: '/hr/attach-licenses/delete/' + attachlicenseId, // ensure the leading slash is present
-                        method: 'DELETE',
-                        data: {
-                            _token: $('meta[name="csrf-token"]').attr('content'),
-                        },
-                    });
-                    location.reload();
-                }
-            });
+            var result = confirm("Are you sure you want to delete?");
+
+            if (result) {
+                // Make the AJAX request if the user confirms
+                $.ajax({
+                    url: '/hr/attach-licenses/delete/' + attachlicenseId,
+                    method: 'Get',
+                    data: {
+                        _token: $('meta[name="csrf-token"]').attr('content'),
+                    },
+                    success: function(response) {
+                        location.reload();
+                    },
+                    error: function(xhr, status, error) {
+                        alert('Error deleting the attachment: ' + error);
+                    }
+                });
+            }
         });
+
 
 
         // Get Date Calendar for DOI and DEX

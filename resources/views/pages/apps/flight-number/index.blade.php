@@ -2,6 +2,10 @@
     @section('title')
         Flight Numbers
     @endsection
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
 
     @push('styles')
         <style>
@@ -16,28 +20,32 @@
         </div>
     </div>
 
-    <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addFlightNumberButton" ><span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>Add New Flight No
-        </button>
-    </div>
+    @can('Flight Numbers Create')
+        <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
+            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" id="addFlightNumberButton" ><span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>Add New Flight No
+            </button>
+        </div>
+    @endcan
 
     <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
         <div class="w-100 d-flex ">
-            <div class="col-sm-1 w-125px ps-1 d-flex">
-                <input class="border border-1 border-black mt-6 me-2 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+            <div class="col-sm-1 w-90px ps-1 d-flex">
+                <input class="border border-1 border-black mt-6 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
                 <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
             </div>
+            @can('Flight Numbers Delete')
             <div class="col-sm-4 ps-1 mt-4">
                 <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected flight numbers</button>
             </div>
+            @endcan
         </div>
     </div>
 
-    <div class="row mt-2">
+    <div class="row">
         <div class="col ms-0 searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6"></i>
-                <input type="text" id="searchFlightNumber" name="searchFlightNumber" class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                <i  ></i>
+                <input type="text" id="searchFlightNumber" name="searchFlightNumber"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
             </div>
         </div>
         <div class="col-sm-5 mt-1 m-t-1">
@@ -151,8 +159,9 @@
                         <div class="row">
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="airline_id">Airline</label>
+
                                 <div class="input-group">
-                                    <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="airline_id" name="airline_id">
+                                    <select class="fs-8 h-25px input rounded airline_field" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="airline_id" name="airline_id" required>
                                         <option value="">Select</option>
                                         @foreach($airlines ?? [] as $airline)
                                             <option value="{{ $airline->id }}">{{!empty($airline->icao) ? $airline->icao : ""}} | {{!empty($airline->iata) ? $airline->iata : ""}} | {{ $airline->name }}</option>
@@ -164,14 +173,14 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="flight_number">Flight Number</label>
                                 <div class="input-group">
-                                    <input name="flight_number" id="flight_number" class="input rounded" />
+                                    <input name="flight_number" id="flight_number" class="input rounded" required />
                                 </div>
                             </div>
 
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="direction">Direction</label>
                                 <div class="input-group">
-                                    <select name="direction" id="direction" class="input rounded">
+                                    <select name="direction" id="direction" class="input rounded" required>
                                         <option value="">Select Direction</option>
                                         <option value="In Bound">In-Bound</option>
                                         <option value="Out Bound">Out-Bound</option>
@@ -183,7 +192,7 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="departure_airport">Departure Airport</label>
                                 <div class="input-group">
-                                    <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="departure_airport" name="departure_airport"></select>
+                                    <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="departure_airport" name="departure_airport" required></select>
                                 </div>
                             </div>
 
@@ -191,7 +200,7 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px" for="arrival_airport">Arrival Airport</label>
                                 <div class="input-group">
-                                    <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="arrival_airport" name="arrival_airport"></select>
+                                    <select class="fs-8 h-25px input rounded" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="arrival_airport" name="arrival_airport" required></select>
                                 </div>
                             </div>
 
@@ -301,6 +310,7 @@
                     {
                         data: 'airline_name',
                         class: 'text-nowrap'
+
                     },
                     {
                         data: 'flight_info',
@@ -426,16 +436,9 @@
 
             $(document).on('click', '.deleteFlightNumber', function() {
                 var Id = $(this).attr('data-id');
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: 'You will not be able to recover this item!',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'No, cancel!',
-                    reverseButtons: true
-                }).then((result) => {
-                    if (result.isConfirmed) {
+                var result = confirm ("Are you sure you want to delete this flight number?");
+
+                    if (result) {
                         $.ajax({
                             url: "{{ route('admin.airline.flight-number.delete', ['id' => ':Id']) }}"
                                 .replace(':Id', Id),
@@ -443,23 +446,19 @@
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
-                            success: function(data) {
-                                if (data.status == false) {
-                                    toastr.error("", data.message, '');
-                                } else {
-                                    toastr.success("", data.message, '');
+                            success: function(response) {
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
                                     flightNumberTable.ajax.reload();
                                 }
                             },
                             error: function(xhr, status, error) {
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                    .responseJSON.message : "Failed to remove flight number";
-                                toastr.error("", errorMessage, '');
+                                $('#flash-message-container').html(xhr.responseJSON.flasher);
                             }
 
                         });
                     }
-                });
+
             });
 
             //Bulk Delete Begin
@@ -484,34 +483,33 @@
                     });
 
                     if (selectedIds.length === 0) {
-                        toastr.error("","Please select items to delete.", '');
+                        alert('Please select at least one flight number to delete');
                         return;
                     }
+                    var result = confirm ("Are you sure you want to delete selected flight numbers?");
 
-                    $.ajax({
-                        url: "{{ route('admin.airline.flight-number.delete_selected') }}",
-                        type: 'DELETE',
-                        data: {
-                            ids: selectedIds,
-                        },
-                        headers: {
-                            'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                        },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("", "Failed to remove flight number", '');
-                            } else {
-                                toastr.success("", data.message, 'Success');
-                                $("#selectAllFNCheckbox").prop('checked', false);
-                                flightNumberTable.ajax.reload();
+                    if(result)
+                    {
+                        $.ajax({
+                            url: "{{ route('admin.airline.flight-number.delete_selected') }}",
+                            type: 'DELETE',
+                            data: {
+                                ids: selectedIds,
+                            },
+                            headers: {
+                                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                            },
+                            success: function(response) {
+                                if (response.success) {
+                                    $('#flash-message-container').html(response.flasher);
+                                    flightNumberTable.ajax.reload();
+                                }
+                            },
+                            error: function(xhr, status, error) {
+                                $('#flash-message-container').html(xhr.responseJSON.flasher);
                             }
-                        },
-                        error: function(xhr, status, error) {
-                            var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                .responseJSON.message : "Failed to remove flight number";
-                            toastr.error("", errorMessage, '');
-                        }
-                    });
+                        });
+                    }
                 });
             //Bulk Delete End
 
@@ -530,12 +528,17 @@
 
                 if (airline_id == "") {
                     flag = false;
-                    toastr.error("", "Airline is required.", '');
+                    $.get('/get-flash-message', function(flasherHtml) {
+                        $('#flash-message-container').html('Airline is required');
+                    });
+
                 }
 
                 if (flight_number == "") {
                     flag = false;
-                    toastr.error("", "Flight number is required.", '');
+                    $('#flash-message-container').html('Flight number is required');
+                    // $('#flash-message-container').html('Airline is required');
+                    // toastr.error("", "Flight number is required.", '');
                 }
 
                 if (direction == "") {
@@ -570,17 +573,14 @@
                         url: "{{route('admin.airline.flightnum-add')}}",
                         method: 'POST',
                         data: requestData,
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("", data.message, '');
-                            } else {
+                        success: function(response) {
+                            if (response.success) {
                                 $("#addFlightNumberModal").modal('hide');
                                 $("#addFlightNumberForm")[0].reset();
-                                toastr.success("", data.message, '');
+                                $('#flash-message-container').html(response.flasher);
                                 flightNumberTable.ajax.reload();
-                                // var $section = $('#airport-filter');
-                                // $section.load(window.location.href + ' #airport-filter > *');
                             }
+
                         },
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
@@ -590,6 +590,8 @@
                     });
                 }
             });
+
+
 
             //Edit Code Begin
                 $(document).on("click",".editFlightNumber",function(){
@@ -689,27 +691,27 @@
 
                     if (airline_id == "") {
                         flag = false;
-                        toastr.error("", "Airline is required.", '');
+                       alert('Airline is required');
                     }
 
                     if (flight_number == "") {
                         flag = false;
-                        toastr.error("", "Flight number is required.", '');
+                        alert('Flight number is required');
                     }
 
                     if (direction == "") {
                         flag = false;
-                        toastr.error("", "Direction is required.", '');
+                       alert('Direction is required');
                     }
 
                     if (departure_airport == "") {
                         flag = false;
-                        toastr.error("", "Departure airport is required.", '');
+                        alert('Departure airport is required');
                     }
 
                     if (arrival_airport == "") {
                         flag = false;
-                        toastr.error("", "Arrival airport is required.", '');
+                        alert('Arrival airport is required');
                     }
 
                     if(flag == true){
@@ -730,20 +732,17 @@
                             url: "{{route('admin.airline-flight-number.update')}}",
                             method: 'POST',
                             data: requestData,
-                            success: function(data) {
-                                if (data.status == false) {
-                                    toastr.error("", data.message, '');
-                                } else {
+                            success: function(response) {
+                                if (response.success) {
+
                                     $("#editFlightNumberModal").modal('hide');
                                     $("#updateFlightNumberForm")[0].reset();
-                                    toastr.success("", data.message, '');
-                                    flightNumberTable.ajax.reload();
+                                    $('#flash-message-container').html(response.flasher);
+                                    FlightNumberTable.ajax.reload();
                                 }
                             },
                             error: function(xhr, status, error) {
-                                var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
-                                    .responseJSON.message : "Failed to update flight number";
-                                toastr.error("", errorMessage, '');
+                                $('#flash-message-container').html(xhr.responseJSON.flasher);
                             }
                         });
                     }

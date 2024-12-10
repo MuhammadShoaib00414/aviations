@@ -13,7 +13,7 @@
     </div>
     <div class="add-button  col-11  col-lg-3  text-md-start my-4">
         <a class="rounded border-0 py-3 px-5 px-lg-4 fw-medium my-3 text-dark bg-gray-200"
-            href="{{ url('roles-permissions') }}" target="_blank">
+            href="{{ route('admin.roles.create') }}" target="_blank">
             <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
             Add New Role
         </a>
@@ -21,12 +21,12 @@
     <div class="row mt-2">
         <div class="col searchCol">
             <div class="d-flex align-items-center position-relative my-1">
-                <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                <i  >
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" id="handlingAirportSearch"
-                    name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search "
+                    name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search "
                     fdprocessedid="li852g">
             </div>
         </div>
@@ -103,47 +103,37 @@
                 <tr>
                     <th class="text-nowrap px-5 align-middle w-1" rowspan="2">No</th>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">Name</th>
-                    <th class="text-nowrap px-5" colspan="2">Created</th>
-                    <th class="text-nowrap px-5" colspan="2">Updated</th>
                     <th class="text-nowrap px-5 align-middle" rowspan="2">Actions</th>
-                </tr>
-                <tr>
-                    <th class="text-nowrap px-5">User</th>
-                    <th class="text-nowrap px-5">Datetime</th>
-                    <th class="text-nowrap px-5">User</th>
-                    <th class="text-nowrap px-5">Datetime</th>
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>1</td>
-                    <td>Operations</td>
-                    <td>Jane Moris</td>
-                    <td class="text-center">2024-07-08 12:26:22</td>
-                    <td>Luin Mox</td>
-                    <td class="text-center">2024-07-10 12:26:22</td>
-                    <td class="  text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start">Edit</button>
-                            <button class="deleteBtn rounded-end">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td>2</td>
-                    <td>Finance</td>
-                    <td>Kylie Jenner</td>
-                    <td class="text-center">2024-08-23 12:26:22</td>
-                    <td>Sharoon Morph Cristian</td>
-                    <td class="text-center">2024-08-30 12:26:22</td>
-                    <td class="  text-center">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start">Edit</button>
-                            <button class="deleteBtn rounded-end">Delete</button>
-                        </div>
-                    </td>
-                </tr>
+                @foreach($roles as $index => $role)
+                    <tr>
+                        <td class="text-nowrap px-5 align-middle">{{ $index + 1 }}</td>
+                        <td class="text-nowrap px-5 align-middle">{{ $role->name }}</td>
+                        <td class="text-center">
+
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a href="{{ route('admin.roles.edit', $role->id) }}" class="editBtn rounded-start">Edit</a>
+                                @if(strpos($role->name, 'admin') === false)
+                                    <form action="{{ route('admin.roles.destroy', $role->id) }}" method="POST" class="d-inline">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="deleteBtn rounded-end">Delete</button>
+                                    </form>
+                                @endif
+                            </div>
+                        </td>
+                    </tr>
+                @endforeach
             </tbody>
         </table>
     </div>
 </x-default-layout>
+<style>
+    a.editBtn.rounded-start, button.deleteBtn.rounded-end {
+        padding: 0px 14px;
+        border-radius: 5px;
+        margin-right: 5px;
+    }
+</style>

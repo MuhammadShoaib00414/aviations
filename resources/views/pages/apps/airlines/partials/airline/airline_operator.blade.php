@@ -1,16 +1,17 @@
 <div class="row mt-2">
     <div class="col searchCol ">
         <div class="d-flex align-items-center position-relative">
-            <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+            <i  >
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
             <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search"
-                class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                 class="input rounded py-2 w-250px ps-4" placeholder="Search">
         </div>
     </div>
     <div class="col-sm-5 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
+            @can('Airline Operator Export')
             <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end">
                 <i class="ki-duotone ki-exit-up fs-2">
@@ -19,6 +20,8 @@
                 </i>
                 Export
             </button>
+            @endCan
+            @can('Airline Operator Clipboard')
             <div id="kt_datatable_export_menu"
                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                 data-kt-menu="true">
@@ -35,7 +38,10 @@
                     <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
                 </div>
             </div>
+            @endCan
             <div id="kt_datatable_export_buttons" class="d-none"></div>
+            @can('Airline Operator Fillter')
+
             <div data-kt-docs-table-toolbar="base">
                 <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
@@ -73,11 +79,12 @@
                     </div>
                 </div>
             </div>
+            @endCan
         </div>
     </div>
 </div>
 
-<div class="data-table table-responsive align-middle ">
+<div class="table-responsive align-middle ">
     <table class="table mt-4 align-middle" id="kt_table_handling_airlines">
         <thead>
             <tr>
@@ -85,14 +92,14 @@
                 <th class="text-center text-nowrap align-middle py-3 px-5 p-0">
                     Airline
                 </th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">ICAO</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">IATA</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">IATA Form No</th>
+                <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">IATA</th>
+                <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">ICAO</th>
+                <th class="text-center text-nowrap align-middle py-3 px-2 w-65px">IATA Form No</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 1</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 2</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 3</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 4</th>
-                <th class="text-center text-nowrap align-middle py-3 px-5">Action</th>
+                <th class="text-center text-nowrap align-middle py-3 px-5 w-175px">Action</th>
             </tr>
 
         </thead>
@@ -101,14 +108,33 @@
 
 @push('scripts')
     <script>
+         $.fn.dataTable.ext.order['data-attribute'] = function(settings, colIndex) {
+            return this.api()
+                .column(colIndex, { order: 'applied' })
+                .nodes()
+                .map(function(td, i) {
+                    return $(td).attr('data-sort') || '';
+                });
+        };
         $(window).on('load', function() {
+            // var table_1 = $('#kt_table_handling_airlines').DataTable();
+            // table_1.destroy();
+
+            if ($.fn.DataTable.isDataTable('#kt_table_handling_airlines')) {
+
+                    $('#kt_table_handling_airlines').DataTable().destroy();
+                }
+
             Operatortables = $('#kt_table_handling_airlines').DataTable({
                 processing: true,
                 enableExport: true,
                 paging: false,
-                searching: false,
+                searching: true,
                 lengthChange: false,
-                fixedHeader: true,
+                fixedHeader: {
+                    header: true,
+                    footer: false
+                },
                 scrollX: true,
                 reportName: "Export Handling Airlines Services",
                 ajax: {
@@ -121,7 +147,7 @@
                 columns: [{
                         data: null,
                         searchable: false,
-                        orderable: false, // Prevent row number from affecting sorting
+                        orderable: false,
                         class: 'fw-bold p-0'
                     },
                     {
@@ -130,13 +156,13 @@
                         orderable: true,
                     },
                     {
+                        data: 'iata',
+                        orderable: true
+                    },
+                    {
                         data: 'icao',
                         orderable: true,
                         class: 'h-35px'
-                    },
-                    {
-                        data: 'iata',
-                        orderable: true
                     },
                     {
                         data: 'iata_form',
@@ -156,7 +182,7 @@
                     },
                     {
                         data: 'actions',
-                        class: 'text-center',
+                        class: 'text-center w-150px',
                         orderable: false // Actions typically do not need sorting
                     }
                 ],
@@ -166,7 +192,7 @@
                 columnDefs: [{
                     targets: 1,
                     orderable: true,
-                    type: 'alt-text',
+                    type: 'data-attribute',
                 }],
                 drawCallback: function(settings) {
                     var table = this.api();
@@ -185,6 +211,9 @@
             //             return $(td).find('img').attr('alt') || ''; // Extract alt text
             //         });
             // };
+
+
+
             $('#airlineOperatorSearch').on('keyup', function() {
                 Operatortables.search($('#airlineOperatorSearch').val()).draw();
             });

@@ -1,21 +1,38 @@
 <div class="add-search row align-items-center mt-md-1">
-    <div class="add-button px-1 ms-2 col-lg-4 d-flex">
-        <select type="text" class="border-0 w-100 h-30px bg-opacity-10 bg-primary">
-            <option>None Selected</option>
+    <div id="flash-message-container"></div>
+    <style>
+        .ms-options-wrap>button:focus,
+        .ms-options-wrap>button {
+            height: 30px;
+        }
+        #ms-list-5,
+        #ms-list-5 button{
+            width: 250px !important;
+        }
+    </style>
+
+    @if ($mode == 'edit')
+    <div class="add-button px-1 ms-2 col-lg-5 d-flex">
+        <select id="employeeSelection" type="text" class="multiselect border-0 w-250px h-30px bg-opacity-10 bg-primary me-3" multiple>
+            @foreach($employees_airports as $employee_airport)
+            <option value="{{ $employee_airport->employee_id }}"> {{ $employee_airport->airport_iata . ' - ' . $employee_airport->employee_name }} </option>
+            @endforeach
+
         </select>
-        <button type="button" class="btn btn-primary btn-sm text-nowrap">Authorize
-            Access</button>
+        <button type="button" id="authorizeAccessButton" class="btn btn-primary btn-sm text-nowrap ms-2">Authorize Access</button>
     </div>
+    @endif
+
     <div class="tab-content">
         <div class="tab-pane fade show active admin-depart-4 tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
                 <div class="col searchCol ">
                     <div class="d-flex align-items-center position-relative">
-                        <i class="ki-solid ki-magnifier fs-1 position-absolute ms-6">
+                        <i>
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-15" placeholder="Search" fdprocessedid="1ijwd">
+                        <input type="text" data-kt-docs-table-filter="search" id="approvedairlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search" fdprocessedid="1ijwd">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -87,7 +104,7 @@
     <table class="table  mt-4 align-middle" id="approvedstaff">
         <thead class="text-center">
             <tr class="align-middle">
-                <th class="align-middle text-center" scope="col">No.</th>
+                <th class="align-middle text-center px-3" scope="col">No.</th>
                 <th scope="col" class="text-nowrap px-3">Profile</th>
                 <th scope="col" class="text-nowrap px-3">First Name</th>
                 <th scope="col" class="text-nowrap px-3">Last Name</th>
@@ -102,54 +119,138 @@
             <tr>
                 <td>{{ $loop->iteration }}</td>
                 <td></td>
-                <td>{{ $employee->first_name }}</td>
-                <td>{{ $employee->last_name }}</td>
+                <td>
+                    <a href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
+                        {{ $employee->first_name }}
+                    </a>
+                </td>
+                <td>
+                    <a href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
+                        {{ $employee->last_name }}
+                    </a>
+                </td>
                 @php
-                    if(!empty($employee->user)){
-                        if(!empty($employee->user->airport)){
-                            $iataCode = $employee->user->airport->iata_code;
-                        } else {
-                            $iataCode = 'N/A';
-                        }
-                    } else {
-                        $iataCode = 'N/A';
-                    }
-                    // $staffSla = DB::table('staff_airline_slas AS sas')
-                    //     ->join('airports AS a','sas.airport_id','=','a.id')
-                    //     ->select('sas.staff_id', 'sas.airport_id','a.iata_code')
-                    //     ->where('sas.staff_id', $employee->user->id)
-                    //     ->first();
+                if(!empty($employee->user)){
+                if(!empty($employee->user->airport)){
+                $iataCode = $employee->user->airport->iata_code;
+                } else {
+                $iataCode = 'N/A';
+                }
+                } else {
+                $iataCode = 'N/A';
+                }
+                // $staffSla = DB::table('staff_airline_slas AS sas')
+                // ->join('airports AS a','sas.airport_id','=','a.id')
+                // ->select('sas.staff_id', 'sas.airport_id','a.iata_code')
+                // ->where('sas.staff_id', $employee->user->id)
+                // ->first();
 
-                    // if (!empty($staffSla)) {
-                    //     // $airportId = $staffSla->airport_id ?? null;
-                    //     // $iataCode = $airportId ? ($airportData[(int)$airportId] ?? 'N/A') : 'N/A';
-                    //     $iataCode = $staffSla->iata_code;
+                // if (!empty($staffSla)) {
+                // // $airportId = $staffSla->airport_id ?? null;
+                // // $iataCode = $airportId ? ($airportData[(int)$airportId] ?? 'N/A') : 'N/A';
+                // $iataCode = $staffSla->iata_code;
 
-                    // } else {
-                        // $iataCode = 'N/A';
-                    // }
+                // } else {
+                // $iataCode = 'N/A';
+                // }
                 @endphp
                 <td>{{ $iataCode }}</td>
-                    @php
-                        $staffSlas = DB::table('staff_airline_slas')
-                            ->where('staff_id', $employee->user->id)
-                            ->pluck('service_id')->toArray();
-                    @endphp
-                    @foreach($staffapproservices AS $staffapproservice)
+                @php
+                $staffSlas = DB::table('staff_airline_slas')
+                ->where('staff_id', $employee->user->id)
+                ->pluck('service_id')->toArray();
+                @endphp
+                @foreach($staffapproservices AS $staffapproservice)
 
-                            @if(in_array($staffapproservice->id,$staffSlas))
-                            <td class="text-center text-success">
-                                ✔
-                            </td>
-                            @else
-                            <td class="text-center text-danger">
-                                ✖
-                            </td>
-                            @endif
-                    @endforeach
+                @if(in_array($staffapproservice->id,$staffSlas))
+                <td class="text-center text-success">
+                    ✔
+                </td>
+                @else
+                <td class="text-center text-danger">
+
+                </td>
+                @endif
+                @endforeach
 
             </tr>
             @endforeach
         </tbody>
     </table>
 </div>
+@push('scripts')
+<!-- <script src="https://cdn.jsdelivr.net/npm/@flasher/flasher@latest/dist/flasher.min.js"></script> -->
+
+<script>
+    $(document).ready(function() {
+        if ($.fn.DataTable.isDataTable('#approvedstaff')) {
+            $('#approvedstaff').DataTable().destroy();
+        }
+
+        var approvedstaff = $('#approvedstaff').DataTable({
+            "pageLength": 500,
+            "scrollX": true,
+            "fixedHeader": true,
+            "fixedColumns": {
+                leftColumns: 2
+            },
+            "language": {
+                "paginate": {
+                    "next": 'Next',
+                    "previous": 'Previous'
+                },
+                "info": "Showing _START_ to _END_ of _TOTAL_ entries",
+                "lengthMenu": "Show _MENU_ entries",
+                "search": "Search:"
+            }
+        });
+
+        $('#approvedairlineOperatorSearch').on('keyup', function() {
+            approvedstaff.search($('#approvedairlineOperatorSearch').val()).draw();
+        });
+
+        $('#authorizeAccessButton').on('click', function() {
+            let selectedEmployees = $('#employeeSelection').val();
+
+            if (!selectedEmployees || selectedEmployees.length === 0) {
+                alert('Please select at least one employee.');
+                return;
+            }
+
+            $.ajax({
+                url: '{{ route("admin.authorize.access") }}',
+                method: 'POST',
+                data: {
+                    _token: '{{ csrf_token() }}',
+                    employee_ids: selectedEmployees,
+                    airline_id: '{{ $airlineId }}'
+                },
+                dataType: 'json',
+                success: function(response) {
+                    console.log('Server response:', response);
+                    if (response.success) {
+                        // Show flash message
+                        $.get('/get-flash-message', function(flasherHtml) {
+                            $('#flash-message-container').html(flasherHtml);
+                        });
+
+                        approvedstaff.ajax.reload();
+
+                        $('#employeeSelection').val(null).trigger('change');
+                    }
+                },
+                error: function(xhr) {
+                    console.error("An error occurred: ", xhr);
+                    alert('An error occurred while authorizing access.');
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        toastr.error(xhr.responseJSON.message);
+                    } else {
+                        toastr.error('An unexpected error occurred.');
+                    }
+                }
+            });
+        });
+
+    });
+</script>
+@endpush

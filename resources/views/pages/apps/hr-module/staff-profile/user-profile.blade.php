@@ -51,6 +51,11 @@
                                             <i class="ki-duotone ki-geolocation fs-4 me-1"><span
                                                     class="path1"></span><span class="path2"></span></i> FRA
                                         </a>
+                                        <a href="#"
+                                            class="d-flex align-items-center text-gray-500 text-hover-primary mb-2">
+                                            <i class="ki-duotone ki-phone fs-4 me-1"><span
+                                                    class="path1"></span><span class="path2"></span></i> +92 2020202050
+                                        </a>
                                     </div>
                                 </div>
                             </div>
@@ -316,16 +321,6 @@
                                         <div
                                             class="form-control form-control-lg form-control-solid mb-3 mb-lg-0 lh-lg rounded">
                                             Full Time (F)</div>
-                                    </div>
-                                </div>
-                                <div class="row mb-6">
-                                    <label class="col-lg-4 col-form-label fw-semibold fs-6">Designated
-                                        Approver</label>
-                                    <div class="col-lg-8 fv-row fv-plugins-icon-container">
-                                        <div
-                                            class="form-control form-control-lg form-control-solid mb-3 mb-lg-0 lh-lg rounded">
-                                            No
-                                        </div>
                                     </div>
                                 </div>
                                 <div class="row mb-6">
@@ -606,17 +601,6 @@
                                 <div class="row mb-6">
                                     <label class="col-lg-3 col-form-label fw-semibold fs-6">Reason Of
                                         Termination</label>
-                                    <div class="col-lg-9 fv-row fv-plugins-icon-container">
-                                        <div
-                                            class="form-control form-control-lg form-control-solid mb-3 mb-lg-0 lh-lg rounded">
-                                            Empty
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <div class="row mb-6">
-                                    <label class="col-lg-3 col-form-label fw-semibold fs-6">Perferred Days
-                                        Off</label>
                                     <div class="col-lg-9 fv-row fv-plugins-icon-container">
                                         <div
                                             class="form-control form-control-lg form-control-solid mb-3 mb-lg-0 lh-lg rounded">
@@ -908,7 +892,7 @@
                                             <span class="path2"></span>
                                         </i>
                                         <input type="text" data-kt-docs-table-filter="search"
-                                            name="datatables-search" class="input rounded py-2 w-250px ps-15"
+                                            name="datatables-search"  class="input rounded py-2 w-250px ps-4"
                                             placeholder="Search ">
                                     </div>
                                 </div>
@@ -1101,7 +1085,7 @@
                                             <span class="path2"></span>
                                         </i>
                                         <input type="text" data-kt-docs-table-filter="search"
-                                            name="datatables-search" class="input rounded py-2 w-250px ps-15"
+                                            name="datatables-search"  class="input rounded py-2 w-250px ps-4"
                                             placeholder="Search ">
                                     </div>
                                 </div>
@@ -1786,12 +1770,9 @@
                     <div class="row mt-2 mb-1">
                         <div class="col ms-0 searchCol">
                             <div class="d-flex align-items-center position-relative my-1">
-                                <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
+
                                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                    class="input rounded py-2 w-250px ps-15" placeholder="Search">
+                                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
                             </div>
                         </div>
                         <div class="col-sm-5 mt-1 m-t-1">
@@ -2616,12 +2597,6 @@
                 </div>
                 <div class="tab-pane fade " id="licenseapprovals" role="tabpanel"
                     aria-labelledby="flightsTab-tab">
-                    <div class="row">
-                        <div class="col">
-                            <button class="submitButton w-175px" data-bs-toggle="modal"
-                                data-bs-target="#attachLicenseApproval">Attach License Approval</button>
-                        </div>
-                    </div>
                     <div class="data-table table-responsive  ">
                         <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
                             <thead class="text-center">
@@ -2631,7 +2606,6 @@
                                     <th>Abbr</th>
                                     <th>ODI</th>
                                     <th>DEX</th>
-                                    <th>Remove</th>
                                     <th>Status</th>
                                     <th>Actions</th>
                                     <th>Upload</th>
@@ -2647,16 +2621,13 @@
                                     <td>All</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2670,16 +2641,13 @@
                                     <td>All</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2693,16 +2661,13 @@
                                     <td>All</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2716,16 +2681,13 @@
                                     <td>All</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2739,16 +2701,13 @@
                                     <td>All</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2762,16 +2721,13 @@
                                     <td>All</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2785,16 +2741,13 @@
                                     <td>All</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2808,16 +2761,13 @@
                                     <td>All</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2831,16 +2781,13 @@
                                     <td>PAX</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2854,16 +2801,13 @@
                                     <td>All</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2877,16 +2821,13 @@
                                     <td>All</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2900,16 +2841,13 @@
                                     <td>PAX</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2923,16 +2861,13 @@
                                     <td>PAX</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2946,16 +2881,13 @@
                                     <td>PAX</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2969,16 +2901,13 @@
                                     <td>PAX</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -2992,16 +2921,13 @@
                                     <td>All</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -3015,16 +2941,13 @@
                                     <td>PAX</td>
                                     <td class="text-primary text-nowrap">16-Nov-2022</td>
                                     <td class="text-primary text-nowrap">30-Nov-2024</td>
-                                    <td><button type="button" class="deleteBtn rounded">Delete</button></td>
                                     <td> <button type="button" class="greenBtn rounded ">Valid</button>
                                     </td>
                                     <td>
                                         <div class="btn-group btn-group-sx" role="group"
                                             aria-label="Basic example">
                                             <button type="button" class="editBtn rounded-start">View</button>
-                                            <button type="button" class="blueBtn">Download</button>
-                                            <button type="button" class="deleteBtn">Remove</button>
-                                            <button type="button" class="greenBtn rounded-end ">Upload</button>
+                                            <button type="button" class="blueBtn rounded-end">Download</button>
                                         </div>
                                     </td>
                                     <td></td>
@@ -3217,7 +3140,7 @@
                                             <span class="path2"></span>
                                         </i>
                                         <input type="text" data-kt-docs-table-filter="search"
-                                            name="datatables-search" class="input rounded py-2 w-250px ps-15"
+                                            name="datatables-search"  class="input rounded py-2 w-250px ps-4"
                                             placeholder="Search ">
                                     </div>
                                 </div>
@@ -3396,7 +3319,7 @@
                                             <span class="path2"></span>
                                         </i>
                                         <input type="text" data-kt-docs-table-filter="search"
-                                            name="datatables-search" class="input rounded py-2 w-250px ps-15"
+                                            name="datatables-search"  class="input rounded py-2 w-250px ps-4"
                                             placeholder="Search ">
                                     </div>
                                 </div>
@@ -3526,7 +3449,7 @@
                                             <span class="path2"></span>
                                         </i>
                                         <input type="text" data-kt-docs-table-filter="search"
-                                            name="datatables-search" class="input rounded py-2 w-250px ps-15"
+                                            name="datatables-search"  class="input rounded py-2 w-250px ps-4"
                                             placeholder="Search ">
                                     </div>
                                 </div>

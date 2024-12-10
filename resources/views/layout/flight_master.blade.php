@@ -12,6 +12,7 @@
         var timeline_range = 24;
         var $timelinePeriod = 24;
 
+        var staff_timelineAirport = 0;
         var staff_timeline_range = 12;
         var $staff_timelinePeriod = 12;
 
@@ -28,6 +29,11 @@
         var staff_timelineRangeCookie = getCookie('staff_timelineRange');
         if (staff_timelineRangeCookie !== null && staff_timelineRangeCookie !== '') {
             staff_timeline_range = parseInt(staff_timelineRangeCookie);
+        }
+        
+        var staff_timelineAirport = getCookie('staff_timelineAirport');
+        if (staff_timelineAirport !== null && staff_timelineAirport !== '') {
+            staff_timelineAirport = parseInt(staff_timelineAirport);
         }
 
         if(timeline_range === 12) {
