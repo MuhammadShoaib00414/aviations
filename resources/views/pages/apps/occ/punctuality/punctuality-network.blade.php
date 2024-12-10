@@ -451,7 +451,7 @@
                         <table class="table table-bordered table-striped align-middle" id="delayCodeTable">
                             <thead>
                                 <tr class="text-center">
-                                
+
                                     <th class="text-nowrap px-4">Code</th>
                                     <th class="text-nowrap px-4">Duration</th>
                                     <th class="text-nowrap px-4">No</th>
@@ -737,46 +737,46 @@
             //     });
             // });
 
-            
+
             $(document).ready(function () {
-    var staffList = $('#delayCodeTable').DataTable({
-        processing: true,
-        serverSide: true, // Enabling server-side processing
-        paging: false, // No pagination needed for this table
-        ajax: {
-            url: "{{ url('get-opt-delaycode-data') }}",
-            type: "GET",
-            data: function (d) {
-                // Dynamically pass the form field values to the request
-                d.airline_id = $('select[name="airline_ids[]"]').val();
-                d.airport_id = $('select[name="airport_id[]"]').val();
-                d.type = $('select[name="type[]"]').val();
-                d.from_date = $('input[name="from_date"]').val();
-                d.to_date = $('input[name="to_date"]').val();
-            }
-        },
-        columns: [
-            // { data: 'flight_id', name: 'flight_id' },
-            { data: 'flight_delays', name: 'flight_delays' },
-            { data: 'delayTime', name: 'delayTime' },
-            { data: 'flight_no', name: 'flight_no' },   // Delay count
-            { data: 'delayTime_count', name: 'delayTime_count' },  // Delay time count
-            { data: 'percentage', name: 'percentage' },  // Percentage
-        ],
-        order: [[0, 'asc']] // Optional: Ordering the data by flight_id initially (optional)
-    });
+                var staffList = $('#delayCodeTable').DataTable({
+                    processing: true,
+                    serverSide: true, // Enabling server-side processing
+                    paging: false, // No pagination needed for this table
+                    ajax: {
+                        url: "{{ url('get-opt-delaycode-data') }}",
+                        type: "GET",
+                        data: function (d) {
+                            // Dynamically pass the form field values to the request
+                            d.airline_id = $('select[name="airline_ids[]"]').val();
+                            d.airport_id = $('select[name="airport_id[]"]').val();
+                            d.type = $('select[name="type[]"]').val();
+                            d.from_date = $('input[name="from_date"]').val();
+                            d.to_date = $('input[name="to_date"]').val();
+                        }
+                    },
+                    columns: [
+                        // { data: 'flight_id', name: 'flight_id' },
+                        { data: 'flight_delays', name: 'flight_delays' },
+                        { data: 'delayTime', name: 'delayTime' },
+                        { data: 'flight_no', name: 'flight_no' },   // Delay count
+                        { data: 'delayTime_count', name: 'delayTime_count' },  // Delay time count
+                        { data: 'percentage', name: 'percentage' },  // Percentage
+                    ],
+                    order: [[0, 'asc']] // Optional: Ordering the data by flight_id initially (optional)
+                });
 
-    $('#search-input').on('keyup', function () {
-        staffList.search($(this).val()).draw();
-    });
+                $('#search-input').on('keyup', function () {
+                    staffList.search($(this).val()).draw();
+                });
 
-    $('.multiselect, .datepicker, input[name="fillter"], .fillter, .year').on('change', function () {
-        staffList.ajax.reload(); // Reload the DataTable with the new filter values
-    });
-});
+                $('.multiselect, .datepicker, input[name="fillter"], .fillter, .year').on('change', function () {
+                    staffList.ajax.reload(); // Reload the DataTable with the new filter values
+                });
+            });
 
 
- $(document).ready(function () {
+            $(document).ready(function () {
                 // On click of the Generate button
                 $('#generateBtn').on('click', function (e) {
                     e.preventDefault(); // Prevent form submission
@@ -800,7 +800,7 @@
                         type: 'GET',
                         data: filters,
                         success: function (data) {
-                          
+
                             // Update the page with the filtered data
                             $('#delayCodeTable').html(data); // Assuming your results are inside this container
                         }
@@ -830,106 +830,110 @@
         });
     });
     // Class definition
-// var KTCardsWidget4 = function () {
-//     // Private methods
-//     var initChart = function() {
-//         var el = document.getElementById('kt_card_widget_4_chart');
+    var KTCardsWidget4 = function () {
+        // Private methods
+        var el = document.getElementById('kt_card_widget_4_chart');
 
-//         if (!el) {
-//             return;
-//         }
+        if (!el) {
+            return;
+        }
 
-//         var options = {
-//             size: el.getAttribute('data-kt-size') ? parseInt(el.getAttribute('data-kt-size')) : 200,
-//             lineWidth: el.getAttribute('data-kt-line') ? parseInt(el.getAttribute('data-kt-line')) : 11,
-//             rotate: el.getAttribute('data-kt-rotate') ? parseInt(el.getAttribute('data-kt-rotate')) : 145,
-//             //percent:  el.getAttribute('data-kt-percent') ,
-//         };
+        var options = {
+            size: el.getAttribute('data-kt-size') ? parseInt(el.getAttribute('data-kt-size')) : 200,
+            lineWidth: el.getAttribute('data-kt-line') ? parseInt(el.getAttribute('data-kt-line')) : 11,
+            rotate: el.getAttribute('data-kt-rotate') ? parseInt(el.getAttribute('data-kt-rotate')) : 145,
+            //percent:  el.getAttribute('data-kt-percent') ,
+        }
 
-//         var canvas = document.createElement('canvas');
-//         var span = document.createElement('span');
+        var canvas = document.createElement('canvas');
+        var span = document.createElement('span');
 
-//         if (typeof(G_vmlCanvasManager) !== 'undefined') {
-//             G_vmlCanvasManager.initElement(canvas);
-//         }
+        if (typeof(G_vmlCanvasManager) !== 'undefined') {
+            G_vmlCanvasManager.initElement(canvas);
+        }
 
-//         var ctx = canvas.getContext('2d');
-//         canvas.width = canvas.height = options.size;
+        var ctx = canvas.getContext('2d');
+        canvas.width = canvas.height = options.size;
 
-//         el.appendChild(span);
-//         el.appendChild(canvas);
+        el.appendChild(span);
+        el.appendChild(canvas);
 
-//         ctx.translate(options.size / 2, options.size / 2); // change center
-//         ctx.rotate((-1 / 2 + options.rotate / 180) * Math.PI); // rotate -90 deg
+        ctx.translate(options.size / 2, options.size / 2); // change center
+        ctx.rotate((-1 / 2 + options.rotate / 180) * Math.PI); // rotate -90 deg
 
-//         var radius = (options.size - options.lineWidth) / 2;
+        //imd = ctx.getImageData(0, 0, 240, 240);
+        var radius = (options.size - options.lineWidth) / 2;
 
-//         var drawCircle = function(color, lineWidth, percent) {
-//             percent = Math.min(Math.max(0, percent || 1), 1);
-//             ctx.beginPath();
-//             ctx.arc(0, 0, radius, 0, Math.PI * 2 * percent, false);
-//             ctx.strokeStyle = color;
-//             ctx.lineCap = 'butt'; // butt, round or square
-//             ctx.lineWidth = lineWidth;
-//             ctx.stroke();
-//         };
+        var drawCircle = function(color, lineWidth, percent) {
+            percent = Math.min(Math.max(0, percent || 1), 1);
+            ctx.beginPath();
+            ctx.arc(0, 0, radius, 0, Math.PI * 2 * percent, false);
+            ctx.strokeStyle = color;
+            ctx.lineCap = 'butt'; // butt, round or square
+            ctx.lineWidth = lineWidth
+            ctx.stroke();
+        };
 
-//         // Fetch data from the API
-//         fetch('/get-opt-delaycode-data')
-//     .then(response => response.json())
-//     .then(data => {
-//         console.log('Fetched data:', data);
+            // Fetch data from the API
+            fetch('/get-opt-delaycode-data')
+        .then(response => response.json())
+        .then(data => {
+            console.log('Fetched data:', data);
 
-//         // Sort the data array based on delayTime_count in descending order
-//         const sortedData = data.data.sort((a, b) => b.delayTime_count - a.delayTime_count);
+            // Sort the data array based on delayTime_count in descending order
+            const sortedData = data.data.sort((a, b) => b.delayTime_count - a.delayTime_count);
 
-//         // Get the top 2 flight_no with the highest delayTime_count
-//         const top2Records = sortedData.slice(0, 2);
+            // Get the top 2 flight_no with the highest delayTime_count
+            const top2Records = sortedData.slice(0, 2);
 
-//         // Get the sum of all flight_no
-//         const totalFlightNoSum = sortedData.reduce((sum, record) => sum + record.flight_no, 0);
-//         console.log('Total sum of all flight_no:', totalFlightNoSum);
+            // Get the sum of all flight_no
+            const totalFlightNoSum = sortedData.reduce((sum, record) => sum + record.flight_no, 0);
+            console.log('Total sum of all flight_no:', totalFlightNoSum);
 
-//         // Get the sum of the top 2 flight_no
-//         const top2FlightNoSum = top2Records.reduce((sum, record) => sum + record.flight_no, 0);
-//         console.log('Sum of the top 2 flight_no:', top2FlightNoSum);
+            // Get the sum of the top 2 flight_no
+            const top2FlightNoSum = top2Records.reduce((sum, record) => sum + record.flight_no, 0);
+            console.log('Sum of the top 2 flight_no:', top2FlightNoSum);
 
-//         // Calculate the sum for the "Other" category (total sum - top 2 sum)
-//         const otherFlightNoSum = totalFlightNoSum - top2FlightNoSum;
-//         console.log('Sum for "Other" category:', otherFlightNoSum);
+            // Calculate the sum for the "Other" category (total sum - top 2 sum)
+            const otherFlightNoSum = totalFlightNoSum - top2FlightNoSum;
+            console.log('Sum for "Other" category:', otherFlightNoSum);
 
-//         // Calculate percentages for the top 2 and "Other"
-//         const top2Percent = totalFlightNoSum > 0 ? (top2FlightNoSum / totalFlightNoSum) * 100 : 0;
-//         const otherPercent = totalFlightNoSum > 0 ? (otherFlightNoSum / totalFlightNoSum) * 100 : 0;
+            // Calculate percentages for the top 2 and "Other"
+            const top2Percent = totalFlightNoSum > 0 ? (top2FlightNoSum / totalFlightNoSum) * 100 : 0;
+            const otherPercent = totalFlightNoSum > 0 ? (otherFlightNoSum / totalFlightNoSum) * 100 : 0;
 
-//         console.log('Percentage for top 2 flights:', top2Percent);
-//         console.log('Percentage for Other category:', otherPercent);
+            console.log('Percentage for top 2 flights:', top2Percent);
+            console.log('Percentage for Other category:', otherPercent);
 
-//         // Chart configuration
-//         const options = {
-//             size: 200,  // Adjust as needed
-//             lineWidth: 11,
-//             rotate: 145
-//         };
+            // Chart configuration
+            const options = {
+                size: 200,  // Adjust as needed
+                lineWidth: 11,
+                rotate: 145
+            };
 
-//         // Initialize chart with dynamic data
-//         drawCircle('#E4E6EF', options.lineWidth, 100 / 100); // Background circle
-//         drawCircle(KTUtil.getCssVariableValue('--bs-danger'), options.lineWidth, top2Percent / 100); // Top 2 flights
-//         drawCircle(KTUtil.getCssVariableValue('--bs-success'), options.lineWidth, otherPercent / 100); // Other category
-//     })
-//     .catch(error => {
-//         console.error('Error fetching data:', error);
-//     });
+            // Initialize chart with dynamic data
+            drawCircle('#E4E6EF', options.lineWidth, 100 / 100); // Background circle
+            drawCircle(KTUtil.getCssVariableValue('--bs-danger'), options.lineWidth, top2Percent / 150); // Top 2 flights
+            drawCircle(KTUtil.getCssVariableValue('--bs-success'), options.lineWidth, otherPercent / 100); // Other category
 
-//     };
+        //     drawCircle('#E4E6EF', options.lineWidth, 100 / 100);
+        // drawCircle(KTUtil.getCssVariableValue('--bs-danger'), options.lineWidth, 100 / 150);
+        // drawCircle(KTUtil.getCssVariableValue('--bs-success'), options.lineWidth, 100 / 250);
+        })
+        .catch(error => {
+            console.error('Error fetching data:', error);
+        });
 
-//     // Public methods
-//     return {
-//         init: function () {
-//             initChart();
-//         }
-//     };
-// }();
+        };
+
+        // Public methods
+        return {
+            init: function () {
+                initChart();
+            }
+        };
+    }();
 
 
 
