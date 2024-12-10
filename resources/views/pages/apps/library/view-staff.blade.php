@@ -44,7 +44,7 @@
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
-                                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
+                                        <input type="text" data-kt-docs-table-filter="search" id="viewSearchField" name="search"
                                                class="input rounded py-2 w-250px ps-4" placeholder="Search">
                                     </div>
                                 </div>
@@ -128,7 +128,7 @@
                             <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
                                 <thead class="text-center">
                                 <tr class="align-middle">
-                                    <th rowspan="1" class="w-1">No</th>
+                                    <th rowspan="1">No</th>
                                     <th rowspan="1">Staff</th>
                                     <th rowspan="1">Station</th>
                                     <th rowspan="1">Last Viewed</th>
@@ -189,6 +189,10 @@
                     },
                 ],
 
+            });
+
+            $('#viewSearchField').on('keyup', function() {
+                ReadAndSignTableStaff.search(this.value).draw();
             });
 
             $(document).on('click', '.downloadBtn', function() {

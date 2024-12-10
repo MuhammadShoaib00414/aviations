@@ -29,9 +29,8 @@
                                             <span class="path1"></span>
                                             <span class="path2"></span>
                                         </i>
-                                        <input type="text" data-kt-docs-table-filter="search"
-                                            name="datatables-search"  class="input rounded py-2 w-250px ps-4"
-                                            placeholder="Search">
+                                        <input type="text" data-kt-docs-table-filter="search" id="readSearchField" name="search"
+                                               class="input rounded py-2 w-250px ps-4" placeholder="Search">
                                     </div>
                                 </div>
                                 <div class="col-sm-5 mt-1 m-t-1">
@@ -223,50 +222,11 @@
                 }
 
             });
-            {{--const ReadAndSignTableStaff = $('#kt_table_read_and_sign_library_staff').DataTable({--}}
-            {{--    processing: true,--}}
-            {{--    searching: true,--}}
-            {{--    paging: true,--}}
-            {{--    pageLength: 500,--}}
-            {{--    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],--}}
-            {{--    fixedHeader: true,--}}
-            {{--    ajax: {--}}
-            {{--        url: "{{ route('admin.ReadAndSign_filter.index') }}", // Ensure this route returns the correct data for staff--}}
-            {{--        type: "GET",--}}
-            {{--    },--}}
-            {{--    columns: [{--}}
-            {{--            data: 'DT_RowIndex',--}}
-            {{--            name: 'DT_RowIndex',--}}
-            {{--            orderable: false,--}}
-            {{--            searchable: false--}}
-            {{--        },--}}
-            {{--        {--}}
-            {{--            data: 'staff',--}}
-            {{--            name: 'staff',--}}
-            {{--            class: 'text-nowrap'--}}
-            {{--        }, // Use 'staff' instead of 'users.name'--}}
-            {{--        {--}}
-            {{--            data: 'station',--}}
-            {{--            name: 'station',--}}
-            {{--            class: 'text-nowrap'--}}
-            {{--        },--}}
-            {{--        {--}}
-            {{--            data: 'viewed_at',--}}
-            {{--            name: 'viewed_at',--}}
-            {{--            class: 'text-nowrap'--}}
-            {{--        },--}}
-            {{--        {--}}
-            {{--            data: 'signed_at',--}}
-            {{--            name: 'signed_at',--}}
-            {{--            class: 'text-nowrap'--}}
-            {{--        },--}}
-            {{--    ],--}}
 
-            {{--    order: [--}}
-            {{--        [1, 'asc']--}}
-            {{--    ],--}}
+            $('#readSearchField').on('keyup', function() {
+                ReadAndSignTable.search(this.value).draw();
+            });
 
-            {{--});--}}
         </script>
     @endpush
 
