@@ -630,7 +630,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('get-opt-data', [OTPNetworkController::class, 'getOPTData'])->name('get-opt-data');
         Route::get('get-opt-punctuality-data', [OTPNetworkController::class, 'GetOptPunctualityData'])->name('get-opt-punctuality-data');
 
-        Route::get('get-opt-delaycode-data', [OTPNetworkController::class, 'GetOptDelayCOdeData'])->name('get-opt-delaycode-data');
+        Route::get('get-opt-delaycode-data', [OTPNetworkController::class, 'getDelayCode'])->name('get-opt-delaycode-data');
 
         //        Route::view('/upload-staff', 'pages.apps.hr-module.staff-list.upload-staff');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');

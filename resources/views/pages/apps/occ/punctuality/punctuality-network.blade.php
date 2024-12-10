@@ -369,7 +369,7 @@
                 </div>
                 <div class="col-6 mt-4">
                     <div class="BlueBg px-2 py-1 text-light">Reasons Of Delay</div>
-                    <div class="row mt-2">
+                    <div class="row mt-2" style="display:none">
                         <div class="col mt-1 ">
                             <div class="d-flex justify-content-end exportBtns pe-9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
@@ -446,68 +446,24 @@
                             </div>
                         </div>
                     </div>
-                    <!-- <div class="data-table table-responsive  ">
-                        <table class="table  dataTable no-footer mt-4 align-middle tableStandard" style="height: 146px">
-                            <thead>
-                                <tr>
-                                    <th class="text-center align-middle text-nowrap px-5">Code</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Reason</th>
-                                    <th class="text-center align-middle text-nowrap px-5">No.</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Duration</th>
-                                    <th class="text-center align-middle text-nowrap px-5">%</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td class="text-start ps-3 text-nowrap">BA RA</td>
-                                    <td class="text-start text-nowrap">AIRCRAFT ROTATION</td>
-                                    <td>62</td>
-                                    <td>05:55</td>
-                                    <td>34.3%</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-start ps-3 text-nowrap">BA AF</td>
-                                    <td class="text-start text-nowrap">AIRPORT FCLTY / 3rd PTY SPT / LCL POWER</td>
-                                    <td>18</td>
-                                    <td>02:33</td>
-                                    <td>9.9%</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-start ps-3 text-nowrap">BA TD</td>
-                                    <td class="text-start text-nowrap">AIRCRAFT DEFECTS</td>
-                                    <td>11</td>
-                                    <td>02:50</td>
-                                    <td>6.1%</td>
-                                </tr>
-                                <tr>
-                                    <td class="text-start ps-3 text-nowrap">BA GA</td>
-                                    <td class="text-start text-nowrap">TURNAROUND COORDINATION</td>
-                                    <td>10</td>
-                                    <td>02:02</td>
-                                    <td>5.5%</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div> -->
 
                     <div class="data-table table-responsive">
-                        <table id="delayCodeTable" class="table dataTable no-footer mt-4 align-middle tableStandard">
+                        <table class="table table-bordered table-striped align-middle" id="delayCodeTable">
                             <thead>
-                                <tr>
-                                    <th class="text-center align-middle text-nowrap px-5">Code</th>
-                                    <th class="text-center align-middle text-nowrap px-5">Reason</th>
-                                    <th class="text-center align-middle text-nowrap px-5">No.</th>
-                                    <th class="text-center align-middle text-nowrap px-5">%</th>
+                                <tr class="text-center">
+                                
+                                    <th class="text-nowrap px-4">Code</th>
+                                    <th class="text-nowrap px-4">Duration</th>
+                                    <th class="text-nowrap px-4">No</th>
+                                    <th class="text-nowrap px-4">Total Duration</th>
+                                    <th class="text-nowrap px-4">%</th>
                                 </tr>
-
                             </thead>
-                            <tbody>
-                                <tr>
-                                    <td colspan="4" class="text-center loading-data">Loading...</td>
-                                </tr>
-                            </tbody>
+                            <tbody></tbody>
                         </table>
                     </div>
+
+
 
 
                 </div>
@@ -753,60 +709,106 @@
                 if (timeCategory === "Above 60 mins") return "bg-danger";
                 return "";
             }
-
-            //     $(document).ready(function () {
-            //         loadDelayCodeData(filters);
-            //         // Bind Generate button click event
-            //         $('#generateBtn').click(function () {
-            //             const filters = {
-            //                 from_date: $('[name="from_date"]').val(),
-            //                 to_date: $('[name="to_date"]').val(),
-            //                 year: $('[name="year"]').val(),
-            //                 month: $('[name="month"]').val(),
-            //             };
-            //             loadDelayCodeData(filters);
-            //         // });
-
-            //         function loadDelayCodeData(filters = {}) {
-            //             const tbody = $('#delayCodeTable tbody');
-
-            //             // Show loading indicator in table
-            //             tbody.html('<tr><td colspan="4" class="text-center loading-data">Loading...</td></tr>');
-
-            //             $.ajax({
-            //                 url: '/get-opt-delaycode-data', // Backend route
-            //                 type: 'GET',
-            //                 data: filters, // Pass filters to the backend
-            //                 success: function (response) {
-            //                     $('.loading-data').hide(); // Hide loading indicator
-            //                     tbody.empty(); // Clear existing rows
-
-            //                     if (response.data.length > 0) {
-            //                         // Populate table with response data
-            //                         response.data.forEach(function (item) {
-            //                             const row = `
-            //                             <tr>
-            //                                 <td class="text-start ps-3 text-nowrap">${item.code}</td>
-            //                                 <td class="text-start text-nowrap">${item.reason}</td>
-            //                                 <td class="text-center">${item.count}</td>
-            //                                 <td class="text-center">${item.percentage}</td>
-            //                             </tr>
-            //                         `;
-            //                             tbody.append(row);
-            //                         });
-            //                     } else {
-            //                         tbody.html('<tr><td colspan="4" class="text-center">No data available</td></tr>');
-            //                     }
-            //                 },
-            //                 error: function (xhr) {
-            //                     console.error('An error occurred while fetching delay code data:', xhr.responseText);
-            //                     tbody.html('<tr><td colspan="4" class="text-center text-danger">Error loading data</td></tr>');
-            //                 }
-            //             });
-            //         }
+            // $(document).ready(function() {
+            //     $('#delayCodeTable').DataTable({
+            //         processing: true,
+            //         serverSide: true,
+            //         ajax: {
+            //             url: '/get-opt-delaycode-data',  // Set your endpoint URL here
+            //             method: 'GET',
+            //             data: function(d) {
+            //                 // Add any additional parameters, such as date ranges
+            //                 d.from_date = $('#from_date').val();
+            //                 d.to_date = $('#to_date').val();
+            //                 d.airport = $('#airport').val();
+            //             }
+            //         },
+            //         columns: [
+            //             { data: 'flight_id', name: 'flight_id' },
+            //             { data: 'flight_delays', name: 'flight_delays' },
+            //             { data: 'delayTime', name: 'delayTime' },
+            //             { data: 'flight_no', name: 'flight_no' },   // Delay count
+            //             { data: 'delayTime_count', name: 'delayTime_count' },  // Delay time count
+            //             { data: 'percentage', name: 'percentage' },  // Percentage
+            //         ],
+            //         order: [[0, 'asc']],  // Default order
+            //         pageLength: 10,  // Default number of records per page
+            //         lengthMenu: [10, 25, 50, 100],  // Options for number of records per page
             //     });
             // });
 
+            
+            $(document).ready(function () {
+    var staffList = $('#delayCodeTable').DataTable({
+        processing: true,
+        serverSide: true, // Enabling server-side processing
+        paging: false, // No pagination needed for this table
+        ajax: {
+            url: "{{ url('get-opt-delaycode-data') }}",
+            type: "GET",
+            data: function (d) {
+                // Dynamically pass the form field values to the request
+                d.airline_id = $('select[name="airline_ids[]"]').val();
+                d.airport_id = $('select[name="airport_id[]"]').val();
+                d.type = $('select[name="type[]"]').val();
+                d.from_date = $('input[name="from_date"]').val();
+                d.to_date = $('input[name="to_date"]').val();
+            }
+        },
+        columns: [
+            // { data: 'flight_id', name: 'flight_id' },
+            { data: 'flight_delays', name: 'flight_delays' },
+            { data: 'delayTime', name: 'delayTime' },
+            { data: 'flight_no', name: 'flight_no' },   // Delay count
+            { data: 'delayTime_count', name: 'delayTime_count' },  // Delay time count
+            { data: 'percentage', name: 'percentage' },  // Percentage
+        ],
+        order: [[0, 'asc']] // Optional: Ordering the data by flight_id initially (optional)
+    });
+
+    $('#search-input').on('keyup', function () {
+        staffList.search($(this).val()).draw();
+    });
+
+    $('.multiselect, .datepicker, input[name="fillter"], .fillter, .year').on('change', function () {
+        staffList.ajax.reload(); // Reload the DataTable with the new filter values
+    });
+});
+
+
+ $(document).ready(function () {
+                // On click of the Generate button
+                $('#generateBtn').on('click', function (e) {
+                    e.preventDefault(); // Prevent form submission
+
+                    var filters = {
+                        airline_id: $("select[name='airline_id']").val(),
+                        airport_id: $("select[name='airport_id']").val(),
+                        type: $("select[name='type']").val(),
+                        sector: $("select[name='sector']").val(),
+                        flight_id: $("select[name='flight_id']").val(),
+                        from_date: $("input[name='from_date']").val(),
+                        to_date: $("input[name='to_date']").val(),
+                        year: $("select[name='year']").val(),
+                        month: $("select[name='month']").val(),
+                        period: $("select[name='period']").val(),
+                    };
+
+                    // AJAX request to fetch filtered data
+                    $.ajax({
+                        url: '/get-opt-punctuality-data', // Your backend route
+                        type: 'GET',
+                        data: filters,
+                        success: function (data) {
+                          
+                            // Update the page with the filtered data
+                            $('#delayCodeTable').html(data); // Assuming your results are inside this container
+                        }
+                    });
+                });
+
+
+            });
 
 
         </script>
@@ -827,167 +829,269 @@
             });
         });
     });
+    // Class definition
+// var KTCardsWidget4 = function () {
+//     // Private methods
+//     var initChart = function() {
+//         var el = document.getElementById('kt_card_widget_4_chart');
+
+//         if (!el) {
+//             return;
+//         }
+
+//         var options = {
+//             size: el.getAttribute('data-kt-size') ? parseInt(el.getAttribute('data-kt-size')) : 200,
+//             lineWidth: el.getAttribute('data-kt-line') ? parseInt(el.getAttribute('data-kt-line')) : 11,
+//             rotate: el.getAttribute('data-kt-rotate') ? parseInt(el.getAttribute('data-kt-rotate')) : 145,
+//             //percent:  el.getAttribute('data-kt-percent') ,
+//         };
+
+//         var canvas = document.createElement('canvas');
+//         var span = document.createElement('span');
+
+//         if (typeof(G_vmlCanvasManager) !== 'undefined') {
+//             G_vmlCanvasManager.initElement(canvas);
+//         }
+
+//         var ctx = canvas.getContext('2d');
+//         canvas.width = canvas.height = options.size;
+
+//         el.appendChild(span);
+//         el.appendChild(canvas);
+
+//         ctx.translate(options.size / 2, options.size / 2); // change center
+//         ctx.rotate((-1 / 2 + options.rotate / 180) * Math.PI); // rotate -90 deg
+
+//         var radius = (options.size - options.lineWidth) / 2;
+
+//         var drawCircle = function(color, lineWidth, percent) {
+//             percent = Math.min(Math.max(0, percent || 1), 1);
+//             ctx.beginPath();
+//             ctx.arc(0, 0, radius, 0, Math.PI * 2 * percent, false);
+//             ctx.strokeStyle = color;
+//             ctx.lineCap = 'butt'; // butt, round or square
+//             ctx.lineWidth = lineWidth;
+//             ctx.stroke();
+//         };
+
+//         // Fetch data from the API
+//         fetch('/get-opt-delaycode-data')
+//     .then(response => response.json())
+//     .then(data => {
+//         console.log('Fetched data:', data);
+
+//         // Sort the data array based on delayTime_count in descending order
+//         const sortedData = data.data.sort((a, b) => b.delayTime_count - a.delayTime_count);
+
+//         // Get the top 2 flight_no with the highest delayTime_count
+//         const top2Records = sortedData.slice(0, 2);
+
+//         // Get the sum of all flight_no
+//         const totalFlightNoSum = sortedData.reduce((sum, record) => sum + record.flight_no, 0);
+//         console.log('Total sum of all flight_no:', totalFlightNoSum);
+
+//         // Get the sum of the top 2 flight_no
+//         const top2FlightNoSum = top2Records.reduce((sum, record) => sum + record.flight_no, 0);
+//         console.log('Sum of the top 2 flight_no:', top2FlightNoSum);
+
+//         // Calculate the sum for the "Other" category (total sum - top 2 sum)
+//         const otherFlightNoSum = totalFlightNoSum - top2FlightNoSum;
+//         console.log('Sum for "Other" category:', otherFlightNoSum);
+
+//         // Calculate percentages for the top 2 and "Other"
+//         const top2Percent = totalFlightNoSum > 0 ? (top2FlightNoSum / totalFlightNoSum) * 100 : 0;
+//         const otherPercent = totalFlightNoSum > 0 ? (otherFlightNoSum / totalFlightNoSum) * 100 : 0;
+
+//         console.log('Percentage for top 2 flights:', top2Percent);
+//         console.log('Percentage for Other category:', otherPercent);
+
+//         // Chart configuration
+//         const options = {
+//             size: 200,  // Adjust as needed
+//             lineWidth: 11,
+//             rotate: 145
+//         };
+
+//         // Initialize chart with dynamic data
+//         drawCircle('#E4E6EF', options.lineWidth, 100 / 100); // Background circle
+//         drawCircle(KTUtil.getCssVariableValue('--bs-danger'), options.lineWidth, top2Percent / 100); // Top 2 flights
+//         drawCircle(KTUtil.getCssVariableValue('--bs-success'), options.lineWidth, otherPercent / 100); // Other category
+//     })
+//     .catch(error => {
+//         console.error('Error fetching data:', error);
+//     });
+
+//     };
+
+//     // Public methods
+//     return {
+//         init: function () {
+//             initChart();
+//         }
+//     };
+// }();
+
 
 
     // Initialize the chart
     var KTChartsWidget27_5 = function () {
-    var chart = {
-        self: null,
-        rendered: false
-    };
+        var chart = {
+            self: null,
+            rendered: false
+        };
 
-    // Private methods
-    var initChart = function (chart, dynamicData) {
-        var element = document.getElementById("kt_charts_widget_27_5");
+        // Private methods
+        var initChart = function (chart, dynamicData) {
+            var element = document.getElementById("kt_charts_widget_27_5");
 
-        if (!element) {
-            return;
-        }
+            if (!element) {
+                return;
+            }
 
-        var labelColor = KTUtil.getCssVariableValue('--bs-gray-800');
-        var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
-        var maxValue = Math.max(...dynamicData.values);
+            var labelColor = KTUtil.getCssVariableValue('--bs-gray-800');
+            var borderColor = KTUtil.getCssVariableValue('--bs-border-dashed-color');
+            var maxValue = Math.max(...dynamicData.values);
 
-        var options = {
-            series: [{
-                name: 'Percentage',
-                data: dynamicData.values // Dynamic percentages
-            }],
-            chart: {
-                fontFamily: 'inherit',
-                type: 'bar',
-                height: 250,
-                toolbar: {
-                    show: false
-                }
-            },
-            plotOptions: {
-                bar: {
-                    borderRadius: 2,
-                    horizontal: true,
-                    distributed: true,
-                    barHeight: 30,
-                }
-            },
-            dataLabels: {
-                enabled: true,
-                textAnchor: 'start',
-                offsetX: 0,
-                formatter: function (val) {
-                    return `${val}%`; // Display percentage
-                },
-                style: {
-                    fontSize: '12px',
-                    fontWeight: '600',
-                    align: 'left',
-                }
-            },
-            legend: {
-                show: false
-            },
-            colors: ['#50CD89', '#50cd898f', '#f1416c3d', '#f1416c94', '#f1416c'],
-            xaxis: {
-                categories:  ["On-Time", "Within 15 mins", 'Within 30 mins', 'Within 60 mins', 'Above 60 mins'],//dynamicData.categories, // Dynamic categories
-                labels: {
-                    style: {
-                        colors: labelColor,
-                        fontSize: '14px',
-                        fontWeight: '600',
-                        align: 'left'
+            var options = {
+                series: [{
+                    name: 'Percentage',
+                    data: dynamicData.values // Dynamic percentages
+                }],
+                chart: {
+                    fontFamily: 'inherit',
+                    type: 'bar',
+                    height: 250,
+                    toolbar: {
+                        show: false
                     }
                 },
-                axisBorder: {
-                    show: false
-                }
-            },
-            yaxis: {
-                labels: {
-                    style: {
-                        colors: labelColor,
-                        fontSize: '14px',
-                        fontWeight: '600'
+                plotOptions: {
+                    bar: {
+                        borderRadius: 2,
+                        horizontal: true,
+                        distributed: true,
+                        barHeight: 30,
+                    }
+                },
+                dataLabels: {
+                    enabled: true,
+                    textAnchor: 'start',
+                    offsetX: 0,
+                    formatter: function (val) {
+                        return `${val}%`; // Display percentage
                     },
-                    offsetY: 2,
-                    align: 'left'
-                }
-            },
-            grid: {
-                borderColor: borderColor,
+                    style: {
+                        fontSize: '12px',
+                        fontWeight: '600',
+                        align: 'left',
+                    }
+                },
+                legend: {
+                    show: false
+                },
+                colors: ['#50CD89', '#50cd898f', '#f1416c3d', '#f1416c94', '#f1416c'],
                 xaxis: {
-                    lines: {
-                        show: true
+                    categories: ["On-Time", "Within 15 mins", 'Within 30 mins', 'Within 60 mins', 'Above 60 mins'],//dynamicData.categories, // Dynamic categories
+                    labels: {
+                        style: {
+                            colors: labelColor,
+                            fontSize: '14px',
+                            fontWeight: '600',
+                            align: 'left'
+                        }
+                    },
+                    axisBorder: {
+                        show: false
                     }
                 },
                 yaxis: {
-                    lines: {
-                        show: true
+                    labels: {
+                        style: {
+                            colors: labelColor,
+                            fontSize: '14px',
+                            fontWeight: '600'
+                        },
+                        offsetY: 2,
+                        align: 'left'
                     }
                 },
-                strokeDashArray: 4
-            },
-            tooltip: {
-                style: {
-                    fontSize: '12px'
+                grid: {
+                    borderColor: borderColor,
+                    xaxis: {
+                        lines: {
+                            show: true
+                        }
+                    },
+                    yaxis: {
+                        lines: {
+                            show: true
+                        }
+                    },
+                    strokeDashArray: 4
                 },
-                y: {
-                    formatter: function (val) {
-                        return `${val}%`;
+                tooltip: {
+                    style: {
+                        fontSize: '12px'
+                    },
+                    y: {
+                        formatter: function (val) {
+                            return `${val}%`;
+                        }
                     }
                 }
-            }
+            };
+
+            chart.self = new ApexCharts(element, options);
+
+            setTimeout(function () {
+                chart.self.render();
+                chart.rendered = true;
+            }, 200);
         };
 
-        chart.self = new ApexCharts(element, options);
-
-        setTimeout(function () {
-            chart.self.render();
-            chart.rendered = true;
-        }, 200);
-    };
-
-    // Fetch data from API and initialize chart
-    var fetchDataAndInitChart = function () {
-        fetch("{{ url('get-opt-punctuality-data') }}", {
-            method: 'GET',
-            headers: {
-                'Content-Type': 'application/json'
-            }
-        })
-            .then(response => response.json())
-            .then(response => {
-                console.log(response); // Debug API response
-
-                // Extract necessary data
-                var dynamicData = {
-                    // categories: response.data.slice(0, 5).map(item => item.time_category), // First 5 categories (excluding "Total")
-                    values: response.data.slice(0, 5).map(item => item.percentage) // Corresponding percentages
-                };
-                initChart(chart, dynamicData);
-            })
-            .catch(error => {
-                console.error('Error fetching data:', error);
-            });
-    };
-
-    // Public methods
-    return {
-        init: function () {
-            fetchDataAndInitChart();
-
-            // Update chart on theme mode change
-            KTThemeMode.on("kt.thememode.change", function () {
-                if (chart.rendered) {
-                    chart.self.destroy();
+        // Fetch data from API and initialize chart
+        var fetchDataAndInitChart = function () {
+            fetch("{{ url('get-opt-punctuality-data') }}", {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json'
                 }
+            })
+                .then(response => response.json())
+                .then(response => {
+                    console.log(response); // Debug API response
 
+                    // Extract necessary data
+                    var dynamicData = {
+                        // categories: response.data.slice(0, 5).map(item => item.time_category), // First 5 categories (excluding "Total")
+                        values: response.data.slice(0, 5).map(item => item.percentage) // Corresponding percentages
+                    };
+                    initChart(chart, dynamicData);
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                });
+        };
+
+        // Public methods
+        return {
+            init: function () {
                 fetchDataAndInitChart();
-            });
-        }
-    }
-}();
 
-// Initialize the chart
-// KTChartsWidget27_5.init();
+                // Update chart on theme mode change
+                KTThemeMode.on("kt.thememode.change", function () {
+                    if (chart.rendered) {
+                        chart.self.destroy();
+                    }
+
+                    fetchDataAndInitChart();
+                });
+            }
+        }
+    }();
+
+    // Initialize the chart
+    // KTChartsWidget27_5.init();
 
 
 </script>

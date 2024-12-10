@@ -101,11 +101,12 @@ class StaffController extends Controller
             if (isset($employee->user) && !empty($employee->user->avatar)) {
                 $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
             } else {
+                
                 // Check gender and set default image
-                if ($employee->user->gender === 'male') {
+                if ($employee->gender === 'Male') {
                     $profileImage = asset('uploads/avatar/male.jpg');
-                } elseif ($employee->user->gender === 'female') {
-                    $profileImage = asset('uploads/avatar/female.png');
+                } elseif ($employee->gender === 'Female') {
+                    $profileImage = asset('uploads/avatar/female.jpg');
                 } else {
                     $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
                 }
