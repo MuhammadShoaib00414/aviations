@@ -7648,6 +7648,7 @@ if (!function_exists('decimalToTime')) {
 
     if (!function_exists('flightSequenceByFlightNumber')) {
         function flightSequenceByFlightNumber($date){
+            \App\Models\Admin\SequenceFlag::where('id',1)->update(['sequence_flag' =>0]);
             $parseDate  = Carbon::parse($date);
             $startDate  = $parseDate->copy()->startOfDay()->subDay(1);
             $endDate    = $parseDate->copy()->endOfDay()->addDays(1);
@@ -8183,7 +8184,10 @@ if (!function_exists('decimalToTime')) {
                     FlightSequences::where('id',$flight->id)->update(['row'=>$flight->row,'column'=>$flight->column]);
                     // echo $flight->flight_date.'.....'.$flight->flight_info.'.....'.$flight->row.'.....'.$flight->column."<br>";
                 }
+
+
             }
+                \App\Models\Admin\SequenceFlag::where('id',1)->update(['sequence_flag' =>1]);
         }
     }
 
