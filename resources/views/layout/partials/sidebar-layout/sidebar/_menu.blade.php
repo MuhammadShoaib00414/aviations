@@ -56,6 +56,14 @@
                 </div>
             </div>--}}
 
+
+            @php
+                            $module = \App\Models\Module::where('name','Admin')->with(['childModules.permission'])->first();
+                            $user = auth()->user();
+                            $hasPermission = $user->hasPermissionTo($module->name) ||
+                                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                            if($hasPermission){
+                        @endphp
             <div data-kt-menu-trigger="click"
                  class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('admin.*') ? 'here show' : '' }}">
                 <span class="menu-link border border-light pe-2 rounded-0">
@@ -435,6 +443,7 @@
                         </a>
                     </div>
                     @endcan
+                    
                     <div class="menu-item pt-1">
                         <a  class="menu-link border border-light pe-2 rounded-0"
                            href="{{ url('/Admin-Assets') }}" target="_blank">
@@ -517,6 +526,7 @@
                             <span class="menu-title">User Modules</span>
                         </a>
                     </div>
+
                     <div class="menu-item pt-1">
                         <a class="menu-link border border-light pe-2 rounded-0" href="{{url('roles')}}" target="_blank">
                             <span class="menu-bullet ms-8">
@@ -527,7 +537,17 @@
                     </div>
                 </div>
             </div>
+            @php
+                            }
+                        @endphp
 
+            @php
+                            $module = \App\Models\Module::where('name','Finance')->with(['childModules.permission'])->first();
+                            $user = auth()->user();
+                            $hasPermission = $user->hasPermissionTo($module->name) ||
+                                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                            if($hasPermission){
+                        @endphp
             <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1">
                 <span class="menu-link border border-light pe-2 rounded-0">
                     <span class="menu-icon">
@@ -548,6 +568,20 @@
                     </div>
                 </div>
             </div>
+
+            @php
+                            }
+                        @endphp
+
+
+
+                        @php
+                            $module = \App\Models\Module::where('name','HR')->with(['childModules.permission'])->first();
+                            $user = auth()->user();
+                            $hasPermission = $user->hasPermissionTo($module->name) ||
+                                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                            if($hasPermission){
+                        @endphp
             <div data-kt-menu-trigger="click"
                  class="menu-item pt-1 menu-accordion pe-1 {{ request()->routeIs('hr.*') ? 'here show' : '' }}">
 
@@ -842,6 +876,20 @@
 
                 </div>
             </div>
+
+            
+            @php
+                            }
+                        @endphp
+
+            @php
+                            $module = \App\Models\Module::where('name','OCC')->with(['childModules.permission'])->first();
+                            $user = auth()->user();
+                            $hasPermission = $user->hasPermissionTo($module->name) ||
+                                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                            if($hasPermission){
+                        @endphp
+
             <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1">
                 <span class="menu-link border border-light pe-2 rounded-0">
                     <span class="menu-icon">
@@ -1187,6 +1235,18 @@
                     </div>
                 </div>
             </div>
+            @php
+                            }
+                        @endphp
+
+                        @php
+                            $module = \App\Models\Module::where('name','OCC')->with(['childModules.permission'])->first();
+                            $user = auth()->user();
+                            $hasPermission = $user->hasPermissionTo($module->name) ||
+                                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+                            if($hasPermission){
+                        @endphp
+         
             <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1">
                 <span class="menu-link border border-light pe-2 rounded-0">
                     <span class="menu-icon">
@@ -1253,6 +1313,10 @@
                     </div>
                 </div>
             </div>
+            @php
+                            }
+                        @endphp
+
             <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1">
                 <span class="menu-link border border-light pe-2 rounded-0">
                     <span class="menu-icon">
