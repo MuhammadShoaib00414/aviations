@@ -12,63 +12,48 @@
         <!-- Initial message rendering if available -->
     </div>
     <style>
-.accordion {
-    max-width: 600px;
-    margin: 0 auto;
-    background-color: #fff;
-    border-radius: 8px;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
+        .accordion-header {
+            width: 100%;
+            padding: 8px;
+            text-align: left;
+            font-weight: bold;
+            border: none;
+            outline: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
 
-.accordion-item {
-    border-bottom: 1px solid #ddd;
-}
+        .buttons1 {
+            padding: 6.2px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #fff;
+            outline: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
 
-.accordion-header {
-    width: 100%;
-    padding: 15px;
-    text-align: left;
-    font-size: 18px;
-    font-weight: bold;
-    background-color: #007bff;
-    color: #fff;
-    border: none;
-    outline: none;
-    cursor: pointer;
-    transition: background-color 0.3s ease;
-}
+        .accordion-content {
+            overflow: hidden;
+            max-height: 0;
+            transition: max-height 0.3s ease-out;
+            margin-left: 15px;
+        }
 
-.accordion-header:hover {
-    background-color: #0056b3;
-}
+        .always-open {
+            max-height: none !important;
+            overflow: visible;
+        }
 
-.accordion-content {
-    overflow: hidden;
-    max-height: 0;
-    background-color: #f1f1f1;
-    transition: max-height 0.3s ease-out;
-    margin-left: 15px;
-}
+        .accordion-item.nested .accordion-content {
+            margin-left: 30px;
+        }
 
-.always-open {
-    max-height: none !important;
-    overflow: visible;
-}
-
-.accordion-item.nested .accordion-header {
-    font-size: 16px;
-    background-color: #28a745;
-}
-
-.accordion-item.nested .accordion-header:hover {
-    background-color: #1e7e34;
-}
-
-.accordion-item.nested .accordion-content {
-    margin-left: 30px;
-    background-color: #e8f5e9;
-}
-
+        .folder-icons .icon {
+            cursor: pointer;
+            font-size: 16px;
+            /* Adjust the icon size if needed */
+        }
     </style>
     <div class=" d-flex align-items-start mb-3">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -148,40 +133,63 @@
             </div>
         </div>
     </div>
-{{--    <div class="accordion-item">--}}
-{{--        <button class="accordion-header" onclick="toggleStep1()">Step 1: Introduction</button>--}}
-{{--        <div class="accordion-content" id="step-1">--}}
-{{--            <!-- Step 2 (always open when Step 1 is toggled) -->--}}
-{{--            <div class="accordion-item nested">--}}
-{{--                <button class="accordion-header">Step 2: Details</button>--}}
-{{--                <div class="accordion-content" id="step-2">--}}
-{{--                    <!-- Step 3 (nested in Step 2) -->--}}
-{{--                    <div class="accordion-item nested">--}}
-{{--                        <button class="accordion-header" onclick="toggleAccordion('step-3', 'step-2')">Step 3: Completion</button>--}}
-{{--                        <div class="accordion-content" id="step-3"></div>--}}
-{{--                    </div>--}}
-{{--                </div>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-{{--    </div>--}}
 
-
-    <div class="accordion-item">
+    <div class="accordion-item mt-2">
         @foreach ($folders as $folder)
             @if ($folder->parent_id === null && $folder->airline_id === null)
-                <button class="accordion-header" onclick="toggleAccordion('folder-{{ $folder->id }}')">{{ $folder->name }}</button>
+                <div class="accordion-header-container d-flex justify-content-between align-items-center">
+                    <button class="step1 accordion-header rounded-start mb-2 d-flex"
+                        onclick="toggleAccordion('folder-{{ $folder->id }}')">
+                        <i class="bi bi-folder d-flex align-items-center fs-3 ps-3 me-3"
+                            style="color: black !important;"></i> {{ $folder->name }}
+                    </button>
+                    <div class="step1 buttons1 rounded-end mb-2">
+                        <div class="folder-icons d-flex align-items-center">
+                            <i class="fas fa-edit icon text-dark mx-2" onclick="editFolder({{ $folder->id }})"></i>
+                            <i class="fas fa-trash icon text-dark" onclick="deleteFolder({{ $folder->id }})"></i>
+                        </div>
+                    </div>
+                </div>
                 <div class="accordion-content" id="folder-{{ $folder->id }}">
                     <!-- Step 2 (always open when Step 1 is toggled) -->
                     @foreach ($folders as $subfolder)
                         @if ($subfolder->parent_id === $folder->id)
                             <div class="accordion-item nested">
-                                <button class="accordion-header" >{{ $subfolder->name }}</button>
+                                <div
+                                    class="accordion-header-container d-flex justify-content-between align-items-center">
+                                    <button class="step2 accordion-header rounded-start mb-2 d-flex"
+                                        onclick="toggleAccordion('subfolder-{{ $subfolder->id }}')">
+                                        {{ $subfolder->name }}
+                                    </button>
+                                    <div class="step2 buttons1 rounded-end mb-2">
+                                        <div class="folder-icons d-flex align-items-center">
+                                            <i class="fas fa-edit icon text-dark mx-2"
+                                                onclick="editFolder({{ $folder->id }})"></i>
+                                            <i class="fas fa-trash icon text-dark"
+                                                onclick="deleteFolder({{ $folder->id }})"></i>
+                                        </div>
+                                    </div>
+                                </div>
                                 <div class="accordion-content always-open" id="subfolder-{{ $subfolder->id }}">
                                     <!-- Step 3 (nested in Step 2) -->
                                     @foreach ($folders as $subchild)
                                         @if ($subchild->parent_id === $subfolder->id)
                                             <div class="accordion-item nested">
-                                                <button class="accordion-header" onclick="toggleAccordion('subchild-{{ $subchild->id }}')">{{ $subchild->name }}</button>
+                                                <div
+                                                    class="accordion-header-container d-flex justify-content-between align-items-center">
+                                                    <button class="step3 accordion-header rounded-start mb-2 d-flex"
+                                                        onclick="toggleAccordion('subchild-{{ $subchild->id }}')">
+                                                        {{ $subchild->name }}
+                                                    </button>
+                                                    <div class="step3 buttons1 rounded-end mb-2">
+                                                        <div class="folder-icons d-flex align-items-center">
+                                                            <i class="fas fa-edit icon text-light mx-2"
+                                                                onclick="editFolder({{ $folder->id }})"></i>
+                                                            <i class="fas fa-trash icon text-light"
+                                                                onclick="deleteFolder({{ $folder->id }})"></i>
+                                                        </div>
+                                                    </div>
+                                                </div>
                                                 <div class="accordion-content" id="subchild-{{ $subchild->id }}">
                                                 </div>
                                             </div>
@@ -194,98 +202,6 @@
                 </div>
             @endif
         @endforeach
-    </div>
-
-    </div>
-
-    <div id="accordion">
-        @foreach ($folders as $folder)
-            @if ($folder->parent_id === null && $folder->airline_id === null)
-                <div class="card mt-6">
-                    <div class="ps-3 align-items-center" id="heading{{ $folder->id }}">
-                        <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"
-                            data-target="#collapse{{ $folder->id }}" aria-expanded="false"
-                            aria-controls="collapse{{ $folder->id }}">
-                            <i class="bi bi-folder d-flex align-items-center fs-3 ps-3"
-                                style="color: black !important;">
-                                {{ $folder->name }}
-                            </i>
-                        </button>
-                        <div class="quickAction mt-4 float-end">
-                            @can('Folder Structure Edit')
-                                <i class="fas fa-edit icon mx-2" onclick="editFolder({{ $folder->id }})"></i>
-                            @endcan
-
-                            @can('Folder Structure Delete')
-                                <i class="fas fa-trash icon" onclick="deleteFolder({{ $folder->id }})"></i>
-                            @endcan
-                        </div>
-                    </div>
-
-                    <!-- Parent Folder Collapse -->
-                    <div id="collapse{{ $folder->id }}" class="collapse"
-                        aria-labelledby="heading{{ $folder->id }}" data-parent="#accordion">
-                        <div class="card-body">
-                            <!-- Child Folders -->
-                            @foreach ($folder->children as $subfolder)
-                                <div class="card mt-4">
-                                    <div class="ps-3 align-items-center" id="heading{{ $subfolder->id }}">
-                                        <button class="btn btn-link btn-active-color-dark" data-toggle="collapse"
-                                            data-target="#collapse{{ $subfolder->id }}" aria-expanded="false"
-                                            aria-controls="collapse{{ $subfolder->id }}">
-                                            <i class="bi bi-folder d-flex align-items-center fs-3 ps-3"
-                                                style="color: black !important;">
-                                                {{ $subfolder->name }}
-                                            </i>
-                                        </button>
-                                        <div class="col pe-0">
-                                            <div class="float-end">
-                                                <i class="fas fa-edit icon mx-2"
-                                                    onclick="editFolder({{ $subfolder->id }})"></i>
-                                                <i class="fas fa-trash icon"
-                                                    onclick="deleteFolder({{ $subfolder->id }})"></i>
-                                            </div>
-                                        </div>
-                                    </div>
-
-                                    <!-- Child Folder Collapse -->
-                                    <div id="collapse{{ $subfolder->id }}" class="collapse"
-                                        aria-labelledby="heading{{ $subfolder->id }}"
-                                        data-parent="#collapse{{ $folder->id }}">
-                                        <div class="card-body">
-                                            <!-- Sub-child Folders -->
-                                            @foreach ($subfolder->subfolders as $subsubfolder)
-                                                <div class="ps-4">
-                                                    <i class="bi bi-folder d-flex align-items-center fs-3 ps-3"
-                                                        style="color: black !important;">
-                                                        {{ $subsubfolder->name }}
-                                                    </i>
-                                                    <div class="col pe-0">
-                                                        <div class="float-end">
-                                                            <i class="fas fa-edit icon mx-2"
-                                                                onclick="editFolder({{ $subsubfolder->id }})"></i>
-                                                            <i class="fas fa-trash icon"
-                                                                onclick="deleteFolder({{ $subsubfolder->id }})"></i>
-                                                        </div>
-                                                    </div>
-                                                </div>
-
-                                        </div>
-                            @endforeach
-                        </div>
-                    </div>
-                </div>
-            @endforeach
-    </div>
-    </div>
-    </div>
-    @endif
-    @endforeach
-    </div>
-
-
-
-
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"
@@ -305,7 +221,7 @@
 
 
     <script>
-function toggleStep1() {
+        function toggleStep1() {
             const step1 = document.getElementById('step-1');
             const isOpen = step1.style.maxHeight;
 
