@@ -19,8 +19,8 @@
             </a>
         </li>
         <div class="col-lg-10 col-md-9 d-flex justify-content-end align-items-end">
-            <button class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" >Reset <i class="fa-refresh  fa-solid"></i></button>
-            <button class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
+            <button type="button" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetFiCreate" >Reset <i class="fa-refresh  fa-solid"></i></button>
+            <button type="submit" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
         </div>
     </ul>
     <div class="tab-content">
@@ -32,7 +32,7 @@
                     </div>
                     <div class="d-flex">
                         <div class="input-group">
-                            <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline_id" multiple="multiple">
+                            <select autocomplete="off" class="form-select fs-8 h-25px input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" name="airline_id" id="airline_id">
                                 @foreach ($airlines as $airline)
                                     <option value="{{ $airline->id }}" class="airline-option" data-icao="{{ $airline->icao }}" data-iata="{{ empty($airline->iata) ? ' ' : $airline->iata }}">
                                         <span>{{ $airline->icao }}</span> | <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> | {{ $airline->name }}
@@ -428,8 +428,8 @@
                                         <input type="text"  autocomplete="off" class="input rounded mb-1 border border-dark fs-8 border-opacity-50 h-25px">
                                     </div>
                                     <div class="col ps-2 mt-4 justify-content-end d-flex">
-                                        <button class="h-20px w-50px submitButton submitButton-info" id="addRowBtn">Add</button>
-                                        <button class="h-20px w-65px mx-0 submitButton-red submitButton" id="removeButton">Remove</button>
+                                        <button type="button" class="h-20px w-50px submitButton submitButton-info" id="addRowBtn">Add</button>
+                                        <button type="button" class="h-20px w-65px mx-0 submitButton-red submitButton" id="removeButton">Remove</button>
                                     </div>
                                 </div>
                             </div>
@@ -1614,15 +1614,17 @@
                     <input type="text" class="input rounded h-30px border border-dark fs-8 border-opacity-50">
                 </div>
                 <div class="col col-lg-3 col-sm-12 pt-1 d-flex justify-content-end align-items-end">
-                    <button class="resetFlightNotes submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4" >Reset <i class="fa-refresh  fa-solid"></i></button>
-                    <button class="saveFlightNotes submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
+                    <button type="button" class="resetFlightNotes submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetFiCreate" >Reset <i class="fa-refresh  fa-solid"></i></button>
+                    <button type="submit" class="saveFlightNotes submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px">Save<i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
             <div class="row w-100 m-0 pt-0" id="cancel_flight_div">
                 <div class="col d-flex justify-content-end align-items-end pe-0">
-                    <button class="w-150px mb-0 submitButton-green submitButton me-0" type="button">Merge Flights</button>
-                    <button data-bs-toggle="modal" data-bs-target="#removeFlightModal" class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove Flight</button>
-                    <button data-bs-toggle="modal" data-bs-target="#cancelFlightModal" class="submitButton-red w-150px mb-0 submitButton float-end me-0"  id="cancel_flight_div">Cancel Flight</button>
+                    <button type="button" class="w-150px mb-0 submitButton-green submitButton me-0" type="button">Merge Flights</button>
+                    
+                    <button type="button" data-bs-toggle="modal" data-bs-target="#removeFlightModal" class="w-150px mb-0 submitButton-yellow submitButton me-0">Remove Flight</button>
+
+                    <button type="button" data-bs-toggle="modal" data-bs-target="#cancelFlightModal" class="submitButton-red w-150px mb-0 submitButton float-end me-0"  id="cancel_flight_div">Cancel Flight</button>
                 </div>
             </div>
             <div class="clearfix"></div>
@@ -2139,7 +2141,7 @@
                     <div class=" d-flex mt-4">
                         <button class="submitButton">Add</button>
                         <button type="button" aria-hidden="true" class="submitButton submitButton-red"
-                            data-bs-dismiss="modal" aria-label="Close">Back</button>
+                            data-bs-dismiss="modal">Back</button>
                     </div>
                 </div>
             </div>
@@ -2543,12 +2545,12 @@
 @push('scripts')
 <script>
     $(document).ready(function() {
-        $('.dmyDatepicker').datetimepicker({
-            format:'d-M-Y',
-            timepicker:false
-        });
+        // $('.dmyDatepicker').datetimepicker({
+        //     format:'d-M-Y',
+        //     timepicker:false
+        // });
 
-        initDateTimePicker();
+        /*initDateTimePicker();
         function initDateTimePicker() {
             $(".datetimepicker-input").datetimepicker({
                 format:'Y-m-d H:i',
@@ -2564,35 +2566,36 @@
                     $(this).parent().find('.datetimepicker-input.active').attr('type', 'hidden');
                 }
             });
-        }
+        }*/
 
-        $(document).on('click','.datetimepicker-view',function(){
+        /*$(document).on('click','.datetimepicker-view',function(){
             var sl = $(this);
             sl.css('display', 'none');
             sl.addClass("active");
             sl.parent().find('.datetimepicker-input').attr('type', 'text');
             sl.parent().find('.datetimepicker-input').addClass("active");
             sl.closest('.input-group').find('.datetimepicker-input').datetimepicker("show");
-        });
+        });*/
 
-        $('#airline_id').select2({
-                dropdownAutoWidth : true,
-                templateResult: formatAirlineOption,
-                templateSelection: formatAirlineOption
-            });
-            function formatAirlineOption(option) {
-                if (!option.id) {
-                    return option.text;
-                }
-                var $option = $(
-                    '<div class="airline-option">' +
-                    '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
-                    '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
-                    option.text.split('|')[2].trim() +
-                    '</div>'
-                );
-                return $option;
+        /*$('#airline_id').select2({
+            dropdownAutoWidth : true,
+            templateResult: formatAirlineOption,
+            templateSelection: formatAirlineOption
+        });
+        function formatAirlineOption(option) {
+            if (!option.id) {
+                return option.text;
             }
+            var $option = $(
+                '<div class="airline-option">' +
+                '<span class="airline-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                '<span class="airline-option-icao">' + option.element.dataset.icao + '</span> | ' +
+                option.text.split('|')[2].trim() +
+                '</div>'
+            );
+            return $option;
+        }*/
+
         $('#addRowBtn').click(function(e) {
             e.preventDefault();
             var newRow = $('#delayRows .row').first().clone().show();
@@ -2642,7 +2645,7 @@
         });
         //Dates formatting end
 
-        $("#airline_id").on('change',function(){
+        /*$("#airline_id").on('change',function(){
             getAirlineFlights();
             getAirlineAircraftType();
             getAirlineAircraft();
@@ -2709,7 +2712,7 @@
                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
             });
-        }
+        }*/
 
         //Add Aircraft Type Begin
         $("#addAircraftType").on('click',function() {
@@ -2874,7 +2877,7 @@
                         $("#form_flight_watch")[0].reset();
                         $('[data-control="select2"]').val(null).trigger('change');
                         customMethod(flight_datetime)
-                        my_method(flight_datetime)
+                        // my_method(flight_datetime)
                         toastr.success("Success", data.message, MESSAGE_SUCCESS);
                     }
                 },

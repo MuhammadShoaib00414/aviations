@@ -5,6 +5,7 @@ namespace App\Models\HRM;
 use App\Models\Sla;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\Admin\Flight;
 
 class RosterServiceClient extends Model
 {
@@ -86,4 +87,22 @@ class RosterServiceClient extends Model
         return $this->belongsTo(Employee::class, 'employee_id', 'id');
     }
 
+    public function shift()
+    {
+        return $this->belongsTo(Shift::class, 'shift_id');
+    }
+
+    public function airline()
+    {
+        return $this->belongsTo(Airline::class, 'airline_id');
+    }
+
+    public function empService()
+    {
+        return $this->belongsTo(Service::class, 'sla_id', 'id');
+    }
+    public function empflight()
+    {
+        return $this->belongsTo(Flight::class, 'flight_id', 'id');
+    }
 }

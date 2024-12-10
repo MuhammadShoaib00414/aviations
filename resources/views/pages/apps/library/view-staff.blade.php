@@ -16,130 +16,51 @@
     </div>
     <main class="container-fluid">
         <div class="row">
-            <div class="col-12">
-                <ul class="nav nav-tabs nav-line-tabs my-2" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <a class="nav-link active" data-bs-toggle="tab" aria-selected="true" role="tab"
-                           tabindex="-1">{{$library->name}} </a>
-                    </li>
-                </ul>
-                <h5>
-
-                    Created On {{ date('d M y H:i', strtotime($library->created_at)) }}
-                </h5>
-                <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
-                    <button class="editBtn rounded-start w-75px">View</button>
-                    <button class="blueBtn  rounded-end w-75px">Download</button>
-                </div>
-
-                <div class="tab-content">
-                    <div class="tab-pane fade active show" id="filter" role="tabpanel" aria-labelledby="flightsTab-tab">
-                        <div class="add-search row align-items-center">
-                            <div class="row mt-2">
-                                <div class="col ms-0 searchCol">
-                                    <div class="d-flex align-items-center position-relative my-1">
-                                        <i>
-                                            <span class="path1"></span>
-                                            <span class="path2"></span>
-                                        </i>
-                                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                               class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                                    </div>
-                                </div>
-                                <div class="col-sm-5 mt-1 m-t-1">
-                                    <div class="d-flex justify-content-end exportBtns">
-                                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
-                                                data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                            <i class="ki-duotone ki-exit-up fs-2">
-                                                <span class="path1"></span>
-                                                <span class="path2"></span>
-                                            </i> Export
-                                        </button>
-                                        <div id="kt_datatable_export_menu"
-                                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                             data-kt-menu="true">
-                                            <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                                    clipboard</a>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export
-                                                    as
-                                                    Excel</a>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                                    CSV</a>
-                                            </div>
-                                            <div class="menu-item px-3">
-                                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                                    PDF</a>
-                                            </div>
-                                        </div>
-                                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                                        <div data-kt-docs-table-toolbar="base">
-                                            <button type="button" class="btn btn-primary btn-sm w-95px"
-                                                    data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
-                                                <i class="ki-duotone ki-filter fs-2">
-                                                    <span class="path1"></span>
-                                                    <span class="path2"></span>
-                                                </i> Filters
-                                            </button>
-                                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px"
-                                                 data-kt-menu="true" id="kt-toolbar-filter">
-                                                <div class="px-7 py-5">
-                                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                                </div>
-                                                <div class="separator border-gray-200"></div>
-                                                <div class="px-7 py-5">
-                                                    <section class="mb-10">
-                                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                            <select class="form-select form-select-sm form-select-solid"
-                                                                    name="filter_status" id="filter_status">
-                                                                <option selected="" value="Y">Online</option>
-                                                                <option value="N">Offline</option>&gt;
-                                                            </select>
-                                                        </div>
-                                                    </section>
-
-                                                    <div class="d-flex justify-content-end">
-                                                        <button
-                                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                            data-kt-menu-dismiss="true"
-                                                            data-kt-docs-table-filter="reset">Reset
-                                                        </button>
-                                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                                data-kt-menu-dismiss="true"
-                                                                data-kt-docs-table-filter="filter">Apply
-                                                        </button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                        </div>
-                        <div class="data-table table-responsive align-middle mt-1">
-                            <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
-                                <thead class="text-center">
-                                <tr class="align-middle">
-                                    <th rowspan="1" class="w-1">No</th>
-                                    <th rowspan="1">Staff</th>
-                                    <th rowspan="1">Station</th>
-                                    <th rowspan="1">Last Viewed</th>
-                                    <th rowspan="1">Viewed & Signed</th>
-                                </tr>
-                                </thead>
-                            </table>
-                        </div>
-                    </div>
-
-                </div>
+            <div class="col-12 my-2">
+                <a class="oceanBg text-white py-1 px-3 fs-6 rounded my-2" data-bs-toggle="tab" aria-selected="true"
+                    role="tab" tabindex="-1">{{ $library->name }} </a>
             </div>
         </div>
+        <h5>
+            Created On {{ date('d M y H:i', strtotime($library->created_at)) }}
+        </h5>
+        <div class="btn-group btn-group-sx" role="group" aria-label="Basic example">
+
+            <a href="{{ route('admin.documents.show', $library->id) }}"
+                class="greenBtn text-center rounded-start w-75px">View</a>
+
+            <button class="downloadBtn blueBtn  rounded-end w-75px"
+                data-document="{{ asset('storage/attachment/' . $library->document) }}">Download</button>
+        </div>
+        <div class="add-search row align-items-center">
+            <div class="row mt-2">
+                <div class="col ms-0 searchCol">
+                    <div class="d-flex align-items-center position-relative my-1">
+                        <i>
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        <input type="text" data-kt-docs-table-filter="search" id="viewSearchField" name="search"
+                            class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                    </div>
+                </div>
+            </div>
+
+        </div>
+        <div class="data-table table-responsive align-middle mt-1">
+            <table class="table align-middle tableStandard" id="kt_table_read_and_sign_library_staff">
+                <thead class="text-center">
+                    <tr class="align-middle">
+                        <th rowspan="1" class="px-1" style="width: 7%">No</th>
+                        <th rowspan="1">Staff</th>
+                        <th rowspan="1">Station</th>
+                        <th rowspan="1">Last Viewed</th>
+                        <th rowspan="1">Viewed & Signed</th>
+                    </tr>
+                </thead>
+            </table>
+        </div>
+
 
     </main>
 
@@ -150,10 +71,13 @@
                 searching: true,
                 paging: true,
                 pageLength: 500,
-                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
                 fixedHeader: true,
                 ajax: {
-                    url: "{{ route('admin.viewStaff.index' , ['id' => $library->id]) }}", // Ensure this route returns the correct data for staff
+                    url: "{{ route('admin.viewStaff.index', ['id' => $library->id]) }}", // Ensure this route returns the correct data for staff
                     type: "GET",
                 },
                 columns: [{
@@ -165,8 +89,11 @@
                     {
                         data: 'staff',
                         name: 'staff',
-                        class: 'text-nowrap'
-                    }, // Use 'staff' instead of 'users.name'
+                        class: 'text-nowrap',
+                        render: function(data, type, row) {
+                            return '<a href="' + data.staff_url + '">' + data.name + '</a>';
+                        }
+                    },
                     {
                         data: 'station',
                         name: 'station',
@@ -184,8 +111,18 @@
                     },
                 ],
 
+            });
 
+            $('#viewSearchField').on('keyup', function() {
+                ReadAndSignTableStaff.search(this.value).draw();
+            });
 
+            $(document).on('click', '.downloadBtn', function() {
+                var fileUrl = $(this).data('document');
+                var link = document.createElement('a');
+                link.href = fileUrl;
+                link.download = '';
+                link.click();
             });
         </script>
     @endpush

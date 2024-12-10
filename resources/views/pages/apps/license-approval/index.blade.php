@@ -1134,7 +1134,7 @@
                     if (result) {
                         $.ajax({
                             url: '/license-approval/delete/' + id,
-                            type: 'DELETE',
+                            type: 'GET',
                             headers: {
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },

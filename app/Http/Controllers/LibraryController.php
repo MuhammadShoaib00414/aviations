@@ -33,6 +33,7 @@ class LibraryController extends Controller
             ->get();
 
         $folders = LibraryClosure::where('airline_id', null)->get();
+
         $selectedFolderId = $request->get('folder_id');
 
         $librariesQuery = Library::with(['readAndSign.user', 'libraryLocations'])
@@ -60,7 +61,7 @@ class LibraryController extends Controller
             $locationIds = $library->libraryLocations->pluck('location_id')->toArray();
             $locationNames = Airport::whereIn('id', $locationIds)->get(['icao_code', 'iata_code']);
             $locationNames = $locationNames->map(function ($airport) {
-                return $airport->icao_code . '-' . $airport->iata_code;
+                return $airport->iata_code . ' | ' . $airport->icao_code;
             })->toArray();
 
             // Display all location names instead of "All"
@@ -117,10 +118,12 @@ class LibraryController extends Controller
 
     public function getSubfolders(Request $request)
     {
+
         $folderId = $request->input('folder_id');
 
         if ($folderId != null) {
             $subfolders = LibraryClosure::where('parent_id', $folderId)->get();
+
             return response()->json(['subfolders' => $subfolders]);
         } else {
             return response()->json(['subfolders' => null]);
@@ -509,10 +512,14 @@ class LibraryController extends Controller
         if ($request->ajax()) {
             $data = Airline::with('country')->orderByDesc('picture')->get();
 
+
             foreach ($data as $airline) {
-                $documentCount = Document::where('airline_id', $airline->id)->count();
+                $libraryCount = Library::where('airline_id', $airline->id)->count();
+
+
+
                 $lastUpdated = Library::where('airline_id', $airline->id)->max('updated_at');
-                $airline->document_count = $documentCount;
+                $airline->document_count = $libraryCount;
                 $airline->last_updated = $lastUpdated;
             }
 
@@ -622,12 +629,18 @@ class LibraryController extends Controller
         $library = Library::findOrFail($id);
         $readAndSign = ReadAndSign::where('library_id', $id)->get();
 
+
         if ($request->ajax()) {
             return DataTables::of($readAndSign)
                 ->addIndexColumn()
                 ->addColumn('staff', function ($row) {
                     $employee = Employee::where('user_id', $row->user_id)->first();
-                    return $employee ? $employee->name : 'N/A';
+                    $staff_url = route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($employee->id)]);
+
+                    return [
+                        'staff_url' => $staff_url,
+                        'name' => $employee->name,
+                    ];
                 })
                 ->addColumn('station', function ($row) {
                     $locationIds = LibraryLocation::where('library_id', $row->library_id)->pluck('location_id')->toArray();
@@ -707,23 +720,73 @@ class LibraryController extends Controller
 
 
         $user_id = Auth::user()->id;
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+
         $folderId = $request->input('folder_id');
         $gsrm_document = Library::where('folder_id', $folderId)
             ->where('airline_id', null)
             ->get();
 
 
-        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+        $document = $gsrm_document->map(function($document) use ($employee_id) {
+
+            $readsign = ReadAndSign::where('library_id', $document->id)->where('employee_id', $employee_id)->first();
+
+
+            if($readsign){
+               if($readsign->viewed_at){
+                   $status = '<span class="badge badge-success">Viewed</span>';
+               }else{
+                   $status = '<span class="badge badge-danger">Pending</span>';
+               }
+            }else{
+                $status = '<span class="badge badge-danger">Pending</span>';
+            }
+
+
+
+
+            return [
+                'id' => $document->id,
+                'name' => $document->name,
+                'edition_no' => $document->edition_no,
+                'document' => $document->document,
+                'issue_date' => $document->issue_date,
+                'status' => $status,
+            ];
+        });
+
+
+
 
         // Fetch read and sign documents related to the folder
         $readSignDocuments = Library::where('folder_id', $folderId)
+            ->where('airline_id', null)
             ->whereHas('readAndSign', function($query) use ($employee_id) {
                 $query->where('employee_id', $employee_id);
             })
             ->get();
+
+        $readSignDocument = $readSignDocuments->map(function($document) use ($employee_id) {
+
+            $readsign = $document->readAndSign->where('employee_id', $employee_id)->first();
+
+            return [
+                'id' => $document->id,
+                'name' => $document->name,
+                'edition_no' => $document->edition_no,
+                'document' => $document->document,
+                'issue_date' => $document->issue_date,
+                'viewed_at' => $readsign->viewed_at ?  date('d M y H:i', strtotime($readsign->viewed_at)) : null,
+                'signed_at' => $readsign->signed_at ? date('d M y H:i', strtotime($readsign->signed_at)) : null,
+            ];
+        });
+
+
+
         return response()->json([
-            'gsrm_document' => $gsrm_document,
-            'read_sign_documents' => $readSignDocuments
+            'gsrm_document' => $document,
+            'read_sign_documents' => $readSignDocument,
         ]);
 
 
@@ -745,6 +808,34 @@ class LibraryController extends Controller
             ->where('airline_id', $airlineId)
             ->get();
 
+        $document = $documents->map(function($document) use ($employee_id) {
+
+            $readsign = ReadAndSign::where('library_id', $document->id)->where('employee_id', $employee_id)->first();
+
+
+            if($readsign){
+                if($readsign->viewed_at){
+                    $status = '<span class="badge badge-success">Viewed</span>';
+                }else{
+                    $status = '<span class="badge badge-danger">Pending</span>';
+                }
+            }else{
+                $status = '<span class="badge badge-danger">Pending</span>';
+            }
+
+
+            return [
+                'id' => $document->id,
+                'name' => $document->name,
+                'edition_no' => $document->edition_no,
+                'document' => $document->document,
+                'issue_date' => $document->issue_date,
+                'status' => $status,
+            ];
+        });
+
+
+
         // Fetch read and sign documents related to the folder and airline
         $readSignAirlineDocuments = Library::where('folder_id', $folderId)
             ->where('airline_id', $airlineId)
@@ -753,10 +844,25 @@ class LibraryController extends Controller
             })
             ->get();
 
+        $readSignAirlineDocument = $readSignAirlineDocuments->map(function($document) use ($employee_id) {
+
+            $readsign = $document->readAndSign->where('employee_id', $employee_id)->first();
+
+            return [
+                'id' => $document->id,
+                'name' => $document->name,
+                'edition_no' => $document->edition_no,
+                'document' => $document->document,
+                'issue_date' => $document->issue_date,
+                'viewed_at' => $readsign && $readsign->viewed_at ? date('d M y H:i', strtotime($readsign->viewed_at)) : '',
+                'signed_at' => $readsign && $readsign->signed_at ? date('d M y H:i', strtotime($readsign->signed_at)) : NULL,
+            ];
+        });
+
 
         return response()->json([
-            'documents' => $documents,
-            'read_sign_airline_documents' => $readSignAirlineDocuments
+            'documents' => $document,
+            'read_sign_airline_documents' => $readSignAirlineDocument
         ]);
 
 
@@ -831,6 +937,85 @@ class LibraryController extends Controller
         }
 
 
+    }
+
+
+    // Get All Gsrm Read and Sign Documents
+
+    public function getAllGsrmReadSign(Request $request){
+
+        $user_id = Auth::user()->id;
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+
+        $libraryIds = ReadAndSign::with('library')
+            ->whereHas('library', function ($query) use ($request) {
+                $query->whereNull('airline_id'); // Filter for null airline_id
+            })
+            ->pluck('library_id')
+            ->unique(); // Ensure uniqueness of library IDs
+
+
+        $readAndSign = Library::with('readAndSign', 'libraryLocations')
+            ->whereIn('id', $libraryIds)
+            ->get();
+
+        $readSign = $readAndSign->map(function($document) use ($employee_id) {
+
+            $readsign = $document->readAndSign->where('employee_id', $employee_id)->first();
+
+
+            return [
+                'id' => $document->id,
+                'name' => $document->name,
+                'edition_no' => $document->edition_no,
+                'document' => $document->document,
+                'issue_date' => $document->issue_date,
+                'viewed_at' => $readsign ? ($readsign->viewed_at ? date('d M y H:i', strtotime($readsign->viewed_at)) : null) : '-',
+                'signed_at' => $readsign ? ($readsign->signed_at ? date('d M y H:i', strtotime($readsign->signed_at)) : null) : '-',
+            ];
+        });
+
+        return response()->json([
+            'read_sign' => $readSign
+        ]);
+    }
+
+    public function getAllAirlineReadSign(Request $request)
+    {
+        $user_id = Auth::user()->id;
+        $employee_id = Employee::where('user_id', $user_id)->first()->id;
+
+        $libraryIds = ReadAndSign::with('library')
+            ->whereHas('library', function ($query) use ($request) {
+                $query->whereNotNull('airline_id');
+            })
+            ->pluck('library_id')
+            ->unique(); // Ensure uniqueness of library IDs
+
+
+
+        $readAndSign = Library::with('readAndSign', 'libraryLocations')
+            ->whereIn('id', $libraryIds)
+            ->get();
+
+
+        $readSign = $readAndSign->map(function($document) use ($employee_id) {
+
+            $readsign = $document->readAndSign->where('employee_id', $employee_id)->first();
+
+            return [
+                'id' => $document->id,
+                'name' => $document->name,
+                'document' => $document->document,
+                'issue_date' => $document->issue_date,
+                'viewed_at' => $readsign ? ($readsign->viewed_at ? date('d M y H:i', strtotime($readsign->viewed_at)) : null) : '-',
+                'signed_at' => $readsign ? ($readsign->signed_at ? date('d M y H:i', strtotime($readsign->signed_at)) : null) : '-',
+            ];
+        });
+
+        return response()->json([
+            'read_sign' => $readSign
+        ]);
     }
 
 

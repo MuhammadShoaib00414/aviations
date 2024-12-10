@@ -72,41 +72,56 @@
                 @endcan
             </div>
 
-            <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
-                <li class="nav-item-inner" role="presentation">
-                    <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
-                        class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
-                        All
-                        <span class="underline"></span>
-                    </a>
-                </li>
 
-                @foreach($folders as $folder)
-                    @if($folder->parent_id === null)
-                        <li class="nav-item-inner" role="presentation">
-                            <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
-                                role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
-                                {{ $folder->name }}
-                                <span class="underline"></span>
-                            </a>
-                        </li>
-                    @endif
-                @endforeach
-            </ul>
-            <div class="tab-content ">
-                <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
-                    <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
-                    </ul>
-                </div>
-            </div>
-            <div class="row">
+
+                         <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
+                             <li class="nav-item-inner" role="presentation">
+                                 <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
+                                     class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
+                                     All
+                                     <span class="underline"></span>
+                                 </a>
+                             </li>
+
+                             @foreach($folders as $folder)
+                                 @if($folder->parent_id === null)
+                                     <li class="nav-item-inner" role="presentation">
+                                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
+                                             role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
+                                             {{ $folder->name }}
+                                             <span class="underline"></span>
+                                         </a>
+                                     </li>
+                                 @endif
+                             @endforeach
+                         </ul>
+                            {{-- Second Child--}}
+                         <div class="tab-content ">
+                             <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
+                                 <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
+                                 </ul>
+                             </div>
+                         </div>
+
+                            {{-- Third Child--}}
+
+                         <div class="tab-content ">
+                             <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
+                                 <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subChildfoldersTabList">
+                                 </ul>
+                             </div>
+                         </div>
+
+
+
+             <div class="row">
                 <div class="col ms-0 searchCol">
                     <div class="d-flex align-items-center position-relative my-1">
                         <i  >
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="librarySearchField" name="datatables-search"
+                        <input type="text" data-kt-docs-table-filter="search" id="librarySearchField" name="search"
                              class="input rounded py-2 w-250px ps-4" placeholder="Search Airline">
                     </div>
                 </div>
@@ -241,8 +256,8 @@
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="airlneSearchField" name="as-search"
-                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
+                        <input type="text" data-kt-docs-table-filter="search" id="airlineSearchField" name="search"
+                               class="input rounded py-2 w-250px ps-4" placeholder="Search">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 m-t-1">
@@ -320,7 +335,7 @@
                 <table class="table align-middle tableStandard" id="kt_table_airline_library">
                     <thead class="text-center">
                         <tr class="align-middle">
-                            <th rowspan="1" class="w-1">No</th>
+                            <th rowspan="1" class="px-5">No</th>
                             <th rowspan="1" class="px-5">Logo</th>
                             <th rowspan="1" class="px-5">Airline</th>
                             <th rowspan="1" class="px-5">IATA</th>
@@ -360,6 +375,13 @@
                                     @foreach($folders as $folder)
                                         @if($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                            @foreach ($folder->subfolders as $subfolder)
+                                                <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}</option>
+
+                                                @foreach ($subfolder->subfolders as $subsubfolder)
+                                                    <option value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}</option>
+                                                @endforeach
+                                            @endforeach
                                         @endif
                                     @endforeach
                                 </select>
@@ -426,6 +448,28 @@
     </div>
     @push('scripts')
         <script>
+            $('#parent_id').select2({
+            });
+
+
+
+            document.querySelectorAll('.nav-link').forEach(function(link) {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+
+                    // Toggle the current folder's subfolder visibility
+                    const folderId = this.getAttribute('data-folder-id');
+                    const subfolderList = document.getElementById('subfolder-' + folderId);
+
+                    // Toggle subfolder visibility
+                    if (subfolderList.style.display === 'none' || subfolderList.style.display === '') {
+                        subfolderList.style.display = 'block';
+                    } else {
+                        subfolderList.style.display = 'none';
+                    }
+                });
+            });
+
             var LibraryTable;
             $(document).ready(function () {
                 $('.nav-tabs a:first').tab('show');
@@ -442,9 +486,6 @@
                     selectedfolderId = $(this).data('folder-id');
                     LibraryTable.ajax.reload();
 
-                });
-
-                $('#parent_id').select2({
                 });
 
 
@@ -465,6 +506,9 @@
                 var selectedfolderId;
                 function renderSubfolders(subfolders) {
                     var subfoldersTabList = $('#subfoldersTabList');
+                    var subChildfoldersTabList = $('#subChildfoldersTabList');
+
+                    subChildfoldersTabList.empty();
                     subfoldersTabList.empty();
 
                     $.each(subfolders, function (index, subfolder) {
@@ -491,11 +535,63 @@
                         listItem.append(link);
                         subfoldersTabList.append(listItem);
                     });
+
                 }
+
+                // Third Child Folder
+                $('#subfoldersTabList').on('click', 'a', function (e) {
+
+                    var folderId = $(this).data('folder-id');
+                    $.ajax({
+                        url: '/get-subfolders',
+                        method: 'GET',
+                        data: { folder_id: folderId },
+                        success: function (response) {
+                            renderSubChildfolders(response.subfolders);
+                        },
+                        error: function (xhr, status, error) {
+                            console.error('Error fetching subfolders:', error);
+                        }
+                    });
+                });
+
+                 function renderSubChildfolders(subfolders) {
+                    var subChildfoldersTabList = $('#subChildfoldersTabList');
+
+                    subChildfoldersTabList.empty();
+
+                    $.each(subfolders, function (index, subfolder) {
+                        var listItem = $('<li>', {
+                            class: 'nav-item-inner',
+                            role: 'presentation'
+                        });
+
+                        var link = $('<a>', {
+                            class: 'nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0',
+                            role: 'tab',
+                            'data-bs-toggle': 'tab',
+                            href: '#subfolder-' + subfolder.id,
+                            text: subfolder.name
+                        });
+
+                        link.on('click', function () {
+                            selectedfolderId = $(this).data('folder-id');
+                            LibraryTable.ajax.reload();
+                        });
+
+                        link.attr('data-folder-id', subfolder.id);
+
+                        listItem.append(link);
+                        subChildfoldersTabList.append(listItem);
+                    });
+
+                }
+
+
+
 
                 LibraryTable = $('#kt_table_library').DataTable({
                     processing: true,
-                    serverSide: true,
                     searching: true,
                     paging: true,
                     pageLength: 500,
@@ -610,15 +706,15 @@
                         { targets: [0], width: "5%" },
                         { targets: [1], width: "5%" },
                     ],
-                    order: [[1, 'asc']],
-                    rawColumns: [0, 15],
+
+
 
                 });
 
                 $('#librarySearchField').on('keyup', function() {
-                    var table = $('#kt_table_library').DataTable();
-                    table.search($('#librarySearchField').val()).draw();
+                    LibraryTable.search($('#librarySearchField').val()).draw();
                 });
+
 
 
 
@@ -752,11 +848,11 @@
 
             LibraryAirlineTable = $('#kt_table_airline_library').DataTable({
                 processing: true,
-                serverSide: true,
                 searching: true,
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                fixedHeader: true,
                 ajax: {
                     url: "{{ route('admin.library.airlines') }}",
                     type: "GET",
@@ -773,18 +869,17 @@
 
                 ],
 
-                order: [[1, 'ASC']]
             });
 
-            $('#airlneSearchField').on('keyup', function() {
-                var table = $('#kt_table_airline_library').DataTable();
-                table.search($('#airlneSearchField').val()).draw();
+            $('#airlineSearchField').on('keyup', function() {
+                LibraryAirlineTable.search($('#airlineSearchField').val()).draw();
             });
+
+
 
             // Download Document
             $(document).on('click', '.downloadBtn', function() {
                 var fileUrl = $(this).data('document');
-                alert(fileUrl);
                 var link = document.createElement('a');
                 link.href = fileUrl;
                 link.download = '';
