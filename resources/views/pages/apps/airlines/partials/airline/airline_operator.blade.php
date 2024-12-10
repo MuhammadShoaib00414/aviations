@@ -92,8 +92,8 @@
                 <th class="text-center text-nowrap align-middle py-3 px-5 p-0">
                     Airline
                 </th>
-                <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">ICAO</th>
                 <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">IATA</th>
+                <th class="text-center text-nowrap align-middle py-3 px-1 w-65px">ICAO</th>
                 <th class="text-center text-nowrap align-middle py-3 px-2 w-65px">IATA Form No</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 1</th>
                 <th class="text-center text-nowrap align-middle py-3 px-5">Contact 2</th>
@@ -156,13 +156,13 @@
                         orderable: true,
                     },
                     {
+                        data: 'iata',
+                        orderable: true
+                    },
+                    {
                         data: 'icao',
                         orderable: true,
                         class: 'h-35px'
-                    },
-                    {
-                        data: 'iata',
-                        orderable: true
                     },
                     {
                         data: 'iata_form',

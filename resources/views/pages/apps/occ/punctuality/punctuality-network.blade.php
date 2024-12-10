@@ -350,7 +350,7 @@
                         </table> -->
 
                         <div class="data-table table-responsive">
-                            <table class="table table-bordered table-striped align-middle" id="filteredResult">
+                            <table class="table table-bordered table-striped align-middle tableStandard" id="filteredResult">
                                 <thead>
                                     <tr class="text-center">
                                         <th></th>
@@ -448,7 +448,7 @@
                     </div>
 
                     <div class="data-table table-responsive">
-                        <table class="table table-bordered table-striped align-middle" id="delayCodeTable">
+                        <table class="table table-bordered table-striped align-middle tableStandard" id="delayCodeTable">
                             <thead>
                                 <tr class="text-center">
 
@@ -678,11 +678,11 @@
                             orderable: false,
                             searchable: false,
                         },
-                        { data: 'time_category', className: 'text-center align-middle' },
-                        { data: 'count', className: 'text-center align-middle' },
+                        { data: 'time_category', className: 'align-middle' },
+                        { data: 'count', className: 'align-middle' },
                         {
                             data: 'percentage',
-                            className: 'text-center align-middle',
+                            className: 'align-middle',
                             render: function (data) {
                                 return data + '%';
                             },

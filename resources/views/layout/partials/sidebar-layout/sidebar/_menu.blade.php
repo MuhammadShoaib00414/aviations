@@ -560,7 +560,7 @@
                 </span>
                 <div class="menu-sub menu-sub-accordion">
 
-                    
+
                         @php
                             $module = \App\Models\Module::where('name','Add New Staff')->with(['childModules.permission'])->first();
                             $user = auth()->user();
@@ -580,10 +580,10 @@
                         @php
                             }
                         @endphp
-                   
 
 
-                   
+
+
                         @php
                             $module = \App\Models\Module::where('name','Leave Management')->with(['childModules.permission'])->first();
                             $user = auth()->user();
@@ -603,10 +603,10 @@
                         @php
                             }
                         @endphp
-                   
 
 
-                  
+
+
                         @php
                             $module = \App\Models\Module::where('name','Payroll Hours Report')->with(['childModules.permission'])->first();
                             $user = auth()->user();
@@ -626,10 +626,10 @@
                         @php
                             }
                         @endphp
-                    
 
 
-                  
+
+
                         @php
                             $module = \App\Models\Module::where('name','Staff List')->with(['childModules.permission'])->first();
                             $user = auth()->user();
@@ -650,7 +650,7 @@
                         @php
                             }
                         @endphp
-                  
+
 
 
                     <div class="menu-item pt-1">
@@ -1134,7 +1134,7 @@
                             </div>
                             <div class="menu-item pt-1">
                                 <a class="menu-link border border-light pe-2 rounded-0"
-                                   href="{{url('punctuality-network')}}" target="_blank">
+                                   href="{{url('otpnetwork')}}" target="_blank">
                                     <span class="menu-bullet ms-8">
                                         <span class="bullet bullet-dot"></span>
                                     </span>
@@ -1411,7 +1411,7 @@
                     }
                 @endphp
             </div>
-           
+
                 @php
                     $module = \App\Models\Module::where('name','My Duties')->with(['childModules.permission'])->first();
                     $user = auth()->user();
@@ -1430,7 +1430,7 @@
                 @php
                     }
                 @endphp
-           
+
         </div>
     </div>
 </div>

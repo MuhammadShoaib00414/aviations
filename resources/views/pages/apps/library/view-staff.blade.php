@@ -3,6 +3,15 @@
         #emailGroupsTable_filter {
             display: none;
         }
+       #kt_table_read_and_sign_library_staff .bg-whitee{
+            background-color: white !important
+        }
+       #kt_table_read_and_sign_library_staff .bg-successs{
+            background-color: rgb(1 155 129 / 21%) !important
+        }
+       #kt_table_read_and_sign_library_staff .bg-dangerr{
+            background-color: rgba(255, 0, 0, 0.053) !important
+        }
     </style>
     @section('title', 'View Staff')
     <div class=" d-flex align-items-start">
@@ -110,6 +119,13 @@
                         class: 'text-nowrap'
                     },
                 ],
+
+                rowCallback: function(row, data, index) {
+                    // Apply the background color based on the status_color
+                    if (data.status_color) {
+                        $(row).addClass(data.status_color);
+                    }
+                }
 
             });
 

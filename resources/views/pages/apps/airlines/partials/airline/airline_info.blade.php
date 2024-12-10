@@ -56,8 +56,8 @@
                 { data: 'DT_RowIndex', searchable: false, orderable: false, class: 'fw-bold p-0' }, // Not sortable
                 { data: 'picture', class: 'p-0', orderable: false }, // Not sortable
                 { data: 'name', class: 'w-150px text-start py-3 h-35px' }, // Sortable
-                { data: 'icao' }, // Sortable
                 { data: 'iata' }, // Sortable
+                { data: 'icao' }, // Sortable
             ],
         });
 
