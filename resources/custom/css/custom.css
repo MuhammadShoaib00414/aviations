@@ -389,7 +389,7 @@ td {
 .airlineDetailsTable th {
     font-size: 0.9rem;
     text-align: center !important;
-    font-weight: bold !important;
+    font-weight: 400 !important;
     color: black;
     width: 61px;
     background: #7dd7ff !important;
@@ -399,7 +399,7 @@ td {
 table.dataTable thead tr>.dtfc-fixed-left{
     background: #7dd7ff !important;
     text-align: center !important;
-    font-weight: bold !important;
+    font-weight: 400 !important;
     border: 1px solid #ddd !important;
 }
 .tableStandard tr,
@@ -925,7 +925,7 @@ table.table-responsive {
     visibility: collapse;
 }
 table.dataTable thead > tr > th.sorting {
-    font-weight: bold;
+    font-weight: 400;
     border: 1px solid #ddd !important;
     background: #7dd7ff !important;
 }
@@ -988,7 +988,7 @@ table.dataTable th {
 table.dataTable th {
     background: #7dd7ff !important;
     border: 1px solid #ddd !important;
-    font-weight: bold !important;
+    font-weight: 400 !important;
     text-align:center !important
 }
 .even {
@@ -1041,31 +1041,41 @@ i.bi, i[class^=fonticon-], i[class*=" fonticon-"], i[class^=fa-], i[class^=la-],
     content: "\f319";
 }
 .table > thead {
-    height: 35px;
-    }
+height: 35px;
+}
+.step0 {
+    background-color: #72d5fb !important
+}
+.step1 {
+    background-color: #7dd7ffd6 !important
+}
 
-    .step0 {
-        background-color: #72d5fb !important
-    }
-    .step1 {
-        background-color: #7dd7ffd6 !important
-    }
+.step2 {
+    background-color: #00b6ff;
+}
 
-    .step2 {
-        background-color: #00b6ff;
-    }
-
-    .step3 {
-        background-color: #127095;
-        color: white !important
-    }
-    .step4 {
-        background-color: #0d4f68;
-        color: white !important
-    }
-    .oceanBg {
-        background: #016064d6 !important
-    }
-    .innerMenu .menu-item > * {
-        padding-left: 29px;
-    }
+.step3 {
+    background-color: #127095;
+    color: white !important
+}
+.step4 {
+    background-color: #0d4f68;
+    color: white !important
+}
+.oceanBg {
+    background: #016064d6 !important
+}
+.innerMenu .menu-item > * {
+    padding-left: 29px;
+}
+#subChildfoldersTabList li a{
+    background-color: #000868 !important;
+    border-top: 3px solid #000868 !important ;
+    margin-top:5px ;
+}
+#subChildfoldersTabList .nav-item-inner .nav-link.active{
+    border-top: 3px solid #00abf1 !important;
+}
+table.dataTable thead > tr > th.sorting:after, table.dataTable thead > tr > th.sorting_asc:after, table.dataTable thead > tr > th.sorting_desc:after, table.dataTable thead > tr > th.sorting_asc_disabled:after, table.dataTable thead > tr > th.sorting_desc_disabled:after, table.dataTable thead > tr > td.sorting:after, table.dataTable thead > tr > td.sorting_asc:after, table.dataTable thead > tr > td.sorting_desc:after, table.dataTable thead > tr > td.sorting_asc_disabled:after, table.dataTable thead > tr > td.sorting_desc_disabled:after {
+    top: 3% !important;
+}

@@ -249,9 +249,9 @@
                     <ul class="menu flex-column ps-0">
                         @foreach ($airlines as $airline)
                             <li class="mainLi">
-                                <a class="px-2 py-1 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox"
+                                <a class="px-2 ms-4 d-flex align-items-center text-dark text-decoration-none airlineBox"
                                    data-airline-id="{{ $airline->id }}">
-                                    <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}"
+                                    <img class="w-90px  py-2" src="{{ asset('storage/airline_img/' . $airline->picture) }}"
                                          alt="{{ $airline->name }}">
                                 </a>
 
@@ -360,6 +360,11 @@
                                        class="input rounded py-2 w-250px ps-4" placeholder="Search ">
                             </div>
 
+                        </div>
+                        <div class="col">
+                            <div class="d-flex justify-content-end">
+                                <img class="w-90px" src="{{ asset('storage/airline_img/VY.png') }}">
+                            </div>
                         </div>
 
                     </div>
