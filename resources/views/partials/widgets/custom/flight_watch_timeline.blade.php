@@ -629,16 +629,22 @@
         let intervalId;
 
         function startInterval() {
-            // Clear any existing interval to avoid multiple intervals running
             if (intervalId) {
                 clearInterval(intervalId);
             }
 
-            // Start a new interval that calls the function every 2 minutes (120000 ms)
             intervalId = setInterval(() => {
-                var selectedDate = $('.dateFilter').val();
-                customMethod(selectedDate);
-            }, 120000);  // 2 minutes interval 120000
+                $.ajax({
+                    type: 'GET',
+                    url: "{{ route('ajaxSequenceFlag') }}",
+                    success: function(data) {
+                        if(data == 1){
+                            var selectedDate = $('.dateFilter').val();
+                            customMethod(selectedDate);
+                        }
+                    }
+                });
+            }, 180000);// 3 minutes interval 120000
         }
 
         async function customMethod(date, airline = [], airport = []) {
