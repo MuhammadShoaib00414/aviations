@@ -512,10 +512,14 @@ class LibraryController extends Controller
         if ($request->ajax()) {
             $data = Airline::with('country')->orderByDesc('picture')->get();
 
+
             foreach ($data as $airline) {
-                $documentCount = Document::where('airline_id', $airline->id)->count();
+                $libraryCount = Library::where('airline_id', $airline->id)->count();
+
+
+
                 $lastUpdated = Library::where('airline_id', $airline->id)->max('updated_at');
-                $airline->document_count = $documentCount;
+                $airline->document_count = $libraryCount;
                 $airline->last_updated = $lastUpdated;
             }
 
