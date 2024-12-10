@@ -257,7 +257,7 @@ class AirlineController extends Controller
                         'all_columns' => $columns
                     ]);
                 }
-
+                    
                 if ($request->get('period') === 'quarterly' && $request->has('year')) {
                     $selectedYears = $request->get('year');
 
