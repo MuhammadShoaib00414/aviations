@@ -120,7 +120,7 @@
                                         <th rowspan="2" class="px-5">No</th>
                                         <th rowspan="2" class="px-5">Library</th>
                                         <th rowspan="2" class="px-5">Station</th>
-                                        <th rowspan="2" class="px-5">View Staff</th>
+                                        <th rowspan="2" class="px-5 text-nowrap">View Staff</th>
                                         <th rowspan="2" class="px-5">Departments</th>
                                         <th rowspan="2" class="px-5">Positions</th>
                                         <th rowspan="2" class="px-5">Staff</th>
