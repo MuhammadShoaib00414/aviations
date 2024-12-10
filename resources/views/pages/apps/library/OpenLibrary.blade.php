@@ -656,6 +656,7 @@
                             // Clear the table body before appending new rows
                             $('#documentsTable tbody').empty();
                             $('#readSignTable tbody').empty();
+                            $('.pdfViewer').attr('data', '');
 
                             // Check if documents are available
                             if (response.gsrm_document && response.gsrm_document.length > 0) {
@@ -750,6 +751,7 @@
 
                             $('#documentsTable tbody').empty();
                             $('#readSignTable tbody').empty();
+                            $('.pdfViewer').attr('data', '');
 
                             if (response.documents && response.documents.length > 0) {
                                 var tableContent = '';

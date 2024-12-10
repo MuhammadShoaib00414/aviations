@@ -111,6 +111,13 @@
                     },
                 ],
 
+                rowCallback: function(row, data, index) {
+                    // Apply the background color based on the status_color
+                    if (data.status_color) {
+                        $(row).addClass(data.status_color);
+                    }
+                }
+
             });
 
             $('#viewSearchField').on('keyup', function() {

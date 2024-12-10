@@ -668,6 +668,28 @@ class LibraryController extends Controller
                         return '❌';
                     }
                 })
+
+//                ->addColumn('status_color', function ($row) {
+//
+//                    if ($row->viewed_at && !$row->signed_at) {
+//                        return 'background-color: green;'; // Viewed but not signed
+//                    } elseif (!$row->viewed_at && !$row->signed_at) {
+//                        return 'background-color: pink;'; // Not viewed and not signed
+//                    } else {
+//                        return 'background-color: white;'; // Viewed and signed
+//                    }
+//                })
+                ->addColumn('status_color', function ($row) {
+
+                    if (!$row->viewed_at && !$row->signed_at) {
+                        return 'bg-danger';
+                    } elseif ($row->viewed_at && !$row->signed_at) {
+                        return 'bg-success';
+                    } elseif ($row->viewed_at && $row->signed_at) {
+                        return 'bg-white';
+                    }
+                })
+                ->rawColumns(['staff', 'station', 'viewed_at', 'signed_at', 'status_color'])
                 ->make(true);
         }
 
