@@ -164,9 +164,9 @@
                                     <div class="step2 buttons1 rounded-end mb-2">
                                         <div class="folder-icons d-flex align-items-center">
                                             <i class="fas fa-edit icon text-dark mx-2"
-                                                onclick="editFolder({{ $folder->id }})"></i>
+                                                onclick="editFolder({{ $subfolder->id }})"></i>
                                             <i class="fas fa-trash icon text-dark"
-                                                onclick="deleteFolder({{ $folder->id }})"></i>
+                                                onclick="deleteFolder({{ $subfolder->id }})"></i>
                                         </div>
                                     </div>
                                 </div>
@@ -184,9 +184,9 @@
                                                     <div class="step3 buttons1 rounded-end mb-2">
                                                         <div class="folder-icons d-flex align-items-center">
                                                             <i class="fas fa-edit icon text-light mx-2"
-                                                                onclick="editFolder({{ $folder->id }})"></i>
+                                                                onclick="editFolder({{ $subchild->id }})"></i>
                                                             <i class="fas fa-trash icon text-light"
-                                                                onclick="deleteFolder({{ $folder->id }})"></i>
+                                                                onclick="deleteFolder({{ $subchild->id }})"></i>
                                                         </div>
                                                     </div>
                                                 </div>
