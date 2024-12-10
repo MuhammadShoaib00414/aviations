@@ -682,11 +682,11 @@ class LibraryController extends Controller
                 ->addColumn('status_color', function ($row) {
 
                     if (!$row->viewed_at && !$row->signed_at) {
-                        return 'bg-danger';
+                        return 'bg-dangerr';
                     } elseif ($row->viewed_at && !$row->signed_at) {
-                        return 'bg-success';
+                        return 'bg-successs';
                     } elseif ($row->viewed_at && $row->signed_at) {
-                        return 'bg-white';
+                        return 'bg-whitee';
                     }
                 })
                 ->rawColumns(['staff', 'station', 'viewed_at', 'signed_at', 'status_color'])
