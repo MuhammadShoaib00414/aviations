@@ -948,6 +948,7 @@
                     success: function (response) {
 
                         $('#readSignTable tbody').empty();
+                        $('.pdfViewer').attr('data', '');
 
                         if (response.read_sign && response.read_sign.length > 0) {
                             var tableContent = '';
@@ -1012,6 +1013,7 @@
                     success: function (response) {
 
                         $('#readSignTable tbody').empty();
+                        $('.pdfViewer').attr('data', '');
 
                         if (response.read_sign && response.read_sign.length > 0) {
                             var tableContent = '';
