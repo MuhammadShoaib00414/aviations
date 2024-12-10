@@ -98,18 +98,41 @@ class StaffController extends Controller
             //login as User url
             $impersonateUrl = route('hr.user.admin.impersonate', $employee->user_id);
 
-
-            $profileImage = isset($employee->user) && !empty($employee->user->avatar)
-                ? asset('uploads/avatar/' . $employee->user->avatar)
-                : asset('uploads/avatar/avatar.png'); // Replace with the actual default avatar path
-
+            if (isset($employee->user) && !empty($employee->user->avatar)) {
+                $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+            } else {
+                
+                // Check gender and set default image
+                if ($employee->gender === 'Male') {
+                    $profileImage = asset('uploads/avatar/male.jpg');
+                } elseif ($employee->gender === 'Female') {
+                    $profileImage = asset('uploads/avatar/female.jpg');
+                } else {
+                    $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
+                }
+            }
+        
+            // Picture HTML
             $picture = "
-            <span class='theme-avtar'>
-                <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
-                    <img id='blah' width='35' src='{$profileImage}' />
-                </a>
-            </span>
-        ";
+                <span class='theme-avtar'>
+                    <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
+                        <img id='blah' width='35' src='{$profileImage}' />
+                    </a>
+                </span>
+            ";
+
+
+            // $profileImage = isset($employee->user) && !empty($employee->user->avatar)
+            //     ? asset('uploads/avatar/' . $employee->user->avatar)
+            //     : asset('uploads/avatar/avatar.png'); // Replace with the actual default avatar path
+
+        //     $picture = "
+        //     <span class='theme-avtar'>
+        //         <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
+        //             <img id='blah' width='35' src='{$profileImage}' />
+        //         </a>
+        //     </span>
+        // ";
 
 
             $deleteUrl = route('hr.staff.destroy', $employee->id);

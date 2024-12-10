@@ -146,397 +146,7 @@
     </table>
 </div>
 
-<div class="data-table table-responsive ">
-    <table class="table  dataTable mt-4 tableStandard">
-        <thead>
-            <tr>
-                <th class="px-4">No</th>
-                <th class="px-4">Airline</th>
-                <th class="px-4">Date</th>
-                <th class="px-4 text-nowrap">Flight Number</th>
-                <th class="px-4">Note</th>
-                <th class="px-4">From</th>
-                <th class="px-4">To</th>
-                <th class="px-4">AC</th>
-                <th class="px-4 text-nowrap">AC Type</th>
-                <th class="px-4">STD</th>
-                <th class="px-4">PTD</th>
-                <th class="px-4">ETD</th>
-                <th class="px-4">ATD</th>
-                <th class="px-4">ABN</th>
-                <th class="px-4">DL</th>
-                <th class="px-4">TIME</th>
-                <th class="px-4">DL</th>
-                <th class="px-4">TIME</th>
-                <th class="px-4">DL</th>
-                <th class="px-4">TIME</th>
-                <th class="px-4">STA</th>
-                <th class="px-4">PTA</th>
-                <th class="px-4">ETA</th>
-                <th class="px-4">ATA</th>
-                <th class="px-4">TDN</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>1</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
 
-            <tr>
-                <td>2</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-
-            <tr>
-                <td>3</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-
-            <tr>
-                <td>4</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-
-            <tr>
-                <td>5</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-
-            <tr>
-                <td>6</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-
-            <tr>
-                <td>7</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-
-            <tr>
-                <td>8</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-
-            <tr>
-                <td>9</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-
-            <tr>
-                <td>10</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-
-            <tr>
-                <td>11</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-
-            <tr>
-                <td>12</td>
-                <td><img src="assets/media/Logo-2.jpg" alt="Logo"></td>
-                <td class="text-nowrap">01-Sep-23</td>
-                <td><a class="text-danger" target="_blank" href="#">EI 693</a></td>
-                <td></td>
-                <td>DUS</td>
-                <td>DUB</td>
-                <td class="text-nowrap">IE-DEP</td>
-                <td>A320</td>
-                <td class="text-nowrap">01-Sep-23 08:25</td>
-                <td>08:25</td>
-                <td>---</td>
-                <td>08:39</td>
-                <td>08:46</td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td class="text-nowrap"><a class="text-danger" target="_blank" href="#">EI 89</a>
-                </td>
-                <td><a class="text-danger" target="_blank" href="#">EI 93</a></td>
-                <td></td>
-                <td></td>
-                <td class="text-nowrap">01-Sep-23 10:20</td>
-                <td>10:20</td>
-                <td>10:15</td>
-                <td>10:15</td>
-                <td>10:22</td>
-            </tr>
-        </tbody>
-    </table>
-</div>
 
 @push('scripts')
     <script>
@@ -572,13 +182,24 @@
 
             // On click of Reset button
             $('#resetBtn').on('click', function () {
-                // Reset all filters to default
-                $("select").val('');
-                $("input[type='radio']").prop('checked', false);
-                $(".datepicker").val('');
+                // Alert for debugging purposes (optional)
+                alert('Resetting filters');
+
+                // Reset all dropdowns and inputs
+                $("select").val('').trigger('change'); // Reset all select elements and trigger change for select2/multiselect updates
+                $("input[type='radio']").prop('checked', false); // Uncheck all radio buttons
+                $(".datepicker").val(''); // Clear datepicker fields
+
+                // Reset specific multiselect
+                $(".multiselect").multiselect("clearSelection"); // Clear selections for multiselect
+
+                // Clear additional filter fields if necessary
+                $(".fillter").val('');
+                $(".year").val('');
             });
+
         });
-        
+
         $(document).ready(function () {
             var staffList = $('#optnetworkTable').DataTable({
                 processing: true,
@@ -614,11 +235,11 @@
                         data: 'airline',
                         render: function (data) {
                             return `
-                                                <div class="d-flex align-items-center">
-                                                    ${data.logo_url ? `<img src="/storage/airline_img/${data.logo_url}" alt="${data.name}" class="me-2" style="max-width: 60px; max-height: 40px;">` : ''}
+                                                    <div class="d-flex align-items-center">
+                                                        ${data.logo_url ? `<img src="/storage/airline_img/${data.logo_url}" alt="${data.name}" class="me-2" style="max-width: 60px; max-height: 40px;">` : ''}
 
-                                                </div>
-                                            `;
+                                                    </div>
+                                                `;
                         },
                         orderable: false,
                         searchable: true

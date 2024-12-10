@@ -256,7 +256,7 @@
                                 </a>
 
                                 <div id="tree-container-{{ $airline->id }}"
-                                     class="tree position-relative m-2 py-1 px-2 fs-8 fw-normal card d-none">
+                                     class="tree airlineTree position-relative m-2 py-1 px-2 fs-8 fw-normal card d-none">
 
 
                                     <div class="mt-3 mx-2">
@@ -361,11 +361,11 @@
                             </div>
 
                         </div>
-                        <div class="col">
+                        {{-- <div class="col">
                             <div class="d-flex justify-content-end">
                                 <img class="w-90px" src="{{ asset('storage/airline_img/VY.png') }}">
                             </div>
-                        </div>
+                        </div> --}}
 
                     </div>
 
@@ -558,7 +558,7 @@
 
                     $('.airlineBox').each(function () {
                         $(this).find('img').removeClass('d-none');  // Show all logos
-                        $('.tree').addClass('d-none');  // Hide all folders
+                        $('.airlineTree').addClass('d-none');  // Hide all folders
                     });
 
                     // Show all tree containers (folders)
