@@ -506,7 +506,9 @@
                 var selectedfolderId;
                 function renderSubfolders(subfolders) {
                     var subfoldersTabList = $('#subfoldersTabList');
+                    var subChildfoldersTabList = $('#subChildfoldersTabList');
 
+                    subChildfoldersTabList.empty();
                     subfoldersTabList.empty();
 
                     $.each(subfolders, function (index, subfolder) {
