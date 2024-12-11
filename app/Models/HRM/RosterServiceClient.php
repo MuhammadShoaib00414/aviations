@@ -105,4 +105,8 @@ class RosterServiceClient extends Model
     {
         return $this->belongsTo(Flight::class, 'flight_id', 'id');
     }
+    public function empCondition()
+    {
+        return $this->belongsTo(Condition::class, 'condition_id', 'id');
+    }
 }

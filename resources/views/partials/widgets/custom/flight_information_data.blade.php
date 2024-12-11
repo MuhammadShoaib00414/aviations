@@ -43,7 +43,7 @@
         </a>
     </li>
     <div class="col-lg-10 col-md-9 d-flex justify-content-end align-items-end">
-        <button type="button" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetFiUpdate" >Reset <i class="fa-refresh  fa-solid"></i></button>
+        <button type="button" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4 resetFiUpdate">Reset <i class="fa-refresh  fa-solid"></i></button>
       
         {{-- id="update_data_save" --}}
         <button type="button"  class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center w-95px update_flight_data">Save<i class="fa-save fa-solid"></i></button>

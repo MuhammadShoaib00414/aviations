@@ -73,6 +73,9 @@
     text-align: center;
     font-weight: bold;
 }
+.editSla{
+    cursor: pointer;
+}
 </style>
 <div class="row">
     <div class="col-2 d-flex justify-content-between flex-column align-items-center">
@@ -158,7 +161,7 @@
         @php($times=[])
         @foreach ($rosterServices as $rosterService)
         <div class="col-lg-3 col-sm-6 mt-3 text-center">
-            <div class="">
+            <div class="editSla">
                 <h5 class="mb-0">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</h5>
                 <div class="{{ $rosterService->service->sla_service->abbr }} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"  style="min-width: max-content;padding:0.25rem 0.5rem !important">
                     <span class="d-flex">
@@ -172,6 +175,9 @@
                 <p class="mb-0 fs-8">{{ timeformate($timeDiff, false) }}</p>
                 @php($times[]=$timeDiff)
             </div>
+        </div>
+        <div class="col-sm-1 mt-9  px-0 ">
+            <button class="rounded addSla h-25px fs-7" data-flight_id="{{ $rosterService->service->flight->id }}" data-airline_id="{{ $rosterService->service->flight->airline_id }}"  >A </button>
         </div>
         @endforeach
         @php($totaltime = timeformate(addTimes($times),false))
@@ -404,6 +410,94 @@
             }
         });
 
+        $('.editSla').on('click', function () {
+           $('#loader').show();
+            let department_id = @json($department_id);
+            let date = $('.dateFilter').val()
+            let airport_id = $('#airport').find(":selected").val()
+            let airport_name = $('#airport').find(":selected").text();
+            let employee_name = @json($employeeDetails->name);
+            let employee_id = @json($employeeDetails->id);
+            $.ajax({
+                url: "{{url('api/staff-watch/add-new-employe-form-popup')}}",
+                method: 'GET',
+                data: {
+                    'employee_id': employee_id,
+                    'employee_name': employee_name,
+                    'department_id': department_id,
+                    'date': date,
+                    'airport_id': airport_id,
+                    'airport_name': airport_name
+                },
+                success: function (data) {
+                    $('#loader').hide();
+                    $("#addNewStaffFormBody").html(data);
+                    $("#addNewStaffModalMain").modal('show');
+                    $('select[data-control="select2"]').each(function () {
+                        $(this).select2({
+                            dropdownParent: $('.addNewStaffModalMain'),
+                            closeOnSelect: $(this).data('close-on-select') === true,
+                            placeholder: $(this).data('placeholder'),
+                            allowClear: $(this).data('allow-clear') === true
+                        });
+                    });
+                    $('.dmyDatepicker').datetimepicker({
+                        format: 'd-M-Y',
+                        timepicker: false
+                    });
+                    initDateTimePicker();
+                },
+                error: function (xhr, status, error) {
+                    $('#loader').hide();
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                }
+            });
+        });
+        
+        $('.addSla').on('click', function () {
+            $('#loader').show();
+            let flight_id = $(this).data('flight_id')
+            let airline_id = $(this).data('airline_id')
+            let date = $('.dateFilter').val()
+            let airport_id = $('#airport').find(":selected").val()
+            let airport_name = $('#airport').find(":selected").text();
+            $.ajax({
+                url: "{{url('api/staff-watch/add-new-form-popup')}}",
+                method: 'GET',
+                data: {
+                    'flight_id': flight_id,
+                    'airport_id': airport_id,
+                    'airport_name': airport_name,
+                    'airline_id': airline_id,
+                    'date': date
+                },
+                success: function (data) {
+                    // Handle success
+                    $('#loader').hide();
+                    $("#addNewStaffFormBody").html(data);
+                    $("#addNewStaffModalMain").modal('show');
+                    $('select[data-control="select2"]').each(function () {
+                        $(this).select2({
+                            dropdownParent: $('.addNewStaffModalMain'),
+                            closeOnSelect: $(this).data('close-on-select') === true,
+                            placeholder: $(this).data('placeholder'),
+                            allowClear: $(this).data('allow-clear') === true
+                        });
+                    });
+                    $('.dmyDatepicker').datetimepicker({
+                        format: 'd-M-Y',
+                        timepicker: false
+                    });
+                    initDateTimePicker();
+                },
+                error: function (xhr, status, error) {
+                    $('#loader').hide();
+                    var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                    toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                }
+            });
+        });
         $('.airline').on('change', function () {
             $('#loader').show()
             let airline_id = $(this).val()

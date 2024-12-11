@@ -597,8 +597,16 @@ function startIntervalTL() {
 
     // Start a new interval that calls the function every 2 minutes (120000 ms)
     intervalTL = setInterval(() => {
-        updateTimeline();
-    }, 120000);  // 2 minutes interval
+        $.ajax({
+            type: 'GET',
+            url: "/api/staff-watch/ajax-sequence-flag",
+            success: function(data) {
+                if(data == 1){
+                    updateTimeline();
+                }
+            }
+        });
+    }, 60000);  // 2 minutes interval
 }
 
 function updateTimeline () {

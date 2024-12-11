@@ -182,12 +182,16 @@ class OTPNetworkController extends Controller
 
         $query = Flight::query();
 
+       
+
         // Apply filters if provided
         if ($request->has('airline_id') && $request->airline_id) {
             $query->where('airline_id', $request->airline_id);
         }
         if ($request->has('airport_id') && $request->airport_id) {
-            $query->where('airport_id', $request->airport_id);
+            // $query->where('airport_id', $request->airport_id);
+            $query->whereIn('departure_airport_id', $request->airport_id);
+            $query->whereIn('departure_airport_id', $request->airport_id);
         }
         if ($request->has('from_date') && $request->from_date) {
             $query->whereDate('flight_datetime', '>=', $request->from_date);
@@ -297,6 +301,7 @@ class OTPNetworkController extends Controller
 
     public function getDelayCode(Request $request)
 {
+    // dd( $request->airline_id);
     $currentMonth = Carbon::now()->month;
     $currentYear = Carbon::now()->year;
 
@@ -307,7 +312,8 @@ class OTPNetworkController extends Controller
         $query->where('airline_id', $request->airline_id);
     }
     if ($request->has('airport_id') && $request->airport_id) {
-        $query->where('airport_id', $request->airport_id);
+        $query->whereIn('departure_airport_id', $request->airport_id);
+        $query->whereIn('departure_airport_id', $request->airport_id);
     }
     if ($request->has('from_date') && $request->from_date) {
         $query->whereDate('flight_datetime', '>=', $request->from_date);

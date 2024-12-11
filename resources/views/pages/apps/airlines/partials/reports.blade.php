@@ -484,6 +484,20 @@
         buttonWidth: '100%'
     });
     
+    //     document.getElementById('flexCheckChecked').addEventListener('change', function () {
+    //     const groupAirportSection = document.getElementById('groupAirport');
+    //     if (this.checked) {
+    //         groupAirportSection.style.display = 'block'; // Show the section
+    //     } else {
+    //         groupAirportSection.style.display = 'none'; // Hide the section
+    //     }
+    // });
+
+    // // Ensure the section is initially hidden
+    // document.addEventListener('DOMContentLoaded', function () {
+    //     document.getElementById('groupAirport').style.display = 'none';
+    // });
+    // return;
     $(document).ready(function() {
 
 
