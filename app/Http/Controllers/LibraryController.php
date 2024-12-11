@@ -151,6 +151,7 @@ class LibraryController extends Controller
 
     public function folder_save(Request $request)
     {
+
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable',
@@ -159,12 +160,26 @@ class LibraryController extends Controller
 
         try {
             if ($request->id !== null) {
-                $folder = LibraryClosure::findOrFail($request->id);
-                $oldParentId = $folder->parent_id;
-                $folder->update($validatedData);
+                $parent_id = $request->parent_id;
 
-                if ($oldParentId !== $validatedData['parent_id']) {
-                    $folder->subfolders()->update(['parent_id' => $validatedData['parent_id']]);
+                $folder = LibraryClosure::findOrFail($request->id);
+
+                if($parent_id == null){
+                    $folder->update($validatedData);
+                }else{
+                    if($parent_id){
+
+                        $folder->update([
+                            'name' => $validatedData['name'],
+                            'parent_id' => $parent_id,   // Update the parent ID if necessary
+                            'description' => $request->description,
+                        ]);
+
+                    } else{
+                        $folder->update($validatedData);
+                    }
+
+
                 }
 
                 Flasher::addSuccess('Folder updated successfully!');
@@ -172,7 +187,6 @@ class LibraryController extends Controller
             } else {
                 $folder = LibraryClosure::create($validatedData);
                 Flasher::addSuccess('Folder created successfully!');
-//                $message = $request->has('parent_id') ? 'Subfolder is generated' : 'Folder name saved successfully';
             }
             return response()->json([
                 'flasher' =>Flasher::render(),
@@ -180,7 +194,6 @@ class LibraryController extends Controller
                 'folder' => $folder,
             ]);
 
-//            return response()->json(['message' => $message, 'folder' => $folder], 201);
         } catch (\Exception $e) {
             Flasher::addError('An error occurred while saving the folder');
             return response()->json([
@@ -306,7 +319,7 @@ class LibraryController extends Controller
         addJavascriptFile('assets/js/custom/lodash.min.js');
         addJavascriptFile('assets/js/custom/crud.js');
 
-        $folders = LibraryClosure::all();
+        $folders = LibraryClosure::whereNull('airline_id')->orderBy('name')->get();
 
         return view('pages.apps.library.fold-structure', compact('folders'));
     }
@@ -457,6 +470,9 @@ class LibraryController extends Controller
         $folder = LibraryClosure::find($folderId);
         return response()->json($folder);
     }
+
+
+
     public function deleteFolder(Request $request)
     {
         $request->validate([
