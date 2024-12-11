@@ -1252,21 +1252,33 @@ class RosterController extends Controller
             $timeIns[] = $timeIn;
             $timeOuts[] = $timeOut;
         }
-
+        $airport_id = $request->airport_id;
+        $airline_id = -1;
         $minTimeIn = min($timeIns);
         $maxTimeOut = max($timeOuts);
 
-        $roster = Roster::create([
-            'from' => $minTimeIn,
-            'to' => $maxTimeOut,
-            'airline_id' => '-1',
-            'type' => '2',
-            'status' => 1,
-            'created_at' => now(),
-            'updated_at' => now(),
-            'airport_id' => $request->airport_id,
-        ]);
-
+        $roster = Roster::whereDate('from', $minTimeIn)
+        ->whereDate('to', $maxTimeOut)
+            ->where('airport_id', $airport_id)
+            ->first();
+        if ($roster) {
+            $airline_ids = json_decode($roster['airline_id'], true);
+            if (!in_array($airline_id, $airline_ids)) {
+                $airline_ids[] = $airline_id;
+            }
+            $roster->update(['airline_id' => json_encode($airline_ids), 'status' => 1]);
+        } else {
+            $roster = Roster::create([
+                'from' => $minTimeIn,
+                'to' => $maxTimeOut,
+                'airline_id' => json_encode([$airline_id]),
+                'type' => '2',
+                'status' => 1,
+                'created_at' => now(),
+                'updated_at' => now(),
+                'airport_id' => $request->airport_id,
+            ]);
+        }
         $rosterService = RosterService::create([
             'roster_id' => $roster->id,
             'flight_id' => '-1',
