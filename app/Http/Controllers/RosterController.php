@@ -1279,13 +1279,16 @@ class RosterController extends Controller
                 'airport_id' => $request->airport_id,
             ]);
         }
-        $rosterService = RosterService::create([
-            'roster_id' => $roster->id,
-            'flight_id' => '-1',
-            'service_id' => '-1',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
+        $rosterService = RosterService::updateOrCreate(
+            ['roster_id' => $roster->id, 'flight_id' => '-1', 'service_id' => '-1'],
+            [
+                'roster_id' => $roster->id,
+                'flight_id' => '-1',
+                'service_id' => '-1',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
+        );
 
         foreach ($request->employee_id as $index => $employeeId) {
             $dateString = $request->dates[$index];
