@@ -606,7 +606,7 @@ function startIntervalTL() {
                 }
             }
         });
-    }, 180000);  // 2 minutes interval
+    }, 60000);  // 2 minutes interval
 }
 
 function updateTimeline () {
