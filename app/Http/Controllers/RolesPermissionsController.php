@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\HRM\Employee;
 use App\Models\Module;
 // use App\Models\Permissions;
 use Illuminate\Http\Request;
@@ -20,7 +21,16 @@ class RolesPermissionsController extends Controller
 
         
         // ::with('role', 'permission')->
-        $roles = Role::all();
+        $roles_all = Role::all();
+        // $roles = ModelsRole::all();
+        $employees = Employee::with('staffcompany')
+            ->with(['branch', 'department', 'designation', 'user'])
+            ->get();
+
+            $roles = $roles_all->filter(function ($role) {
+            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name);
+        });
+
         return view('pages.apps.roles.index', compact('roles'));
     }
 

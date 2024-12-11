@@ -7,7 +7,7 @@
 	<div class="app-navbar-item ms-1 ms-md-4" id="kt_header_user_menu_toggle">
         <div class="d-none d-md-flex flex-column align-items-end justify-content-center me-2 me-md-4">
             <span class="text-black opacity-75 fs-8 fw-semibold lh-1 mb-1">{{ Auth::user()->name }}</span>
-            <span class="text-black fs-8 fw-bold lh-1">{{ Auth::user()->roles->pluck('name')[0] ?? 'N/A' }}</span>
+            <span class="text-black fs-8 fw-bold lh-1">{{ Auth::user()->type ?? 'N/A' }}</span>
         </div>
 		<div class="cursor-pointer symbol symbol-35px" data-kt-menu-trigger="{default: 'click', lg: 'hover'}" data-kt-menu-attach="parent" data-kt-menu-placement="bottom-end">
             @if(Auth::user()->profile_photo_url)
