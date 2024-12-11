@@ -148,17 +148,21 @@
                         role="tab" tabindex="-1"><i class="fa-arrow-left fa-solid"
                             style="color: red !important"></i></button>
                 </div>
-                <li class="darkbluebg text-white rounded h-40px" role="presentation"><a data-bs-toggle="tab"
-                        href="#gsrm-libraryTab" aria-selected="true" role="tab" tabindex="-1" id="gsrm-library"
+
+                <li class="darkbluebg text-white rounded h-40px" role="presentation"><a
+                        href="{{url('/gsrm-library')}}" aria-selected="true" role="tab" tabindex="-1"
                         class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px" fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                             <path
                                 d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
                         </svg>
-                        <span class="ms-2">GSRM Library</span></a></li>
-                <li class="BlueBg text-white rounded h-40px mt-5" role="presentation"><a data-bs-toggle="tab"
-                        href="#airline-libraryTab" aria-selected="true" role="tab" tabindex="-1"
+                        <span class="ms-2">GSRM Library</span></a>
+                </li>
+
+
+                <li class="BlueBg text-white rounded h-40px mt-5" role="presentation"><a
+                        href="{{url('/airline-library')}}" aria-selected="true" role="tab" tabindex="-1"
                         id="airline-library"
                         class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px" fill="white">
@@ -166,152 +170,12 @@
                             <path
                                 d="M482.3 192c34.2 0 93.7 29 93.7 64c0 36-59.5 64-93.7 64l-116.6 0L265.2 495.9c-5.7 10-16.3 16.1-27.8 16.1l-56.2 0c-10.6 0-18.3-10.2-15.4-20.4l49-171.6L112 320 68.8 377.6c-3 4-7.8 6.4-12.8 6.4l-42 0c-7.8 0-14-6.3-14-14c0-1.3 .2-2.6 .5-3.9L32 256 .5 145.9c-.4-1.3-.5-2.6-.5-3.9c0-7.8 6.3-14 14-14l42 0c5 0 9.8 2.4 12.8 6.4L112 192l102.9 0-49-171.6C162.9 10.2 170.6 0 181.2 0l56.2 0c11.5 0 22.1 6.2 27.8 16.1L365.7 192l116.6 0z" />
                         </svg>
-                        <span>Airline Library</span></a></li>
+                        <span>Airline Library</span></a>
+                </li>
             </ul>
 
             {{-- GSRM TAB --}}
-            <div class="tab-content">
-                <div class="tabe-pane fade" role="tabpanel" id="backTab">
 
-                </div>
-                <div class="tab-pane fade" role="tabpanel" id="gsrm-libraryTab">
-
-                    <ul class="menu flex-column">
-                        <div class="tree position-relative mt-2 py-3 px-2 fs-8 fw-normal card mx-2">
-                            <button class="submitButton submitButton-green ms-0 w-100 h-35px" id="gsrm-read-sign-data">Read &
-                                Sign
-                            </button>
-                            <div class="">
-                                <ul class="mb-1 ps-0">
-                                    @foreach ($folders as $folder)
-                                        @if ($folder->parent_id === null)
-                                            <li class="gsrmBoxes">
-                                                <details>
-                                                    <summary class="step1 p-2 rounded gsrmfolder fw-bold min-h-35px d-flex align-items-center"
-                                                        data-id="{{ $folder->id }}">
-                                                        {{ $folder->name }}
-                                                    </summary>
-
-
-                                                    <!-- Check if the folder has subfolders -->
-                                                    @if ($folder->subfolders->isNotEmpty())
-                                                        <ul>
-                                                            @foreach ($folder->subfolders as $subfolder)
-                                                                <li>
-                                                                    <details open="open">
-                                                                        <summary class="step2 p-2 rounded gsrmsubfolder"
-                                                                            data-id="{{ $subfolder->id }}">
-                                                                            {{ $subfolder->name }}
-                                                                        </summary>
-
-                                                                        <!-- Check if the subfolder has subsubfolders -->
-                                                                        @if ($subfolder->subfolders->isNotEmpty())
-                                                                            <ul>
-                                                                                @foreach ($subfolder->subfolders as $subsubfolder)
-                                                                                    <li>
-                                                                                        <details>
-                                                                                            <summary
-                                                                                                class="step3 p-2 rounded gssubsubfolder"
-                                                                                                data-id="{{ $subsubfolder->id }}">
-                                                                                                {{ $subsubfolder->name }}
-                                                                                            </summary>
-                                                                                        </details>
-                                                                                    </li>
-                                                                                @endforeach
-                                                                            </ul>
-                                                                        @endif
-                                                                    </details>
-                                                                </li>
-                                                            @endforeach
-                                                        </ul>
-                                                    @endif
-                                                </details>
-
-                                            </li>
-                                        @endif
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </div>
-                    </ul>
-
-
-                </div>
-
-                {{-- Airline Library --}}
-                <div class="tab-pane fade" role="tabpanel" id="airline-libraryTab">
-                    <button class="submitButton submitButton-green ms-0 w-100 h-35px" id="airline-read-sign-data">Read & Sign
-                    </button>
-
-                    <ul class="menu flex-column ps-0">
-                        @foreach ($airlines as $airline)
-                            <li class="mainLi">
-                                    <a class="px-2 d-flex align-items-center justify-content-center text-dark text-decoration-none airlineBox cursor-pointer"
-                                        data-airline-id="{{ $airline->id }}">
-                                        <img class="w-90px  py-2"
-                                            src="{{ asset('storage/airline_img/' . $airline->picture) }}"
-                                            alt="{{ $airline->name }}">
-                                    </a>
-
-                                    <div id="tree-container-{{ $airline->id }}"
-                                        class="tree airlineTree position-relative m-2 py-1 px-2 fs-8 fw-normal card d-none">
-
-
-                                        <div class="mt-3 mx-2">
-                                            <ul class="mb-1  ps-0">
-                                                @foreach ($airline->folders as $folder)
-                                                    @if ($folder->parent_id === null)
-                                                        <li class="innerAirlineBox">
-                                                            <details>
-                                                                <summary class="step1 p-2 rounded fw-bold min-h-35px d-flex align-items-center"
-                                                                    data-folder-id="{{ $folder->id }}"
-                                                                    data-airline-id="{{ $airline->id }}">
-                                                                    {{ $folder->name }}
-                                                                </summary>
-
-                                                                @if ($folder->subfolders->isNotEmpty())
-                                                                    <ul>
-                                                                        @foreach ($folder->subfolders as $subfolder)
-                                                                            <li>
-                                                                                <details>
-                                                                                    <summary class="step2 p-2 rounded"
-                                                                                        data-folder-id="{{ $subfolder->id }}"
-                                                                                        data-airline-id="{{ $airline->id }}">
-                                                                                        {{ $subfolder->name }}
-                                                                                    </summary>
-
-                                                                                    @if ($subfolder->subfolders->isNotEmpty())
-                                                                                        <ul>
-                                                                                            @foreach ($subfolder->subfolders as $subsubfolder)
-                                                                                                <li>
-                                                                                                    <details>
-                                                                                                        <summary
-                                                                                                            class="step3 p-2 rounded">
-                                                                                                            {{ $subsubfolder->name }}
-                                                                                                        </summary>
-                                                                                                    </details>
-                                                                                                </li>
-                                                                                            @endforeach
-                                                                                        </ul>
-                                                                                    @endif
-                                                                                </details>
-                                                                            </li>
-                                                                        @endforeach
-                                                                    </ul>
-                                                                @endif
-                                                            </details>
-                                                        </li>
-                                                    @endif
-                                                @endforeach
-                                            </ul>
-                                        </div>
-                                    </div>
-                            </li>
-                        @endforeach
-                    </ul>
-
-                </div>
-            </div>
         </div>
         <div class="col-lg-10 col-sm-6">
             <div class="row">

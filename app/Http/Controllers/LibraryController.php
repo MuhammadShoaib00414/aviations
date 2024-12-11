@@ -205,7 +205,6 @@ class LibraryController extends Controller
     }
 
 
-
     public function show_library()
     {
         addJavascriptFile('assets/js/custom/lodash.min.js');
@@ -745,6 +744,18 @@ class LibraryController extends Controller
 
         return response()->json($employees);
     }
+
+    public function gsrmLibrary(){
+        $folders = LibraryClosure::whereNull('airline_id')->get();
+        return view('pages.apps.library.gsrmLibrary', compact('folders'));
+    }
+
+    public function airLineLibrary()
+    {
+        $airlines = Airline::with('folders.subfolders')->orderBy('name')->get();
+        return view('pages.apps.library.airlineLibrary', compact('airlines'));
+    }
+
 
     public function openLibrary(){
         $folders = LibraryClosure::whereNull('airline_id')->get();
