@@ -644,7 +644,7 @@
                         }
                     }
                 });
-            }, 120000);// 3 minutes interval 120000
+            }, 60000);// 3 minutes interval 120000
         }
 
         async function customMethod(date, airline = [], airport = []) {
