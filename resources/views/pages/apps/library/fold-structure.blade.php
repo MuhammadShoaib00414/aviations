@@ -98,11 +98,18 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Parent directory</label>
                             <div class="input-group">
-                                <select required name="parent_id" id="parent_id" class="input rounded">
-                                    <option value="">Select a parent directory</option>
-                                    @foreach ($folders as $folder)
-                                        @if ($folder->parent_id === null)
+                                <select required name="parent_id"  id="parent_id" class="input rounded folder_select" data-control="select2">
+
+                                    @foreach($folders as $folder)
+                                        @if($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
+                                            @foreach ($folder->subfolders as $subfolder)
+                                                <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}</option>
+
+                                                @foreach ($subfolder->subfolders as $subsubfolder)
+                                                    <option value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}</option>
+                                                @endforeach
+                                            @endforeach
                                         @endif
                                     @endforeach
                                 </select>
@@ -210,10 +217,12 @@
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.min.js"></script>
 
-    </div>
+
     <script>
         $(document).ready(function() {
-            $('#parent_id').select2({
+            $('.folder_select').select2({
+                placeholder: 'Select a parent directory',
+                width: '100%',
 
             });
         });
@@ -266,7 +275,6 @@
         });
 
         function editFolder(id) {
-            console.log('Edit folder clicked with id:', id);
 
             $.ajax({
                 type: 'get',
@@ -281,7 +289,7 @@
                     $('#Create-Folder2').modal('show');
 
                     $('#folder_id').val(response.id);
-                    $('#parent_id').val(response.parent_id);
+                    $('#parent_id').val(response.parent_id).trigger('change');
                     $('#folder_name').val(response.name);
                     $('#description').val(response.description);
 
@@ -331,6 +339,7 @@
             var folder_id = document.getElementById('folder_id').value;
             var name = document.getElementById('folder_name').value;
             var parent_id = document.getElementById('parent_id').value;
+
             var description = document.getElementById('description').value;
 
             $.ajax({
@@ -346,9 +355,11 @@
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                 },
                 success: function(response) {
+
                     if (response.success) {
                         // Update the UI with the flash message
                         $('#flash-message-container').html(response.flasher);
+                        $('#Create-Folder2').modal('hide');
                         location.reload();
                     } else {
                         $('#flash-message-container').html(response.flasher);

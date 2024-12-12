@@ -75,8 +75,9 @@
                             <select name="airline_id" multiple id="airline_id" class="multiselect">
                                 @if (isset($airlines) && count($airlines) > 0)
                                     @foreach ($airlines as $airline)
-                                        <option value="{{ $airline->id }}"><span>{{ $airline->icao }}</span> |
+                                        <option value="{{ $airline->id }}">
                                             <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span> |
+                                            <span>{{ $airline->icao }}</span> |
                                             {{ $airline->name }}</option>
                                     @endforeach
                                 @endif
