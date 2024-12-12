@@ -61,15 +61,6 @@
             content: '';
             background-color: #666;
         }
-
-        .gsrmBoxes:before {
-            width: 0px !important;
-        }
-
-        .gsrmBoxes:after {
-            width: 0px !important;
-        }
-
         .innerAirlineBox:before {
             width: 0px !important;
         }
@@ -128,9 +119,8 @@
         .tree summary {
             transition: all 0.3s ease;
         }
-
-        #gsrm-libraryTab.active ul .tree.position-relative.mt-2.py-3.px-0.fs-8.fw-normal.card.d-none {
-            display: block !important;
+        .bg-yellow {
+            background: #ffe000
         }
     </style>
     <div class="row p-2">
@@ -143,16 +133,10 @@
             </a>
             <hr class="mt-0">
             <ul class="menu flex-column" role="tablist">
-                <div id="back-btn" class="d-none" role="presentation">
-                    <button class="border-0 bg-transparent " data-bs-toggle="tab" href="#backTab" aria-selected="true"
-                            role="tab" tabindex="-1"><i class="fa-arrow-left fa-solid"
-                                                        style="color: red !important"></i></button>
-                </div>
-
                 <li class="BlueBg text-white rounded h-40px mt-5" role="presentation"><a data-bs-toggle="tab"
-                                                                                         href="#airline-libraryTab" aria-selected="true" role="tab" tabindex="-1"
-                                                                                         id="airline-library"
-                                                                                         class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white">
+                        href="#airline-libraryTab" aria-selected="true" role="tab" tabindex="-1"
+                        id="airline-library"
+                        class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px" fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                             <path
@@ -164,39 +148,40 @@
 
             {{-- GSRM TAB --}}
             <div class="tab-content">
-                <div class="tabe-pane fade" role="tabpanel" id="backTab">
-
-                </div>
-
-
                 {{-- Airline Library --}}
-                <div class="tab-pane fade" role="tabpanel" id="airline-libraryTab">
-                    <button class="submitButton submitButton-green ms-0 w-100 h-35px" id="airline-read-sign-data">Read & Sign
+                <div class="tab-pane fade active show" role="tabpanel" id="airline-libraryTab">
+                    <button class="submitButton submitButton-green ms-0 w-100 h-35px MainReadAndSign"
+                        id="airline-read-sign-data">Read & Sign
                     </button>
 
                     <ul class="menu flex-column ps-0">
                         @foreach ($airlines as $airline)
                             <li class="mainLi">
                                 <a class="px-2 d-flex align-items-center justify-content-center text-dark text-decoration-none airlineBox cursor-pointer"
-                                   data-airline-id="{{ $airline->id }}">
+                                    data-airline-id="{{ $airline->id }}">
                                     <img class="w-90px  py-2"
-                                         src="{{ asset('storage/airline_img/' . $airline->picture) }}"
-                                         alt="{{ $airline->name }}">
+                                        src="{{ asset('storage/airline_img/' . $airline->picture) }}"
+                                        alt="{{ $airline->name }}">
                                 </a>
-
                                 <div id="tree-container-{{ $airline->id }}"
-                                     class="tree airlineTree position-relative m-2 py-1 px-2 fs-8 fw-normal card d-none">
+                                    class="tree airlineTree position-relative my-2 py-1 px-2 fs-8 fw-normal card d-none">
 
 
+                                    <button class="submitButton submitButton-green ms-0 w-100 h-35px"
+                                        id="airline-read-sign-data">Read & Sign
+                                    </button>
+                                    <button
+                                        class="security rounded bg-yellow py-1 mt-3 fs-6 fw-bold border-4 ">Security</button>
                                     <div class="mt-3 mx-2">
                                         <ul class="mb-1  ps-0">
                                             @foreach ($airline->folders as $folder)
                                                 @if ($folder->parent_id === null)
                                                     <li class="innerAirlineBox">
                                                         <details>
-                                                            <summary class="step1 p-2 rounded fw-bold min-h-35px d-flex align-items-center"
-                                                                     data-folder-id="{{ $folder->id }}"
-                                                                     data-airline-id="{{ $airline->id }}">
+                                                            <summary
+                                                                class="step1 p-2 rounded fw-bold min-h-35px d-flex align-items-center"
+                                                                data-folder-id="{{ $folder->id }}"
+                                                                data-airline-id="{{ $airline->id }}">
                                                                 {{ $folder->name }}
                                                             </summary>
 
@@ -206,8 +191,8 @@
                                                                         <li>
                                                                             <details>
                                                                                 <summary class="step2 p-2 rounded"
-                                                                                         data-folder-id="{{ $subfolder->id }}"
-                                                                                         data-airline-id="{{ $airline->id }}">
+                                                                                    data-folder-id="{{ $subfolder->id }}"
+                                                                                    data-airline-id="{{ $airline->id }}">
                                                                                     {{ $subfolder->name }}
                                                                                 </summary>
 
@@ -259,8 +244,7 @@
                         <li class="nav-item-inner px-0" role="presentation">
                             <button
                                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
-                                data-bs-toggle="tab" href="#library" aria-selected="true" role="tab"
-                                tabindex="-1">
+                                data-bs-toggle="tab" href="#library" aria-selected="true" role="tab" tabindex="-1">
                                 Documents
                             </button>
                         </li>
@@ -285,8 +269,8 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" id="search" data-kt-docs-table-filter="search"
-                                       name="datatables-search" class="input rounded py-2 w-250px ps-4"
-                                       placeholder="Search ">
+                                    name="datatables-search" class="input rounded py-2 w-250px ps-4"
+                                    placeholder="Search ">
                             </div>
 
                         </div>
@@ -299,7 +283,7 @@
                     </div>
 
                     <div class="tab-pane fade show active" role="tabpanel" id="library"
-                         aria-labelledby="library-tab">
+                        aria-labelledby="library-tab">
                         <div class="content card p-4 mt-2">
 
 
@@ -317,14 +301,14 @@
                                                 <div class="table-responsive">
                                                     <table class="table tableStandard" id="documentsTable">
                                                         <thead>
-                                                        <tr>
-                                                            <th class="text-nowrap px-2">No</th>
-                                                            <th class="text-nowrap px-2">Name</th>
-                                                            <th class="text-nowrap px-2">Edition No</th>
-                                                            <th class="text-nowrap px-2">Document</th>
-                                                            <th class="text-nowrap px-2">Issue Date</th>
-                                                            <th class="text-nowrap px-2">Status</th>
-                                                        </tr>
+                                                            <tr>
+                                                                <th class="text-nowrap px-2">No</th>
+                                                                <th class="text-nowrap px-2">Name</th>
+                                                                <th class="text-nowrap px-2">Edition No</th>
+                                                                <th class="text-nowrap px-2">Document</th>
+                                                                <th class="text-nowrap px-2">Issue Date</th>
+                                                                <th class="text-nowrap px-2">Status</th>
+                                                            </tr>
                                                         </thead>
                                                         <tbody>
 
@@ -343,7 +327,7 @@
                                     <div class="card">
 
                                         <object class="pdfViewer" data="" type="application/pdf"
-                                                style="width: 100%; height: 550px;">
+                                            style="width: 100%; height: 550px;">
                                         </object>
                                     </div>
                                 </div>
@@ -369,15 +353,15 @@
                                                 <div class="table-responsive">
                                                     <table class="table tableStandard" id="readSignTable">
                                                         <thead>
-                                                        <tr>
-                                                            <th class="text-nowrap px-2">No</th>
-                                                            <th class="text-nowrap px-2">Name</th>
-                                                            <th class="text-nowrap px-2">document</th>
-                                                            <th class="text-nowrap px-2">Issue Date</th>
-                                                            <th class="text-nowrap px-2">Viewed at</th>
-                                                            <th class="text-nowrap px-2">Signed at</th>
-                                                            <th class="text-nowrap px-2"></th>
-                                                        </tr>
+                                                            <tr>
+                                                                <th class="text-nowrap px-2">No</th>
+                                                                <th class="text-nowrap px-2">Name</th>
+                                                                <th class="text-nowrap px-2">document</th>
+                                                                <th class="text-nowrap px-2">Issue Date</th>
+                                                                <th class="text-nowrap px-2">Viewed at</th>
+                                                                <th class="text-nowrap px-2">Signed at</th>
+                                                                <th class="text-nowrap px-2"></th>
+                                                            </tr>
                                                         </thead>
                                                         <tbody>
 
@@ -398,7 +382,7 @@
                                     <div class="card">
 
                                         <object class="pdfViewer" data="" type="application/pdf"
-                                                style="width: 100%; height: 550px;">
+                                            style="width: 100%; height: 550px;">
                                         </object>
 
 
@@ -415,7 +399,7 @@
         </div>
     </div>
     <div class="modal fade" id="moreDerails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -424,7 +408,7 @@
                         Document Details
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -460,37 +444,18 @@
         <script>
             document.addEventListener("DOMContentLoaded", function() {
 
-                const gsrmLibrary = document.getElementById("gsrm-library");
                 const airlineLibrary = document.getElementById("airline-library");
-                const backButton = document.getElementById("back-btn");
                 const treeContainer = document.getElementById("tree-container");
                 const menuItems = document.querySelector(".menu");
+                var MainRead = $('.MainReadAndSign'); // Read & Sign button
 
 
                 // Event for Airline Library link
                 airlineLibrary.addEventListener("click", function(e) {
                     e.preventDefault();
-                    gsrmLibrary.parentElement.classList.add("d-none");
-                    backButton.classList.remove("d-none");
+                    MainRead.removeClass('d-none');
+
                 });
-
-
-                // Event for Back button
-                backButton.addEventListener("click", function() {
-
-
-                    $('.airlineBox').each(function() {
-                        $(this).find('img').removeClass('d-none'); // Show all logos
-                        $('.airlineTree').addClass('d-none'); // Hide all folders
-                    });
-
-                    // Show all tree containers (folders)
-                    gsrmLibrary.parentElement.classList.remove("d-none");
-                    airlineLibrary.parentElement.classList.remove("d-none");
-                    backButton.classList.add("d-none");
-                    treeContainer.classList.add("d-none");
-                });
-
                 document.querySelectorAll('.tree summary').forEach(summary => {
                     summary.addEventListener('click', function(e) {
                         // Remove the 'active' class from all summaries
@@ -516,7 +481,7 @@
                         const folder = document.getElementById('tree-container-' + airlineId);
 
                         // If the folder is already visible, hide it, otherwise show it
-                        folder.classList.toggle('d-none');
+                        folder.classList.addClass('d-none');
                     });
                 });
 
@@ -531,7 +496,8 @@
                     var airlineId = $(this).data('airline-id'); // Get the clicked airline's ID
                     var airlineMenu = $('#airline-libraryTab .menu'); // Airline menu container
                     var airlineReadSign = $('#airline-read-sign-data'); // Read & Sign button
-
+                    var MainRead = $('.MainReadAndSign'); // Read & Sign button
+                    MainRead.addClass('d-none');
                     // Hide all other airline logos and folder trees
                     $('.airlineBox').each(function() {
                         var otherAirlineId = $(this).data('airline-id');
@@ -610,7 +576,7 @@
 
                                 // Loop through documents and create table rows
                                 response.read_sign_airline_documents.forEach(function(document,
-                                                                                      index) {
+                                    index) {
                                     var viewButton =
                                         `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
                                     var name =
@@ -626,17 +592,17 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                            <div class="my-2 d-flex fs-8">
-                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                </div>
-                                                                <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                    Please view or download the document and then sign it.
-                                                                </div>
-                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                </div>
-                                                            ` : '✔️ You have read and signed this document'}
+                                                                    <div class="my-2 d-flex fs-8">
+                                                                        <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                        <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                        </div>
+                                                                        <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                            Please view or download the document and then sign it.
+                                                                        </div>
+                                                                        <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                        </div>
+                                                                    ` : '✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -806,17 +772,17 @@
                                                     <td>${document.signed_at || '-'}</td>
                                                      <td>
                                                         ${document.signed_at === null ? `
-                                                                <div class="my-2 d-flex fs-8">
-                                                                    <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                    <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                    </div>
-                                                                    <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                        Please view or download the document and then sign it.
-                                                                    </div>
-                                                                    <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                    </div>
-                                                                ` : ''}
+                                                                        <div class="my-2 d-flex fs-8">
+                                                                            <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                            </div>
+                                                                            <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                Please view or download the document and then sign it.
+                                                                            </div>
+                                                                            <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                            </div>
+                                                                        ` : ''}
                                                     </td>
                                                 </tr>
                                                 `;
