@@ -358,24 +358,40 @@
             let parts = idString.split('-');
             let prefix = parts[0];
             if (prefix == 'flight') {
-                let airline_id = $(element).attr('data-airline_id');
                 $('#loader').show();
+                let flight_id = parts[1]
+                let date = $('.dateFilter').val()
+                let airline_id = $(element).attr('data-airline_id');
                 let airport_id = $('#airport').find(":selected").val()
                 let airport_name = $('#airport').find(":selected").text();
                 $.ajax({
-                    url: "{{url('api/staff-watch/view-flight-details')}}",
+                    url: "{{url('api/staff-watch/add-new-form-popup')}}",
                     method: 'GET',
                     data: {
-                        'airline_id': airline_id,
+                        'flight_id': flight_id,
                         'airport_id': airport_id,
-                        'airport_name': airport_name
+                        'airport_name': airport_name,
+                        'airline_id': airline_id,
+                        'date': date
                     },
                     success: function (data) {
-                        $("#viewStaffModalMain").addClass('Width60');
-                        $("#viewStaffModalMain").removeClass('Width900');
-                        $("#viewStafffFormBody").html(data);
-                        $("#viewStaffModalMain").modal('show');
+                        // Handle success
                         $('#loader').hide();
+                        $("#addNewStaffFormBody").html(data);
+                        $("#addNewStaffModalMain").modal('show');
+                        $('select[data-control="select2"]').each(function () {
+                            $(this).select2({
+                                dropdownParent: $('.addNewStaffModalMain'),
+                                closeOnSelect: $(this).data('close-on-select') === true,
+                                placeholder: $(this).data('placeholder'),
+                                allowClear: $(this).data('allow-clear') === true
+                            });
+                        });
+                        $('.dmyDatepicker').datetimepicker({
+                            format: 'd-M-Y',
+                            timepicker: false
+                        });
+                       // initDateTimePicker();
                     },
                     error: function (xhr, status, error) {
                         $('#loader').hide();

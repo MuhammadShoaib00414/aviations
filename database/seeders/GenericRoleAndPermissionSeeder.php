@@ -423,6 +423,12 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'View',
                     'Edit',
                     'Delete',
+                ],
+                'Assets' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
                 ]
             ],
             'Finance' => [
@@ -975,6 +981,22 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View'
                     ],
                 ]
+            ],
+            'Operations' => [
+                'IR-OPS' => [
+                    'View'
+                ],
+                'GSE Watch' => [
+                    'View'
+                ],
+            ],
+            'System Security' => [
+                'SYSTEM CONTROL' => [
+                    'View'
+                ],
+                'System Access' => [
+                    'View'
+                ],
             ],
         ];
 

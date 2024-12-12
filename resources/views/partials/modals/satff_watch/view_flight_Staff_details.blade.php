@@ -445,7 +445,8 @@
                         format: 'd-M-Y',
                         timepicker: false
                     });
-                    initDateTimePicker();
+                   // initDateTimePicker();
+                    $("#viewStaffModalMain").modal('hide');
                 },
                 error: function (xhr, status, error) {
                     $('#loader').hide();
@@ -489,7 +490,8 @@
                         format: 'd-M-Y',
                         timepicker: false
                     });
-                    initDateTimePicker();
+                   // initDateTimePicker();
+                    $("#viewStaffModalMain").modal('hide');
                 },
                 error: function (xhr, status, error) {
                     $('#loader').hide();
