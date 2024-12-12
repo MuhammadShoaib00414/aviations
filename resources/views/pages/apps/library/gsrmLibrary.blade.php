@@ -132,6 +132,9 @@
         #gsrm-libraryTab.active ul .tree.position-relative.mt-2.py-3.px-0.fs-8.fw-normal.card.d-none {
             display: block !important;
         }
+        .bg-yellow {
+            background: #ffe000
+        }
     </style>
     <div class="row p-2">
         <div class="col-lg-2 col-sm-3  sidebar card position-sticky top-0">
@@ -143,11 +146,6 @@
             </a>
             <hr class="mt-0">
             <ul class="menu flex-column" role="tablist">
-                <div id="back-btn" class="d-none" role="presentation">
-                    <button class="border-0 bg-transparent " data-bs-toggle="tab" href="#backTab" aria-selected="true"
-                            role="tab" tabindex="-1"><i class="fa-arrow-left fa-solid"
-                                                        style="color: red !important"></i></button>
-                </div>
                 <li class="darkbluebg text-white rounded h-40px" role="presentation"><a data-bs-toggle="tab"
                                                                                         href="#gsrm-libraryTab" aria-selected="true" role="tab" tabindex="-1" id="gsrm-library"
                                                                                         class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white">
@@ -163,16 +161,16 @@
 
             {{-- GSRM TAB --}}
             <div class="tab-content">
-                <div class="tabe-pane fade" role="tabpanel" id="backTab">
-
-                </div>
-                <div class="tab-pane fade" role="tabpanel" id="gsrm-libraryTab">
+                <div class="tab-pane fade active show" role="tabpanel" id="gsrm-libraryTab">
 
                     <ul class="menu flex-column">
-                        <div class="tree position-relative mt-2 py-3 px-2 fs-8 fw-normal card mx-2">
+                        <div class="tree position-relative mt-2 py-3 px-2 fs-8 fw-normal card ">
                             <button class="submitButton submitButton-green ms-0 w-100 h-35px" id="gsrm-read-sign-data">Read &
                                 Sign
                             </button>
+                            
+                            <button
+                            class="security rounded bg-yellow py-1 my-3 fs-6 fw-bold border-4 ">Security</button>
                             <div class="">
                                 <ul class="mb-1 ps-0">
                                     @foreach ($folders as $folder)
@@ -404,46 +402,6 @@
             </div>
         </div>
     </div>
-    <div class="modal fade" id="moreDerails" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-         aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content bg-light">
-                <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
-                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Document Details
-                    </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
-                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body py-2">
-                    <div class="row">
-                        <div class="col-sm-12 d-flex mt-2">
-                            <label class="w-100px"><b>Status:</b></label><label
-                                class="editBtn px-1 rounded fs-8">Pending</label>
-                            <label class="step2 text-white px-2 fs-8 rounded me-2">Viewed</label>
-                            <label class="deleteBtn px-2 rounded">Expired</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-100px"><b>Name:</b></label><label>Prohibited items in checked
-                                baggage</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-100px"><b>Abbr:</b></label><label>PICB</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-100px"><b>Edition No:</b></label><label>GON 24-008</label>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-100px"><b>Issue Date:</b></label><label>2024-10-14</label>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
 
     @push('scripts')
@@ -451,7 +409,6 @@
             document.addEventListener("DOMContentLoaded", function() {
 
                 const gsrmLibrary = document.getElementById("gsrm-library");
-                const airlineLibrary = document.getElementById("airline-library");
                 const backButton = document.getElementById("back-btn");
                 const treeContainer = document.getElementById("tree-container");
                 const menuItems = document.querySelector(".menu");
@@ -463,31 +420,6 @@
                     airlineLibrary.parentElement.classList.add("d-none");
                     backButton.classList.remove("d-none");
                 });
-
-                // Event for Airline Library link
-                airlineLibrary.addEventListener("click", function(e) {
-                    e.preventDefault();
-                    gsrmLibrary.parentElement.classList.add("d-none");
-                    backButton.classList.remove("d-none");
-                });
-
-
-                // Event for Back button
-                backButton.addEventListener("click", function() {
-
-
-                    $('.airlineBox').each(function() {
-                        $(this).find('img').removeClass('d-none'); // Show all logos
-                        $('.airlineTree').addClass('d-none'); // Hide all folders
-                    });
-
-                    // Show all tree containers (folders)
-                    gsrmLibrary.parentElement.classList.remove("d-none");
-                    airlineLibrary.parentElement.classList.remove("d-none");
-                    backButton.classList.add("d-none");
-                    treeContainer.classList.add("d-none");
-                });
-
                 document.querySelectorAll('.tree summary').forEach(summary => {
                     summary.addEventListener('click', function(e) {
                         // Remove the 'active' class from all summaries
@@ -498,25 +430,6 @@
                         this.classList.add('active');
                     });
                 });
-
-                // Get all airline images
-                const airlineImages = document.querySelectorAll('.airlineBox');
-
-                // Add click event listener to each airline image
-                airlineImages.forEach(image => {
-                    image.addEventListener('click', function(event) {
-                        // Get the airline ID
-                        const airlineId = image.closest('li').querySelector('.tree').id.replace(
-                            'tree-container-', '');
-
-                        // Toggle the visibility of the corresponding folder
-                        const folder = document.getElementById('tree-container-' + airlineId);
-
-                        // If the folder is already visible, hide it, otherwise show it
-                        folder.classList.toggle('d-none');
-                    });
-                });
-
             });
             $(document).ready(function() {
 
