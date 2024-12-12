@@ -153,7 +153,9 @@
                     <div class="step1 buttons1 rounded-end mb-2">
                         <div class="folder-icons d-flex align-items-center">
                             <i class="fas fa-edit icon text-dark mx-2" onclick="editFolder({{ $folder->id }})"></i>
-                            <i class="fas fa-trash icon text-dark" onclick="deleteFolder({{ $folder->id }})"></i>
+                            @if ($folder->type !== 'gsrm')
+                             <i class="fas fa-trash icon text-dark" onclick="deleteFolder({{ $folder->id }})"></i>
+                            @endif
                         </div>
                     </div>
                 </div>
@@ -172,8 +174,10 @@
                                         <div class="folder-icons d-flex align-items-center">
                                             <i class="fas fa-edit icon text-dark mx-2"
                                                 onclick="editFolder({{ $subfolder->id }})"></i>
-                                            <i class="fas fa-trash icon text-dark"
-                                                onclick="deleteFolder({{ $subfolder->id }})"></i>
+                                            @if ($folder->type !== 'gsrm')
+                                                <i class="fas fa-trash icon text-dark"
+                                                    onclick="deleteFolder({{ $subfolder->id }})"></i>
+                                            @endif
                                         </div>
                                     </div>
                                 </div>
@@ -192,8 +196,10 @@
                                                         <div class="folder-icons d-flex align-items-center">
                                                             <i class="fas fa-edit icon text-light mx-2"
                                                                 onclick="editFolder({{ $subchild->id }})"></i>
-                                                            <i class="fas fa-trash icon text-light"
+                                                            @if ($subfolder->type !== 'gsrm')
+                                                             <i class="fas fa-trash icon text-light"
                                                                 onclick="deleteFolder({{ $subchild->id }})"></i>
+                                                            @endif
                                                         </div>
                                                     </div>
                                                 </div>
