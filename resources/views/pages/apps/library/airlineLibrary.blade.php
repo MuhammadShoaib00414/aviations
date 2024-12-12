@@ -151,7 +151,7 @@
                 {{-- Airline Library --}}
                 <div class="tab-pane fade active show" role="tabpanel" id="airline-libraryTab">
                     <button class="submitButton submitButton-green ms-0 w-100 h-35px MainReadAndSign"
-                        id="airline-read-sign-data">Read & Sign
+                        id="airline-read-sign-data" >Read & Sign
                     </button>
 
                     <ul class="menu flex-column ps-0">
@@ -166,9 +166,8 @@
                                 <div id="tree-container-{{ $airline->id }}"
                                     class="tree airlineTree position-relative my-2 py-1 px-2 fs-8 fw-normal card d-none">
 
-
                                     <button class="submitButton submitButton-green ms-0 w-100 h-35px"
-                                        id="airline-read-sign-data">Read & Sign
+                                        id="single-airline-read-sign" data-airline-id="{{ $airline->id }}">Read & Sign
                                     </button>
                                     <button
                                         class="security rounded bg-yellow py-1 mt-3 fs-6 fw-bold border-4 ">Security</button>
@@ -733,6 +732,82 @@
                     });
                 });
 
+                // Single Airline Read Sign Documents
+
+                $(document).on('click', '#single-airline-read-sign', function() {
+                    var airlineId = $(this).data('airline-id');
+
+
+                    var readSignTab = new bootstrap.Tab(document.getElementById('read-sign-tab'));
+                    readSignTab.show();
+
+
+                    $.ajax({
+                        url: 'get-single-airline-read-sign',
+                        type: 'GET',
+                        data: {
+                            airline_id: airlineId
+                        },
+                        success: function(response) {
+
+                            $('#readSignTable tbody').empty();
+                            $('.pdfViewer').attr('data', '');
+
+                            if (response.read_sign && response.read_sign.length > 0) {
+                                var tableContent = '';
+
+                                // Loop through documents and create table rows
+                                response.read_sign.forEach(function(document, index) {
+                                    var viewButton =
+                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                    var name =
+                                        `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
+
+                                    tableContent += `
+                                                <tr>
+                                                    <td>${index + 1}</td>
+                                                    <td>${name}</td>
+                                                    <td>${viewButton}</td>
+                                                    <td>${document.issue_date}</td>
+                                                    <td>${document.viewed_at || '-'}</td>
+                                                    <td>${document.signed_at || '-'}</td>
+                                                     <td>
+                                                        ${document.signed_at === null ? `
+                                                                        <div class="my-2 d-flex fs-8">
+                                                                            <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                            <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                            </div>
+                                                                            <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                Please view or download the document and then sign it.
+                                                                            </div>
+                                                                            <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                            </div>
+                                                                        ` : ''}
+                                                    </td>
+                                                </tr>
+                                                `;
+                                });
+
+                                // Append the rows to the table body
+                                $('#readSignTable tbody').append(tableContent);
+                            } else {
+                                // Handle the case when no documents are found
+                                $('#readSignTable tbody').append(
+                                    '<tr><td colspan="6">No read and sign documents found for this folder.</td></tr>'
+                                );
+                            }
+
+
+                        },
+                        error: function(error) {
+                            console.log("Error:", error);
+                        }
+                    });
+                });
+
+
+
 
             });
 
@@ -805,6 +880,10 @@
                 });
 
             });
+
+
+
+
         </script>
     @endpush
 </x-fullscreen-layout>
