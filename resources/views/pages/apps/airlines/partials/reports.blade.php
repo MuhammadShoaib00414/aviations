@@ -22,7 +22,7 @@
                         @foreach ($airlines as $airline)
                         <option value="{{ $airline->id }}"
                             {{ in_array($airline->id, (array) request('airline')) ? 'selected' : '' }}>
-                            <span class=" mb-0 ml-0 w-35px">{{ $airline->icao }} </span>
+                            <span class=" mb-0 ml-0 w-35px"> {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }} </span>
                         </option>
                         @endforeach
                     </select>
@@ -483,7 +483,7 @@
         maxHeight: 200,
         buttonWidth: '100%'
     });
-    
+
     //     document.getElementById('flexCheckChecked').addEventListener('change', function () {
     //     const groupAirportSection = document.getElementById('groupAirport');
     //     if (this.checked) {

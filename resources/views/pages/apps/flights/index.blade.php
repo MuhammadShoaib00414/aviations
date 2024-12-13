@@ -979,13 +979,12 @@
                             'flight_id': flight_id,
                             'updated_by_id': "{{ \Auth::user()->id }}"
                         },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("Error", data.message, '');
-                            } else {
+                        success: function(response) {
+                            if (response.success) {
                                 $("#restoreFlightModal").modal('hide');
                                 $("#restore_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
+                                $('#flash-message-container').html(response.flasher);
+
                                 if (restore_from == "Live") {
                                     loadLiveFlights();
                                 } else if (restore_from == "Cancel") {
@@ -995,12 +994,15 @@
                                 } else if (restore_from == "AutoCreated") {
                                     loadAutoCreatedlights();
                                 }
+                            }else{
+                                $('#flash-message-container').html(response.flasher);
                             }
+
                         },
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                                 .responseJSON.message : "Failed to remove flight";
-                            toastr.error("Error", errorMessage, '');
+                            $('#flash-message-container').html(response.flasher);
                         }
                     });
                 });
@@ -1008,7 +1010,10 @@
 
                 //Remove Flight Begin
                 $(document).on('click', '.removeFlight', function() {
+
                     var flight_id = $(this).attr('data-id');
+
+
                     var flight_datetime = $(this).attr('data-date');
                     var remove_from = $(this).attr('remove-from');
                     var flight_info = $(this).attr('flight-info');
@@ -1042,17 +1047,12 @@
                             'removal_reason': removal_reason,
                             'updated_by_id': "{{ \Auth::user()->id }}"
                         },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("Error", data.message, '');
-                                // if (data.error_code == "error_exception") {
-                                // } else {
-                                //     $("#error_note_1").text(data.message);
-                                // }
-                            } else {
+                        success: function(response) {
+                            if (response.success) {
                                 $("#removeFlightModal").modal('hide');
                                 $("#remove_flight_form")[0].reset();
-                                toastr.success("Success", data.message, '');
+                                $('#flash-message-container').html(response.flasher);
+
                                 if (remove_from == "Live") {
                                     loadLiveFlights();
                                 } else if (remove_from == "Cancel") {
@@ -1060,6 +1060,8 @@
                                 } else if (remove_from == "AutoCreated") {
                                     loadAutoCreatedlights();
                                 }
+                            }else{
+                                $('#flash-message-container').html(response.flasher);
                             }
                         },
                         error: function(xhr, status, error) {
@@ -1121,17 +1123,12 @@
                             'sod_completed': sod_completed,
                             'updated_by_id': "{{ \Auth::user()->id }}"
                         },
-                        success: function(data) {
-                            if (data.status == false) {
-                                toastr.error("Error", data.message, '');
-                                // if (data.error_code == "error_exception") {
-                                // } else {
-                                //     $("#error_note_1").text(data.message);
-                                // }
-                            } else {
+                        success: function(response) {
+                            if (response.success) {
                                 $("#cancelFlightModal").modal('hide');
                                 $("#cancel_flight_form")[0].reset();
-                                toastr.success("", data.message, '');
+                                $('#flash-message-container').html(response.flasher);
+
                                 if (cancel_from == "Live") {
                                     loadLiveFlights();
                                 } else if (cancel_from == "Remove") {
@@ -1139,12 +1136,19 @@
                                 } else if (cancel_from == "AutoCreated") {
                                     loadAutoCreatedlights();
                                 }
+
+                            }else{
+                                $('#flash-message-container').html(response.flasher);
                             }
+
+
+
                         },
                         error: function(xhr, status, error) {
                             var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr
                                 .responseJSON.message : "Failed to cancel flight";
-                            toastr.error("Error", errorMessage, '');
+                            // toastr.error("Error", errorMessage, '');
+                            $('#flash-message-container').html(response.flasher);
                         }
                     });
 
