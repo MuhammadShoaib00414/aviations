@@ -225,7 +225,7 @@
                                 <datalist id="airlineDatalistdelay">
                                     @foreach ($airlines as $airline)
                                         <option data-id="{{ $airline->id }}">
-                                            {{ $airline->icao . ' | ' . $airline->iata . ' | ' . $airline->name }}
+                                            {{ $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name }}
                                         </option>
                                     @endforeach
                                 </datalist>
@@ -382,7 +382,7 @@
                                        class="input rounded" placeholder="Select Airline">
                                 <datalist id="airlineDatalistdelay2">
                                     @foreach ($airlines as $airline)
-                                        <option data-id="{{ $airline->id }}">{{ $airline->icao }}|{{ $airline->iata }}|{{ $airline->name }}</option>
+                                        <option data-id="{{ $airline->id }}">{{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}</option>
                                     @endforeach
                                 </datalist>
                             </div>

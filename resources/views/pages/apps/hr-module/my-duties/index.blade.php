@@ -149,7 +149,7 @@
 
                          // Show Airline which is assigned to the Flight
                          $airline = \App\Models\HRM\Airline::where('id', $flight->airline_id)->first();
-                          $airline_icao_codes_str = $airline->icao;
+                          $airline_icao_codes_str = $airline->iata . ' | ' . $airline->icao . ' | ' . $airline->name;
                     }else{
                         $flight_info = 'N/A';
                         $departureAirport = 'N/A';
@@ -159,7 +159,8 @@
 
                     //office Duty Airline
                     $offAirline = \App\Models\HRM\Airline::where('id', $rosEmployee->airline_id)->first();
-                    $offAirline_icao_codes_str = $offAirline->icao ?? '-';
+                    $offAirline_icao_codes_str = ($offAirline->iata ?? '-') . ' | ' . ($offAirline->icao ?? '-') . ' | ' . ($offAirline->name ?? '-');
+
 
                    // Show Break Time
                     $breaks = \App\Models\HRM\StaffBreak::where('roster_service_employee_id', $rosEmployee->id)->get();
