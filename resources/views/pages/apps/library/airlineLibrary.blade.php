@@ -131,13 +131,13 @@
                     <img alt="Logo" src="{{ image('logo/logo-2.png') }}" class="h-20px app-sidebar-logo-minimize" />
             </div>
             </a>
-            <hr class="mt-0">
+            <hr class="my-2">
             <ul class="menu flex-column" role="tablist">
-                <li class="BlueBg text-white rounded h-40px mt-5" role="presentation"><a data-bs-toggle="tab"
+                <li class="BlueBg text-white rounded h-40px fw-bold fs-5 text-center" role="presentation"><a data-bs-toggle="tab"
                         href="#airline-libraryTab" aria-selected="true" role="tab" tabindex="-1"
                         id="airline-library"
-                        class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px" fill="white">
+                        class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white text-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px me-4" fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                             <path
                                 d="M482.3 192c34.2 0 93.7 29 93.7 64c0 36-59.5 64-93.7 64l-116.6 0L265.2 495.9c-5.7 10-16.3 16.1-27.8 16.1l-56.2 0c-10.6 0-18.3-10.2-15.4-20.4l49-171.6L112 320 68.8 377.6c-3 4-7.8 6.4-12.8 6.4l-42 0c-7.8 0-14-6.3-14-14c0-1.3 .2-2.6 .5-3.9L32 256 .5 145.9c-.4-1.3-.5-2.6-.5-3.9c0-7.8 6.3-14 14-14l42 0c5 0 9.8 2.4 12.8 6.4L112 192l102.9 0-49-171.6C162.9 10.2 170.6 0 181.2 0l56.2 0c11.5 0 22.1 6.2 27.8 16.1L365.7 192l116.6 0z" />
@@ -153,7 +153,8 @@
                     <button class="submitButton submitButton-green ms-0 w-100 h-35px MainReadAndSign"
                         id="airline-read-sign-data" >Read & Sign
                     </button>
-
+                    <button
+                    class="security rounded bg-yellow py-1 mt-1 fs-6 fw-bold border-4 w-100 MainSafety">Safety</button>
                     <ul class="menu flex-column ps-0">
                         @foreach ($airlines as $airline)
                             <li class="mainLi">
@@ -170,7 +171,7 @@
                                         id="single-airline-read-sign" data-airline-id="{{ $airline->id }}">Read & Sign
                                     </button>
                                     <button
-                                        class="security rounded bg-yellow py-1 mt-3 fs-6 fw-bold border-4 ">Security</button>
+                                        class="security rounded bg-yellow py-1 mt-3 fs-6 fw-bold border-4 ">Safety</button>
                                     <div class="mt-3 mx-2">
                                         <ul class="mb-1  ps-0">
                                             @foreach ($airline->folders as $folder)
@@ -446,14 +447,28 @@
                 const airlineLibrary = document.getElementById("airline-library");
                 const treeContainer = document.getElementById("tree-container");
                 const menuItems = document.querySelector(".menu");
-                var MainRead = $('.MainReadAndSign'); // Read & Sign button
+                const airlineImages = document.querySelectorAll('.airlineBox');
+                var MainRead = $('.MainReadAndSign');
+                var mainSafety = $('.MainSafety');
+                var airlineId = $(this).data('airline-id'); // Get the clicked airline's ID
+
 
 
                 // Event for Airline Library link
                 airlineLibrary.addEventListener("click", function(e) {
                     e.preventDefault();
                     MainRead.removeClass('d-none');
-
+                    mainSafety.removeClass('d-none');
+                       // Hide all other airline logos and folder trees
+                       $('.airlineBox').each(function() {
+                        var otherAirlineId = $(this).data('airline-id');
+                        if (otherAirlineId !== airlineId) {
+                            $(this).find('img').removeClass('d-none');
+                        }
+                    });
+                     // Show the clicked airline's folder tree and logo
+                     $('.airlineTree').addClass('d-none');
+                    $(this).find('img').addClass('d-none');
                 });
                 document.querySelectorAll('.tree summary').forEach(summary => {
                     summary.addEventListener('click', function(e) {
@@ -467,7 +482,6 @@
                 });
 
                 // Get all airline images
-                const airlineImages = document.querySelectorAll('.airlineBox');
 
                 // Add click event listener to each airline image
                 airlineImages.forEach(image => {
@@ -480,7 +494,7 @@
                         const folder = document.getElementById('tree-container-' + airlineId);
 
                         // If the folder is already visible, hide it, otherwise show it
-                        folder.classList.addClass('d-none');
+                        folder.classList.add('d-none');
                     });
                 });
 
@@ -495,8 +509,10 @@
                     var airlineId = $(this).data('airline-id'); // Get the clicked airline's ID
                     var airlineMenu = $('#airline-libraryTab .menu'); // Airline menu container
                     var airlineReadSign = $('#airline-read-sign-data'); // Read & Sign button
-                    var MainRead = $('.MainReadAndSign'); // Read & Sign button
+                    var MainRead = $('.MainReadAndSign');
+                    var mainSafety = $('.MainSafety');
                     MainRead.addClass('d-none');
+                    mainSafety.addClass('d-none');
                     // Hide all other airline logos and folder trees
                     $('.airlineBox').each(function() {
                         var otherAirlineId = $(this).data('airline-id');
@@ -512,6 +528,7 @@
                     $('#tree-container-' + airlineId).removeClass('d-none');
                     $('.mainLi').removeClass('d-none');
                     $(this).find('img').removeClass('d-none');
+                    $('.airlineTree' + airlineId).removeClass('d-none');
 
                     // Scroll the airline logo to just below the "Read & Sign" button
                     var offsetTop = $(this).offset().top - airlineMenu.offset().top + airlineMenu.scrollTop() -
