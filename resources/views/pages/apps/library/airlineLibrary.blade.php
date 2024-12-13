@@ -1029,8 +1029,6 @@
 
                // Get All Airline Documents
                 $(document).on('click', '.allAirlinedoc', function(e) {
-                    alert('as');
-
                     e.preventDefault();
 
                     $.ajax({
