@@ -169,14 +169,16 @@
                                     <button class="submitButton submitButton-green ms-0 w-100 h-35px"
                                         id="single-airline-read-sign" data-airline-id="{{ $airline->id }}">Read & Sign
                                     </button>
-                                    <button
-                                        class="security rounded bg-yellow py-1 mt-3 fs-6 fw-bold border-4 ">Security</button>
+
+                                    <button class="security rounded bg-yellow py-1 my-3 fs-6 fw-bold border-4"
+                                            id="securityBtn"  data-airline-id="{{ $airline->id }}">Security</button>
                                     <div class="mt-3 mx-2">
                                         <ul class="mb-1  ps-0">
                                             @foreach ($airline->folders as $folder)
                                                 @if ($folder->parent_id === null)
                                                     <li class="innerAirlineBox">
-                                                        <details>
+                                                        @if ($folder->type !== 'airline')
+                                                         <details>
                                                             <summary
                                                                 class="step1 p-2 rounded fw-bold min-h-35px d-flex align-items-center"
                                                                 data-folder-id="{{ $folder->id }}"
@@ -215,6 +217,7 @@
                                                                 </ul>
                                                             @endif
                                                         </details>
+                                                        @endif
                                                     </li>
                                                 @endif
                                             @endforeach
@@ -804,6 +807,108 @@
                             console.log("Error:", error);
                         }
                     });
+                });
+
+
+                // Airline Security Documents
+                $(document).on('click', '#securityBtn', function(e) {
+
+                    e.preventDefault();
+
+                    var airlineId = $(this).data('airline-id');
+                    $.ajax({
+                        url: '/get-airline-security-documents', // Route to fetch documents
+                        method: 'GET',
+                        data: {
+                            airline_id: airlineId
+                        },
+                        success: function(response) {
+
+                            $('#documentsTable tbody').empty();
+                            $('#readSignTable tbody').empty();
+                            $('.pdfViewer').attr('data', '');
+
+                            if (response.documents && response.documents.length > 0) {
+                                var tableContent = '';
+
+                                response.documents.forEach(function(document, index) {
+                                    var viewButton =
+                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                    var name =
+                                        `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
+                                    tableContent += `
+                                        <tr>
+                                            <td>${index + 1}</td>
+                                            <td>${name}</td>
+                                            <td>${document.edition_no || '-'} </td>
+                                            <td>${viewButton}</td>
+                                            <td>${document.issue_date}</td>
+                                             <td>${document.status}</td>
+                                        </tr>
+                                        `;
+                                });
+
+                                $('#documentsTable tbody').append(tableContent);
+                            } else {
+                                $('#documentsTable tbody').append(
+                                    '<tr><td colspan="6">No documents found for this folder.</td></tr>'
+                                );
+                            }
+
+                            if (response.read_sign_airline_documents && response
+                                .read_sign_airline_documents.length > 0) {
+                                var tableContent = '';
+
+                                // Loop through documents and create table rows
+                                response.read_sign_airline_documents.forEach(function(document,
+                                                                                      index) {
+                                    var viewButton =
+                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                    var name =
+                                        `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
+
+                                    tableContent += `
+                                            <tr>
+                                                <td>${index + 1}</td>
+                                                <td>${name}</td>
+                                                <td>${viewButton}</td>
+                                                <td>${document.issue_date}</td>
+                                                <td>${document.viewed_at || '-'}</td>
+                                                <td>${document.signed_at || '-'}</td>
+                                                 <td>
+                                                    ${document.signed_at === null ? `
+                                                                    <div class="my-2 d-flex fs-8">
+                                                                        <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                        <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                        </div>
+                                                                        <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                            Please view or download the document and then sign it.
+                                                                        </div>
+                                                                        <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                            <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                        </div>
+                                                                    ` : '✔️ You have read and signed this document'}
+                                                </td>
+                                            </tr>
+                                            `;
+                                });
+
+                                // Append the rows to the table body
+                                $('#readSignTable tbody').append(tableContent);
+                            } else {
+                                // Handle the case when no documents are found
+                                $('#readSignTable tbody').append(
+                                    '<tr><td colspan="6">No read and sign documents found for this folder.</td></tr>'
+                                );
+                            }
+
+
+                        },
+                        error: function(error) {
+                            console.log("Error loading documents", error);
+                        }
+                    });
+
                 });
 
 
