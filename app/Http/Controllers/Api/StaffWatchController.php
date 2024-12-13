@@ -435,6 +435,7 @@ class StaffWatchController extends Controller
         $airport_id    = $validated['airport_id'];
         $date          = $validated['date'];
         $airport_name  = $request->airport_name;
+        $view_form     = $request->view_form??0;
 
         $startDate  = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d'). ' 00:00:00';
         $endDate    = Carbon::createFromFormat('d-M-Y', $date)->format('Y-m-d'). ' 23:59:59';
@@ -483,7 +484,7 @@ class StaffWatchController extends Controller
                         ->select('rosters.id')
                         ->first();
 
-        return view('partials.modals.add_staff_employe_form_popup', compact('flights', 'employee_id','employee_name', 'airport_name', 'roster', 'airport_id', 'department_id'));
+        return view('partials.modals.add_staff_employe_form_popup', compact('flights', 'employee_id','employee_name', 'airport_name', 'roster', 'airport_id', 'department_id', 'view_form'));
     }
 
     public function addNewEmployeData(Request $request)
