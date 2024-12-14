@@ -14,6 +14,7 @@ class Service extends Model
         'id',
         'name',
         'abbr',
+        'group_id',
         'position',
         'enabled',
         'effective_from',

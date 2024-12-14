@@ -16,6 +16,7 @@ class AirlineSlaService extends Model
         'airline_sla_id',
         'name',
         'abbr',
+        'group_id',
         'position',
         'enabled',
         'effective_from',

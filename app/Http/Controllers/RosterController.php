@@ -1246,8 +1246,8 @@ class RosterController extends Controller
             $date = Carbon::parse($parsedDate);
             $combinedDate = \Carbon\Carbon::create($date);
 
-            $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
-            $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
+            $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d');
+            $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d');
 
             $timeIns[] = $timeIn;
             $timeOuts[] = $timeOut;
