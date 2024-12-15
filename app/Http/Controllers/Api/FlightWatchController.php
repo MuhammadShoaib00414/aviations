@@ -3081,6 +3081,7 @@ class FlightWatchController extends Controller
             $endDate                =   Carbon::parse($flight->flight_datetime)->endOfDay();
             $merging_flightsQ     =   Flight::with('flightNumber');
             $merging_flightsQ->where('id', '<>', $flight->id)
+                ->where('status','Active')
                 ->where(function ($query) use ($startDate, $endDate) {
                     $query->where('scheduled_arrival_time', '>=', $startDate)
                         ->where('scheduled_departure_time', '<=', $endDate);
@@ -3228,7 +3229,7 @@ class FlightWatchController extends Controller
                     'status'                    =>  'Removed',
                 ]);
                 FlightSequences::where('flight_id', $merge_flight_id)->delete();
-                flightSequenceStore($datetime_main);
+                flightSequenceByFlightNumber($datetime_main);
             }
             $reply = 1;
             $msg = "Merge flight successfully.";
@@ -4874,7 +4875,7 @@ class FlightWatchController extends Controller
 
                 $flight_sector->save();
             }
-            flightSequenceStore($request->flight_datetime);
+            flightSequenceByFlightNumber($request->flight_datetime);
             return response()->json(['message' => 'Flight Info Updated'], 200);
         }
     }
@@ -4945,7 +4946,7 @@ class FlightWatchController extends Controller
                     'updated_by_id'             =>  $request->updated_by_id ?? 0,
                 ]);
                 FlightSequences::where('flight_id', $request->flight_id)->delete();
-                flightSequenceStore($flight->flight_datetime);
+                flightSequenceByFlightNumber($flight->flight_datetime);
             }
             $reply      =   1;
             Flasher::addSuccess('Flight successfully cancel!');
@@ -5025,7 +5026,7 @@ class FlightWatchController extends Controller
 
             if (isset($flight_datetime_array) && count($flight_datetime_array) > 0) {
                 foreach ($flight_datetime_array as $key => $flight_datetime) {
-                    flightSequenceStore($flight_datetime);
+                    flightSequenceByFlightNumber($flight_datetime);
                 }
             }
 
@@ -5218,7 +5219,7 @@ class FlightWatchController extends Controller
                         FlightSequences::where('flight_id', $ob_flight->id)->delete();
                     }
                 }
-                flightSequenceStore($request->flight_datetime);
+                flightSequenceByFlightNumber($request->flight_datetime);
             } else {
                 $inbound_flight_id = $request->inbound_flight_id;
                 if (!empty($inbound_flight_id) && $request->ib_flight_checked) {
@@ -5249,7 +5250,7 @@ class FlightWatchController extends Controller
                         FlightSequences::where('flight_id', $ob_flight->id)->delete();
                     }
                 }
-                flightSequenceStore($request->flight_datetime);
+                flightSequenceByFlightNumber($request->flight_datetime);
 
                 /*$flight = Flight::select('id','flight_datetime')->where('id',$request->flight_id)->first();
                 if (!empty($flight)) {
@@ -5261,7 +5262,7 @@ class FlightWatchController extends Controller
                         'updated_by_id'             =>  $request->updated_by_id??0,
                     ]);
                     FlightSequences::where('flight_id',$flight->id)->delete();
-                    flightSequenceStore($request->flight_datetime);
+                    flightSequenceByFlightNumber($request->flight_datetime);
                 }*/
             }
             $reply      =   1;
@@ -5432,7 +5433,7 @@ class FlightWatchController extends Controller
                         FlightSequences::where('flight_id', $ob_flight->id)->delete();
                     }
                 }
-                flightSequenceStore($request->flight_datetime);
+                flightSequenceByFlightNumber($request->flight_datetime);
             } else {
                 $inbound_flight_id = $request->inbound_flight_id;
                 if (!empty($inbound_flight_id) && $request->ib_flight_checked) {
@@ -5459,7 +5460,7 @@ class FlightWatchController extends Controller
                         FlightSequences::where('flight_id', $ob_flight->id)->delete();
                     }
                 }
-                flightSequenceStore($request->flight_datetime);
+                flightSequenceByFlightNumber($request->flight_datetime);
             }
             $reply      =   1;
             $msg        =   "Flight removed successfully";
@@ -5506,7 +5507,7 @@ class FlightWatchController extends Controller
 
                 FlightSequences::where('flight_id', $request->flight_id)->delete();
 
-                flightSequenceStore($flight->flight_datetime);
+                flightSequenceByFlightNumber($flight->flight_datetime);
             }
             $reply      =   1;
 //            $msg        =   "Flight removed successfully";
@@ -5584,7 +5585,7 @@ class FlightWatchController extends Controller
 
             if (isset($flight_datetime_array) && count($flight_datetime_array) > 0) {
                 foreach ($flight_datetime_array as $key => $flight_datetime) {
-                    flightSequenceStore($flight_datetime);
+                    flightSequenceByFlightNumber($flight_datetime);
                 }
             }
 
@@ -5648,7 +5649,7 @@ class FlightWatchController extends Controller
 
             if (isset($flight_datetime_array) && count($flight_datetime_array) > 0) {
                 foreach ($flight_datetime_array as $key => $flight_datetime) {
-                    flightSequenceStore($flight_datetime);
+                    flightSequenceByFlightNumber($flight_datetime);
                 }
             }
 
@@ -5693,7 +5694,7 @@ class FlightWatchController extends Controller
             if ($result) {
                 FlightSequences::where('flight_id', $request->flight_id)->delete();
             }
-            flightSequenceStore($request->flight_datetime);
+            flightSequenceByFlightNumber($request->flight_datetime);
             $reply      =   1;
             Flasher::addSuccess('Flight successfully restore!');
 //            $msg        =   "Flight restore successfully";
@@ -6014,7 +6015,7 @@ class FlightWatchController extends Controller
                 'catering_inf'             =>  $request->catering_inf,
             ]);
 
-            flightSequenceStore($flight_datetime);
+            flightSequenceByFlightNumber($flight_datetime);
             $reply = 1;
             $msg = "success";
         } catch (\Exception $e) {
