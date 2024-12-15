@@ -989,7 +989,8 @@ Route::get('pairing_flight_numbers', function () {
 });
 
 Route::get('/fn_sequences/{date}', function ($date) {
-    flightSequenceByFlightNumber($date);
+    futureFlightSequenceByFlightNumber();
+    // flightSequenceByFlightNumber($date);
     die("Done");
 });
 

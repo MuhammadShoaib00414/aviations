@@ -33,6 +33,9 @@ Route::get('/staff-watch/view-flight-staff-details', [StaffWatchController::clas
 Route::get('/staff-watch/add-new-form-popup', [StaffWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
 Route::get('/staff-watch/ajax-get-range', [StaffWatchController::class, 'getTimelineData']);
 Route::get('/staff-watch/ajax-sequence-flag', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
+
+// Route::get('/staff-watch/ajax-load-timelines', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
+
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');
 Route::get('/flight-watch/add-new-form-popup', [FlightWatchController::class, 'addNewFormPopup'])->name('addNewFormPopup');
