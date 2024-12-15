@@ -7866,6 +7866,7 @@ if (!function_exists('decimalToTime')) {
                             ->with('flightNumber')
                             ->where('airline_id', $airlineId)
                             // ->where('status', 'Active')
+                            ->where('status', '<>','Removed')
                             ->whereBetween('flight_datetime', [$startDate, $endDate])
                             
                             ->where(function ($query) use ($h_airport) {
