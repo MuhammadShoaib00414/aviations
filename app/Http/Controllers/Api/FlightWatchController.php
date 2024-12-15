@@ -146,6 +146,15 @@ class FlightWatchController extends Controller
 
     public function getTimelineData(Request $request)
     {
+        $flag = true;
+        while ($flag) {
+            sleep(1); 
+            $sf = SequenceFlag::select('sequence_flag')->first();
+            if (!empty($sf) && $sf->sequence_flag == 1) {
+                $flag = false;
+            }
+        }
+
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
         $currentDate = Carbon::now();
         $startOfDay = $currentDate->startOfDay();

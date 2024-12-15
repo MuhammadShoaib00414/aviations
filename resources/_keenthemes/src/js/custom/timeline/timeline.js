@@ -607,17 +607,17 @@ function startInterval() {
     }
 
     intervalId = setInterval(() => {
-        $.ajax({
-            type: 'GET',
-            url: "/api/staff-watch/ajax-sequence-flag",
-            success: function(data) {
-                if(data == 1){
-                    // var selectedDate = $('.dateFilter').val();
-                    // customMethod(selectedDate);
+        // $.ajax({
+        //     type: 'GET',
+        //     url: "/api/staff-watch/ajax-sequence-flag",
+        //     success: function(data) {
+        //         if(data == 1){
+        //             // var selectedDate = $('.dateFilter').val();
+        //             // customMethod(selectedDate);
+        //         }
+        //     }
+        // });
                     customMethod();
-                }
-            }
-        });
     }, 120000);// 3 minutes interval 120000
 }
 

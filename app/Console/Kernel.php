@@ -22,7 +22,7 @@ class Kernel extends ConsoleKernel
         // $schedule->command('app:flight-sequences '.$today->copy()->subDays(3)->toDateString())->everyFiveMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->subDays(2)->toDateString())->everyFiveMinutes();
         // $schedule->command('app:flight-sequences '.$today->copy()->subDay(1)->toDateString())->everyFiveMinutes();
-        $schedule->command('app:flight-sequences '.$today->toDateString())->everyTwoMinutes();
+        $schedule->command('app:flight-sequences '.$today->toDateString())->everyThreeMinutes();
 
         
         $schedule->command('app:future-flight-sequences')->everyThirtyMinutes();
