@@ -153,7 +153,7 @@ class RosterController extends Controller
                 'roster_service_employee.updated_at as updated_at',
                 'positions.name as position_name',
                 'roster_service_employee.shift_id',
-                'roster_service_employee.airline_id' 
+                'roster_service_employee.airline_id'
 
         )->where('roster_service_employee.roster_type_id',2)->get();
 
@@ -662,7 +662,7 @@ class RosterController extends Controller
 
     public function saveFlightData(Request $request)
     {
-       
+
         // \DB::beginTransaction();
         // try {
             $validatedData = $request->validate([
@@ -728,9 +728,9 @@ class RosterController extends Controller
 
                             // Get flight and service details for time calculations
                             $flight = \App\Models\Admin\Flight::find($flightId);
-                         
+
                             $service = \DB::table('airline_sla_services')->find($serviceId);
-                          
+
                             // Determine the base time (arrival or departure time)
                             // $baseTime = $service && $service->arrival_service == 1
                             //     ? \Carbon\Carbon::parse($flight->scheduled_arrival_time)
@@ -778,14 +778,14 @@ class RosterController extends Controller
 
                                 // Determine if the flight type is arrival or departure
                                 if ($checkFlight->flight_type == 'arrivalflight' && $service->arrival_service == 1) {
-                                  
+
                                     $baseTime = \Carbon\Carbon::parse($flight->sta);
 
                                     // Calculate report time for arrival
                                     if ($service->arr_report_type == 'After Arrival') {
                                         $reportTime = intval($service->arr_report_time);
                                         $timeIn = $baseTime->copy()->addMinutes($reportTime);
-                                       
+
                                     } elseif ($service->arr_report_type == 'Before Arrival') {
                                         $reportTime = intval($service->arr_report_time);
                                         $timeIn = $baseTime->copy()->subMinutes($reportTime);
@@ -802,7 +802,7 @@ class RosterController extends Controller
 
                                 }elseif($checkFlight->flight_type == 'arrivalflight' && $service->departure_service == 1){
                                     $baseTime = \Carbon\Carbon::parse($flight->std);
-                                    
+
                                     // Calculate report time for departure
                                     if ($service->dep_report_type == 'After Departure') {
                                         $reportTime = intval($service->dep_report_time);
@@ -811,7 +811,7 @@ class RosterController extends Controller
                                         $reportTime = intval($service->dep_report_time);
                                         $timeIn = $baseTime->copy()->subMinutes($reportTime);
                                     }
-                                   
+
                                     // Calculate release time for departure
                                     if ($service->dep_release_type == 'After Departure') {
                                         $releaseTime = intval($service->dep_release_time);
@@ -822,7 +822,7 @@ class RosterController extends Controller
                                     }
                                 }elseif ($checkFlight->flight_type == 'departureflight' && $service->departure_service == 1) {
                                     $baseTime = \Carbon\Carbon::parse($flight->std);
-                                    
+
                                     // Calculate report time for departure
                                     if ($service->dep_report_type == 'After Departure') {
                                         $reportTime = intval($service->dep_report_time);
@@ -831,7 +831,7 @@ class RosterController extends Controller
                                         $reportTime = intval($service->dep_report_time);
                                         $timeIn = $baseTime->copy()->subMinutes($reportTime);
                                     }
-                                   
+
                                     // Calculate release time for departure
                                     if ($service->dep_release_type == 'After Departure') {
                                         $releaseTime = intval($service->dep_release_time);
@@ -841,14 +841,14 @@ class RosterController extends Controller
                                         $timeOut = $releaseTime > 0 ? $baseTime->copy()->subMinutes($releaseTime) : $baseTime;
                                     }
                                      // Formatting date and time regardless of flight type
-                                   
+
                                 }
                                 $formattedDate = $timeIn->format('Y-m-d');
                                 $formattedTimeIn = $timeIn->format('Y-m-d H:i');
                                 $formattedTimeOut = $timeOut->format('Y-m-d H:i');
-                               
+
                             }
-                           
+
                             // Save RosterServiceClient records
                             if (isset($request->users_ids[$flightId][$serviceId])) {
                                 $uniqueUserIds = array_unique($request->users_ids[$flightId][$serviceId]);
@@ -1246,34 +1246,49 @@ class RosterController extends Controller
             $date = Carbon::parse($parsedDate);
             $combinedDate = \Carbon\Carbon::create($date);
 
-            $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d H:i');
-            $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d H:i');
+            $timeIn = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_in[$index])->format('Y-m-d');
+            $timeOut = \Carbon\Carbon::parse($combinedDate->format('Y-m-d') . ' ' . $request->time_out[$index])->format('Y-m-d');
 
             $timeIns[] = $timeIn;
             $timeOuts[] = $timeOut;
         }
-
+        $airport_id = $request->airport_id;
+        $airline_id = -1;
         $minTimeIn = min($timeIns);
         $maxTimeOut = max($timeOuts);
 
-        $roster = Roster::create([
-            'from' => $minTimeIn,
-            'to' => $maxTimeOut,
-            'airline_id' => '-1',
-            'type' => '2',
-            'status' => 1,
-            'created_at' => now(),
-            'updated_at' => now(),
-            'airport_id' => $request->airport_id,
-        ]);
-
-        $rosterService = RosterService::create([
-            'roster_id' => $roster->id,
-            'flight_id' => '-1',
-            'service_id' => '-1',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
+        $roster = Roster::whereDate('from', $minTimeIn)
+        ->whereDate('to', $maxTimeOut)
+            ->where('airport_id', $airport_id)
+            ->first();
+        if ($roster) {
+            $airline_ids = json_decode($roster['airline_id'], true);
+            if (!in_array($airline_id, $airline_ids)) {
+                $airline_ids[] = $airline_id;
+            }
+            $roster->update(['airline_id' => json_encode($airline_ids), 'status' => 1]);
+        } else {
+            $roster = Roster::create([
+                'from' => $minTimeIn,
+                'to' => $maxTimeOut,
+                'airline_id' => json_encode([$airline_id]),
+                'type' => '2',
+                'status' => 1,
+                'created_at' => now(),
+                'updated_at' => now(),
+                'airport_id' => $request->airport_id,
+            ]);
+        }
+        $rosterService = RosterService::updateOrCreate(
+            ['roster_id' => $roster->id, 'flight_id' => '-1', 'service_id' => '-1'],
+            [
+                'roster_id' => $roster->id,
+                'flight_id' => '-1',
+                'service_id' => '-1',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]
+        );
 
         foreach ($request->employee_id as $index => $employeeId) {
             $dateString = $request->dates[$index];

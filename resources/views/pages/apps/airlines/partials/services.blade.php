@@ -150,8 +150,8 @@
 
         $('#service_sla').on('click', function () {
             if ($.fn.DataTable.isDataTable('#kt_table_airline_service')) {
-            $('#kt_table_airline_service').DataTable().destroy();
-        }
+                $('#kt_table_airline_service').DataTable().destroy();
+            }
             Servicetables = $('#kt_table_airline_service').DataTable({
                 processing: true,
                 serverSide: true,

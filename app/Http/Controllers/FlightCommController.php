@@ -84,7 +84,7 @@ class FlightCommController extends Controller
             $departure_flights = $flights->filter(function ($schedule) use ($h_airports) {
                     return in_array($schedule->departure_airport_id, $h_airports);
                 });
-            
+
             $departure_flights = $departure_flights->map(function ($item) use ($h_airports, $flight_id,$startDate, $endDate) {
                 if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
                     return null;
@@ -99,7 +99,7 @@ class FlightCommController extends Controller
             $arrival_flights = $flights->filter(function ($schedule) use ($h_airports) {
                     return in_array($schedule->arrival_airport_id, $h_airports);
                 });
-            
+
             $arrival_flights = $arrival_flights->map(function ($item) use ($h_airports, $flight_id,$startDate, $endDate) {
                 if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
                     return null;
@@ -125,7 +125,7 @@ class FlightCommController extends Controller
             $cancelled_flights = $flights->filter(function ($schedule)  {
                     return ($schedule->status == "Cancelled");
                 });
-            
+
             $cancelled_flights = $cancelled_flights->map(function ($item) use ($h_airports, $flight_id,$startDate, $endDate) {
                 if ($this->isFlightOutsideDateRange($item, $h_airports, $startDate, $endDate)) {
                     return null;
@@ -331,20 +331,20 @@ class FlightCommController extends Controller
                     WHEN departure_airport_id IN (" . implode(',', $h_airports) . ") THEN scheduled_departure_time
                 END ASC
             ")->get();
-        
+
 
         foreach($flightSchedules as $item){
             if (!in_array($item->arrival_airport_id,$h_airports) && (!empty($tab) && $tab == "arrival_flights")) {
                     continue;
-                } 
-                
+                }
+
                 $scheduledDepartureTime = Carbon::parse($item->scheduled_departure_time);
                 if (in_array($item->departure_airport_id,$h_airports) && (!$scheduledDepartureTime->between($startDate, $endDate))) {
                     continue;
                 }
 
             $aircraft_aircraft_gate = "";
-            
+
             if(!empty($item->aircraftType?->icao)) {
                 $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
             }
@@ -531,7 +531,7 @@ class FlightCommController extends Controller
             ->whereNotNull('arrival_airport_id')
             ->whereNotNull('departure_airport_id')
             ->where('status','<>','Removed');
-            
+
         if (request()->has('search')) {
             $searchValue = request('search');
             $query->where(function($q) use ($searchValue) {
@@ -626,7 +626,7 @@ class FlightCommController extends Controller
         foreach($flightSchedules as $item){
                 if (!in_array($item->arrival_airport_id,$h_airports) && (!empty($tab) && $tab == "arrival_flights")) {
                     continue;
-                } 
+                }
 
                 $scheduledDepartureTime = Carbon::parse($item->scheduled_departure_time);
                 if (in_array($item->departure_airport_id,$h_airports) && (!$scheduledDepartureTime->between($startDate, $endDate))) {
@@ -634,7 +634,7 @@ class FlightCommController extends Controller
                 }
 
                 $aircraft_aircraft_gate = "";
-                
+
                 if(!empty($item->aircraftType?->icao)) {
                     $aircraft_aircraft_gate .= "| "."{$item->aircraftType?->icao}";
                 }
@@ -821,11 +821,11 @@ class FlightCommController extends Controller
             $airline_id             =   $sequence_flight->airline_id;
             $departure_airport_id   =   $sequence_flight->departure_airport_id;
             $arrival_airport_id     =   $sequence_flight->arrival_airport_id;
-            
+
             if (in_array($departure_airport_id, $h_airports)) {
                 $endDateTime = Carbon::create($sequence_flight->scheduled_departure_time);
                 $startDateTime = $endDateTime->copy()->subHours(24);
-                
+
                 $inbound_pairing_flight     =   \App\Models\Admin\FlightSequences::where('arrival_airport_id',$departure_airport_id)
                                         ->where('airline_id',$airline_id)
                                         ->where(function ($query) use ($startDateTime, $endDateTime) {
@@ -987,7 +987,7 @@ class FlightCommController extends Controller
             if (!is_null($request->bdg_gate_started)) {
                 $checkin_exists->bdg_gate_started = $request->bdg_gate_started;
 
-            } 
+            }
             if (!is_null($request->bdg_gate_completed)) {
                 $checkin_exists->bdg_gate_completed = $request->bdg_gate_completed;
             }
@@ -1101,7 +1101,7 @@ class FlightCommController extends Controller
             if (!is_null($request->bdg_gate_started)) {
                 $checkin->bdg_gate_started = $request->bdg_gate_started;
 
-            } 
+            }
             if (!is_null($request->bdg_gate_completed)) {
                 $checkin->bdg_gate_completed = $request->bdg_gate_completed;
             }
@@ -1239,7 +1239,7 @@ class FlightCommController extends Controller
                 </div>
             </div>
         " : '';
-        
+
         $my_capacity_a = !empty($capacity_a) ? "
             <div class='row'>
                 <div class='col-4'>
@@ -1583,7 +1583,7 @@ class FlightCommController extends Controller
                 </div>
             </div>
         " : '';
-        
+
         $my_pax_c_booked = (!empty($pax_c_booked) && ($pax_c_booked != '-')) ? "
             <div class='row'>
                 <div class='col-4'>
@@ -1598,7 +1598,7 @@ class FlightCommController extends Controller
                 </div>
             </div>
         " : '';
-        
+
         $my_pax_w_booked = (!empty($pax_w_booked) && ($pax_w_booked != '-')) ? "
             <div class='row'>
                 <div class='col-4'>
@@ -1613,7 +1613,7 @@ class FlightCommController extends Controller
                 </div>
             </div>
         " : '';
-        
+
         $my_pax_y_booked = (!empty($pax_y_booked) && ($pax_y_booked != '-')) ? "
             <div class='row'>
                 <div class='col-4'>
@@ -1733,7 +1733,7 @@ class FlightCommController extends Controller
                 </div>
             </div>
         " : '';
-        
+
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
@@ -3609,7 +3609,7 @@ $mhb_dhr
 
     public function trc_save(Request $request)
     {
-        // return $request->all();
+       dd($request->all());
         $flight_id =  $request->flight_id;
 
         $trc_exist = TRC::where('flight_id', $flight_id)->first();
@@ -3664,7 +3664,7 @@ $mhb_dhr
             if (!is_null($request->tof_fuel)) {
                 $trc_exist->tof_fuel = $request->tof_fuel;
             }
-            
+
             if (!is_null($request->block)) {
                 $trc_exist->block = $request->block;
             }

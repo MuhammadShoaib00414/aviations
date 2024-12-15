@@ -145,6 +145,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::view('/Flights', 'pages.apps.flights-admin.index');
     Route::view('/Edit-flight', 'pages.apps.flights-admin.Edit-flight');
     Route::view('/Admin-Assets','pages.apps.assets.index');
+    Route::view('/Admin-Inventory','pages.apps.inventory.index');
 
     // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
     // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
@@ -532,6 +533,21 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/update-last-viewed-of-document', [LibraryController::class, 'updateLastViewDocument']);
         Route::get('/get-all-gsrm-read-sign', [LibraryController::class, 'getAllGsrmReadSign']);
         Route::get('/get-all-airline-read-sign', [LibraryController::class, 'getAllAirlineReadSign']);
+        Route::get('/get-single-airline-read-sign', [LibraryController::class, 'getSingleAirlineReadSign']);
+        Route::get('/get-gsrm-security-documents', [LibraryController::class, 'getGSRMSecurityDocuments']);
+        Route::get('/get-airline-security-documents', [LibraryController::class, 'getAirlineSecurityDocuments']);
+        Route::get('/gsrm-library', [LibraryController::class, 'gsrmLibrary'])->name('gsrm-library');
+        Route::get('/airline-library', [LibraryController::class, 'airLineLibrary'])->name('airline-library');
+
+        // Get All Saftey Airline Document
+        Route::get('/get-airline-all-safety-documents', [LibraryController::class, 'getAirlineAllSecurityDocuments']);
+
+        // Get All Airline Document
+        Route::get('/get-airline-all-documents', [LibraryController::class, 'getAirlineAllDocuments']);
+
+        // Get All GSRM Document
+        Route::get('/get-all-gsrm-documents', [LibraryController::class, 'getAllGSRMDocuments']);
+
 
 
 
@@ -987,6 +1003,7 @@ Route::get('pairing_flight_numbers', function () {
 });
 
 Route::get('/fn_sequences/{date}', function ($date) {
+    // futureFlightSequenceByFlightNumber();
     flightSequenceByFlightNumber($date);
     die("Done");
 });

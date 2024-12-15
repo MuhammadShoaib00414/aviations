@@ -1,4 +1,5 @@
 <div class="tab-pane" style="width: 100%">
+@if($view_form==0)
     <label>Employee:<b> {{ $employee_name??'' }}</b></label>
     <label class="float-end">Airport:<b> {{ $airport_name??'' }}</b></label>
     @php($rosterServices=getRosterServices($roster->id??0, null, $employee_id))
@@ -22,6 +23,7 @@
         </div>
     @endif
     <hr>
+@endif
     <form>
         <input type="hidden" class="roster_id" value="{{$roster->id??0}}">
         <input type="hidden" class="employee_id" data-department_id="{{ $department_id??0 }}" value="{{$employee_id}}">

@@ -458,7 +458,7 @@
     @can('Staff Watch Create')
         <!-- Add new flight modal Begin -->
         <div class="modal fade addNewStaffModalMain" id="addNewStaffModalMain" role="dialog"
-             aria-labelledby="toddlersLabel" aria-modal="true">
+             aria-labelledby="toddlersLabel" aria-modal="true" >
             <div class="modal-dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
@@ -481,8 +481,7 @@
             </div>
         </div>
 
-        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog"
-             aria-labelledby="toddlersLabel" aria-modal="true">
+        <div class="modal fade viewStaffModalMain" id="viewStaffModalMain" role="dialog" aria-labelledby="toddlersLabel" aria-modal="true">
             <div class=" modal-dialog" role="document">
                 <div class="modal-content bg-light modal-dialog-centered">
                     <div class="modal-header width-i darkbluebg text-white py-0 px-2">
@@ -626,8 +625,41 @@
                                 });
                             }
                         }
+                        if(key === "view"){
+                            let idString = $(this).attr('id');
+                            let parts = idString.split('-');
+                            let prefix = parts[0];
+                            if (prefix == 'flight') {
+                                let airline_id = $(this).attr('data-airline_id');
+                                $('#loader').show();
+                                let airport_id = $('#airport').find(":selected").val()
+                                let airport_name = $('#airport').find(":selected").text();
+                                $.ajax({
+                                    url: "{{url('api/staff-watch/view-flight-details')}}",
+                                    method: 'GET',
+                                    data: {
+                                        'airline_id': airline_id,
+                                        'airport_id': airport_id,
+                                        'airport_name': airport_name
+                                    },
+                                    success: function (data) {
+                                        $("#viewStaffModalMain").addClass('Width60');
+                                        $("#viewStaffModalMain").removeClass('Width900');
+                                        $("#viewStafffFormBody").html(data);
+                                        $("#viewStaffModalMain").modal('show');
+                                        $('#loader').hide();
+                                    },
+                                    error: function (xhr, status, error) {
+                                        $('#loader').hide();
+                                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                                    }
+                                });
+                            }
+                        }
                     },
                     items: {
+                        "view": {name: "View All", icon: "paste"},
                         "new": {name: "Assign Staff", icon: "add"}
                     }
                 });
@@ -821,8 +853,8 @@
                     },
                     items: {
                         "view": {name: "View All SLA", icon: "paste"},
-                        "new": {name: "Edit SLA", icon: "add"},
-                        "remove": {name: "Remove SLA", icon: "delete"}
+                        "new": {name: "Edit Duty", icon: "add"},
+                        "remove": {name: "Remove Duty", icon: "delete"}
                     }
                 });
 

@@ -520,7 +520,9 @@
                         <div class="step1 buttons1 rounded-end mb-2">
                             <div class="folder-icons d-flex align-items-center">
                                 <i class="fas fa-edit icon text-dark mx-2" onclick="editFolder({{ $folder->id }})"></i>
-                                <i class="fas fa-trash icon text-dark" onclick="deleteFolder({{ $folder->id }})"></i>
+                                @if ($folder->type !== 'airline')
+                                     <i class="fas fa-trash icon text-dark" onclick="deleteFolder({{ $folder->id }})"></i>
+                                @endif
                             </div>
                         </div>
                     </div>

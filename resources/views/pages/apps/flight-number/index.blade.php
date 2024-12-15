@@ -164,7 +164,7 @@
                                     <select class="fs-8 h-25px input rounded airline_field" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="airline_id" name="airline_id" required>
                                         <option value="">Select</option>
                                         @foreach($airlines ?? [] as $airline)
-                                            <option value="{{ $airline->id }}">{{!empty($airline->icao) ? $airline->icao : ""}} | {{!empty($airline->iata) ? $airline->iata : ""}} | {{ $airline->name }}</option>
+                                            <option value="{{ $airline->id }}">{{!empty($airline->iata) ? $airline->iata : ""}} | {{!empty($airline->icao) ? $airline->icao : ""}} | {{ $airline->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -627,22 +627,22 @@
                     $("#e_arrival_airport").append('<option value="">Select</option>');
                     if(direction == "In Bound"){
                         $.each(airports, function(index, airport) {
-                            var airport_opt = airport.icao_code + ' | ' + airport.iata_code + ' | ' + airport.name;
+                            var airport_opt =   airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
                             $("#e_departure_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
                         });
 
                         $.each(handling_airports, function(index, airport) {
-                            var airport_opt = airport.icao_code + ' | ' + airport.iata_code + ' | ' + airport.name;
+                            var airport_opt =  airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
                             $("#e_arrival_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
                         });
                     } else {
                         $.each(handling_airports, function(index, airport) {
-                            var airport_opt = airport.icao_code + ' | ' + airport.iata_code + ' | ' + airport.name;
+                            var airport_opt =  airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
                             $("#e_departure_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
                         });
 
                         $.each(airports, function(index, airport) {
-                            var airport_opt = airport.icao_code + ' | ' + airport.iata_code + ' | ' + airport.name;
+                            var airport_opt =  airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
                             $("#e_arrival_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
                         });
                     }
