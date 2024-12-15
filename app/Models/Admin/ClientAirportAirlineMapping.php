@@ -25,5 +25,9 @@ class ClientAirportAirlineMapping extends Model
     {
         return $this->hasMany(AirlineAirportTerminal::class, 'client_airport_airline_mapping_id');
     }
+    public function airline()
+    {
+        return $this->belongsTo(Airline::class, 'airline_id', 'id');
+    }
 
 }
