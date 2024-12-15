@@ -34,7 +34,7 @@
                     </form>
                 </div>
             </div>
-            <div class="col-lg-8 col-xl-8 col-sm-12 mt-md-2 displaynone">
+            <div class="col-lg-7 col-xl-7 col-sm-12 mt-md-2 displaynone">
                 <div class="d-flex flex-row weeklyDates">
                     <div class="d-flex gap-4 justify-content-center flex-grow-1">
                         @foreach ($dates as $date)
@@ -46,6 +46,17 @@
                             </div>
                         @endforeach
                     </div>
+                </div>
+            </div>
+            <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 ">
+                <div class="input-group">
+                    <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="group_id">
+                        <option value="" selected >Select Department</option>
+                        @foreach ($departments as $department)
+                            <option value="{{ $department->id }}">{{ $department->name }}</option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Department</label>
                 </div>
             </div>
             <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
@@ -213,14 +224,16 @@
                 var inputDate = $(".dateFilter").val();
                 var airlines = jQuery(this).val();
                 var airport = jQuery('#airport').val();
-                customMethod(inputDate, airlines, airport)
+                var group_id = jQuery('#group_id').val();
+                customMethod(inputDate, airlines, airport, group_id)
             });
 
             jQuery('#airport').on('change', function() {
                 var inputDate = $(".dateFilter").val();
                 var airport = jQuery(this).val();
                 var airlines = jQuery('#airline').val();
-                customMethod(inputDate, airlines, airport);
+                var group_id = jQuery('#group_id').val();
+                customMethod(inputDate, airlines, airport,group_id);
                 document.cookie = "staff_timelineAirport=" + airport + ";path=/";
             });
 
@@ -229,7 +242,8 @@
                 var inputDate = $(".dateFilter").val();
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
-                customMethod(inputDate, airlines, airport);
+                var group_id = jQuery('#group_id').val();
+                customMethod(inputDate, airlines, airport,group_id);
             });
 
             jQuery('.custom_date_selector').on('click', function(e) {
@@ -240,7 +254,8 @@
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
-                customMethod(formatedDate, airlines, airport);
+                var group_id = jQuery('#group_id').val();
+                customMethod(formatedDate, airlines, airport,group_id);
             })
 
             $('#btn_next_date').on('click', function() {
@@ -251,7 +266,8 @@
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
-                customMethod(formatedDate, airlines, airport);
+                var group_id = jQuery('#group_id').val();
+                customMethod(formatedDate, airlines, airport,group_id);
             })
 
             $('#btn_prev_date').on('click', function() {
@@ -261,7 +277,8 @@
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
                 var airlines = jQuery('#airline').val();
                 var airport = jQuery('#airport').val();
-                customMethod(formatedDate, airlines, airport);
+                var group_id = jQuery('#group_id').val();
+                customMethod(formatedDate, airlines, airport,group_id);
             });
         });
 
@@ -288,7 +305,7 @@
             return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
         }
 
-        function customMethod(date, airline = [], airport = 0) {
+        function customMethod(date, airline = [], airport = 0, group_id = 0) {
 
             $('#flightMessages').find('tbody').empty();
             let start_date = date + " 00:00:00";
@@ -315,7 +332,8 @@
                     start_date: formattedStartDate,
                     end_date: formattedEndDate,
                     airline: airline,
-                    airport: airport
+                    airport: airport,
+                    group_id: group_id
                 }
             };
             $('#loader').show()
@@ -358,24 +376,40 @@
             let parts = idString.split('-');
             let prefix = parts[0];
             if (prefix == 'flight') {
-                let airline_id = $(element).attr('data-airline_id');
                 $('#loader').show();
+                let flight_id = parts[1]
+                let date = $('.dateFilter').val()
+                let airline_id = $(element).attr('data-airline_id');
                 let airport_id = $('#airport').find(":selected").val()
                 let airport_name = $('#airport').find(":selected").text();
                 $.ajax({
-                    url: "{{url('api/staff-watch/view-flight-details')}}",
+                    url: "{{url('api/staff-watch/add-new-form-popup')}}",
                     method: 'GET',
                     data: {
-                        'airline_id': airline_id,
+                        'flight_id': flight_id,
                         'airport_id': airport_id,
-                        'airport_name': airport_name
+                        'airport_name': airport_name,
+                        'airline_id': airline_id,
+                        'date': date
                     },
                     success: function (data) {
-                        $("#viewStaffModalMain").addClass('Width60');
-                        $("#viewStaffModalMain").removeClass('Width900');
-                        $("#viewStafffFormBody").html(data);
-                        $("#viewStaffModalMain").modal('show');
+                        // Handle success
                         $('#loader').hide();
+                        $("#addNewStaffFormBody").html(data);
+                        $("#addNewStaffModalMain").modal('show');
+                        $('select[data-control="select2"]').each(function () {
+                            $(this).select2({
+                                dropdownParent: $('.addNewStaffModalMain'),
+                                closeOnSelect: $(this).data('close-on-select') === true,
+                                placeholder: $(this).data('placeholder'),
+                                allowClear: $(this).data('allow-clear') === true
+                            });
+                        });
+                        $('.dmyDatepicker').datetimepicker({
+                            format: 'd-M-Y',
+                            timepicker: false
+                        });
+                       // initDateTimePicker();
                     },
                     error: function (xhr, status, error) {
                         $('#loader').hide();

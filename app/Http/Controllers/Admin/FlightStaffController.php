@@ -8,6 +8,7 @@ use App\Models\Admin\AircraftType;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class FlightStaffController extends Controller
 {
@@ -41,6 +42,7 @@ class FlightStaffController extends Controller
         }
 
         $all_airport            = Airport::select('id','iata_code','icao_code','name','handling_airport')->orderby('name')->get();
+        $departments            = DB::table('services_groups')->select('id','name')->orderby('name')->get();
         $airports               = collect($all_airport)->filter(function ($airport) {
             return $airport->handling_airport == 1;
         });
@@ -48,6 +50,6 @@ class FlightStaffController extends Controller
         $master_aircraftTypes   = $aircraftTypes = AircraftType::select('id', 'name', 'iata_name', 'icao','airline_id')->orderBy('name', 'asc')->get();
         $aircrafts              = Aircraft::select('id', 'name', 'mvt_name')->orderBy('name', 'asc')->get();
 
-        return view('pages.staff-watch.index', compact('dates', 'airlines', 'airports', 'aircrafts','master_aircraftTypes', 'aircraftTypes','all_airport'));
+        return view('pages.staff-watch.index', compact('dates', 'airlines', 'airports', 'aircrafts','master_aircraftTypes', 'aircraftTypes','all_airport', 'departments'));
     }
 }

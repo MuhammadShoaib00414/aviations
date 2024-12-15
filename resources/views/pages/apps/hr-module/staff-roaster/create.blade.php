@@ -48,7 +48,7 @@
                                 <option value="">SELECT</option>
                                 @foreach ($airlines as $airline)
                                 <option value="{{ $airline->id }}">
-                                    {{ $airline->iata }} | {{ $airline->icao }}
+                                    {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
                                 </option>
                                 @endforeach
                             </select>

@@ -257,7 +257,7 @@ class AirlineController extends Controller
                         'all_columns' => $columns
                     ]);
                 }
-                    
+
                 if ($request->get('period') === 'quarterly' && $request->has('year')) {
                     $selectedYears = $request->get('year');
 
@@ -735,7 +735,8 @@ class AirlineController extends Controller
             $airlineId = $airlineId->id;
             $flighttypes = Flighttype::all();
             $slaData = Sla::where('airline_id', $airlineId)->get();
-            $folders = LibraryClosure::where('airline_id', $id)->get();
+            $folders = LibraryClosure::where('airline_id', $id)->orderByRaw("type = 'airline' DESC")
+                ->get();
 
             foreach ($slaData as $sla) {
                 $airport = Airport::find($sla->airport_id);

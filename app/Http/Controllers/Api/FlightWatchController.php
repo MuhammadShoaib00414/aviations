@@ -4939,18 +4939,33 @@ class FlightWatchController extends Controller
                 flightSequenceStore($flight->flight_datetime);
             }
             $reply      =   1;
-            $msg        =   "Flight cancel successfully";
+            Flasher::addSuccess('Flight successfully cancel!');
+//            $msg        =   "Flight cancel successfully";
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            Flasher::addError('An Error Occur!');
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+//            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            Flasher::addError('Please try later!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
@@ -5455,6 +5470,7 @@ class FlightWatchController extends Controller
 
     public function remove_flight(Request $request)
     {
+
         $validator = Validator::make($request->all(), [
             'flight_id'         =>  ['required'],
         ]);
@@ -5484,18 +5500,33 @@ class FlightWatchController extends Controller
                 flightSequenceStore($flight->flight_datetime);
             }
             $reply      =   1;
-            $msg        =   "Flight removed successfully";
+//            $msg        =   "Flight removed successfully";
+            Flasher::addSuccess('Flight successfully removed!');
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            Flasher::addError('An Error occur!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+//            return ajax_form_response([], true, $msg);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            Flasher::addError('An Error occur!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
@@ -5655,18 +5686,33 @@ class FlightWatchController extends Controller
             }
             flightSequenceStore($request->flight_datetime);
             $reply      =   1;
-            $msg        =   "Flight restore successfully";
+            Flasher::addSuccess('Flight successfully restore!');
+//            $msg        =   "Flight restore successfully";
         } catch (\Exception $e) {
             DB::rollback();
-            return ajax_form_response($e->getMessage(), false, 'error_exception');
+            Flasher::addError('An error occur!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
+//            return ajax_form_response($e->getMessage(), false, 'error_exception');
         }
 
         if ($reply == 1) {
             DB::commit();
-            return ajax_form_response([], true, $msg);
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => true,
+            ]);
+//            return ajax_form_response([], true, $msg);
         } else {
             DB::rollback();
-            return ajax_form_response($msg, false, 'error_exception');
+            Flasher::addError('An error occur!');
+            return response()->json([
+                'flasher' =>Flasher::render(),
+                'success' => false,
+            ]);
+//            return ajax_form_response($msg, false, 'error_exception');
         }
     }
 
