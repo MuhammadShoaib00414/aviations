@@ -146,38 +146,40 @@ class FlightWatchController extends Controller
 
     public function getTimelineData(Request $request)
     {
-        $h_airports             = Airport::where('handling_airport', 1)->pluck('id')->toArray();
-        $currentDate            = Carbon::now();
-        $startOfDay             = $currentDate->startOfDay();
-        $endOfDay               = $currentDate->copy()->endOfDay();
-        $startDate              = Carbon::parse($request->get('start_date', $startOfDay));
-        $endDate                = Carbon::parse($request->get('end_date', $endOfDay));
-        $airline_id             = $request->get('airline');
-        $airport_id             = $request->get('airport');
-        $data                   = [];
-        $departure_flights_all  = [];
-        $arrival_flights_all    = [];
-        $flights_all            = [];
+        $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
+        $currentDate = Carbon::now();
+        $startOfDay = $currentDate->startOfDay();
+        $endOfDay = $currentDate->endOfDay();
+        $startDate = Carbon::parse($request->get('start_date', $startOfDay));
+        $endDate = Carbon::parse($request->get('end_date', $endOfDay));
+        $airline_id = $request->get('airline');
+        $airport_id = $request->get('airport');
 
-        $flightSchedules        = FlightSequences::with('departureAirport', 'arrivalAirport', 'airline', 'aircraft', 'aircraft.aircraftType:id,icao')
-            ->where(function ($query) use ($startDate, $endDate) {
-                $query->where('scheduled_arrival_time', '>=', $startDate)
-                    ->where('scheduled_departure_time', '<=', $endDate);
-            });
+        $flightSchedules = FlightSequences::with('departureAirport', 'arrivalAirport', 'airline', 'aircraft', 'aircraft.aircraftType:id,icao')
+            ->whereBetween('scheduled_arrival_time', [$startDate, $endDate])
+            ->orWhereBetween('scheduled_departure_time', [$startDate, $endDate]);
+
         if ($airport_id) {
-            $flightSchedules    = $flightSchedules->where(function ($query) use ($airport_id) {
+            $flightSchedules->where(function ($query) use ($airport_id) {
                 $query->whereIn('departure_airport_id', $airport_id)
                     ->orWhereIn('arrival_airport_id', $airport_id);
             });
         }
 
-        $flightSchedules        = $flightSchedules
-            ->orderBy('airline_id', 'ASC')
-            ->orderBy('row', 'ASC')
-            ->orderBy('column', 'ASC')
-            ->get();
-
+        $flightSchedules = $flightSchedules->orderBy('airline_id')->orderBy('row')->orderBy('column')->get();
+        $data = [];
         foreach ($flightSchedules as $schedule) {
+            $flight = $schedule->flight;
+            if (!$flight) continue;
+
+            $airline = $this->getAirline($flight->flight_info, $airline_id);
+            if (!$airline) continue;
+
+            $airline_picture        = $airline_name = '';
+            if ($airline) {
+                $airline_picture    = $airline->picture ?? '';
+                $airline_name       = $airline->name ?? '';
+            }
 
             $flightDatetime = Carbon::parse($schedule->flight->flight_datetime);
             $departureTime  = Carbon::parse($schedule->scheduled_departure_time);
@@ -229,96 +231,54 @@ class FlightWatchController extends Controller
                 $HAFirstLetter      = $arrivalAirport;
             }
 
-            $temp_airline = substr($flight_info, 0, 2);
+            $classMap = [
+                1  => 'created_by_email',          // blue
+                13 => 'edited_by_email',           // brown
+                2  => 'manually_created',          // orange
+                0  => 'available',                 // black
+                3  => 'edited',                    // purple
+                4  => 'on_time',                   // green
+                5  => 'delayed',                   // red
+                6  => 'et_delayed',                // light_brown
+                7  => 'on_time-delayed',           // green-red
+                8  => 'on_time-et_delayed',        // green-light_brown
+                9  => 'delayed-on_time',           // red-green
+                10 => 'et_delayed-on_time',        // light_brown-green
+                11 => 'et_delayed-available',      // brown-black
+                12 => 'available-et_delayed',      // black-brown
+                14 => 'available-on_time',         // black-green
+                15 => 'on_time-available',         // green-black
+                16 => 'et_delayed-on_time',
+                17 => 'on_time-et_delayed',
+                18 => 'available-delayed',
+                19 => 'delayed-available',
+                20 => 'on_time-edited_by_email',
+                21 => 'edited_by_email-on_time',
+                22 => 'delayed-edited_by_email',
+                23 => 'edited_by_email-delayed',
+                24 => 'delayed-et_on_time',
+                25 => 'et_on_time-delayed',
+                26 => 'diversion',
+            ];
 
-            if ($temp_airline === 'EZ') {
-                $temp_airline = 'U2';
-            }
-            if ($temp_airline === 'EJ') {
-                $temp_airline = 'EC';
-            }
+            $statusClassMap = [
+                'Cancelled' => 'cancelled', // light_brown-green
+            ];
 
-            if (!empty($airline_id)) {
-                $airline            = Airline::where('iata', $temp_airline)->whereIn('id', $airline_id)
-                    ->where('active', 'Y')->first();
-            } else {
-                $airline            = Airline::where('iata', $temp_airline)->where('active', 'Y')->first();
-            }
+            $createdByEmail = $schedule->flight?->created_by_email;
+            $status = $schedule->flight?->status;
+            $cancellationReason = $schedule->flight?->cancellation_reason;
 
-            if (empty($airline)) {
-                continue;
-            }
+            $className = $classMap[$createdByEmail] ?? 'created_by_email'; // Default to 'created_by_email'
 
-            $airline_picture        = $airline_name = '';
-            if ($airline) {
-                $airline_picture    = $airline->picture ?? '';
-                $airline_name       = $airline->name ?? '';
-            }
-
-            if ($schedule->flight?->created_by_email == 1) {
-                $className = 'created_by_email'; //blue
-            } elseif ($schedule->flight?->created_by_email == 13) {
-                $className = 'edited_by_email'; // brown
-            } elseif ($schedule->flight?->created_by_email == 2) {
-                $className = 'manually_created'; // orange
-            } elseif ($schedule->flight?->created_by_email == 0) {
-                $className = 'available'; // black
-            } elseif ($schedule->flight?->created_by_email == 3) {
-                $className = 'edited'; // purple
-            } elseif ($schedule->flight?->created_by_email == 4) {
-                $className = 'on_time'; // both on green
-            } elseif ($schedule->flight?->created_by_email == 5) {
-                $className = 'delayed'; // both delayed red
-            } elseif ($schedule->flight?->created_by_email == 6) {
-                $className = 'et_delayed'; // both delayed light_brown
-            } elseif ($schedule->flight?->created_by_email == 7) {
-                $className = 'on_time-delayed'; // green - red
-            } elseif ($schedule->flight?->created_by_email == 8) {
-                $className = 'on_time-et_delayed'; // green - light_brown
-            } elseif ($schedule->flight?->created_by_email == 9) {
-                $className = 'delayed-on_time'; // red - green
-            } elseif ($schedule->flight?->created_by_email == 10) {
-                $className = 'et_delayed-on_time'; // light_brown - green
-            } elseif ($schedule->flight?->created_by_email == 11) {
-                $className = 'et_delayed-available'; // brown - black
-            } elseif ($schedule->flight?->created_by_email == 12) {
-                $className = 'available-et_delayed'; // black - brown
-            } elseif ($schedule->flight?->created_by_email == 14) {
-                $className = 'available-on_time'; // black - green
-            } elseif ($schedule->flight?->created_by_email == 15) {
-                $className = 'on_time-available'; // green - black
-            } elseif ($schedule->flight?->created_by_email == 16) {
-                $className = 'et_delayed-on_time';
-            } elseif ($schedule->flight?->created_by_email == 17) {
-                $className = 'on_time-et_delayed';
-            } elseif ($schedule->flight?->created_by_email == 18) {
-                $className = 'available-delayed';
-            } elseif ($schedule->flight?->created_by_email == 19) {
-                $className = 'delayed-available';
-            } elseif ($schedule->flight?->created_by_email == 20) {
-                $className = 'on_time-edited_by_email';
-            } elseif ($schedule->flight?->created_by_email == 21) {
-                $className = 'edited_by_email-on_time';
-            } elseif ($schedule->flight?->created_by_email == 22) {
-                $className = 'delayed-edited_by_email';
-            } elseif ($schedule->flight?->created_by_email == 23) {
-                $className = 'edited_by_email-delayed';
-            } elseif ($schedule->flight?->created_by_email == 24) {
-                $className = 'delayed-et_on_time';
-            } elseif ($schedule->flight?->created_by_email == 25) {
-                $className = 'et_on_time-delayed';
-            } elseif ($schedule->flight?->created_by_email == 26) {
-                $className = 'diversion';
-            } elseif ($schedule->flight?->status == 'Cancelled') {
-                $className = 'cancelled'; // light_brown - green
-            } else {
-                $className = 'created_by_email';
+            if (isset($statusClassMap[$status])) {
+                $className = $statusClassMap[$status];
             }
 
-            if ($schedule->flight?->status == 'Cancelled' and $schedule->flight?->cancellation_reason == 'By Crawler') {
-                $className = $className . ' cross-background ';
+            if ($status === 'Cancelled' && $cancellationReason === 'By Crawler') {
+                $className .= ' cross-background';
             }
-
+            
             $sort_order             = $HAFirstLetter . $schedule->row;
 
             $delayTime              =   "";
@@ -356,9 +316,7 @@ class FlightWatchController extends Controller
                 } elseif(isset($schedule->flight?->sta) and !empty($schedule->flight?->sta) and $schedule->flight?->sta != "--") {
                     $tooltip_timings .= '| STA <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->sta)['day_time'] . '</span>';
                 }
-                // elseif(isset($schedule->flight?->std) and !empty($schedule->flight?->std) and $schedule->flight?->std != "--") {
-                //     $tooltip_timings .= '| STD <span style="color: black; font-size: 10px">' . formatTimestamps($schedule->flight?->std)['day_time'] . '</span>';
-                // }
+                
 
                 //Delay Code Begin
                 $flight_delays_master   = FlightDelays::where('flight_id', '=', $schedule->flight?->id)->get();
@@ -569,6 +527,18 @@ class FlightWatchController extends Controller
         $jsonData['success']        = true;
         return response()->json($jsonData);
 
+    }
+
+    private function getAirline($flight_info, $airline_id)
+    {
+        $temp_airline = substr($flight_info, 0, 2);
+        $temp_airline = $temp_airline === 'EZ' ? 'U2' : ($temp_airline === 'EJ' ? 'EC' : $temp_airline);
+
+        $query = Airline::where('iata', $temp_airline)->where('active', 'Y');
+        if (!empty($airline_id)) {
+            $query->whereIn('id', $airline_id);
+        }
+        return $query->first();
     }
 
     public function getFlights(Request $request)
