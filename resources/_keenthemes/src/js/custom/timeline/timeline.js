@@ -589,7 +589,7 @@ function drawVisualization() {
     // window.setInterval(updateTimeline, 12000);
 }
 
-function startIntervalTL() {
+/*function startIntervalTL() {
     // Clear any existing interval to avoid multiple intervals running
     if (intervalTL) {
         clearInterval(intervalTL);
@@ -599,10 +599,29 @@ function startIntervalTL() {
     intervalTL = setInterval(() => {
         updateTimeline();
     }, 120000);  // 2 minutes interval
+}*/
+
+function startInterval() {
+    if (intervalId) {
+        clearInterval(intervalId);
+    }
+
+    intervalId = setInterval(() => {
+        $.ajax({
+            type: 'GET',
+            url: "/api/staff-watch/ajax-sequence-flag",
+            success: function(data) {
+                if(data == 1){
+                    // var selectedDate = $('.dateFilter').val();
+                    // customMethod(selectedDate);
+                    customMethod();
+                }
+            }
+        });
+    }, 60000);// 3 minutes interval 120000
 }
 
 function updateTimeline () {
-    
     var now = new Date();
     var timeObj = timeline.getVisibleChartRange();
 
@@ -641,53 +660,13 @@ function updateTimeline () {
         };
 
     fetchFlightWatchData(requestData);
-
-    // var request, loading = $("#loading-fleetwatch-data"),
-    //     requestData = {
-    //         type: "GET",
-    //         dataType: "JSON",
-    //         url: baseUrl + "/api/flight-watch/ajax-get-range",
-    //         data: {
-    //             airport_id: airportIDs,
-    //             airline_id: airlineIDs,
-    //             start_date: start_visible_time,
-    //             end_date:   end_visible_time,
-    //             flight_tracker : true,
-    //         }
-    //     };
-
-    // loading.show();
-    // request = $.ajax(requestData);
-    // request.done(function (data) {
-    //     if (typeof data.success !== "undefined") {
-    //         var jsonData = data.jsonData,
-    //             flights = prepareDataForTimeline(jsonData, true);
-
-    //         if (flights.length) {
-    //             timeline.setData(flights);
-    //             timeline.redraw();
-
-    //             // Update Flight tracker
-    //             // updateFlightTracker(data);
-    //         }
-    //     } else {
-    //         toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
-    //     }
-    //     $("#start_visible_period").val(start_visible_time);
-    //     $("#end_visible_period").val(end_visible_time);
-
-    // });
-    // request.fail(function (jqXHR, textStatus) {
-    //     toastr.error("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
-    // });
-    // request.always(function () {
-    //     loading.hide();
-    // });
 }
 
 async function fetchFlightWatchData(requestData) {
+    // sessionStorage.removeItem('timelineData');
+    
     if(!intervalTL){
-        startIntervalTL();
+        startInterval();
     }
     // var loading = $("#loading-fleetwatch-data");
 
@@ -698,13 +677,10 @@ async function fetchFlightWatchData(requestData) {
         if (typeof data.success !== "undefined") {
             var jsonData = data.jsonData,
                 flights = prepareDataForTimeline(jsonData, true);
-
+           
             if (flights.length) {
                 timeline.setData(flights);
                 timeline.redraw();
-
-                // Update Flight tracker
-                // updateFlightTracker(data);
             }
         } else {
             toastr.error(data.text, "Error!", MESSAGE_DANGER, messageBlock);
@@ -718,9 +694,92 @@ async function fetchFlightWatchData(requestData) {
         toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
     } finally {
         $('#loader').hide();
-        // loading.hide();
         loadFlights();
     }
+}
+
+async function loadiTimelineToCache() {
+    let timelineDatas = {}; // Parse existing data or initialize an empty object
+
+    const currentDate = new Date();
+    for (let i = -1; i <= 2; i++) { // Adjusted to -1 (yesterday) to +2 (two days after)
+        const newDate = new Date(currentDate);
+        newDate.setDate(currentDate.getDate() + i);
+
+        const formattedDate = newDate.toISOString().split('T')[0];
+
+        if (timelineDatas[formattedDate]) {
+            continue;
+        }
+
+        try {
+            // Create the request objects for the three endpoints
+            const requestRange = $.ajax({
+                type: "GET",
+                dataType: "JSON",
+                url: baseUrl + "/api/flight-watch/ajax-get-range",
+                data: {
+                    start_date: formattedDate + " 00:00:00",
+                    end_date: formattedDate + " 23:59:59",
+                }
+            });
+
+            const requestFlights = $.ajax({
+                type: "GET",
+                dataType: "JSON",
+                url: baseUrl + "/api/flight-watch/ajax-get-flights",
+                data: {
+                    start_date: formattedDate + " 00:00:00",
+                    end_date: formattedDate + " 23:59:59",
+                }
+            });
+
+            const requestMessages = $.ajax({
+                type: "GET",
+                dataType: "JSON",
+                url: baseUrl + "/api/flight-watch/get-flight-messages",
+                data: {
+                    start_date: formattedDate + " 00:00:00",
+                    end_date: formattedDate + " 23:59:59",
+                }
+            });
+
+            // Wait for all three requests to resolve using Promise.all
+            const [rangeData, flightsData, messagesData] = await Promise.all([
+                requestRange, 
+                requestFlights, 
+                requestMessages
+            ]);
+
+            // Check for success in the responses and build the timelineData object
+            if (typeof rangeData.success !== "undefined" && typeof flightsData.success !== "undefined") {
+                const timelineData = {
+                    timelineFlights: rangeData.jsonData || [],
+                    tableFlights: flightsData.flightTables || [],
+                    tableMessages: messagesData || [] // Assuming no "success" field for messages
+                };
+
+                // Save to timelineDatas
+                timelineDatas[formattedDate] = timelineData;
+
+                // Push the updated data to sessionStorage for every iteration
+                sessionStorage.setItem('timelineData', JSON.stringify(timelineDatas));
+            } else {
+                toastr.error("One of the requests failed.", "Error!", MESSAGE_DANGER, messageBlock);
+            }
+        } catch (error) {
+            // Handle any errors from the AJAX requests
+            toastr.error("Request failed: " + error.statusText, "Error!", MESSAGE_DANGER, messageBlock);
+        }
+    }
+}
+
+function getTimelineData() {
+    const data = sessionStorage.getItem('timelineData');
+    if (data) {
+        return JSON.parse(data);
+    }
+    return null; // No data found
 }
 
 function resetLineSelection(){
