@@ -618,7 +618,7 @@ function startInterval() {
                 }
             }
         });
-    }, 60000);// 3 minutes interval 120000
+    }, 120000);// 3 minutes interval 120000
 }
 
 function updateTimeline () {
