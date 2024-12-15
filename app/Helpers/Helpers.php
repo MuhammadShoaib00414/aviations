@@ -7445,6 +7445,7 @@ if (!function_exists('decimalToTime')) {
                                 $query->where('departure_airport_id', $h_airport)
                                       ->orWhere('arrival_airport_id', $h_airport);
                             })
+                            ->where('is_valid',0)
                             // ->orderBy('std', 'ASC')
                             ->orderByRaw('CAST(SUBSTRING(flight_info, 3) AS UNSIGNED)')
                             ->get();
@@ -7452,16 +7453,36 @@ if (!function_exists('decimalToTime')) {
                  
                         if ($flight_numbers->isNotEmpty()) {
                             foreach ($flight_numbers as $key => $flight_number) {
+
                                 if (array_key_exists($flight_number->id, $records)) {
                                     continue;
                                 }
 
-                                $flight = Flight::with('flightSequence')
+                                /*$flight = Flight::with('flightSequence')
                                     ->where('master_id', $flight_number->id)
                                     ->where('flight_datetime', '<', Carbon::now()->subDays(7))
                                     ->whereNotNull('aircraft_id')
                                     ->whereHas('flightSequence')
                                     ->orderBy('id','DESC')
+                                    ->first();*/
+
+                                $flight = Flight::with('flightSequence')
+                                    ->where('master_id', $flight_number->id)
+                                    ->where('flight_datetime', '<', Carbon::now()->subDays(20))
+                                    ->whereNotNull('aircraft_id')
+                                    ->whereHas('flightSequence', function ($query) {
+                                        $query->whereExists(function ($subQuery) {
+                                            $subQuery->select(DB::raw(1))
+                                                ->from('flight_sequences as pfs')
+                                                ->where(function ($subQuery) {
+                                                    $subQuery->whereColumn('pfs.flight_id', 'flight_sequences.paired_id')
+                                                        ->orWhereColumn('pfs.paired_id', 'flight_sequences.flight_id');
+                                                })
+                                                ->whereColumn('pfs.aircraft_id', 'flight_sequences.aircraft_id');
+                                        });
+                                    })
+                                    ->whereNull('deleted_at')
+                                    ->orderBy('id', 'DESC')
                                     ->first();
 
 
@@ -7472,7 +7493,8 @@ if (!function_exists('decimalToTime')) {
                                        
                                         $paired_flight = FlightSequences::with('flight')->where('paired_id',$flight->id)->first();
                                     
-                                        if (isset($paired_flight->flight->flightNumber)) {
+                                        if (isset($paired_flight->flight->flightNumber) && !array_key_exists($paired_flight->flight->flightNumber->id, $records)) {
+                               
                                             $p_flight_number  =   $paired_flight->flight->flightNumber;
                                             $p_flight_number->paired_id  =   $flight_number->id;
                                             $records[$p_flight_number->id]  = $p_flight_number;
@@ -7480,7 +7502,9 @@ if (!function_exists('decimalToTime')) {
                                         }
                                     } else {
                                         $paired_flight = FlightSequences::with('flight')->where('flight_id',$flight->flightSequence->paired_id)->first();
-                                        if (isset($paired_flight->flight->flightNumber)) {
+                                      
+                                        if (isset($paired_flight->flight->flightNumber) && !array_key_exists($paired_flight->flight->flightNumber->id, $records)) {
+
                                             $p_flight_number  =   $paired_flight->flight->flightNumber;
 
                                             $flight_number->paired_id = $p_flight_number->id;
@@ -7501,7 +7525,8 @@ if (!function_exists('decimalToTime')) {
                 foreach ($records as $record) {
                     // echo $record->id.'.....'.$record->flight_info."......".$record->paired_id."<br>";
                     FlightNumber::where('id', $record->id)->update([
-                        'paired_id' => $record->paired_id
+                        'paired_id' => $record->paired_id,
+                        'is_valid'  =>  1,
                     ]);
                 }
             }
@@ -7968,6 +7993,7 @@ if (!function_exists('decimalToTime')) {
                                     ) {
                                         if (!empty($p->flightNumber) && $p->flightNumber->paired_id == null) {
                                             $fn = FlightNumber::select('id','flight_info')->where('paired_id',$p->master_id)->first();
+                                        
                                             if (!empty($fn)) {
                                                 $pairedFlight = $flights
                                                     ->filter(function ($flight) use ($fn, $p) {
@@ -8037,11 +8063,11 @@ if (!function_exists('decimalToTime')) {
                     }
                 }
 
-                /*foreach ($records as $key => $record) {
+                foreach ($records as $key => $record) {
                     $paired_id = $record->paired_id??"NULL";
-                    echo $record->flight_datetime.'.....'.$record->id.'.....'.$record->flight_info.'....'.$paired_id.'....'.$record->row.'.....'.$record->col;
-                    echo "<br>";
-                }*/
+                    // echo $record->flight_datetime.'.....'.$record->id.'.....'.$record->flight_info.'....'.$paired_id.'....'.$record->row.'.....'.$record->col;
+                    // echo "<br>";
+                }
                 
                 //Insert Or Update in Flight Sequence Begin
                     foreach ($records as $key => $flight) {
@@ -8510,7 +8536,7 @@ if (!function_exists('decimalToTime')) {
 
 
             }
-                \App\Models\Admin\SequenceFlag::where('id',1)->update(['sequence_flag' =>1]);
+            \App\Models\Admin\SequenceFlag::where('id',1)->update(['sequence_flag' =>1]);
         }
     }
 
