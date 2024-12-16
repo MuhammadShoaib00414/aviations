@@ -723,6 +723,8 @@
                 },
                 {
                     title: 'Airports',
+                    data: 'airports',
+                    visible: group_by_airport,
                     data: 'airports'
                 },
                 {
@@ -755,6 +757,64 @@
                     // }
                 ];
 
+                if (period === 'monthly' && dateFrom && dateTo) {
+                    var fromMonth = moment(dateFrom).month() + 1;
+                    var fromYear = moment(dateFrom).year();
+                    var toMonth = moment(dateTo).month() + 1;
+                    var toYear = moment(dateTo).year();
+
+                    console.log('fromMonth', fromMonth);
+                    console.log('fromYear', fromYear);
+                    console.log('toMonth', toMonth);
+                    console.log('toYear', toYear);
+
+                    if (fromYear === toYear) {
+                        for (var i = fromMonth; i <= toMonth; i++) {
+                            var monthYear = moment([fromYear, i - 1]).format('MMM, YYYY');
+                            var columnKey = 'flights_' + i + '_' + fromYear;
+
+                            columns.push({
+                                data: columnKey,
+                                title: monthYear,
+                            });
+                        }
+                    } else {
+                        for (var i = fromYear; i <= toYear; i++) {
+                            if (i === fromYear) {
+                                for (var j = fromMonth; j <= 12; j++) {
+                                    var monthYear = moment([i, j - 1]).format('MMM, YYYY');
+                                    var columnKey = 'flights_' + j + '_' + i;
+
+                                    columns.push({
+                                        data: columnKey,
+                                        title: monthYear,
+                                    });
+                                }
+                            } else if (i === toYear) {
+                                for (var j = 1; j <= toMonth; j++) {
+                                    var monthYear = moment([i, j - 1]).format('MMM, YYYY');
+                                    var columnKey = 'flights_' + j + '_' + i;
+
+                                    columns.push({
+                                        data: columnKey,
+                                        title: monthYear,
+                                    });
+                                }
+                            } else {
+                                for (var j = 1; j <= 12; j++) {
+                                    var monthYear = moment([i, j - 1]).format('MMM, YYYY');
+                                    var columnKey = 'flights_' + j + '_' + i;
+
+                                    columns.push({
+                                        data: columnKey,
+                                        title: monthYear,
+                                    });
+                                }
+                            }
+                        }
+                    }
+                }
+
                 if (period === 'monthly') {
                     var monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct',
                         'Nov', 'Dec'
@@ -775,8 +835,8 @@
                             });
                         });
                     } else {
-                        alert('Please select at least one month and one year.');
-                        return;
+                        // alert('Please select at least one month and one year.');
+                        // return;
                     }
                 }
 
@@ -795,7 +855,53 @@
                 //     }
                 // }
 
+                // console.log('period', period,'group_by_airport',dateFrom,'to_Date',dateTo);
+
+                // if (period === 'quarterly') {
+                //     if (selectedYears && selectedYears.length > 0) {
+                //         selectedYears.forEach(function (year) {
+                //             for (var quarter = 1; quarter <= 4; quarter++) {
+                //                 columns.push({
+                //                     data: 'flights_Q' + quarter + '_' + year,
+                //                     title: 'Q' + quarter + ', ' + year
+                //                 });
+                //             }
+                //         });
+                //     } else {
+                //         // alert('Please select at least one year.');
+                //         // return;
+                //     }
+                // }
+
+                if (period === 'quarterly' && dateFrom && dateTo) {
+                    // Calculate selectedYears from dateFrom and dateTo
+                    const fromYear = new Date(dateFrom).getFullYear();
+                    const toYear = new Date(dateTo).getFullYear();
+                    const selectedYears = [];
+
+                    for (let year = fromYear; year <= toYear; year++) {
+                        selectedYears.push(year);
+                    }
+
+                    console.log('selectedYears:', selectedYears);
+
+                    if (selectedYears && selectedYears.length > 0) {
+                        selectedYears.forEach(year => {
+                            for (let quarter = 1; quarter <= 4; quarter++) {
+                                columns.push({
+                                    data: `flights_Q${quarter}_${year}`,
+                                    title: `Q${quarter}, ${year}`
+                                });
+                            }
+                        });
+                    } else {
+                        // alert('Please select a valid date range.');
+                        // return;
+                    }
+                }
+
                 if (period === 'quarterly') {
+                    console.log('selectedYears abcd', selectedYears);
                     if (selectedYears && selectedYears.length > 0) {
                         selectedYears.forEach(function (year) {
                             for (var quarter = 1; quarter <= 4; quarter++) {
@@ -806,11 +912,11 @@
                             }
                         });
                     } else {
-                        alert('Please select at least one year.');
-                        return;
+                        // alert('Please select at least one year.');
+                        // return;
                     }
                 }
-                if (period === 'weekly') {
+                if (period === 'weekly' && !dateFrom && !dateTo) {
                     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
                         const selectedYear = selectedYears;
                         const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -853,6 +959,59 @@
                 }
 
 
+                if (period === 'weekly' && dateFrom && dateTo) {
+                    const fromYear = new Date(dateFrom).getFullYear();
+                    const fromMonth = new Date(dateFrom).getMonth() + 1;
+                    const toYear = new Date(dateTo).getFullYear();
+                    const toMonth = new Date(dateTo).getMonth() + 1;
+
+                    const selectedYears = [];
+                    for (let year = fromYear; year <= toYear; year++) {
+                        selectedYears.push(year);
+                    }
+
+                    const selectedMonths = [];
+                    for (let month = fromMonth; month <= toMonth; month++) {
+                        selectedMonths.push(month);
+                    }
+
+                    const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+                    let globalWeekNumber = 1; // Week counter across all selected months
+
+                    selectedYears.forEach(year => {
+                        selectedMonths.forEach(month => {
+                            const daysInMonth = new Date(year, month, 0).getDate();
+                            const firstDay = new Date(year, month - 1, 1);
+                            const weeksInMonth = Math.ceil((daysInMonth + firstDay.getDay()) / 7);
+
+                            for (let week = 1; week <= weeksInMonth; week++) {
+                                // Calculate start day and end day of the week
+                                const startDay = 1 + (week - 1) * 7; // Start day for the week
+                                const endDay = Math.min(startDay + 6, daysInMonth); // End day for the week
+
+                                // Format dates for title
+                                const startFormatted = `${String(startDay).padStart(2, '0')}${monthNames[month - 1]}`;
+                                const endFormatted = `${String(endDay).padStart(2, '0')}${monthNames[month - 1]}${year.toString().slice(2)}`;
+
+                                // Generate the title in required format
+                                const title = `WK ${String(globalWeekNumber).padStart(2, '0')} / ${startFormatted} - ${endFormatted}`;
+
+                                // Match with server keys (logic unchanged)
+                                const weekKey = `week_${month}_${week}_${year}`;
+                                columns.push({
+                                    data: weekKey,
+                                    title: title
+                                });
+
+                                globalWeekNumber++; // Increment global week counter
+                            }
+                        });
+                    });
+                }
+
+
+
 
                 // if (period === 'weekdays') {
                 //     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
@@ -884,7 +1043,7 @@
                 //         return;
                 //     }
                 // }
-                if (period === 'weekdays') {
+                if (period === 'weekdays' && !dateFrom && !dateTo) {
                     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
                         const weekdayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 
@@ -902,23 +1061,118 @@
                         //     title: 'Total Flights',
                         // });
                     } else {
-                        alert('Please select at least one month and one year.');
-                        return;
+                        // alert('Please select at least one month and one year.');
+                        // return;
+                    }
+                }
+                if (period === 'weekdays' && dateFrom && dateTo) {
+
+                    const fromDate = new Date(dateFrom);
+                    const toDate = new Date(dateTo);
+                    const selectedMonths = [];
+                    const selectedYears = [];
+
+                    for (let date = fromDate; date <= toDate; date = new Date(date.setDate(date.getDate() + 1))) {
+                        const month = date.getMonth() + 1;
+                        const year = date.getFullYear();
+
+                        if (!selectedMonths.includes(month)) {
+                            selectedMonths.push(month);
+                        }
+
+                        if (!selectedYears.includes(year)) {
+                            selectedYears.push(year);
+                        }
+                    }
+                    if (selectedMonths.length > 0 && selectedYears.length > 0) {
+                        const weekdayNames = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+
+                        // Add columns for weekdays
+                        weekdayNames.forEach(weekday => {
+                            columns.push({
+                                data: weekday,
+                                title: weekday,
+                            });
+                        });
+
+                        // Add column for total flights
+                        // columns.push({
+                        //     data: 'total_flights',
+                        //     title: 'Total Flights',
+                        // });
+                    } else {
+
+                    }
+                }
+
+                if (period === 'daily') {
+                    console.log('Step 1: Checking if period is daily');
+                    console.log('period', period);
+                    
+                    console.log('Step 2: Logging selected months and years');
+                    console.log('selectedMonths', selectedMonths);
+                    console.log('selectedYears', selectedYears);
+
+                    if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
+                        console.log('Step 3: Initializing columns');
+                        let columnTitles = []; // Initialize columns
+
+                        selectedYears.forEach(function (year) {
+                            console.log('Step 4: Iterating over selected years', year);
+
+                            selectedMonths.forEach(function (month) {
+                                console.log('Step 5: Iterating over selected months', month);
+
+                                let daysInMonth = new Date(year, month, 0).getDate();
+                                console.log('Step 6: Number of days in month', daysInMonth);
+
+                                for (let day = 1; day <= daysInMonth; day++) {
+                                    console.log('Step 7: Iterating over days', day);
+
+                                    let date = new Date(year, month - 1, day);
+                                    let formattedDate = date.toISOString().split('T')[0].replace(/-/g, '_');
+                                    let columnTitle = date.toLocaleDateString('en-US', {
+                                        day: '2-digit',
+                                        month: 'short',
+                                        year: 'numeric',
+                                    });
+
+                                    console.log('Step 8: Checking if column title exists', columnTitle);
+
+                                    if (!columnTitles.includes(columnTitle)) {
+                                        columnTitles.push(columnTitle);
+                                        columns.push({
+                                            data: formattedDate,
+                                            title: columnTitle,
+                                            visible: true,
+                                        });
+
+                                        console.log('Step 9: Added new column title and column data', columnTitle, formattedDate);
+                                    }
+                                }
+                            });
+                        });
                     }
                 }
 
                 // if (period === 'daily') {
-                //     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears
-                //         .length > 0) {
-                //         selectedYears.forEach(function (year) {
-                //             selectedMonths.forEach(function (month) {
-                //                 var daysInMonth = new Date(year, month, 0)
-                //                     .getDate(); // Get number of days in the month
+                //     if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
+                //         // Check if selected months and years are valid
+                //         const validMonths = selectedMonths.filter(month => month >= 1 && month <= 12);
+                //         const validYears = selectedYears.filter(year => year >= 2018 && year <= new Date().getFullYear());
+
+                //         if (validMonths.length === 0 || validYears.length === 0) {
+                //             alert('Please select at least one valid month and one valid year.');
+                //             return;
+                //         }
+
+                //         validYears.forEach(function (year) {
+                //             validMonths.forEach(function (month) {
+                //                 var daysInMonth = new Date(year, month, 0).getDate(); // Get number of days in the month
 
                 //                 for (var day = 1; day <= daysInMonth; day++) {
                 //                     var date = new Date(year, month - 1, day);
-                //                     var formattedDate = date.toISOString().split('T')[0]
-                //                         .replace(/-/g, '_'); // e.g., 2024_01_01
+                //                     var formattedDate = date.toISOString().split('T')[0].replace(/-/g, '_'); // e.g., 2024_01_01
                 //                     var columnTitle = date.toLocaleDateString('en-US', {
                 //                         day: '2-digit',
                 //                         month: 'short',
@@ -937,43 +1191,6 @@
                 //         return;
                 //     }
                 // }
-
-                if (period === 'daily') {
-                    if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
-                        // Check if selected months and years are valid
-                        const validMonths = selectedMonths.filter(month => month >= 1 && month <= 12);
-                        const validYears = selectedYears.filter(year => year >= 2018 && year <= new Date().getFullYear());
-
-                        if (validMonths.length === 0 || validYears.length === 0) {
-                            alert('Please select at least one valid month and one valid year.');
-                            return;
-                        }
-
-                        validYears.forEach(function (year) {
-                            validMonths.forEach(function (month) {
-                                var daysInMonth = new Date(year, month, 0).getDate(); // Get number of days in the month
-
-                                for (var day = 1; day <= daysInMonth; day++) {
-                                    var date = new Date(year, month - 1, day);
-                                    var formattedDate = date.toISOString().split('T')[0].replace(/-/g, '_'); // e.g., 2024_01_01
-                                    var columnTitle = date.toLocaleDateString('en-US', {
-                                        day: '2-digit',
-                                        month: 'short',
-                                        year: 'numeric',
-                                    });
-
-                                    columns.push({
-                                        data: formattedDate,
-                                        title: columnTitle,
-                                    });
-                                }
-                            });
-                        });
-                    } else {
-                        alert('Please select at least one month and one year.');
-                        return;
-                    }
-                }
 
 
 
