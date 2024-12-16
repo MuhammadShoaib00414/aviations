@@ -844,29 +844,12 @@
                             </a>
                         </div>
 
-                        {{-- <div class="m-demo__preview m-demo__preview--btn mb-3 text-dark">
-                            <button type="button" id="all_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark  filterBtn" style="margin-left: 0px!important;">All</button>
-
-                            <button type="button" id="arrival_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Arrivals</button>
-
-                            <button type="button" id="departure_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 bntActive text-dark filterBtn">Departures</button>
-
-                            <button type="button" id="cancelled_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Cancelled</button>
-
-                            <a href="{{route('flight-watch')}}" target="_blank">
-                            <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
-                                Watch</button>
-                            </a>
-                        </div> --}}
-
-
                     </div>
                     <div class="tab-content">
                         <!-- All Flights Begin -->
                             <div class="tab-pane bg-color-white w-100 allFlightTab" id="AllFlightTab">
                                 <form class="w-100 position-relative py-3 px-2" autocomplete="off">
-                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchAllFlight" name="search" value="" placeholder="Filter">
+                                    <input type="text" class="py-2 w-100 px-2 rounded" id="searchAllFlight" name="search" value="" placeholder="Search">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
                                     <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
@@ -898,8 +881,7 @@
                         <!-- Arrival Flights Begin -->
                             <div class="tab-pane bg-color-white w-100 arrivalFlightTab" id="ArrivalsFlightTab">
                                 <form class="w-100 position-relative py-3 px-2" autocomplete="off">
-                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchArrivalsFlight" name="search" value="" placeholder="Filter">
+                                    <input type="text" class="py-2 w-100 px-2 rounded" id="searchArrivalsFlight" name="search" value="" placeholder="Search">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
                                     <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
@@ -932,8 +914,7 @@
                         <!-- Departure Flights Begin -->
                             <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
                                 <form class="w-100 position-relative py-3 px-2" autocomplete="off">
-                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchDeparturesFlight" name="search" value="" placeholder="Filter">
+                                    <input type="text" class="py-2 w-100 px-2 rounded" id="searchDeparturesFlight" name="search" value="" placeholder="Search">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
                                     <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
@@ -966,8 +947,7 @@
                         <!-- Cancelled Flights Begin -->
                             <div class="tab-pane bg-color-white w-100 cancelledFlightTab" id="CancelledFlightTab">
                                 <form class="w-100 position-relative py-3 px-2" autocomplete="off">
-                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchCancelledFlight" name="search" value="" placeholder="Filter">
+                                    <input type="text" class="py-2 w-100 px-2 rounded" id="searchCancelledFlight" name="search" value="" placeholder="Search">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
                                     <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"

@@ -15,6 +15,7 @@ class TRC extends Model
 
     protected $fillable = [
         'name',
+        'mobile',
         'remarks',
         'crew',
         'pantry',

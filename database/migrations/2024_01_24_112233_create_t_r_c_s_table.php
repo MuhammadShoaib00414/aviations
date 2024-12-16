@@ -16,6 +16,8 @@ return new class extends Migration
      
             $table->unsignedBigInteger('flight_id')->nullable();
             $table->string('name')->nullable();
+            $table->string('mobile')->nullable();
+
             $table->string('remarks')->nullable();
             $table->string('crew')->nullable();
             $table->string('pantry')->nullable();
