@@ -50,10 +50,9 @@
             </div>
             <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 ">
                 <div class="input-group">
-                    <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="group_id">
-                        <option value="" selected >Select Department</option>
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
                         @foreach ($departments as $department)
-                            <option value="{{ $department->id }}">{{ $department->name }}</option>
+                            <option value="{{ $department->id }}" class="group-option" >{{ $department->name }}</option>
                         @endforeach
                     </select>
                     <label class="user-label">Department</label>
@@ -179,6 +178,12 @@
                 templateResult: formatAirlineOption,
                 templateSelection: formatAirlineOption
             });
+            
+            $('#group_id').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatGroupOption,
+                templateSelection: formatGroupOption
+            });
 
             $('#airport').select2({
                 dropdownAutoWidth: true,
@@ -193,6 +198,16 @@
                 }
                 var $option = $(
                     '<div class="airline-option">' +option.text +'</div>'
+                );
+                return $option;
+            }
+            
+            function formatGroupOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="group-option">' +option.text +'</div>'
                 );
                 return $option;
             }
@@ -211,6 +226,16 @@
             }
 
             jQuery('#airline').on('change', function() {
+                const $select = $(this);
+                const numSelected = $select.select2('data').length;
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            });
+            
+            jQuery('#group_id').on('change', function() {
                 const $select = $(this);
                 const numSelected = $select.select2('data').length;
                 if (numSelected > 0) {

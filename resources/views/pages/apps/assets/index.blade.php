@@ -43,7 +43,7 @@
             </ul>
         </div>
         <div class="col-lg-2 d-flex justify-content-end">
-            <a href="{{url('Admin-Inventory')}}" target="_blank">
+            <a href="{{ url('Admin-Inventory') }}" target="_blank">
                 <button class="submitButton w-150px" fdprocessedid="4h9q9">Asset Inventory Report</button>
             </a>
             {{-- <a href="{{url('Admin-Inventory')}}" target="_blank">
@@ -55,7 +55,7 @@
         <div class="tab-pane fade show active" id="Staff-Assets" role="tabpanel">
             <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewAsset">
+                    data-bs-target="#addNewAsset" id="addAsset">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add New Assets
                 </button>
@@ -153,6 +153,9 @@
                             <th class="text-center align-middle text-nowrap px-5">Warranty Expiry Date</th>
                             <th class="text-center align-middle text-nowrap px-5">Purchase Cost/Value</th>
                             <th class="text-center align-middle text-nowrap px-5">Condition </th>
+                            <th class="text-center align-middle text-nowrap px-5">Current Location </th>
+                            <th class="text-center align-middle text-nowrap px-5">Authorised By </th>
+                            <th class="text-center align-middle text-nowrap px-5">Recieve By </th>
                             <th class="text-center align-middle text-nowrap px-5">Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Position</th>
                             <th class="text-center align-middle text-nowrap px-5">Accountability</th>
@@ -181,6 +184,9 @@
                             <td class="">2026-01-14</td>
                             <td class="">$1,200</td>
                             <td class="">New</td>
+                            <td class="">FRA</td>
+                            <td class="">Linana Dispaci</td>
+                            <td class="">Orge Mathew</td>
                             <td class="">Head Office (HDQ)</td>
                             <td class="">Manager Operational Safety and Quality</td>
                             <td class="">Linea Keblucia</td>
@@ -195,7 +201,7 @@
                                 <div class="btn-group btn-group-sm" role="group">
                                     <button class="editBtn rounded-start w-45px">Edit</button>
                                     <button class="darkbluebg  text-white border-0 w-65px" data-bs-toggle="modal"
-                                    data-bs-target="#UnassignStaff">Unassign</button>
+                                        data-bs-target="#UnassignStaff">Unassign</button>
                                     <button class="deleteBtn rounded-end w-45px">Delete</button>
                                 </div>
                             </td>
@@ -214,6 +220,9 @@
                             <td class="">2025-10-01</td>
                             <td class="">$1,300</td>
                             <td class="">New</td>
+                            <td class="">FRA</td>
+                            <td class="">Linana Dispaci</td>
+                            <td class="">Orge Mathew</td>
                             <td class="">Operations Control Center (OCC)</td>
                             <td class="">Operation Control Center - Controller</td>
                             <td class="">Ander Romaniaka</td>
@@ -228,7 +237,7 @@
                                 <div class="btn-group btn-group-sm" role="group">
                                     <button class="editBtn rounded-start w-45px">Edit</button>
                                     <button class="blueBtn w-65px" data-bs-toggle="modal"
-                                        data-bs-target="#allocateStaff">Assign</button>
+                                        data-bs-target="#allocateStaff" id="assignToStaff">Assign</button>
                                     <button class="deleteBtn rounded-end w-45px">Delete</button>
                                 </div>
                             </td>
@@ -247,6 +256,9 @@
                             <td class="">2027-01-10</td>
                             <td class="">$30,000</td>
                             <td class="">New</td>
+                            <td class="">FRA</td>
+                            <td class="">Linana Dispaci</td>
+                            <td class="">Orge Mathew</td>
                             <td class="">Head Office (HDQ)</td>
                             <td class="">Director Operations</td>
                             <td class="">Carmelio Foller</td>
@@ -261,7 +273,7 @@
                                 <div class="btn-group btn-group-sm" role="group">
                                     <button class="editBtn rounded-start w-45px">Edit</button>
                                     <button class="darkbluebg  text-white border-0 w-65px" data-bs-toggle="modal"
-                                    data-bs-target="#UnassignStaff">Unassign</button>
+                                        data-bs-target="#UnassignStaff">Unassign</button>
                                     <button class="deleteBtn rounded-end w-45px">Delete</button>
                                 </div>
                             </td>
@@ -803,7 +815,7 @@
         <div class="tab-pane fade" id="AssetType" role="tabpanel">
             <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
-                    data-bs-target="#addNewType">
+                    data-bs-target="#addNewType" id="addAssetType">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
                     Add New Asset Type
                 </button>
@@ -817,8 +829,8 @@
                 </div>
                 <div class="col-sm-5 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                            data-kt-menu-placement="bottom-end">
+                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
+                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -1047,15 +1059,15 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-250px">Purchase Date</label>
                             <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded datepicker"
-                                    value="">
+                                <input required="" type="text" autocomplete="off"
+                                    class="input rounded datepicker" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-250px">Warranty Date</label>
                             <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded datepicker"
-                                    value="">
+                                <input required="" type="text" autocomplete="off"
+                                    class="input rounded datepicker" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
@@ -1067,6 +1079,27 @@
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-250px">Condition</label>
+                            <div class="input-group">
+                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Current Location</label>
+                            <div class="input-group">
+                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Authorised By</label>
+                            <div class="input-group">
+                                <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 d-flex mt-4">
+                            <label class="w-250px">Purchased By</label>
                             <div class="input-group">
                                 <input required="" type="text" autocomplete="off" class="input rounded"
                                     value="">
@@ -1141,9 +1174,10 @@
                                             <option value="">Select Equipment Type</option>
                                             <option value="5">Ground Support Equipment</option>
                                         </select>
-                                        <button type="button" class=" bg-transparent border-0 pe-0" data-bs-toggle="modal"
-                                            data-bs-target="#addNewType">
-                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                        <button type="button" class=" bg-transparent border-0 pe-0"
+                                            data-bs-toggle="modal" data-bs-target="#addNewType">
+                                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+                                                class="icon">
                                                 <path
                                                     d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
                                                     stroke-width="1.5"></path>
@@ -1213,16 +1247,16 @@
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-150px">Company Name</label>
-                                    <div class="input-group w-200px">
+                                    <div class="input-group w-200px h-25px">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
+                                            class="input rounded w-200px h-25px" value="">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-150px">Asset Location</label>
-                                    <div class="input-group w-200px">
+                                    <div class="input-group w-200px h-25px">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
+                                            class="input rounded w-200px h-25px" value="">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
@@ -1234,30 +1268,30 @@
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-150px">Assigned Department</label>
-                                    <div class="input-group w-200px">
+                                    <div class="input-group w-200px h-25px">
                                         <select required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value=""></select>
+                                            class="input rounded w-200px h-25px" value=""></select>
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-150px">Assigned Position</label>
-                                    <div class="input-group w-200px">
+                                    <div class="input-group w-200px h-25px">
                                         <select required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value=""></select>
+                                            class="input rounded w-200px h-25px" value=""></select>
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-150px">Assigned Employee</label>
-                                    <div class="input-group w-200px">
+                                    <div class="input-group w-200px h-25px">
                                         <select required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value=""></select>
+                                            class="input rounded w-200px h-25px" value=""></select>
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-150px">Assignment Date</label>
-                                    <div class="input-group w-200px">
+                                    <div class="input-group w-200px h-25px">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px datepicker" value="">
+                                            class="input rounded w-200px h-25px datepicker" value="">
                                     </div>
                                 </div>
                             </div>
@@ -1475,8 +1509,8 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-250px">Return Date</label>
                             <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded datepicker"
-                                    value="">
+                                <input required="" type="text" autocomplete="off"
+                                    class="input rounded datepicker" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
@@ -1523,7 +1557,7 @@
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="button"
+                    <button type="button" id="typeBackBtn"
                         class="submitButton submitButton-red d-flex justify-content-between align-items-center"
                         data-bs-toggle="modal" data-bs-target="#addNewAsset"><i
                             class="fa-arrow-left fa-solid"></i> Back</button>
@@ -1550,10 +1584,9 @@
                 </div>
                 <div class="modal-body py-2">
                     <div class="d-flex mt-3">
-                        <input class="h-15px w-15px"  type="checkbox" name="flexCheckDefault"
+                        <input class="h-15px w-15px" type="checkbox" name="flexCheckDefault"
                             id="flexCheckDefault" value="">
-                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
-                            for="flexCheckDefault">
+                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="flexCheckDefault">
                             Asset Accountability
                         </label>
                     </div>
@@ -1601,10 +1634,9 @@
                         </div>
                     </div>
                     <div class="d-flex mt-3">
-                        <input class="h-15px w-15px"  type="checkbox" name="flexCheckDefault"
+                        <input class="h-15px w-15px" type="checkbox" name="flexCheckDefault"
                             id="flexCheckDefault" value="">
-                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
-                            for="flexCheckDefault">
+                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="flexCheckDefault">
                             Asset assign to staff
                         </label>
                     </div>
@@ -1646,15 +1678,15 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-250px">Assigning Date</label>
                             <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded datepicker"
-                                    value="">
+                                <input required="" type="text" autocomplete="off"
+                                    class="input rounded datepicker" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-250px">Review Date</label>
                             <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded datepicker"
-                                    value="">
+                                <input required="" type="text" autocomplete="off"
+                                    class="input rounded datepicker" value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
@@ -1669,7 +1701,7 @@
                 <div class="modal-footer pt-0">
                     <button type="button"
                         class="submitButton submitButton-red d-flex justify-content-between align-items-center"
-                        data-bs-toggle="modal" data-bs-target="#addNewAsset"><i
+                        data-bs-toggle="modal" data-bs-target="#addNewAsset" id="BackBtn"><i
                             class="fa-arrow-left fa-solid"></i> Back</button>
                     <button type="button"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
@@ -1679,22 +1711,29 @@
         </div>
     </div>
     @push('scripts')
-    <script>
-        $(document).ready(function () {
-            // When the Yes radio button is clicked
-            $("#flexRadioDefault2").on("change", function () {
-                if ($(this).is(":checked")) {
-                    $("#nextButton").removeClass("disabled").removeAttr("disabled");
-                }
+        <script>
+            $(document).ready(function() {
+                $("#flexRadioDefault2").on("change", function() {
+                    if ($(this).is(":checked")) {
+                        $("#nextButton").removeClass("disabled").removeAttr("disabled");
+                    }
+                });
+                $("#flexRadioDefault1").on("change", function() {
+                    if ($(this).is(":checked")) {
+                        $("#nextButton").addClass("disabled").attr("disabled", "true");
+                    }
+                });
+                $('#assignToStaff').on('click', function() {
+                    $('#BackBtn').addClass('d-none');
+                });
+                $('#addAssetType').on('click', function() {
+                    $('#typeBackBtn').addClass('d-none');
+                });
+                $('#addAsset').on('click', function() {
+                    $('#BackBtn').removeClass('d-none');
+                    $('#typeBackBtn').removeClass('d-none');
+                });
             });
-
-            // When the No radio button is clicked
-            $("#flexRadioDefault1").on("change", function () {
-                if ($(this).is(":checked")) {
-                    $("#nextButton").addClass("disabled").attr("disabled", "true");
-                }
-            });
-        });
-    </script>
-        @endpush
+        </script>
+    @endpush
 </x-default-layout>
