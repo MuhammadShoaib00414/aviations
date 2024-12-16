@@ -957,7 +957,7 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.turn_report_type !== null) {
-                                    arrivalStatus = row.turn_report_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.turn_report_type + '</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">' + row.turn_report_type + '</span>';
+                                    arrivalStatus = row.turn_report_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.turn_report_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.turn_report_type + '</span>';
                                 }
 
                                 return row.turn_report_time + '<br>' + arrivalStatus;
@@ -972,7 +972,7 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.turn_release_type !== null) {
-                                    arrivalStatus = row.turn_release_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.turn_release_type + '</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">' + row.turn_release_type + '</span>';
+                                    arrivalStatus = row.turn_release_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.turn_release_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.turn_release_type + '</span>';
                                 }
 
                                 return row.turn_release_time + '<br>' + arrivalStatus;
@@ -997,7 +997,7 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.arr_report_type !== null) {
-                                    arrivalStatus = row.arr_report_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.arr_report_type + '</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">' + row.arr_report_type + '</span>';
+                                    arrivalStatus = row.arr_report_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.arr_report_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.arr_report_type + '</span>';
                                 }
 
                                 return row.arr_report_time + '<br>' + arrivalStatus;
@@ -1012,7 +1012,7 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.arr_release_type !== null) {
-                                    arrivalStatus = row.arr_release_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.arr_release_type + '</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">' + row.arr_release_type + '</span>';
+                                    arrivalStatus = row.arr_release_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.arr_release_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.arr_release_type + '</span>';
                                 }
 
                                 return row.arr_release_time + '<br>' + arrivalStatus;
@@ -1037,7 +1037,7 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.dep_report_type !== null) {
-                                    arrivalStatus = row.dep_report_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.dep_report_type + '</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">' + row.dep_report_type + '</span>';
+                                    arrivalStatus = row.dep_report_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.dep_report_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.dep_report_type + '</span>';
                                 }
 
                                 return row.dep_report_time + '<br>' + arrivalStatus;
@@ -1052,7 +1052,7 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.dep_release_type !== null) {
-                                    arrivalStatus = row.dep_release_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.dep_release_type + '</span>' : '<span class="deleteBtn rounded p-1 text-light fw-normal fs-10">' + row.dep_release_type + '</span>';
+                                    arrivalStatus = row.dep_release_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.dep_release_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.dep_release_type + '</span>';
                                 }
 
                                 return row.dep_release_time + '<br>' + arrivalStatus;
