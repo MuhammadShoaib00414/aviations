@@ -787,6 +787,19 @@
         .w-72px{
             width:72px !important;
         }
+        #allArrivalsFlightTable tr,
+        #allDeparturesFlightTable tr,
+        #allFlightTable tr,
+        #cancelledFlightTable tr{
+            background-color: transparent !important
+        }
+        #allArrivalsFlightTable th,
+        #allDeparturesFlightTable th,
+        #allFlightTable th,
+        #cancelledFlightTable th{
+            background-color: transparent !important
+        }
+
     </style>
 
     @endpush

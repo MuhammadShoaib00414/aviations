@@ -809,24 +809,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
         Route::put('airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline']);
         Route::delete('airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline']);
-        
+
         // Airport Routes
         Route::get('airports', [TelephoneDirectoryController::class, 'indexAirports'])->name('telephone-directory-airports');
         Route::post('airports', [TelephoneDirectoryController::class, 'storeAirport']);
         Route::put('airports/{id}', [TelephoneDirectoryController::class, 'updateAirport']);
         Route::delete('airports/{id}', [TelephoneDirectoryController::class, 'destroyAirport']);
-        
-        // Supplier Routes
-        Route::get('suppliers', [TelephoneDirectoryController::class, 'indexSuppliers'])->name('telephone-directory-suppliers');
-        Route::post('suppliers', [TelephoneDirectoryController::class, 'storeSupplier']);
-        Route::put('suppliers/{id}', [TelephoneDirectoryController::class, 'updateSupplier']);
-        Route::delete('suppliers/{id}', [TelephoneDirectoryController::class, 'destroySupplier']);
-        
-        // Staff Routes
-        Route::get('staff', [TelephoneDirectoryController::class, 'indexStaff'])->name('telephone-directory-staff');
-        Route::post('staff', [TelephoneDirectoryController::class, 'storeStaff']);
-        Route::put('staff/{id}', [TelephoneDirectoryController::class, 'updateStaff']);
-        Route::delete('staff/{id}', [TelephoneDirectoryController::class, 'destroyStaff']);
+
     });
 
 

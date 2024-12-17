@@ -21,12 +21,11 @@ return new class extends Migration
             $table->string('address');
             $table->string('type'); // 'airline' or 'airport'
             $table->timestamps();
-            
+
             // Foreign keys
             $table->foreign('airline_id')->references('id')->on('airlines')->onDelete('cascade');
             $table->foreign('airport_id')->references('id')->on('airports')->onDelete('cascade');
         });
-        
     }
 
     /**
