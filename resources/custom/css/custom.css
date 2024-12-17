@@ -506,7 +506,7 @@ table.dataTable thead tr>.dtfc-fixed-left{
 input:valid,
 select:valid {
     outline: none;
-    border: 1.5px solid #032e66;
+    border: 1px solid #032e66;
 }
 .input:focus ~ label,
 input:valid ~ label,
