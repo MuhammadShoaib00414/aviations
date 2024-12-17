@@ -3609,7 +3609,6 @@ $mhb_dhr
 
     public function trc_save(Request $request)
     {
-       dd($request->all());
         $flight_id =  $request->flight_id;
 
         $trc_exist = TRC::where('flight_id', $flight_id)->first();
@@ -3617,6 +3616,12 @@ $mhb_dhr
         if ($trc_exist) {
             if (!is_null($request->name)) {
                 $trc_exist->name = $request->name;
+            }
+            if (!is_null($request->mobile)) {
+                $trc_exist->mobile = $request->mobile;
+            }
+            if (!is_null($request->remarks)) {
+                $trc_exist->remarks = $request->remarks;
             }
             if (!is_null($request->gate_trc)) {
                 $trc_exist->gate_trc = $request->gate_trc;
@@ -3629,9 +3634,6 @@ $mhb_dhr
             }
             if (!is_null($request->pos_trc)) {
                 $trc_exist->pos_trc = $request->pos_trc;
-            }
-            if (!is_null($request->remarks)) {
-                $trc_exist->remarks = $request->remarks;
             }
             if (!is_null($request->crew)) {
                 $trc_exist->crew = $request->crew;
@@ -3718,6 +3720,15 @@ $mhb_dhr
             $trc_exist->save();
         } else {
             $trc = new TRC();
+            if (!is_null($request->name)) {
+                $trc->name = $request->name;
+            }
+            if (!is_null($request->mobile)) {
+                $trc->mobile = $request->mobile;
+            }
+            if (!is_null($request->remarks)) {
+                $trc->remarks = $request->remarks;
+            }
             if (!is_null($request->gate_trc)) {
                 $trc->gate_trc = $request->gate_trc;
             }
@@ -3729,12 +3740,6 @@ $mhb_dhr
             }
             if (!is_null($request->pos_trc)) {
                 $trc->pos_trc = $request->pos_trc;
-            }
-            if (!is_null($request->name)) {
-                $trc->name = $request->name;
-            }
-            if (!is_null($request->remarks)) {
-                $trc->remarks = $request->remarks;
             }
             if (!is_null($request->crew)) {
                 $trc->crew = $request->crew;
@@ -3822,12 +3827,14 @@ $mhb_dhr
             $trc->save();
         }
 
+        $trcname                  =  isset($request->name) ?  ' ' . $request->name  : ' ';
+        $mobile               =  isset($request->mobile) ?  ' ' . $request->mobile  : ' ';
+        $remarks               =  isset($request->remarks) ?  ' ' . $request->remarks  : ' ';
+        
         $gate_trc                  =  isset($request->gate_trc) ?  ' ' . $request->gate_trc  : ' ';
         $stand                  =  isset($request->stand) ?  ' ' . $request->stand  : ' ';
         $baggage_belt                  =  isset($request->baggage_belt) ?  ' ' . $request->baggage_belt  : ' ';
         $pos_trc                  =  isset($request->pos_trc) ?  ' ' . $request->pos_trc  : ' ';
-        $trcname                  =  isset($request->name) ?  ' ' . $request->name  : ' ';
-        $remarks               =  isset($request->remarks) ?  ' ' . $request->remarks  : ' ';
         $crew               =  isset($request->crew) ?  ' ' . $request->crew  : ' ';
         $pantry =  isset($request->pantry) ?  ' ' . $request->pantry  : ' ';
         $uplifted     =  isset($request->uplifted) ?  ' ' . $request->uplifted  : ' ';
@@ -3870,6 +3877,32 @@ $mhb_dhr
             <div class='col-8 '>
                 <div class='lowerTabValue fs-8'>
                 $trcname
+                </div>
+            </div>
+        </div>" : '';
+
+        $my_mobile = isset($request->mobile) ?  " <div class='row'>
+            <div class='col-4 '>
+                <div class='lowerTabLabel fs-8 '>
+                MOBILE NO
+                </div>
+            </div>
+            <div class='col-8 '>
+                <div class='lowerTabValue fs-8'>
+                $mobile
+                </div>
+            </div>
+        </div>" : '';
+
+        $my_remarks = isset($request->remarks) ?  " <div class='row'>
+            <div class='col-4 '>
+                <div class='lowerTabLabel fs-8 '>
+                REMARKS
+                </div>
+            </div>
+            <div class='col-8 '>
+                <div class='lowerTabValue fs-8'>
+                $remarks
                 </div>
             </div>
         </div>" : '';
@@ -3926,18 +3959,7 @@ $mhb_dhr
             </div>
         </div>" : '';
 
-        $my_remarks = isset($request->remarks) ?  " <div class='row'>
-            <div class='col-4 '>
-                <div class='lowerTabLabel fs-8 '>
-                REMARKS
-                </div>
-            </div>
-            <div class='col-8 '>
-                <div class='lowerTabValue fs-8'>
-                $remarks
-                </div>
-            </div>
-        </div>" : '';
+        
 
         $my_crew = isset($request->crew) ?  " <div class='row'>
             <div class='col-4 '>
@@ -3952,31 +3974,31 @@ $mhb_dhr
             </div>
         </div>" : '';
 
-                    $my_pantry = isset($request->pantry) ?  " <div class='row'>
-                                    <div class='col-4 '>
-                                        <div class='lowerTabLabel fs-8 '>
-                                        PANTRY
-                                        </div>
-                                    </div>
-                                    <div class='col-8 '>
-                                        <div class='lowerTabValue fs-8'>
-                                        $pantry
-                                        </div>
-                                    </div>
-                                </div>" : '';
+        $my_pantry = isset($request->pantry) ?  " <div class='row'>
+            <div class='col-4 '>
+                <div class='lowerTabLabel fs-8 '>
+                PANTRY
+                </div>
+            </div>
+            <div class='col-8 '>
+                <div class='lowerTabValue fs-8'>
+                $pantry
+                </div>
+            </div>
+        </div>" : '';
 
-                    $my_uplifted = isset($request->uplifted) ?  " <div class='row'>
-                                <div class='col-4 '>
-                                    <div class='lowerTabLabel fs-8 '>
-                                    UPLIFITED
-                                    </div>
-                                </div>
-                                <div class='col-8 '>
-                                    <div class='lowerTabValue fs-8'>
-                                    $uplifted
-                                    </div>
-                                </div>
-                            </div>" : '';
+        $my_uplifted = isset($request->uplifted) ?  " <div class='row'>
+            <div class='col-4 '>
+                <div class='lowerTabLabel fs-8 '>
+                UPLIFITED
+                </div>
+            </div>
+            <div class='col-8 '>
+                <div class='lowerTabValue fs-8'>
+                $uplifted
+                </div>
+            </div>
+        </div>" : '';
 
                     $my_captain = isset($request->captain) ?  " <div class='row'>
                                 <div class='col-4 '>
@@ -4281,12 +4303,13 @@ $mhb_dhr
             <div class='text text-dark '>
                 $user_name
                 <div class='border border-secondary p-1 rounded mt-2'>
+                $my_trcname
+                $my_mobile
+                $my_remarks
                 $my_gate_trc
                 $my_stand_trc
                 $my_baggage_belt_trc
                 $my_pos_trc
-                $my_trcname
-                $my_remarks
                 $my_crew
                 $my_pantry
                 $my_uplifted
