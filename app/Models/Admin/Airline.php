@@ -125,4 +125,8 @@ class Airline extends Model
     {
         return $this->hasMany(LibraryClosure::class, 'parent_id', 'id');
     }
+    public function clientAirportMappings()
+    {
+        return $this->hasMany(ClientAirportAirlineMapping::class, 'airline_id', 'id');
+    }
 }
