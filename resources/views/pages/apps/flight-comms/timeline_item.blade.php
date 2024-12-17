@@ -256,9 +256,9 @@
         <div class="d-flex">
             <div class="departureIcon ps-3 pe-2 d-flex justify-content-center align-items-center h-45px">
                 @if ($outbound)
-                    <img class="mh-25px mw-30px" src="{{ asset('assets/images/icon/outbound.png') }}">
+                    <img class="mh-25px mw-30px" src="{{ asset('assets/media/logo/icon/outbound.png') }}">
                 @else
-                    <img class="mh-25px mw-30px" src="{{ asset('assets/images/icon/inbound.png') }}">
+                    <img class="mh-25px mw-30px" src="{{ asset('assets/media/logo/icon/inbound.png') }}">
                 @endif
             </div>
 

@@ -77,6 +77,12 @@ use App\Http\Controllers\OTPNetworkController;
 |
 */
 
+Route::get('email-test', function(){
+    $details['email'] = 'fahadcse8820@gmail.com';
+    dispatch(new App\Jobs\SendEmailJob($details));
+    dd('done');
+});
+
 Route::get('/clear-cache', function () {
 
     Artisan::call('config:clear');
