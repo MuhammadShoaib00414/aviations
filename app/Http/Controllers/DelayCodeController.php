@@ -6,6 +6,9 @@ use App\Models\Admin\EmailNotificationGroup;
 use App\Models\Admin\DelayCodeGroup;
 use App\Models\Admin\Airline;
 use App\Models\Admin\DelayCode;
+use App\Models\Admin\Flight;
+use App\Models\Admin\FlightDelays;
+use App\Models\Admin\AirlineFlightDelay;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Http\Request;
 use Yajra\DataTables\Facades\DataTables;
@@ -17,7 +20,80 @@ class DelayCodeController extends Controller
 {
     public function index(Request $request)
     {
+
+//        set_time_limit(120);
+//        $flightDelays = FlightDelays::all();
+
+//        $flight_data = $flightDelays->map(function ($flight) {
+//            $flights = Flight::with('airline')->find($flight->flight_id);
+//            AirlineFlightDelay::truncate();
+//            if ($flights && $flights->airline) {
+//                AirlineFlightDelay::create([
+//                    'airline_id' => $flights->airline->id,
+//                    'flight_id' => $flights->id,
+//                    'delay_type' => $flight->delay_type,
+//                    'delay_code' => $flight->delay_code,
+//                    'delay_date' => $flight->delay_date,
+//                ]);
+//            }
+//        });
+
+
+        set_time_limit(120);
+
         if ($request->ajax()) {
+            $flight_id = Flight::where('airline_id',$request->airline_id)->pluck('id')->toArray();
+
+            $flightsDelays = FlightDelays::whereIn('flight_id', $flight_id)->get();
+
+            $dataFlight = $flightsDelays->unique('delay_code')->map(function ($item) {
+                return [
+                    'delay_code' => $item->delay_code,
+                    'delay_type' => $item->delay_type,
+                ];
+            });
+
+            foreach ($dataFlight as $record) {
+                DelayCode::updateOrCreate(
+                    [
+                        'numeric_code' => $record['delay_type'] . $record['delay_code'],
+                        'airline' => $request->airline_id,
+                    ]
+                );
+            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+            $flightDelays = FlightDelays::all();
+
+            $flight_data = $flightDelays->map (function ($flight) {
+                $flights = Flight::with('airline')->find($flight->flight_id);
+                if($flights && $flights->airline) {
+
+
+                }
+
+            });
+
+
+
+
             $airlineId = $request->input('airline_id');
             $data = DelayCode::where('airline', $airlineId)
                 ->with(['delayCodeGroup', 'emailNotificationGroup'])
