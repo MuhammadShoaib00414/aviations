@@ -499,9 +499,14 @@
             var airlineId = window.location.pathname.split('/').pop();
             var delayTable = $('#kt_table_deley1').DataTable({
                 processing: true,
-                serverSide: true,
+
                 searching: false,
-                lengthChange: false,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
