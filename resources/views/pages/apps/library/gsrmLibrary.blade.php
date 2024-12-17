@@ -330,11 +330,16 @@
                                 {{-- PDF View --}}
 
                                 <div class="col-lg-7 col-md-6">
-                                    <div class="card">
 
+                                    <div class="card">
+                                        <p class="no-document-msg" style="text-align: center; display: none; color: red; font-size: 18px;">
+                                            No document available
+                                        </p>
                                         <object class="pdfViewer" data="" type="application/pdf"
                                                 style="width: 100%; height: 550px;">
                                         </object>
+
+
                                     </div>
                                 </div>
 
@@ -386,6 +391,9 @@
 
                                 <div class="col-lg-7 col-md-6">
                                     <div class="card">
+                                        <p class="read-no-document-msg" style="text-align: center; display: none; color: red; font-size: 18px;">
+                                            No document available
+                                        </p>
 
                                         <object class="pdfViewer" data="" type="application/pdf"
                                                 style="width: 100%; height: 550px;">
@@ -420,6 +428,7 @@
                     e.preventDefault();
                     gsrmLibrary.parentElement.classList.remove("d-none");
                     airlineLibrary.parentElement.classList.add("d-none");
+
                     backButton.classList.remove("d-none");
                 });
                 document.querySelectorAll('.tree summary').forEach(summary => {
@@ -461,6 +470,8 @@
                             $('#documentsTable tbody').empty();
                             $('#readSignTable tbody').empty();
                             $('.pdfViewer').attr('data', '');
+                            $('.no-document-msg').hide();
+                            $('.read-no-document-msg').hide();
 
                             // Check if documents are available
                             if (response.gsrm_document && response.gsrm_document.length > 0) {
@@ -468,11 +479,13 @@
 
                                 // Loop through documents and create table rows
                                 response.gsrm_document.forEach(function(document, index) {
+                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
 
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
-                                        `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
+                                        `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
+
                                     tableContent += `
                                             <tr>
                                                 <td>${index + 1}</td>
@@ -501,10 +514,13 @@
 
                                 // Loop through documents and create table rows
                                 response.read_sign_documents.forEach(function(document, index) {
+                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
-                                        `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
+                                        `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
+
                                     tableContent += `
                                             <tr>
                                                 <td>${index + 1}</td>
@@ -559,11 +575,19 @@
 
                 // View Button Click Event
                 $(document).on('click', '.viewBtn', function() {
+                    $('.pdfViewer').attr('data', '');
+                    $('.no-document-msg').hide();
+                    $('.read-no-document-msg').hide();
+
                     var id = $(this).data('id');
+
+
 
                     var documentUrl = $(this).data('document');
 
-                    if (id) {
+
+                    if (documentUrl) {
+                        $('.pdfViewer').attr('data', documentUrl);
                         $.ajax({
                             url: '/update-last-viewed-of-document',
                             type: 'POST',
@@ -572,14 +596,15 @@
                                 id: id
                             },
                             success: function(response) {
-                                $('.pdfViewer').attr('data', documentUrl);
+
                             },
                             error: function(error) {
                                 console.error('Error updating document view status:', error);
                             }
                         });
                     } else {
-                        $('.pdfViewer').attr('data', documentUrl);
+                        $('.no-document-msg').show();
+                        $('.read-no-document-msg').show();
                     }
                     // Update the modal's object tag to load the PDF
 
@@ -674,10 +699,12 @@
                                 // Loop through documents and create table rows
                                 response.gsrm_document.forEach(function(document, index) {
 
+                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
-                                        `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
+                                        `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
                                     tableContent += `
                                             <tr>
                                                 <td>${index + 1}</td>
@@ -706,10 +733,12 @@
 
                                 // Loop through documents and create table rows
                                 response.read_sign_documents.forEach(function(document, index) {
+                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
-                                        `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
+                                        `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
                                     tableContent += `
                                             <tr>
                                                 <td>${index + 1}</td>
@@ -774,10 +803,12 @@
                                 // Loop through documents and create table rows
                                 response.gsrm_document.forEach(function(document, index) {
 
+                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
-                                        `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
+                                        `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
                                     tableContent += `
                                             <tr>
                                                 <td>${index + 1}</td>
@@ -806,10 +837,12 @@
 
                                 // Loop through documents and create table rows
                                 response.read_sign_documents.forEach(function(document, index) {
+                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+
                                     var viewButton =
-                                        `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                        `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                     var name =
-                                        `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
+                                        `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
                                     tableContent += `
                                             <tr>
                                                 <td>${index + 1}</td>
@@ -859,6 +892,14 @@
 
             });
 
+            $(document).on('click', '.nav-link[data-bs-toggle="tab"]', function () {
+                $('.pdfViewer').attr('data', '');
+
+                // Hide the "No document available" message when switching tabs
+                $('.no-document-msg').hide();
+                $('.read-no-document-msg').hide();
+            });
+
 
             // Get All GSRM Read Sign Documents
             document.getElementById('gsrm-read-sign-data').addEventListener('click', function() {
@@ -879,10 +920,12 @@
 
                             // Loop through documents and create table rows
                             response.read_sign.forEach(function(document, index) {
+                                var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+
                                 var viewButton =
-                                    `<button class="rounded editBtn viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">View</button>`;
+                                    `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
                                 var name =
-                                    `<button class="bg-transparent border-0 viewBtn" data-document="{{ asset('storage/attachment/${document.document}') }}" data-id="${document.id}">${document.name}</button>`;
+                                    `<button class="bg-transparent border-0 viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">${document.name}</button>`;
 
                                 tableContent += `
                                                 <tr>

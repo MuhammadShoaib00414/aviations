@@ -932,7 +932,6 @@ class LibraryController extends Controller
 
 
 
-
         $readAndSign = ReadAndSign::where('library_id', $library_id)->where('employee_id', $employee_id)
             ->first();
 
@@ -1002,19 +1001,33 @@ class LibraryController extends Controller
         $user_id = Auth::user()->id;
         $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
-        $libraryIds = ReadAndSign::with('library')
-            ->whereHas('library', function ($query) use ($request) {
-                $query->whereNull('airline_id'); // Filter for null airline_id
+        $folderId = LibraryClosure::whereNull('airline_id')->get()->pluck('id');
+
+
+//        $libraryIds = ReadAndSign::with('library')
+//            ->whereHas('library', function ($query) use ($employee_id) {
+//                $query->whereNull('airline_id');
+//                $query->where('employee_id', $employee_id);
+//            })
+//            ->pluck('library_id')
+//            ->unique();
+//
+//        dd($libraryIds);
+//
+//
+//        $readAndSign = Library::whereIn('id', $libraryIds)->get();
+
+
+
+        $readSignDocuments = Library::whereIn('folder_id', $folderId)
+            ->where('airline_id', null)
+            ->whereHas('readAndSign', function($query) use ($employee_id) {
+                $query->where('employee_id', $employee_id);
             })
-            ->pluck('library_id')
-            ->unique(); // Ensure uniqueness of library IDs
-
-
-        $readAndSign = Library::with('readAndSign', 'libraryLocations')
-            ->whereIn('id', $libraryIds)
             ->get();
 
-        $readSign = $readAndSign->map(function($document) use ($employee_id) {
+
+        $readSign = $readSignDocuments->map(function($document) use ($employee_id) {
 
             $readsign = $document->readAndSign->where('employee_id', $employee_id)->first();
 
@@ -1040,18 +1053,27 @@ class LibraryController extends Controller
         $user_id = Auth::user()->id;
         $employee_id = Employee::where('user_id', $user_id)->first()->id;
 
-        $libraryIds = ReadAndSign::with('library')
-            ->whereHas('library', function ($query) use ($request) {
-                $query->whereNotNull('airline_id');
+        $folder = LibraryClosure::whereNotNull('airline_id')->get();
+        $folderId = $folder->pluck('id');
+
+        $readAndSign = Library::whereIn('folder_id', $folderId)
+            ->whereHas('readAndSign', function ($query) use ($employee_id) {
+                $query->where('employee_id', $employee_id);
             })
-            ->pluck('library_id')
-            ->unique(); // Ensure uniqueness of library IDs
-
-
-
-        $readAndSign = Library::with('readAndSign', 'libraryLocations')
-            ->whereIn('id', $libraryIds)
             ->get();
+
+//        $libraryIds = ReadAndSign::with('library')
+//            ->whereHas('library', function ($query) use ($request) {
+//                $query->whereNotNull('airline_id');
+//            })
+//            ->pluck('library_id')
+//            ->unique(); // Ensure uniqueness of library IDs
+//
+//
+//
+//        $readAndSign = Library::with('readAndSign', 'libraryLocations')
+//            ->whereIn('id', $libraryIds)
+//            ->get();
 
 
         $readSign = $readAndSign->map(function($document) use ($employee_id) {
@@ -1471,6 +1493,8 @@ class LibraryController extends Controller
                 $query->where('employee_id', $employee_id);
             })
             ->get();
+
+
 
         $readSignDocument = $readSignDocuments->map(function($document) use ($employee_id) {
 
