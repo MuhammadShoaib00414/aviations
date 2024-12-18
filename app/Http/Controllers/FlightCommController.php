@@ -1803,23 +1803,23 @@ class FlightCommController extends Controller
     public function get_chat(Request $request){
 
         $flight_id = $request->flight_id;
-        $chat_flight = Chat::with('user')->where('flight_id',$flight_id)->orderBy('created_at')->get();
-        $data=[];
-        foreach($chat_flight as $item){
+        $chats = Chat::with('user','user.airport')->where('flight_id',$flight_id)->orderBy('created_at')->get();
+        // $data=[];
+        // foreach($chat_flight as $item){
 
-            $data[]=[
-                'type' => $item['type'],
-                'user_name' => $item['user']['name'],
-                'message' => $item['message'],
-                'sender_id' => $item['sender_id'],
-                'attachment' => $item['attachment'],
-                'file_name' => $item['file_name'],
-                'other' =>  $item['other'],
-                'created_at' => formatTimestamps($item['created_at'])
-            ];
-        }
+        //     $data[]=[
+        //         'type' => $item['type'],
+        //         'user_name' => $item['user']['name'],
+        //         'message' => $item['message'],
+        //         'sender_id' => $item['sender_id'],
+        //         'attachment' => $item['attachment'],
+        //         'file_name' => $item['file_name'],
+        //         'other' =>  $item['other'],
+        //         'created_at' => formatTimestamps($item['created_at'])
+        //     ];
+        // }
 
-        return view('pages.apps.flight-comms.chat-body',compact('data'));
+        return view('pages.apps.flight-comms.chat-body',compact('chats'));
 
     }
 
@@ -1865,7 +1865,7 @@ class FlightCommController extends Controller
             $chat = new Chat;
             $chat->flight_id = $request->flight_id;
             $chat->sender_id = Auth::user()->id;
-            $chat->attachment = $file_name;
+            $chat->attachment = $destinationPath.$file_name;
             $chat->file_name = $file->getClientOriginalName();
             $chat->type = $request->type;
             $chat->message = $request->message_attach;

@@ -58,7 +58,7 @@ use App\Http\Controllers\HRM\AssetController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\HRM\StaffReportController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
-
+use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
@@ -153,8 +153,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
-
-
     });
 
 
@@ -182,7 +180,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch')->middleware('can:Timeline View');
-    Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View' );
+    Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
 
 
@@ -634,7 +632,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete')->middleware('can:Aircraft Type Delete');
 
         // Aircraft Registration
-//
+        //
         Route::get('/admin/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index')->middleware('can:Aircraft Registration');
         Route::post('/aircraft_registration/add', [AircraftController::class, 'Aircraftreg_save'])->name('Aircraftreg_save')->middleware('can:Aircraft Registration Create');
         Route::get('/aircraft_registration/edit/{id}', [AircraftController::class, 'AircraftReg_edit'])->name('AircraftReg_edit')->middleware('can:Aircraft Registration Edit');
@@ -689,7 +687,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Licence-Approval', 'pages.apps.license-approval.index');
         // Route::view('/Modules', 'pages.apps.modules.index');
         Route::view('/Organisation', 'pages.apps.organisation.organisation');
-        Route::view('/Telephone-Directory', 'pages.apps.telephone-directory.index');
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
 
         // Route::view('/Department','pages.apps.Department.index');
@@ -818,6 +815,30 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //         ->first();
         //     return view('pages.apps.hr-module.staff-list.module-permissions',compact('userDetail'));
         // });
+
+
+
+       // Telephone Directory Routes
+       Route::prefix('telephone/directory')->group(function () {
+        // Airline Routes
+        Route::get('airlines', [TelephoneDirectoryController::class, 'indexAirlines'])->name('telephone-directory-airlines');
+        Route::post('/airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
+        Route::put('airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline']);
+        Route::delete('airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline']);
+
+        // Airport Routes
+        Route::get('airports', [TelephoneDirectoryController::class, 'indexAirports'])->name('telephone-directory-airports');
+        Route::post('airports', [TelephoneDirectoryController::class, 'storeAirport']);
+        Route::put('airports/{id}', [TelephoneDirectoryController::class, 'updateAirport']);
+        Route::delete('airports/{id}', [TelephoneDirectoryController::class, 'destroyAirport']);
+
+    });
+
+
+
+
+
+
         Route::view('/modulespermissions', 'pages.apps.hr-module.staff-list.module-permissions');
         Route::view('/rostershours', 'pages.apps.hr-module.staff-list.roster-hours');
         Route::view('/officedutiestraining', 'pages.apps.hr-module.staff-list.office-duties');

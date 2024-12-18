@@ -160,7 +160,7 @@
                             <li class="mainLi">
                                 <a class="px-2 d-flex align-items-center justify-content-center text-dark text-decoration-none airlineBox cursor-pointer"
                                     data-airline-id="{{ $airline->id }}">
-                                    <img class="w-90px  py-2"
+                                    <img class="w-100px  py-2"
                                         src="{{ asset('storage/airline_img/' . $airline->picture) }}"
                                         alt="{{ $airline->name }}">
                                 </a>

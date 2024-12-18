@@ -304,16 +304,15 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </div>
                 </div>
             </div>
+
             <div class="card-footer pt-4c pb-0" id="kt_chat_messenger_footer">
                 <div class="d-flex justify-content-around align-items-center">
 
                     <div class="d-flex align-items-center">
                         <button class="w-125px submitButton" id="toggleTabButton" type="button"
                             data-kt-element="send">Update Info</button>
-                        <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1"
-                            data-bs-toggle="modal" data-bs-target="#attchmentModal">
-                            <i
-                                class="ki-duotone ki-paper-clip fs-3 clip BlueBg text-light rounded-circle p-2 fs-6"></i>
+                        <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1" data-bs-toggle="modal" data-bs-target="#attchmentModal">
+                            <i class="ki-duotone ki-paper-clip fs-3 clip BlueBg text-light rounded-circle p-2 fs-6"></i>
                         </button>
                     </div>
                     <input type="hidden" id="c_flight_id" value="{{ $flight_details['flight']['id'] }}">
@@ -2091,6 +2090,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         </div>
 
     </div>
+
     <div class="modal fade" id="attchmentModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered d-flex justify-content-center" role="document">
@@ -2129,12 +2129,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="  submitButton w-80px" data-bs-dismiss="modal" data-kt-element="send"
+                    <button class=" submitButton w-80px" data-bs-dismiss="modal" data-kt-element="send"
                         onclick="attach_send()">Attach</button>
                 </div>
             </div>
         </div>
     </div>
+
     <div class="modal fade" id="cateringModal" tabindex="-1" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -2444,7 +2445,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
 
     function attach_send() {
-
         var flight_id = document.getElementById('attach_flight_id').value;
         var type = document.getElementById('type').value;
         var message_attach = document.getElementById('message_attach').value;
@@ -2466,7 +2466,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                $('#attchmentModal').model('hide');
+                $('#attchmentModal').modal('hide');
                 get_attach(flight_id);
             },
             error: function() {

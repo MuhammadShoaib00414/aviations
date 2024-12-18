@@ -15,21 +15,6 @@
             border: none;
             padding: 5.5px 13px !important;
         }
-
-        /*#serviceSettingModal .ms-options-wrap .ms-options {
-            min-width: 170px !important;
-        }
-
-        #serviceSettingEditModal .ms-options-wrap .ms-options {
-            min-width: 170px !important;
-        }
-        table.dataTable td, table.dataTable th {
-            box-sizing: inherit !important;
-            border: solid 1px !important;
-        }
-        .fixedHeader-floating{
-            table-layout: auto !important;
-        }*/
     </style>
 @endpush
 
@@ -58,7 +43,7 @@
 
 <ul class="nav nav-tabs nav-line-tabs" id='airport-filter' role="tablist" style="border-bottom: none;">
     <div class="d-flex w-50">
-        <span role="presentation" class="mr-3 nav-item-inner">
+        {{-- <span role="presentation" class="mr-3 nav-item-inner">
             @can('Airline Detail All Airports')
             <a role="tab" aria-selected="true" href="javascript:void(0)"
                 class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2  text-dark border-0 position-relative text-center active filter-anchor all-airports-tab"
@@ -68,7 +53,7 @@
 
             </a>
             @endCan
-        </span>
+        </span> --}}
         @php
             $uniqueAirports = collect($slaData)->unique('airport_id');
         @endphp
@@ -880,13 +865,6 @@
 
 @push('scripts')
     <script>
-        // $(".kt_datepicker_8").flatpickr({
-        //     enableTime: true,
-        //     noCalendar: true,
-        //     dateFormat: "H:i",
-        //     time_24hr: true,
-        // });
-
         var airlineId = window.location.pathname.split('/').pop();
         var Slatables;
 
@@ -957,10 +935,10 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.turn_report_type !== null) {
-                                    arrivalStatus = row.turn_report_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.turn_report_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.turn_report_type + '</span>';
+                                    arrivalStatus = row.turn_report_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' + row.turn_report_type + '</span>' : '<span class="text-light rounded p-1 text-light fw-normal fs-10 w-60px d-block text-center" style="background-color:#660095">' + row.turn_report_type + '</span>';
                                 }
 
-                                return row.turn_report_time + '<br>' + arrivalStatus;
+                                return '<p class="mb-0 ms-3">' + row.turn_report_time + '</p>' + arrivalStatus;
                             }
                         }
                     },
@@ -972,10 +950,10 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.turn_release_type !== null) {
-                                    arrivalStatus = row.turn_release_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.turn_release_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.turn_release_type + '</span>';
+                                    arrivalStatus = row.turn_release_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' + row.turn_release_type + '</span>' : '<span class="text-light rounded p-1 text-light fw-normal fs-10 w-60px d-block text-center" style="background-color:#660095">' + row.turn_release_type + '</span>';
                                 }
 
-                                return row.turn_release_time + '<br>' + arrivalStatus;
+                                return '<p class="mb-0 ms-3">' + row.turn_release_time + '</p>' + arrivalStatus;
                             }
                         }
                     },
@@ -997,10 +975,10 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.arr_report_type !== null) {
-                                    arrivalStatus = row.arr_report_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.arr_report_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.arr_report_type + '</span>';
+                                    arrivalStatus = row.arr_report_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' + row.arr_report_type + '</span>' : '<span class="text-light rounded p-1 text-light fw-normal fs-10 w-60px d-block text-center" style="background-color:#660095">' + row.arr_report_type + '</span>';
                                 }
 
-                                return row.arr_report_time + '<br>' + arrivalStatus;
+                                return '<p class="mb-0 ms-3">' + row.arr_report_time + '</p>' + arrivalStatus;
                             }
                         }
                     },
@@ -1012,10 +990,10 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.arr_release_type !== null) {
-                                    arrivalStatus = row.arr_release_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.arr_release_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.arr_release_type + '</span>';
+                                    arrivalStatus = row.arr_release_type === 'Before Arrival' ? '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' + row.arr_release_type + '</span>' : '<span class="text-light rounded p-1 text-light fw-normal fs-10 w-60px d-block text-center" style="background-color:#660095">' + row.arr_release_type + '</span>';
                                 }
 
-                                return row.arr_release_time + '<br>' + arrivalStatus;
+                                return '<p class="mb-0 ms-3">' + row.arr_release_time + '</p>' + arrivalStatus;
                             }
                         }
                     },
@@ -1037,10 +1015,10 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.dep_report_type !== null) {
-                                    arrivalStatus = row.dep_report_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.dep_report_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.dep_report_type + '</span>';
+                                    arrivalStatus = row.dep_report_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' + row.dep_report_type + '</span>' : '<span class="text-light rounded p-1 text-light fw-normal fs-10 w-60px d-block text-center" style="background-color:#660095">' + row.dep_report_type + '</span>';
                                 }
 
-                                return row.dep_report_time + '<br>' + arrivalStatus;
+                                return '<p class="mb-0 ms-3">' + row.dep_report_time + '</p>' + arrivalStatus;
                             }
                         }
                     },
@@ -1052,10 +1030,10 @@
                             } else {
                                 var arrivalStatus = "";
                                 if (row.dep_release_type !== null) {
-                                    arrivalStatus = row.dep_release_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded p-1 text-light fw-normal fs-10">' + row.dep_release_type + '</span>' : '<span class="oceanBg text-light rounded p-1 text-light fw-normal fs-10">' + row.dep_release_type + '</span>';
+                                    arrivalStatus = row.dep_release_type === 'Before Departure' ? '<span class="label-warning-ActStaff rounded text-center p-1 text-light fw-normal w-60px d-block fs-10">' + row.dep_release_type + '</span>' : '<span class="text-light rounded p-1 text-light fw-normal fs-10 w-60px d-block text-center" style="background-color:#660095">' + row.dep_release_type + '</span>';
                                 }
 
-                                return row.dep_release_time + '<br>' + arrivalStatus;
+                                return '<p class="mb-0 ms-3">' + row.dep_release_time + '</p>' + arrivalStatus;
                             }
                         }
                     },
@@ -1164,7 +1142,7 @@
             });
 
             $('#sla').on('click', function (e) {
-                initializeDataTable();
+                initializeDataTable();0
             });
 
             $('.all-airports-tab').on('click', function (e) {
