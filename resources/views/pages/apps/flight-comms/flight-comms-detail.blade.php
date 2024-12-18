@@ -515,7 +515,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col-lg-1 col-sm-6 px-0">
                             <label class="control-label">POS</label>
                             <div class="greysmallFeild text-start border-0 ps-2 width69">
-                                {{ $flight_details['flight']['trcs']['pos_trc'] }}</div>
+                                {{ $flight_details['flight']['pos'] }}</div>
                         </div>
                     </div>
                 </div>
@@ -2936,10 +2936,10 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     }
 
     function trc_save() {
-    
+
         var flight_id = document.getElementById('c_flight_id').value;
-    
-    
+
+
         var name = document.getElementById('trc_name').value??"";
         var mobile = document.getElementById('trc_mobile').value??"";
         var remarks = document.getElementById('trc_remarks').value??"";
@@ -2949,8 +2949,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         var crew = document.getElementById('crew').value??"";
         var pantry = document.getElementById('pantry').value;
         // var uplifted = document.getElementById('uplifted').value??"";
-        // var captain = document.getElementById('captain').value??"";
-        var captain = document.getElementById('captain').value;
+        var captain = document.getElementById('captain').value??"";
         var dow = document.getElementById('dow').value;
         var doi_trc = document.getElementById('doi_trc').value;
         var mtow = document.getElementById('mtow').value;
@@ -2961,7 +2960,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         // var take_off = document.getElementById('take_off').value;
         var trip = document.getElementById('trip').value;
         var eet = document.getElementById('eet').value;
-    
+
         var dest = document.getElementById('dest').value;
         var pos_2 = document.getElementById('pos_2').value;
         var lr = document.getElementById('lr').value;
@@ -2976,7 +2975,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         var stand_trc = document.getElementById('stand_trc').value;
         var baggage_belt_trc = document.getElementById('baggage_belt_trc').value;
         var tof_fuel = document.getElementById('tof_fuel').value;
-    
+
         $.ajax({
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')

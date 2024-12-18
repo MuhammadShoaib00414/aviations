@@ -107,7 +107,8 @@
                     </div>
                     <div class="input-group">
                         <input required="" type="text" name="text" autocomplete="off"
-                            class="input rounded fs-8 h-25px" id="stand_trc">
+                            class="input rounded fs-8 h-25px" id="stand_trc"
+                               value="{{ $flight_details['flight']['pos'] }}">
                     </div>
                 </div>
                 <div class="col ps-2 pe-0">

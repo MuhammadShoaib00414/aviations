@@ -70,7 +70,7 @@
         }
         .chat-body .answer {
             position: relative;
-            max-width: 475px;
+            min-width: 315px;
 /*            max-width: 600px;*/
             overflow: hidden;
             clear: both;

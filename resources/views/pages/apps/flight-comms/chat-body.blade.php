@@ -7,7 +7,7 @@
                 <div class="status offline"></div>
             </div>
 
-            {{-- 
+            {{--
             @if(isset($sub->message) AND empty($sub->file_name))
                 <div class="text text-dark ">
                     <div class="name text-end">{{$sub->user_name}}</div>
@@ -18,10 +18,11 @@
             @endif
             --}}
 
-            @if(isset($sub->file_name) || !empty($sub->message))
+            @if(!empty($sub->file_name)  || !empty($sub->message) || !empty($sub->other))
                 <div class="chat-message text text-dark">
                     <div class="name text-end" style="border-bottom:1px solid lightgrey;margin-bottom: 5px; padding-top: 5px;padding-bottom: 5px;">{{$sub->user?->airport->iata_code}}, {{$sub->user?->name}}</div>
 
+                    {{-- Display the attachment --}}
                     @if(!empty($sub->file_name))
                     <div class="image-box">
                         @php
@@ -45,21 +46,21 @@
                     </div>
                     @endif
 
-                    @if(isset($sub['message']))
+                    {{-- Display the message --}}
+                    @if(!empty($sub->message))
                         <p class="message-text">{{$sub['message']}}</p>
+                    @endif
+
+                    {{-- Display the other --}}
+                    @if(!empty($sub->other))
+                        {!!$sub['other']!!}
                     @endif
 
                     <div class="time text-start" style="border-top:1px solid lightgrey; padding-top: 5px;">{{formatTimestamps($sub->created_at)['date']}}  {{formatTimestamps($sub->created_at)['time']}}</div>
                 </div>
             @endif
 
-            @if(isset($sub['other']))
-                <div class="text text-dark ">
-                    <div class="name text-end">
-                        {!!$sub['other']!!}
-                    </div>
-                </div>
-            @endif
+
 
         </div>
     @else
@@ -71,10 +72,12 @@
                     <div class="status online"></div>
                 </div>
 
-                @if(isset($sub->file_name) || !empty($sub->message))
+
+                @if(!empty($sub->file_name)  || !empty($sub->message) || !empty($sub->other))
                     <div class="text text-dark">
                         <div class="name text-start" style="border-bottom:1px solid lightgrey;margin-bottom: 5px; padding-top: 5px;padding-bottom: 5px;">{{$sub->user?->name}}, {{$sub->user?->airport->iata_code}}</div>
 
+                        {{-- Display the attachment --}}
                         @if(!empty($sub->file_name))
                             <div class="image-box">
                                 @php
@@ -94,9 +97,14 @@
                                 <div class="image-caption">{{$sub->type}}</div>
                             </div>
                         @endif
-                        
-                        @if(isset($sub['message']))
+
+                        @if(!empty($sub->message))
                             <p class="message-text">{{$sub['message']}}</p>
+                        @endif
+
+                        {{-- Display the other --}}
+                        @if(!empty($sub->other))
+                            {!!$sub['other']!!}
                         @endif
 
                         <div class="time text-end" style="border-top:1px solid lightgrey; padding-top: 5px;">{{formatTimestamps($sub->created_at)['date']}}  {{formatTimestamps($sub->created_at)['time']}}</div>
@@ -104,13 +112,13 @@
 
                 @endif
 
-                @if(isset($sub['other']))
-                    <div class="text text-dark">
-                        <div class="name">
-                            {!!$sub['other']!!}
-                        </div>
-                    </div>
-                @endif
+{{--                @if(isset($sub['other']))--}}
+{{--                    <div class="text text-dark">--}}
+{{--                        <div class="name">--}}
+{{--                            {!!$sub['other']!!}--}}
+{{--                        </div>--}}
+{{--                    </div>--}}
+{{--                @endif--}}
 
             </div>
         </div>
