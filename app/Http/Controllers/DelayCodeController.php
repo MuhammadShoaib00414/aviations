@@ -15,81 +15,62 @@ use Yajra\DataTables\Facades\DataTables;
 use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use App\Jobs\SendDelayNotificationJob;
 
 class DelayCodeController extends Controller
 {
     public function index(Request $request)
     {
 
-//        set_time_limit(120);
-//        $flightDelays = FlightDelays::all();
-
-//        $flight_data = $flightDelays->map(function ($flight) {
-//            $flights = Flight::with('airline')->find($flight->flight_id);
-//            AirlineFlightDelay::truncate();
-//            if ($flights && $flights->airline) {
-//                AirlineFlightDelay::create([
-//                    'airline_id' => $flights->airline->id,
-//                    'flight_id' => $flights->id,
-//                    'delay_type' => $flight->delay_type,
-//                    'delay_code' => $flight->delay_code,
-//                    'delay_date' => $flight->delay_date,
-//                ]);
-//            }
-//        });
-
 
         set_time_limit(120);
 
         if ($request->ajax()) {
-            $flight_id = Flight::where('airline_id',$request->airline_id)->pluck('id')->toArray();
+//            $flight_id = Flight::where('airline_id',$request->airline_id)->pluck('id')->toArray();
+//
+//            $flightsDelays = FlightDelays::whereIn('flight_id', $flight_id)->get();
+//
+//            $dataFlight = $flightsDelays->unique('delay_code')->map(function ($item) {
+//                return [
+//                    'delay_code' => $item->delay_code,
+//                    'delay_type' => $item->delay_type,
+//                ];
+//            });
+//
+//            foreach ($dataFlight as $record) {
+//                DelayCode::updateOrCreate(
+//                    [
+//                        'numeric_code' => $record['delay_type'] . $record['delay_code'],
+//                        'airline' => $request->airline_id,
+//                    ]
+//                );
+//            }
 
-            $flightsDelays = FlightDelays::whereIn('flight_id', $flight_id)->get();
 
-            $dataFlight = $flightsDelays->unique('delay_code')->map(function ($item) {
+            $flightDelays = FlightDelays::whereIn(
+                'flight_id', Flight::where('airline_id', $request->airline_id)->pluck('id')
+            )->select('delay_code', 'delay_type')
+            ->distinct()
+            ->get();
+
+
+            $dataToInsert = $flightDelays->map(function ($item) use ($request) {
                 return [
-                    'delay_code' => $item->delay_code,
-                    'delay_type' => $item->delay_type,
+                    'numeric_code' => $item->delay_type .  $item->delay_code,
+                    'airline' => $request->airline_id,
                 ];
-            });
+            })->unique('numeric_code')->toArray();
 
-            foreach ($dataFlight as $record) {
+
+            foreach ($dataToInsert as $record) {
                 DelayCode::updateOrCreate(
-                    [
-                        'numeric_code' => $record['delay_type'] . $record['delay_code'],
-                        'airline' => $request->airline_id,
-                    ]
+                    ['numeric_code' => $record['numeric_code']],
+                    ['airline' => $record['airline']]
                 );
             }
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            $flightDelays = FlightDelays::all();
-
-            $flight_data = $flightDelays->map (function ($flight) {
-                $flights = Flight::with('airline')->find($flight->flight_id);
-                if($flights && $flights->airline) {
-
-
-                }
-
-            });
 
 
 
@@ -155,7 +136,7 @@ class DelayCodeController extends Controller
         return DB::transaction(function () use ($request, $airlineId) {
             try {
                 $validatedData = $request->validate([
-                    'numeric_code' => 'required|integer',
+                    'numeric_code' => 'nullable|string',
                     'alpha_code' => 'nullable|string',
                     'description' => 'nullable|string',
                     'description_local' => 'nullable|string',
@@ -245,7 +226,7 @@ class DelayCodeController extends Controller
 
         // Validate incoming request data
         $request->validate([
-            'editnumeric_code' => 'nullable|integer',
+            'editnumeric_code' => 'nullable|string',
             'editalpha_code' => 'nullable|string',
             'editdescription' => 'nullable|string',
             'editdescription_local' => 'nullable|string',
@@ -420,6 +401,43 @@ class DelayCodeController extends Controller
             return response()->json(['data' => $delayCodes]);
 
 
+    }
+
+
+    public function detectAndNotifyDelayCode($airline_id, $delay_code){
+        dd('reach');
+        $delayCode = DelayCode::where('airline', $airline_id)
+            ->where('numeric_code', $delay_code)
+            ->with('emailNotificationGroup')
+            ->first();
+
+        if (!$delayCode) {
+            return response()->json(['message' => 'No delay details found.']);
+        }
+
+        // Fetch employee emails from the notification group
+        $notificationGroup = $delayCode->emailNotificationGroup;
+
+        if ($notificationGroup && $notificationGroup->email_addresses) {
+            // Split the email addresses into an array
+            $emailAddresses = array_map('trim', explode(',', $notificationGroup->email_addresses));
+
+            // Prepare delay details for the email
+            $delayDetails = [
+                'numeric_code' => $delayCode->numeric_code,
+                'delay_type'   => $delayCode->delay_code_group_id, // Example type
+                'description'  => $delayCode->description,
+            ];
+
+            // Step 3: Dispatch the queued job for each email address
+            foreach ($emailAddresses as $email) {
+                SendDelayCodeNotificationJob::dispatch($email, $delayDetails);
+            }
+
+            return response()->json(['message' => 'Delay notifications queued successfully.']);
+        }
+
+        return response()->json(['message' => 'No valid email addresses found for this group.'], 404);
     }
 
 }

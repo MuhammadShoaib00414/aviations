@@ -66,6 +66,8 @@ use App\Http\Controllers\Occ\OpsReportController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 use App\Http\Controllers\OTPNetworkController;
+use App\Mail\DelayNotificationMail;
+use Illuminate\Support\Facades\Mail;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -82,6 +84,20 @@ Route::get('email-test', function(){
     dispatch(new App\Jobs\SendEmailJob($details));
     dd('done');
 });
+
+//Route::get('test-email', function () {
+//    $delayCode = App\Models\Admin\DelayCode::find(51);
+//
+//    // Make sure there is a DelayCode in the database
+//    if ($delayCode) {
+//        Mail::to('fahadcse8820@gmail.com')->send(new DelayNotificationMail($delayCode));
+//        return 'Email sent!';
+//    } else {
+//        return 'No DelayCode found!';
+//    }
+//});
+
+Route::post('/detect-delay-code', [DelayCodeController::class, 'detectAndNotifyDelayCode']);
 
 Route::get('/clear-cache', function () {
 
