@@ -138,7 +138,7 @@ class MonthlyStaticsController extends Controller
 
         // Set default date range to last 15 days if start and end are null
         if (is_null($time_in) && is_null($time_out)) {
-            $time_in = \Carbon\Carbon::now()->subDays(30)->format('Y-m-d');
+            $time_in = \Carbon\Carbon::now()->subDays(2)->format('Y-m-d');
             $time_out = Carbon::now()->format('Y-m-d');
         }
 
