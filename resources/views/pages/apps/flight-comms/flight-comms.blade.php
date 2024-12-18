@@ -70,7 +70,7 @@
         }
         .chat-body .answer {
             position: relative;
-            min-width: 315px;
+/*            min-width: 315px;*/
 /*            max-width: 600px;*/
             overflow: hidden;
             clear: both;
@@ -1305,7 +1305,7 @@
             }
             loadFlightsInterval = setInterval(function() {
                 loadFlights(true);
-            }, 10000);
+            }, 20000);
         }
 
         function loadFlights(updateOnly = false) {
@@ -1423,6 +1423,8 @@
                 },
             });
         }
+
+        
     </script>
     @endpush
 </x-fullscreen-layout>
