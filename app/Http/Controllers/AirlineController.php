@@ -946,7 +946,7 @@ class AirlineController extends Controller
                                         $key = "week_{$month}_{$week}_{$year}";
                                         if (!in_array($key, $columns)) {
                                             $columns[] = $key;
-                                        }
+                                    }
 
                                         // Count flights for the airport in the given week
                                         // $count = $airline->flights()
@@ -2488,7 +2488,7 @@ class AirlineController extends Controller
                 ->toArray();
 
             $employees = Employee::with('user')
-                ->whereIn('id', $staffAirlineSlaIds)
+                ->whereIn('user_id', $staffAirlineSlaIds)
                 ->distinct()
                 ->get();
 
@@ -2498,6 +2498,7 @@ class AirlineController extends Controller
                 ->join('hrm_employees as e', 'e.user_id', '=', 'u.id')
                 ->select('e.id as employee_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
                 ->where('caam.airline_id', $airlineId)
+                ->whereNotIn('u.id', $staffAirlineSlaIds)
                 ->get();
 
 
@@ -3268,15 +3269,23 @@ class AirlineController extends Controller
     {
         try {
             $employeeIds = $request->input('employee_ids');
+           
             $airlineId = $request->input('airline_id');
 
+            $user = Employee::where('id', $employeeIds[0])->first();
+
             foreach ($employeeIds as $employeeId) {
-                DB::table('staff_airline_slas')->insert([
-                    'staff_id' => $employeeId,
+                if (!DB::table('staff_airline_slas')->where([
+                    'staff_id' => $user->user_id,
                     'airline_id' => $airlineId,
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
+                ])->exists()) {
+                    DB::table('staff_airline_slas')->insert([
+                        'staff_id' => $user->user_id,
+                        'airline_id' => $airlineId,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                }
             }
 
             $newData = Employee::whereIn('id', $employeeIds)
@@ -3284,7 +3293,7 @@ class AirlineController extends Controller
                 ->get();
 
             Flasher::addSuccess('Employees successfully authorized.');
-
+            // , 'data' => $newData
             // Return the response with new data
             return response()->json(['success' => true, 'data' => $newData]);
         } catch (\Exception $e) {
@@ -3292,4 +3301,5 @@ class AirlineController extends Controller
             return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
         }
     }
+
 }

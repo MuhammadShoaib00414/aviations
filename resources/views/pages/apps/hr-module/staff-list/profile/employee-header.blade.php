@@ -351,14 +351,23 @@
                         </a>
                     </li>
                 @endcan
-                @can('Staff List Modules Permissions')
+
+                @can('Staff List License Approvals')
                     <li class="nav-item-inner" role="presentation">
-                        <a href="{{url('/modulespermissions')}}"
-                            class="{{ request()->is('#useradd-1') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                        <a href="/staff-modules-permissions/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
+                            class="{{ request()->is('staff-modules-permissions/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
                             {{ __('Modules Permissions') }}
                         </a>
                     </li>
                 @endcan
+                <!-- @can('Staff List Modules Permissions')
+                    <li class="nav-item-inner" role="presentation">
+                        <a href="/hr/staf-modules-permissions/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
+                            class="{{ request()->is('hr/staf-modules-permissions/*') ? 'active' : '' }} nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 ">
+                            {{ __('Modules Permissions') }}
+                        </a>
+                    </li>
+                @endcan -->
                 @can('Staff List Rosters / Hours')
                     <li class="nav-item-inner" role="presentation">
                         <a href="/hr/staff-roster-hour/{{ \Illuminate\Support\Facades\Crypt::encrypt($employee->id) }}"
