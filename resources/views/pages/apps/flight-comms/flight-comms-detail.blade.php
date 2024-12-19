@@ -385,7 +385,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         </div>
                     </div>
                 </div>
-                <div class="tab-content p-3 pt-2">
+                <div class="tab-content p-3 pt-2 scroll-y" style="height:200px;">
                     {{-- CODE FOR TOTAL ONBOARD --}}
                     @php
                         $total_value = 0;
@@ -2414,10 +2414,43 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="viewAttachmentModal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Attachment
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4">
+                    <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
 <script>
-    function chat() {
+    
+    $(document).on('click','.viewAttachmentBtn',function(){
+        $(".attachmentObject").attr('data','');
+        $(".attachmentObject").attr('data',$(this).attr('file-path'));
+        $("#viewAttachmentModal").modal("show");
+    });
 
+    function scrollToBottom() {
+        var chatBox = $('.chat_body');
+        chatBox.scrollTop(chatBox[0].scrollHeight);
+    }
+
+    function chat() {
         var chat_message = document.getElementById('chat_message').value;
         var flight_id = document.getElementById('c_flight_id').value;
 
@@ -2500,6 +2533,14 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
 
     function get_chat(flight_id = "") {
+        if (loadChatsInterval) {
+            clearInterval(loadChatsInterval);
+        }
+
+        if (loadFlightsInterval) {
+                clearInterval(loadFlightsInterval);
+        }
+
         if (flight_id == "") {
             flight_id = $('#c_flight_id').val();
         }
@@ -2514,9 +2555,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             success: function(response) {
                 $('.chat-body').html(response);
                 setTimeout(function() {
-                    var chatBody = $('.chat-body');
-                    chatBody.scrollTop(chatBody.prop('scrollHeight'));
-                }, 100);
+                    scrollToBottom();
+                    loadFlights(true);
+
+                    // var chatBody = $('.chat-body');
+                    // chatBody.scrollTop(chatBody.prop('scrollHeight'));
+                }, 50);
             },
             error: function() {
                 console.log("error in getting chat");
@@ -3089,7 +3133,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         $("#toggleTabButton").click(function() {
             if($(".chat_body").hasClass('h-400px')){
                 $(".chat_body").removeClass('h-400px');
-                $(".chat_body").addClass('h-200px');
+                $(".chat_body").addClass('h-350px');
             } else {
                 $(".chat_body").removeClass('h-200px');
                 $(".chat_body").addClass('h-400px');
