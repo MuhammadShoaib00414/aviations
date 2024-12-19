@@ -371,6 +371,7 @@ class EmployeeController extends Controller
             // }
             $services = Service::distinct('abbr')->get();
             $airlineData = Airline::with('country')
+           
             ->orderByDesc('picture')->get();
 
             // return view('assets.index', compact('assets'));

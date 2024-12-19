@@ -70,7 +70,8 @@
         }
         .chat-body .answer {
             position: relative;
-            max-width: 600px;
+/*            min-width: 315px;*/
+/*            max-width: 600px;*/
             overflow: hidden;
             clear: both;
         }
@@ -98,7 +99,7 @@
         .chat-body .answer.left .text {
             background: #ffe6cb;
             border-radius: 0px 8px 8px 8px;
-            min-width: 400px;
+/*            min-width: 400px;*/
             text-align: left !important
         }
         .chat-body .answer .text {
@@ -149,8 +150,8 @@
         .chat-body .answer.right .text {
             background: #c6ebfd;
             border-radius: 8px 0px 8px 8px;
-            max-width: 500px;
-            min-width: 315px;
+            /*max-width: 500px;
+            min-width: 315px;*/
             text-align: left !important
         }
         .chat-body .answer.right .text:before {
@@ -648,6 +649,31 @@
           }
         }
 
+        /*Message box styling*/
+        .image-box {
+            display: inline-block; /* Allows the box to adjust based on content */
+            max-width: 100px; /* Set a maximum width for the image box */
+            border: 1px solid #ccc; /* Border around the image box */
+            border-radius: 8px; /* Rounded corners */
+            overflow: hidden; /* Ensures content does not overflow */
+            margin: 10px; /* Space around the image box */
+            text-align: center; /* Center the caption text */
+            background-color: #f8f9fa; /* Optional: background color */
+        }
+
+        .image-content {
+            width: 100px; /* Makes the image responsive */
+            height: 100px; /* Maintains aspect ratio */
+        }
+
+        .image-caption {
+            padding: 3px; /* Space around the caption */
+            font-size: 0.9em; /* Smaller font size for the caption */
+            color: #333; /* Caption text color */
+            text-transform: uppercase;
+        }
+        /*Message box styling*/
+
         table, td {
             border: none!important;
             border-right: none!important;
@@ -787,6 +813,19 @@
         .w-72px{
             width:72px !important;
         }
+        #allArrivalsFlightTable tr,
+        #allDeparturesFlightTable tr,
+        #allFlightTable tr,
+        #cancelledFlightTable tr{
+            background-color: transparent !important
+        }
+        #allArrivalsFlightTable th,
+        #allDeparturesFlightTable th,
+        #allFlightTable th,
+        #cancelledFlightTable th{
+            background-color: transparent !important
+        }
+
     </style>
 
     @endpush
@@ -844,29 +883,12 @@
                             </a>
                         </div>
 
-                        {{-- <div class="m-demo__preview m-demo__preview--btn mb-3 text-dark">
-                            <button type="button" id="all_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark  filterBtn" style="margin-left: 0px!important;">All</button>
-
-                            <button type="button" id="arrival_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Arrivals</button>
-
-                            <button type="button" id="departure_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300 bntActive text-dark filterBtn">Departures</button>
-
-                            <button type="button" id="cancelled_flights" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  bg-gray-300  text-dark filterBtn">Cancelled</button>
-
-                            <a href="{{route('flight-watch')}}" target="_blank">
-                            <button type="button" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 fs-9  leftPanelPinkBtn btn-active-color-white text-dark">Flight
-                                Watch</button>
-                            </a>
-                        </div> --}}
-
-
                     </div>
                     <div class="tab-content">
                         <!-- All Flights Begin -->
                             <div class="tab-pane bg-color-white w-100 allFlightTab" id="AllFlightTab">
                                 <form class="w-100 position-relative py-3 px-2" autocomplete="off">
-                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchAllFlight" name="search" value="" placeholder="Filter">
+                                    <input type="text" class="py-2 w-100 px-2 rounded" id="searchAllFlight" name="search" value="" placeholder="Search">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
                                     <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
@@ -898,8 +920,7 @@
                         <!-- Arrival Flights Begin -->
                             <div class="tab-pane bg-color-white w-100 arrivalFlightTab" id="ArrivalsFlightTab">
                                 <form class="w-100 position-relative py-3 px-2" autocomplete="off">
-                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchArrivalsFlight" name="search" value="" placeholder="Filter">
+                                    <input type="text" class="py-2 w-100 px-2 rounded" id="searchArrivalsFlight" name="search" value="" placeholder="Search">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
                                     <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
@@ -932,8 +953,7 @@
                         <!-- Departure Flights Begin -->
                             <div class="tab-pane active bg-color-white w-100 departureFlightTab" id="DeparturesFlightTab">
                                 <form class="w-100 position-relative py-3 px-2" autocomplete="off">
-                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchDeparturesFlight" name="search" value="" placeholder="Filter">
+                                    <input type="text" class="py-2 w-100 px-2 rounded" id="searchDeparturesFlight" name="search" value="" placeholder="Search">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
                                     <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
@@ -966,8 +986,7 @@
                         <!-- Cancelled Flights Begin -->
                             <div class="tab-pane bg-color-white w-100 cancelledFlightTab" id="CancelledFlightTab">
                                 <form class="w-100 position-relative py-3 px-2" autocomplete="off">
-                                    <i class="ki-solid ki-magnifier fs-3 text-gray-500 position-absolute top-50 ms-5 translate-middle-y"><span class="path1"></span><span class="path2"></span></i>
-                                    <input type="text" class="py-2 w-100 px-13 rounded" id="searchCancelledFlight" name="search" value="" placeholder="Filter">
+                                    <input type="text" class="py-2 w-100 px-2 rounded" id="searchCancelledFlight" name="search" value="" placeholder="Search">
                                 </form>
                                 <div class="card-body p-1 " id="kt_chat_contacts_body">
                                     <div class="scroll-y me-n5 h-200px h-lg-auto mh-500px pe-1" data-kt-scroll="true"
@@ -1286,7 +1305,7 @@
             }
             loadFlightsInterval = setInterval(function() {
                 loadFlights(true);
-            }, 10000);
+            }, 20000);
         }
 
         function loadFlights(updateOnly = false) {
@@ -1397,13 +1416,15 @@
 
                     loadChatsInterval = setInterval(function() {
                         get_chat(flight_id);
-                    }, 5000);
+                    }, 500000);
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');
                 },
             });
         }
+
+        
     </script>
     @endpush
 </x-fullscreen-layout>

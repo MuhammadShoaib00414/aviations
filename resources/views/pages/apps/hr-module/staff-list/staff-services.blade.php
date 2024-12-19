@@ -33,7 +33,7 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Home</a></li>
                 <li><a href="#" aria-current="page">HR</a></li>
-                <li><a href="#">Create Staff</a></li>
+                <li><a href="#"> Staff Service</a></li>
             </ul>
         </div>
     </div>
@@ -60,7 +60,26 @@
                      @include('pages.apps.hr-module.staff-list.profile.employee-header')
                  @endif
            
+                        @php
+                          
+                            // Get services grouped by staff_id and count services per user
+                            $airlineIds = DB::table('staff_airline_slas')
+                                ->where('staff_id', $employee->user_id)
+                                ->select('airline_id')
+                                ->pluck('airline_id');
 
+                            $filteredServiceIds = DB::table('airline_sla')
+                                ->whereIn('airline_id', $airlineIds)
+                                ->select('service_id')
+                                ->pluck('service_id')
+                                ->unique()
+                                ->toArray();
+
+                            $staffapproservices = DB::table('services')
+                                ->whereIn('id', $filteredServiceIds)
+                                ->select('id', 'abbr')
+                                ->get();
+                        @endphp
                                 <div class="table-responsive">
 
                                     <table class="table tableStandard" id="pc-dt-simple1">
@@ -69,12 +88,16 @@
                                                 <th class="px-4 py-1">No</th>
                                                 <th class="px-4 py-1">Name</th>
                                                 <th class="px-4 py-1 text-nowrap">Select All</th>
-                                                @foreach ($services as $service)
+                                                <!-- @foreach ($services as $service)
                                                     <th class="text-danger px-4 py-1 text-nowrap">{{ $service->abbr }}</th>
+                                                @endforeach -->
+                                                @foreach($staffapproservices as $staffapproservice)
+                                                    <th scope="col" class="text-nowrap px-3">{{ $staffapproservice->abbr }}</th>
                                                 @endforeach
                                             </tr>
                                         </thead>
                                         <tbody>
+                                          
                                             @php $i = 1; @endphp
                                             @forelse($airlineData as $row)
                                                 <tr>
@@ -96,8 +119,11 @@
                                                         @if(\Auth::user()->type === 'user' || \Auth::user()->type === 'roaster') disabled @endif 
                                                         id="select-all-checkbox" style="border-radius: 3px !important;">
                                                     </td>
-                                                  
-                                                    @foreach ($services as $service)
+                                                    <!-- airline_sla -->
+                                                    @foreach ($staffapproservices as $service)
+                                                     @php
+                                                         $isCheckeddisbled = $row->airlineSlas->contains('service_id', $service->id) ? 'true' : '';
+                                                     @endphp
                                                         <td class="text-center">
                                                             @php
                                                                 $isChecked = '';
@@ -111,15 +137,32 @@
                                                                 $isChecked = $serviceMarked ? 'checked' : '';
                                                             @endphp
                                                             <div class="checkbox-container">
-                                                                <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox {{ $isCheckedDisable ? '' : 'hidden' }}"
+                                                                 @if(\Auth::user()->type == 'user' ||  \Auth::user()->type == 'roaster')
+                                                                 <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox {{ $isCheckedDisable ? '' : 'hidden' }}"
                                                                     value=""
                                                                     @if(\Auth::user()->type == 'user' ||  \Auth::user()->type == 'roaster') disabled @endif
+                                                                    @if($isCheckeddisbled != 'true') disabled @endif
                                                                     data-airline-id="{{ $row->id }}"
                                                                     data-service-id="{{ $service->id }}"
                                                                     data-airport-id="{{ $userDetail->user->airport_id }}"
                                                                     data-user-id="{{ $userDetail->user->id }}"
                                                                     type="checkbox" {{ $isChecked }}
                                                                     style="border-radius: 3px !important;">
+                                                                    @else
+                                                                    <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                                                                    value=""
+                                                                    @if($isCheckeddisbled != 'true') disabled @endif
+                                                                    data-airline-id="{{ $row->id }}"
+                                                                    data-service-id="{{ $service->id }}"
+                                                                    data-airport-id="{{ $userDetail->user->airport_id }}"
+                                                                    data-user-id="{{ $userDetail->user->id }}"
+                                                                    type="checkbox" {{ $isChecked }}
+                                                                    style="border-radius: 3px !important;">
+                                                                @endif
+                                                              
+
+                                                                   
+                                                                  
                                                             </div>
                                                         </td>
                                                     @endforeach

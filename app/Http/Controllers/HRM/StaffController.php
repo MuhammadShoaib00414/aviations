@@ -1202,16 +1202,34 @@ class StaffController extends Controller
         //     $instance->whereActive('Y');
         // }
         $services = Service::distinct('abbr')->get();
-        $airlineData = Airline::with('country')
-            ->orderByDesc('picture')->get();
+
+        $staffAirlineSlaIds = DB::table('staff_airline_slas')
+        ->where('staff_id', $employee->user_id)
+        // ->groupBy('staff_id')
+        ->pluck('airline_id')
+        ->toArray();
+        $airlineData = Airline::with('country','airlineSlas')
+            ->orderByDesc('picture')
+            ->whereIn('id', $staffAirlineSlaIds)
+            ->get();
+            // dd($airlineData);
+            $employees_airports = DB::table('client_airport_airline_mapping as caam')
+            ->join('airports as a', 'caam.airport_id', '=', 'a.id')
+            ->join('users as u', 'u.airport_id', '=', 'a.id')
+            ->join('hrm_employees as e', 'e.user_id', '=', 'u.id')
+            ->select('e.id as employee_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
+            ->whereIn('caam.airline_id', $staffAirlineSlaIds)
+            // ->whereNotIn('u.id', $staffAirlineSlaIds)
+            ->get();
+            // dd($airlineData[0]->airlineSlas);
         $userDetail = Employee::with('user', 'airports')->find($id);
         $reportToPositionId = $userDetail->report_id;
         $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
             ->where('id', '!=', $id)
             ->first();
-
+            $staffapproservices = Service::select('name', 'id', 'abbr')->get();
         // return view('assets.index', compact('assets'));
-        return view('pages.apps.hr-module.staff-list.staff-services', compact('employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+        return view('pages.apps.hr-module.staff-list.staff-services', compact('staffAirlineSlaIds','staffapproservices','employees_airports','employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }

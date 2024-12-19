@@ -1,4 +1,4 @@
-<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+{{-- <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
         <div class="modal-dialog modal-lg">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -150,9 +150,9 @@
                 {{ Form::close() }}
             </div>
         </div>
-    </div>
+    </div> --}}
     <div class="card-body pt-2">
-        <div class="row">
+        {{-- <div class="row">
             <div class="col">
                 <div class="h-100">
                     <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium  mt-4" data-bs-toggle="modal"
@@ -289,6 +289,52 @@
                     </table>
                 </div>
             </div>
+        </div> --}}
+        <div class="data-table table-responsive">
+            <table class="table dataTable no-footer mt-4 tableStandard">
+                <thead>
+                    <tr>
+                        <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                        <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
+                        <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
+                        <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
+                        <th class="text-center align-middle text-nowrap px-5">Warranty Expiry Date</th>
+                        <th class="text-center align-middle text-nowrap px-5">Purchase Cost/Value</th>
+                        <th class="text-center align-middle text-nowrap px-5">Condition </th>
+                        <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
+                        <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
+                        <th class="text-center align-middle text-nowrap px-5">Review Date </th>
+                        <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="">1</td>
+                        <td class="">A12345</td>
+                        <td class="">Laptop</td>
+                        <td class="">Dell Intel Core i7</td>
+                        <td class="">2024-01-15</td>
+                        <td class="">$1,200</td>
+                        <td class="">New</td>
+                        <td class="">Olevia Ostiologorm</td>
+                        <td class="">2024-11-15</td>
+                        <td class="">2025-06-30</td>
+                        <td class="">office work</td>
+                    </tr>
+                    <tr>
+                        <td class="">2</td>
+                        <td class="">P45678</td>
+                        <td class="">Smartphone</td>
+                        <td class="">iPhone 15 Pro</td>
+                        <td class="">2024-10-01</td>
+                        <td class="">$1,300</td>
+                        <td class="">New</td>
+                        <td class="">Linana Dispaci</td>
+                        <td class="">2024-12-11</td>
+                        <td class="">2025-09-27</td>
+                        <td class="">Personal Use</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-
     </div>

@@ -4,6 +4,11 @@
     @section('title')
     License Approvals
     @endsection
+    <style>
+        .ck.ck-toolbar>.ck-toolbar__items>:not(.ck-toolbar__line-break) {
+            margin-right: 0px !important;
+        }
+    </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -331,7 +336,7 @@
         </table>
     </div>
     <div class="modal fade" id="addlicense" tabindex="-1" role="dialog" aria-hidden="true">
-        <div class="modal-dialog" role="document">
+        <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
@@ -346,14 +351,14 @@
                 <div class="modal-body py-2">
                     <div class="row">
                         <div class="col-sm-12 d-flex mt-4" >
-                            <label class="w-175px">Name</label>
+                            <label class="w-225px">Name</label>
                             <div class="input-group">
                                 <input required="" type="text" name="text" autocomplete="off"
                                     class="input rounded " value="">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Type</label>
+                            <label class="w-225px">Type</label>
                             <div class="input-group">
                                 <select class=" input rounded" >
                                     <option value="">Staff License</option>
@@ -361,13 +366,13 @@
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-175px">Email Addresses (Separate Emails With Semicolon ';')</label>
+                            <label class=" w-225px">Email Addresses (Separate Emails With Semicolon ';')</label>
                             <div class="input-group">
                                 <textarea required="" name="text" autocomplete="off" class="input rounded "></textarea>
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Reminder Period</label>
+                            <label class="w-225px">Reminder Period</label>
                             <div class="input-group">
                                 <select class=" input rounded" >
                                     <option value="">Select Period</option>
@@ -375,7 +380,7 @@
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Daily Reminder</label>
+                            <label class="w-225px">Daily Reminder</label>
                             <div class="input-group">
                                 <div class="form-check form-switch">
                                     <input class="form-check-input border-dark border-opacity-50" type="checkbox" role="switch" id="flexSwitchCheckDefault">
@@ -384,17 +389,55 @@
                         </div>
 
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-175px">Notes</label>
+                            <label class=" w-225px">Notes</label>
                             <div class="input-group">
                                 <textarea required="" name="text" autocomplete="off" class="input rounded "></textarea>
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class=" w-175px">Disabled</label>
+                            <label class=" w-225px">Disabled</label>
                             <div class="input-group">
                                 <div class="form-check form-switch">
                                     <input class="form-check-input border-dark border-opacity-50" type="checkbox" role="switch" id="flexSwitchCheckDefault2">
                                   </div>
+                            </div>
+                        </div>
+                        <div class="col-sm-12 mt-2 d-flex">
+                            <label class="mb-0 w-225px">Email subject</label>
+                            <div class="input-group mb-2">
+                                <input required="" type="text" name="" autocomplete="off"
+                                    class="input rounded" value="Flight {Flight_No} Delayed">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 mt-2 d-flex">
+                            <label class="mb-0 w-225px">CC</label>
+                            <div class="input-group mb-2">
+                                <input required="" type="text" name="" autocomplete="off"
+                                    class="input rounded">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 mt-2 d-flex">
+                            <label class="mb-0 w-225px">BC</label>
+                            <div class="input-group mb-2">
+                                <input required="" type="text" name="" autocomplete="off"
+                                    class="input rounded">
+                            </div>
+                        </div>
+                        <div class="col-sm-12 mt-2 d-flex">
+                            <label class="mb-0 w-225px">Email Body</label>
+                            <div class="input-group mb-2">
+                                <textarea required="" type="text" name="details" autocomplete="off" class="input rounded ckeditor"
+                                    rows="3" id="editor1">
+                                        Dear (Employee Name)<br>
+                                        <br>
+                                        Your license (license_name) is expiring on (expiry_date).<br>
+                                        <br>
+                                        Kindly, Renew your license to avoid any issue
+                                        <br><br>
+                                        Regards
+                                        <br>
+
+                                        GSRM</textarea>
                             </div>
                         </div>
                     </div>
@@ -405,4 +448,18 @@
             </div>
         </div>
     </div>
+    <script src="https://cdn.ckeditor.com/ckeditor5/39.0.0/classic/ckeditor.js"></script>
+    <script>
+        // Initialize CKEditor 5 on all textareas with the class "ckeditor"
+        document.querySelectorAll('textarea.ckeditor').forEach((textarea) => {
+            ClassicEditor
+                .create(textarea)
+                .then((editor) => {
+                    console.log('Editor initialized:', editor);
+                })
+                .catch((error) => {
+                    console.error('Error initializing editor:', error);
+                });
+        });
+        </script>
 </x-default-layout>

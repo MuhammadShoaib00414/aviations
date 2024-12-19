@@ -76,13 +76,16 @@
 .editSla{
     cursor: pointer;
 }
+.addSla{
+    cursor: pointer;
+}
 </style>
 <div class="row">
     <div class="col-2 d-flex justify-content-between flex-column align-items-center">
         <div class="staff-img d-flex align-items-start">
             <img src="/storage/uploads/avatar/avatar.png" height="90px" class="align-self-start rounded">
             <input type="hidden" class="airport_name" value="{{ $airport_name }}">
-            <input type="hidden" class="employee_id" value="{{ $employeeDetails->id }}">
+            <input type="hidden" class="employee_id" value="{{ $employeeDetails->id }}" data-department_id="{{ $department_id??0 }}">
             <input type="hidden" class="staff_id" value="{{ $employeeDetails->user->id }}">
         </div>
         {{-- <div class="oceanBg text-light mt-2 rounded w-55px text-center">
@@ -161,7 +164,7 @@
         @php($times=[])
         @foreach ($rosterServices as $rosterService)
         <div class="col-lg-3 col-sm-6 mt-3 text-center">
-            <div class="editSla">
+            <div class="addSla" data-flight_id="{{ $rosterService->service->flight->id }}" data-airline_id="{{ $rosterService->service->flight->airline_id }}">
                 <h5 class="mb-0">{{dateTimeFormate($rosterService->sla_time_in,'H:i')}} - {{ dateTimeFormate($rosterService->sla_time_out,'H:i') }}</h5>
                 <div class="{{ $rosterService->service->sla_service->abbr }} px-2 py-0 fs-7 text-white text-center rounded d-flex justify-content-between align-items-center"  style="min-width: max-content;padding:0.25rem 0.5rem !important">
                     <span class="d-flex">
@@ -176,13 +179,15 @@
                 @php($times[]=$timeDiff)
             </div>
         </div>
-        <div class="col-sm-1 mt-9  px-0 ">
-            <button class="rounded addSla h-25px fs-7" data-flight_id="{{ $rosterService->service->flight->id }}" data-airline_id="{{ $rosterService->service->flight->airline_id }}"  >A </button>
-        </div>
         @endforeach
         @php($totaltime = timeformate(addTimes($times),false))
         @php($totaltime = timeformate(addTimes($times),false))
     @endif
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div id='newStaffFormBody'></div>
+    </div>
 </div>
 
 <hr class="my-2">
@@ -226,6 +231,7 @@
                 }
             }
         }
+        empEditSla();
 
         let employee_id =  $('.employee_id').val()
         $.ajax({
@@ -409,9 +415,8 @@
                 toastr.error("Error", errorMessage, MESSAGE_ERROR);
             }
         });
-
-        $('.editSla').on('click', function () {
-           $('#loader').show();
+        
+        function empEditSla() {
             let department_id = @json($department_id);
             let date = $('.dateFilter').val()
             let airport_id = $('#airport').find(":selected").val()
@@ -422,6 +427,7 @@
                 url: "{{url('api/staff-watch/add-new-employe-form-popup')}}",
                 method: 'GET',
                 data: {
+                    'view_form': 1,
                     'employee_id': employee_id,
                     'employee_name': employee_name,
                     'department_id': department_id,
@@ -431,11 +437,10 @@
                 },
                 success: function (data) {
                     $('#loader').hide();
-                    $("#addNewStaffFormBody").html(data);
-                    $("#addNewStaffModalMain").modal('show');
+                    $("#newStaffFormBody").html(data);
                     $('select[data-control="select2"]').each(function () {
                         $(this).select2({
-                            dropdownParent: $('.addNewStaffModalMain'),
+                            dropdownParent: $('.viewStaffModalMain'),
                             closeOnSelect: $(this).data('close-on-select') === true,
                             placeholder: $(this).data('placeholder'),
                             allowClear: $(this).data('allow-clear') === true
@@ -445,8 +450,6 @@
                         format: 'd-M-Y',
                         timepicker: false
                     });
-                   // initDateTimePicker();
-                    $("#viewStaffModalMain").modal('hide');
                 },
                 error: function (xhr, status, error) {
                     $('#loader').hide();
@@ -454,7 +457,7 @@
                     toastr.error("Error", errorMessage, MESSAGE_ERROR);
                 }
             });
-        });
+        }
         
         $('.addSla').on('click', function () {
             $('#loader').show();

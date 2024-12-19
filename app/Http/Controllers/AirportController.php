@@ -173,7 +173,8 @@ class AirportController extends Controller
 
                     $name = !empty($row->name) ? $row->name : '--';
 
-                    $name =  $icao. $iata . $name;
+                      $name =$iata. $icao. $name;
+//                    $name =  $icao. $iata . $name;
 
                     return '<a href="' . route('admin.airline-list.index', ['id' => $row->id]) . '" style="display: flex; align-items: center;">' . $name. '</a>';
                 })
