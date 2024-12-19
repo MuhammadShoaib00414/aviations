@@ -93,11 +93,11 @@
                                         <td class="text-primary d-flex">
                                             <div class="d-flex align-items-center">
                                                 @if (count($employee_airport) > 0)
-                                                    <div class="me-2">
+                                                    <div class="me-2 m-02">
                                                         @if (count($employee_airport) > 0)
                                                             @foreach ($airports as $airport)
                                                                 @if (in_array($airport->id, $employee_airport))
-                                                                    <span class="badge bg-secondary me-1">{{ $airport->iata }} , </span>
+                                                                    <span class="badge bg-secondary me-1">{{ $airport->iata_code }} , </span>
                                                                 @endif
                                                             @endforeach
                                                         @else
@@ -601,7 +601,7 @@
                     }
 
                     $.ajax({
-                        url: "{{ url('staff-modules-permissions-save-airlines') }}", // Laravel route
+                        url: "{{ url('staff-modules-permissions-save-airports') }}", // Laravel route
                         type: "POST",
                         data: {
                             type:'airports',
@@ -614,11 +614,11 @@
                             if (response.success) {
                                 // Update the badge list with the newly selected airlines
                                 const updatedAirlines = response.data; // New airline data from the server
-                                const badgesContainer = $('.d-flex .me-2'); // Target the badges container
+                                const badgesContainer = $('.d-flex .m-02'); // Target the badges container
                                 badgesContainer.empty(); // Clear the current badges
-                                updatedAirlines.forEach(airline => {
+                                updatedAirlines.forEach(airport => {
                                     badgesContainer.append(
-                                        `<span class="badge bg-secondary me-1">${airline.iata}</span>`
+                                        `<span class="badge bg-secondary me-1">${airport.iata_code}</span>`
                                     );
                                 });
                                 $.get('/get-flash-message', function (flasherHtml) {

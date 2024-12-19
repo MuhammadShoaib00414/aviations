@@ -30,7 +30,7 @@ class StaffModulePermissionController extends Controller
         $user = Employee::where('id', $id)->select('user_id')->first();
 
         $employee_airline = StaffAirlineSla::with('airline')->where('staff_id', $user->user_id)->pluck('airline_id')->toArray();
-        $employee_airport = $staffAirports = StaffAirport::get();
+        $employee_airport = $staffAirports = StaffAirport::pluck('airport_id')->toArray();
         //Employee::with('airports')->where('id', $id)->toArray();
 
     
@@ -76,47 +76,12 @@ class StaffModulePermissionController extends Controller
 
     public function saveAirlines(Request $request)
     {
-        
-
-        if($request->type == 'airport') {
-            try {
-                $employeeId = $request->input('employee_id');
-                $airportIds = $request->input('airport_ids');
-    
-                // Clear previous records
-                // DB::table('staff_airline_slas')->where('staff_id', $employeeId)->delete();
-    
-                // Insert new records
-                foreach ($airportIds as $aiportId) {
-                    DB::table('staff_airport')->insert([
-                        'user_id' => $employeeId,
-                        'airport_id' => $aiportId,
-                        'created_at' => now(),
-                        'updated_at' => now(),
-                    ]);
-                }
-    
-                // Fetch updated airlines for response
-                $updatedAirports = DB::table('airports')
-                    ->whereIn('airport_id', $aiportId)
-                    ->select('id', 'iata_code', 'icao_code') // Adjust fields as needed
-                    ->get();
-    
-                Flasher::addSuccess('Airport saved successfully!');
-    
-                // Return success response with updated data
-                return response()->json(['success' => true, 'data' => $updatedAirports]);
-            } catch (\Exception $e) {
-                \Log::error('Error saving airlines: ' . $e->getMessage());
-                return response()->json(['message' => 'An error occurred while saving airlines.'], 500);
-            }
-        }
         // Validate the input
         $request->validate([
             'airline_ids' => 'required|array',
         ]);
 
-        try {
+        // try {
             $employeeId = $request->input('employee_id');
             $airlineIds = $request->input('airline_ids');
 
@@ -143,11 +108,56 @@ class StaffModulePermissionController extends Controller
 
             // Return success response with updated data
             return response()->json(['success' => true, 'data' => $updatedAirlines]);
-        } catch (\Exception $e) {
-            \Log::error('Error saving airlines: ' . $e->getMessage());
-            return response()->json(['message' => 'An error occurred while saving airlines.'], 500);
-        }
+        // } catch (\Exception $e) {
+        //     \Log::error('Error saving airlines: ' . $e->getMessage());
+        //     return response()->json(['message' => 'An error occurred while saving airlines.'], 500);
+        // }
     }
+
+    public function saveAirports(Request $request)
+    {
+
+        if ($request->type == 'airports') {
+
+            // try {
+                $employeeId = $request->input('employee_id');
+                $airportIds = $request->input('airport_ids');
+
+                // Clear previous records
+                DB::table('staff_airport')
+                ->where('user_id', $employeeId)
+                ->whereIn('airport_id', $airportIds)
+                
+                ->delete();
+
+                // Insert new records
+                foreach ($airportIds as $aiportId) {
+                    DB::table('staff_airport')->insert([
+                        'user_id' => $employeeId,
+                        'airport_id' => $aiportId,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ]);
+                }
+
+                // Fetch updated airlines for response
+                $updatedAirports = DB::table('airports')
+                    ->whereIn('id', $airportIds)
+                    ->select('id', 'iata_code', 'icao_code') // Adjust fields as needed
+                    ->get();
+
+                Flasher::addSuccess('Airport saved successfully!');
+
+                // Return success response with updated data
+                return response()->json(['success' => true, 'data' => $updatedAirports]);
+            // } catch (\Exception $e) {
+            //     \Log::error('Error saving airlines: ' . $e->getMessage());
+            //     return response()->json(['message' => 'An error occurred while saving airlines.'], 500);
+            // }
+            }
+
+    }
+
 
 
     /**
