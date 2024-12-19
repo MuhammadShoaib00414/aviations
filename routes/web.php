@@ -182,6 +182,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch')->middleware('can:Timeline View');
     Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View');
+    Route::get('/staff-sequence', [FlightStaffController::class, 'staffSequence'])->name('staff-sequence');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
 
 
