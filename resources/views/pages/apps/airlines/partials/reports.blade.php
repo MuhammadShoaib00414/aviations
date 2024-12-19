@@ -28,7 +28,7 @@
             <div class="col mx-2 mt-4 ">
                 <label class="mb-0 ps-6">Airline</label>
                 <div class="d-flex">
-          <div class="w-10px"></div>
+                    <div class="w-10px"></div>
                     <div class="input-group justify-content-center">
                         <select class="multiselect" name="airline[]" multiple style="width: 90%">
                             @foreach ($airlines as $airline)
@@ -147,7 +147,8 @@
             <div class="col-lg-2 col-sm-6">
                 <div class="form-check">
                     <input class="w-15px h-15px" type="checkbox" id="flexCheckChecked">
-                    <label class="mb-0 fs-5 ms-n2" for="flexCheckChecked" style="transform: translateY(-8%) scale(0.8);">
+                    <label class="mb-0 fs-5 ms-n2" for="flexCheckChecked"
+                        style="transform: translateY(-8%) scale(0.8);">
                         Group by Airport
                     </label>
                 </div>
@@ -590,7 +591,7 @@
                     {
                         title: 'Total Flights',
                         data: 'flights_count',
-                        class: 'text-nowrap'
+                        class: 'text-nowrap text-center'
                     },
                     // {
                     //     title: '',
@@ -612,6 +613,7 @@
                     columns.push({
                         title: year.toString(),
                         data: 'flights_' + year,
+                        class: 'text-center'
                     });
                 }
 
@@ -721,7 +723,8 @@
                 var columns = [{
                     title: 'No',
                     data: null,
-                    render: (data, type, row, meta) => meta.row + 1
+                    render: (data, type, row, meta) => meta.row + 1,
+                    class: 'text-center'
                 }];
 
 
@@ -754,7 +757,8 @@
 
                 columns.push({
                     title: 'Total Flights',
-                    data: 'flights_count'
+                    data: 'flights_count',
+                    class: 'text-center'
                 });
 
 
@@ -778,6 +782,7 @@
                             columns.push({
                                 data: columnKey,
                                 title: monthYear,
+                                class: 'text-center'
                             });
                         }
                     } else {
@@ -790,6 +795,7 @@
                                     columns.push({
                                         data: columnKey,
                                         title: monthYear,
+                                        class: 'text-center'
                                     });
                                 }
                             } else if (i === toYear) {
@@ -800,6 +806,7 @@
                                     columns.push({
                                         data: columnKey,
                                         title: monthYear,
+                                        class: 'text-center'
                                     });
                                 }
                             } else {
@@ -810,6 +817,7 @@
                                     columns.push({
                                         data: columnKey,
                                         title: monthYear,
+                                        class: 'text-center'
                                     });
                                 }
                             }
@@ -833,6 +841,7 @@
                                 columns.push({
                                     data: columnKey,
                                     title: monthYear,
+                                    class: 'text-center'
                                 });
                             });
                         });
@@ -892,7 +901,8 @@
                             for (let quarter = 1; quarter <= 4; quarter++) {
                                 columns.push({
                                     data: `flights_Q${quarter}_${year}`,
-                                    title: `Q${quarter}, ${year}`
+                                    title: `Q${quarter}, ${year}`,
+                                    class: 'text-center'
                                 });
                             }
                         });
@@ -909,7 +919,8 @@
                             for (var quarter = 1; quarter <= 4; quarter++) {
                                 columns.push({
                                     data: 'flights_Q' + quarter + '_' + year,
-                                    title: 'Q' + quarter + ', ' + year
+                                    title: 'Q' + quarter + ', ' + year,
+                                    class: 'text-center'
                                 });
                             }
                         });
@@ -938,9 +949,9 @@
                                 for (let week = 1; week <= weeksInMonth; week++) {
                                     // Calculate start day and end day of the week
                                     const startDay = 1 + (week - 1) *
-                                    7; // Start day for the week
+                                        7; // Start day for the week
                                     const endDay = Math.min(startDay + 6,
-                                    daysInMonth); // End day for the week
+                                        daysInMonth); // End day for the week
 
                                     // Format dates for title
                                     const startFormatted =
@@ -956,7 +967,8 @@
                                     const weekKey = `week_${month}_${week}_${year}`;
                                     columns.push({
                                         data: weekKey,
-                                        title: title
+                                        title: title,
+                                        class: 'text-center'
                                     });
 
                                     globalWeekNumber++; // Increment global week counter
@@ -997,14 +1009,14 @@
                             const daysInMonth = new Date(year, month, 0).getDate();
                             const firstDay = new Date(year, month - 1, 1);
                             const weeksInMonth = Math.ceil((daysInMonth + firstDay
-                            .getDay()) / 7);
+                                .getDay()) / 7);
 
                             for (let week = 1; week <= weeksInMonth; week++) {
                                 // Calculate start day and end day of the week
                                 const startDay = 1 + (week - 1) *
-                                7; // Start day for the week
+                                    7; // Start day for the week
                                 const endDay = Math.min(startDay + 6,
-                                daysInMonth); // End day for the week
+                                    daysInMonth); // End day for the week
 
                                 // Format dates for title
                                 const startFormatted =
@@ -1020,7 +1032,8 @@
                                 const weekKey = `week_${month}_${week}_${year}`;
                                 columns.push({
                                     data: weekKey,
-                                    title: title
+                                    title: title,
+                                    class: 'text-center'
                                 });
 
                                 globalWeekNumber++; // Increment global week counter
@@ -1074,6 +1087,7 @@
                             columns.push({
                                 data: weekday,
                                 title: weekday,
+                                class: 'text-center'
                             });
                         });
 
@@ -1117,6 +1131,7 @@
                             columns.push({
                                 data: weekday,
                                 title: weekday,
+                                class: 'text-center'
                             });
                         });
 
@@ -1148,7 +1163,7 @@
 
                             selectedMonths.forEach(function(month) {
                                 console.log('Step 5: Iterating over selected months',
-                                month);
+                                    month);
 
                                 let daysInMonth = new Date(year, month, 0).getDate();
                                 console.log('Step 6: Number of days in month', daysInMonth);
@@ -1174,6 +1189,7 @@
                                             data: formattedDate,
                                             title: columnTitle,
                                             visible: true,
+                                            class: 'text-center'
                                         });
 
                                         console.log(
@@ -1223,7 +1239,7 @@
                             console.log('Step 6: Number of days in month', daysInMonth);
 
                             for (let day = 1; day <= Math.min(totalDays,
-                                daysInMonth); day++) {
+                                    daysInMonth); day++) {
                                 console.log('Step 7: Iterating over days', day);
 
                                 let date = new Date(year, month - 1, day);
@@ -1244,6 +1260,7 @@
                                         data: formattedDate,
                                         title: columnTitle,
                                         visible: true,
+                                        class: 'text-center'
                                     });
 
                                     console.log(
@@ -1269,6 +1286,7 @@
                             columns.push({
                                 data: 'flights_' + year,
                                 title: year.toString(),
+                                class: 'text-center'
                             });
                         }
                     } else if (selectedYears && selectedYears.length > 0) {
@@ -1276,6 +1294,7 @@
                             columns.push({
                                 data: 'flights_' + year,
                                 title: year.toString(),
+                                class: 'text-center'
                             });
                         });
                     } else {
@@ -1374,18 +1393,5 @@
 <style scoped>
     div#kt_airline_reports_yearly_info {
         display: none;
-    }
-
-    .tableStandard td,
-    #tabgeneral td,
-    .airlineDetailsTable td {
-        text-align: center !important;
-    }
-
-    .tableStandard td,
-    #tabgeneral td,
-    .airlineDetailsTable td {
-        text-align: center !important;
-
     }
 </style>

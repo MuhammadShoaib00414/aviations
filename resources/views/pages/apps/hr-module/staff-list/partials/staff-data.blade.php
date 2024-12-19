@@ -77,7 +77,7 @@
             processing: true,
             searching: true,
             paging: true,
-            pageLength: 500,
+            pageLength: 100,
             lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
             fixedHeader: true,
             scrollX: true,   // Enable horizontal scrolling

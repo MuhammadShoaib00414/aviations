@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\FlightStaffController;
+use App\Http\Controllers\StaffModulePermissionController;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
 use App\Http\Controllers\Admin\FlightWatchController;
@@ -215,6 +216,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List Delete');
 
 
+            
+
         });
 
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -238,6 +241,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         Route::get('staff-service/{id}', [StaffController::class, 'staffservice'])->name('staffservice');
+
+        Route::get('staff-modules-permissions/{id}', [StaffModulePermissionController::class, 'index'])->name('staff-modules-permissions');
+        Route::post('/staff-modules-permissions-save-airlines', [StaffModulePermissionController::class, 'saveAirlines'])->name('save.airlines');
+        Route::post('/staff-modules-permissions-save-airports', [StaffModulePermissionController::class, 'saveAirports'])->name('save.airports');
 
         Route::post('/store-staff-service', [StaffController::class, 'storeStaffservice'])->name('storeStaffservice');
 
@@ -823,6 +830,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('monthlystatics');
         Route::get('/Monthly-Statics-data', [MonthlyStaticsController::class, 'getMonthlyStaticsData'])->name('monthly.statics.data');
         Route::view('/User-Tracking', 'pages.apps.user-tracking.index');
+        Route::view('/live-traffic', 'pages.apps.security.live-traffic');
+        Route::view('/login-history', 'pages.apps.security.login-history');
+        Route::view('/ip-lookup', 'pages.apps.security.ip-lookup');
+        Route::view('/security-dashboard', 'pages.apps.security.security-dashboard');
         // Route::get('modulespermissions',function(){
 
         //     $userDetail =  \App\Models\HRM\Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find(20);
@@ -831,31 +842,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //         ->first();
         //     return view('pages.apps.hr-module.staff-list.module-permissions',compact('userDetail'));
         // });
-
-
-
-       // Telephone Directory Routes
-       Route::prefix('telephone/directory')->group(function () {
-        // Airline Routes
-        Route::get('airlines', [TelephoneDirectoryController::class, 'indexAirlines'])->name('telephone-directory-airlines');
-        Route::post('/airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
-        Route::put('airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline']);
-        Route::delete('airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline']);
-
-        // Airport Routes
-        Route::get('airports', [TelephoneDirectoryController::class, 'indexAirports'])->name('telephone-directory-airports');
-        Route::post('airports', [TelephoneDirectoryController::class, 'storeAirport']);
-        Route::put('airports/{id}', [TelephoneDirectoryController::class, 'updateAirport']);
-        Route::delete('airports/{id}', [TelephoneDirectoryController::class, 'destroyAirport']);
-
-    });
-
-
-
-
-
-
-        Route::view('/modulespermissions', 'pages.apps.hr-module.staff-list.module-permissions');
+        // Route::view('/modulespermissions', 'pages.apps.hr-module.staff-list.module-permissions');
         Route::view('/rostershours', 'pages.apps.hr-module.staff-list.roster-hours');
         Route::view('/officedutiestraining', 'pages.apps.hr-module.staff-list.office-duties');
         Route::view('/License-History', 'pages.apps.hr-module.staff-list.license-history');
