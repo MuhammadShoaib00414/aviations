@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\FlightStaffController;
+use App\Http\Controllers\StaffModulePermissionController;
 use Carbon\Carbon;
 use Illuminate\Support\Str;
 use App\Http\Controllers\Admin\FlightWatchController;
@@ -201,6 +202,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List Delete');
 
 
+            
+
         });
 
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -224,6 +227,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         Route::get('staff-service/{id}', [StaffController::class, 'staffservice'])->name('staffservice');
+
+        Route::get('staff-modules-permissions/{id}', [StaffModulePermissionController::class, 'index'])->name('staff-modules-permissions');
+        Route::post('/staff-modules-permissions-save-airlines', [StaffModulePermissionController::class, 'saveAirlines'])->name('save.airlines');
 
         Route::post('/store-staff-service', [StaffController::class, 'storeStaffservice'])->name('storeStaffservice');
 
@@ -802,7 +808,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //         ->first();
         //     return view('pages.apps.hr-module.staff-list.module-permissions',compact('userDetail'));
         // });
-        Route::view('/modulespermissions', 'pages.apps.hr-module.staff-list.module-permissions');
+        // Route::view('/modulespermissions', 'pages.apps.hr-module.staff-list.module-permissions');
         Route::view('/rostershours', 'pages.apps.hr-module.staff-list.roster-hours');
         Route::view('/officedutiestraining', 'pages.apps.hr-module.staff-list.office-duties');
         Route::view('/License-History', 'pages.apps.hr-module.staff-list.license-history');
