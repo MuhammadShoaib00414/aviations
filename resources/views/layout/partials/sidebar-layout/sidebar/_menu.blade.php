@@ -443,7 +443,7 @@
                 </a>
             </div>
             @endcan
-            
+
             @can('Assets')
             <div class="menu-item pt-1">
                 <a class="menu-link border border-light pe-2 rounded-0"
@@ -870,7 +870,7 @@ if($hasPermission){
         @php
             }
             @endphp
-        
+
         @php
             $module = \App\Models\Module::where('name','Leave Type')->with(['childModules.permission'])->first();
             $user = auth()->user();
@@ -1426,6 +1426,33 @@ if($hasPermission){
                     <span class="bullet bullet-dot"></span>
                 </span>
                 <span class="menu-title">Security Monitoring</span>
+            </a>
+        </div>
+        <div class="menu-item pt-1">
+            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('security-dashboard')}}"
+                target="_blank">
+                <span class="menu-bullet ms-8">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title">Security Dashboard</span>
+            </a>
+        </div>
+        <div class="menu-item pt-1">
+            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('live-traffic')}}"
+                target="_blank">
+                <span class="menu-bullet ms-8">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title">Live Traffic</span>
+            </a>
+        </div>
+        <div class="menu-item pt-1">
+            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('login-history')}}"
+                target="_blank">
+                <span class="menu-bullet ms-8">
+                    <span class="bullet bullet-dot"></span>
+                </span>
+                <span class="menu-title">Login History</span>
             </a>
         </div>
     </div>
