@@ -807,6 +807,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('monthlystatics');
         Route::get('/Monthly-Statics-data', [MonthlyStaticsController::class, 'getMonthlyStaticsData'])->name('monthly.statics.data');
         Route::view('/User-Tracking', 'pages.apps.user-tracking.index');
+        Route::view('/live-traffic', 'pages.apps.security.live-traffic');
+        Route::view('/login-history', 'pages.apps.security.login-history');
+        Route::view('/ip-lookup', 'pages.apps.security.ip-lookup');
+        Route::view('/security-dashboard', 'pages.apps.security.security-dashboard');
         // Route::get('modulespermissions',function(){
 
         //     $userDetail =  \App\Models\HRM\Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find(20);
