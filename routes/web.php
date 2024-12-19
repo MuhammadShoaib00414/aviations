@@ -559,6 +559,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/gsrm-library', [LibraryController::class, 'gsrmLibrary'])->name('gsrm-library');
         Route::get('/airline-library', [LibraryController::class, 'airLineLibrary'])->name('airline-library');
 
+        // Get Airline Library
+
+        Route::get('/airline-library/{airlineId}', [AirlineLibraryController::class, 'showAirlineLibrary']);
+        Route::get('/airline-library-index/{airlineId}', [AirlineLibraryController::class, 'airlineLibraryIndex']);
+
+
         // Get All Saftey Airline Document
         Route::get('/get-airline-all-safety-documents', [LibraryController::class, 'getAirlineAllSecurityDocuments']);
 

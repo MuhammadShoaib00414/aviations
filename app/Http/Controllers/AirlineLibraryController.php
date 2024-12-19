@@ -19,6 +19,18 @@ use Flasher\Laravel\Facade\Flasher;
 class AirlineLibraryController extends Controller
 {
 
+    public function showAirlineLibrary($id)
+    {
+        $airline = Airline::with('folders.subfolders')->where('id', $id)->first();
+        return view('pages.apps.airline-library.airlineLibrary', compact('airline'));
+    }
+
+    public function airlineLibraryIndex(Request $request, $id)
+    {
+        $folders = LibraryClosure::where('airline_id', $id)->get();
+        return view('pages.apps.airline-library.index', compact('folders'));
+    }
+
     public function index(Request $request)
     {
         $airline_id = $request->input('airline_id');
