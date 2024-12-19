@@ -32,65 +32,71 @@
             </ul>
         </div>
     </div>
-    <div class="card my-2">
-        <div class="card-body py-3 px-5">
-            <div class="row justify-content-center">
-                <h4 class="text-muted">Filter Criteria</h4>
-                <hr class="m-0">
-                <div class="col mx-4 mt-4   ">
-                    <label class="ms-2 mb-0">First name </label>
-                    <input class=" input  rounded h-25px" id="input4">
-                </div>
+    <form method="GET" action="{{ route('admin-list') }}">
+        <div class="card my-2">
+            <div class="card-body py-3 px-5">
+                <div class="row justify-content-center">
+                    <h4 class="text-muted">Filter Criteria</h4>
+                    <hr class="m-0">
+                    <div class="col mx-4 mt-4">
+                        <label class="ms-2 mb-0">First Name</label>
+                        <input class="input rounded h-25px" name="employee_first_name" id="input4" value="{{ request('employee_first_name') }}">
+                    </div>
 
-                <div class="col mx-4 mt-4   ">
-                    <label class="ms-2 mb-0">Last Name </label>
-                    <input class=" input  rounded h-25px" id="input4">
-                </div>
-                <div class="col mx-4 mt-4  ">
-                    <label class="ms-2 mb-0">Department</label>
-                    <select class="input rounded h-25px">
-                        <option>Finance</option>
-                        <option>HR</option>
-                        <option>Management</option>
-                        <option>Operations</option>
-                    </select>
-                </div>
-                <div class="col mx-4 mt-4  ">
-                    <label class="ms-2 mb-0">Privilege</label>
+                    <div class="col mx-4 mt-4">
+                        <label class="ms-2 mb-0">Last Name</label>
+                        <input class="input rounded h-25px" name="employee_last_name" id="input4" value="{{ request('employee_last_name') }}">
+                    </div>
 
-                    <select class="input rounded h-25px">
-                        <option value="" selected="">All</option>
-                    </select>
+                    <div class="col mx-4 mt-4">
+                        <label class="ms-2 mb-0">Department</label>
+                        <select class="input rounded h-25px" name="department">
+                            <option value="">All</option>
+                            @foreach($departments as $dep)
+                            <option value="{{ $dep->id }}" {{ request('department') == $dep->id ? 'selected' : '' }}>{{ $dep->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+
+                    <div class="col mx-4 mt-4">
+                        <label class="ms-2 mb-0">Privilege</label>
+                        <select class="input rounded h-25px" name="employee_role">
+                            <option value="" selected>All</option>
+                            @foreach($filteredRoles as $val)
+                            <option value="{{ $val->id }}" {{ request('employee_role') == $val->id ? 'selected' : '' }}>{{ $val->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
                 </div>
-                <div class="col mx-4 mt-4  ">
+            </div>
+            <div class="card-footer p-3">
+                <div class="row justify-content-end pe-lg-6">
+                    <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
+                        <a href="{{ route('admin-list') }}" class="submitButton mx-0 submitButton-red">
+                            Reset
+                        </a>
+                    </div>
+                    <div class="col-lg-1 col-sm-6 mt-1 px-1">
+                        <button type="submit" class="submitButton mx-0">
+                            Search
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
-        <div class="card-footer p-3">
-            <div class="row justify-content-end pe-lg-6">
-                <div class="col-lg-1 col-sm-6 mt-1 px-1 me-2">
-                    <button type="submit" class="submitButton mx-0 submitButton-red">
-                        Reset
-                    </button>
-                </div>
-                <div class="col-lg-1 col-sm-6 mt-1 px-1">
-                    <button type="submit" class="submitButton mx-0">
-                        Generate
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
+    </form>
+
+
     <div class="row mt-2">
         <div class="col searchCol ms-7">
-            <div class="d-flex align-items-center position-relative my-1">
+            <!-- <div class="d-flex align-items-center position-relative my-1">
                 <i>
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
                     class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div>
+            </div> -->
         </div>
         <div class="col-sm-5 mt-1 pe-lg-8">
             <div class="d-flex justify-content-end exportBtns pe-4">
@@ -242,7 +248,11 @@
                     </td>
                     <td class="text-center align-middle text-nowrap px-5">
                         <div class="d-flex justify-content-center align-items-center">
-                            <select name="user_actions" class="form-select form-select-sm w-50" id="user_actions_{{ $employee->id }}">
+                            <select name="user_actions"
+                                class="input rounded w-200px h-25px user-actions-select"
+                                id="user_actions_{{ $employee->id }}"
+                                data-id="{{ $employee->id }}"
+                                data-user-id="{{ $employee->user->id }}">
                                 <option value="">Select an action</option>
                                 <option value="Delete staff">Delete staff</option>
                                 <option value="Permanent delete staff">Permanent delete staff</option>
@@ -254,13 +264,10 @@
                                 <option value="View Logs">View Logs</option>
                                 <option value="View Demographics">View Demographics</option>
                             </select>
-                            <!-- <button type="button" class="btn btn-sm btn-success ms-2 save-btn" data-id="{{ $employee->id }}">Save</button> -->
-                            <button type="button" class="btn btn-sm btn-success ms-2 save-btn"
-                                data-id="{{ $employee->id }}"
-                                data-user-id="{{ $employee->user->id }}">Save</button>
-
                         </div>
                     </td>
+
+
 
                 </tr>
 
@@ -326,7 +333,45 @@
                 }
             });
         });
+        $(document).on('change', '.user-actions-select', function() {
+            var employeeId = $(this).data('id');
+            var userId = $(this).data('user-id');
+            var selectedAction = $(this).val();
 
+            if (selectedAction !== "") {
+                var confirmAction = confirm("Are you sure you want to perform the '" + selectedAction + "' action?");
+                if (confirmAction) {
+                    $.ajax({
+                        url: '/handle-user-action/' + employeeId, // New route
+                        type: 'POST',
+                        data: {
+                            _token: '{{ csrf_token() }}',
+                            employee_id: employeeId,
+                            user_id: userId,
+                            user_actions: selectedAction // Make sure this matches the controller input
+                        },
+                        success: function(response) {
+                            console.log(response);
+                            if (response.success === true) {
+                                // Handle success scenario
+                                // alert('Action performed successfully.');
+                                location.reload();
+                            } else {
+                                // Handle error scenario
+                                alert('Something went wrong. Please try again.');
+                            }
+                        },
+                        error: function(error) {
+                            console.error(error);
+                            alert('An unexpected error occurred.');
+                        }
+                    });
+
+                } else {
+                    $(this).val('');
+                }
+            }
+        });
 
         $(document).ready(function() {
 
@@ -343,6 +388,8 @@
                     .each(function() {
                         selectedPermissions.push(parseInt($(this).val()));
                     });
+                // let selectedAction = $('#user_actions_' + employeeId).val(); // Get selected action value
+
 
                 $.ajax({
                     url: '{{ url("/update-user-type") }}/' + employeeId,
@@ -351,6 +398,8 @@
                         _token: '{{ csrf_token() }}',
                         privilege: selectedRoleId,
                         permissions: selectedPermissions,
+                        // user_actions: selectedAction, // Add selectedAction here
+
                     },
                     success: function(response) {
                         if (response.success) {

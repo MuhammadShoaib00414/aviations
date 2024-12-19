@@ -59,7 +59,12 @@ use App\Http\Controllers\HRM\AssetController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\HRM\StaffReportController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
+<<<<<<< HEAD
+use Illuminate\Support\Facades\Password;
+
+=======
 use App\Http\Controllers\TelephoneDirectoryController;
+>>>>>>> 53052acb986e5385ff1227efcda38023a1a4dafa
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
@@ -67,6 +72,8 @@ use App\Http\Controllers\Occ\OpsReportController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 use App\Http\Controllers\OTPNetworkController;
+use Illuminate\Support\Facades\Auth;
+
 use App\Mail\DelayNotificationMail;
 use Illuminate\Support\Facades\Mail;
 /*
@@ -79,6 +86,7 @@ use Illuminate\Support\Facades\Mail;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Auth::routes();
 
 Route::get('email-test', function(){
     $details['email'] = 'fahadcse8820@gmail.com';
@@ -195,10 +203,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/users-admin', [UserManagementController::class, 'userAdminList'])->name('admin-list');
     Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
+    Route::post('/handle-user-action/{id}', [UserManagementController::class, 'handleUserAction'])->name('handle.user.action');
     Route::get('/user/{id}/logs', [UserManagementController::class, 'viewUserLog'])->name('user.logs');
+    
     Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions'])->name('get-role-permissions');
 
-
+    Route::get('password/reset', 'Auth\ForgotPasswordController@showLinkRequestForm')->name('password.request');
+    Route::post('password/email', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('password.email');
+    Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
+    Route::post('password/reset', 'Auth\ResetPasswordController@reset')->name('password.update');
 
 
 
