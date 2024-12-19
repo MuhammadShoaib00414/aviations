@@ -1,8 +1,10 @@
 <x-default-layout>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+
     @section('title')
-        Library Settings
+        Airline Settings
     @endsection
+
     <div id="flash-message-container">
         {!! Flasher::render() !!}
         <!-- Initial message rendering if available -->
@@ -11,27 +13,20 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep">Library Settings</a></li>
+                <li><a href="#" class="secondStep">Airline Settings</a></li>
             </ul>
         </div>
     </div>
+
+
+     <div class="col">
+        <div class="d-flex justify-content-end">
+            <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
+        </div>
+    </div>
     <ul class="nav nav-tabs nav-line-tabs " role="tablist">
-        @can('Library Gsrm View')
-            <li class="nav-item-inner" role="presentation">
-                <a role="tab" aria-selected="true" data-bs-toggle="tab" href="#tabDhs"
-                   class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active">
-                    GSRM
-                </a>
-            </li>
-        @endcan
-        @can('Library Airline View')
-            <li class="nav-item-inner" role="presentation">
-                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                   role="tab" aria-selected="false" href="#tabairline" data-bs-toggle="tab" tabindex="-1">
-                    Airline
-                </a>
-            </li>
-        @endcan
+
+
     </ul>
     <div class="tab-content">
         @can('Library Gsrm View')
@@ -40,7 +35,7 @@
 
                 <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
                     @can('Add Library Create')
-                        <a href="{{ url('/add-library') }}" target="_blank">
+                        <a href="{{ url('/add-airline-library/'.$airline->id) }}" target="_blank">
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
                                     data-target="#addaircraft">
                                 <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
@@ -48,7 +43,7 @@
                             </button></a>
                     @endcan
                     @can('Folder Structure View')
-                        <a href="{{ url('/fold-structure') }}" target="_blank">
+                        <a href="{{ url('/airline-fold-structure/'.$airline->id) }}" target="_blank">
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
                                     data-target="">
                                 Folder Structure
@@ -56,7 +51,7 @@
                     @endcan
 
                     @can('Read & Sign View')
-                        <a href="{{ url('/Read&Sign') }}" target="_blank">
+                        <a href="{{ url('/airline/read-sign/'.$airline->id) }}" target="_blank">
                             <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
                                     data-target="">
                                 Read & Sign
@@ -77,7 +72,7 @@
                 <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
                     <li class="nav-item-inner" role="presentation">
                         <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
-                           class="active nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative">
+                           class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0">
                             All
                             <span class="underline"></span>
                         </a>
@@ -86,7 +81,7 @@
                     @foreach($folders as $folder)
                         @if($folder->parent_id === null)
                             <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2 ms-1 text-dark border-0 position-relative"
+                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
                                    role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
                                     {{ $folder->name }}
                                     <span class="underline"></span>
@@ -248,106 +243,7 @@
                 </div>
             </div>
         @endcan
-        <div class="tab-pane fade" id="tabairline" role="tabpanel">
-            <div class="row my-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i  >
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="airlineSearchField" name="search"
-                               class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 m-t-1">
-                    <div class="d-flex justify-content-end exportBtns">
-                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end">
-                            <i class="ki-duotone ki-exit-up fs-2">
-                                <span class="path1"></span>
-                                <span class="path2"></span>
-                            </i>
-                            Export
-                        </button>
-                        <div id="kt_datatable_export_menu"
-                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                             data-kt-menu="true">
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                    clipboard</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                    Excel</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                    CSV</a>
-                            </div>
-                            <div class="menu-item px-3">
-                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                    PDF</a>
-                            </div>
-                        </div>
-                        <div id="kt_datatable_export_buttons" class="d-none"></div>
-                        <div data-kt-docs-table-toolbar="base">
-                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                    data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-filter fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Filters
-                            </button>
-                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                 id="kt-toolbar-filter">
-                                <div class="px-7 py-5">
-                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
-                                </div>
-                                <div class="separator border-gray-200"></div>
-                                <div class="px-7 py-5">
-                                    <section class="mb-10">
-                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                        <div class="d-flex flex-column flex-wrap fw-semibold">
-                                            <select class="form-select form-select-sm form-select-solid"
-                                                    name="filter_status" id="filter_status">
-                                                <option selected="" value="Y">Online</option>
-                                                <option value="N">Offline</option>&gt;
-                                            </select>
-                                        </div>
-                                    </section>
-                                    <div class="d-flex justify-content-end">
-                                        <button
-                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                        <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                data-kt-menu-dismiss="true"
-                                                data-kt-docs-table-filter="filter">Apply</button>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="data-table table-responsive align-middle mt-1">
-                <table class="table align-middle tableStandard" id="kt_table_airline_library">
-                    <thead class="text-center">
-                    <tr class="align-middle">
-                        <th rowspan="1" class="px-5">No</th>
-                        <th rowspan="1" class="px-5">Logo</th>
-                        <th rowspan="1" class="px-5">Airline</th>
-                        <th rowspan="1" class="px-5">IATA</th>
-                        <th rowspan="1" class="px-5">ICAO</th>
-                        <th rowspan="1" class="px-5">No of Documents</th>
-                        <th rowspan="1" class="px-5">Last Updated</th>
-                    </tr>
-                    </thead>
 
-                </table>
-            </div>
-        </div>
     </div>
     </div>
     <div class="modal fade" id="Create-Folder" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
@@ -367,6 +263,7 @@
                 <div class="modal-body">
 
                     <div class="row">
+                        <input type="hidden" id="airline_id" value="{{$airline->id}}">
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Parent directory</label>
                             <div class="input-group">
@@ -474,10 +371,12 @@
             $(document).ready(function () {
                 $('.nav-tabs a:first').tab('show');
 
+
                 $('.nav-tabs a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
                     var targetTabId = $(e.target).attr('href');
                     $(targetTabId).find('.nav-tabs a:first').tab('show');
                 });
+
 
                 $('.nav-link').on('click', function () {
                     var folderId = $(this).data('folder-id');
@@ -485,7 +384,6 @@
 
                     selectedfolderId = $(this).data('folder-id');
                     LibraryTable.ajax.reload();
-
                 });
 
 
@@ -590,6 +488,7 @@
 
 
 
+
                 LibraryTable = $('#kt_table_library').DataTable({
                     processing: true,
                     searching: true,
@@ -599,34 +498,45 @@
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
-                        leftColumns:4,
+                        leftColumns:2,
                     },
                     ajax: {
-                        url: "{{ route('admin.library.index_main') }}",
+                        url: "{{ route('admin.airline-library-list') }}",
                         data: function (d) {
+                            d.airline = '{{ $airline->id }}';
                             d.folder_id = selectedfolderId;
                         },
                         type: "GET",
                     },
                     columns: [
-                        { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-                        { data: 'name', name: 'name', class: 'text-nowrap' },
-                        { data: 'abbr', name: 'abbr', class: 'text-nowrap' },
-                        { data: 'type', name: 'type', class: 'text-nowrap' },
+                        {
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false
+                        },
+                        {
+                            data: 'name',
+                            name: 'name',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'abbr',
+                            name: 'abbr',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'type',
+                            name: 'type',
+                            class: 'text-nowrap'
+                        },
                         {
                             data: 'read_and_sign',
                             name: 'read_and_sign',
                             render: function (data, type, row, meta) {
-                                if (data !== null && data !== 'x') {
-                                    // Return a tick mark if there's data (other than 'x')
-                                    return '<span class="text-success">&#10004;</span>'; // This will render a tick mark
-                                } else {
-                                    // Return a cross if there's no data or data is 'x'
-                                    return '<span class="text-danger">&#10008;</span>'; // This will render a cross
-                                }
+                                return data; // This will render either '✔️' or '❌'
                             }
                         },
-
                         {
                             data: 'location',
                             name: 'location',
@@ -634,15 +544,27 @@
                             orderable: false,
                             searchable: false
                         },
-                        { data: 'issue_date', name: 'issue_date', class: 'text-nowrap' },
-                        { data: 'effective_date', name: 'effective_date', class: 'text-nowrap' },
-                        { data: 'edition_no', name: 'edition_no', class: 'text-nowrap' },
+                        {
+                            data: 'issue_date',
+                            name: 'issue_date',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'effective_date',
+                            name: 'effective_date',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'edition_no',
+                            name: 'edition_no',
+                            class: 'text-nowrap'
+                        },
                         {
                             data: 'created_at',
                             name: 'created_at',
                             class: 'text-nowrap',
                             render: function (data, type, row, meta) {
-                                return row.created_by_user !== null ? data : ''; // Ensures created_at shows up only if created_by_user exists
+                                return row.created_by_user !== null ? data : '';
                             }
                         },
                         {
@@ -655,7 +577,8 @@
                             name: 'uploaded_at',
                             class: 'text-nowrap',
                             render: function (data, type, row, meta) {
-                                return row.uploaded_by_user !== null ? data : ''; // Ensures uploaded_at shows up only if uploaded_by_user exists
+                                // return row.uploaded_by_user !== null ? data : '';
+                                return data ? data : '';
                             }
                         },
                         {
@@ -668,7 +591,7 @@
                             name: 'updated_at',
                             class: 'text-nowrap',
                             render: function (data, type, row, meta) {
-                                return row.updated_by_user !== null ? data : ''; // Ensures updated_at shows up only if updated_by_user exists
+                                return row.updated_by_user !== null ? data : '';
                             }
                         },
                         {
@@ -680,27 +603,45 @@
                         {
                             data: 'document',
                             name: 'attachments',
-                            class: 'text-nowrap',
-                            @can('Attach')
+                            class: 'text-nowrap text-center',
                             render: function (data, type, row, meta) {
                                 if (data === null) {
-                                    return '<button class="blueBtn rounded" data-id="' + row.id + '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
+                                    return '<button class="rounded blueBtn w-55px" data-id="' +
+                                        row.id +
+                                        '" id="uploadButton" data-bs-toggle="modal" data-bs-target="#uploadModal">Upload</button>';
                                 } else {
-                                    var viewUrl = '{{ route("admin.documents.show", ":libraryId") }}';
+                                    var viewUrl =
+                                        '{{ route('admin.documents.show', ':libraryId') }}';
                                     viewUrl = viewUrl.replace(':libraryId', row.id);
 
-                                    var downloadUrl = '{{ asset('storage/attachment') }}/' + data;
+                                    var downloadUrl =
+                                        '{{ route('admin.documents.download', ':libraryId') }}';
+                                    downloadUrl = downloadUrl.replace(':libraryId', row.id);
 
                                     return '<div class="btn-group" role="group">' +
-                                        '<a href="' + viewUrl + '" target="_blank" class="rounded-start greenBtn px-2">View</a>' +
-                                        '<button class="downloadBtn blueBtn px-2" data-document="' + downloadUrl + '">Download</button>' +
-                                        '<button type="button" class="rounded-end deleteBtn" data-id="' + row.id + '" onclick="destroy_document(' + row.id + ')">Delete</button>' +
+                                        '<a href="' + viewUrl +
+                                        '" target="_blank" class="rounded-start greenBtn w-60px" style="line-height:2">View</a>' +
+                                        '<a href="' + downloadUrl +
+                                        '" class=" blueBtn w-60px" style="line-height:2" download>Download</a>' +
+                                        '<button type="button" class="rounded-end deleteBtn w-60px" data-id="' +
+                                        row.id + '" onclick="destroy_document(' + row.id +
+                                        ')">Delete</button>' +
                                         '</div>';
                                 }
                             }
-                            @endcan
                         },
-                        { data: 'actions', name: 'actions', class: 'text-nowrap', orderable: false, searchable: false },
+
+
+
+
+                        {
+                            data: 'actions',
+                            name: 'actions',
+                            class: 'text-nowrap text-center',
+                            orderable: false,
+                            searchable: false
+                        }
+
                     ],
                     columnDefs: [
                         { targets: [0], width: "5%" },
@@ -743,7 +684,8 @@
 
                 $.ajax({
                     type: 'POST',
-                    url: 'library/upload_document',
+                    url: '{{ route('admin.airline.upload_library_document') }}',
+
                     data: formData,
                     contentType: false,
                     processData: false,
@@ -815,11 +757,13 @@
                 var name = document.getElementById('folder_name').value;
                 var parent_id = document.getElementById('parent_id').value;
                 var description = document.getElementById('description').value;
+                var airline_id = document.getElementById('airline_id').value;
 
                 $.ajax({
                     type: 'POST',
-                    url: 'library/folder_save',
+                    url: "{{ route('admin.airline.airline_folder_save') }}",
                     data: {
+                        airline_id: airline_id,
                         name: name,
                         parent_id: parent_id,
                         description: description,
@@ -844,37 +788,6 @@
                     },
                 });
             }
-
-
-            LibraryAirlineTable = $('#kt_table_airline_library').DataTable({
-                processing: true,
-                searching: true,
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                fixedHeader: true,
-                ajax: {
-                    url: "{{ route('admin.library.airlines') }}",
-                    type: "GET",
-                },
-                columns: [
-
-                    { data: 'DT_RowIndex', name: 'DT_RowIndex', orderable: false, searchable: false },
-                    { data: 'picture', name: 'logo', class: 'text-nowrap' },
-                    { data: 'name', name: 'Airline', class: 'text-nowrap text-start' },
-                    { data: 'iata', name: 'IATA', class: 'text-nowrap' },
-                    { data: 'icao', name: 'ICAO', class: 'text-nowrap', orderable: false, searchable: false },
-                    { data: 'document_count', name: 'Documents', class: 'text-nowrap', orderable: false, searchable: false },
-                    { data: 'last_updated', name: 'last_updated', class: 'text-nowrap', orderable: false, searchable: false },
-
-                ],
-
-            });
-
-            $('#airlineSearchField').on('keyup', function() {
-                LibraryAirlineTable.search($('#airlineSearchField').val()).draw();
-            });
-
 
 
             // Download Document

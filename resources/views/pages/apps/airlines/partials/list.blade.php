@@ -322,7 +322,7 @@
                         </div>
                         <div class="tab-pane fade airlineDetailsTable" id="tablibrary" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_library')
+                            
                         </div>
                         <div class="tab-pane fade airlineDetailsTable" id="tabContact" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
