@@ -9,6 +9,10 @@
         #ms-list-5,
         #ms-list-5 button {
             width: 250px !important;
+            height: 30px !important;
+        }
+        #ms-list-5 button span{
+          padding-left: 10px
         }
     </style>
 
@@ -38,9 +42,7 @@
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="approvedairlineOperatorSearch"
-                            name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search"
-                            fdprocessedid="1ijwd">
+                        <input type="text" data-kt-docs-table-filter="search" id="approvedairlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-4 h-30px" placeholder="Search" fdprocessedid="1ijwd">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">

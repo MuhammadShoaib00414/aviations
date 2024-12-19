@@ -17,9 +17,9 @@
             </a>
             <hr class="mt-0">
             <ul class="menu flex-column" role="tablist">
-                <li class="darkbluebg text-white rounded h-40px" role="presentation"><a
+                <li class="darkbluebg text-white rounded h-50px fs-4 fw-bold" role="presentation"><a
                         href="{{url('/gsrm-library')}}" aria-selected="true" target="_blank" role="tab" tabindex="-1"
-                        class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white">
+                        class="px-4 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px me-3" fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                             <path
@@ -29,10 +29,10 @@
                 </li>
 
 
-                <li class="BlueBg text-white rounded h-40px mt-5" role="presentation"><a
+                <li class="BlueBg text-white rounded h-50px fs-4 fw-bold mt-5" role="presentation"><a
                         href="{{url('/airline-library')}}" aria-selected="true" target="_blank" role="tab" tabindex="-1"
                         id="airline-library"
-                        class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white">
+                        class="px-4 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px me-3" fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                             <path

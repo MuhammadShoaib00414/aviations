@@ -70,7 +70,8 @@
         }
         .chat-body .answer {
             position: relative;
-            max-width: 600px;
+/*            min-width: 315px;*/
+/*            max-width: 600px;*/
             overflow: hidden;
             clear: both;
         }
@@ -98,7 +99,7 @@
         .chat-body .answer.left .text {
             background: #ffe6cb;
             border-radius: 0px 8px 8px 8px;
-            min-width: 400px;
+/*            min-width: 400px;*/
             text-align: left !important
         }
         .chat-body .answer .text {
@@ -149,8 +150,8 @@
         .chat-body .answer.right .text {
             background: #c6ebfd;
             border-radius: 8px 0px 8px 8px;
-            max-width: 500px;
-            min-width: 315px;
+            /*max-width: 500px;
+            min-width: 315px;*/
             text-align: left !important
         }
         .chat-body .answer.right .text:before {
@@ -648,6 +649,31 @@
           }
         }
 
+        /*Message box styling*/
+        .image-box {
+            display: inline-block; /* Allows the box to adjust based on content */
+            max-width: 100px; /* Set a maximum width for the image box */
+            border: 1px solid #ccc; /* Border around the image box */
+            border-radius: 8px; /* Rounded corners */
+            overflow: hidden; /* Ensures content does not overflow */
+            margin: 10px; /* Space around the image box */
+            text-align: center; /* Center the caption text */
+            background-color: #f8f9fa; /* Optional: background color */
+        }
+
+        .image-content {
+            width: 100px; /* Makes the image responsive */
+            height: 100px; /* Maintains aspect ratio */
+        }
+
+        .image-caption {
+            padding: 3px; /* Space around the caption */
+            font-size: 0.9em; /* Smaller font size for the caption */
+            color: #333; /* Caption text color */
+            text-transform: uppercase;
+        }
+        /*Message box styling*/
+
         table, td {
             border: none!important;
             border-right: none!important;
@@ -787,6 +813,19 @@
         .w-72px{
             width:72px !important;
         }
+        #allArrivalsFlightTable tr,
+        #allDeparturesFlightTable tr,
+        #allFlightTable tr,
+        #cancelledFlightTable tr{
+            background-color: transparent !important
+        }
+        #allArrivalsFlightTable th,
+        #allDeparturesFlightTable th,
+        #allFlightTable th,
+        #cancelledFlightTable th{
+            background-color: transparent !important
+        }
+
     </style>
 
     @endpush
@@ -1266,7 +1305,7 @@
             }
             loadFlightsInterval = setInterval(function() {
                 loadFlights(true);
-            }, 10000);
+            }, 20000);
         }
 
         function loadFlights(updateOnly = false) {
@@ -1377,13 +1416,15 @@
 
                     loadChatsInterval = setInterval(function() {
                         get_chat(flight_id);
-                    }, 5000);
+                    }, 500000);
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');
                 },
             });
         }
+
+        
     </script>
     @endpush
 </x-fullscreen-layout>

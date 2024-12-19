@@ -132,8 +132,10 @@
         #gsrm-libraryTab.active ul .tree.position-relative.mt-2.py-3.px-0.fs-8.fw-normal.card.d-none {
             display: block !important;
         }
+
         .bg-yellow {
-            background: #ffe000
+            background: #ffe000;
+            border-style: dashed
         }
     </style>
     <div class="row p-2">
@@ -146,10 +148,12 @@
             </a>
             <hr class="my-2">
             <ul class="menu flex-column" role="tablist">
-                <li class="darkbluebg text-white rounded h-40px fw-bold fs-5" role="presentation"><a data-bs-toggle="tab"
-                        href="#gsrm-libraryTab" aria-selected="true" role="tab" tabindex="-1" id="gsrm-library"
-                        class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white getAllGsrmDocument">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px me-4" fill="white">
+                <li class="darkbluebg text-white rounded h-50px fw-bold fs-4" role="presentation"><a
+                        data-bs-toggle="tab" href="#gsrm-libraryTab" aria-selected="true" role="tab" tabindex="-1"
+                        id="gsrm-library"
+                        class="px-4 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white getAllGsrmDocument">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512" class="h-20px me-4"
+                            fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                             <path
                                 d="M96 0C43 0 0 43 0 96L0 416c0 53 43 96 96 96l288 0 32 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l0-64c17.7 0 32-14.3 32-32l0-320c0-17.7-14.3-32-32-32L384 0 96 0zm0 384l256 0 0 64L96 448c-17.7 0-32-14.3-32-32s14.3-32 32-32zm32-240c0-8.8 7.2-16 16-16l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16zm16 48l192 0c8.8 0 16 7.2 16 16s-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16s7.2-16 16-16z" />
@@ -165,11 +169,13 @@
 
                     <ul class="menu flex-column">
                         <div class="tree position-relative mt-2 py-3 px-2 fs-8 fw-normal card ">
-                            <button class="submitButton submitButton-green ms-0 w-100 h-35px" id="gsrm-read-sign-data">Read &
+                            <button class="submitButton submitButton-green ms-0 w-100 h-40px fs-5 fw-bold"
+                                id="gsrm-read-sign-data">Read &
                                 Sign
                             </button>
 
-                            <button class="security rounded bg-yellow py-1 my-3 fs-6 fw-bold border-4" id="securityBtn">Safety</button>
+                            <button class="security rounded bg-yellow py-1 my-3 fs-6 fw-bold border-4"
+                                id="securityBtn">Safety</button>
 
                             <div class="">
                                 <ul class="mb-1 ps-0">
@@ -177,46 +183,48 @@
                                         @if ($folder->parent_id === null)
                                             <li class="gsrmBoxes">
                                                 @if ($folder->type !== 'gsrm')
-                                                <details>
-                                                    <summary class="step1 p-2 rounded gsrmfolder fw-bold min-h-35px d-flex align-items-center"
-                                                             data-id="{{ $folder->id }}">
-                                                        {{ $folder->name }}
-                                                    </summary>
+                                                    <details>
+                                                        <summary
+                                                            class="step1 p-2 rounded gsrmfolder fw-bold min-h-35px d-flex align-items-center"
+                                                            data-id="{{ $folder->id }}">
+                                                            {{ $folder->name }}
+                                                        </summary>
 
 
-                                                    <!-- Check if the folder has subfolders -->
-                                                    @if ($folder->subfolders->isNotEmpty())
-                                                        <ul>
-                                                            @foreach ($folder->subfolders as $subfolder)
-                                                                <li>
-                                                                    <details open="open">
-                                                                        <summary class="step2 p-2 rounded gsrmsubfolder"
-                                                                                 data-id="{{ $subfolder->id }}">
-                                                                            {{ $subfolder->name }}
-                                                                        </summary>
+                                                        <!-- Check if the folder has subfolders -->
+                                                        @if ($folder->subfolders->isNotEmpty())
+                                                            <ul>
+                                                                @foreach ($folder->subfolders as $subfolder)
+                                                                    <li>
+                                                                        <details open="open">
+                                                                            <summary
+                                                                                class="step2 p-2 rounded gsrmsubfolder"
+                                                                                data-id="{{ $subfolder->id }}">
+                                                                                {{ $subfolder->name }}
+                                                                            </summary>
 
-                                                                        <!-- Check if the subfolder has subsubfolders -->
-                                                                        @if ($subfolder->subfolders->isNotEmpty())
-                                                                            <ul>
-                                                                                @foreach ($subfolder->subfolders as $subsubfolder)
-                                                                                    <li>
-                                                                                        <details>
-                                                                                            <summary
-                                                                                                class="step3 p-2 rounded gssubsubfolder"
-                                                                                                data-id="{{ $subsubfolder->id }}">
-                                                                                                {{ $subsubfolder->name }}
-                                                                                            </summary>
-                                                                                        </details>
-                                                                                    </li>
-                                                                                @endforeach
-                                                                            </ul>
-                                                                        @endif
-                                                                    </details>
-                                                                </li>
-                                                            @endforeach
-                                                        </ul>
-                                                    @endif
-                                                </details>
+                                                                            <!-- Check if the subfolder has subsubfolders -->
+                                                                            @if ($subfolder->subfolders->isNotEmpty())
+                                                                                <ul>
+                                                                                    @foreach ($subfolder->subfolders as $subsubfolder)
+                                                                                        <li>
+                                                                                            <details>
+                                                                                                <summary
+                                                                                                    class="step3 p-2 rounded gssubsubfolder"
+                                                                                                    data-id="{{ $subsubfolder->id }}">
+                                                                                                    {{ $subsubfolder->name }}
+                                                                                                </summary>
+                                                                                            </details>
+                                                                                        </li>
+                                                                                    @endforeach
+                                                                                </ul>
+                                                                            @endif
+                                                                        </details>
+                                                                    </li>
+                                                                @endforeach
+                                                            </ul>
+                                                        @endif
+                                                    </details>
                                                 @endif
 
                                             </li>
@@ -249,8 +257,7 @@
                         <li class="nav-item-inner px-0" role="presentation">
                             <button
                                 class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 active "
-                                data-bs-toggle="tab" href="#library" aria-selected="true" role="tab"
-                                tabindex="-1">
+                                data-bs-toggle="tab" href="#library" aria-selected="true" role="tab" tabindex="-1">
                                 Documents
                             </button>
                         </li>
@@ -275,8 +282,8 @@
                                     <span class="path2"></span>
                                 </i>
                                 <input type="text" id="search" data-kt-docs-table-filter="search"
-                                       name="datatables-search" class="input rounded py-2 w-250px ps-4"
-                                       placeholder="Search ">
+                                    name="datatables-search" class="input rounded py-2 w-250px ps-4"
+                                    placeholder="Search ">
                             </div>
 
                         </div>
@@ -288,8 +295,7 @@
 
                     </div>
 
-                    <div class="tab-pane fade show active" role="tabpanel" id="library"
-                         aria-labelledby="library-tab">
+                    <div class="tab-pane fade show active" role="tabpanel" id="library" aria-labelledby="library-tab">
                         <div class="content card p-4 mt-2">
 
 
@@ -307,14 +313,14 @@
                                                 <div class="table-responsive">
                                                     <table class="table tableStandard" id="documentsTable">
                                                         <thead>
-                                                        <tr>
-                                                            <th class="text-nowrap px-2">No</th>
-                                                            <th class="text-nowrap px-2">Name</th>
-                                                            <th class="text-nowrap px-2">Edition No</th>
-                                                            <th class="text-nowrap px-2">Document</th>
-                                                            <th class="text-nowrap px-2">Issue Date</th>
-                                                            <th class="text-nowrap px-2">Status</th>
-                                                        </tr>
+                                                            <tr>
+                                                                <th class="text-nowrap px-2">No</th>
+                                                                <th class="text-nowrap px-2">Name</th>
+                                                                <th class="text-nowrap px-2">Edition No</th>
+                                                                <th class="text-nowrap px-2">Document</th>
+                                                                <th class="text-nowrap px-2">Issue Date</th>
+                                                                <th class="text-nowrap px-2">Status</th>
+                                                            </tr>
                                                         </thead>
                                                         <tbody>
 
@@ -332,11 +338,12 @@
                                 <div class="col-lg-7 col-md-6">
 
                                     <div class="card">
-                                        <p class="no-document-msg" style="text-align: center; display: none; color: red; font-size: 18px;">
+                                        <p class="no-document-msg"
+                                            style="text-align: center; display: none; color: red; font-size: 18px;">
                                             No document available
                                         </p>
                                         <object class="pdfViewer" data="" type="application/pdf"
-                                                style="width: 100%; height: 550px;">
+                                            style="width: 100%; height: 550px;">
                                         </object>
 
 
@@ -364,15 +371,15 @@
                                                 <div class="table-responsive">
                                                     <table class="table tableStandard" id="readSignTable">
                                                         <thead>
-                                                        <tr>
-                                                            <th class="text-nowrap px-2">No</th>
-                                                            <th class="text-nowrap px-2">Name</th>
-                                                            <th class="text-nowrap px-2">document</th>
-                                                            <th class="text-nowrap px-2">Issue Date</th>
-                                                            <th class="text-nowrap px-2">Viewed at</th>
-                                                            <th class="text-nowrap px-2">Signed at</th>
-                                                            <th class="text-nowrap px-2"></th>
-                                                        </tr>
+                                                            <tr>
+                                                                <th class="text-nowrap px-2">No</th>
+                                                                <th class="text-nowrap px-2">Name</th>
+                                                                <th class="text-nowrap px-2">document</th>
+                                                                <th class="text-nowrap px-2">Issue Date</th>
+                                                                <th class="text-nowrap px-2">Viewed at</th>
+                                                                <th class="text-nowrap px-2">Signed at</th>
+                                                                <th class="text-nowrap px-2"></th>
+                                                            </tr>
                                                         </thead>
                                                         <tbody>
 
@@ -391,12 +398,13 @@
 
                                 <div class="col-lg-7 col-md-6">
                                     <div class="card">
-                                        <p class="read-no-document-msg" style="text-align: center; display: none; color: red; font-size: 18px;">
+                                        <p class="read-no-document-msg"
+                                            style="text-align: center; display: none; color: red; font-size: 18px;">
                                             No document available
                                         </p>
 
                                         <object class="pdfViewer" data="" type="application/pdf"
-                                                style="width: 100%; height: 550px;">
+                                            style="width: 100%; height: 550px;">
                                         </object>
 
 
@@ -479,7 +487,9 @@
 
                                 // Loop through documents and create table rows
                                 response.gsrm_document.forEach(function(document, index) {
-                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+                                    var documentUrl = document.document ?
+                                        `{{ asset('storage/attachment/${document.document}') }}` :
+                                        null;
 
                                     var viewButton =
                                         `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
@@ -514,7 +524,9 @@
 
                                 // Loop through documents and create table rows
                                 response.read_sign_documents.forEach(function(document, index) {
-                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+                                    var documentUrl = document.document ?
+                                        `{{ asset('storage/attachment/${document.document}') }}` :
+                                        null;
 
                                     var viewButton =
                                         `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
@@ -531,17 +543,17 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                            <div class="my-2 d-flex fs-8">
-                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                </div>
-                                                                <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                    Please view or download the document and then sign it.
-                                                                </div>
-                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                </div>
-                                                            ` : ' ✔️ You have read and signed this document'}
+                                                                            <div class="my-2 d-flex fs-8">
+                                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                </div>
+                                                                                <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                    Please view or download the document and then sign it.
+                                                                                </div>
+                                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                </div>
+                                                                            ` : ' ✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -679,7 +691,7 @@
                     });
                 });
 
-              // Security Document
+                // Security Document
                 $(document).on('click', '#securityBtn', function(e) {
                     e.preventDefault();
                     $.ajax({
@@ -699,7 +711,9 @@
                                 // Loop through documents and create table rows
                                 response.gsrm_document.forEach(function(document, index) {
 
-                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+                                    var documentUrl = document.document ?
+                                        `{{ asset('storage/attachment/${document.document}') }}` :
+                                        null;
 
                                     var viewButton =
                                         `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
@@ -733,7 +747,9 @@
 
                                 // Loop through documents and create table rows
                                 response.read_sign_documents.forEach(function(document, index) {
-                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+                                    var documentUrl = document.document ?
+                                        `{{ asset('storage/attachment/${document.document}') }}` :
+                                        null;
 
                                     var viewButton =
                                         `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
@@ -749,17 +765,17 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                            <div class="my-2 d-flex fs-8">
-                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                </div>
-                                                                <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                    Please view or download the document and then sign it.
-                                                                </div>
-                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                </div>
-                                                            ` : ' ✔️ You have read and signed this document'}
+                                                                            <div class="my-2 d-flex fs-8">
+                                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                </div>
+                                                                                <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                    Please view or download the document and then sign it.
+                                                                                </div>
+                                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                </div>
+                                                                            ` : ' ✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -781,7 +797,7 @@
 
                 });
 
-              // Get All GSRM Documents
+                // Get All GSRM Documents
 
                 $(document).on('click', '.getAllGsrmDocument', function(e) {
 
@@ -803,7 +819,9 @@
                                 // Loop through documents and create table rows
                                 response.gsrm_document.forEach(function(document, index) {
 
-                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+                                    var documentUrl = document.document ?
+                                        `{{ asset('storage/attachment/${document.document}') }}` :
+                                        null;
 
                                     var viewButton =
                                         `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
@@ -837,7 +855,9 @@
 
                                 // Loop through documents and create table rows
                                 response.read_sign_documents.forEach(function(document, index) {
-                                    var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+                                    var documentUrl = document.document ?
+                                        `{{ asset('storage/attachment/${document.document}') }}` :
+                                        null;
 
                                     var viewButton =
                                         `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
@@ -853,17 +873,17 @@
                                                 <td>${document.signed_at || '-'}</td>
                                                  <td>
                                                     ${document.signed_at === null ? `
-                                                            <div class="my-2 d-flex fs-8">
-                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                </div>
-                                                                <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                    Please view or download the document and then sign it.
-                                                                </div>
-                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                </div>
-                                                            ` : ' ✔️ You have read and signed this document'}
+                                                                            <div class="my-2 d-flex fs-8">
+                                                                                <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                </div>
+                                                                                <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                    Please view or download the document and then sign it.
+                                                                                </div>
+                                                                                <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                    <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                </div>
+                                                                            ` : ' ✔️ You have read and signed this document'}
                                                 </td>
                                             </tr>
                                             `;
@@ -892,7 +912,7 @@
 
             });
 
-            $(document).on('click', '.nav-link[data-bs-toggle="tab"]', function () {
+            $(document).on('click', '.nav-link[data-bs-toggle="tab"]', function() {
                 $('.pdfViewer').attr('data', '');
 
                 // Hide the "No document available" message when switching tabs
@@ -920,7 +940,9 @@
 
                             // Loop through documents and create table rows
                             response.read_sign.forEach(function(document, index) {
-                                var documentUrl = document.document ? `{{ asset('storage/attachment/${document.document}') }}` : null;
+                                var documentUrl = document.document ?
+                                    `{{ asset('storage/attachment/${document.document}') }}` :
+                                    null;
 
                                 var viewButton =
                                     `<button class="rounded editBtn viewBtn" data-document="${documentUrl}" data-id="${document.id}" data-doc="${document.document}">View</button>`;
@@ -937,17 +959,17 @@
                                                     <td>${document.signed_at || '-'}</td>
                                                      <td>
                                                         ${document.signed_at === null ? `
-                                                                <div class="my-2 d-flex fs-8">
-                                                                    <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
-                                                                    <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
-                                                                    </div>
-                                                                    <div class="text-danger ms-7 mt-n2 fs-8">
-                                                                        Please view or download the document and then sign it.
-                                                                    </div>
-                                                                    <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
-                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
-                                                                    </div>
-                                                                ` : ''}
+                                                                                <div class="my-2 d-flex fs-8">
+                                                                                    <input class="form-check-input h-15px w-15px rounded-start rounded-end" type="checkbox" id="read-sign-checkbox-${document.id}">
+                                                                                    <span class="ms-2 mt-n1">Check here to indicate that you have read and signed the document</span>
+                                                                                    </div>
+                                                                                    <div class="text-danger ms-7 mt-n2 fs-8">
+                                                                                        Please view or download the document and then sign it.
+                                                                                    </div>
+                                                                                    <div class="btn-group btn-group-sx p-0 float-end" role="group" aria-label="Basic example">
+                                                                                        <button type="button" class="greenBtn rounded-start rounded confirm-btn mt-n5 ms-3" data-id="${document.id}">Confirm</button>
+                                                                                    </div>
+                                                                                ` : ''}
                                                     </td>
                                                 </tr>
                                                 `;
@@ -969,9 +991,6 @@
                 });
 
             });
-
-
-
         </script>
     @endpush
 </x-fullscreen-layout>

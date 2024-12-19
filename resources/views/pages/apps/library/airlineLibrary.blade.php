@@ -133,10 +133,10 @@
             </a>
             <hr class="my-2">
             <ul class="menu flex-column" role="tablist">
-                <li class="BlueBg text-white rounded h-40px fw-bold fs-5 text-center" role="presentation"><a data-bs-toggle="tab"
+                <li class="BlueBg text-white rounded h-50px fw-bold fs-4 text-center" role="presentation"><a data-bs-toggle="tab"
                         href="#airline-libraryTab" aria-selected="true" role="tab" tabindex="-1"
                         id="airline-library"
-                        class="px-4 pt-3 pb-2 d-flex align-items-center text-decoration-none text-white text-center allAirlinedoc">
+                        class="px-4 pt-4 pb-2 d-flex align-items-center text-decoration-none text-white text-center allAirlinedoc">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512" class="h-20px me-4" fill="white">
                             <!--!Font Awesome Free 6.7.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2024 Fonticons, Inc.-->
                             <path
@@ -160,7 +160,7 @@
                             <li class="mainLi">
                                 <a class="px-2 d-flex align-items-center justify-content-center text-dark text-decoration-none airlineBox cursor-pointer"
                                     data-airline-id="{{ $airline->id }}">
-                                    <img class="w-90px  py-2"
+                                    <img class="w-100px  py-2"
                                         src="{{ asset('storage/airline_img/' . $airline->picture) }}"
                                         alt="{{ $airline->name }}">
                                 </a>

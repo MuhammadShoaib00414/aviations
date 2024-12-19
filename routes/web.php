@@ -59,7 +59,7 @@ use App\Http\Controllers\HRM\AssetController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\HRM\StaffReportController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
-
+use App\Http\Controllers\TelephoneDirectoryController;
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
@@ -67,6 +67,8 @@ use App\Http\Controllers\Occ\OpsReportController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 use App\Http\Controllers\OTPNetworkController;
+use App\Mail\DelayNotificationMail;
+use Illuminate\Support\Facades\Mail;
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -83,6 +85,20 @@ Route::get('email-test', function(){
     dispatch(new App\Jobs\SendEmailJob($details));
     dd('done');
 });
+
+//Route::get('test-email', function () {
+//    $delayCode = App\Models\Admin\DelayCode::find(51);
+//
+//    // Make sure there is a DelayCode in the database
+//    if ($delayCode) {
+//        Mail::to('fahadcse8820@gmail.com')->send(new DelayNotificationMail($delayCode));
+//        return 'Email sent!';
+//    } else {
+//        return 'No DelayCode found!';
+//    }
+//});
+
+Route::post('/detect-delay-code', [DelayCodeController::class, 'detectAndNotifyDelayCode']);
 
 Route::get('/clear-cache', function () {
 
@@ -138,8 +154,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
         Route::get('/save-flight-staff-list', [FlightWatchController::class, 'saveFlightNotes'])->name('save.flight.staff-list');
-
-
     });
 
 
@@ -167,7 +181,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
 
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch')->middleware('can:Timeline View');
-    Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View' );
+    Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
 
 
@@ -625,7 +639,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::delete('/aircraft-type/delete/{id}', [AircraftTypeController::class, 'delete'])->name('aircraft-type.delete')->middleware('can:Aircraft Type Delete');
 
         // Aircraft Registration
-//
+        //
         Route::get('/admin/aircraft_registration', [AircraftController::class, 'Aircraft_reg_index'])->name('Aircraft_reg_index')->middleware('can:Aircraft Registration');
         Route::post('/aircraft_registration/add', [AircraftController::class, 'Aircraftreg_save'])->name('Aircraftreg_save')->middleware('can:Aircraft Registration Create');
         Route::get('/aircraft_registration/edit/{id}', [AircraftController::class, 'AircraftReg_edit'])->name('AircraftReg_edit')->middleware('can:Aircraft Registration Edit');
@@ -680,7 +694,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/Licence-Approval', 'pages.apps.license-approval.index');
         // Route::view('/Modules', 'pages.apps.modules.index');
         Route::view('/Organisation', 'pages.apps.organisation.organisation');
-        Route::view('/Telephone-Directory', 'pages.apps.telephone-directory.index');
         Route::view('/User-Modules', 'pages.apps.user-management.user-modules.index');
 
         // Route::view('/Department','pages.apps.Department.index');
@@ -801,6 +814,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/Monthly-Statics', [MonthlyStaticsController::class, 'index'])->name('monthlystatics');
         Route::get('/Monthly-Statics-data', [MonthlyStaticsController::class, 'getMonthlyStaticsData'])->name('monthly.statics.data');
         Route::view('/User-Tracking', 'pages.apps.user-tracking.index');
+        Route::view('/live-traffic', 'pages.apps.security.live-traffic');
+        Route::view('/login-history', 'pages.apps.security.login-history');
+        Route::view('/ip-lookup', 'pages.apps.security.ip-lookup');
+        Route::view('/security-dashboard', 'pages.apps.security.security-dashboard');
         // Route::get('modulespermissions',function(){
 
         //     $userDetail =  \App\Models\HRM\Employee::with('user', 'user.airport', 'user.staffAirlineServices')->find(20);

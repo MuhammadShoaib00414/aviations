@@ -141,32 +141,44 @@
                 <table class="table dataTable no-footer mt-4 tableStandard">
                     <thead>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
-                            <th class="text-center align-middle text-nowrap px-5">Brand</th>
-                            <th class="text-center align-middle text-nowrap px-5">Model</th>
-                            <th class="text-center align-middle text-nowrap px-5">Serial Number</th>
-                            <th class="text-center align-middle text-nowrap px-5">Details</th>
-                            <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Warranty Expiry Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Purchase Cost/Value</th>
-                            <th class="text-center align-middle text-nowrap px-5">Condition </th>
-                            <th class="text-center align-middle text-nowrap px-5">Current Location </th>
-                            <th class="text-center align-middle text-nowrap px-5">Authorised By </th>
-                            <th class="text-center align-middle text-nowrap px-5">Recieve By </th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset ID</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Type</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Name</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Brand</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Model</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Serial Number</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Details</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Purchase Date</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Warranty Expiry Date
+                            </th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Purchase Cost/Value
+                            </th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Condition </th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Current Location
+                            </th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Authorised By </th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Order By </th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Recieve By </th>
+                            <th colspan="4" class="text-center align-middle text-nowrap px-5">Accountability</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Status</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Assigned By</th>
+                            <th colspan="4" class="text-center align-middle text-nowrap px-5">Assigned to</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Assignment Date</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Review Date </th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Asset Location</th>
+                            <th rowspan="2" class="text-center align-middle text-nowrap px-5">Action</th>
+                        </tr>
+                        <tr>
                             <th class="text-center align-middle text-nowrap px-5">Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Position</th>
-                            <th class="text-center align-middle text-nowrap px-5">Accountability</th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Status</th>
-                            <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
-                            <th class="text-center align-middle text-nowrap px-5">Employee Assigned to</th>
-                            <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Review Date </th>
-                            <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
-                            <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
-                            <th class="text-center align-middle text-nowrap px-5">Action</th>
+                            <th class="text-center align-middle text-nowrap px-5">Employee</th>
+                            <th class="text-center align-middle text-nowrap px-5">Document</th>
+                            <th class="text-center align-middle text-nowrap px-5">Department</th>
+                            <th class="text-center align-middle text-nowrap px-5">Position</th>
+                            <th class="text-center align-middle text-nowrap px-5">Employee</th>
+                            <th class="text-center align-middle text-nowrap px-5">Document</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -186,13 +198,18 @@
                             <td class="">New</td>
                             <td class="">FRA</td>
                             <td class="">Linana Dispaci</td>
+                            <td class="">Linana Dispaci</td>
                             <td class="">Orge Mathew</td>
                             <td class="">Head Office (HDQ)</td>
                             <td class="">Manager Operational Safety and Quality</td>
                             <td class="">Linea Keblucia</td>
+                            <td class=""><button class="blueBtn rounded">Upload</button></td>
                             <td class="">In Use</td>
                             <td class="">Linea Keblucia</td>
+                            <td class="">Head Office (HDQ)</td>
+                            <td class="">Manager Operational Safety and Quality</td>
                             <td class="">Olevia Ostiologorm</td>
+                            <td class=""><button class="blueBtn rounded">Upload</button></td>
                             <td class="">2024-11-15</td>
                             <td class="">N/A</td>
                             <td class="">office work</td>
@@ -222,11 +239,17 @@
                             <td class="">New</td>
                             <td class="">FRA</td>
                             <td class="">Linana Dispaci</td>
+                            <td class="">Linana Dispaci</td>
                             <td class="">Orge Mathew</td>
                             <td class="">Operations Control Center (OCC)</td>
                             <td class="">Operation Control Center - Controller</td>
                             <td class="">Ander Romaniaka</td>
+                            <td class=""><button class="blueBtn rounded">Upload</button></td>
+
                             <td class="">In Stock</td>
+                            <td class=""></td>
+                            <td class=""></td>
+                            <td class=""></td>
                             <td class=""></td>
                             <td class=""></td>
                             <td class=""></td>
@@ -258,14 +281,31 @@
                             <td class="">New</td>
                             <td class="">FRA</td>
                             <td class="">Linana Dispaci</td>
+                            <td class="">Linana Dispaci</td>
                             <td class="">Orge Mathew</td>
                             <td class="">Head Office (HDQ)</td>
                             <td class="">Director Operations</td>
                             <td class="">Carmelio Foller</td>
+                            <td class="">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="editBtn rounded-start w-45px">Edit</button>
+                                    <button class="greenBtn w-45px">View</button>
+                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
+                                </div>
+                            </td>
                             <td class="">In Use</td>
-                            <td class="">Carmelio Foller</td>
-                            <td class="">Pamanop Kamigo</td>
-                            <td class="">2024-12-15</td>
+                            <td class="">Linea Keblucia</td>
+                            <td class="">Head Office (HDQ)</td>
+                            <td class="">Manager Operational Safety and Quality</td>
+                            <td class="">Olevia Ostiologorm</td>
+                            <td class="">
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <button class="editBtn rounded-start w-45px">Edit</button>
+                                    <button class="greenBtn w-45px">View</button>
+                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
+                                </div>
+                            </td>
+                            <td class="">2024-11-15</td>
                             <td class="">N/A</td>
                             <td class="">travel</td>
                             <td class="">remote location</td>
@@ -287,7 +327,7 @@
                 <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
                     data-bs-target="#addNewEquipment">
                     <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Asset
+                    Add New Equipment
                 </button>
             </div>
             <div class="row mt-2">
