@@ -9,6 +9,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     @push('styles')
     <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
     <style>
         .fweight500 {
@@ -1036,6 +1037,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+    <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
     <script>
         // var depFlightsTable = $('#departure_all').DataTable();

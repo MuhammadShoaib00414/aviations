@@ -13,10 +13,7 @@ return new class extends Migration
     {
         Schema::create('flight_comm_ckin', function (Blueprint $table) {
             $table->id();
-            $table->string('cfg_a')->nullable();
-            $table->string('cfg_b')->nullable();
-            $table->string('cfg_c')->nullable();
-            $table->string('cfg_d')->nullable();
+            $table->integer('flight_id')->nullable();
             $table->enum('secured_at_ckin', ['yes', 'no'])->nullable();
             $table->enum('secured_at_gate', ['yes', 'no'])->nullable();
             $table->string('desk_no')->nullable();
