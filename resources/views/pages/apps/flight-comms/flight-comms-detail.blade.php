@@ -94,7 +94,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 <div class="card" id="kt_chat_messenger">
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row w-100 inline-flex">
-            <div class="col-lg-9">
+            <div class="col-lg-9 ps-5">
                 <div>
                     <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
                         href="#">{{ $flight_details['flight']['flight_info'] }} | {{ $flight_details['departure_airport']['iata_code'] }}-{{$flight_details['arrival_airport']['iata_code']}}</a>
@@ -103,35 +103,21 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             </div>
 
             <div class="col-lg-3">
-                <div class="d-flex justify-content-end">
+                <div class="d-flex justify-content-end mt-2">
                     @if(!empty($inbound_pairing_flight))
 
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
-                            FLIGHT {{$inbound_pairing_flight->flight_info}}</a>
+                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">I/B FLT
+                            {{$inbound_pairing_flight->flight_info}}</a>
                     @elseif(!empty($outbound_pairing_flight))
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$outbound_pairing_flight->flight_id.'&tab=departure')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">OUTBOUND
-                            FLIGHT {{$outbound_pairing_flight->flight_info}}</a>
+                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$outbound_pairing_flight->flight_id.'&tab=departure')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">O/B FLT
+                            {{$outbound_pairing_flight->flight_info}}</a>
                     @endif
                 </div>
             </div>
-            {{--
-            <div class="col card-toolbar justify-content-end mt-0">
-                <div class="d-flex">
-                    @if(!empty($inbound_pairing_flight))
-
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
-                            FLIGHT {{$inbound_pairing_flight->flight_info}}</a>
-                    @elseif(!empty($outbound_pairing_flight))
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$outbound_pairing_flight->flight_id.'&tab=departure')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">OUTBOUND
-                            FLIGHT {{$outbound_pairing_flight->flight_info}}</a>
-                    @endif
-                </div>
-            </div>
-            --}}
         </div>
 
         <div class="row w-100">
-            <div class="col-lg-12">
+            <div class="col-lg-12 ps-5">
                 <div class="text-dark inline-flex -5fs">
                     <div class="badge {{$time_label_color}}" style="font-size:12px!important">{{$time_label}}</div>
                     <span style="margin-left: 10px;"> {{$date_time}}</span>
@@ -2438,7 +2424,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
 </div>
 <script>
-    
+
     $(document).on('click','.viewAttachmentBtn',function(){
         $(".attachmentObject").attr('data','');
         $(".attachmentObject").attr('data',$(this).attr('file-path'));

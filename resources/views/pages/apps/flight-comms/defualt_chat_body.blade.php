@@ -2,7 +2,7 @@
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row w-100">
             <div class="col-md-12">
-                <h5 class="align-items">Please select a flight</h5 >
+                <h5 class="align-items ms-2">Please select a flight</h5 >
             </div>
         </div>
         <ul class="nav nav-tabs nav-line-tabs mt-4 fs-6" role="tablist">
