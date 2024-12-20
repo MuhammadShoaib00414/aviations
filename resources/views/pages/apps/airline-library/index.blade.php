@@ -17,237 +17,211 @@
             </ul>
         </div>
     </div>
-
-
-     <div class="col">
-        <div class="d-flex justify-content-end">
-            <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
-        </div>
-    </div>
     <ul class="nav nav-tabs nav-line-tabs " role="tablist">
-
-
     </ul>
-    <div class="tab-content">
-        @can('Library Gsrm View')
-            <div class="tab-pane fade show active tableStandard" role="tabpanel" aria-labelledby="flightsTab-tab"
-                 id="tabDhs">
-
-                <div class="add-button px-0 col-11 ms-0 col-lg-6  text-md-start d-flex">
-                    @can('Add Library Create')
-                        <a href="{{ url('/add-airline-library/'.$airline->id) }}" target="_blank">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
-                                    data-target="#addaircraft">
-                                <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                                Add Library
-                            </button></a>
-                    @endcan
-                    @can('Folder Structure View')
-                        <a href="{{ url('/airline-fold-structure/'.$airline->id) }}" target="_blank">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
-                                    data-target="">
-                                Folder Structure
-                            </button></a>
-                    @endcan
-
-                    @can('Read & Sign View')
-                        <a href="{{ url('/airline/read-sign/'.$airline->id) }}" target="_blank">
-                            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
-                                    data-target="">
-                                Read & Sign
-                            </button></a>
-                    @endcan
-
-                    @can('Folder Structure Create')
-                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
-                                data-bs-target="#Create-Folder">
+    @can('Library Gsrm View')
+        <div class="add-button px-0 ms-0 text-md-start d-flex justify-content-between my-2">
+            <div>
+                @can('Add Library Create')
+                    <a href="{{ url('/add-airline-library/' . $airline->id) }}" target="_blank">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 mr-2" data-toggle="modal"
+                            data-target="#addaircraft">
                             <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
-                            Create Folder
-                        </button>
-                    @endcan
+                            Add Library
+                        </button></a>
+                @endcan
+                @can('Folder Structure View')
+                    <a href="{{ url('/airline-fold-structure/' . $airline->id) }}" target="_blank">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                            data-target="">
+                            Folder Structure
+                        </button></a>
+                @endcan
+                @can('Read & Sign View')
+                    <a href="{{ url('/airline/read-sign/' . $airline->id) }}" target="_blank">
+                        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-toggle="modal"
+                            data-target="">
+                            Read & Sign
+                        </button></a>
+                @endcan
+                @can('Folder Structure Create')
+                    <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2 ms-2" data-bs-toggle="modal"
+                        data-bs-target="#Create-Folder">
+                        <span class="rounded me-1 text-white py-1 px-2 greenBtn mb-2">+</span>
+                        Create Folder
+                    </button>
+                @endcan
+            </div>
+                <div class="">
+                    <img class="w-90px" src="{{ asset('storage/airline_img/' . $airline->picture) }}">
                 </div>
+        </div>
+        <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
+            <li class="nav-item-inner" role="presentation">
+                <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
+                    class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 subTab ms-1 text-dark rounded border-0">
+                    All
+                    <span class="underline"></span>
+                </a>
+            </li>
 
-
-
-                <ul class="nav nav-tabs nav-line-tabs border-0 mb-1" role="tablist">
+            @foreach ($folders as $folder)
+                @if ($folder->parent_id === null)
                     <li class="nav-item-inner" role="presentation">
-                        <a role="tab" aria-selected="true" href="#taball" id="all-folder" data-bs-toggle="tab"
-                           class="active nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0">
-                            All
+                        <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 subTab ms-1 text-dark rounded border-0"
+                            role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
+                            {{ $folder->name }}
                             <span class="underline"></span>
                         </a>
                     </li>
-
-                    @foreach($folders as $folder)
-                        @if($folder->parent_id === null)
-                            <li class="nav-item-inner" role="presentation">
-                                <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 subTab ms-1 text-dark rounded border-0"
-                                   role="tab" data-bs-toggle="tab" href="#taball" data-folder-id="{{ $folder->id }}">
-                                    {{ $folder->name }}
-                                    <span class="underline"></span>
-                                </a>
-                            </li>
-                        @endif
-                    @endforeach
+                @endif
+            @endforeach
+        </ul>
+        {{-- Second Child --}}
+        <div class="tab-content ">
+            <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
+                <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
                 </ul>
-                {{-- Second Child--}}
-                <div class="tab-content ">
-                    <div class="tab-pane fade  show active" id="subfoldersTab" role="tabpanel">
-                        <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subfoldersTabList">
-                        </ul>
-                    </div>
+            </div>
+        </div>
+        {{-- Third Child --}}
+        <div class="tab-content ">
+            <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
+                <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subChildfoldersTabList">
+                </ul>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col ms-0 searchCol">
+                <div class="d-flex align-items-center position-relative my-1">
+                    <i>
+                        <span class="path1"></span>
+                        <span class="path2"></span>
+                    </i>
+                    <input type="text" data-kt-docs-table-filter="search" id="librarySearchField" name="search"
+                        class="input rounded py-2 w-250px ps-4" placeholder="Search">
                 </div>
-
-                {{-- Third Child--}}
-
-                <div class="tab-content ">
-                    <div class="tab-pane fade  show active" id="subsfoldersTab" role="tabpanel">
-                        <ul class="nav nav-tabs nav-line-tabs border-0" role="tablist" id="subChildfoldersTabList">
-                        </ul>
+            </div>
+            <div class="col-sm-5 mt-1 m-t-1">
+                <div class="d-flex justify-content-end exportBtns">
+                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end">
+                        <i class="ki-duotone ki-exit-up fs-2">
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        Export
+                    </button>
+                    <div id="kt_datatable_export_menu"
+                        class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                        data-kt-menu="true">
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
+                                clipboard</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
+                                Excel</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                CSV</a>
+                        </div>
+                        <div class="menu-item px-3">
+                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                PDF</a>
+                        </div>
                     </div>
-                </div>
-
-
-
-                <div class="row">
-                    <div class="col ms-0 searchCol">
-                        <div class="d-flex align-items-center position-relative my-1">
-                            <i  >
+                    <div id="kt_datatable_export_buttons" class="d-none"></div>
+                    <div data-kt-docs-table-toolbar="base">
+                        <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                            data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-filter fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
                             </i>
-                            <input type="text" data-kt-docs-table-filter="search" id="librarySearchField" name="search"
-                                   class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                        </div>
-                    </div>
-                    <div class="col-sm-5 mt-1 m-t-1">
-                        <div class="d-flex justify-content-end exportBtns">
-                            <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
-                                    data-kt-menu-placement="bottom-end">
-                                <i class="ki-duotone ki-exit-up fs-2">
-                                    <span class="path1"></span>
-                                    <span class="path2"></span>
-                                </i>
-                                Export
-                            </button>
-                            <div id="kt_datatable_export_menu"
-                                 class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                                 data-kt-menu="true">
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
-                                        clipboard</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="excel">Export as
-                                        Excel</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
-                                        CSV</a>
-                                </div>
-                                <div class="menu-item px-3">
-                                    <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
-                                        PDF</a>
-                                </div>
+                            Filters
+                        </button>
+                        <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                            id="kt-toolbar-filter">
+                            <div class="px-7 py-5">
+                                <div class="fs-4 text-dark fw-bold">Filter Options</div>
                             </div>
-                            <div id="kt_datatable_export_buttons" class="d-none"></div>
-                            <div data-kt-docs-table-toolbar="base">
-                                <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                        data-kt-menu-placement="bottom-end">
-                                    <i class="ki-duotone ki-filter fs-2">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
-                                    Filters
-                                </button>
-                                <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                     id="kt-toolbar-filter">
-                                    <div class="px-7 py-5">
-                                        <div class="fs-4 text-dark fw-bold">Filter Options</div>
+                            <div class="separator border-gray-200"></div>
+                            <div class="px-7 py-5">
+                                <section class="mb-10">
+                                    <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                    <div class="d-flex flex-column flex-wrap fw-semibold">
+                                        <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                            id="filter_status">
+                                            <option selected="" value="Y">Online</option>
+                                            <option value="N">Offline</option>&gt;
+                                        </select>
                                     </div>
-                                    <div class="separator border-gray-200"></div>
-                                    <div class="px-7 py-5">
-                                        <section class="mb-10">
-                                            <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
-                                            <div class="d-flex flex-column flex-wrap fw-semibold">
-                                                <select class="form-select form-select-sm form-select-solid"
-                                                        name="filter_status" id="filter_status">
-                                                    <option selected="" value="Y">Online</option>
-                                                    <option value="N">Offline</option>&gt;
-                                                </select>
-                                            </div>
-                                        </section>
+                                </section>
 
-                                        <div class="d-flex justify-content-end">
-                                            <button
-                                                class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                                data-kt-menu-dismiss="true"
-                                                data-kt-docs-table-filter="reset">Reset</button>
-                                            <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                    data-kt-menu-dismiss="true"
-                                                    data-kt-docs-table-filter="filter">Apply</button>
-                                        </div>
-                                    </div>
+                                <div class="d-flex justify-content-end">
+                                    <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                        data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                    <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                        data-kt-docs-table-filter="filter">Apply</button>
                                 </div>
                             </div>
                         </div>
-                    </div>
-                </div>
-
-                <div class="tab-pane fade show active" id="taball" role="tabpanel" aria-labelledby="flightsTab-tab">
-
-                    <div class="data-table table-responsive  ">
-                        <table class="table align-middle" id="kt_table_library">
-                            <thead class="text-center">
-                            <tr class="align-middle">
-
-                                <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Edition No</th>
-                                <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                    Created
-                                </th>
-                                <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                    Uploaded
-                                </th>
-                                <th class="px-5 text-center" nowrap="nowrap" colspan="2">
-                                    Updated
-                                </th>
-
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Attachments</th>
-                                <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
-                            </tr>
-                            <tr>
-                                <th class="px-5">Datetime
-                                </th>
-                                <th class="px-5">User
-                                </th>
-                                <th class="px-5">Datetime
-                                </th>
-                                <th class="px-5">User
-                                </th>
-                                <th class="px-5">Datetime
-                                </th>
-                                <th class="px-5">User
-                                </th>
-                            </tr>
-                            </thead>
-                        </table>
                     </div>
                 </div>
             </div>
-        @endcan
+        </div>
+        <div class="tab-pane fade show active" id="taball" role="tabpanel" aria-labelledby="flightsTab-tab">
 
-    </div>
-    </div>
+            <div class="data-table table-responsive  ">
+                <table class="table align-middle" id="kt_table_library">
+                    <thead class="text-center">
+                        <tr class="align-middle">
+
+                            <th class="px-5 align-middle text-center" nowrap="nowrap" rowspan="2">No.</th>
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Name</th>
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Abbr</th>
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Category</th>
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Read & Sign</th>
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Location</th>
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Issue Date</th>
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Effected Date</th>
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Edition No</th>
+                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                                Created
+                            </th>
+                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                                Uploaded
+                            </th>
+                            <th class="px-5 text-center" nowrap="nowrap" colspan="2">
+                                Updated
+                            </th>
+
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Attachments</th>
+                            <th class="px-5" nowrap="nowrap" rowspan="2">Actions</th>
+                        </tr>
+                        <tr>
+                            <th class="px-5">Datetime
+                            </th>
+                            <th class="px-5">User
+                            </th>
+                            <th class="px-5">Datetime
+                            </th>
+                            <th class="px-5">User
+                            </th>
+                            <th class="px-5">Datetime
+                            </th>
+                            <th class="px-5">User
+                            </th>
+                        </tr>
+                    </thead>
+                </table>
+            </div>
+        </div>
+    @endcan
     <div class="modal fade" id="Create-Folder" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-         aria-hidden="true">
+        aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -256,27 +230,30 @@
                         Create Folder
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
-                            aria-label="Close">
+                        aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
                 <div class="modal-body">
 
                     <div class="row">
-                        <input type="hidden" id="airline_id" value="{{$airline->id}}">
+                        <input type="hidden" id="airline_id" value="{{ $airline->id }}">
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-175px">Parent directory</label>
                             <div class="input-group">
-                                <select required name="parent_id"  id="parent_id" class="input rounded" data-control="select2">
+                                <select required name="parent_id" id="parent_id" class="input rounded"
+                                    data-control="select2">
                                     <option value="">Select a parent directory</option>
-                                    @foreach($folders as $folder)
-                                        @if($folder->parent_id === null)
+                                    @foreach ($folders as $folder)
+                                        @if ($folder->parent_id === null)
                                             <option value="{{ $folder->id }}">{{ $folder->name }}</option>
                                             @foreach ($folder->subfolders as $subfolder)
-                                                <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}</option>
+                                                <option value="{{ $subfolder->id }}">-- {{ $subfolder->name }}
+                                                </option>
 
                                                 @foreach ($subfolder->subfolders as $subsubfolder)
-                                                    <option value="{{ $subsubfolder->id }}">---{{ $subsubfolder->name }}</option>
+                                                    <option value="{{ $subsubfolder->id }}">
+                                                        ---{{ $subsubfolder->name }}</option>
                                                 @endforeach
                                             @endforeach
                                         @endif
@@ -288,21 +265,23 @@
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-175px">Folder</label>
                             <div class="input-group">
-                                <input required="" type="text" name="text" autocomplete="off" class="input rounded"
-                                       value="" id="folder_name">
+                                <input required="" type="text" name="text" autocomplete="off"
+                                    class="input rounded" value="" id="folder_name">
                             </div>
                         </div>
                         <div class="col-sm-12 d-flex mt-4">
                             <label class=" w-175px">Description</label>
                             <div class="input-group">
-                                <textarea required="" type="text" name="text" autocomplete="off" class="input rounded"
-                                          value="" id="description"></textarea>
+                                <textarea required="" type="text" name="text" autocomplete="off" class="input rounded" value=""
+                                    id="description"></textarea>
                             </div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer pt-1">
-                    <button onclick="folder_save()" class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save <i class="fa-save fa-solid"></i></button>
+                    <button onclick="folder_save()"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
@@ -317,7 +296,8 @@
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Upload Library
                     </h5>
-                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
@@ -335,9 +315,10 @@
                     </form>
                 </div>
                 <div class="modal-footer pt-1">
-                    <button type="button" class="submitButton submitButton-red" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="submitButton submitButton-red"
+                        data-bs-dismiss="modal">Close</button>
                     <button type="button" class="submitButton" id="uploadSubmit"
-                            onclick="upload_document()">Upload</button>
+                        onclick="upload_document()">Upload</button>
 
                 </div>
             </div>
@@ -345,8 +326,7 @@
     </div>
     @push('scripts')
         <script>
-            $('#parent_id').select2({
-            });
+            $('#parent_id').select2({});
 
 
 
@@ -368,17 +348,17 @@
             });
 
             var LibraryTable;
-            $(document).ready(function () {
+            $(document).ready(function() {
                 $('.nav-tabs a:first').tab('show');
 
 
-                $('.nav-tabs a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
+                $('.nav-tabs a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
                     var targetTabId = $(e.target).attr('href');
                     $(targetTabId).find('.nav-tabs a:first').tab('show');
                 });
 
 
-                $('.nav-link').on('click', function () {
+                $('.nav-link').on('click', function() {
                     var folderId = $(this).data('folder-id');
                     fetchSubfolders(folderId);
 
@@ -392,16 +372,19 @@
                     $.ajax({
                         url: '/get-subfolders',
                         method: 'GET',
-                        data: { folder_id: folderId },
-                        success: function (response) {
+                        data: {
+                            folder_id: folderId
+                        },
+                        success: function(response) {
                             renderSubfolders(response.subfolders);
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error('Error fetching subfolders:', error);
                         }
                     });
                 }
                 var selectedfolderId;
+
                 function renderSubfolders(subfolders) {
                     var subfoldersTabList = $('#subfoldersTabList');
                     var subChildfoldersTabList = $('#subChildfoldersTabList');
@@ -409,7 +392,7 @@
                     subChildfoldersTabList.empty();
                     subfoldersTabList.empty();
 
-                    $.each(subfolders, function (index, subfolder) {
+                    $.each(subfolders, function(index, subfolder) {
                         var listItem = $('<li>', {
                             class: 'nav-item-inner',
                             role: 'presentation'
@@ -423,7 +406,7 @@
                             text: subfolder.name
                         });
 
-                        link.on('click', function () {
+                        link.on('click', function() {
                             selectedfolderId = $(this).data('folder-id');
                             LibraryTable.ajax.reload();
                         });
@@ -437,17 +420,19 @@
                 }
 
                 // Third Child Folder
-                $('#subfoldersTabList').on('click', 'a', function (e) {
+                $('#subfoldersTabList').on('click', 'a', function(e) {
 
                     var folderId = $(this).data('folder-id');
                     $.ajax({
                         url: '/get-subfolders',
                         method: 'GET',
-                        data: { folder_id: folderId },
-                        success: function (response) {
+                        data: {
+                            folder_id: folderId
+                        },
+                        success: function(response) {
                             renderSubChildfolders(response.subfolders);
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error('Error fetching subfolders:', error);
                         }
                     });
@@ -458,7 +443,7 @@
 
                     subChildfoldersTabList.empty();
 
-                    $.each(subfolders, function (index, subfolder) {
+                    $.each(subfolders, function(index, subfolder) {
                         var listItem = $('<li>', {
                             class: 'nav-item-inner',
                             role: 'presentation'
@@ -472,7 +457,7 @@
                             text: subfolder.name
                         });
 
-                        link.on('click', function () {
+                        link.on('click', function() {
                             selectedfolderId = $(this).data('folder-id');
                             LibraryTable.ajax.reload();
                         });
@@ -494,22 +479,24 @@
                     searching: true,
                     paging: true,
                     pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
-                        leftColumns:2,
+                        leftColumns: 2,
                     },
                     ajax: {
                         url: "{{ route('admin.airline-library-list') }}",
-                        data: function (d) {
+                        data: function(d) {
                             d.airline = '{{ $airline->id }}';
                             d.folder_id = selectedfolderId;
                         },
                         type: "GET",
                     },
-                    columns: [
-                        {
+                    columns: [{
                             data: 'DT_RowIndex',
                             name: 'DT_RowIndex',
                             orderable: false,
@@ -533,7 +520,7 @@
                         {
                             data: 'read_and_sign',
                             name: 'read_and_sign',
-                            render: function (data, type, row, meta) {
+                            render: function(data, type, row, meta) {
                                 return data; // This will render either '✔️' or '❌'
                             }
                         },
@@ -563,7 +550,7 @@
                             data: 'created_at',
                             name: 'created_at',
                             class: 'text-nowrap',
-                            render: function (data, type, row, meta) {
+                            render: function(data, type, row, meta) {
                                 return row.created_by_user !== null ? data : '';
                             }
                         },
@@ -576,7 +563,7 @@
                             data: 'uploaded_at',
                             name: 'uploaded_at',
                             class: 'text-nowrap',
-                            render: function (data, type, row, meta) {
+                            render: function(data, type, row, meta) {
                                 // return row.uploaded_by_user !== null ? data : '';
                                 return data ? data : '';
                             }
@@ -590,7 +577,7 @@
                             data: 'updated_at',
                             name: 'updated_at',
                             class: 'text-nowrap',
-                            render: function (data, type, row, meta) {
+                            render: function(data, type, row, meta) {
                                 return row.updated_by_user !== null ? data : '';
                             }
                         },
@@ -604,7 +591,7 @@
                             data: 'document',
                             name: 'attachments',
                             class: 'text-nowrap text-center',
-                            render: function (data, type, row, meta) {
+                            render: function(data, type, row, meta) {
                                 if (data === null) {
                                     return '<button class="rounded blueBtn w-55px" data-id="' +
                                         row.id +
@@ -643,9 +630,14 @@
                         }
 
                     ],
-                    columnDefs: [
-                        { targets: [0], width: "5%" },
-                        { targets: [1], width: "5%" },
+                    columnDefs: [{
+                            targets: [0],
+                            width: "5%"
+                        },
+                        {
+                            targets: [1],
+                            width: "5%"
+                        },
                     ],
 
 
@@ -660,11 +652,11 @@
 
 
 
-                $('#uploadButton').on('click', function () {
+                $('#uploadButton').on('click', function() {
                     $('#uploadModal').modal('show');
                 });
 
-                $(document).on('click', '#uploadButton', function () {
+                $(document).on('click', '#uploadButton', function() {
                     var libraryId = $(this).data('id');
                     $('#library_id').val(libraryId);
                 });
@@ -692,7 +684,7 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function (response) {
+                    success: function(response) {
                         if (response.success) {
                             $('#uploadModal').modal('hide');
                             $('#flash-message-container').html(response.flasher);
@@ -700,7 +692,7 @@
                             LibraryTable.ajax.reload();
                         }
                     },
-                    error: function (error) {
+                    error: function(error) {
                         console.error('Error uploading document:', error);
                     }
                 });
@@ -714,13 +706,13 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.success) {
                                 $('#flash-message-container').html(response.flasher);
                                 LibraryTable.ajax.reload();
                             }
                         },
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error(xhr.responseText);
                         }
                     });
@@ -729,7 +721,7 @@
 
             function destroy_document(libraryId) {
                 if (confirm('Are you sure you want to delete this document?')) {
-                    var url = '{{ route("admin.documents.destroy", ":libraryId") }}'.replace(':libraryId', libraryId);
+                    var url = '{{ route('admin.documents.destroy', ':libraryId') }}'.replace(':libraryId', libraryId);
                     console.log('Request URL:', url);
 
                     $.ajax({
@@ -738,7 +730,7 @@
                         headers: {
                             'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                         },
-                        success: function (response) {
+                        success: function(response) {
                             if (response.success) {
                                 // Update the UI with the flash message
                                 $('#flash-message-container').html(response.flasher);
@@ -746,7 +738,7 @@
                             }
 
                         },
-                        error: function (error) {
+                        error: function(error) {
                             console.error('Error deleting document:', error);
                         }
                     });
@@ -771,19 +763,19 @@
                     headers: {
                         'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                     },
-                    success: function (response) {
+                    success: function(response) {
 
                         if (response.success) {
                             $('#Create-Folder').modal('hide');
                             $('#flash-message-container').html(response.flasher);
                             location.reload();
-                        }else{
+                        } else {
                             $('#Create-Folder').modal('hide');
                             $('#flash-message-container').html(response.flasher);
                         }
 
                     },
-                    error: function () {
+                    error: function() {
 
                     },
                 });
@@ -798,7 +790,6 @@
                 link.download = '';
                 link.click();
             });
-
         </script>
     @endpush
 </x-default-layout>
