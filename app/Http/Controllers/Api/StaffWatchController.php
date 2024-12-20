@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Crypt;
 use App\Services\FilghtSlaService;
 use App\Models\Admin\Sla;
 use App\Models\Admin\Airline;
-
+use Illuminate\Support\Facades\Auth;
 
 class StaffWatchController extends Controller
 {
@@ -729,7 +729,8 @@ class StaffWatchController extends Controller
         $endDate                = Carbon::parse($request->get('end_date'));
         $jsonData               = [];
         $airport_id             = $request->get('airport');
-    
+        $group_id               = $request->get('group_id');
+        $this->createStaffSequence($airport_id, $startDate, $endDate, $group_id);
         $roster_services = StaffSequence::where('is_active', 1)->where('airport_id', $airport_id)->whereBetween('date', [$startDate, $endDate])->get();
 
         if ($roster_services) {
@@ -782,8 +783,59 @@ class StaffWatchController extends Controller
     }
 
 
-    public function createStaffSequence(Request $request) {
+    public function createStaffSequence($airport_id, $startDate, $endDate, $group_id) {
+        $jsonData    = [];
+        $sla_flights = $this->filghtSlaService->getSlaTimeLine($airport_id, $startDate, $endDate, $group_id);
+        if ($sla_flights) {
+            foreach ($sla_flights as $sla_flight) {
+                $display = 1;
+                if ($sla_flight->turnaround_service == 1) {
+                    $turn_paired = $this->filghtSlaService->getTurnPaired($sla_flight->flight_info, $startDate, $endDate);
+                    if ($turn_paired) {
+                        $scheduled_times = $this->calculateTurnaroundFlightTime($sla_flight->std, $turn_paired->sta, $turn_paired->turn_report_type, $turn_paired->turn_release_type, $sla_flight->turn_report_type, $sla_flight->turn_release_type, $sla_flight->turn_release_time, $sla_flight->turn_report_time, $turn_paired->turn_report_time, $turn_paired->turn_release_time);
+                    } else {
+                        $display = 0;
+                    }
+                } else {
+                    $scheduled_times = $this->calculateFlightTime($sla_flight->std, $sla_flight->sta, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time, $sla_flight->arr_release_time, $sla_flight->departure_service, $sla_flight->arrival_service);
+                }
+                if ($display) {
+                    $departureTime      = Carbon::parse($scheduled_times['startTime'])->addSeconds(45);
+                    $arrivalTime        = Carbon::parse($scheduled_times['endTime'])->subSeconds(45);
+                    $arrival_count      = $sla_flight->arr_staff_req ?? 0;
+                    $turnaround_count   = $sla_flight->turn_staff_req ?? 0;
+                    $departure_count    = $sla_flight->dep_staff_req ?? 0;
+                    $staff_count        = $sla_flight->staff_count ?? 0;
+                    $loop_count         = $arrival_count + $departure_count + $turnaround_count;
+                    if ($loop_count > $staff_count) {
+                        $loop_count     = $loop_count - $staff_count;
+                    }
 
+                    for ($i = 1; $i <= $loop_count; $i++) {
+                        $jsonData[] = [
+                            'date'                => Carbon::parse($startDate)->format('Y-m-d'),
+                            'sla_time_in'         => Carbon::parse($departureTime)->format('Y-m-d H:i'),
+                            'sla_time_out'        => Carbon::parse($arrivalTime)->format('Y-m-d H:i'),
+                            'sla_id'              => $sla_flight->service_id,
+                            'airline_id'          => $sla_flight->airline_id,
+                            'flight_id'           => $sla_flight->flight_id,
+                            'airport_id'          => $airport_id,
+                            'dep_service'         => $sla_flight->departure_service??0,
+                            'arr_service'         => $sla_flight->arrival_service??0,
+                            'turn_around_service' => $sla_flight->turnaround_service??0,
+                            'is_active'           => 1,
+                            'row'                 => $sla_flight->abbr,
+                            'created_at'          => now(),
+                            'updated_at'          => now(),
+                        ];
+                    }
+                }
+            }
+        }
+        if($jsonData){
+            StaffSequence::insert($jsonData);
+        }
+        return $jsonData;
     }
     
 }
