@@ -312,7 +312,7 @@
 
                 $.ajax({
                     type: 'DELETE',
-                    url: 'fold-structure/delete-folder',
+                    url: '{{ route('admin.deleteFolder') }}',
                     data: {
                         id: id,
                     },
@@ -346,7 +346,7 @@
 
             $.ajax({
                 type: 'POST',
-                url: 'fold-structure/folder_save',
+                url: '{{ route('admin.fold_save') }}',
                 data: {
                     id: folder_id,
                     name: name,
