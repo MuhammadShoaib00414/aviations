@@ -271,7 +271,7 @@
             </div>
             @if(\Auth::user()->type === 'admin')
                 <div class="d-flex justify-content-end w-100" >
-                    <button type="button" id="submitSelection"
+                    <button type="button" id="submitSelection" 
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                         <i class="fa-save fa-solid"></i></button>
                 </div>
@@ -454,14 +454,17 @@
     function toggleTables() {
         var table1 = document.getElementById("pc-dt-simple1");
         var table2 = document.getElementById("pc-dt-simple2");
+        var submitSelection = document.getElementById("submitSelection");
 
         // Toggle visibility
         if (table1.style.display === "none") {
             table1.style.display = "table";  // Show table1
             table2.style.display = "none";   // Hide table2
+            submitSelection.style.display = "none";
         } else {
             table1.style.display = "none";   // Hide table1
             table2.style.display = "table";  // Show table2
+            submitSelection.style.display = "block";
         }
     }
 </script>
