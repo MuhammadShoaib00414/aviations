@@ -436,7 +436,7 @@
 
                 inputDate = new Date(inputDate);
                 formatedDate = formatDate(inputDate)
-                alert(formatedDate);
+
                 if (getTimelineData()) {
                     var timelineData = getTimelineData();
                     if (timelineData.hasOwnProperty(formatedDate)) {
@@ -447,14 +447,14 @@
                             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                             timeline.setData(flights);
                             timeline.redraw();
-                            
+
                             if(timelineData[formatedDate]['tableFlights'] != undefined){
                                 loadFlightTables(timelineData[formatedDate]['tableFlights']);
                             }
 
                             if(timelineData[formatedDate]['tableMessages'] != undefined){
                                 loadMessagesTable(timelineData[formatedDate]['tableMessages']);
-                            }           
+                            }
                         }
                     } else {
                         customMethod(formatedDate)
@@ -483,14 +483,14 @@
                             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                             timeline.setData(flights);
                             timeline.redraw();
-                            
+
                             if(timelineData[formatedDate]['tableFlights'] != undefined){
                                 loadFlightTables(timelineData[formatedDate]['tableFlights']);
                             }
 
                             if(timelineData[formatedDate]['tableMessages'] != undefined){
                                 loadMessagesTable(timelineData[formatedDate]['tableMessages']);
-                            }           
+                            }
                         }
                     } else {
                         customMethod(formatedDate)
@@ -499,7 +499,7 @@
                     customMethod(formatedDate)
                 }
             });
-            
+
             $('#btn_next_date').on('click', function() {
                 var currentDate = new Date($('.dateFilter').val());
                 currentDate.setDate(currentDate.getDate() + 1);
@@ -519,14 +519,14 @@
                             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                             timeline.setData(flights);
                             timeline.redraw();
-                            
+
                             if(timelineData[formatedDate]['tableFlights'] != undefined){
                                 loadFlightTables(timelineData[formatedDate]['tableFlights']);
                             }
 
                             if(timelineData[formatedDate]['tableMessages'] != undefined){
                                 loadMessagesTable(timelineData[formatedDate]['tableMessages']);
-                            }           
+                            }
                         }
                     } else {
                         customMethod(formatedDate)
@@ -541,7 +541,7 @@
                 currentDate.setDate(currentDate.getDate() - 1);
                 formatedDate = formatDate(currentDate)
                 $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
-            
+
                 if (getTimelineData()) {
                     var timelineData = getTimelineData();
                     if (timelineData.hasOwnProperty(formatedDate)) {
@@ -552,14 +552,14 @@
                             timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
                             timeline.setData(flights);
                             timeline.redraw();
-                            
+
                             if(timelineData[formatedDate]['tableFlights'] != undefined){
                                 loadFlightTables(timelineData[formatedDate]['tableFlights']);
                             }
 
                             if(timelineData[formatedDate]['tableMessages'] != undefined){
                                 loadMessagesTable(timelineData[formatedDate]['tableMessages']);
-                            }           
+                            }
                         }
                     } else {
                         customMethod(formatedDate)
@@ -728,7 +728,7 @@
 
             return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
         }
-        var intervalId; 
+        var intervalId;
         /*var intervalId;
 
         function startInterval() {
@@ -865,7 +865,7 @@
                     start_visible_date = moment(timeObj.start),
                     end_visible_date = moment(timeObj.end),
                     todays_date = moment(now);
-                
+
                 var airline = $("#airline").val()??"";
                 var airport = $("#airport").val()??"";
                 var requestData = {
@@ -1181,7 +1181,7 @@
 
         function loadMessagesTable(responseData){
             var baseUrl = "{{ asset('') }}";
-           
+
             if ($.fn.DataTable.isDataTable('#flightMessages')) {
                 $('#flightMessages').DataTable().destroy();
             }
@@ -1604,7 +1604,7 @@
             });
 
             initializeAirlineSelect2();
-            
+
             $(document).on('click','.resetFiCreate',function(){
                 $("#form_flight_watch")[0].reset();
                 $('[data-control="select2"]').val(null).trigger('change');
