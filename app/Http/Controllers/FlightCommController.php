@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CKIN;
+use App\Models\HRM\Employee;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
@@ -815,7 +817,18 @@ class FlightCommController extends Controller
 
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
+        // Show Last save Ckin Data
+        $lastCkin = CKIN::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
+
+
+
+
+
+
+
+
+        $handling_airport= "";
         $inbound_pairing_flight = "";
         $outbound_pairing_flight = "";
         $sequence_flight = \App\Models\Admin\FlightSequences::where('flight_id', $flight_id)->first();
@@ -825,6 +838,7 @@ class FlightCommController extends Controller
             $arrival_airport_id = $sequence_flight->arrival_airport_id;
 
             if (in_array($departure_airport_id, $h_airports)) {
+                $handling_airport = $departure_airport_id;
                 $endDateTime = Carbon::create($sequence_flight->scheduled_departure_time);
                 $startDateTime = $endDateTime->copy()->subHours(24);
 
@@ -842,9 +856,12 @@ class FlightCommController extends Controller
                     ->orderBy('scheduled_arrival_time', 'DESC')
                     ->first();
 
+
+
             } elseif (in_array($arrival_airport_id, $h_airports)) {
                 $startDateTime = Carbon::create($sequence_flight->scheduled_arrival_time);
                 $endDateTime = $startDateTime->copy()->addHours(24);
+                $handling_airport = $arrival_airport_id;
 
                 $outbound_pairing_flight = \App\Models\Admin\FlightSequences::where('arrival_airport_id', $departure_airport_id)
                     ->where('airline_id', $airline_id)
@@ -860,17 +877,73 @@ class FlightCommController extends Controller
                     ->orderBy('scheduled_departure_time', 'DESC')
                     ->first();
             }
+
         }
 
-        return view('pages.apps.flight-comms.flight-comms-detail', compact('flight_details', 'flight_messages', 'chat_flight', 'aircraftTypes', 'aircrafts', 'flight_numbers', 'h_airports', 'inbound_pairing_flight', 'outbound_pairing_flight'));
+        $staffs = Employee::with('user')->whereHas('user', function ($query) use($handling_airport) {
+            $query->where('airport_id', $handling_airport);
+        })->get();
+
+        return view('pages.apps.flight-comms.flight-comms-detail',
+            compact('flight_details', 'flight_messages', 'chat_flight',
+                'aircraftTypes', 'aircrafts', 'flight_numbers', 'h_airports', 'inbound_pairing_flight',
+                'outbound_pairing_flight','lastCkin','staffs'));
     }
 
     public function check_in_save(Request $request)
     {
+//        foreach ($request->ckin_staff as $staff){
+//            return $staff;
+//        }
+
 
         $flight_id = $request->flight_id;
 
-        $checkin_exists = Flight::where('id', $flight_id)->first();
+        $attributes = [
+            'secured_at_ckin' => $request->ckin_secured ?? 'no',
+            'secured_at_gate' => $request->secured_gate ?? 'no',
+            'desk_no' => $request->ckin_desk_no,
+            'desk_used' => $request->ckin_desk_used,
+            'ckin_opened' => $request->ckin_opened,
+            'ckin_closed' => $request->ckin_closed,
+            'gate_opened' => $request->bdg_gate_opened,
+            'gate_closed' => $request->bdg_gate_closed,
+            'bdg_started' => $request->bdg_gate_started,
+            'bdg_completed' => $request->bdg_gate_completed,
+            'ckin_staff' => $request->ckin_staff,
+            'gate_staff' => $request->gate_staff,
+            'spvr' => $request->spvr,
+            'spvr_remark' => $request->spvr_remarks,
+        ];
+
+        // Use firstOrNew to find or create a new record and update the attributes
+        $ckin = CKIN::firstOrNew(['flight_id' => $flight_id]);
+
+        foreach ($attributes as $key => $value) {
+            if (!is_null($value)) {
+                $ckin->$key = $value;
+            }
+        }
+
+        // Save the model
+        $ckin->save();
+
+        // Update Flight Data
+
+        $flight = Flight::where('id', $flight_id)->first();
+
+        if (!is_null($request->gate)) {
+            $flight->gate = $request->gate;
+        }
+
+        if (!is_null($request->stand_ci)) {
+            $flight->pos = $request->stand_ci;
+        }
+
+        if (!is_null($request->baggage_belt_ci)) {
+            $flight->baggage = $request->baggage_belt_ci;
+        }
+
 
         $capacity_a = "";
         $capacity_c = "";
@@ -922,250 +995,182 @@ class FlightCommController extends Controller
             $capacity_m = $first . $capacity_m;
         }
 
-        //Booked Pax Begin
+        if (!empty($capacity_a)) {
+            $flight->capacity_f = $capacity_a;
+        }
+
+        if (!empty($capacity_c)) {
+            $flight->capacity_c = $capacity_c;
+        }
+
+        if (!empty($capacity_w)) {
+            $flight->capacity_w = $capacity_w;
+        }
+
+        if (!empty($capacity_y)) {
+            $flight->capacity_y = $capacity_y;
+        }
+
+        if (!empty($capacity_j)) {
+            $flight->capacity_j = $capacity_j;
+        }
+
+        if (!empty($capacity_s)) {
+            $flight->capacity_s = $capacity_s;
+        }
+
+        if (!empty($capacity_m)) {
+            $flight->capacity_m = $capacity_m;
+        }
+
+
+
+//        //Booked Pax Begin
         $pax_a_booked = $request->pax_a_booked ?? null;
         $pax_c_booked = $request->pax_c_booked ?? null;
         $pax_w_booked = $request->pax_w_booked ?? null;
         $pax_y_booked = $request->pax_y_booked ?? null;
         $pax_inf_booked = $request->pax_inf_booked ?? null;
-        //Booked Pax End
 
-        if ($checkin_exists) {
-            if (!is_null($request->gate)) {
-                $checkin_exists->gate = $request->gate;
-            }
-            if (!is_null($request->stand_ci)) {
-                $checkin_exists->stand = $request->stand_ci;
-            }
-            if (!is_null($request->baggage_belt_ci)) {
-                $checkin_exists->baggage_belt = $request->baggage_belt_ci;
-            }
-
-            if (!empty($capacity_a)) {
-                $checkin_exists->capacity_f = $capacity_a;
-            }
-            if (!empty($capacity_c)) {
-                $checkin_exists->capacity_c = $capacity_c;
-            }
-            if (!empty($capacity_w)) {
-                $checkin_exists->capacity_w = $capacity_w;
-            }
-            if (!empty($capacity_y)) {
-                $checkin_exists->capacity_y = $capacity_y;
-            }
-            if (!empty($capacity_j)) {
-                $checkin_exists->capacity_j = $capacity_j;
-            }
-            if (!empty($capacity_s)) {
-                $checkin_exists->capacity_s = $capacity_s;
-            }
-            if (!empty($capacity_m)) {
-                $checkin_exists->capacity_m = $capacity_m;
-            }
-
-            if (!is_null($request->pos)) {
-                $checkin_exists->pos = $request->pos;
-            }
-            if (!is_null($request->ckin_desk_no)) {
-                $checkin_exists->ckin_desk_no = $request->ckin_desk_no;
-            }
-            if (!is_null($request->ckin_secured)) {
-                $checkin_exists->ckin_secured = $request->ckin_secured;
-            }
-            if (!is_null($request->ckin_desk_used)) {
-                $checkin_exists->ckin_desk_used = $request->ckin_desk_used;
-            }
-            if (!is_null($request->secured_gate)) {
-                $checkin_exists->secured_gate = $request->secured_gate;
-            }
-            if (!is_null($request->ckin_opened)) {
-                $checkin_exists->ckin_opened = $request->ckin_opened;
-            }
-            if (!is_null($request->ckin_closed)) {
-                $checkin_exists->ckin_closed = $request->ckin_closed;
-            }
-            if (!is_null($request->bdg_gate_opened)) {
-                $checkin_exists->bdg_gate_opened = $request->bdg_gate_opened;
-            }
-            if (!is_null($request->bdg_gate_started)) {
-                $checkin_exists->bdg_gate_started = $request->bdg_gate_started;
-
-            }
-            if (!is_null($request->bdg_gate_completed)) {
-                $checkin_exists->bdg_gate_completed = $request->bdg_gate_completed;
-            }
-            if (!is_null($request->bdg_gate_closed)) {
-                $checkin_exists->bdg_gate_closed = $request->bdg_gate_closed;
-            }
-            if (!is_null($request->ckin_staff)) {
-                $checkin_exists->ckin_staff = $request->ckin_staff;
-            }
-            if (!is_null($request->gate_staff)) {
-                $checkin_exists->gate_staff = $request->gate_staff;
-
-            }
-            if (!is_null($request->spvr)) {
-                $checkin_exists->spvr = $request->spvr;
-            }
-            if (!is_null($request->spvr_remarks)) {
-                $checkin_exists->spvr_remarks = $request->spvr_remarks;
-            }
-            if (!is_null($request->flight_other)) {
-                $checkin_exists->flight_other = $request->flight_other;
-            }
-            if (!is_null($request->flight_ramp)) {
-                $checkin_exists->flight_ramp = $request->flight_ramp;
-
-            }
-            if (!is_null($request->flight_docs_check)) {
-                $checkin_exists->flight_docs_check = $request->flight_docs_check;
-            }
-            if (!is_null($request->flight_schedule_info)) {
-                $checkin_exists->flight_schedule_info = $request->flight_schedule_info;
-            }
-            if (!is_null($request->flight_booking_status)) {
-                $checkin_exists->flight_booking_status = $request->flight_booking_status;
-            }
-            if (!is_null($request->flight_special)) {
-                $checkin_exists->flight_special = $request->flight_special;
-            }
-            if (!is_null($pax_a_booked) && $pax_a_booked != '-') {
-                $checkin_exists->pax_a_booked = $request->pax_a_booked;
-            }
-            if (!is_null($pax_c_booked) && $pax_c_booked != '-') {
-                $checkin_exists->pax_c_booked = $request->pax_c_booked;
-            }
-            if (!is_null($pax_w_booked) && $pax_w_booked != '-') {
-                $checkin_exists->pax_w_booked = $request->pax_w_booked;
-            }
-            if (!is_null($pax_y_booked) && $pax_y_booked != '-') {
-                $checkin_exists->pax_y_booked = $request->pax_y_booked;
-            }
-            if (!is_null($pax_inf_booked) && $pax_inf_booked != '-') {
-                $checkin_exists->pax_inf_booked = $request->pax_inf_booked;
-            }
-            $checkin_exists->save();
-        } else {
-            $checkin = new Flight;
-            if (!is_null($request->gate)) {
-                $checkin->gate = $request->gate;
-            }
-            if (!is_null($request->stand_ci)) {
-                $checkin->stand = $request->stand_ci;
-            }
-            if (!is_null($request->baggage_belt_ci)) {
-                $checkin->baggage_belt_ci = $request->baggage_belt_ci;
-            }
-
-            if (!empty($capacity_a)) {
-                $checkin->capacity_f = $capacity_a;
-            }
-            if (!empty($capacity_c)) {
-                $checkin->capacity_c = $capacity_c;
-            }
-            if (!empty($capacity_w)) {
-                $checkin->capacity_w = $capacity_w;
-            }
-            if (!empty($capacity_y)) {
-                $checkin->capacity_y = $capacity_y;
-            }
-            if (!empty($capacity_j)) {
-                $checkin->capacity_j = $capacity_j;
-            }
-            if (!empty($capacity_s)) {
-                $checkin->capacity_s = $capacity_s;
-            }
-            if (!empty($capacity_m)) {
-                $checkin->capacity_m = $capacity_m;
-            }
-
-            if (!is_null($request->pos)) {
-                $checkin->pos = $request->pos;
-            }
-            if (!is_null($request->ckin_desk_no)) {
-                $checkin->ckin_desk_no = $request->ckin_desk_no;
-            }
-            if (!is_null($request->ckin_secured)) {
-                $checkin->ckin_secured = $request->ckin_secured;
-            }
-            if (!is_null($request->ckin_desk_used)) {
-                $checkin->ckin_desk_used = $request->ckin_desk_used;
-            }
-            if (!is_null($request->secured_gate)) {
-                $checkin->secured_gate = $request->secured_gate;
-            }
-            if (!is_null($request->ckin_opened)) {
-                $checkin->ckin_opened = $request->ckin_opened;
-            }
-            if (!is_null($request->ckin_closed)) {
-                $checkin->ckin_closed = $request->ckin_closed;
-            }
-            if (!is_null($request->bdg_gate_opened)) {
-                $checkin->bdg_gate_opened = $request->bdg_gate_opened;
-            }
-            if (!is_null($request->bdg_gate_started)) {
-                $checkin->bdg_gate_started = $request->bdg_gate_started;
-
-            }
-            if (!is_null($request->bdg_gate_completed)) {
-                $checkin->bdg_gate_completed = $request->bdg_gate_completed;
-            }
-            if (!is_null($request->bdg_gate_closed)) {
-                $checkin->bdg_gate_closed = $request->bdg_gate_closed;
-            }
-            if (!is_null($request->ckin_staff)) {
-                $checkin->ckin_staff = $request->ckin_staff;
-            }
-            if (!is_null($request->gate_staff)) {
-                $checkin->gate_staff = $request->gate_staff;
-
-            }
-            if (!is_null($request->spvr)) {
-                $checkin->spvr = $request->spvr;
-            }
-            if (!is_null($request->spvr_remarks)) {
-                $checkin->spvr_remarks = $request->spvr_remarks;
-            }
-            if (!is_null($request->flight_other)) {
-                $checkin->flight_other = $request->flight_other;
-            }
-            if (!is_null($request->flight_ramp)) {
-                $checkin->flight_ramp = $request->flight_ramp;
-
-            }
-            if (!is_null($request->flight_docs_check)) {
-                $checkin->flight_docs_check = $request->flight_docs_check;
-            }
-            if (!is_null($request->flight_schedule_info)) {
-                $checkin->flight_schedule_info = $request->flight_schedule_info;
-            }
-            if (!is_null($request->flight_booking_status)) {
-                $checkin->flight_booking_status = $request->flight_booking_status;
-            }
-            if (!is_null($request->flight_special)) {
-                $checkin->flight_special = $request->flight_special;
-            }
-
-            if (!is_null($pax_a_booked) && $pax_a_booked != '-') {
-                $checkin->pax_a_booked = $request->pax_a_booked;
-            }
-            if (!is_null($pax_c_booked) && $pax_c_booked != '-') {
-                $checkin->pax_c_booked = $request->pax_c_booked;
-            }
-            if (!is_null($pax_w_booked) && $pax_w_booked != '-') {
-                $checkin->pax_w_booked = $request->pax_w_booked;
-            }
-            if (!is_null($pax_y_booked) && $pax_y_booked != '-') {
-                $checkin->pax_y_booked = $request->pax_y_booked;
-            }
-            if (!is_null($pax_inf_booked) && $pax_inf_booked != '-') {
-                $checkin->pax_inf_booked = $request->pax_inf_booked;
-            }
-
-            $checkin->id = $request->flight_id;
-
-            $checkin->save();
+        if (!is_null($pax_a_booked) && $pax_a_booked != '-') {
+            $flight->pax_a_booked = $request->pax_a_booked;
         }
+        if (!is_null($pax_c_booked) && $pax_c_booked != '-') {
+            $flight->pax_c_booked = $request->pax_c_booked;
+        }
+        if (!is_null($pax_w_booked) && $pax_w_booked != '-') {
+            $flight->pax_w_booked = $request->pax_w_booked;
+        }
+        if (!is_null($pax_y_booked) && $pax_y_booked != '-') {
+            $flight->pax_y_booked = $request->pax_y_booked;
+        }
+        if (!is_null($pax_inf_booked) && $pax_inf_booked != '-') {
+            $flight->pax_inf_booked = $request->pax_inf_booked;
+        }
+
+        //  Actual Pax
+        $pax_a_actual = $request->pax_a_actual ?? null;
+        $pax_c_actual = $request->pax_c_actual ?? null;
+        $pax_w_actual = $request->pax_w_actual ?? null;
+        $pax_y_actual = $request->pax_y_actual ?? null;
+        $pax_inf_actual = $request->pax_inf_actual ?? null;
+
+        if (!is_null($pax_a_actual) && $pax_a_actual != '-') {
+            $flight->pax_a_actual = $request->pax_a_actual;
+        }
+        if (!is_null($pax_c_actual) && $pax_c_actual != '-') {
+            $flight->pax_c_actual = $request->pax_c_actual;
+        }
+        if (!is_null($pax_w_actual) && $pax_w_actual != '-') {
+            $flight->pax_w_actual = $request->pax_w_actual;
+        }
+        if (!is_null($pax_y_actual) && $pax_y_actual != '-') {
+            $flight->pax_y_actual = $request->pax_y_actual;
+        }
+        if (!is_null($pax_inf_actual) && $pax_inf_actual != '-') {
+            $flight->pax_inf_actual = $request->pax_inf_actual;
+        }
+
+
+        $flight->save();
+
+
+
+
+
+
+
+
+
+//
+
+//
+
+//
+
+//
+
+//
+
+//        //Booked Pax End
+//
+//        if ($checkin_exists) {
+//
+//
+//
+//
+//
+
+
+
+//            if (!is_null($request->flight_other)) {
+//                $checkin_exists->flight_other = $request->flight_other;
+//            }
+//            if (!is_null($request->flight_ramp)) {
+//                $checkin_exists->flight_ramp = $request->flight_ramp;
+//
+//            }
+//            if (!is_null($request->flight_docs_check)) {
+//                $checkin_exists->flight_docs_check = $request->flight_docs_check;
+//            }
+//            if (!is_null($request->flight_schedule_info)) {
+//                $checkin_exists->flight_schedule_info = $request->flight_schedule_info;
+//            }
+//            if (!is_null($request->flight_booking_status)) {
+//                $checkin_exists->flight_booking_status = $request->flight_booking_status;
+//            }
+//            if (!is_null($request->flight_special)) {
+//                $checkin_exists->flight_special = $request->flight_special;
+//            }
+
+//            $checkin_exists->save();
+//        }
+//        else {
+//            $checkin = new Flight;
+//
+//
+//
+
+//
+//            if (!is_null($request->pos)) {
+//                $checkin->pos = $request->pos;
+//            }
+//
+//
+//
+//
+//
+//
+//
+//
+//            if (!is_null($request->flight_other)) {
+//                $checkin->flight_other = $request->flight_other;
+//            }
+//            if (!is_null($request->flight_ramp)) {
+//                $checkin->flight_ramp = $request->flight_ramp;
+//
+//            }
+//            if (!is_null($request->flight_docs_check)) {
+//                $checkin->flight_docs_check = $request->flight_docs_check;
+//            }
+//            if (!is_null($request->flight_schedule_info)) {
+//                $checkin->flight_schedule_info = $request->flight_schedule_info;
+//            }
+//            if (!is_null($request->flight_booking_status)) {
+//                $checkin->flight_booking_status = $request->flight_booking_status;
+//            }
+//            if (!is_null($request->flight_special)) {
+//                $checkin->flight_special = $request->flight_special;
+//            }
+//
+//
+//
+//            $checkin->id = $request->flight_id;
+//
+//            $checkin->save();
+//        }
+
+
 
         $gate = isset($request->gate) ? ' ' . $request->gate : ' ';
         $stand_ci = isset($request->stand_ci) ? ' ' . $request->stand_ci : ' ';

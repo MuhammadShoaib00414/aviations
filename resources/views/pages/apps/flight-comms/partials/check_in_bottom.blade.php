@@ -88,46 +88,95 @@
                             <td class=" text-dark fs-8">CFG</td>
 
                             <td class="border-0 text-center">
+                                @if ($flight_details['flight']['capacity_f'] != null)
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                     value="{{ $flight_details['flight']['capacity_f'] }}" id="cfg_capacity_a_ci">
+                                @else
+                                    <input type="text" name="text" autocomplete="off"
+                                           class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                          disabled>
+                                @endif
                             </td>
 
                             @if ($flight_details['flight']['capacity_j'] == null)
+                                @if($flight_details['flight']['capacity_c'] != null)
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         value="{{ $flight_details['flight']['capacity_c'] }}" id="cfg_capacity_c_ci">
                                 </td>
+                                @else
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        disabled>
+                                </td>
+                                @endif
                             @else
+                                @if($flight_details['flight']['capacity_j'] != null)
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         value="{{ $flight_details['flight']['capacity_j'] }}" id="cfg_capacity_j_ci">
                                 </td>
+                                @else
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        disabled>
+                                </td>
+                                @endif
                             @endif
 
                             @if ($flight_details['flight']['capacity_s'] == null)
+                                @if($flight_details['flight']['capacity_w'] != null)
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         value="{{ $flight_details['flight']['capacity_w'] }}" id="cfg_capacity_w_ci">
                                 </td>
+                                @else
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        disabled>
+                                </td>
+                                @endif
+
                             @else
+
+                                @if($flight_details['flight']['capacity_s'] != null)
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         value="{{ $flight_details['flight']['capacity_s'] }}" id="cfg_capacity_s_ci">
                                 </td>
+                                @else
+                                 <td>
+                                    <input type="text" name="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        disabled>
+                                 </td>
+                                 @endif
+
                             @endif
 
 
                             @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                @if($flight_details['flight']['capacity_y'] != null)
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         value="{{ $flight_details['flight']['capacity_y'] }}" id="cfg_capacity_y_ci">
                                 </td>
+                                @else
+                                <td class="border-0 text-center">
+                                    <input type="text" name="text" autocomplete="off"
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                        disabled>
+                                </td>
+                                @endif
                             @else
                                 @if ($flight_details['flight']['capacity_m'] == null)
                                     <td class="border-0 text-center">
@@ -137,12 +186,20 @@
                                             id="cfg_capacity_y_ci">
                                     </td>
                                 @else
+                                    @if($flight_details['flight']['capacity_m'] != null)
                                     <td class="border-0 text-center">
                                         <input type="text" name="text" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             value="{{ $flight_details['flight']['capacity_m'] }}"
                                             id="cfg_capacity_m_ci">
                                     </td>
+                                    @else
+                                    <td class="border-0 text-center">
+                                        <input type="text" name="text" autocomplete="off"
+                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                            disabled>
+                                    </td>
+                                    @endif
                                 @endif
                             @endif
                         </tr>
@@ -170,7 +227,7 @@
                         <div class="input-group">
                             <input required="" type="text" name="stand" autocomplete="off"
                                 class="input rounded fs-8 h-25px" id="stand_ci"
-                                value="{{ $flight_details['flight']['stand'] }}">
+                                value="{{ $flight_details['flight']['pos'] }}">
                         </div>
                     </div>
                     <div class="col mt-2">
@@ -180,13 +237,14 @@
                         <div class="input-group">
                             <input required="" type="text" name="baggage_belt" id="baggage_belt_ci"
                                 autocomplete="off" class="input rounded fs-8 h-25px"
-                                value="{{ $flight_details['flight']['baggage_belt'] }}">
+                                value="{{ $flight_details['flight']['baggage'] }}">
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
 
 
     <div class="card px-2 py-3 justify-content-between">
@@ -196,23 +254,23 @@
                 <div class="mt-3 fs-8 d-flex">
                     <p class="mb-0">ALL MATERIAL SECURED AT CKIN</p>
                     <input class="h-15px w-15px ms-2" type="checkbox"
-                        id="ckin_secured">
+                    id="ckin_secured" {{ isset($lastCkin) && $lastCkin->secured_at_ckin == 'yes' ? 'checked' : '' }}>
                 </div>
                 <div class="mt-7 fs-8 d-flex">
                     <p class="mb-0">ALL MATERIAL SECURED AT GATE</p>
                      <input class="h-15px w-15px ms-2" type="checkbox"
-                        id="secured_gate">
+                        id="secured_gate" {{ isset($lastCkin) && $lastCkin->secured_at_gate == 'yes' ? 'checked' : '' }}>
                 </div>
             </div>
             <div class="col-lg-2 col-sm-6 px-0 ms-n2">
                 <div class="input-group mt-1">
                     <input type="text" name="text" class="input rounded mb-1 w-150px" placeholder="Ctr"
-                        id="ckin_desk_no">
+                        id="ckin_desk_no" value="{{!empty( $lastCkin ) ? $lastCkin->desk_no : ''}}">
                     <label class="user-label">CKIN DESKS NO.</label>
                 </div>
                 <div class="input-group mt-4">
                     <input type="text" name="text" class="input rounded mb-1 w-150px"
-                        placeholder="How many?" id="ckin_desk_used">
+                        placeholder="How many?" id="ckin_desk_used" value="{{!empty( $lastCkin ) ? $lastCkin->desk_used : ''}}">
                     <label class="user-label">No OF CKIN DESKS USED</label>
                 </div>
             </div>
@@ -229,7 +287,7 @@
                                         <div class=" d-flex">
                                             <input type="text" name="text" autocomplete="off"
                                                 class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                                id="ckin_opened">
+                                                id="ckin_opened" value="{{!empty( $lastCkin ) ? $lastCkin->ckin_opened : ''}}">
                                             <a
                                                 class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -256,7 +314,7 @@
                                         <div class=" d-flex">
                                             <input type="text" name="text" autocomplete="off"
                                                 class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                                id="ckin_closed">
+                                                id="ckin_closed" value="{{!empty( $lastCkin ) ? $lastCkin->ckin_closed : ''}}">
                                             <a
                                                 class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -283,7 +341,7 @@
                                         <div class=" d-flex">
                                             <input type="text" name="text" autocomplete="off"
                                                 class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                                id="bdg_gate_opened">
+                                                id="bdg_gate_opened" value="{{!empty( $lastCkin ) ? $lastCkin->gate_opened : ''}}">
                                             <a
                                                 class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -312,7 +370,7 @@
                                         <div class=" d-flex">
                                             <input type="text" name="text" autocomplete="off"
                                                 class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                                id="bdg_gate_started">
+                                                id="bdg_gate_started" value="{{!empty( $lastCkin ) ? $lastCkin->bdg_started : ''}}">
                                             <a
                                                 class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -340,7 +398,7 @@
                                         <div class=" d-flex">
                                             <input type="text" name="text" autocomplete="off"
                                                 class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                                id="bdg_gate_completed">
+                                                id="bdg_gate_completed" value="{{!empty( $lastCkin ) ? $lastCkin->bdg_completed : ''}}">
                                             <a
                                                 class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -367,7 +425,7 @@
                                         <div class=" d-flex">
                                             <input type="text" name="text" autocomplete="off"
                                                 class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                                id="bdg_gate_closed">
+                                                id="bdg_gate_closed" value="{{!empty( $lastCkin ) ? $lastCkin->gate_closed : ''}}">
                                             <a
                                                 class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -395,9 +453,17 @@
                         <tr>
                             <td>
                                 <div class="input-group">
-                                    <input type="text" name="text" autocomplete="off"
-                                        class="input rounded mb-1" id="ckin_staff">
-                                    <label class="user-label">CKIN STAFF</label>
+{{--                                    <input type="text" name="text" autocomplete="off"--}}
+{{--                                        class="input rounded mb-1" id="ckin_staff">--}}
+{{--                                    <label class="user-label">CKIN STAFF</label>--}}
+
+                                    <select class="input rounded mb-1 multiselect" id="ckin_staff" name="ckin_staff[]" multiple>
+                                        @foreach ($staffs as $staff)
+                                            <option value="{{ $staff->id }}">
+                                                {{ $staff->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
                             </td>
                         </tr>
@@ -411,7 +477,7 @@
                             <td>
                                 <div class="input-group">
                                     <input type="text" name="text" autocomplete="off"
-                                        class="input rounded mb-1" id="gate_staff">
+                                        class="input rounded mb-1" id="gate_staff" value="{{!empty( $lastCkin ) ? $lastCkin->gate_staff : ''}}">
                                     <label class="user-label">GATE STAFF</label>
                                 </div>
                             </td>
@@ -426,7 +492,7 @@
                             <td>
                                 <div class="input-group">
                                     <input type="text" name="text" autocomplete="off"
-                                        class="input rounded mb-1" id="spvr">
+                                        class="input rounded mb-1" id="spvr" value=" {{!empty( $lastCkin ) ? $lastCkin->spvr : ''}}">
                                     <label class="user-label">SPVR</label>
                                 </div>
                             </td>
@@ -440,7 +506,8 @@
                         <tr>
                             <td>
                                 <div class="input-group mb-2">
-                                    <textarea type="text" name="text" autocomplete="off" class="input rounded" rows="2" id="spvr_remarks"></textarea>
+                                    <textarea type="text" name="text" autocomplete="off" class="input rounded" rows="2" id="spvr_remarks">
+                                          {{!empty( $lastCkin ) ? $lastCkin->spvr_remark : ''}}</textarea>
                                     <label class="user-label">SPVR RMKS</label>
                                 </div>
                             </td>
@@ -451,9 +518,11 @@
         </div>
     </div>
 
+
     <div class="row justify-content-between">
         <div class="col-lg-5 col-sm-12">
             <div class=" mt-2 mx-0 h-175px">
+                {{-- Booked Pax --}}
                 <table class=" inline-table h-175px w-100">
                     <thead>
                         <tr>
@@ -789,6 +858,8 @@
                 </table>
             </div>
         </div>
+
+            {{-- Actual Pax--}}
         <div class="col-lg-6 col-sm-12">
             <div class="table-responsive payloadTableMain">
                 <table class=" inline-table w-100 h-175px mt-2">
@@ -1270,6 +1341,8 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
         </div>
 
     </div>
+
+
     <table class="mt-5 w-100">
         <thead>
             <tr>
@@ -2643,1130 +2716,14 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
     </div>
 </div>
 
-{{-- <div class="tab-pane fade bg-color-white editable_div " id="chkin" role="tabpanel">
-                        <div class="d-flex flex-stack">
-                            <div class="d-flex align-items-center me-2">
-                                <div class="row ms-2">
-                                    <div class="col-lg-1 col-sm-6 px-1 w-lg-75px">
-                                        <div class="input-group">
-                                            <input required="" type="text" name="text"
-                                                autocomplete="off" class="input rounded" value="{{ $flight_details['flight']['flight_info'] }}">
-                                            <label class="user-label">Flight No</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-1 col-sm-6 px-1  w-lg-75px">
-                                        <div class="input-group">
-                                            <input required="" type="text" name="text"
-                                                autocomplete="off" class="input rounded" value="EI393">
-                                            <label class="user-label">Callsign</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-2 col-sm-6 px-1">
-                                        <div class="input-group">
-                                            <input required="" type="text" name="text"
-                                                autocomplete="off" class="input rounded" value='{{$flight_details['scheduled_departure_date'] ?? ''}}'>
-                                            <label class="user-label">Date</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-6  col-lg-1  px-1">
-                                        <div class="input-group">
-                                            <input required="" type="text" name="text"
-                                                autocomplete="off" class="input rounded" value="{{ $flight_details['aircraft']['aircraftType']['icao'] }}">
-                                            <label class="user-label">A/C Type</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-sm-6  col-lg-2 px-1">
-                                        <div class="input-group">
-                                            <select required="" type="text" name="text"
-                                                autocomplete="off" class="input rounded h-25px">
-                                                <option disabled selected>A/C REGN</option>
-                                                <option>ABC</option>
-                                                <option>DEF</option>
-                                                <option>GHI</option>
-                                                <option>JKL</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-1 col-sm-6 px-2">
-                                        <div class="input-group d-flex">
-                                            <input required="" type="text" name="text"
-                                                autocomplete="off" class="input rounded w-lg-55px">
-                                            <label class="user-label">Gate</label>
-                                        </div>
-                                    </div>
-                                    <div class="col-lg-1 col-sm-6 px-2">
-                                        <div class="input-group d-flex">
-                                            <input required="" type="text" name="text"
-                                                autocomplete="off" class="input rounded w-lg-55px">
-                                            <label class="user-label">POS</label>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="tables-structure ckinTable px-0 min-h-150px border border-0">
-                            <div class="row">
-                                <div class="col-sm-4">
-                                    <table>
-                                        <tbody>
-                                            <tr>
-                                                <td>
-                                                </td>
-                                                <td class="tabLowerTrc4trc">
-                                                    <div class="input-group">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="input rounded mb-1 w-lg-40px">
-                                                        <label class="user-label">F</label>
-                                                    </div>
-                                                </td>
-                                                <td class="tabLowerTrc4trc">
-                                                    <div class="input-group">
-                                                        <select type="text" name="text" autocomplete="off"
-                                                            class="input rounded mb-1 w-lg-40px">
-                                                            <option selected>C</option>
-                                                            <option>J</option>
-                                                        </select>
-                                                    </div>
-                                                </td>
-                                                <td class="tabLowerTrc4trc">
-                                                    <div class="input-group">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="input rounded mb-1 w-lg-40px">
-                                                        <label class="user-label">W</label>
-                                                    </div>
-                                                </td>
-                                                <td class="tabLowerTrc4trc">
-                                                    <div class="input-group">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="input rounded mb-1 w-lg-40px">
-                                                        <label class="user-label">Y</label>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td class=" border border-0">
-                                                    CFG</td>
-                                                <td class="tabLowerTrc4trc">
-                                                    <input type="text" name="text" autocomplete="off"
-                                                        class="input rounded mb-1 w-lg-40px">
-                                                </td>
-                                                <td class="tabLowerTrc4trc">
-                                                    <input type="text" name="text" autocomplete="off"
-                                                        class="input rounded mb-1 w-lg-40px">
-                                                </td>
-                                                <td class="tabLowerTrc4trc">
-                                                    <input type="text" name="text"
-                                                        class="input rounded mb-1 w-lg-40px">
-                                                </td>
-                                                <td class="tabLowerTrc4trc">
-                                                    <input type="text" name="text"
-                                                        class="input rounded mb-1 w-lg-40px">
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="col px-0">
-                                    <table class="w-100">
-                                        <tbody>
-                                            <tr>
-                                                <td>
-                                                    <div class="input-group">
-                                                        <input type="text" name="text"
-                                                            class="input rounded mb-1 w-lg-175px" id="ckin_desk_no">
-                                                        <label class="user-label">CKIN DESKS NO.</label>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    ALL MATERIAL SECURED AT CKIN<input
-                                                        class="form-check-input h-20px w-20px ms-2" type="checkbox"
-                                                        id="ckin_secured">
-                                                </td>
-                                            </tr>
-                                            <tr>
-                                                <td>
-                                                    <div class="input-group">
-                                                        <input type="text" name="text"
-                                                            class="input rounded mb-1 w-lg-175px"
-                                                            id="ckin_desk_used">
-                                                        <label class="user-label">NO OF CKIN DESKS USED</label>
-                                                    </div>
-                                                </td>
-                                                <td>
-                                                    ALL MATERIAL SECURED AT GATE <input
-                                                        class="form-check-input h-20px w-20px" type="checkbox"
-                                                        id="secured_gate">
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            <div class="row mt-3">
-                                <div class="col ps-3 pe-0">
-                                    <table class="w-100">
-                                        <tbody>
-                                            <tr>
-                                                <td class="w-100px fs-9">
-                                                    CKIN OPENED
-                                                </td>
-                                                <td>
-                                                    <div class=" d-flex">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                                            id="ckin_opened">
-                                                        <a
-                                                            class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px ">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="col px-0">
-                                    <table class="w-100">
-                                        <tbody>
-                                            <tr>
-                                                <td class="w-125px fs-9">
-                                                    CKIN CLOSED
-                                                </td>
-                                                <td>
-                                                    <div class=" d-flex">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                                            id="ckin_closed">
-                                                        <a
-                                                            class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px ">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="col px-0">
-                                    <table class="w-100">
-                                        <tbody>
-                                            <tr>
-                                                <td class="w-125px fs-9">
-                                                    BDG GATE OPENED
-                                                </td>
-                                                <td>
-                                                    <div class=" d-flex">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                                            id="bdg_gate_opened">
-                                                        <a
-                                                            class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px ">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                            <div class="row ps-3">
-                                <div class="col px-0">
-                                    <table class="w-100">
-                                        <tbody>
-                                            <tr>
-                                                <td class="w-100px fs-9">
-                                                    BDG STARTED
-                                                </td>
-                                                <td>
-                                                    <div class=" d-flex">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                                            id="bdg_gate_started">
-                                                        <a
-                                                            class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px ">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
+<script>
+    $(document).ready(function () {
+        $('#ckin_staff').select2({
+            tags: true,
+            placeholder: "Select or Add CKIN staff",
+            tokenSeparators: [',', ' '], // Allow separating tags with commas or spaces
+            width: '100%' // Make it responsive
+        });
+    });
 
-                                </div>
-                                <div class="col-lg-8 col-sm-6 px-0">
-                                    <table class="w-100">
-                                        <tbody>
-                                            <tr>
-                                                <td class="w-125px fs-9">
-                                                    BDG COMPLETED
-                                                </td>
-                                                <td>
-                                                    <div class=" d-flex">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                                            id="bdg_gate_completed">
-                                                        <a
-                                                            class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
-                                                            <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                                viewBox="0 0 24 24" stroke-width="1.5"
-                                                                stroke="currentColor" class="w-6 h-6 h-20px ">
-                                                                <path stroke-linecap="round" stroke-linejoin="round"
-                                                                    d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z">
-                                                                </path>
-                                                            </svg>
-                                                        </a>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-
-                            </div>
-                            <div class="row">
-                                <div class="col pe-0">
-                                    <table class="w-100">
-                                        <tbody>
-                                            <tr>
-                                                <td>
-                                                    <div class="input-group">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="input rounded mb-1" id="ckin_staff">
-                                                        <label class="user-label">CKIN STAFF</label>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-
-                            </div>
-                            <div class="row">
-                                <div class="col-12 pe-0">
-                                    <table class="w-100">
-                                        <tbody>
-                                            <tr>
-                                                <td>
-                                                    <div class="input-group">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="input rounded mb-1" id="gate_staff">
-                                                        <label class="user-label">GATE STAFF</label>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="col-12 pe-0">
-                                    <table class="w-100">
-                                        <tbody>
-                                            <tr>
-                                                <td>
-                                                    <div class="input-group">
-                                                        <input type="text" name="text" autocomplete="off"
-                                                            class="input rounded mb-1" id="spvr">
-                                                        <label class="user-label">SPVR</label>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                                <div class="col-12 pe-0">
-                                    <table class="w-100">
-                                        <tbody>
-                                            <tr>
-                                                <td>
-                                                    <div class="input-group mb-2">
-                                                        <textarea type="text" name="text" autocomplete="off" class="input rounded" rows="2"
-                                                            id="spvr_remarks"></textarea>
-                                                        <label class="user-label">SPVR RMKS</label>
-                                                    </div>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
-                            </div>
-                        </div>
-
-                        <table class="bookedPaxckinTable" style="width: 31.5%;display:inline-table">
-                            <thead>
-                                <tr>
-                                    <th colspan="5" class="table-heading-conf border-bottom border-dark ">
-                                        Booked Pax</th>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-
-                                <tr class="fw-bold">
-                                    <td class="h-30px"></td>
-                                    <td class="text-center">F</td>
-                                    <td class="text-center">C</td>
-                                    <td class="text-center">W</td>
-                                    <td class="text-center">Y</td>
-                                    <td class="text-center">INF</td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">GCM-NAS</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">GCM-LHR</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">Total</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">AVBL</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <table class="ms-5" style="width: 31%; margin-top: 10px;display:inline-table">
-                            <thead>
-                                <tr>
-                                    <th colspan="5" class="table-heading-conf border-bottom border-dark">
-                                        Actual Pax
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-
-                                <tr class="fw-bold">
-                                    <td class="h-30px"></td>
-                                    <td class="text-center">F</td>
-                                    <td class="text-center">C</td>
-                                    <td class="text-center">W</td>
-                                    <td class="text-center">Y</td>
-                                    <td class="text-center">INF</td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">GCM-NAS</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">GCM-LHR</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">Total</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">AVBL</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <table class="ms-5" style="width: 32%;display:inline-table">
-                            <thead>
-                                <tr>
-                                    <th colspan="5" class="table-heading-conf border-bottom border-dark">
-                                        Catering</th>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr class="fw-bold">
-                                    <td class="h-30px"></td>
-                                    <td class="text-center">F</td>
-                                    <td class="text-center">C</td>
-                                    <td class="text-center">W</td>
-                                    <td class="text-center">Y</td>
-                                    <td class="text-center">INF</td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">STD-MEAL</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">SPCL-MEAL</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">Total</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <table class="mt-5 w-100">
-                            <thead>
-                                <tr>
-                                    <th colspan="5" class="table-heading-conf border-bottom border-dark">
-                                        Flight
-                                        Briefing
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr style="width: 40%;">
-                                    <td class="px-3 pt-2 border border-0 d-flex">
-                                        <div class="input-group mb-2">
-                                            <textarea type="text" name="text" autocomplete="off" class="input rounded" id="flight_special"
-                                                rows="2">{{ $flight_details['flight']['flight_special'] }}</textarea>
-                                            <label class="user-label">SPECIALS</label>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="border border-0">
-                                    <td class="px-3 pt-2 border border-0 d-flex">
-                                        <div class="input-group mb-2">
-                                            <textarea type="text" name="text" autocomplete="off" class="input rounded" id="flight_booking_status"
-                                                rows="2">{{ $flight_details['flight']['flight_booking_status'] }}</textarea>
-                                            <label class="user-label">BOOKING STATUS</label>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="border border-0">
-                                    <td class="px-3 pt-2 border border-0 d-flex">
-                                        <div class="input-group mb-2">
-                                            <textarea type="text" name="text" autocomplete="off" class="input rounded" id="flight_schedule_info"
-                                                rows="2">{{ $flight_details['flight']['flight_schedule_info'] }}</textarea>
-                                            <label class="user-label">SCHEDULE INFO</label>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="border border-0">
-                                    <td class="px-3 pt-2 border border-0 d-flex">
-                                        <div class="input-group mb-2">
-                                            <textarea type="text" name="text" autocomplete="off" class="input rounded" id="flight_docs_check"
-                                                rows="2">{{ $flight_details['flight']['flight_docs_check'] }}</textarea>
-                                            <label class="user-label">DOCS CHECK</label>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="border border-0">
-                                    <td class="px-3 pt-2 border border-0 d-flex">
-                                        <div class="input-group mb-2">
-                                            <textarea type="text" name="text" autocomplete="off" class="input rounded" id="flight_ramp"
-                                                rows="2">{{ $flight_details['flight']['flight_ramp'] }}</textarea>
-                                            <label class="user-label">RAMP (SPECIAL)</label>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr class="border border-0">
-                                    <td class="px-3 pt-2 pb-3 border border-0">
-                                        <div class="input-group mb-2">
-                                            <textarea type="text" name="text" autocomplete="off" class="input rounded" id="flight_other"
-                                                rows="2">{{ $flight_details['flight']['flight_other'] }}</textarea>
-                                            <label class="user-label">OTHERS</label>
-                                        </div>
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td>
-                                        <div class="float-end d-flex align-items-center mt-2 ps-3">
-                                            <button class="button border-0 bg-transparent">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    class="icon">
-                                                    <path
-                                                        d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                                        stroke-width="1.5"></path>
-                                                    <path d="M8 12H16" stroke-width="1.5"></path>
-                                                    <path d="M12 16V8" stroke-width="1.5"></path>
-                                                </svg>
-                                            </button>
-                                            <button class="button border-0 bg-transparent">
-                                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-                                                    class="iconMinus">
-                                                    <path stroke-linecap="round" stroke-linejoin="round"
-                                                        d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    <td>
-                                </tr>
-                            </tbody>
-                        </table>
-
-                        <div class="clearfix"></div>
-                        <div class="d-flex">
-                            <h1 class="text-danger bolder mt-5 w-75">CLOSE OUT</h1>
-                            <table class=" mb-5 mt-5 ms-1 float-end border-0">
-                                <thead>
-                                    <tr>
-                                        <th colspan="1" class="table-heading-conf border-bottom border-dark">
-                                            TOTAL ONBOARD
-                                        </th>
-                                    </tr>
-                                    <tr>
-                                        <th></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td class="text-danger y-row fw-bold py-3 fs-2 border-0">
-                                            123+4 INF + 1 J/S</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        <table class="" style="width: 32%; display:inline-table">
-                            <thead>
-                                <tr>
-                                    <th colspan="5" class="table-heading-conf border-bottom border-dark">Pax
-                                        Type</th>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-
-                                <tr class="fw-bold">
-                                    <td class="h-30px"></td>
-                                    <td class="text-center">A</td>
-                                    <td class="text-center">M</td>
-                                    <td class="text-center">F</td>
-                                    <td class="text-center">C</td>
-                                    <td class="text-center">I</td>
-                                    <td class="text-center">JMP</td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">GCM-NAS</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">GCM-LHR</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">Total</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <table class="ms-3" style="width: 32%;display:inline-table">
-                            <thead>
-                                <tr>
-                                    <th colspan="5" class="table-heading-conf border-bottom border-dark">Zone
-                                        Seating
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-
-                                <tr class="fw-bold">
-                                    <td class="h-30px"></td>
-                                    <td class="text-center">OA</td>
-                                    <td class="text-center">OB</td>
-                                    <td class="text-center">OC</td>
-                                    <td class="text-center">OD</td>
-                                    <td class="text-center">OE</td>
-                                    <td class="text-center">OF</td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">GCM-NAS</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">GCM-LHR</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">Total</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <table class="ms-3 mt-0" style="width: 32%;display:inline-table">
-                            <thead>
-                                <tr>
-                                    <th colspan="5" class="table-heading-conf border-bottom border-dark">
-                                        Baggage
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-
-                                <tr class="fw-bold">
-                                    <td class="h-30px"></td>
-                                    <td class="text-center">PC</td>
-                                    <td class="text-center">WT</td>
-                                    <td class="text-center">PC</td>
-                                    <td class="text-center">WT</td>
-                                    <td class="text-center">PC</td>
-                                    <td class="text-center">WT</td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">GCM-NAS</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">GCM-LHR</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                                <tr>
-                                    <td class="fs-7 text-dark">Total</td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                    <td>
-                                        <input type="text" name="text" autocomplete="off"
-                                            class="input rounded mb-1 w-lg-30px fs-8">
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                        <input type="hidden" value="{{ $flight_details['flight_id'] }}" id="flight_id">
-
-                        <div class="d-flex  float-end">
-                            <button class="submitButton" onclick="check_in_save()">Save
-                                Changes</button>
-                        </div>
-                    </div> --}}
+</script>
