@@ -737,7 +737,7 @@ class StaffWatchController extends Controller
 
         if ($roster_services) {
             foreach ($roster_services as $roster_service) {
-                $employee_name        = $roster_service->row;
+                $employee_name        = 'line '.$roster_service->row;
                 $service              = $roster_service->slaService;
                 $roster_flight        = $roster_service->flight;
                 $carbonDateIn         = Carbon::parse($roster_service->sla_time_in);
@@ -793,11 +793,12 @@ class StaffWatchController extends Controller
         ]);
         $startDate              = Carbon::parse($request->get('start_date'));
         $endDate                = Carbon::parse($request->get('end_date'));
-        $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
+        return $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
     }
     
     public function createStaffSequence($airport_id, $startDate, $endDate, $group_id) {
         $jsonData    = [];
+        $date        = Carbon::parse($startDate)->format('Y-m-d');
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airport_id, $startDate, $endDate, $group_id);
         if ($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
@@ -826,7 +827,7 @@ class StaffWatchController extends Controller
 
                     for ($i = 1; $i <= $loop_count; $i++) {
                         $jsonData[] = [
-                            'date'                => Carbon::parse($startDate)->format('Y-m-d'),
+                            'date'                => $date,
                             'sla_time_in'         => Carbon::parse($departureTime)->format('Y-m-d H:i'),
                             'sla_time_out'        => Carbon::parse($arrivalTime)->format('Y-m-d H:i'),
                             'sla_id'              => $sla_flight->service_id,
@@ -848,6 +849,139 @@ class StaffWatchController extends Controller
         if($jsonData){
             StaffSequence::insert($jsonData);
         }
-        return $jsonData;
-    }   
+
+        //        $staffSequence=StaffSequence::where('row',Null)->where('date', $date)->orderBy('flight_id')->orderBy('sla_time_in')->get();
+
+
+        // // Fetch services ordered by flight and time
+        $services = StaffSequence::where('row', Null)->where('date', $date)
+            ->orderBy('flight_id')
+            ->orderBy('sla_time_in')
+            ->get();
+
+         $rows = []; // Array to store row data
+         $rowCounter = 1; // Start row numbering at 1
+
+        // foreach ($services as $service) {
+        //     $timeIn = Carbon::parse($service->sla_time_in);
+        //     $timeOut = Carbon::parse($service->sla_time_out);
+
+        //     $assignedRow = null;
+
+        //     // Check existing rows for availability
+        //     foreach ($rows as $rowNumber => $row) {
+        //         $isOverlap = false;
+
+        //         // Check for overlapping times in the current row
+        //         foreach ($row as $assignedService) {
+        //             $existingIn = Carbon::parse($assignedService->sla_time_in);
+        //             $existingOut = Carbon::parse($assignedService->sla_time_out);
+
+        //             if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
+        //                 $isOverlap = true;
+        //                 break;
+        //             }
+        //         }
+
+        //         // If no overlap, assign this row
+        //         if (!$isOverlap) {
+        //             $assignedRow = $rowNumber;
+        //             break;
+        //         }
+        //     }
+
+        //     // If no row was found, create a new row
+        //     if (is_null($assignedRow)) {
+        //         $assignedRow = $rowCounter++;
+        //         $rows[$assignedRow] = [];
+        //     }
+
+        //     // Assign the service to the row
+        //     $rows[$assignedRow][] = $service;
+
+        //     // Update the database with the row assignment
+        //     DB::table('staff_sequences')
+        //         ->where('id', $service->id)
+        //         ->update(['row' => $assignedRow]);
+        // }
+
+        // echo "Services have been assigned to rows, avoiding overlaps.";
+
+
+
+
+        // Function to calculate the total time for a row, including any gaps
+        function calculateRowTotalTime($row)
+        {
+            $totalTime = 0;
+            $lastEndTime = null;
+
+            foreach ($row as $service) {
+                $startTime = Carbon::parse($service->sla_time_in);
+                $endTime = Carbon::parse($service->sla_time_out);
+
+                // Add gap time between services if there was a previous service
+                if ($lastEndTime && $startTime->gt($lastEndTime)) {
+                    $totalTime += $startTime->diffInMinutes($lastEndTime);
+                }
+
+                // Add service duration
+                $totalTime += $startTime->diffInMinutes($endTime);
+                $lastEndTime = $endTime;
+            }
+
+            return $totalTime / 60; // Convert total time to hours
+        }
+
+        // Inside your loop for assigning services
+        foreach ($services as $service) {
+            $timeIn = Carbon::parse($service->sla_time_in);
+            $timeOut = Carbon::parse($service->sla_time_out);
+
+            $assignedRow = null;
+
+            // Check existing rows for availability based on time and 8-hour max limit
+            foreach ($rows as $rowNumber => $row) {
+                $rowTotalTime = calculateRowTotalTime($row);
+                $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                // If adding this service would exceed the 8-hour limit, move to the next row
+                if (($rowTotalTime + $newServiceTime) <= 8) {
+                    $isOverlap = false;
+
+                    foreach ($row as $assignedService) {
+                        $existingIn = Carbon::parse($assignedService->sla_time_in);
+                        $existingOut = Carbon::parse($assignedService->sla_time_out);
+
+                        if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
+                            $isOverlap = true;
+                            break;
+                        }
+                    }
+
+                    if (!$isOverlap) {
+                        $assignedRow = $rowNumber;
+                        break;
+                    }
+                }
+            }
+
+            // If no suitable row is found or time exceeds 8 hours, create a new row
+            if (is_null($assignedRow)) {
+                $assignedRow = $rowCounter++;
+                $rows[$assignedRow] = [];
+            }
+
+            $rows[$assignedRow][] = $service;
+
+            // Update the database with the row assignment
+            DB::table('staff_sequences')
+                ->where('id', $service->id)
+                ->update(['row' => $assignedRow]);
+        }
+
+        echo "Services have been assigned to rows, avoiding overlaps and exceeding 8 hours per row.";
+
+
+ }   
 }
