@@ -729,9 +729,11 @@ class StaffWatchController extends Controller
         $endDate                = Carbon::parse($request->get('end_date'));
         $jsonData               = [];
         $airport_id             = $request->get('airport');
-        $group_id               = $request->get('group_id');
-        $this->createStaffSequence($airport_id, $startDate, $endDate, $group_id);
-        $roster_services = StaffSequence::where('is_active', 1)->where('airport_id', $airport_id)->whereBetween('date', [$startDate, $endDate])->get();
+
+        $roster_services = StaffSequence::where('is_active', 1)
+                                        ->where('airport_id', $airport_id)
+                                        ->where('row','!=', null)
+                                        ->whereBetween('date', [$startDate, $endDate])->get();
 
         if ($roster_services) {
             foreach ($roster_services as $roster_service) {
@@ -782,7 +784,18 @@ class StaffWatchController extends Controller
         return response()->json($response);
     }
 
+    public function createStaffSequenceTimelineData(Request $request) {
 
+        $request->validate([
+            'start_date' => 'required',
+            'end_date' => 'required',
+            'airport_id' => 'required|exists:airports,id',
+        ]);
+        $startDate              = Carbon::parse($request->get('start_date'));
+        $endDate                = Carbon::parse($request->get('end_date'));
+        $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
+    }
+    
     public function createStaffSequence($airport_id, $startDate, $endDate, $group_id) {
         $jsonData    = [];
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airport_id, $startDate, $endDate, $group_id);
@@ -824,7 +837,7 @@ class StaffWatchController extends Controller
                             'arr_service'         => $sla_flight->arrival_service??0,
                             'turn_around_service' => $sla_flight->turnaround_service??0,
                             'is_active'           => 1,
-                            'row'                 => $sla_flight->abbr,
+                            //'row'                 => $sla_flight->abbr,
                             'created_at'          => now(),
                             'updated_at'          => now(),
                         ];
@@ -836,6 +849,5 @@ class StaffWatchController extends Controller
             StaffSequence::insert($jsonData);
         }
         return $jsonData;
-    }
-    
+    }   
 }
