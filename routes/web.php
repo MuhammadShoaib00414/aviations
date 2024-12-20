@@ -201,7 +201,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
     Route::post('/handle-user-action/{id}', [UserManagementController::class, 'handleUserAction'])->name('handle.user.action');
     Route::get('/user/{id}/logs', [UserManagementController::class, 'viewUserLog'])->name('user.logs');
-    
+
     Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions'])->name('get-role-permissions');
 
     Route::get('password/reset', 'Auth\ForgotPasswordController@showLinkRequestForm')->name('password.request');
@@ -225,7 +225,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List Delete');
 
 
-            
+
 
         });
 
@@ -546,7 +546,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('library/library_save', [LibraryController::class, 'storeLibrary'])->name('store_library')->middleware('can:Add Library Create');
         Route::get('/add-library', [LibraryController::class, 'show_library'])->name('show_library')->middleware('can:Add Library Create');
         Route::post('library/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save')->middleware('can:Folder Structure Create');
-        Route::post('fold-structure/folder_save', [LibraryController::class, 'folder_save'])->name('folder_save')->middleware('can:Folder Structure Create');
+        Route::post('fold-structure/folder_save', [LibraryController::class, 'folder_save'])->name('fold_save')->middleware('can:Folder Structure Create');
         Route::get('/edit-library/{id}', [LibraryController::class, 'editLibrary'])->name('editLibrary');
         Route::get('/get-subfolders', [LibraryController::class, 'getSubfolders'])->name('subfolders.get');
         Route::delete('/delete-library/{id}', [LibraryController::class, 'delete_library'])->name('delete_library');
