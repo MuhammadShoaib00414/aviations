@@ -1799,7 +1799,7 @@ class AirlineController extends Controller
                     $selectedMonths = range($dateFrom->month, $dateTo->month);
 
                     $selectedYears = range($dateFrom->year, $dateTo->year);
-                    // 
+                    //
                     $airlines = $query->get();
 
                     $weekdaysData = $airlines->map(function ($airline) use ($selectedYears, $selectedMonths) {
@@ -2459,9 +2459,7 @@ class AirlineController extends Controller
 
             $airlineAirports = Airport::select('id', 'name', 'iata_code', 'icao_code')->whereIn('id', $airlineAirportMappingIds)->get();
 
-            $locations = Airport::select('id', 'name', 'iata_code', 'icao_code')
-                ->where('handling_airport', 1)
-                ->get();
+
             $countryid = Airline::where('id', $airline->id)->value('country_id');
             $unique_airport_ids = $airports;
             $iata_code = Airport::select('iata_code')->get();
@@ -2469,8 +2467,7 @@ class AirlineController extends Controller
             $airlineId = $airlineId->id;
             $flighttypes = Flighttype::all();
             $slaData = Sla::where('airline_id', $airlineId)->get();
-            $folders = LibraryClosure::where('airline_id', $id)->orderByRaw("type = 'airline' DESC")
-                ->get();
+
 
             foreach ($slaData as $sla) {
                 $airport = Airport::find($sla->airport_id);
@@ -2513,8 +2510,6 @@ class AirlineController extends Controller
                 [
                     'mode' => $request->mode,
                     'users' => $users,
-                    'locations' => $locations,
-                    'folders' => $folders,
                     'flighttypes' => $flighttypes,
                     'generalInfo' => $generalInfo,
                     'slaData' => $slaData,

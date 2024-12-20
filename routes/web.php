@@ -67,6 +67,8 @@ use App\Http\Controllers\Occ\OpsReportController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 use App\Http\Controllers\OTPNetworkController;
+use Illuminate\Support\Facades\Auth;
+
 use App\Mail\DelayNotificationMail;
 use Illuminate\Support\Facades\Mail;
 /*
@@ -79,6 +81,7 @@ use Illuminate\Support\Facades\Mail;
 | contains the "web" middleware group. Now create something great!
 |
 */
+Auth::routes();
 
 Route::get('email-test', function(){
     $details['email'] = 'fahadcse8820@gmail.com';
@@ -182,6 +185,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/flight-watch', [FlightWatchController::class, 'index'])->name('flight-watch')->middleware('can:Timeline View');
     Route::get('/staff-watch', [FlightStaffController::class, 'index'])->name('flight-staff')->middleware('can:Staff Watch View');
+    Route::get('/staff-sequence', [FlightStaffController::class, 'staffSequence'])->name('staff-sequence');
     Route::get('/turnaround-watch', [TurnAroundController::class, 'index'])->name('turnaround-watch');
 
 
@@ -195,10 +199,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/users-admin', [UserManagementController::class, 'userAdminList'])->name('admin-list');
     Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
+    Route::post('/handle-user-action/{id}', [UserManagementController::class, 'handleUserAction'])->name('handle.user.action');
     Route::get('/user/{id}/logs', [UserManagementController::class, 'viewUserLog'])->name('user.logs');
+    
     Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions'])->name('get-role-permissions');
 
-
+    Route::get('password/reset', 'Auth\ForgotPasswordController@showLinkRequestForm')->name('password.request');
+    Route::post('password/email', 'Auth\ForgotPasswordController@sendResetLinkEmail')->name('password.email');
+    Route::get('password/reset/{token}', 'Auth\ResetPasswordController@showResetForm')->name('password.reset');
+    Route::post('password/reset', 'Auth\ResetPasswordController@reset')->name('password.update');
 
 
 
@@ -566,6 +575,25 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('/gsrm-library', [LibraryController::class, 'gsrmLibrary'])->name('gsrm-library');
         Route::get('/airline-library', [LibraryController::class, 'airLineLibrary'])->name('airline-library');
 
+        Route::get('/Read&Sign', [LibraryController::class, 'ReadAndSign_index'])->name('readAndSign.index');
+        Route::get('/read-and-sign-filter', [LibraryController::class, 'ReadAndSign_filter'])->name('ReadAndSign_filter.index');
+        Route::get('/airline-read-and-sign-filter', [AirlineLibraryController::class, 'ReadAndSign_filter'])->name('Airline_ReadAndSign_filter.index');
+        Route::get('/view-staff/{id}', [LibraryController::class, 'viewStaff'])->name('viewStaff.index');
+
+        // Get Airline Library
+
+        Route::get('/airline-library/{airlineId}', [AirlineLibraryController::class, 'showAirlineLibrary']);
+        Route::get('/airline-library-index/{airlineId}', [AirlineLibraryController::class, 'airlineLibraryIndex']);
+        Route::get('/airline-library-list', [AirlineLibraryController::class, 'airlineLibraryList'])->name('airline-library-list');
+        Route::get('/add-airline-library/{airlineId}',[AirlineLibraryController::class, 'addAirlineLibrary'])->name('add-airline-library');
+        Route::post('store-airline-library', [AirlineLibraryController::class, 'store'])->name('store-airline-library');
+        Route::get('edit-airline-library/{libraryId}', [AirlineLibraryController::class, 'edit'])->name('edit-airline-library');
+        Route::get('/airline-fold-structure/{airlineId}', [AirlineLibraryController::class, 'get_Airlinefolders']);
+        Route::post('admin/airline/library/airline_folder_save', [AirlineLibraryController::class, 'airline_folder_save'])->name('airline.airline_folder_save');
+        Route::get('/airline/read-sign/{airlineId}' , [AirlineLibraryController::class, 'airlineReadSign'])->name('airline.readSign');
+        Route::get('/airline/view-staff/{id}', [AirlineLibraryController::class, 'viewAirlineStaff'])->name('viewAirlineStaff.index');
+
+
         // Get All Saftey Airline Document
         Route::get('/get-airline-all-safety-documents', [LibraryController::class, 'getAirlineAllSecurityDocuments']);
 
@@ -586,10 +614,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::view('/add-aircraft', 'pages.apps.aircraft.add-aircraft');
         Route::view('/add-fleet', 'pages.apps.aircraft.add-fleet');
         Route::view('/add-sub-fleet', 'pages.apps.aircraft.add-sub-fleet');
-        Route::get('/Read&Sign', [LibraryController::class, 'ReadAndSign_index'])->name('readAndSign.index');
-        Route::get('/read-and-sign-filter', [LibraryController::class, 'ReadAndSign_filter'])->name('ReadAndSign_filter.index');
-        Route::get('/airline-read-and-sign-filter', [AirlineLibraryController::class, 'ReadAndSign_filter'])->name('Airline_ReadAndSign_filter.index');
-        Route::get('/view-staff/{id}', [LibraryController::class, 'viewStaff'])->name('viewStaff.index');
+
 
 
         //Modules
@@ -663,7 +688,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         //Airline-Library
         Route::get('admin/airline/library/index', [AirlineLibraryController::class, 'index'])->name('airline.library.index');
-        Route::post('admin/airline/library/airline_folder_save', [AirlineLibraryController::class, 'airline_folder_save'])->name('airline.airline_folder_save');
+
         Route::post('admin/airline/library/library_save', [AirlineLibraryController::class, 'library_save'])->name('airline.airline_library_save');
         Route::post('admin/airline/library/upload_document', [AirlineLibraryController::class, 'upload_document'])->name('airline.upload_library_document');
         Route::get('admin/airline/library/edit-library/{id}', [AirlineLibraryController::class, 'editLibrary'])->name('airlines.editLibrary');

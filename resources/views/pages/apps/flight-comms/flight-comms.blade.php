@@ -1416,7 +1416,7 @@
 
                     loadChatsInterval = setInterval(function() {
                         get_chat(flight_id);
-                    }, 500000);
+                    }, 5000);
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');

@@ -266,8 +266,8 @@
                             @can('Airline Detail Library')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab"
-                                    data-bs-toggle="tab" href="#tablibrary" aria-selected="false" tabindex="-1"
-                                    role="tab">Library</a>
+                                   href="{{url('/airline-library/'.$airlineId)}}" aria-selected="false" tabindex="-1"
+                                    >Library</a>
                             </li>
                             @endCan
                             @can('Airline Detail Contact')
@@ -322,7 +322,7 @@
                         </div>
                         <div class="tab-pane fade airlineDetailsTable" id="tablibrary" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
-                            @include('pages.apps.airlines.partials.airline.airline_library')
+
                         </div>
                         <div class="tab-pane fade airlineDetailsTable" id="tabContact" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
