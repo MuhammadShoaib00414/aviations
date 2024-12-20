@@ -219,7 +219,7 @@
                             </table>
 
                         </div>
-                        <div class="data-table table-responsive align-middle">
+                        <div class="data-table table-responsive align-middle" style="display:none">
                             <div class="" role="group" aria-label="Basic example">
                                 <button type="button" class="greenBtn">Select All</button>
                                 <button type="button" class="editBtn ">Deselect All</button>
