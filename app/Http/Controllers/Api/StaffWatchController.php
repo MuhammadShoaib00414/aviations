@@ -728,55 +728,46 @@ class StaffWatchController extends Controller
         $startDate              = Carbon::parse($request->get('start_date'));
         $endDate                = Carbon::parse($request->get('end_date'));
         $jsonData               = [];
-        $flights                = [];
-        $response               = [];
         $airport_id             = $request->get('airport');
     
         $roster_services = StaffSequence::where('is_active', 1)->where('airport_id', $airport_id)->whereBetween('date', [$startDate, $endDate])->get();
 
         if ($roster_services) {
             foreach ($roster_services as $roster_service) {
-                $employee_name  = $roster_service->row;
-                $service             = $roster_service->slaService;
-                $roster_flight       = $roster_service->flight;
-
-                $carbonDateIn        =  Carbon::parse($roster_service->sla_time_in);
-                $carbonDateOut       =  Carbon::parse($roster_service->sla_time_out);
-
-                $flight_start        = Carbon::parse($carbonDateIn);
-                $flight_start        = Carbon::parse($flight_start)->addSeconds(45);
-                $flight_end          = Carbon::parse($carbonDateOut);
-                $flight_end          = Carbon::parse($flight_end)->subSeconds(45);
-                $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time ?? 0)->format('H:i');
+                $employee_name        = $roster_service->row;
+                $service              = $roster_service->slaService;
+                $roster_flight        = $roster_service->flight;
+                $carbonDateIn         = Carbon::parse($roster_service->sla_time_in);
+                $carbonDateOut        = Carbon::parse($roster_service->sla_time_out);
+                $flight_start         = Carbon::parse($carbonDateIn);
+                $flight_start         = Carbon::parse($flight_start)->addSeconds(45);
+                $flight_end           = Carbon::parse($carbonDateOut);
+                $flight_end           = Carbon::parse($flight_end)->subSeconds(45);
+                $displayArrivalTime   = Carbon::parse($roster_flight->scheduled_arrival_time ?? 0)->format('H:i');
                 $displayDepartureTime = Carbon::parse($roster_flight->scheduled_departure_time ?? 0)->format('H:i');
-                $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
-                $displayStdSta      = "";
-                $service_type       = '';
-
+                $minutesDifference    = $carbonDateIn->diffInMinutes($carbonDateOut);
+                $displayStdSta        = "";
+                $service_type         = '';
                 if ($roster_service->dep_service > 0) {
-                    $displayStdSta = "<b>{$displayDepartureTime}</b>";
-                    $service_type        = 'D';
+                    $displayStdSta  = "<b>{$displayDepartureTime}</b>";
+                    $service_type   = 'D';
                 } elseif ($roster_service->arr_service > 0) {
-                    $service_type    = 'A';
-                    $displayStdSta = "<b> {$displayArrivalTime}</b>";
+                    $service_type   = 'A';
+                    $displayStdSta  = "<b> {$displayArrivalTime}</b>";
                 } elseif ($roster_service->turn_around_service > 0) {
-                    $service_type    = 'T';
-                    $displayStdSta = "<b>{$displayDepartureTime}" . '-' . "{$displayArrivalTime}</b>";
+                    $service_type   = 'T';
+                    $displayStdSta  = "<b>{$displayDepartureTime}" . '-' . "{$displayArrivalTime}</b>";
                 }
-
-
-                $flight_info = $roster_flight->flight_info ?? '';
+                $flight_info   = $roster_flight->flight_info ?? '';
                 $aircraft_type = $roster_flight->aircraftType->icao ?? '';
-                $abbr = $service->abbr ?? '';
-                $airline_id = $roster_flight->airline_id ?? 0;
-                
-                $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
+                $abbr          = $service->abbr ?? '';
+                $display       = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
-                    'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
-                    "group" => "<a data-id='{$roster_service->row}' data-uname='{$employee_name}' class='color-green' >{$employee_name}</a>",
-                    'className' => $abbr,
-                    'content' => "<div id='employee-{$roster_service->row}'  data-name='{$employee_name}' data-roster_service_client_id='{$roster_service->id}' class='row fw-flight-item'>{$display}</div>"
+                    'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
+                    "group"      => "<a data-id='{$roster_service->row}' data-uname='{$employee_name}' class='color-green' >{$employee_name}</a>",
+                    'className'  => $abbr,
+                    'content'    => "<div id='employee-{$roster_service->row}'  data-name='{$employee_name}' data-roster_service_client_id='{$roster_service->id}' class='row fw-flight-item'>{$display}</div>"
                 ];
             }
         }
@@ -784,10 +775,15 @@ class StaffWatchController extends Controller
         $response['start_visible_period']       = $startDate;
         $response['end_visible_period']         = $endDate;
         $response['jsonData']                   = $jsonData;
-        $response['flights']                    = $flights;
+        $response['flights']                    = [];
         $response['success']                    = true;
 
         return response()->json($response);
+    }
+
+
+    public function createStaffSequence(Request $request) {
+
     }
     
 }
