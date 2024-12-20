@@ -70,8 +70,8 @@
 
         </div>
         <div class="col-lg-8 col-sm-6 d-flex mt-4">
-            <label class=" w-450px">Folder</label>
-            <div class="input-group me-6">
+            <label class=" w-175px">Folder</label>
+            <div class="input-group">
                 <select type="text" class="input rounded w-200px" data-control="select2" id="folder_id" name="folder_id">
                     <option value="" selected>Select Folder</option>
                     {{--                        @foreach ($folders as $folder)--}}
