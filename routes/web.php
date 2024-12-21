@@ -59,12 +59,8 @@ use App\Http\Controllers\HRM\AssetController;
 use App\Http\Controllers\Admin\PublicHolidayController;
 use App\Http\Controllers\HRM\StaffReportController;
 use phpseclib3\File\ASN1\Maps\OrganizationName;
-<<<<<<< HEAD
 use Illuminate\Support\Facades\Password;
 
-=======
-use App\Http\Controllers\TelephoneDirectoryController;
->>>>>>> 53052acb986e5385ff1227efcda38023a1a4dafa
 use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
