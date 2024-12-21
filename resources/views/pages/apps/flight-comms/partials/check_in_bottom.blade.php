@@ -453,13 +453,16 @@
                         <tr>
                             <td>
                                 <div class="input-group">
+                                    @php
+                                        $selectedStaffIds = $lastCkin ? json_decode($lastCkin->ckin_staff, true) ?? [] : [];
+                                    @endphp
 {{--                                    <input type="text" name="text" autocomplete="off"--}}
 {{--                                        class="input rounded mb-1" id="ckin_staff">--}}
 {{--                                    <label class="user-label">CKIN STAFF</label>--}}
 
                                     <select class="input rounded mb-1 multiselect" id="ckin_staff" name="ckin_staff[]" multiple>
                                         @foreach ($staffs as $staff)
-                                            <option value="{{ $staff->id }}">
+                                            <option value="{{ $staff->id }}" {{ in_array($staff->id, $selectedStaffIds) ? 'selected' : '' }}>
                                                 {{ $staff->name }}
                                             </option>
                                         @endforeach

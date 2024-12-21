@@ -539,22 +539,20 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 CFG</td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    559
+                                    {{ $flight_details['flight']['capacity_j'] ?? '-' }}
                                 </div>
                             </td>
                             <td class="tabLowerTrc4trc">
-                                <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    321
-                                </div>
+                                {{ $flight_details['flight']['capacity_s'] ?? '-' }}
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    095
+                                    {{ $flight_details['flight']['capacity_y'] ?? '-' }}
                                 </div>
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px w-30px fs-8 text-center border-0 ">
-                                    861
+                                    {{ $flight_details['flight']['capacity_w'] ?? '-' }}
                                 </div>
                             </td>
                         </tr>
@@ -563,22 +561,22 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 BKD</td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    895
+                                    {{ $flight_details['flight']['pax_a_booked'] ?? '-' }}
                                 </div>
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    762
+                                    {{ $flight_details['flight']['pax_c_booked'] ?? '-' }}
                                 </div>
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    302
+                                    {{ $flight_details['flight']['pax_w_booked'] ?? '-' }}
                                 </div>
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    951
+                                    {{ $flight_details['flight']['pax_y_booked'] ?? '-' }}
                                 </div>
                             </td>
                         </tr>
@@ -920,7 +918,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">CKIN STAFF</label>
                             <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-4 ms-2">
-                                {{ $flight_details['flight']['ckin_staff'] }}
+                                @php
+
+                                    $selectedStaffIds = $lastCkin ? json_decode($lastCkin->ckin_staff, true) ?? [] : [];
+                                    $selectedStaffNames = $staffs->whereIn('id', $selectedStaffIds)->pluck('name')->toArray();
+                                @endphp
+                                {{ implode(', ', $selectedStaffNames) }}
                             </div>
                         </div>
                     </div>
@@ -964,27 +967,27 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 <tbody>
                                     <td class="ps-3">
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            865
+                                            {{ $flight_details['flight']['pax_a_booked'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            236
+                                            {{ $flight_details['flight']['pax_c_booked'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            789
+                                            {{ $flight_details['flight']['pax_w_booked'] ?? '-'}}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            323
+                                            {{ $flight_details['flight']['pax_y_booked'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            456
+                                            {{ $flight_details['flight']['pax_inf_booked'] ?? '-' }}
                                         </div>
                                     </td>
                                 </tbody>
@@ -1007,27 +1010,27 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 <tbody>
                                     <td class="ps-3">
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            132
+                                            {{ $flight_details['flight']['pax_a_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            541
+                                            {{ $flight_details['flight']['pax_c_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            213
+                                            {{ $flight_details['flight']['pax_w_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            656
+                                            {{ $flight_details['flight']['pax_y_actual'] ?? '-'}}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            154
+                                            {{ $flight_details['flight']['pax_inf_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                 </tbody>
@@ -1180,10 +1183,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                         <td class="ps-3">
                                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
                                                 45
+                                            </div>
                                         </td>
                                         <td>
                                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
                                                 236
+                                            </div>
                                         </td>
                                     </tbody>
                                 </table>
@@ -1196,10 +1201,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                         <td>
                                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
                                                 78
+                                            </div>
                                         </td>
                                         <td>
                                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
                                                 786
+                                            </div>
                                         </td>
                                     </tbody>
                                 </table>
@@ -1512,8 +1519,11 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 </div>
 
             </div>
+               </div>
+            </div>
         </div>
-        <div class="upperLdm tab-pane p-2" id="kt_tab_pane_3">
+
+         <div class="upperLdm tab-pane p-2" id="kt_tab_pane_3">
             <div class="container tabLowerTrc1 px-2 rounded py-2 mt-5">
                 <div class="row">
                     <div class="col-6">
