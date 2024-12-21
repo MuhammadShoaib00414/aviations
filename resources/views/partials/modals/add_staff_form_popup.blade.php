@@ -62,9 +62,8 @@
                                 });
                             ?>
                                 @foreach ($filteredEmployees as $employee)
-                                <?php $staffAirlineServices = $employee->user->staffAirlineServices()->get();
-                                dd($staffAirlineServices);
-                                ?>
+                                
+                                {{ dd($employee->user->staffAirlineServices) }}
                                 @endforeach
                             <select class="form-select fs-8 h-25px input rounded add_employee_id" name="add_employee_id[]" data-calc_time="{{ timeDiff($times['startTime'],$times['endTime']) }}" data-end_time="{{ dateTimeFormate($times['endTime']) }}" data-start_time="{{dateTimeFormate($times['startTime'])}}" data-turnaround_service="{{ $flight->turnaround_service }}" data-arrival_service="{{ $flight->arrival_service }}" data-departure_service="{{$flight->departure_service}}" data-service_id="{{ $flight->service_id }}" data-abbr="{{ $flight->abbr }}" data-close-on-select="false"  data-control="select2" data-close-on-select="true" data-placeholder="Select Employee" data-allow-clear="true" multiple>
                                 @if ($employee->user->staffAirlineServices->contains('service_id', $flight->airline_sla_service_id))                  
