@@ -61,7 +61,7 @@
                                     return !in_array($employee->id, $excludedEmployeeIds);
                                 });
                             ?>
-                                @foreach ($filteredEmployees as $employee)
+                                @foreach ($employees as $employee)
                                 @if ( $employee->id==389)
                                 {{ $employee->user->staffAirlineServices }}
                                 @endif
