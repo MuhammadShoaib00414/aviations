@@ -817,6 +817,9 @@ class FlightCommController extends Controller
 
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
+        // Show Last save TRC Data
+        $lastTrc = TRC::where('flight_id', $flight_id)->orderBy('id','desc')->first();
+
         // Show Last save Ckin Data
         $lastCkin = CKIN::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
@@ -887,14 +890,12 @@ class FlightCommController extends Controller
         return view('pages.apps.flight-comms.flight-comms-detail',
             compact('flight_details', 'flight_messages', 'chat_flight',
                 'aircraftTypes', 'aircrafts', 'flight_numbers', 'h_airports', 'inbound_pairing_flight',
-                'outbound_pairing_flight','lastCkin','staffs'));
+                'outbound_pairing_flight','lastCkin','staffs','lastTrc'));
     }
 
     public function check_in_save(Request $request)
     {
-//        foreach ($request->ckin_staff as $staff){
-//            return $staff;
-//        }
+//        return $request->all();
 
 
         $flight_id = $request->flight_id;
@@ -910,7 +911,7 @@ class FlightCommController extends Controller
             'gate_closed' => $request->bdg_gate_closed,
             'bdg_started' => $request->bdg_gate_started,
             'bdg_completed' => $request->bdg_gate_completed,
-            'ckin_staff' => $request->ckin_staff,
+            'ckin_staff' => json_encode(array_column($request->ckin_staff, 'id')),
             'gate_staff' => $request->gate_staff,
             'spvr' => $request->spvr,
             'spvr_remark' => $request->spvr_remarks,
@@ -1071,76 +1072,11 @@ class FlightCommController extends Controller
             $flight->pax_inf_actual = $request->pax_inf_actual;
         }
 
-
         $flight->save();
 
 
 
 
-
-
-
-
-
-//
-
-//
-
-//
-
-//
-
-//
-
-//        //Booked Pax End
-//
-//        if ($checkin_exists) {
-//
-//
-//
-//
-//
-
-
-
-//            if (!is_null($request->flight_other)) {
-//                $checkin_exists->flight_other = $request->flight_other;
-//            }
-//            if (!is_null($request->flight_ramp)) {
-//                $checkin_exists->flight_ramp = $request->flight_ramp;
-//
-//            }
-//            if (!is_null($request->flight_docs_check)) {
-//                $checkin_exists->flight_docs_check = $request->flight_docs_check;
-//            }
-//            if (!is_null($request->flight_schedule_info)) {
-//                $checkin_exists->flight_schedule_info = $request->flight_schedule_info;
-//            }
-//            if (!is_null($request->flight_booking_status)) {
-//                $checkin_exists->flight_booking_status = $request->flight_booking_status;
-//            }
-//            if (!is_null($request->flight_special)) {
-//                $checkin_exists->flight_special = $request->flight_special;
-//            }
-
-//            $checkin_exists->save();
-//        }
-//        else {
-//            $checkin = new Flight;
-//
-//
-//
-
-//
-//            if (!is_null($request->pos)) {
-//                $checkin->pos = $request->pos;
-//            }
-//
-//
-//
-//
-//
-//
 //
 //
 //            if (!is_null($request->flight_other)) {
@@ -1162,13 +1098,6 @@ class FlightCommController extends Controller
 //            if (!is_null($request->flight_special)) {
 //                $checkin->flight_special = $request->flight_special;
 //            }
-//
-//
-//
-//            $checkin->id = $request->flight_id;
-//
-//            $checkin->save();
-//        }
 
 
 
@@ -1188,7 +1117,7 @@ class FlightCommController extends Controller
         $bdg_gate_started = isset($request->bdg_gate_started) ? ' ' . $request->bdg_gate_started : ' ';
         $bdg_gate_completed = isset($request->bdg_gate_completed) ? ' ' . $request->bdg_gate_completed : ' ';
         $bdg_gate_closed = isset($request->bdg_gate_closed) ? ' ' . $request->bdg_gate_closed : ' ';
-        $ckin_staff = isset($request->ckin_staff) ? ' ' . $request->ckin_staff : ' ';
+
         $gate_staff = isset($request->gate_staff) ? ' ' . $request->gate_staff : ' ';
         $spvr_remarks = isset($request->spvr_remarks) ? ' ' . $request->spvr_remarks : ' ';
         $spvr = isset($request->spvr) ? ' ' . $request->spvr : ' ';
@@ -1199,6 +1128,9 @@ class FlightCommController extends Controller
         $flight_schedule_info = isset($request->flight_schedule_info) ? ' ' . $request->flight_schedule_info : ' ';
         $flight_booking_status = isset($request->flight_booking_status) ? ' ' . $request->flight_booking_status : ' ';
         $flight_special = isset($request->flight_special) ? ' ' . $request->flight_special : ' ';
+
+
+        $ckin_staff_names = isset($request->ckin_staff) ? implode(', ', array_column($request->ckin_staff, 'name')) : '';
 
 
 
@@ -1526,7 +1458,7 @@ class FlightCommController extends Controller
                 </div>
                 <div class='col-8'>
                     <div class='lowerTabValue fs-8'>
-                        $ckin_staff
+                        $ckin_staff_names
                     </div>
                 </div>
             </div>
