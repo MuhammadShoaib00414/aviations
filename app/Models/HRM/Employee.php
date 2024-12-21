@@ -297,7 +297,7 @@ class Employee extends Model
 
     public function user()
     {
-        return $this->hasOne('App\Models\User', 'user_id', 'id');
+        return $this->hasOne('App\Models\User', 'user_id');
     }
 
     public function paySlip()
