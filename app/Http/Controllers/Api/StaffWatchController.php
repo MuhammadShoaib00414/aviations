@@ -426,9 +426,10 @@ class StaffWatchController extends Controller
                             ->first();
 
         $employees = Employee::with('user.staffAirlineServices')
-                        ->whereHas('user', function ($query) use ($airline_id) {
-                            $query->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
-                                    $query->where('airline_id', $airline_id)->where('staff_id', 396);
+                        ->whereHas('user', function ($query) use ($airport_id, $airline_id) {
+                            $query
+                                ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
+                                    $query->where('airline_id', $airline_id);
                                 });
                         })
                             ->orderBy('first_name')
