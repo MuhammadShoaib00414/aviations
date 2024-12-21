@@ -731,7 +731,9 @@ class StaffWatchController extends Controller
         $roster_services = StaffSequence::where('is_active', 1)
                                         ->where('airport_id', $airport_id)
                                         ->where('row','!=', null)
-                                        ->whereBetween('date', [$startDate, $endDate])->get();
+                                        ->whereBetween('date', [$startDate, $endDate])
+                                        ->orderBy('row')
+                                        ->get();
 
         if ($roster_services) {
             foreach ($roster_services as $roster_service) {
