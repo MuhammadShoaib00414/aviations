@@ -4,7 +4,7 @@ namespace App\Models\HRM;
 
 use Illuminate\Database\Eloquent\Model;
 use SebastianBergmann\CodeCoverage\Percentage;
-
+use App\Models\HRM\User;
 class Employee extends Model
 {
     protected $table = 'hrm_employees';
