@@ -45,19 +45,21 @@ class SlaController extends Controller
                     $subquery->where('airport_id', $airportId);
                 }
             });
+           
 
             // Create a CASE statement for ordering
             $orderByCase = [];
             foreach ($customOrder as $index => $abbr) {
                 $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
             }
+        
             $orderByQuery = implode(' ', $orderByCase);
 
             $data = $query->where('status', 'Active')
                 ->orderByRaw("CASE {$orderByQuery} ELSE 99 END") // Use ELSE for items not in the array
                 ->get();
 
-
+               
 //            $data = $query->where('status','Active')->orderby('abbr', '')->get();
             return DataTables::of($data)
                 ->addIndexColumn()
@@ -258,7 +260,7 @@ class SlaController extends Controller
     public function delete(Request $request, $id)
     {
         $airlineSlaService = AirlineSlaService::find($id);
-
+       
         if (!$airlineSlaService) {
             Flasher::addError('AirlineSlaService not found!');
             return response()->json([
@@ -268,6 +270,7 @@ class SlaController extends Controller
         }
 
         $sla = Sla::find($airlineSlaService->airline_sla_id);
+       
 
         if (!$sla) {
             Flasher::addError('SLA not found');
@@ -277,8 +280,18 @@ class SlaController extends Controller
             ]);
         }
 
+        if(!$sla->service_id){
+            Flasher::addError('SLA not found');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ]);
+        }
+
         try {
             $airlineSlaService->delete();
+
+            \DB::table('staff_airline_slas')->where('service_id', $sla->service_id)->delete();
 
             if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
                 $sla->delete();
