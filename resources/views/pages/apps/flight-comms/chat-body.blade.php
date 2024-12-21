@@ -15,7 +15,7 @@
                     @if($sameName != $sub->user?->name)
                     <div class="name text-end" style="border-bottom:1px solid #1469f2 !important;margin-bottom: 5px; padding-top: 5px;padding-bottom: 5px;">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</div>
                         @php
-                            $sameName = $sub->user?->name 
+                            $sameName = $sub->user?->name
                         @endphp
                     @endif
 
@@ -30,7 +30,7 @@
                         @endphp
 
                         @if ($ext == 'JPG' || $ext == 'jpg' || $ext == 'jpeg' || $ext == 'JPEG' || $ext == 'PNG' || $ext == 'png')
-                            {{-- 
+                            {{--
                             <a href="{{asset($sub->attachment)}}" target="_blank"><img src="{{asset($sub->attachment)}}" alt="{{$sub->type}}" class="image-content"></a>
                             --}}
                             <a href="javascript:void(0);" file-path="{{asset($sub->attachment)}}" class="viewAttachmentBtn"><img src="{{asset($sub->attachment)}}" alt="{{$sub->type}}" class="image-content"></a>
@@ -73,9 +73,9 @@
                 @if(!empty($sub->file_name)  || !empty($sub->message) || !empty($sub->other))
                     <div class="text text-dark">
                         @if($sameName != $sub->user?->name)
-                            <div class="name text-start" style="border-bottom:1px solid #1469f2 !important;margin-bottom: 5px; padding-top: 5px;padding-bottom: 5px;">{{$sub->user?->name}}, {{$sub->user?->airport->iata_code}}</div>
+                            <div class="name text-start" style="border-bottom:1px solid #bcbaae !important;margin-bottom: 5px; padding-top: 5px;padding-bottom: 5px;">{{$sub->user?->name}}, {{$sub->user?->airport->iata_code}}</div>
                             @php
-                                $sameName = $sub->user?->name 
+                                $sameName = $sub->user?->name
                             @endphp
                         @endif
 

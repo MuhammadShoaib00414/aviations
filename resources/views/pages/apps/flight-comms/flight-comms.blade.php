@@ -9,6 +9,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
     @push('styles')
     <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+    <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
 
     <style>
         .fweight500 {
@@ -85,10 +86,15 @@
             display: block;
             height: 100%;
         }
-        .chat-body .answer .name {
+        .chat-body .answer.left .name {
             font-size: 13px;
             line-height: 13px;
-            color: #1469f2 !important;
+            color: #c38045 !important;
+        }
+        .chat-body .answer.right .name {
+            font-size: 13px;
+            line-height: 13px;
+            color: #cf9561 !important;
         }
         .chat-body .answer.left .avatar .status {
             right: 4px;
@@ -97,7 +103,7 @@
             bottom: 0;
         }
         .chat-body .answer.left .text {
-            background: #ffe6cb;
+            background: #ffe5ca;
             border-radius: 0px 8px 8px 8px;
 /*            min-width: 400px;*/
             text-align: left !important
@@ -111,7 +117,7 @@
         .chat-body .answer.left .text:before {
             left: -11px;
             top: 0;
-            border-right-color: #ffe6cb;
+            border-right-color: #ffe5ca;
             border-right-width: 13px;
         }
         .chat-body .answer .text:before {
@@ -148,7 +154,7 @@
             left: 4px;
         }
         .chat-body .answer.right .text {
-            background: #c6ebfd;
+            background: #c7eafd;
             border-radius: 8px 0px 8px 8px;
             /*max-width: 500px;
             min-width: 315px;*/
@@ -157,7 +163,7 @@
         .chat-body .answer.right .text:before {
             right: -9px;
             top: 0;
-            border-left-color: #c6ebfd;
+            border-left-color: #c7eafd;
             border-left-width: 10px;
         }
         .chat-body .answer.right .time {
@@ -1031,6 +1037,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/moment-timezone/0.5.34/moment-timezone-with-data.min.js"></script>
     <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
+    <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
     <script>
         // var depFlightsTable = $('#departure_all').DataTable();
@@ -1424,7 +1431,7 @@
             });
         }
 
-        
+
     </script>
     @endpush
 </x-fullscreen-layout>

@@ -94,7 +94,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 <div class="card" id="kt_chat_messenger">
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row w-100 inline-flex">
-            <div class="col-lg-9">
+            <div class="col-lg-9 ps-5">
                 <div>
                     <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
                         href="#">{{ $flight_details['flight']['flight_info'] }} | {{ $flight_details['departure_airport']['iata_code'] }}-{{$flight_details['arrival_airport']['iata_code']}}</a>
@@ -103,35 +103,21 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             </div>
 
             <div class="col-lg-3">
-                <div class="d-flex justify-content-end">
+                <div class="d-flex justify-content-end mt-2">
                     @if(!empty($inbound_pairing_flight))
 
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
-                            FLIGHT {{$inbound_pairing_flight->flight_info}}</a>
+                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">I/B FLT
+                            {{$inbound_pairing_flight->flight_info}}</a>
                     @elseif(!empty($outbound_pairing_flight))
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$outbound_pairing_flight->flight_id.'&tab=departure')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">OUTBOUND
-                            FLIGHT {{$outbound_pairing_flight->flight_info}}</a>
+                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$outbound_pairing_flight->flight_id.'&tab=departure')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">O/B FLT
+                            {{$outbound_pairing_flight->flight_info}}</a>
                     @endif
                 </div>
             </div>
-            {{--
-            <div class="col card-toolbar justify-content-end mt-0">
-                <div class="d-flex">
-                    @if(!empty($inbound_pairing_flight))
-
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
-                            FLIGHT {{$inbound_pairing_flight->flight_info}}</a>
-                    @elseif(!empty($outbound_pairing_flight))
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$outbound_pairing_flight->flight_id.'&tab=departure')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">OUTBOUND
-                            FLIGHT {{$outbound_pairing_flight->flight_info}}</a>
-                    @endif
-                </div>
-            </div>
-            --}}
         </div>
 
         <div class="row w-100">
-            <div class="col-lg-12">
+            <div class="col-lg-12 ps-5">
                 <div class="text-dark inline-flex -5fs">
                     <div class="badge {{$time_label_color}}" style="font-size:12px!important">{{$time_label}}</div>
                     <span style="margin-left: 10px;"> {{$date_time}}</span>
@@ -843,21 +829,43 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">CFG</label>
                             <div class=" d-flex">
-                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">569</div>
-                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">565</div>
-                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">132</div>
-                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">789</div>
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
+                                    {{ $flight_details['flight']['capacity_f'] ?? '0' }}
+                                </div>
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
+                                    @if ($flight_details['flight']['capacity_j'] == null)
+                                        {{ $flight_details['flight']['capacity_c'] ?? '-' }}
+                                    @else
+                                        {{ $flight_details['flight']['capacity_j'] ?? '-' }}
+                                    @endif
+
+                                </div>
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
+                                    @if ($flight_details['flight']['capacity_s'] == null)
+                                        {{ $flight_details['flight']['capacity_w'] ?? '-' }}
+                                    @else
+                                        {{ $flight_details['flight']['capacity_s'] ?? '-' }}
+                                    @endif
+
+                                </div>
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
+                                    @if($flight_details['flight']['capacity_y'] == null)
+                                        {{ $flight_details['flight']['capacity_m'] ?? '-' }}
+                                    @else
+                                        {{ $flight_details['flight']['capacity_y'] ?? '-' }}
+                                    @endif
+                                </div>
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">CKIN DESK No.</label>
                             <div class="input-field  checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['ckin_desk_no'] }}</div>
+                            {{!empty( $lastCkin ) ? $lastCkin->desk_no : ''}}
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">No OF CKIN DESK USED</label>
                             <div class="input-field fs-8 checkinUpperFieldsmall ps-3 h-20px">
-                                {{ $flight_details['flight']['ckin_desk_used'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->desk_used : ''}}
                             </div>
                         </div>
                     </div>
@@ -865,44 +873,44 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">ALL MATERIAL SECURED AT CKIN</label>
                             <div class="input-field w-35px checkinUpperField fs-8 h-20px border-0 ps-2 ms-2">
-                                {{ $flight_details['flight']['ckin_secured'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->secured_at_ckin : ''}}
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">ALL MATERIAL SECURED AT GATE</label>
                             <div class="input-field w-35px checkinUpperField fs-8 h-20px border-0 ps-2 ms-2">
-                                {{ $flight_details['flight']['secured_gate'] }}
-                            </div>
-                        </div>
-                        <div class="col d-flex p-0">
-                            <label class="fs-8 fw-bold">CKIN OPENED &nbsp; &nbsp; </label>
-                            <div class="input-field  checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['ckin_opened']['time'] }}</div>
+                                {{!empty( $lastCkin ) ? $lastCkin->secured_at_gate : ''}}
+                              </div>
+                          </div>
+                          <div class="col d-flex p-0">
+                              <label class="fs-8 fw-bold">CKIN OPENED &nbsp; &nbsp; </label>
+                              <div class="input-field  checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                              {{!empty( $lastCkin ) ? $lastCkin->ckin_opened : ''}}
                         </div>
                     </div>
                     <div class="row w-100 ms-1 mt-2">
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">CKIN CLOSED</label>
                             <div class="input-field w-85px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['ckin_closed']['time'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->ckin_closed : ''}}
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">BDG GATE OPENED</label>
                             <div class="input-field w-55px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['bdg_gate_opened']['time'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->gate_opened : ''}}
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">BDG STARTED</label>
                             <div class="input-field w-85px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['bdg_gate_started']['time'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->bdg_started : ''}}
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">BDG COMPLETED</label>
                             <div class="input-field ms-1 w-65px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['bdg_gate_completed']['time'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->bdg_completed : ''}}
                             </div>
                         </div>
                     </div>
@@ -920,7 +928,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">GATE STAFF</label>
                             <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['gate_staff'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->gate_staff : ''}}
                             </div>
                         </div>
                     </div>
@@ -928,13 +936,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold w-75px">SPVR</label>
                             <div class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['spvr'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->spvr : ''}}
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">SPVR RMKS</label>
                             <div class="input-field width76 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['spvr_remarks'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->spvr_remark : ''}}
                             </div>
                         </div>
                     </div>
@@ -2438,7 +2446,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
 </div>
 <script>
-    
+
     $(document).on('click','.viewAttachmentBtn',function(){
         $(".attachmentObject").attr('data','');
         $(".attachmentObject").attr('data',$(this).attr('file-path'));
@@ -2606,13 +2614,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         // var pos = document.getElementById('pos_c_in').value;
         var ckin_desk_no = document.getElementById('ckin_desk_no').value;
         if ($('#ckin_secured').is(':checked')) {
-            var ckin_secured = "Yes";
+            var ckin_secured = "yes";
         } else {
             var ckin_secured = null;
         }
 
         if ($('#secured_gate').is(':checked')) {
-            var secured_gate = "Yes";
+            var secured_gate = "yes";
         } else {
             var secured_gate = null;
         }
@@ -2623,7 +2631,23 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         var bdg_gate_started = document.getElementById('bdg_gate_started').value;
         var bdg_gate_completed = document.getElementById('bdg_gate_completed').value;
         var bdg_gate_closed = document.getElementById('bdg_gate_closed').value;
-        var ckin_staff = document.getElementById('ckin_staff').value;
+
+
+        // const ckin_staff_id = document.getElementById('ckin_staff');
+        // const ckin_staff = Array.from(ckin_staff_id.selectedOptions).map(option => option.value);
+
+        const ckin_staff_id = document.getElementById('ckin_staff');
+        const ckin_staff_array = Array.from(ckin_staff_id.selectedOptions);
+
+
+        // Prepare an array to hold the selected IDs and names
+        const ckin_staff = ckin_staff_array.map(option => {
+            return {
+                id: option.value,
+                name: option.text
+            };
+        })
+
         var gate_staff = document.getElementById('gate_staff').value;
         var spvr = document.getElementById('spvr').value;
         var flight_special = document.getElementById('flight_special').value;
@@ -2641,6 +2665,15 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         var pax_y_booked = document.getElementById('pax_y_booked').value;
         var pax_inf_booked = document.getElementById('pax_inf_booked').value;
         //Booked Pax End
+
+        //Actual Pax Begin
+        var pax_a_actual = document.getElementById('pax_a_actual').value;
+        var pax_c_actual = document.getElementById('pax_c_actual').value;
+        var pax_w_actual = document.getElementById('pax_w_actual').value;
+        var pax_y_actual = document.getElementById('pax_y_actual').value;
+        var pax_inf_actual= document.getElementById('pax_inf_actual').value;
+
+
 
         $.ajax({
             type: 'POST',
@@ -2685,6 +2718,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 pax_w_booked: pax_w_booked,
                 pax_y_booked: pax_y_booked,
                 pax_inf_booked: pax_inf_booked,
+
+                pax_a_actual: pax_a_actual,
+                pax_c_actual: pax_c_actual,
+                pax_w_actual: pax_w_actual,
+                pax_y_actual: pax_y_actual,
+                pax_inf_actual: pax_inf_actual,
+
             },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -3071,38 +3111,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
     }
 
-    /*function trc_save(){
 
-        var flight_id = document.getElementById('c_flight_id').value;
-        var name = document.getElementById('name').value;
-        var gate_trc = document.getElementById('gate_trc').value;
-        var stand_trc = document.getElementById('stand_trc').value;
-        var remarks = document.getElementById('remarks').value;
-
-        $.ajax({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            type: 'POST',
-            url: 'flight-comm/trc_save',
-            data: {
-                flight_id: flight_id,
-                name: name,
-                gate_trc: gate_trc,
-                stand_trc: stand_trc,
-                remarks: remarks,
-            },
-            success: function(response) {
-                console.log(response);
-                get_chat(flight_id);
-            },
-            error: function(xhr, status, error) {
-                alert('Error occurred: ' + error);
-                console.log(xhr.responseText);
-            },
-        });
-
-    }*/
 
     $(".kt_datepicker_8").flatpickr({
         enableTime: true,

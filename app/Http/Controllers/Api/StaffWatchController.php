@@ -20,7 +20,7 @@ use Illuminate\Support\Facades\Crypt;
 use App\Services\FilghtSlaService;
 use App\Models\Admin\Sla;
 use App\Models\Admin\Airline;
-
+use Illuminate\Support\Facades\Auth;
 
 class StaffWatchController extends Controller
 {
@@ -728,55 +728,49 @@ class StaffWatchController extends Controller
         $startDate              = Carbon::parse($request->get('start_date'));
         $endDate                = Carbon::parse($request->get('end_date'));
         $jsonData               = [];
-        $flights                = [];
-        $response               = [];
         $airport_id             = $request->get('airport');
-    
-        $roster_services = StaffSequence::where('is_active', 1)->where('airport_id', $airport_id)->whereBetween('date', [$startDate, $endDate])->get();
+
+        $roster_services = StaffSequence::where('is_active', 1)
+                                        ->where('airport_id', $airport_id)
+                                        ->where('row','!=', null)
+                                        ->whereBetween('date', [$startDate, $endDate])->get();
 
         if ($roster_services) {
             foreach ($roster_services as $roster_service) {
-                $employee_name  = $roster_service->row;
-                $service             = $roster_service->slaService;
-                $roster_flight       = $roster_service->flight;
-
-                $carbonDateIn        =  Carbon::parse($roster_service->sla_time_in);
-                $carbonDateOut       =  Carbon::parse($roster_service->sla_time_out);
-
-                $flight_start        = Carbon::parse($carbonDateIn);
-                $flight_start        = Carbon::parse($flight_start)->addSeconds(45);
-                $flight_end          = Carbon::parse($carbonDateOut);
-                $flight_end          = Carbon::parse($flight_end)->subSeconds(45);
-                $displayArrivalTime  = Carbon::parse($roster_flight->scheduled_arrival_time ?? 0)->format('H:i');
+                $employee_name        = 'line '.$roster_service->row;
+                $service              = $roster_service->slaService;
+                $roster_flight        = $roster_service->flight;
+                $carbonDateIn         = Carbon::parse($roster_service->sla_time_in);
+                $carbonDateOut        = Carbon::parse($roster_service->sla_time_out);
+                $flight_start         = Carbon::parse($carbonDateIn);
+                $flight_start         = Carbon::parse($flight_start)->addSeconds(45);
+                $flight_end           = Carbon::parse($carbonDateOut);
+                $flight_end           = Carbon::parse($flight_end)->subSeconds(45);
+                $displayArrivalTime   = Carbon::parse($roster_flight->scheduled_arrival_time ?? 0)->format('H:i');
                 $displayDepartureTime = Carbon::parse($roster_flight->scheduled_departure_time ?? 0)->format('H:i');
-                $minutesDifference   = $carbonDateIn->diffInMinutes($carbonDateOut);
-                $displayStdSta      = "";
-                $service_type       = '';
-
+                $minutesDifference    = $carbonDateIn->diffInMinutes($carbonDateOut);
+                $displayStdSta        = "";
+                $service_type         = '';
                 if ($roster_service->dep_service > 0) {
-                    $displayStdSta = "<b>{$displayDepartureTime}</b>";
-                    $service_type        = 'D';
+                    $displayStdSta  = "<b>{$displayDepartureTime}</b>";
+                    $service_type   = 'D';
                 } elseif ($roster_service->arr_service > 0) {
-                    $service_type    = 'A';
-                    $displayStdSta = "<b> {$displayArrivalTime}</b>";
+                    $service_type   = 'A';
+                    $displayStdSta  = "<b> {$displayArrivalTime}</b>";
                 } elseif ($roster_service->turn_around_service > 0) {
-                    $service_type    = 'T';
-                    $displayStdSta = "<b>{$displayDepartureTime}" . '-' . "{$displayArrivalTime}</b>";
+                    $service_type   = 'T';
+                    $displayStdSta  = "<b>{$displayDepartureTime}" . '-' . "{$displayArrivalTime}</b>";
                 }
-
-
-                $flight_info = $roster_flight->flight_info ?? '';
+                $flight_info   = $roster_flight->flight_info ?? '';
                 $aircraft_type = $roster_flight->aircraftType->icao ?? '';
-                $abbr = $service->abbr ?? '';
-                $airline_id = $roster_flight->airline_id ?? 0;
-                
-                $display = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
+                $abbr          = $service->abbr ?? '';
+                $display       = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
-                    'end_date' => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
-                    "group" => "<a data-id='{$roster_service->row}' data-uname='{$employee_name}' class='color-green' >{$employee_name}</a>",
-                    'className' => $abbr,
-                    'content' => "<div id='employee-{$roster_service->row}'  data-name='{$employee_name}' data-roster_service_client_id='{$roster_service->id}' class='row fw-flight-item'>{$display}</div>"
+                    'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
+                    "group"      => "<a data-id='{$roster_service->row}' data-uname='{$employee_name}' class='color-green' >{$employee_name}</a>",
+                    'className'  => $abbr,
+                    'content'    => "<div id='employee-{$roster_service->row}'  data-name='{$employee_name}' data-roster_service_client_id='{$roster_service->id}' class='row fw-flight-item'>{$display}</div>"
                 ];
             }
         }
@@ -784,10 +778,210 @@ class StaffWatchController extends Controller
         $response['start_visible_period']       = $startDate;
         $response['end_visible_period']         = $endDate;
         $response['jsonData']                   = $jsonData;
-        $response['flights']                    = $flights;
+        $response['flights']                    = [];
         $response['success']                    = true;
 
         return response()->json($response);
     }
+
+    public function createStaffSequenceTimelineData(Request $request) {
+
+        $request->validate([
+            'start_date' => 'required',
+            'end_date' => 'required',
+            'airport_id' => 'required|exists:airports,id',
+        ]);
+        $startDate              = Carbon::parse($request->get('start_date'));
+        $endDate                = Carbon::parse($request->get('end_date'));
+        return $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
+    }
     
+    public function createStaffSequence($airport_id, $startDate, $endDate, $group_id) {
+        $jsonData    = [];
+        $date        = Carbon::parse($startDate)->format('Y-m-d');
+        $sla_flights = $this->filghtSlaService->getSlaTimeLine($airport_id, $startDate, $endDate, $group_id);
+        if ($sla_flights) {
+            foreach ($sla_flights as $sla_flight) {
+                $display = 1;
+                if ($sla_flight->turnaround_service == 1) {
+                    $turn_paired = $this->filghtSlaService->getTurnPaired($sla_flight->flight_info, $startDate, $endDate);
+                    if ($turn_paired) {
+                        $scheduled_times = $this->calculateTurnaroundFlightTime($sla_flight->std, $turn_paired->sta, $turn_paired->turn_report_type, $turn_paired->turn_release_type, $sla_flight->turn_report_type, $sla_flight->turn_release_type, $sla_flight->turn_release_time, $sla_flight->turn_report_time, $turn_paired->turn_report_time, $turn_paired->turn_release_time);
+                    } else {
+                        $display = 0;
+                    }
+                } else {
+                    $scheduled_times = $this->calculateFlightTime($sla_flight->std, $sla_flight->sta, $sla_flight->arr_report_type, $sla_flight->arr_release_type, $sla_flight->dep_report_type, $sla_flight->dep_release_type, $sla_flight->dep_release_time, $sla_flight->dep_report_time, $sla_flight->arr_report_time, $sla_flight->arr_release_time, $sla_flight->departure_service, $sla_flight->arrival_service);
+                }
+                if ($display) {
+                    $departureTime      = Carbon::parse($scheduled_times['startTime'])->addSeconds(45);
+                    $arrivalTime        = Carbon::parse($scheduled_times['endTime'])->subSeconds(45);
+                    $arrival_count      = $sla_flight->arr_staff_req ?? 0;
+                    $turnaround_count   = $sla_flight->turn_staff_req ?? 0;
+                    $departure_count    = $sla_flight->dep_staff_req ?? 0;
+                    $staff_count        = $sla_flight->staff_count ?? 0;
+                    $loop_count         = $arrival_count + $departure_count + $turnaround_count;
+                    if ($loop_count > $staff_count) {
+                        $loop_count     = $loop_count - $staff_count;
+                    }
+
+                    for ($i = 1; $i <= $loop_count; $i++) {
+                        $jsonData[] = [
+                            'date'                => $date,
+                            'sla_time_in'         => Carbon::parse($departureTime)->format('Y-m-d H:i'),
+                            'sla_time_out'        => Carbon::parse($arrivalTime)->format('Y-m-d H:i'),
+                            'sla_id'              => $sla_flight->service_id,
+                            'airline_id'          => $sla_flight->airline_id,
+                            'flight_id'           => $sla_flight->flight_id,
+                            'airport_id'          => $airport_id,
+                            'dep_service'         => $sla_flight->departure_service??0,
+                            'arr_service'         => $sla_flight->arrival_service??0,
+                            'turn_around_service' => $sla_flight->turnaround_service??0,
+                            'is_active'           => 1,
+                            //'row'                 => $sla_flight->abbr,
+                            'created_at'          => now(),
+                            'updated_at'          => now(),
+                        ];
+                    }
+                }
+            }
+        }
+        if($jsonData){
+            StaffSequence::insert($jsonData);
+        }
+
+        //        $staffSequence=StaffSequence::where('row',Null)->where('date', $date)->orderBy('flight_id')->orderBy('sla_time_in')->get();
+
+
+        // // Fetch services ordered by flight and time
+        $services = StaffSequence::where('row', Null)->where('date', $date)
+            ->orderBy('flight_id')
+            ->orderBy('sla_time_in')
+            ->get();
+
+         $rows = []; // Array to store row data
+         $rowCounter = 1; // Start row numbering at 1
+
+        // foreach ($services as $service) {
+        //     $timeIn = Carbon::parse($service->sla_time_in);
+        //     $timeOut = Carbon::parse($service->sla_time_out);
+
+        //     $assignedRow = null;
+
+        //     // Check existing rows for availability
+        //     foreach ($rows as $rowNumber => $row) {
+        //         $isOverlap = false;
+
+        //         // Check for overlapping times in the current row
+        //         foreach ($row as $assignedService) {
+        //             $existingIn = Carbon::parse($assignedService->sla_time_in);
+        //             $existingOut = Carbon::parse($assignedService->sla_time_out);
+
+        //             if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
+        //                 $isOverlap = true;
+        //                 break;
+        //             }
+        //         }
+
+        //         // If no overlap, assign this row
+        //         if (!$isOverlap) {
+        //             $assignedRow = $rowNumber;
+        //             break;
+        //         }
+        //     }
+
+        //     // If no row was found, create a new row
+        //     if (is_null($assignedRow)) {
+        //         $assignedRow = $rowCounter++;
+        //         $rows[$assignedRow] = [];
+        //     }
+
+        //     // Assign the service to the row
+        //     $rows[$assignedRow][] = $service;
+
+        //     // Update the database with the row assignment
+        //     DB::table('staff_sequences')
+        //         ->where('id', $service->id)
+        //         ->update(['row' => $assignedRow]);
+        // }
+
+        // echo "Services have been assigned to rows, avoiding overlaps.";
+
+
+
+
+        // Function to calculate the total time for a row, including any gaps
+        function calculateRowTotalTime($row)
+        {
+            $totalTime = 0;
+            $lastEndTime = null;
+
+            foreach ($row as $service) {
+                $startTime = Carbon::parse($service->sla_time_in);
+                $endTime = Carbon::parse($service->sla_time_out);
+
+                // Add gap time between services if there was a previous service
+                if ($lastEndTime && $startTime->gt($lastEndTime)) {
+                    $totalTime += $startTime->diffInMinutes($lastEndTime);
+                }
+
+                // Add service duration
+                $totalTime += $startTime->diffInMinutes($endTime);
+                $lastEndTime = $endTime;
+            }
+
+            return $totalTime / 60; // Convert total time to hours
+        }
+
+        // Inside your loop for assigning services
+        foreach ($services as $service) {
+            $timeIn = Carbon::parse($service->sla_time_in);
+            $timeOut = Carbon::parse($service->sla_time_out);
+
+            $assignedRow = null;
+
+            // Check existing rows for availability based on time and 8-hour max limit
+            foreach ($rows as $rowNumber => $row) {
+                $rowTotalTime = calculateRowTotalTime($row);
+                $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                // If adding this service would exceed the 8-hour limit, move to the next row
+                if (($rowTotalTime + $newServiceTime) <= 8) {
+                    $isOverlap = false;
+
+                    foreach ($row as $assignedService) {
+                        $existingIn = Carbon::parse($assignedService->sla_time_in);
+                        $existingOut = Carbon::parse($assignedService->sla_time_out);
+
+                        if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
+                            $isOverlap = true;
+                            break;
+                        }
+                    }
+
+                    if (!$isOverlap) {
+                        $assignedRow = $rowNumber;
+                        break;
+                    }
+                }
+            }
+
+            // If no suitable row is found or time exceeds 8 hours, create a new row
+            if (is_null($assignedRow)) {
+                $assignedRow = $rowCounter++;
+                $rows[$assignedRow] = [];
+            }
+
+            $rows[$assignedRow][] = $service;
+
+            // Update the database with the row assignment
+            DB::table('staff_sequences')
+                ->where('id', $service->id)
+                ->update(['row' => $assignedRow]);
+        }
+
+        echo "Services have been assigned to rows, avoiding overlaps and exceeding 8 hours per row.";
+
+
+ }   
 }

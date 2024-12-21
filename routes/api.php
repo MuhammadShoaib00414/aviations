@@ -36,6 +36,7 @@ Route::get('/staff-watch/ajax-sequence-flag', [FlightWatchController::class, 'aj
 
 // Route::get('/staff-watch/ajax-load-timelines', [FlightWatchController::class, 'ajaxSequenceFlag'])->name('ajaxSequenceFlag');
 Route::get('/staff-sequence/ajax-get-range', [StaffWatchController::class, 'getSequenceTimelineData']);
+Route::get('/staff-sequence/create-staff-sequence', [StaffWatchController::class, 'createStaffSequenceTimelineData']);
 
 Route::get('/flight-watch/ajax-get-range', [FlightWatchController::class, 'getTimelineData']);
 Route::get('/flight-watch/get-flight-messages', [FlightWatchController::class, 'getFlightMessagesByDate'])->name('get_flight_message_by_date');

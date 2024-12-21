@@ -13,7 +13,7 @@ class StaffSequence extends Model
     use HasFactory;
     protected $table = 'staff_sequences';
     protected $fillable = [
-        'employee_id',
+        'id',
         'date',
         'sla_time_in',
         'sla_time_out',
