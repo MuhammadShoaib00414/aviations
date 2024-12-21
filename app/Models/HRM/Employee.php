@@ -302,7 +302,7 @@ class Employee extends Model
 
     public function getUser()
     {
-        return $this->belongsTo('App\Models\User', 'user_id');
+        return $this->belongsTo(User::class, 'user_id');
     }
 
     public function paySlip()
