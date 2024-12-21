@@ -425,8 +425,8 @@ class StaffWatchController extends Controller
                             ->select('rosters.id')
                             ->first();
 
-        $employees = Employee::with('getUser.staffAirlineServices')
-                        ->whereHas('getUser', function ($query) use ($airline_id) {
+        $employees = Employee::with('user.staffAirlineServices')
+                        ->whereHas('user', function ($query) use ($airline_id) {
                             $query->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
                                     $query->where('airline_id', $airline_id)->where('staff_id', 396);
                                 });

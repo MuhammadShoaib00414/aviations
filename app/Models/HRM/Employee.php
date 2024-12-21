@@ -4,7 +4,7 @@ namespace App\Models\HRM;
 
 use Illuminate\Database\Eloquent\Model;
 use SebastianBergmann\CodeCoverage\Percentage;
-use App\Models\HRM\User;
+
 class Employee extends Model
 {
     protected $table = 'hrm_employees';
@@ -299,12 +299,7 @@ class Employee extends Model
     {
         return $this->hasOne('App\Models\User', 'id', 'user_id');
     }
-
-    public function getUser()
-    {
-        return $this->belongsTo(User::class, 'user_id');
-    }
-
+    
     public function paySlip()
     {
         return $this->hasOne('App\Models\PaySlip', 'id', 'employee_id');
