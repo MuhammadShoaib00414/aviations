@@ -431,8 +431,6 @@ class StaffWatchController extends Controller
                                 })
                             ->orderBy('first_name')
                             ->get();
-
-                            return $employees;
         return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
 
     }
