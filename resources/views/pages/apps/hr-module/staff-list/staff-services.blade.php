@@ -1,4 +1,5 @@
 <x-default-layout>
+<div id="flash-message-container"></div>
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/custom-staff.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -270,9 +271,9 @@
 
             </div>
             @if(\Auth::user()->type === 'admin')
-                <div class="d-flex justify-content-end w-100" >
+                <div class="d-flex justify-content-end w-100">
                     <button type="button" id="submitSelection" 
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center d-none">Save
                         <i class="fa-save fa-solid"></i></button>
                 </div>
             @endif
@@ -416,19 +417,20 @@
                     _token: '{{ csrf_token() }}'
                 }),
                 success: function (response) {
-                    toastr.success(response.success);
+                    // toastr.success(response.success);
+                    $.get('/get-flash-message', function (flasherHtml) {
+                                $('#flash-message-container').html(flasherHtml);
+                            });
                 },
-                error: function (xhr, status, error) {
-                    var errorMessage = 'Error updating service.';
-                    try {
-                        var errors = JSON.parse(xhr.responseText).errors;
-                        if (errors) {
-                            errorMessage = errors.join(', ');
+                error: function (xhr) {
+                        console.error("An error occurred: ", xhr);
+                        alert('An error occurred while authorizing access.');
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            toastr.error(xhr.responseJSON.message);
+                        } else {
+                            toastr.error('An unexpected error occurred.');
                         }
-                    } catch (e) { }
-                    toastr.error(errorMessage);
-                    console.error('Error:', errorMessage);
-                }
+                    }
             });
         });
 
@@ -461,10 +463,13 @@
             table1.style.display = "table";  // Show table1
             table2.style.display = "none";   // Hide table2
             submitSelection.style.display = "none";
+            $('#submitSelection').addClass('d-none');
         } else {
             table1.style.display = "none";   // Hide table1
             table2.style.display = "table";  // Show table2
             submitSelection.style.display = "block";
+
+            $('#submitSelection').removeClass('d-none');
         }
     }
 </script>

@@ -11,8 +11,9 @@
             width: 250px !important;
             height: 30px !important;
         }
-        #ms-list-5 button span{
-          padding-left: 10px
+
+        #ms-list-5 button span {
+            padding-left: 10px
         }
     </style>
 
@@ -20,7 +21,7 @@
         <div class="add-button px-1 ms-2 col-lg-5 d-flex">
             <select id="employeeSelection" type="text"
                 class="multiselect border-0 w-250px h-30px bg-opacity-10 bg-primary me-3" multiple>
-                @foreach($employees_airports as $employee_airport)
+                @foreach($employees_airports->sortBy('employee_name') as $employee_airport)
                     <option value="{{ $employee_airport->employee_id }}">
                         {{ $employee_airport->airport_iata . ' - ' . $employee_airport->employee_name }}
                     </option>
@@ -42,7 +43,9 @@
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
-                        <input type="text" data-kt-docs-table-filter="search" id="approvedairlineOperatorSearch" name="datatables-search" class="input rounded py-2 w-250px ps-4 h-30px" placeholder="Search" fdprocessedid="1ijwd">
+                        <input type="text" data-kt-docs-table-filter="search" id="approvedairlineOperatorSearch"
+                            name="datatables-search" class="input rounded py-2 w-250px ps-4 h-30px" placeholder="Search"
+                            fdprocessedid="1ijwd">
                     </div>
                 </div>
                 <div class="col-sm-5 mt-1 ">
@@ -143,115 +146,108 @@
         ->toArray();
 
 
-  
 
-                          $filteredServiceIds = DB::table('airline_sla')
-                              ->where('airline_id', 37)
-                              ->select('service_id')
-                              ->pluck('service_id')
-                              ->unique()
-                              ->toArray();
 
-                          $staffapproservices = DB::table('services')
-                              ->whereIn('id', $filteredServiceIds)
-                              ->select('id', 'abbr')
-                              ->get();
+    $filteredServiceIds = DB::table('airline_sla')
+        ->where('airline_id', $airlineId)
+        ->select('service_id')
+        ->pluck('service_id')
+        ->unique()
+        ->toArray();
+
+    $staffapproservices = DB::table('services')
+        ->whereIn('id', $filteredServiceIds)
+        ->select('id', 'abbr')
+        ->get();
 @endphp
 <div class="data-table table-responsive align-middle tableStandard">
-    <table class="table  mt-4 align-middle" id="approvedstaff">
-        <thead class="text-center">
-            <tr class="align-middle">
-                <th class="align-middle text-center px-3" scope="col">No.</th>
-                <th scope="col" class="text-nowrap px-3">Profile</th>
-                <th scope="col" class="text-nowrap px-3">First Name</th>
-                <th scope="col" class="text-nowrap px-3">Last Name</th>
-                <th scope="col" class="text-nowrap px-3">Station</th>
-                @foreach($staffapproservices as $staffapproservice)
-                                                    <th scope="col" class="text-nowrap px-3">{{ $staffapproservice->abbr }}</th>
-                                                @endforeach
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($employees as $employee)
-                        <tr>
-                            <td>{{ $loop->iteration }}</td>
-                            <td></td>
-                            <td>
-                                <a
-                                    href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
-                                    {{ $employee->first_name }}
-                                </a>
-                            </td>
-                            <td>
-                                <a
-                                    href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
-                                    {{ $employee->last_name }}
-                                </a>
-                            </td>
-                            @php
-                                if (!empty($employee->user)) {
-                                    if (!empty($employee->user->airport)) {
-                                        $iataCode = $employee->user->airport->iata_code;
-                                    } else {
-                                        $iataCode = 'N/A';
-                                    }
-                                } else {
-                                    $iataCode = 'N/A';
-                                }
-                                // $staffSla = DB::table('staff_airline_slas AS sas')
-                                // ->join('airports AS a','sas.airport_id','=','a.id')
-                                // ->select('sas.staff_id', 'sas.airport_id','a.iata_code')
-                                // ->where('sas.staff_id', $employee->user->id)
-                                // ->first();
-
-                                // if (!empty($staffSla)) {
-                                // // $airportId = $staffSla->airport_id ?? null;
-                                // // $iataCode = $airportId ? ($airportData[(int)$airportId] ?? 'N/A') : 'N/A';
-                                // $iataCode = $staffSla->iata_code;
-
-                                // } else {
-                                // $iataCode = 'N/A';
-                                // }
-                            @endphp
-                            <td>{{ $iataCode }}</td>
-                            <!-- @php
-                                            $staffSlas = DB::table('staff_airline_slas')
-                                                ->where('staff_id', $employee->user->id)
-                                                ->pluck('service_id')->toArray();
+    <div class="table-responsive">
+        <table class="table table-bordered table-striped text-center w-100" id="approvedstaff">
+            <thead>
+                <tr>
+                    <th scope="col">No.</th>
+                    <th scope="col">Profile</th>
+                    <th scope="col">First Name</th>
+                    <th scope="col">Last Name</th>
+                    <th scope="col">Station</th>
+                    @foreach($staffapproservices as $staffapproservice)
+                        <th scope="col">{{ $staffapproservice->abbr }}</th>
+                    @endforeach
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($employees as $employee)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
+                                    <td>
+                                        @php
+                                            if (isset($employee->user) && !empty($employee->user->avatar)) {
+                                                $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
+                                            } else {
+                                                $profileImage = $employee->gender === 'Female'
+                                                    ? asset('uploads/avatar/female.jpg')
+                                                    : asset('uploads/avatar/male.jpg');
+                                            }
                                         @endphp
+                                        <img class="rounded-circle" width="40" height="40" src="{{ $profileImage }}"
+                                            alt="Profile Image">
+                                    </td>
+                                    <td>
+                                        <a
+                                            href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
+                                            {{ $employee->first_name }}
+                                        </a>
+                                    </td>
+                                    <td>
+                                        <a
+                                            href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
+                                            {{ $employee->last_name }}
+                                        </a>
+                                    </td>
+                                    <td>{{ $employee->user->airport->iata_code ?? 'N/A' }}</td>
+                                    @php
+                                        $staffSlas = DB::table('staff_airline_slas')
+                                            ->where('staff_id', $employee->user->id)
+                                            ->pluck('service_id')
+                                            ->toArray();
+                                    @endphp
+                                    @foreach($staffapproservices as $staffapproservice)
+                                        @if(in_array($staffapproservice->id, $filteredServiceIds))
+                                            <td class="{{ in_array($staffapproservice->id, $staffSlas) ? 'text-success' : 'text-danger' }}">
+                                                {{ in_array($staffapproservice->id, $staffSlas) ? '✔' : '' }}
+                                            </td>
+                                        @endif
+                                    @endforeach
+                                </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
 
-                                        @foreach($staffapproservices as $staffapproservice)
-
-                                            @if(in_array($staffapproservice->id, $staffSlas))
-                                                <td class="text-center text-success">
-                                                    ✔
-                                                </td>
-                                            @else
-                                                <td class="text-center text-danger">
-
-                                                </td>
-                                            @endif
-                                        @endforeach -->
-                            @php
-                                $staffSlas = DB::table('staff_airline_slas')
-                                    ->where('staff_id', $employee->user->id)
-                                    ->pluck('service_id')
-                                    ->toArray();
-                            @endphp
-                            @foreach($staffapproservices as $staffapproservice)
-                                @if(in_array($staffapproservice->id, $filteredServiceIds))
-                                    @if(in_array($staffapproservice->id, $staffSlas))
-                                        <td class="text-center text-success">✔</td>
-                                    @else
-                                        <td class="text-center text-danger"></td>
-                                    @endif
-                                @endif
-                            @endforeach
-                        </tr>
-            @endforeach
-        </tbody>
-    </table>
 </div>
+<style scoped>
+    .table th,
+    .table td {
+        white-space: nowrap;
+        /* Prevent wrapping of content */
+        text-align: center;
+        /* Align text to center */
+    }
+
+    .table th {
+        min-width: 120px;
+        /* Set minimum width for header columns */
+    }
+
+    .table td {
+        min-width: 100px;
+        text-align: center
+        /* Set minimum width for data columns */
+    }
+    td.sorting_1.dtfc-fixed-left {
+    text-align: center;
+}
+</style>
 @push('scripts')
     <!-- <script src="https://cdn.jsdelivr.net/npm/@flasher/flasher@latest/dist/flasher.min.js"></script> -->
 
@@ -262,7 +258,7 @@
             }
 
             var approvedstaff = $('#approvedstaff').DataTable({
-                "pageLength": 50,
+                "pageLength": 500,
                 "scrollX": true,
                 "fixedHeader": true,
                 "fixedColumns": {

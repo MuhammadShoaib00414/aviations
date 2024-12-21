@@ -60,7 +60,7 @@ use App\Models\EmployeeOffDay;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use App\Models\HRM\StaffBreak;
 use Carbon\Carbon;
-
+use Flasher\Laravel\Facade\Flasher;
 
 class StaffController extends Controller
 {
@@ -1281,6 +1281,14 @@ class StaffController extends Controller
                 StaffAirlineSla::where($data)->delete();
             }
         }
+        Flasher::addSuccess('Employees successfully authorized.');
+        // , 'data' => $newData
+        // Return the response with new data
+        // return response()->json(['success' => true, 'data' => $newData]);
+    // } catch (\Exception $e) {
+    //     \Log::error('Error authorizing access: ' . $e->getMessage());
+    //     return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
+    // }
 
         return response()->json(['success' => 'Service updated successfully'], 200);
     }
