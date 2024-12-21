@@ -426,9 +426,12 @@ class StaffWatchController extends Controller
                             ->first();
 
         $employees = Employee::with('user.staffAirlineServices')
-                                ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id) {
-                                    $query->where('airline_id', $airline_id)->where('service_id','!=', Null);
-                                })
+                        ->whereHas('user', function ($query) use ($airport_id, $airline_id) {
+                            $query->where('airport_id', $airport_id)
+                                ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
+                                    $query->where('airline_id', $airline_id);
+                                });
+                        })
                             ->orderBy('first_name')
                             ->get();
 
@@ -853,7 +856,6 @@ class StaffWatchController extends Controller
 
         // // Fetch services ordered by flight and time
         $services = StaffSequence::where('row', Null)->where('date', $date)
-            ->orderBy('flight_id')
             ->orderBy('sla_time_in')
             ->get();
 
