@@ -509,8 +509,7 @@
                         <tr>
                             <td>
                                 <div class="input-group mb-2">
-                                    <textarea type="text" name="text" autocomplete="off" class="input rounded" rows="2" id="spvr_remarks">
-                                          {{!empty( $lastCkin ) ? $lastCkin->spvr_remark : ''}}</textarea>
+                                    <textarea type="text" name="text" autocomplete="off" class="input rounded" rows="2" id="spvr_remarks">{{!empty( $lastCkin ) ? $lastCkin->spvr_remark : ''}}</textarea>
                                     <label class="user-label">SPVR RMKS</label>
                                 </div>
                             </td>
@@ -1372,8 +1371,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
             <tr style="width: 40%;">
                 <td class="px-3 pt-2 border border-0 d-flex">
                     <div class="input-group mb-2">
-                        <textarea type="text" name="text" autocomplete="off" class="input rounded" id="flight_special"
-                            rows="2">{{ $flight_details['flight']['flight_special'] }}</textarea>
+                        <textarea type="text" name="text" autocomplete="off" class="input rounded" id="flight_special" rows="2">{{ $flight_details['flight']['flight_special'] }}</textarea>
                         <label class="user-label">SPECIALS</label>
                     </div>
                 </td>
@@ -1542,19 +1540,15 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}
                             </td>
                             <td class="border-0 text-center">
-
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                     value="{{ $flight_details['flight']['pax_adults_actual'] }}"
                                     id="pax_adults_actual">
-
                             </td>
                             <td class="border-0 text-center">
-
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                     value="{{ $flight_details['flight']['pax_m_actual'] }}" id="pax_m_actual">
-
                             </td>
                             <td class="border-0 text-center">
 

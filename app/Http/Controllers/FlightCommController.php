@@ -895,8 +895,7 @@ class FlightCommController extends Controller
 
     public function check_in_save(Request $request)
     {
-//        return $request->all();
-
+        return $request->all();
 
         $flight_id = $request->flight_id;
 
@@ -911,7 +910,7 @@ class FlightCommController extends Controller
             'gate_closed' => $request->bdg_gate_closed,
             'bdg_started' => $request->bdg_gate_started,
             'bdg_completed' => $request->bdg_gate_completed,
-            'ckin_staff' => json_encode(array_column($request->ckin_staff, 'id')),
+            'ckin_staff' => !empty($request->ckin_staff)?json_encode(array_column($request->ckin_staff, 'id')):null,
             'gate_staff' => $request->gate_staff,
             'spvr' => $request->spvr,
             'spvr_remark' => $request->spvr_remarks,
@@ -1073,9 +1072,6 @@ class FlightCommController extends Controller
         }
 
         $flight->save();
-
-
-
 
 //
 //
@@ -3518,31 +3514,63 @@ $mhb_dhr
 
     public function trc_save(Request $request)
     {
-
         $flight_id = $request->flight_id;
 
         $trc_exist = TRC::where('flight_id', $flight_id)->first();
+        
+        $flight = Flight::where('id', $flight_id)->first();
+        $flightSeq = \App\Models\Admin\FlightSequences::where('flight_id', $flight_id)->first();
+        $flight_update_array = [];
+        $flight_seq_update_array = [];
 
+        // if (!is_null($request->stand)) {
+        //     $flight_update_array['stand']   =  $request->stand;
+        // }
 
-
-        if (!is_null($request->stand)) {
-            $flight= Flight::where('id', $flight_id)->first();
-            $flight->pos = $request->stand;
-            $flight->save();
+        if (!is_null($request->aircraft_type_id)) {
+            $flight_update_array['aircraft_type_id']   =  $request->aircraft_type_id;
+            $flight_seq_update_array['aircraft_type_id']   =  $request->aircraft_type_id;
         }
 
+        if (!is_null($request->aircraft_id)) {
+            $flight_update_array['aircraft_id']   =  $request->aircraft_id;
+            $flight_seq_update_array['aircraft_id']   =  $request->aircraft_id;
+        }
+
+        if (!is_null($request->baggage_belt)) {
+            $flight_update_array['baggage'] =   $request->baggage_belt;
+        }
+
+        if (!is_null($request->gate_trc)) {
+            $flight_update_array['gate']   =  $request->gate_trc;
+        }
+
+        if (!is_null($request->stand)) {
+            $flight_update_array['pos']   =  $request->stand;
+        }
+
+        if (count($flight_update_array) > 0) {
+            $flight->update($flight_update_array);
+        }
+
+        if (count($flight_seq_update_array) > 0) {
+            $flightSeq->update($flight_seq_update_array);
+        }
+        
 
         if ($trc_exist) {
-
             if (!is_null($request->name)) {
                 $trc_exist->name = $request->name;
             }
+
             if (!is_null($request->mobile)) {
                 $trc_exist->mobile = $request->mobile;
             }
+
             if (!is_null($request->remarks)) {
                 $trc_exist->remarks = $request->remarks;
             }
+
             if (!is_null($request->gate_trc)) {
                 $trc_exist->gate_trc = $request->gate_trc;
             }
@@ -3636,13 +3664,8 @@ $mhb_dhr
             }
 
             $trc_exist->save();
-
-
-
-
         }
         else {
-
             $trc = new TRC();
             if (!is_null($request->name)) {
                 $trc->name = $request->name;

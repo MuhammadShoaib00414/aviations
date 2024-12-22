@@ -212,15 +212,13 @@
             <div class="col px-2 mt-3">
                 <div class="table-heading-conf fw-semibold ps-2">Stand</div>
                 <div class="input-group">
-                    <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                        value="{{ $flight_details['flight']['pos'] }}" id="pos" />
+                    <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" value="{{ $flight_details['flight']['pos'] }}" id="pos" />
                 </div>
             </div>
             <div class="col px-2 mt-3">
                 <div class="table-heading-conf fw-semibold ps-2">Baggage Belt</div>
                 <div class="input-group">
-                    <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50"
-                        id=" " name=" " />
+                    <input autocomplete="off" class="input rounded h-25px border border-dark fs-8 border-opacity-50" id="baggage" name="" value="{{ $flight_details['flight']['baggage'] }}"/>
                 </div>
             </div>
         </div>
@@ -2691,9 +2689,7 @@
                     <table class=" inline-table mt-4 w-100">
                         <thead>
                             <tr>
-                                <th colspan="8"
-                                    class="table-heading-conf border-bottom py-0 border-dark fw-semibold">Pax Type
-                                </th>
+                                <th colspan="8" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">Pax Type</th>
                             </tr>
                             <tr>
                                 <th></th>
