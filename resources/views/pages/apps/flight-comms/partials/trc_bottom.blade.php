@@ -56,8 +56,7 @@
                         <div class="input-group">
 
                             <select class="input rounded h-25px fs-8" data-control="select2"
-                                data-close-on-select="false" data-placeholder="Select A/C Type" data-allow-clear="true"
-                                id="aircraft_type_id">
+                                data-close-on-select="false" data-placeholder="Select A/C Type" data-allow-clear="true" id="aircraft_type_id_trc">
                                 <option disabled selected>Select A/C Type</option>
 
                                 @foreach ($aircraftTypes as $aircraftType)
@@ -77,8 +76,7 @@
                     </div>
                     <div class="d-flex">
                         <div class="input-group">
-                            <select required="" type="text" name="text" autocomplete="off"
-                                class="input rounded h-25px fs-8">
+                            <select required="" type="text" name="text" autocomplete="off" class="input rounded h-25px fs-8" id="aircraft_id_trc">
                                 <option disabled selected>A/C REGN</option>
 
                                 @foreach ($aircrafts as $aircraft)
@@ -150,9 +148,7 @@
                             <td class=" border border-0 w-100px mt-4">
                                 TRC RMKS</td>
                             <td class="tabLowerTrc4trc " colspan="2">
-                                <textarea type="text" name="text" autocomplete="off" class="input rounded mt-4" rows="2" id="trc_remarks">
-                                    {{!empty( $lastTrc ) ? $lastTrc->remarks : ''}}
-                                </textarea>
+                                <textarea type="text" name="text" autocomplete="off" class="input rounded mt-4" rows="2" id="trc_remarks">{{!empty( $lastTrc ) ? $lastTrc->remarks : ''}}</textarea>
                             </td>
                         </tr>
                     </tbody>
@@ -180,9 +176,8 @@
 
                         <td class="fs-9 text-dark">CREW</td>
                         <td class="border-0 text-center">
-                            <input type="input" value="{{!empty( $lastTrc ) ? $lastTrc->crew : ''}}" name="text"
-                                autocomplete="off"
-                                class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
+                            <input type="input" value="{{!empty( $flight_details['flight']['crew'] ) ? $flight_details['flight']['crew'] : ''}}" name="text"
+                                autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
                                 id="crew">
                         </td>
                         <td class="fs-9 text-dark">PANTRY</td>
@@ -241,7 +236,7 @@
                             @endphp
                             <input type="text" disabled name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
-                                value="{{!empty( $lastTrc ) ? $lastTrc->block : ''}}" id="block">
+                                value="{{!empty( $block ) ? $block : ''}}" id="block">
                         </td>
                         <td class="fs-9 text-dark text-nowrap ">TAXI </td>
                         <td class="border-0 text-center">

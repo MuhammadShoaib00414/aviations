@@ -371,7 +371,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         </div>
                     </div>
                 </div>
-                <div class="tab-content p-3 pt-2 scroll-y" style="height:200px;">
+                <div class="tab-content p-3 pt-2 scroll-y">
                     {{-- CODE FOR TOTAL ONBOARD --}}
                     @php
                         $total_value = 0;
@@ -2683,7 +2683,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         var pax_y_actual = document.getElementById('pax_y_actual').value;
         var pax_inf_actual= document.getElementById('pax_inf_actual').value;
 
-
+        //Pax type
+        var pax_adults_actual = document.getElementById('pax_adults_actual').value;
+        var pax_m_actual = document.getElementById('pax_m_actual').value;
+        var pax_f_actual = document.getElementById('pax_f_actual').value;
+        var pax_ch_actual = document.getElementById('pax_ch_actual').value;
+        var pax_inf_actual = document.getElementById('pax_inf_actual').value;
+        // var pax_inf_actual= document.getElementById('pax_inf_actual').value; remaining
 
         $.ajax({
             type: 'POST',
@@ -3033,6 +3039,8 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
         var flight_id = document.getElementById('c_flight_id').value;
 
+        var aircraft_type_id_trc = document.getElementById('aircraft_type_id_trc').value??"";
+        var aircraft_id = document.getElementById('aircraft_id_trc').value??"";
 
         var name = document.getElementById('trc_name').value??"";
         var mobile = document.getElementById('trc_mobile').value??"";
@@ -3081,6 +3089,8 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 mobile: mobile,
                 name: name,
                 remarks: remarks,
+                aircraft_type_id: aircraft_type_id_trc,
+                aircraft_id: aircraft_id,
                 crew: crew,
                 pantry: pantry,
                 // uplifted: uplifted,
@@ -3152,9 +3162,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         $("#toggleTabButton").click(function() {
             if($(".chat_body").hasClass('h-400px')){
                 $(".chat_body").removeClass('h-400px');
-                $(".chat_body").addClass('h-350px');
+                $(".chat_body").addClass('h-100px');
             } else {
-                $(".chat_body").removeClass('h-200px');
+                $(".chat_body").removeClass('h-100px');
                 $(".chat_body").addClass('h-400px');
             }
 
