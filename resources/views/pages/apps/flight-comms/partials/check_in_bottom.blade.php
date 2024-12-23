@@ -1727,7 +1727,7 @@
 
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                       value="{{ $pax_type_row1_total == 0 ? '-' : $pax_type_row1_total }}">
+                                       value="{{ $pax_type_row1_total == 0 ? '-' : $pax_type_row1_total }}" disabled>
 
                             </td>
                             <td class="border-0 text-center">
@@ -1924,7 +1924,7 @@
                             <td class="border-0 text-center">
                                 <input type="text" name="text"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0" disabled>
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -1944,7 +1944,7 @@
                                 @endphp
                                 <input type="text" name="text"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -1964,7 +1964,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -1984,7 +1984,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -2000,9 +2000,10 @@
                                         ? $flight_details['flight']['pax_inf_actual']
                                         : 0;
                                 @endphp
-                                <input type="text" name="text" autocomplete="off" value=" "
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                <input type="text" name="text" autocomplete="off" value="{{ $pax_type_totals == 0 ? '-' : $pax_type_totals }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
+                            {{--total--}}
                             <td class="border-0 text-center">
                                 @php
                                     $total_value = 0;
@@ -2019,7 +2020,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -2036,7 +2037,7 @@
                                         : 0;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off" value=""
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
                         </tr>
                     </tbody>
@@ -2150,7 +2151,7 @@
 
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                   value="{{ $zone_seating_row1_total == 0 ? '-' : $zone_seating_row1_total }}" id=" ">
+                                   value="{{ $zone_seating_row1_total == 0 ? '-' : $zone_seating_row1_total }}" id=" " disabled>
 
                         </td>
                     </tr>
@@ -2278,7 +2279,7 @@
                                 <td class="border-0 text-center">
                                     <input type="text" name="text" value="{{ $zone_seating_row2_total == 0 ? '-' : $zone_seating_row2_total }}" autocomplete="off"
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                        id=" ">
+                                        id=" " >
                                 </td>
                             @endforeach
                         @else
@@ -2310,7 +2311,7 @@
                             @endphp
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                         </td>
                         <td class="border-0 text-center">
                             @php
@@ -2327,7 +2328,7 @@
                             @endphp
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                         </td>
                         <td class="border-0 text-center">
                             @php
@@ -2344,7 +2345,7 @@
                             @endphp
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                         </td>
                         <td class="border-0 text-center">
                             @php
@@ -2361,7 +2362,7 @@
                             @endphp
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                         </td>
                         <td class="border-0 text-center">
                             @php
@@ -2378,7 +2379,7 @@
                             @endphp
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                         </td>
                         <td class="border-0 text-center">
                             {{-- @php
@@ -2394,7 +2395,7 @@
                         @endphp --}}
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                   value="{{ $zone_seating_total == 0 ? '-' : $zone_seating_total }}">
+                                   value="{{ $zone_seating_total == 0 ? '-' : $zone_seating_total }}" disabled>
                         </td>
                     </tr>
                 </tbody>
@@ -2447,6 +2448,9 @@
                         </tr>
                     <tbody>
                         <tr class="h-30px">
+                            @php
+                                $payload_total = 0;
+                            @endphp
                             <td class="fs-9 text-dark text-nowrap border-">
                                 {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}
                             </td>
@@ -2458,6 +2462,12 @@
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="cargo_pcs">
 
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['cargo_pcs'])
+                                        ? $flight_details['flight']['cargo_pcs']
+                                        : 0;
+                                @endphp
+
                             </td>
                             <td class="text-center">
 
@@ -2465,6 +2475,11 @@
                                     value="{{ $flight_details['flight']['cargo'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="cargo">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['cargo'])
+                                        ? $flight_details['flight']['cargo']
+                                        : 0;
+                                @endphp
 
                             </td>
                             <td class="ps-5 text-center">
@@ -2473,6 +2488,11 @@
                                     value="{{ $flight_details['flight']['baggage_pcs'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="baggage_pcs">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['baggage_pcs'])
+                                        ? $flight_details['flight']['baggage_pcs']
+                                        : 0;
+                                @endphp
 
                             </td>
                             <td class="text-center">
@@ -2481,6 +2501,11 @@
                                     value="{{ $flight_details['flight']['baggage'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="baggage">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['baggage'])
+                                        ? $flight_details['flight']['baggage']
+                                        : 0;
+                                @endphp
 
                             </td>
                             <td class="ps-5 text-center">
@@ -2489,6 +2514,11 @@
                                     value="{{ $flight_details['flight']['mail_pcs'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="mail_pcs">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['mail_pcs'])
+                                        ? $flight_details['flight']['mail_pcs']
+                                        : 0;
+                                @endphp
 
                             </td>
                             <td class="text-center">
@@ -2497,6 +2527,12 @@
                                     value="{{ $flight_details['flight']['mail'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="mail">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['mail'])
+                                        ? $flight_details['flight']['mail']
+                                        : 0;
+                                @endphp
+                            </td>
 
                             <td class="ps-5 text-center">
 
@@ -2504,6 +2540,12 @@
                                     value="{{ $flight_details['flight']['eic_pcs'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="eic_pcs">
+                                    @php
+                                        $payload_total += is_numeric($flight_details['flight']['eic_pcs'])
+                                            ? $flight_details['flight']['eic_pcs']
+                                            : 0;
+                                    @endphp
+                            </td>
 
 
                             <td class="text-center">
@@ -2512,6 +2554,12 @@
                                     value="{{ $flight_details['flight']['eic'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="eic">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['eic'])
+                                        ? $flight_details['flight']['eic']
+                                        : 0;
+                                @endphp
+                            </td>
 
                             <td class="ps-5 text-center">
 
@@ -2519,6 +2567,12 @@
                                     value="{{ $flight_details['flight']['transit_pcs'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="transit_pcs">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['transit_pcs'])
+                                        ? $flight_details['flight']['transit_pcs']
+                                        : 0;
+                                @endphp
+                            </td>
 
 
                             <td class="text-center">
@@ -2527,11 +2581,19 @@
                                     value="{{ $flight_details['flight']['transit'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="transit">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['transit'])
+                                        ? $flight_details['flight']['transit']
+                                        : 0;
+                                @endphp
+                            </td>
+
 
                             <td class="ps-3">
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $flight_details['flight']['cmp_total_wt'] }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8">
+                                    value="{{ $payload_total }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8" disabled>
+
                             </td>
                         </tr>
                         <tr class="h-30px">
@@ -2755,7 +2817,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="text-center">
@@ -2775,7 +2837,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="ps-5 text-center">
@@ -2795,7 +2857,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="text-center">
@@ -2815,7 +2877,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="ps-5 text-center">
@@ -2835,7 +2897,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="text-center">
@@ -2855,7 +2917,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
 
@@ -2876,7 +2938,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="text-center">
@@ -2896,7 +2958,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="ps-5 text-center">
@@ -2916,7 +2978,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
 
@@ -2937,7 +2999,7 @@
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
                             <td class="ps-3">
                                 @php
@@ -2957,8 +3019,9 @@
                                         : 0;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
+                                    value="{{ $payload_total }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
+                                  disabled>
                             </td>
 
                         </tr>
