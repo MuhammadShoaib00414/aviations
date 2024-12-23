@@ -1100,7 +1100,7 @@ class FlightCommController extends Controller
             'pax_m_actual' => $request->pax_m_actual ?? null,
             'pax_f_actual' => $request->pax_f_actual ?? null,
             'pax_ch_actual' => $request->pax_ch_actual ?? null,
-            'pax_inf_actual_pax' => $request->pax_inf_actual_pax ?? null,
+            'pax_inf_actual' => $request->pax_inf_actual_pax ?? null,
         ];
 
         foreach ($paxtype as $key => $value) {
