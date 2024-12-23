@@ -1093,32 +1093,32 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                     <th class="text-center p-0">M</th>
                                     <th class="text-center p-0">F</th>
                                     <th class="text-center p-0">C</th>
-                                    <th class="text-center p-0">I</th>
+                                    <th class="text-center p-0">INF</th>
                                 </thead>
                                 <tbody>
                                     <td class="ps-3">
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            323
+                                            {{ $flight_details['flight']['pax_adults_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            233
+                                            {{ $flight_details['flight']['pax_m_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            848
+                                            {{ $flight_details['flight']['pax_f_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            565
+                                            {{ $flight_details['flight']['pax_ch_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            513
+                                            {{ $flight_details['flight']['pax_inf_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                 </tbody>
@@ -1141,27 +1141,27 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 <tbody>
                                     <td class="ps-3">
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            328
+                                            {{ $flight_details['flight']['zone_seating']['oa'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            232
+                                            {{ $flight_details['flight']['zone_seating']['ob'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            452
+                                            {{ $flight_details['flight']['zone_seating']['oc'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            401
+                                            {{ $flight_details['flight']['zone_seating']['od'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            123
+                                            {{ $flight_details['flight']['zone_seating']['oe'] ?? '-' }}
                                         </div>
                                     </td>
                                 </tbody>
@@ -2688,8 +2688,27 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         var pax_m_actual = document.getElementById('pax_m_actual').value;
         var pax_f_actual = document.getElementById('pax_f_actual').value;
         var pax_ch_actual = document.getElementById('pax_ch_actual').value;
-        var pax_inf_actual = document.getElementById('pax_inf_actual').value;
-        // var pax_inf_actual= document.getElementById('pax_inf_actual').value; remaining
+        var pax_inf_actual_pax = document.getElementById('pax_inf_actual_pax').value;
+
+        // Zone Seating
+        var oa = document.getElementById('oa').value;
+        var ob = document.getElementById('ob').value;
+        var oc = document.getElementById('oc').value;
+        var od = document.getElementById('od').value;
+        var oe = document.getElementById('oe').value;
+
+        // Payload
+        var cargo_pcs = document.getElementById('cargo_pcs').value;
+        var cargo = document.getElementById('cargo').value;
+        var baggage_pcs = document.getElementById('baggage_pcs').value;
+        var baggage = document.getElementById('baggage').value;
+        var mail_pcs = document.getElementById('mail_pcs').value;
+        var mail = document.getElementById('mail').value;
+        var eic_pcs = document.getElementById('eic_pcs').value;
+        var eic = document.getElementById('eic').value;
+        var transit_pcs = document.getElementById('transit_pcs').value;
+        var transit = document.getElementById('transit').value;
+
 
         $.ajax({
             type: 'POST',
@@ -2740,6 +2759,29 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 pax_w_actual: pax_w_actual,
                 pax_y_actual: pax_y_actual,
                 pax_inf_actual: pax_inf_actual,
+
+                pax_adults_actual: pax_adults_actual,
+                pax_m_actual: pax_m_actual,
+                pax_f_actual: pax_f_actual,
+                pax_ch_actual: pax_ch_actual,
+                pax_inf_actual_pax: pax_inf_actual_pax,
+
+                oa: oa,
+                ob: ob,
+                oc: oc,
+                od: od,
+                oe: oe,
+
+                cargo_pcs: cargo_pcs,
+                cargo: cargo,
+                baggage_pcs: baggage_pcs,
+                baggage: baggage,
+                mail_pcs: mail_pcs,
+                mail: mail,
+                eic_pcs: eic_pcs,
+                eic:eic,
+                transit_pcs: transit_pcs,
+                transit: transit,
 
             },
             headers: {

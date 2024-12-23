@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\CKIN;
 use App\Models\HRM\Employee;
+use App\Models\ZoneSeating;
 use Illuminate\Http\Request;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
@@ -895,7 +896,7 @@ class FlightCommController extends Controller
 
     public function check_in_save(Request $request)
     {
-        return $request->all();
+
 
         $flight_id = $request->flight_id;
 
@@ -1023,6 +1024,27 @@ class FlightCommController extends Controller
             $flight->capacity_m = $capacity_m;
         }
 
+        if (!is_null($request->flight_special)) {
+            $flight->flight_special = $request->flight_special;
+        }
+
+        if (!is_null($request->flight_other)) {
+            $flight->flight_other = $request->flight_other;
+        }
+        if (!is_null($request->flight_ramp)) {
+            $flight->flight_ramp = $request->flight_ramp;
+
+        }
+        if (!is_null($request->flight_docs_check)) {
+            $flight->flight_docs_check = $request->flight_docs_check;
+        }
+        if (!is_null($request->flight_schedule_info)) {
+            $flight->flight_schedule_info = $request->flight_schedule_info;
+        }
+        if (!is_null($request->flight_booking_status)) {
+            $flight->flight_booking_status = $request->flight_booking_status;
+        }
+
 
 
 //        //Booked Pax Begin
@@ -1071,29 +1093,69 @@ class FlightCommController extends Controller
             $flight->pax_inf_actual = $request->pax_inf_actual;
         }
 
+        // Pax Type
+
+        $paxtype = [
+            'pax_adults_actual' => $request->pax_adults_actual ?? null,
+            'pax_m_actual' => $request->pax_m_actual ?? null,
+            'pax_f_actual' => $request->pax_f_actual ?? null,
+            'pax_ch_actual' => $request->pax_ch_actual ?? null,
+            'pax_inf_actual_pax' => $request->pax_inf_actual_pax ?? null,
+        ];
+
+        foreach ($paxtype as $key => $value) {
+            if (!is_null($value) && $value != '-') {
+                $flight->$key = $value;
+            }
+        }
+
+
+
+        $flightData = [
+            'cargo_pcs' => $request->cargo_pcs ?? null,
+            'cargo' => $request->cargo ?? null,
+            'baggage_pcs' => $request->baggage_pcs ?? null,
+            'baggage' => $request->baggage ?? null,
+            'mail_pcs' => $request->mail_pcs ?? null,
+            'mail' => $request->mail ?? null,
+            'eic_pcs' => $request->eic_pcs ?? null,
+            'eic' => $request->eic ?? null,
+            'transit_pcs' => $request->transit_pcs ?? null,
+            'transit' => $request->transit ?? null,
+        ];
+
+        foreach ($flightData as $key => $value) {
+            if (!is_null($value) && $value != '-') {
+                $flight->$key = $value;
+            }
+        }
+
         $flight->save();
 
-//
-//
-//            if (!is_null($request->flight_other)) {
-//                $checkin->flight_other = $request->flight_other;
-//            }
-//            if (!is_null($request->flight_ramp)) {
-//                $checkin->flight_ramp = $request->flight_ramp;
-//
-//            }
-//            if (!is_null($request->flight_docs_check)) {
-//                $checkin->flight_docs_check = $request->flight_docs_check;
-//            }
-//            if (!is_null($request->flight_schedule_info)) {
-//                $checkin->flight_schedule_info = $request->flight_schedule_info;
-//            }
-//            if (!is_null($request->flight_booking_status)) {
-//                $checkin->flight_booking_status = $request->flight_booking_status;
-//            }
-//            if (!is_null($request->flight_special)) {
-//                $checkin->flight_special = $request->flight_special;
-//            }
+        // Save Zone Seating Data
+
+        $seatAreas = [
+            'oa' => $request->oa ?? null,
+            'ob' => $request->ob ?? null,
+            'oc' => $request->oc ?? null,
+            'od' => $request->od ?? null,
+            'oe' => $request->oe ?? null,
+        ];
+
+        $zoneSeatingData = [
+            'flight_id' => $flight_id,
+        ];
+
+        foreach ($seatAreas as $key => $value) {
+            if (!is_null($value) && $value != '-') {
+                $zoneSeatingData[$key] = $value;
+            }
+        }
+
+        ZoneSeating::updateOrCreate(
+            ['flight_id' => $flight_id], // Search by flight_id
+            $zoneSeatingData             // Data to save or update
+        );
 
 
 
@@ -3517,7 +3579,7 @@ $mhb_dhr
         $flight_id = $request->flight_id;
 
         $trc_exist = TRC::where('flight_id', $flight_id)->first();
-        
+
         $flight = Flight::where('id', $flight_id)->first();
         $flightSeq = \App\Models\Admin\FlightSequences::where('flight_id', $flight_id)->first();
         $flight_update_array = [];
@@ -3556,7 +3618,7 @@ $mhb_dhr
         if (count($flight_seq_update_array) > 0) {
             $flightSeq->update($flight_seq_update_array);
         }
-        
+
 
         if ($trc_exist) {
             if (!is_null($request->name)) {
