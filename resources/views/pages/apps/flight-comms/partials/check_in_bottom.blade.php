@@ -250,18 +250,7 @@
     <div class="card px-2 py-3 justify-content-between">
         <div class="row mt-4 w-100 ms-2">
 
-            <div class="col-lg-3 col-sm-6 px-0">
-                <div class="mt-3 fs-8 d-flex">
-                    <p class="mb-0">ALL MATERIAL SECURED AT CKIN</p>
-                    <input class="h-15px w-15px ms-2" type="checkbox"
-                    id="ckin_secured" {{ isset($lastCkin) && $lastCkin->secured_at_ckin == 'yes' ? 'checked' : '' }}>
-                </div>
-                <div class="mt-7 fs-8 d-flex">
-                    <p class="mb-0">ALL MATERIAL SECURED AT GATE</p>
-                     <input class="h-15px w-15px ms-2" type="checkbox"
-                        id="secured_gate" {{ isset($lastCkin) && $lastCkin->secured_at_gate == 'yes' ? 'checked' : '' }}>
-                </div>
-            </div>
+
             <div class="col-lg-2 col-sm-6 px-0 ms-n2">
                 <div class="input-group mt-1">
                     <input type="text" name="text" class="input rounded mb-1 w-150px" placeholder="Ctr"
@@ -441,6 +430,18 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 px-0">
+                <div class="mt-3 fs-8 d-flex">
+                    <p class="mb-0">ALL MATERIAL SECURED AT CKIN</p>
+                    <input class="h-15px w-15px ms-2" type="checkbox"
+                    id="ckin_secured" {{ isset($lastCkin) && $lastCkin->secured_at_ckin == 'yes' ? 'checked' : '' }}>
+                </div>
+                <div class="mt-7 fs-8 d-flex">
+                    <p class="mb-0">ALL MATERIAL SECURED AT GATE</p>
+                     <input class="h-15px w-15px ms-2" type="checkbox"
+                        id="secured_gate" {{ isset($lastCkin) && $lastCkin->secured_at_gate == 'yes' ? 'checked' : '' }}>
                 </div>
             </div>
         </div>
@@ -818,7 +819,7 @@
                                      $booked_pax_final_total += $total_value;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $total_value == 0 ? '' : $total_value }}" placeholder="-" 
+                                    value="{{ $total_value == 0 ? '' : $total_value }}" placeholder="-"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                             </td>
                             <td class="border-0 text-center">

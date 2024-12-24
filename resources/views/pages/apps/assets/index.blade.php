@@ -1,4 +1,5 @@
 <x-default-layout>
+
     @section('title')
         Assets
     @endsection
@@ -138,7 +139,7 @@
                 </div>
             </div>
             <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard">
+                <table class="table dataTable no-footer mt-4 tableStandard" id="assetTable">
                     <thead>
                         <tr>
                             <th rowspan="2" class="text-center align-middle text-nowrap px-5 w-1">No</th>
@@ -182,142 +183,6 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="">1</td>
-                            <td class="">A12345</td>
-                            <td class="">Laptop</td>
-                            <td class="">Dell Intel Core i7</td>
-                            <td class="">Dell </td>
-                            <td class="">Intel Core i7</td>
-                            <td>SN1234567890
-                            </td>
-                            <td class="">16GB RAM, 512GB SSD, Black</td>
-                            <td class="">2024-01-15</td>
-                            <td class="">2026-01-14</td>
-                            <td class="">$1,200</td>
-                            <td class="">New</td>
-                            <td class="">FRA</td>
-                            <td class="">Linana Dispaci</td>
-                            <td class="">Linana Dispaci</td>
-                            <td class="">Orge Mathew</td>
-                            <td class="">Head Office (HDQ)</td>
-                            <td class="">Manager Operational Safety and Quality</td>
-                            <td class="">Linea Keblucia</td>
-                            <td class=""><button class="blueBtn rounded">Upload</button></td>
-                            <td class="">In Use</td>
-                            <td class="">Linea Keblucia</td>
-                            <td class="">Head Office (HDQ)</td>
-                            <td class="">Manager Operational Safety and Quality</td>
-                            <td class="">Olevia Ostiologorm</td>
-                            <td class=""><button class="blueBtn rounded">Upload</button></td>
-                            <td class="">2024-11-15</td>
-                            <td class="">N/A</td>
-                            <td class="">office work</td>
-                            <td class="">office</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="darkbluebg  text-white border-0 w-65px" data-bs-toggle="modal"
-                                        data-bs-target="#UnassignStaff">Unassign</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">2</td>
-                            <td class="">P45678</td>
-                            <td class="">Smartphone</td>
-                            <td class="">iPhone 15 Pro</td>
-                            <td class="">iPhone</td>
-                            <td class="">15 Pro</td>
-                            <td>IP123456789XYZ
-                            </td>
-                            <td class="">256GB, Black Titanium</td>
-                            <td class="">2024-10-01</td>
-                            <td class="">2025-10-01</td>
-                            <td class="">$1,300</td>
-                            <td class="">New</td>
-                            <td class="">FRA</td>
-                            <td class="">Linana Dispaci</td>
-                            <td class="">Linana Dispaci</td>
-                            <td class="">Orge Mathew</td>
-                            <td class="">Operations Control Center (OCC)</td>
-                            <td class="">Operation Control Center - Controller</td>
-                            <td class="">Ander Romaniaka</td>
-                            <td class=""><button class="blueBtn rounded">Upload</button></td>
-
-                            <td class="">In Stock</td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="blueBtn w-65px" data-bs-toggle="modal"
-                                        data-bs-target="#allocateStaff" id="assignToStaff">Assign</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">3</td>
-                            <td class="">C78901</td>
-                            <td class="">Vehicle</td>
-                            <td class="">Toyota Camry 2023</td>
-                            <td class="">Toyota </td>
-                            <td class="">Camry 2023</td>
-                            <td>VIN123456789ABCDE
-                            </td>
-                            <td class="">Sedan, Black, Hybrid</td>
-                            <td class="">2024-01-10</td>
-                            <td class="">2027-01-10</td>
-                            <td class="">$30,000</td>
-                            <td class="">New</td>
-                            <td class="">FRA</td>
-                            <td class="">Linana Dispaci</td>
-                            <td class="">Linana Dispaci</td>
-                            <td class="">Orge Mathew</td>
-                            <td class="">Head Office (HDQ)</td>
-                            <td class="">Director Operations</td>
-                            <td class="">Carmelio Foller</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="greenBtn w-45px">View</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                            <td class="">In Use</td>
-                            <td class="">Linea Keblucia</td>
-                            <td class="">Head Office (HDQ)</td>
-                            <td class="">Manager Operational Safety and Quality</td>
-                            <td class="">Olevia Ostiologorm</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="greenBtn w-45px">View</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                            <td class="">2024-11-15</td>
-                            <td class="">N/A</td>
-                            <td class="">travel</td>
-                            <td class="">remote location</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="darkbluebg  text-white border-0 w-65px" data-bs-toggle="modal"
-                                        data-bs-target="#UnassignStaff">Unassign</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
                     </tbody>
                 </table>
             </div>
@@ -413,7 +278,7 @@
                     <thead>
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
-                            <th class="text-center align-middle text-nowrap px-5" colspan="9">Asset Identification
+                            <th class="text-center align-middle text-nowrap px-5" colspan="13">Asset Identification
                             </th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="5">Ownership and
                                 Location</th>
@@ -430,6 +295,7 @@
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
                             <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
+                            <th class="text-center align-middle text-nowrap px-5">Owner/Company Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Model</th>
                             <th class="text-center align-middle text-nowrap px-5">Serial Number</th>
@@ -437,11 +303,14 @@
                             <th class="text-center align-middle text-nowrap px-5">QR Code</th>
                             <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
                             <th class="text-center align-middle text-nowrap px-5">Warranty Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Owner/Company Name</th>
+                            <th class="text-center align-middle text-nowrap px-5">Authorised By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Order By</th>
+                            <th class="text-center align-middle text-nowrap px-5">Receive By</th>
                             <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
                             <th class="text-center align-middle text-nowrap px-5">Assigned Department</th>
                             <th class="text-center align-middle text-nowrap px-5">Assigned Position</th>
                             <th class="text-center align-middle text-nowrap px-5">Assigned Employee</th>
+                            <th class="text-center align-middle text-nowrap px-5">Attachment</th>
                             <th class="text-center align-middle text-nowrap px-5">Year of Manufacture</th>
                             <th class="text-center align-middle text-nowrap px-5">Specifications</th>
                             <th class="text-center align-middle text-nowrap px-5">Fuel Type</th>
@@ -463,6 +332,7 @@
                             <td class="">1</td>
                             <td class="">ASSET001</td>
                             <td class="">Ground Support Equipment</td>
+                            <td class="">Sky Ground Services Ltd.</td>
                             <td class="">Pushback Tug</td>
                             <td class="">TLD TMX-150</td>
                             <td class="">TMX15020231234</td>
@@ -470,11 +340,14 @@
                             <td class="">https://example.com/asset/ASSET001</td>
                             <td class="">2023-01-15</td>
                             <td class="">2025-01-14</td>
-                            <td class="">Sky Ground Services Ltd.</td>
+                            <td class="">Abdul Rehman Lodhi</td>
+                            <td class="">Adelina Alexandra Gutui</td>
+                            <td class="">Adelina Alexandra Gutui</td>
                             <td class="">FRA</td>
                             <td class="">Passenger Handling Services (PHS)</td>
                             <td class="">Passenger Handling - Passenger Service Agent</td>
                             <td class="">Cherish Monilio</td>
+                            <td><button class="blueBtn rounded">Upload</button></td>
                             <td class="">2022</td>
                             <td class="">Max Tow Weight: 150,000 lbs, Speed: 25 mph</td>
                             <td class="">Diesel</td>
@@ -501,6 +374,7 @@
                             <td class="">2</td>
                             <td class="">ASSET002</td>
                             <td class="">Ground Support Equipment</td>
+                            <td class="">AirPro Handling Services</td>
                             <td class="">Aircraft Loader</td>
                             <td class="">Genie GTH-844</td>
                             <td class="">GTH84412345678</td>
@@ -508,11 +382,14 @@
                             <td class="">https://example.com/asset/ASSET002</td>
                             <td class="">2022-08-10</td>
                             <td class="">2024-08-10</td>
-                            <td class="">AirPro Handling Services</td>
+                            <td class="">Abdul Rehman Lodhi</td>
+                            <td class="">Adelina Alexandra Gutui</td>
+                            <td class="">Adelina Alexandra Gutui</td>
                             <td class="">HAM</td>
                             <td class="">Security Services (SEC)</td>
                             <td class="">Security Agent</td>
                             <td class="">Vasakoda Leta</td>
+                            <td><button class="blueBtn rounded">Upload</button></td>
                             <td class="">2020</td>
                             <td class="">Lift Capacity: 8,000 kg, Reach: 14.5 m</td>
                             <td class="">Gasoline</td>
@@ -539,6 +416,7 @@
                             <td class="">3</td>
                             <td class="">ASSET003</td>
                             <td class="">Ground Support Equipment</td>
+                            <td class="">AeroGround Services</td>
                             <td class="">Belt Loader</td>
                             <td class="">Konecranes B-628</td>
                             <td class="">B628SKL78456</td>
@@ -546,11 +424,14 @@
                             <td class="">https://example.com/asset/ASSET003</td>
                             <td class="">2021-12-01</td>
                             <td class="">2023-12-01</td>
-                            <td class="">AeroGround Services</td>
+                            <td class="">Abdul Rehman Lodhi</td>
+                            <td class="">Adelina Alexandra Gutui</td>
+                            <td class="">Adelina Alexandra Gutui</td>
                             <td class="">DUS</td>
                             <td class="">Passenger Handling Services (PHS)</td>
                             <td class="">Passenger Handling - Turnaround Coordinator</td>
                             <td class="">Michael Taylor</td>
+                            <td><button class="blueBtn rounded">Upload</button></td>
                             <td class="">2018</td>
                             <td class="">Load Capacity: 2,500 kg, Speed: 20 km/h</td>
                             <td class="">Diesel</td>
@@ -577,6 +458,7 @@
                             <td class="">4</td>
                             <td class="">ASSET004</td>
                             <td class="">Ground Support Equipment</td>
+                            <td class="">GroundForce</td>
                             <td class="">Aircraft Towbar</td>
                             <td class="">JBT TUG-50</td>
                             <td class="">TUG50123456789</td>
@@ -584,11 +466,14 @@
                             <td class="">https://example.com/asset/ASSET004</td>
                             <td class="">2020-06-25</td>
                             <td class="">2023-06-25</td>
-                            <td class="">GroundForce</td>
+                            <td class="">Abdul Rehman Lodhi</td>
+                            <td class="">Adelina Alexandra Gutui</td>
+                            <td class="">Adelina Alexandra Gutui</td>
                             <td class="">MUC</td>
                             <td class="">Passenger Handling Services (PHS)</td>
                             <td class="">Passenger Handling - Supervisor</td>
                             <td class="">Sarah Lee</td>
+                            <td><button class="blueBtn rounded">Upload</button></td>
                             <td class="">2015</td>
                             <td class="">Max Tow Weight: 50,000 lbs, Speed: 20 mph</td>
                             <td class="">Diesel</td>
@@ -1022,7 +907,7 @@
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="addEditModalTitle">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Asset
                     </h5>
@@ -1033,155 +918,195 @@
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
+                        <form id="addasset">
+                            @csrf
+                            <span id="output1" class="alert alert-success  py-3 px-4 mb-3 text-center rounded"
+                                style="font-size: 1.2rem; display: none">
+                            </span>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <input type="hidden" name="asset_id" id="assetId">
 
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Asset Type</label>
-                            <div class="input-group">
-                                <select class="input rounded h-25px w-250px">
-                                    <option value="">Select Asset Type</option>
-                                    <option value="5">Mobile</option>
-                                    <option value="6">Vehicle</option>
-                                    <option value="7">Laptop</option>
-                                </select>
-                                <button type="button" class=" bg-transparent border-0 pe-0" data-bs-toggle="modal"
-                                    data-bs-target="#addNewType">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
-                                        <path
-                                            d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
-                                            stroke-width="1.5"></path>
-                                        <path d="M8 12H16" stroke-width="1.5"></path>
-                                        <path d="M12 16V8" stroke-width="1.5"></path>
-                                    </svg>
-                                </button>
+                                <label class="w-250px">Asset Type</label>
+                                <div class="input-group">
+                                    <select class="input rounded h-25px w-250px" name="asset_type" required>
+                                        <option value="">Select Asset Type</option>
+                                        @foreach ($assetTypes as $item)
+                                            <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                    <button type="button" class=" bg-transparent border-0 pe-0"
+                                        data-bs-toggle="modal" data-bs-target="#addNewType">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon">
+                                            <path
+                                                d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z"
+                                                stroke-width="1.5"></path>
+                                            <path d="M8 12H16" stroke-width="1.5"></path>
+                                            <path d="M12 16V8" stroke-width="1.5"></path>
+                                        </svg>
+                                    </button>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Asset ID</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="" disabled>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Asset ID</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="asset">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Asset Name</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Asset Name</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="asset_name">
+                                    <span class="text-danger" id="nameError"></span>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Brand</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Brand</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="brand">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Model</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Model</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="model">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Serial Number</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Serial Number</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="serial_number">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Details</label>
-                            <div class="input-group">
-                                <textarea class="input rounded" rows="1"> </textarea>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Details</label>
+                                <div class="input-group">
+                                    <textarea class="input rounded" rows="1" name="details"> </textarea>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Purchase Date</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off"
-                                    class="input rounded datepicker" value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Purchase Date</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off"
+                                        class="input rounded datepicker" value="" name="purchase_date">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Warranty Date</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off"
-                                    class="input rounded datepicker" value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Warranty Date</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off"
+                                        class="input rounded datepicker" value="" name="warranty_expiry_date">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Purchase Cost</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Purchase Cost</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="purchase_cost">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Condition</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Condition</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="condition">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Current Location</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Current Location</label>
+                                <div class="input-group">
+                                    {{-- <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="" name="current_location"> --}}
+                                    <select autocomplete="off" class="input rounded h-25px" name="current_location">
+                                        <option value="" selected disabled>Select Location</option>
+                                        @foreach ($handling as $item)
+                                            <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Authorised By</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Authorised By</label>
+                                <div class="input-group">
+                                    {{-- <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="" name="authorised_by"> --}}
+                                    <select autocomplete="off" class="input rounded h-25px" name="authorised_by">
+                                        <option value="" selected disabled>Select Staff</option>
+                                        @foreach ($employee as $item)
+                                            <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Purchased By</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Order By</label>
+                                <div class="input-group">
+                                    {{-- <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="" name="purchased_by"> --}}
+                                    <select autocomplete="off" class="input rounded h-25px" name="order_by">
+                                        <option value="" selected disabled>Select Staff</option>
+                                        @foreach ($employee as $item)
+                                            <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-175px">Do you want to allocate?</label>
-                            <div class="d-flex">
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Receive By</label>
+                                <div class="input-group">
+                                    {{-- <input required="" type="text" autocomplete="off" class="input rounded"
+                                    value="" name="purchased_by"> --}}
+                                    <select autocomplete="off" class="input rounded h-25px" name="receive_by">
+                                        <option value="" selected disabled>Select Staff</option>
+                                        @foreach ($employee as $item)
+                                            <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Do you want to allocate?</label>
                                 <div class="d-flex">
-                                    <input class="h-20px" type="radio" name="flexRadioDefault"
-                                        id="flexRadioDefault1" value="no">
-                                    <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
-                                        for="flexRadioDefault1">
-                                        No
-                                    </label>
-                                </div>
-                                <div class="d-flex ms-3">
-                                    <input class="h-20px" type="radio" name="flexRadioDefault"
-                                        id="flexRadioDefault2" value="yes">
-                                    <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
-                                        for="flexRadioDefault2">
-                                        Yes
-                                    </label>
+                                    <div class="d-flex">
+                                        <input class="h-20px" type="radio" name="allocate_now"
+                                            id="flexRadioDefault1" value="0" checked>
+                                        <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
+                                            for="flexRadioDefault1">
+                                            No
+                                        </label>
+                                    </div>
+                                    <div class="d-flex ms-3">
+                                        <input class="h-20px" type="radio" name="allocate_now"
+                                            id="flexRadioDefault2" value="1">
+                                        <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
+                                            for="flexRadioDefault2">
+                                            Yes
+                                        </label>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="button"
-                        class="submitButton h-30px d-flex justify-content-between align-items-center disabled"
-                        id="nextButton" data-bs-toggle="modal" data-bs-target="#allocateStaff">
+                    <button type="submit"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButton"
+                        data-bs-toggle="modal" data-bs-target="#allocateStaff">
                         Next
                         <i class="fa-arrow-right fa-solid"></i>
                     </button>
-                    <button type="button"
+                    <button type="submit" id="btnSubmit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
                         Save
                         <i class="fa-save fa-solid"></i>
                     </button>
                 </div>
             </div>
+            </form>
         </div>
     </div>
     <div class="modal fade" id="addNewEquipment" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
@@ -1191,7 +1116,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add New Asset
+                        Add New Equipment
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -1200,7 +1125,7 @@
                 </div>
                 <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-6 pe-0">
+                        <div class="col-6">
                             <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
                                 <div class="serviceHead d-flex mb-2">
                                     <div class="w-150px">
@@ -1208,14 +1133,14 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Equipment Type</label>
-                                    <div class="input-group w-200px">
+                                    <label class="w-250px">Equipment Type</label>
+                                    <div class="input-group">
                                         <select class="input rounded h-25px" style="width: 170px">
                                             <option value="">Select Equipment Type</option>
                                             <option value="5">Ground Support Equipment</option>
                                         </select>
                                         <button type="button" class=" bg-transparent border-0 pe-0"
-                                            data-bs-toggle="modal" data-bs-target="#addNewType">
+                                            data-bs-toggle="modal" data-bs-target="#addEquipmentsNewType">
                                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
                                                 class="icon">
                                                 <path
@@ -1228,61 +1153,10 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Equipment Name</label>
-                                    <div class="input-group w-200px">
+                                    <label class="w-250px">Equipment Name</label>
+                                    <div class="input-group">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Model</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Serial Number</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Registration Number</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">QR Code</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Purchase Date</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px datepicker" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Warranty Date</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px datepicker" value="">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6 d-flex justify-content-end">
-                            <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
-                                <div class="serviceHead d-flex mb-2">
-                                    <div class="w-175px">
-                                        <label class="serviceHeading">Ownership and Location</label>
+                                            class="input rounded" value="">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
@@ -1293,194 +1167,204 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Asset Location</label>
-                                    <div class="input-group w-200px h-25px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px h-25px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-250px">Attachment</label>
+                                    <label class="w-250px">Model</label>
                                     <div class="input-group">
-                                        <input required="" type="file" autocomplete="off"
-                                            class="input rounded h-25px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Assigned Department</label>
-                                    <div class="input-group w-200px h-25px">
-                                        <select required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px h-25px" value=""></select>
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Assigned Position</label>
-                                    <div class="input-group w-200px h-25px">
-                                        <select required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px h-25px" value=""></select>
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Assigned Employee</label>
-                                    <div class="input-group w-200px h-25px">
-                                        <select required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px h-25px" value=""></select>
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Assignment Date</label>
-                                    <div class="input-group w-200px h-25px">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px h-25px datepicker" value="">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-6 pe-0">
-                            <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
-                                <div class="serviceHead d-flex mb-2">
-                                    <div class="w-150px">
-                                        <label class="serviceHeading">Specifications</label>
+                                            class="input rounded" value="">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Year of Manufacture</label>
-                                    <div class="input-group w-200px">
+                                    <label class="w-250px">Serial Number</label>
+                                    <div class="input-group">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
+                                            class="input rounded" value="">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Details</label>
-                                    <div class="input-group w-200px">
-                                        <textarea required="" type="text" autocomplete="off" class="input rounded w-200px" rows="1"
-                                            value=""></textarea>
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Fuel Type</label>
-                                    <div class="input-group w-200px">
+                                    <label class="w-250px">Registration Number</label>
+                                    <div class="input-group">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
+                                            class="input rounded" value="">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Operational Use</label>
-                                    <div class="input-group w-200px">
+                                    <label class="w-250px">QR Code</label>
+                                    <div class="input-group">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
+                                            class="input rounded" value="">
                                     </div>
                                 </div>
-                            </div>
-                        </div>
-                        <div class="col-6 d-flex justify-content-end">
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Purchase Date</label>
+                                    <div class="input-group">
+                                        <input required="" type="text" autocomplete="off"
+                                            class="input rounded datepicker" value="">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Warranty Date</label>
+                                    <div class="input-group">
+                                        <input required="" type="text" autocomplete="off"
+                                            class="input rounded datepicker" value="">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Authorised By</label>
+                                    <div class="input-group">
+                                        {{-- <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="authorised_by"> --}}
+                                        <select autocomplete="off" class="input rounded h-25px"
+                                            name="authorised_by">
+                                            <option value="" selected disabled>Select Staff</option>
+                                            @foreach ($employee as $item)
+                                                <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Order By</label>
+                                    <div class="input-group">
+                                        {{-- <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="purchased_by"> --}}
+                                        <select autocomplete="off" class="input rounded h-25px" name="order_by">
+                                            <option value="" selected disabled>Select Staff</option>
+                                            @foreach ($employee as $item)
+                                                <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
 
-                            <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
-                                <div class="serviceHead d-flex mb-2">
-                                    <div class="w-175px">
-                                        <label class="serviceHeading">Maintenance and Safety</label>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Receive By</label>
+                                    <div class="input-group">
+                                        {{-- <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="" name="purchased_by"> --}}
+                                        <select autocomplete="off" class="input rounded h-25px" name="receive_by">
+                                            <option value="" selected disabled>Select Staff</option>
+                                            @foreach ($employee as $item)
+                                                <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Last Maintenance Date</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px datepicker" value="">
+                            </div>
+                        </div>
+                        <div class="col-6 pe-0 ">
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
+                                        <div class="serviceHead d-flex mb-2">
+                                            <div class="w-250px">
+                                                <label class="serviceHeading">Specifications</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-250px">Year of Manufacture</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off"
+                                                    class="input rounded" value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-250px">Details</label>
+                                            <div class="input-group">
+                                                <textarea required="" type="text" autocomplete="off" class="input rounded" rows="1"
+                                                    value=""></textarea>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-250px">Fuel Type</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off"
+                                                    class="input rounded" value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-250px">Operational Use</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off"
+                                                    class="input rounded" value="">
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Maintenance Schedule</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
+
+                            </div>
+                            <div class="row">
+                                <div class="col-12">
+                                    <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
+                                        <div class="serviceHead d-flex mb-2">
+                                            <div class="w-250px">
+                                                <label class="serviceHeading">Financial Details</label>
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-250px">Purchase Cost</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off"
+                                                    class="input rounded" value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-250px">Current Value</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off"
+                                                    class="input rounded" value="">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-12 d-flex mt-4">
+                                            <label class="w-250px">Asset Life Span</label>
+                                            <div class="input-group">
+                                                <input required="" type="text" autocomplete="off"
+                                                    class="input rounded" value="">
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
+
+                            </div>
+                            <div class="row">
                                 <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Condition</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Tracking Number</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
+                                    <label class="w-175px">Do you want to allocate?</label>
+                                    <div class="d-flex">
+                                        <div class="d-flex">
+                                            <input class="h-20px" type="radio" name="allocate_now2"
+                                                id="flexRadioDefault3" value="0" checked>
+                                            <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
+                                                for="flexRadioDefault3">
+                                                No
+                                            </label>
+                                        </div>
+                                        <div class="d-flex ms-3">
+                                            <input class="h-20px" type="radio" name="allocate_now2"
+                                                id="flexRadioDefault4" value="1">
+                                            <label class="form-check-label bg-transparent mt-1 fs-5 text-dark"
+                                                for="flexRadioDefault4">
+                                                Yes
+                                            </label>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
                     </div>
-                    <div class="row">
-                        <div class="col-6 pe-0">
-                            <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
-                                <div class="serviceHead d-flex mb-2">
-                                    <div class="w-150px">
-                                        <label class="serviceHeading">Financial Details</label>
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Purchase Cost</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Current Value</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Asset Life Span</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-6 d-flex justify-content-end">
-                            <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
-                                <div class="serviceHead d-flex mb-2">
-                                    <div class="w-150px">
-                                        <label class="serviceHeading">Usage Tracking</label>
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Operating Hours</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px">Mileage/Usage Count</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                                <div class="col-sm-12 d-flex mt-4">
-                                    <label class="w-150px"> Fuel Consumption</label>
-                                    <div class="input-group w-200px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px" value="">
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+
+
                 </div>
                 <div class="modal-footer pt-0">
-                    <button type="button"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
-                        <i class="fa-save fa-solid"></i></button>
+                    <button type="submit"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButton"
+                        data-bs-toggle="modal" data-bs-target="#allocateEquipmentStaff">
+                        Next
+                        <i class="fa-arrow-right fa-solid"></i>
+                    </button>
+                    <button type="submit" id="btnSubmit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                        Save
+                        <i class="fa-save fa-solid"></i>
+                    </button>
                 </div>
             </div>
         </div>
@@ -1499,74 +1383,88 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-2">
-                    <div class="row">
+                <form id="returnForm">
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <input type="hidden" name="asset_id" value="">
 
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Asset Name</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Asset Name</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off"
+                                        class="input rounded" value="" name="asset_name" readonly="">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Returned From</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Returned From</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off"
+                                        class="input rounded" value="" name="returned_from"
+                                        readonly="">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Attachment</label>
-                            <div class="input-group">
-                                <input required="" type="file" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Attachment</label>
+                                <div class="input-group">
+                                    <input required="" type="file" autocomplete="off"
+                                        class="input rounded" value="" name="return_attachment">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Department Return to</label>
-                            <div class="input-group">
-                                <select autocomplete="off" class="input rounded h-25px">
-                                    <option> </option>
-                                    <option> </option>
-                                </select>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Department Return to</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" name="department_id">
+                                        <option value="" selected disabled>Select Department</option>
+                                        @foreach ($department as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Position Return To</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Position Return To</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" name="position_id">
+                                        <option value="" selected disabled>Select Postion</option>
+                                        @foreach ($position as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Employee Return To</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Employee Return To</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" name="employee_id">
+                                        <option value="" selected disabled>Select employee</option>
+                                        @foreach ($employee as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Return Date</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off"
-                                    class="input rounded datepicker" value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Return Date</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off"
+                                        class="input rounded datepicker" value="" name="Return_Date">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Reason Of Return</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Reason Of Return</label>
+                                <div class="input-group">
+                                    <input required="" type="text" autocomplete="off"
+                                        class="input rounded" value="" name="Return_Reason">
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="modal-footer pt-0">
-                    <button type="button"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
-                        <i class="fa-save fa-solid"></i></button>
-                </div>
+                    <div class="modal-footer pt-0">
+                        <button type="submit" id="returnsubmit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
@@ -1584,38 +1482,44 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-2">
-                    <div class="row">
+                <form id="asset-type">
+                    @csrf
+                    <div class="modal-body py-2">
+                        <div class="row">
 
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Asset Type</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Asset Type</label>
+                                <div class="input-group">
+                                    <input required="" name="name" type="text" autocomplete="off"
+                                        class="input rounded" value="">
+                                    <span class="text-danger" id="nameError"></span>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="modal-footer pt-0">
-                    <button type="button" id="typeBackBtn"
-                        class="submitButton submitButton-red d-flex justify-content-between align-items-center"
-                        data-bs-toggle="modal" data-bs-target="#addNewAsset"><i
-                            class="fa-arrow-left fa-solid"></i> Back</button>
-                    <button type="button"
-                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
-                        <i class="fa-save fa-solid"></i></button>
-                </div>
+                    <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
+
+                    <div class="modal-footer pt-0">
+                        <button type="button" id="typeBackBtn"
+                            class="submitButton submitButton-red d-flex justify-content-between align-items-center"
+                            data-bs-toggle="modal" data-bs-target="#addNewAsset"><i
+                                class="fa-arrow-left fa-solid"></i> Back</button>
+                        <button type="submit" id="btnSubmit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
-    <div class="modal fade" id="allocateStaff" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
-        aria-hidden="true">
+    <div class="modal fade" id="addEquipmentsNewType" tabindex="-1" role="dialog"
+        aria-labelledby="toddlersLabel" aria-hidden="true">
         <div class="modal-dialog" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Assign Asset
+                        Add Equipment Type
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -1623,117 +1527,243 @@
                     </button>
                 </div>
                 <div class="modal-body py-2">
-                    <div class="d-flex mt-3">
-                        <input class="h-15px w-15px" type="checkbox" name="flexCheckDefault"
-                            id="flexCheckDefault" value="">
-                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="flexCheckDefault">
-                            Asset Accountability
-                        </label>
-                    </div>
                     <div class="row">
+
                         <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Attachment</label>
+                            <label class="w-250px">Equipment Type</label>
                             <div class="input-group">
-                                <input required="" type="file" autocomplete="off" class="input rounded"
-                                    value="">
+                                <input required="" name="name" type="text" autocomplete="off"
+                                    class="input rounded" value="">
+                                <span class="text-danger" id="nameError"></span>
                             </div>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Department</label>
-                            <div class="input-group">
-                                <select autocomplete="off" class="input rounded h-25px">
-                                    <option> </option>
-                                    <option> </option>
-                                </select>
-                            </div>
+                    </div>
+                </div>
+                <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
+
+                <div class="modal-footer pt-0">
+                    <button type="button" id="typeBackBtn"
+                        class="submitButton submitButton-red d-flex justify-content-between align-items-center"
+                        data-bs-toggle="modal" data-bs-target="#addNewEquipment"><i
+                            class="fa-arrow-left fa-solid"></i> Back</button>
+                    <button type="submit"
+                        class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                        <i class="fa-save fa-solid"></i></button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="modal fade" id="allocateStaff" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
+        aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <form id="assignAssetForm" enctype="multipart/form-data" class="p-4 border rounded">
+                    @csrf
+                    <input type="hidden" name="asset_id" id="asset_id" value="" />
+
+                    <div class="modal-header darkbluebg text-white px-2 py-0">
+                        <h5 class="modal-title fs-6 text-white fw-bold">
+                            <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}"
+                                height="35px">
+                            Assign Asset
+                        </h5>
+                        <button type="button" class="close w-30px rounded-circle deleteBtn"
+                            data-bs-dismiss="modal" aria-label="Close">
+                            <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                        </button>
+                    </div>
+
+                    <div class="modal-body py-2">
+                        <div class="d-flex mt-3">
+                            <input class="h-15px w-15px" type="checkbox" name="flexCheckAccountability"
+                                id="flexCheckDefault" value="1">
+                            <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
+                                for="flexCheckDefault">
+                                Asset Accountability
+                            </label>
                         </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Position</label>
-                            <div class="input-group">
-                                <select autocomplete="off" class="input rounded h-25px">
-                                    <option> </option>
-                                    <option> </option>
-                                </select>
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Attachment</label>
+                                <div class="input-group">
+                                    <input type="file" autocomplete="off" class="input rounded"
+                                        value="" name="attachmentD">
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Accountable (Staff)</label>
-                            <div class="input-group">
-                                <select autocomplete="off" class="input rounded h-25px">
-                                    <option> </option>
-                                    <option> </option>
-                                </select>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Department</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" name="department_id">
+                                        <option value="" selected disabled>Select Department</option>
+                                        @foreach ($department as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
                             </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Position</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" name="position_id">
+                                        <option value="" selected disabled>Select Postion</option>
+                                        @foreach ($position as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Accountable (Staff)</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" name="staff_id">
+                                        <option value="" selected disabled>Select Staff</option>
+                                        @foreach ($employee as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            {{-- <div class="col-sm-12 d-flex mt-4">
                             <label class="w-250px">Asset Status</label>
                             <div class="input-group">
                                 <input required="" type="text" autocomplete="off" class="input rounded"
                                     value="">
                             </div>
+                        </div> --}}
+                        </div>
+                        <div class="d-flex mt-3">
+                            <input class="h-15px w-15px" type="checkbox" name="flexCheckstaff"
+                                id="flexCheckDefault" value="1">
+                            <label class="form-check-label bg-transparent mt-0 fs-5 text-dark"
+                                for="flexCheckDefault">
+                                Asset assign to staff
+                            </label>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Attachment</label>
+                                <div class="input-group">
+                                    <input type="file" autocomplete="off" class="input rounded"
+                                        value="" name="attachmentE">
+                                </div>
+                            </div>
+
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Employee</label>
+                                <div class="input-group">
+                                    <select autocomplete="off" class="input rounded h-25px" name="employee_id">
+                                        <option value="" selected disabled>Select Employee</option>
+                                        @foreach ($employee as $item)
+                                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Assigning Date</label>
+                                <div class="input-group">
+                                    <input type="text" autocomplete="off" class="input rounded datepicker"
+                                        value="" name="assigning_date">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Review Date</label>
+                                <div class="input-group">
+                                    <input type="text" autocomplete="off" class="input rounded datepicker"
+                                        value="" name="review_date">
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-250px">Usage Purpose</label>
+                                <div class="input-group">
+                                    <input type="text" autocomplete="off" class="input rounded"
+                                        value="" name="usage_purpose">
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="d-flex mt-3">
-                        <input class="h-15px w-15px" type="checkbox" name="flexCheckDefault"
-                            id="flexCheckDefault" value="">
-                        <label class="form-check-label bg-transparent mt-0 fs-5 text-dark" for="flexCheckDefault">
-                            Asset assign to staff
-                        </label>
+                    <div class="modal-footer pt-0">
+                        <button type="button"
+                            class="submitButton submitButton-red d-flex justify-content-between align-items-center"
+                            data-bs-toggle="modal" data-bs-target="#addNewAsset" id="BackBtn"><i
+                                class="fa-arrow-left fa-solid"></i> Back</button>
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
+                            <i class="fa-save fa-solid"></i></button>
                     </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="allocateEquipmentStaff" tabindex="-1" role="dialog"
+        aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white px-2 py-0">
+                    <h5 class="modal-title fs-6 text-white fw-bold">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Assign Equipment
+                    </h5>
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
+                        aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-2">
                     <div class="row">
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Attachment</label>
-                            <div class="input-group">
-                                <input required="" type="file" autocomplete="off" class="input rounded"
-                                    value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Department</label>
-                            <div class="input-group">
-                                <select autocomplete="off" class="input rounded h-25px">
-                                    <option> </option>
-                                    <option> </option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Position</label>
-                            <div class="input-group">
-                                <select autocomplete="off" class="input rounded h-25px">
-                                    <option> </option>
-                                    <option> </option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Employee</label>
-                            <div class="input-group">
-                                <select autocomplete="off" class="input rounded h-25px">
-                                    <option> </option>
-                                    <option> </option>
-                                </select>
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Assigning Date</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off"
-                                    class="input rounded datepicker" value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Review Date</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off"
-                                    class="input rounded datepicker" value="">
-                            </div>
-                        </div>
-                        <div class="col-sm-12 d-flex mt-4">
-                            <label class="w-250px">Usage Purpose</label>
-                            <div class="input-group">
-                                <input required="" type="text" autocomplete="off" class="input rounded"
-                                    value="">
+                        <div class="col-12 d-flex justify-content-end">
+                            <div class="row  border border-dark rounded mt-3 mb-2 py-3 px-0 w-100">
+                                <div class="serviceHead d-flex mb-2">
+                                    <div class="w-175px">
+                                        <label class="serviceHeading">Ownership and Location</label>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Asset Location</label>
+                                    <div class="input-group h-25px">
+                                        <input required="" type="text" autocomplete="off"
+                                            class="input rounded h-25px" value="">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Attachment</label>
+                                    <div class="input-group">
+                                        <input required="" type="file" autocomplete="off"
+                                            class="input rounded h-25px" value="">
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Assigned Department</label>
+                                    <div class="input-group h-25px">
+                                        <select required="" type="text" autocomplete="off"
+                                            class="input rounded h-25px" value=""></select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Assigned Position</label>
+                                    <div class="input-group h-25px">
+                                        <select required="" type="text" autocomplete="off"
+                                            class="input rounded h-25px" value=""></select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Assigned Employee</label>
+                                    <div class="input-group h-25px">
+                                        <select required="" type="text" autocomplete="off"
+                                            class="input rounded h-25px" value=""></select>
+                                    </div>
+                                </div>
+                                <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Assignment Date</label>
+                                    <div class="input-group h-25px">
+                                        <input required="" type="text" autocomplete="off"
+                                            class="input rounded h-25px datepicker" value="">
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1741,11 +1771,128 @@
                 <div class="modal-footer pt-0">
                     <button type="button"
                         class="submitButton submitButton-red d-flex justify-content-between align-items-center"
-                        data-bs-toggle="modal" data-bs-target="#addNewAsset" id="BackBtn"><i
+                        data-bs-toggle="modal" data-bs-target="#addNewEquipment" id="BackBtn"><i
                             class="fa-arrow-left fa-solid"></i> Back</button>
-                    <button type="button"
+                    <button type="submit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                         <i class="fa-save fa-solid"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="documentModal" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Document Viewer</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img id="documentImage" src="" alt="Document" class="img-fluid">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="editDocumentModal" class="modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Document</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editDocumentForm" enctype="multipart/form-data">
+                        <input type="hidden" name="assignment_id" id="documentId">
+                        <div class="mb-3">
+                            <label for="documentFile" class="form-label">Upload New File</label>
+                            <input type="file" class="form-control" name="attachmentD" id="documentFile"
+                                required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveDocument">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="uploadDocumentModal" class="modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Document</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="uploadDocumentForm" enctype="multipart/form-data">
+                        <input type="hidden" name="assignment_id" id="uploadDocumentId">
+                        <div class="mb-3">
+                            <label for="documentFile" class="form-label">Choose File</label>
+                            <input type="file" class="form-control" name="attachmentD" id="documentFile"
+                                required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="uploadDocumentButton">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="editDocumentModalE" class="modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Document</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editDocumentFormE" enctype="multipart/form-data">
+                        <input type="hidden" name="assignment_id" id="documentIdE">
+                        <div class="mb-3">
+                            <label for="documentFile" class="form-label">Upload New File</label>
+                            <input type="file" class="form-control" name="attachmentE" id="documentFile"
+                                required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveDocumentE">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="uploadDocumentModalE" class="modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Document</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="uploadDocumentFormE" enctype="multipart/form-data">
+                        <input type="hidden" name="assignment_id" id="uploadDocumentIdE">
+                        <div class="mb-3">
+                            <label for="documentFile" class="form-label">Choose File</label>
+                            <input type="file" class="form-control" name="attachmentE" id="documentFile"
+                                required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="uploadDocumentButtonE">Upload</button>
                 </div>
             </div>
         </div>
@@ -1755,12 +1902,12 @@
             $(document).ready(function() {
                 $("#flexRadioDefault2").on("change", function() {
                     if ($(this).is(":checked")) {
-                        $("#nextButton").removeClass("disabled").removeAttr("disabled");
+                        $(".nextButton").removeClass("disabled").removeAttr("disabled");
                     }
                 });
                 $("#flexRadioDefault1").on("change", function() {
                     if ($(this).is(":checked")) {
-                        $("#nextButton").addClass("disabled").attr("disabled", "true");
+                        $(".nextButton").addClass("disabled").attr("disabled", "true");
                     }
                 });
                 $('#assignToStaff').on('click', function() {
@@ -1773,7 +1920,809 @@
                     $('#BackBtn').removeClass('d-none');
                     $('#typeBackBtn').removeClass('d-none');
                 });
+                $("#asset-type").submit(function(event) {
+                    event.preventDefault();
+                    $('#nameError').text('');
+
+                    var form = $("#asset-type")[0];
+                    var formData = new FormData(form);
+                    $("#btnSubmit").prop("disabled", true)
+
+                    $.ajax({
+                        url: "{{ route('Assets.type') }}", // Ensure this line ends with a comma
+                        type: "POST",
+                        data: $(this).serialize(),
+                        success: function(response) {
+                            $('#output')
+                                .text(response.message)
+                                .fadeIn()
+                                .delay(3000)
+                                .fadeOut();
+                            $('#asset-type')[0].reset();
+                            $("#btnSubmit").prop("disabled", false);
+                            location.reload(); // Optionally refresh the table
+
+                        },
+                        error: function(xhr) {
+                            if (xhr.status === 422) {
+                                // Get validation errors from response
+                                const errors = xhr.responseJSON.errors;
+
+                                // Display error for 'name' field
+                                if (errors.name) {
+                                    $('#nameError').text(errors.name[0]); // Show the first error
+                                }
+                            }
+                            console.log(xhr);
+                            $("#btnSubmit").prop("disabled", false)
+
+                            $('#assetForm')[0].reset();
+                        }
+                    });
+                });
+            });
+        </script>
+        <script>
+            $(document).ready(function() {
+                $("#addasset").submit(function(event) {
+                    event.preventDefault(); // Prevent the default form submission
+
+                    // Prepare the form data
+                    var form = $("#addasset")[0];
+                    var formData = new FormData(form);
+
+                    $("#btnSubmit").prop("disabled",
+                        true); // Disable the submit button to prevent duplicate submissions
+                    // Add _method field for PUT requests
+                    const assetId = $('#assetId').val();
+                    if (assetId) {
+                        formData.append('_method', 'PUT'); // Laravel requires this for PUT
+                    }
+
+                    const url = assetId ? `/assets/${assetId}` : '{{ route('new.assets') }}';
+                    const method = assetId ? 'POST' : 'POST'; // Always use POST for compatibility
+
+                    $.ajax({
+                        url: url, // Laravel route
+                        type: method,
+                        data: formData,
+                        processData: false, // Prevent jQuery from automatically processing the FormData
+                        contentType: false, // Prevent jQuery from setting contentType (it needs to be multipart/form-data)
+                        success: function(response) {
+                            // Hide modal and reload DataTable
+                            $('#addNewAsset').modal('hide');
+                            $('#assetTable').DataTable().ajax.reload(null,
+                                false); // Reload without resetting pagination
+                            // Show assignment form if applicable
+                            if (response.redirect_to_assignment) {
+                                $('#asset_id').val(response.asset_id);
+                            }
+                            if (!response.redirect_to_assignment) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: assetId ? 'Updated!' : 'Added!',
+                                    text: response.message,
+                                });
+                            }
+
+                            $('#addNewAsset').modal('hide');
+
+
+                            $('#addasset')[0].reset(); // Reset the form
+
+                        },
+                        error: function(xhr) {
+                            if (xhr.status === 422) {
+                                const errors = xhr.responseJSON.errors;
+
+                                // Display validation errors
+                                if (errors.asset_name) {
+                                    $('#nameError').text(errors.asset_name[
+                                        0]); // Example error field
+                                }
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error',
+                                    text: xhr.responseJSON.message || 'An error occurred.',
+                                });
+                            }
+
+                            console.log(xhr);
+                            $("#btnSubmit").prop("disabled", false);
+                        }
+                    });
+                });
+            });
+        </script>
+
+        <script>
+            $(document).ready(function() {
+                $("#assignAssetForm").submit(function(event) {
+                    event.preventDefault(); // Prevent form from refreshing the page
+
+                    var form = $("#assignAssetForm")[0];
+                    var formData = new FormData(form); // Use FormData to capture all fields, including files
+                    $("#btnSubmit").prop("disabled", true);
+
+                    $.ajax({
+                        url: "{{ route('assign.asset') }}", // Laravel route
+                        type: "POST",
+                        data: formData,
+                        processData: false, // Prevent jQuery from processing the data
+                        contentType: false, // Use content type set by FormData
+                        success: function(response) {
+                            console.log(response.message);
+                            $("#btnSubmit").prop("disabled", false);
+                            $('#assetTable').DataTable().ajax.reload(null,
+                                false); // Reload without resetting pagination
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Updated!',
+                                text: response.message,
+                            });
+                        },
+                        error: function(xhr) {
+                            if (xhr.status === 422) {
+                                // Handle validation errors
+                                const errors = xhr.responseJSON.errors;
+                                console.log(errors); // Log errors to the console
+                                // Optionally display errors on the form
+                            } else {
+                                console.error("Error: " + xhr.responseText); // Log other errors
+                            }
+                            $("#btnSubmit").prop("disabled", false);
+                        }
+                    });
+                });
+            });
+        </script>
+
+        <script>
+            $(document).ready(function() {
+                $('#assetTable').DataTable({
+                    processing: true,
+                    serverSide: true,
+                    ajax: "{{ route('asset.assignments.data') }}",
+                    columns: [{
+                            data: 'id',
+                            name: 'id'
+                        },
+                        {
+                            data: 'asset_id',
+                            name: 'asset_id',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'asset_type',
+                            name: 'asset_type',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'asset_name',
+                            name: 'asset_name',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'brand',
+                            name: 'brand',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'model',
+                            name: 'model',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'serial_number',
+                            name: 'serial_number',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'details',
+                            name: 'details',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'purchase_date',
+                            name: 'purchase_date',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'warranty_expiry_date',
+                            name: 'warranty_expiry_date',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'purchase_cost',
+                            name: 'purchase_cost',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'condition',
+                            name: 'condition',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'current_location',
+                            name: 'current_location',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'authorised_by',
+                            name: 'authorised_by',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'order_by',
+                            name: 'order_by',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'receive_by',
+                            name: 'receive_by',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'department',
+                            name: 'department',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'position',
+                            name: 'position',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'employee',
+                            name: 'employee',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'documentD',
+                            name: 'documentD',
+                            render: function(data, type, row) {
+                                if (data && data !== 'N/A') {
+                                    return `
+                          <div class="btn-group btn-group-sm" role="group">
+                              <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
+                              <button class="editBtn w-45px editDocument" data-id="${row.id}">Edit</button>
+                              <button class="deleteBtn w-45px deleteDocument" data-id="${row.id}">Delete</button>
+                          </div>`;
+                                } else {
+                                    return `<button class="blueBtn rounded uploadDocument" data-id="${row.id}">Upload</button>`;
+                                }
+                            },
+                            defaultContent: '',
+                        },
+                        {
+                            data: 'asset_status',
+                            name: 'asset_status',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'assigned_by',
+                            name: 'assigned_by',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'department',
+                            name: 'department',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'position',
+                            name: 'position',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'employee',
+                            name: 'employee',
+                            defaultContent: 'N/A'
+                        },
+
+                        {
+                            data: 'documentE',
+                            name: 'documentE',
+                            render: function(data, type, row) {
+                                if (data && data !== 'N/A') {
+                                    return `
+                <div class="btn-group btn-group-sm" role="group">
+                    <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
+                    <button class="editBtn w-45px editDocumentE" data-id="${row.id}">Edit</button>
+                    <button class="deleteBtn w-45px deleteDocumentE" data-id="${row.id}">Delete</button>
+                </div>`;
+                                } else {
+                                    return `<button class="blueBtn rounded uploadDocumentE" data-id="${row.id}">Upload</button>`;
+                                }
+                            },
+                            defaultContent: '',
+                        },
+                        // { data: 'documentE', name: 'document', defaultContent: `<button class="blueBtn rounded">Upload</button>` },
+                        {
+                            data: 'assignment_date',
+                            name: 'assignment_date',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'review_date',
+                            name: 'review_date',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'usage_purpose',
+                            name: 'usage_purpose',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'asset_location',
+                            name: 'asset_location',
+                            defaultContent: 'N/A'
+                        },
+                        {
+                            data: 'action',
+                            name: 'action',
+                            render: function(data, type, row) {
+                                // Check if the asset is assigned
+                                if (row.is_assigned) {
+                                    return `
+                <div class="btn-group btn-group-sm" role="group">
+                    <button class="editBtn editasset rounded-start w-45px" data-id="${row.id}">Edit</button>
+                    <button class="darkbluebg text-white border-0 w-65px" data-bs-toggle="modal" data-bs-target="#UnassignStaff">Unassign</button>
+                    <button class="deleteBtn deleteasset rounded-end w-45px" data-id="${row.id}">Delete</button>
+                </div>`;
+                                } else {
+                                    return `
+                <div class="btn-group btn-group-sm" role="group">
+                    <button class="editBtn editasset rounded-start w-45px" data-id="${row.id}">Edit</button>
+                    <button class="darkbluebg text-white border-0 w-65px" data-bs-toggle="modal" data-bs-target="#allocateStaff" id="assignToStaff">Assign</button>
+                    <button class="deleteBtn deleteasset rounded-end w-45px" data-id="${row.id}">Delete</button>
+                </div>`;
+                                }
+                            },
+                            defaultContent: ''
+                        }
+                    ]
+                });
+                var table = $('#assetTable').DataTable();
+
+                $('#search-input').on('keyup', function() {
+                    table.search(this.value).draw();
+                });
+            });
+
+
+
+            $(document).on('click', '.editasset', function() {
+                const assetId = $(this).data('id'); // Get the asset ID from the button
+
+                // Update modal title
+                $('#addEditModalTitle').text('Edit Asset');
+
+                // Fetch asset details
+                $.ajax({
+                    url: `/assets/${assetId}`, // Adjust this URL as per your routes
+                    type: 'GET',
+                    success: function(response) {
+                        // Populate form fields
+                        $('#assetId').val(response.id);
+                        $('select[name="asset_type"]').val(response.asset_type).trigger(
+                            'change'); // Use trigger for Select2
+                        $('input[name="asset"]').val(response.asset_id);
+                        $('input[name="asset_name"]').val(response.asset_name);
+                        $('input[name="brand"]').val(response.brand);
+                        $('input[name="model"]').val(response.model);
+                        $('input[name="serial_number"]').val(response.serial_number);
+                        $('textarea[name="details"]').val(response.details);
+                        $('input[name="purchase_date"]').val(response.purchase_date);
+                        $('input[name="warranty_expiry_date"]').val(response.warranty_expiry_date);
+                        $('input[name="purchase_cost"]').val(response.purchase_cost);
+                        $('input[name="condition"]').val(response.condition);
+                        $('select[name="current_location"]').val(response.current_location).trigger(
+                            'change');
+                        $('select[name="authorised_by"]').val(response.authorised_by).trigger('change');
+                        $('select[name="order_by"]').val(response.order_by).trigger('change');
+                        $('select[name="receive_by"]').val(response.receive_by).trigger('change');
+                        $(`input[name="allocate_now"][value="${response.allocate_now}"]`).prop('checked',
+                            true);
+                    },
+                    error: function(xhr) {
+                        console.error('Error fetching asset details:', xhr);
+                    }
+                });
+
+                // Open the modal
+                $('#addNewAsset').modal('show');
+            });
+
+            $('#addNewAsset').on('show.bs.modal', function(event) {
+                const button = $(event.relatedTarget); // Button that triggered the modal
+
+                if (button.hasClass('addNewBtn')) { // If "Add New Asset" button is clicked
+                    $('#addEditModalTitle').text('Add New Asset');
+                    $('#addasset')[0].reset(); // Reset the form
+                    $('#assetId').val(''); // Clear the asset ID
+                }
+            });
+
+            $('#assetTable').on('click', '.deleteasset', function() {
+                const assetId = $(this).data('id'); // Get the asset ID from the button's data-id attribute
+
+                // Confirm deletion
+                if (confirm('Are you sure you want to delete this asset?')) {
+                    // Send AJAX request to delete the asset
+                    $.ajax({
+                        url: `/assets/${assetId}`, // Your API endpoint for deleting assets
+                        type: 'DELETE',
+                        success: function(response) {
+                            // alert(response.message); // Show success message
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Deleted!',
+                                text: response.message,
+                            });
+                            $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
+                        },
+                        error: function(xhr) {
+                            alert('Error: Unable to delete the asset.');
+                        }
+                    });
+                }
+            });
+
+            $(document).ready(function() {
+                // Handle Unassign button click
+                $('#assetTable').on('click', 'button[data-bs-target="#UnassignStaff"]', function() {
+                    // Get the row data from DataTable
+                    const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
+
+                    // Populate the modal fields with the row data
+                    $('#UnassignStaff').find('input[name="asset_name"]').val(rowData.asset_name);
+                    $('#UnassignStaff').find('input[name="returned_from"]').val(rowData.employee);
+                    $('#UnassignStaff').find('input[name="asset_id"]').val(rowData.id);
+                    // Open the modal (Bootstrap automatically handles this via data-bs-target)
+                });
+
+                // Handle Assign button click
+                $('#assetTable').on('click', 'button#assignToStaff', function() {
+                    // Get the row data from DataTable
+                    const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
+
+                    // Populate the Assign modal fields with the row data
+                    $('#allocateStaff').find('input[name="asset_name"]').val(rowData.asset_name);
+                    $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id);
+
+                    // Open the modal (Bootstrap automatically handles this via data-bs-target)
+                });
+            });
+
+            $('#returnsubmit').on('click', function() {
+                const formData = new FormData($('#returnForm')[0]);
+                $("#returnsubmit").prop("disabled", true)
+
+                $.ajax({
+                    url: '/return-Form',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        $("#returnsubmit").prop("disabled", false)
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Assigned!',
+                            text: response.message,
+                        });
+                        // alert('Document Unassigne successfully!');
+                        $('#UnassignStaff').modal('hide');
+                        $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
+                    },
+                    error: function(xhr) {
+                        alert('Error updating the document.');
+                    },
+                });
+            });
+            // $(document).on('click', '.editDocuments', function () {
+            //     const id = $(this).data('id');
+            //     console.log('Edit document for ID:', id);
+            // });
+            $(document).on('click', '.editDocumentE', function() {
+                const id = $(this).data('id');
+                $('#documentIdE').val(id);
+                console.log('Edit document for ID:', id);
+                $('#editDocumentModalE').modal('show');
+            });
+
+            $('#saveDocumentE').on('click', function() {
+                const formData = new FormData($('#editDocumentFormE')[0]);
+
+                $.ajax({
+                    url: '/edit-documentE',
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        // alert('Document updated successfully!');
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Updated!',
+                            text: response.message,
+                        });
+                        $('#editDocumentModal').modal('hide');
+                        $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
+                    },
+                    error: function(xhr) {
+                        alert('Error updating the document.');
+                    },
+                });
+            });
+            $(document).on('click', '.deleteDocumentE', function() {
+                const id = $(this).data('id');
+                console.log('Delete document for ID:', id);
+
+                // Show SweetAlert confirmation dialog
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Perform the delete operation via AJAX
+                        $.ajax({
+                            url: `/asset-assignment/${id}/delete-documentE`, // Backend route for deleting the document
+                            type: 'DELETE',
+                            success: function(response) {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Deleted!',
+                                    text: response.message,
+                                });
+                                $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
+                            },
+                            error: function(xhr) {
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error!',
+                                    text: 'There was an error deleting the document.',
+                                });
+                            },
+                        });
+                    }
+                });
+            });
+            // $(document).on('click', '.deleteDocumentE', function () {
+            //     const id = $(this).data('id');
+            //     console.log('Edit document for ID:', id);
+
+            //     if (confirm('Are you sure you want to delete this document?')) {
+            //         $.ajax({
+            //             url: `/asset-assignment/${id}/delete-documentE`, // Backend route for deleting the document
+            //             type: 'DELETE',
+            //             success: function (response) {
+            //                 Swal.fire({
+            //                     icon: 'success',
+            //                     title:'Deleted!',
+            //                     text: response.message,
+            //                 });                $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
+            //             },
+            //             error: function (xhr) {
+            //                 alert('Error deleting the document.');
+            //             },
+            //         });
+            //     }
+            // });
+
+            $(document).on('click', '.uploadDocumentE', function() {
+                const id = $(this).data('id');
+                console.log('Upload document for ID:', id);
+
+                // Set the assignment ID in the hidden input
+                $('#uploadDocumentIdE').val(id);
+
+                // Show the modal
+                $('#uploadDocumentModalE').modal('show');
+            });
+
+            // Handle the file upload form submission
+            $('#uploadDocumentButtonE').on('click', function() {
+                const formData = new FormData($('#uploadDocumentFormE')[0]);
+
+                $.ajax({
+                    url: '/upload-documentE', // Backend route for upload
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        $('#uploadDocumentModalE').modal('hide');
+
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Uploaded!',
+                            text: response.message,
+                        });
+                        $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
+                    },
+                    error: function(xhr) {
+                        alert('Error uploading the document.');
+                    },
+                });
+            });
+
+
+            $(document).on('click', '.viewDocument', function() {
+                const url = $(this).data('url');
+                $('#documentImage').attr('src', url);
+                $('#documentModal').modal('show');
+            });
+
+            $(document).on('click', '.editDocument', function() {
+                const id = $(this).data('id');
+                $('#documentId').val(id); // Populate the modal form with the document ID
+                $('#editDocumentModal').modal('show');
+            });
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+            // Save updated document
+            $('#saveDocument').on('click', function() {
+                const formData = new FormData($('#editDocumentForm')[0]);
+
+                $.ajax({
+                    url: '/edit-document', // Backend route for editing
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        $('#editDocumentModal').modal('hide');
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'updated!',
+                            text: response.message,
+                        });
+                        $('#assetTable').DataTable().ajax.reload();
+                        // location.reload(); // Optionally refresh the table
+                    },
+                    error: function(xhr) {
+                        alert('Error updating the document.');
+                    },
+                });
+            });
+
+            // $(document).on('click', '.deleteDocument', function () {
+            //     const id = $(this).data('id');
+            //     console.log('Edit document for ID:', id);
+
+            //     if (confirm('Are you sure you want to delete this document?')) {
+            //         $.ajax({
+            //             url: `/asset-assignment/${id}/delete-document`,
+            //             type: 'DELETE',
+            //             success: function (response) {
+            //                 alert(response.message);
+            //                 $('#assetTable').DataTable().ajax.reload();
+
+            //                 // location.reload(); // Refresh the table after deletion
+            //             },
+            //             error: function (xhr) {
+            //                 alert('Error deleting the document.');
+            //             },
+            //         });
+            //     }
+            // });
+            $(document).on('click', '.deleteDocument', function() {
+                const id = $(this).data('id');
+                console.log('Delete document for ID:', id);
+
+                // Use Swal for confirmation
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: 'Do you really want to delete this document? This action cannot be undone.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Yes, delete it!',
+                    cancelButtonText: 'Cancel',
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            url: `/asset-assignment/${id}/delete-document`,
+                            type: 'DELETE',
+                            success: function(response) {
+                                // Show success popup
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'Deleted!',
+                                    text: response.message,
+                                });
+
+                                // Reload the DataTable
+                                $('#assetTable').DataTable().ajax.reload();
+                            },
+                            error: function(xhr) {
+                                // Show error popup
+                                Swal.fire({
+                                    icon: 'error',
+                                    title: 'Error!',
+                                    text: 'Failed to delete the document. Please try again.',
+                                });
+                            },
+                        });
+                    }
+                });
+            });
+            $(document).on('click', '.uploadDocument', function() {
+                const id = $(this).data('id');
+                console.log('Upload document for ID:', id);
+
+                // Set the assignment ID in the hidden input
+                $('#uploadDocumentId').val(id);
+
+                // Show the modal
+                $('#uploadDocumentModal').modal('show');
+            });
+
+            // Handle the file upload form submission
+            $('#uploadDocumentButton').on('click', function() {
+                const formData = new FormData($('#uploadDocumentForm')[0]);
+
+                $.ajax({
+                    url: '/upload-document', // Backend route for upload
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Uploaded!',
+                            text: response.message,
+                        });
+                        // alert('Document uploaded successfully!');
+                        $('#uploadDocumentModal').modal('hide');
+                        $('#assetTable').DataTable().ajax.reload();
+
+                    },
+                    error: function(xhr) {
+                        alert('Error uploading the document.');
+                    },
+                });
+            });
+        </script>
+
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                const assetTypeDropdown = document.querySelector('select[name="asset_type"]');
+                const assetIdInput = document.querySelector('input[name="asset"]');
+
+                assetTypeDropdown.addEventListener('change', function() {
+                    const assetType = assetTypeDropdown.value;
+
+                    if (assetType) {
+                        // Make an AJAX request to fetch the next asset ID
+                        fetch(`/get-next-asset-id/${assetType}`)
+                            .then(response => response.json())
+                            .then(data => {
+                                if (data.nextAssetId) {
+                                    // Update the input field with the next asset ID
+                                    assetIdInput.value = data.nextAssetId;
+                                }
+                            })
+                            .catch(error => console.error('Error fetching asset ID:', error));
+                    } else {
+                        assetIdInput.value = ''; // Clear input if no asset type is selected
+                    }
+                });
             });
         </script>
     @endpush
+
+
 </x-default-layout>

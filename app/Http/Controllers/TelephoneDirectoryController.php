@@ -1,61 +1,57 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Models\Department;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\TelephoneDirectory;
-use App\Models\HRM\Department;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 
 class TelephoneDirectoryController extends Controller
 {
     public function indexAirlines()
     {
-        // Fetch the airlines directly from the Airline model
+        $departments = Department::select( 'id','name')->get();
         $airlines = Airline::select('id', 'name', 'iata', 'icao')->get();
-        $telephoneData = TelephoneDirectory::all();
+        $telephoneData = TelephoneDirectory::with(['airline', 'department', 'airport'])->get();
 
-        $departments = Department::select(columns: 'id','name')->get();
                $tab = 'airlines';
 
         // Return the view with the correct airlines data
-        return view('pages.apps.telephone-directory.index', compact('airlines','telephoneData','departments'))
+        return view('pages.apps.telephone-directory.index', compact('airlines','departments','telephoneData'))
                ->with('type', 'Airline')  // Pass 'type' variable
                ->with('tab', $tab);  // Pass 'tab' variable
-    }
-
-    public function store(Request $request)
+    }public function store(Request $request)
     {
-        \Log::info('Received Request Data:', $request->all());
-
-        $request->validate([
-            'airline_id' => 'nullable|exists:airlines,id',
-            'name' => 'required|string',
+        Log::info('Request Data: ', $request->all());
+        // Validate the incoming request
+        $validatedData = $request->validate([
+            'airline_id' => 'required|exists:airline,id',
+            'department_id' => 'required|exists:departments,id',
             'phone_number' => 'required|string',
             'email' => 'required|email',
-            'address' => 'required|string',
-            'type' => 'required|string',
+            'location' => 'nullable|string',
         ]);
 
-        try {
-            $telephoneDirectory = TelephoneDirectory::create([
-                'airline_id' => $request->airline_id,
-                'name' => $request->name,
-                'phone_number' => $request->phone_number,
-                'email' => $request->email,
-                'address' => $request->address,
-                'type' => $request->type,
-            ]);
-
-            \Log::info('Data Saved:', $telephoneDirectory->toArray());
-
-            return response()->json(['success' => true, 'data' => $telephoneDirectory], 201);
-        } catch (\Exception $e) {
-            \Log::error('Error in Saving Data: ' . $e->getMessage());
-            return response()->json(['success' => false, 'error' => $e->getMessage()], 500);
-        }
+        $telephoneDirectory = TelephoneDirectory::create([
+            'airline_id' => $validatedData['airline_id'],
+            'department_id' => $validatedData['department_id'],
+            'name' => $validatedData['name'],
+            'phone_number' => $validatedData['phone_number'],
+            'email' => $validatedData['email'],
+            'location' => $validatedData['location'],
+            'type' => $validatedData['type'],
+        ]);
+        
+        Log::info('Telephone Directory Entry Created: ', $telephoneDirectory->toArray());
+        // Return success response
+        return response()->json(['success' => true, 'data' => $telephoneDirectory]);
     }
+
+
+
 
 
 

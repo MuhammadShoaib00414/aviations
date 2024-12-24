@@ -98,12 +98,12 @@
                             @foreach ($telephoneData as $index => $data)
                                 <tr>
                                     <td>{{ $index + 1 }}</td>
-                                    <td class="text-start">{{ $data->name }}</td>
-                                    <td>{{ optional($data->airline)->iata ?? '' }}</td>
-                                    <td>{{ $data->address }}</td>
-                                    <td>{{ $data->department ?? '' }}</td>
+                                    <td class="text-start">{{ optional($data->airline)->name }}</td>
+                                    <td class="text-start">{{ optional($data->airline)->iata }}</td>
+                                    <td>{{ $data->location }}</td>
+                                    <td>{{ optional($data->department)->name }}</td>
                                     <td>{{ $data->phone_number }}</td>
-                                    <td class="text-start">{{ $data->email }}</td>
+                                    <td>{{ $data->email }}</td>
                                     <td class="text-center">
                                         <div class="btn-group btn-group-sx" role="group">
                                             <button type="button" class="editBtn rounded-start"
@@ -114,6 +114,7 @@
                                     </td>
                                 </tr>
                             @endforeach
+
                         </tbody>
 
 
@@ -234,7 +235,8 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <form id="addAirlineNumberForm">
+                <form id="addAirlineNumberForm" method="post" action="/telephone/directory/airlines/store">
+                    @csrf
                     <div class="modal-body py-2">
                         <div class="row">
                             <div class="col-sm-12 d-flex mt-4">
@@ -265,16 +267,12 @@
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-175px">Department</label>
-                                <select name="department" class="input rounded">
-                                    @if (isset($departments))
+                                <select name="departments" class="input rounded" id="departments">
                                     @foreach ($departments as $department)
                                         <option value="{{ $department->id }}">
                                             {{ $department->name }}
                                         </option>
                                     @endforeach
-                                @else
-                                    <p>No airlines available.</p>
-                                @endif
                                 </select>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -288,7 +286,7 @@
                         </div>
                     </div>
                     <div class="modal-footer pt-0">
-                        <button
+                        <button type="submit"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"
                             id="saveAirlineNumber">Save<i class="fa-save fa-solid"></i></button>
                     </div>
@@ -494,60 +492,36 @@
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
     <script>
         $(document).ready(function() {
-            $('#saveButton').on('click', function(e) {
-                e.preventDefault();
+            $('#addAirlineNumberForm').on('submit', function(e) {
+                e.preventDefault(); // Prevent default form submission
+
                 const formData = {
-                    airline_id: $('#airline_id').val(), // Get selected airline ID
-                    name: $('#airline_id option:selected').text(),
+                    airline_id: $('#airline_id').val(),
+                    department_id: $('#departments').val(),
+                    name: $('#airline_id option:selected').text(), // Extract the airline name
                     phone_number: $('input[name="phone"]').val(),
                     email: $('input[name="email"]').val(),
-                    address: $('input[name="location"]').val(),
+                    location: $('input[name="location"]').val(), // Corrected to use 'location'
                     type: 'airline',
-                    _token: $('meta[name="csrf-token"]').attr('content')
+                    _token: $('meta[name="csrf-token"]').attr('content'),
                 };
-
-                console.log('Form Data:', formData); // Log form data for debugging
 
                 $.ajax({
                     type: 'POST',
-                    url: '/telephone-directory/store',
+                    url: '/telephone/directory/airlines/store', // Correct the URL if necessary
                     data: formData,
                     success: function(response) {
                         console.log('Success Response:', response);
                         alert('Data saved successfully!');
-                        updateAirlineTable(response.data);
+                        $('#addairlineNum').modal('hide');
                     },
-                    error: function(xhr, status, error) {
+                    error: function(xhr) {
                         console.error('Error Response:', xhr.responseText);
                         alert('Failed to save data.');
                     }
+                    console.log(formData)
                 });
             });
-
-
-
-            function updateAirlineTable(data) {
-                const newRow = `
-        <tr>
-            <td>${data.id}</td>
-            <td class="text-start">${data.name}</td>
-            <td>${data.iata || ''}</td>
-            <td>${data.address}</td>
-            <td>${data.department || ''}</td>
-            <td>${data.phone_number}</td>
-            <td class="text-start">${data.email}</td>
-            <td class="text-center">
-                <div class="btn-group btn-group-sx" role="group">
-                    <button type="button" class="editBtn rounded-start" data-id="${data.id}">Edit</button>
-                    <button type="button" class="deleteBtn rounded-end" data-id="${data.id}">Delete</button>
-                </div>
-            </td>
-        </tr>
-    `;
-
-                $('table tbody').append(newRow);
-            }
-
         });
     </script>
 @endpush
