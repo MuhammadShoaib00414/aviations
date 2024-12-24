@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\Models\Admin\Airline;
+use App\Models\Admin\Airport;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -12,8 +14,9 @@ class StaffAirport extends Model
     protected $table = 'staff_airport';
 
     protected $fillable = [
-        'user_id',
+        'employee_id',
         'airport_id',
+        'airline_id',
     ];
 
     /**
@@ -27,6 +30,11 @@ class StaffAirport extends Model
     /**
      * Relationship with Airport.
      */
+    public function airline()
+    {
+        return $this->belongsTo(Airline::class, 'airline_id');
+    }
+
     public function airport()
     {
         return $this->belongsTo(Airport::class, 'airport_id');

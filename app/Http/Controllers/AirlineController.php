@@ -2484,18 +2484,28 @@ class AirlineController extends Controller
                 ->pluck('staff_id')
                 ->toArray();
 
-            $employees = Employee::with('user')
-                ->whereIn('user_id', $staffAirlineSlaIds)
-                ->distinct()
-                ->get();
+            $staffAirlineSla = DB::table('staff_airport')
+                ->where('airline_id', $id)
+                ->groupBy('employee_id')
+                ->pluck('employee_id')
+                ->toArray(); 
 
+            $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();    
+
+
+            $employees = Employee::with('user')
+            ->whereIn('user_id', $employees_ids)
+            ->distinct()
+            ->get();
+           
+                
             $employees_airports = DB::table('client_airport_airline_mapping as caam')
                 ->join('airports as a', 'caam.airport_id', '=', 'a.id')
                 ->join('users as u', 'u.airport_id', '=', 'a.id')
                 ->join('hrm_employees as e', 'e.user_id', '=', 'u.id')
                 ->select('e.id as employee_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
                 ->where('caam.airline_id', $airlineId)
-                ->whereNotIn('u.id', $staffAirlineSlaIds)
+                ->whereNotIn('u.id', $employees_ids)
                 ->get();
 
 
@@ -2939,6 +2949,10 @@ class AirlineController extends Controller
 
         return response()->json($data);
     }
+
+
+
+    
 
 
 
