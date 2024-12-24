@@ -2,7 +2,7 @@
 
 namespace App\Models\HRM;
 
-use App\Models\Sla;
+use App\Models\Admin\Sla;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Admin\Flight;
@@ -39,7 +39,12 @@ class StaffSequence extends Model
 
     public function slaService()
     {
-        return $this->belongsTo(AirlineSlaService::class, 'sla_id', 'id');
+        return $this->belongsTo(AirlineSlaService::class, 'sla_id');
+    }
+
+    public function airlineSla()
+    {
+        return $this->belongsTo(Sla::class, 'sla_id');
     }
     
     public function flight()

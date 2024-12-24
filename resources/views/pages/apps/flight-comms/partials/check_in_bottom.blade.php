@@ -453,13 +453,16 @@
                         <tr>
                             <td>
                                 <div class="input-group">
+                                    @php
+                                        $selectedStaffIds = $lastCkin ? json_decode($lastCkin->ckin_staff, true) ?? [] : [];
+                                    @endphp
 {{--                                    <input type="text" name="text" autocomplete="off"--}}
 {{--                                        class="input rounded mb-1" id="ckin_staff">--}}
 {{--                                    <label class="user-label">CKIN STAFF</label>--}}
 
                                     <select class="input rounded mb-1 multiselect" id="ckin_staff" name="ckin_staff[]" multiple>
                                         @foreach ($staffs as $staff)
-                                            <option value="{{ $staff->id }}">
+                                            <option value="{{ $staff->id }}" {{ in_array($staff->id, $selectedStaffIds) ? 'selected' : '' }}>
                                                 {{ $staff->name }}
                                             </option>
                                         @endforeach
@@ -506,8 +509,7 @@
                         <tr>
                             <td>
                                 <div class="input-group mb-2">
-                                    <textarea type="text" name="text" autocomplete="off" class="input rounded" rows="2" id="spvr_remarks">
-                                          {{!empty( $lastCkin ) ? $lastCkin->spvr_remark : ''}}</textarea>
+                                    <textarea type="text" name="text" autocomplete="off" class="input rounded" rows="2" id="spvr_remarks">{{!empty( $lastCkin ) ? $lastCkin->spvr_remark : ''}}</textarea>
                                     <label class="user-label">SPVR RMKS</label>
                                 </div>
                             </td>
@@ -526,8 +528,7 @@
                 <table class=" inline-table h-175px w-100">
                     <thead>
                         <tr>
-                            <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
-                                Booked Pax</th>
+                            <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">Booked Pax</th>
                         </tr>
                         <tr>
                             <th></th>
@@ -571,42 +572,63 @@
                     </thead>
                     <tbody>
                         <tr>
+                            @php
+                                $booked_pax_row1_total = 0;
+                            @endphp
                             <td class="fs-9 text-dark text-nowrap">
                                 {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $flight_details['flight']['pax_a_booked'] }}" id="pax_a_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_a_booked'] }}" id="pax_a_booked">
+                                @php
+                                    $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_a_booked'])
+                                        ? $flight_details['flight']['pax_a_booked']
+                                        : 0;
+                                @endphp
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $flight_details['flight']['pax_c_booked'] }}" id="pax_c_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_c_booked'] }}" id="pax_c_booked">
+                                @php
+                                    $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_c_booked'])
+                                        ? $flight_details['flight']['pax_c_booked']
+                                        : 0;
+                                @endphp
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $flight_details['flight']['pax_w_booked'] }}" id="pax_w_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_w_booked'] }}" id="pax_w_booked">
+                                @php
+                                    $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_w_booked'])
+                                        ? $flight_details['flight']['pax_w_booked']
+                                        : 0;
+                                @endphp
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $flight_details['flight']['pax_y_booked'] }}" id="pax_y_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_y_booked'] }}" id="pax_y_booked">
+
+                                @php
+                                    $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_y_booked'])
+                                        ? $flight_details['flight']['pax_y_booked']
+                                        : 0;
+                                @endphp
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="" id="">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $booked_pax_row1_total }}" id="">
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $flight_details['flight']['pax_inf_booked'] }}" id="pax_inf_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_inf_booked'] }}" id="pax_inf_booked">
                             </td>
                         </tr>
 
                         <tr>
+                            @php
+                                $booked_pax_row2_total = 0;
+                            @endphp
                             @if ($flight_details['flight']['sector_ldm'] != '[]')
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="fs-9 text-dark text-nowrap">
@@ -625,6 +647,11 @@
                                             class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
                                             id="pax_a_booked_sector">
                                     </td>
+                                    @php
+                                        $booked_pax_row2_total += is_numeric($item->pax_a_booked)
+                                            ? $item->pax_a_booked
+                                            : 0;
+                                    @endphp
                                 @endforeach
                             @else
                                 <td class="border-0 text-center">
@@ -642,6 +669,11 @@
                                             class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
                                             id="pax_c_booked_sector">
                                     </td>
+                                    @php
+                                        $booked_pax_row2_total += is_numeric($item->pax_c_booked)
+                                            ? $item->pax_c_booked
+                                            : 0;
+                                    @endphp
                                 @endforeach
                             @else
                                 <td class="border-0 text-center">
@@ -659,6 +691,12 @@
                                             class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
                                             id="pax_w_booked_sector">
                                     </td>
+
+                                    @php
+                                        $booked_pax_row2_total += is_numeric($item->pax_w_booked)
+                                            ? $item->pax_w_booked
+                                            : 0;
+                                    @endphp
                                 @endforeach
                             @else
                                 <td class="border-0 text-center">
@@ -676,6 +714,12 @@
                                             class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
                                             id="pax_y_booked_sector">
                                     </td>
+
+                                    @php
+                                        $booked_pax_row2_total += is_numeric($item->pax_y_booked)
+                                            ? $item->pax_y_booked
+                                            : 0;
+                                    @endphp
                                 @endforeach
                             @else
                                 <td class="border-0 text-center">
@@ -688,7 +732,7 @@
                             @if ($flight_details['flight']['sector_ldm'] != '[]')
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="border-0 text-center">
-                                        <input type="text" name="text" value="" autocomplete="off"
+                                        <input type="text" name="text" value="{{ $booked_pax_row2_total }}" autocomplete="off"
                                             class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
                                             id="">
                                     </td>
@@ -718,6 +762,9 @@
                             @endif
                         </tr>
                         <tr>
+                            @php
+                                $booked_pax_final_total = 0;
+                            @endphp
                             <td class="fs-9 text-dark text-nowrap">Total</td>
                             @php
                                 $total_value = 0;
@@ -729,10 +776,11 @@
                                 $total_value += is_numeric($flight_details['flight']['pax_a_booked'])
                                     ? $flight_details['flight']['pax_a_booked']
                                     : 0;
+
+                                 $booked_pax_final_total += $total_value;
                             @endphp
                             <td class="border-0 text-center">
-                                <input type="text" name="text"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}" autocomplete="off"
+                                <input type="text" name="text" placeholder="-" value="{{ $total_value == 0 ? '' : $total_value }}" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
                             </td>
                             <td class="border-0 text-center">
@@ -748,9 +796,9 @@
                                     $total_value += is_numeric($flight_details['flight']['pax_c_booked'])
                                         ? $flight_details['flight']['pax_c_booked']
                                         : 0;
+                                     $booked_pax_final_total += $total_value;
                                 @endphp
-                                <input type="text" name="text"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}" autocomplete="off"
+                                <input type="text" name="text" placeholder="-" value="{{ $total_value == 0 ? '' : $total_value }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                             </td>
                             <td class="border-0 text-center">
@@ -766,9 +814,11 @@
                                     $total_value += is_numeric($flight_details['flight']['pax_w_booked'])
                                         ? $flight_details['flight']['pax_w_booked']
                                         : 0;
+
+                                     $booked_pax_final_total += $total_value;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}"
+                                    value="{{ $total_value == 0 ? '' : $total_value }}" placeholder="-" 
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                             </td>
                             <td class="border-0 text-center">
@@ -784,28 +834,18 @@
                                     $total_value += is_numeric($flight_details['flight']['pax_y_booked'])
                                         ? $flight_details['flight']['pax_y_booked']
                                         : 0;
+
+                                    $booked_pax_final_total += $total_value;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    value="{{ $total_value == 0 ? '' : $total_value }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-">
                             </td>
                             <td class="border-0 text-center">
-                                {{-- @php
-                                    $total_value = 0;
-                                    if ($flight_details['flight']['sector_ldm'] != '[]') {
-                                        foreach ($flight_details['flight']['sector_ldm'] as $item) {
-                                            $total_value += is_numeric($item['pax_inf_booked'])
-                                                ? $item['pax_inf_booked']
-                                                : 0;
-                                        }
-                                    }
-                                    $total_value += is_numeric($flight_details['flight']['pax_inf_booked'])
-                                        ? $flight_details['flight']['pax_inf_booked']
-                                        : 0;
-                                @endphp --}}
+
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    value="{{ $booked_pax_final_total == 0 ? '' : $booked_pax_final_total }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-">
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -822,8 +862,8 @@
                                         : 0;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    value="{{ $total_value == 0 ? '' : $total_value }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-">
                             </td>
                         </tr>
 
@@ -971,7 +1011,22 @@
 
                             </td>
                             <td class="border-0 text-center">
-                                <input type="text" name="text" value="" autocomplete="off"
+                                <?php
+                                $actual_pax_row1_total = 0;
+
+                                $actual_pax_row1_total += $flight_details['flight']['pax_a_actual'] != '' && $flight_details['flight']['pax_a_actual'] != '-' ? $flight_details['flight']['pax_a_actual'] : 0;
+
+                                $actual_pax_row1_total += $flight_details['flight']['pax_c_actual'] != '' && $flight_details['flight']['pax_c_actual'] != '-' ? $flight_details['flight']['pax_c_actual'] : 0;
+
+                                $actual_pax_row1_total += $flight_details['flight']['pax_w_actual'] != '' && $flight_details['flight']['pax_w_actual'] != '-' ? $flight_details['flight']['pax_w_actual'] : 0;
+
+                                if ($flight_details['airline']['flag_mvt_ldm'] == 1) {
+                                    $actual_pax_row1_total += $flight_details['flight']['pax_mvt_total'] != '' && $flight_details['flight']['pax_mvt_total'] != '-' ? $flight_details['flight']['pax_mvt_total'] : 0;
+                                } else {
+                                    $actual_pax_row1_total += $flight_details['flight']['pax_y_actual'] != '' && $flight_details['flight']['pax_y_actual'] != '-' ? $flight_details['flight']['pax_y_actual'] : 0;
+                                }
+                                ?>
+                                <input type="text" name="text" value="{{ $actual_pax_row1_total }}" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
                             </td>
                             <td class="border-0 text-center">
@@ -987,7 +1042,9 @@
                             </td>
                         </tr>
                         <tr class="h-30px">
-
+                            @php
+                                $actual_pax_row2_total = 0;
+                            @endphp
                             @if ($flight_details['flight']['sector_ldm'] != '[]')
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="fs-9 text-dark text-nowrap ">
@@ -1001,6 +1058,11 @@
                             @if ($flight_details['flight']['sector_ldm'] != '[]')
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="border-0 text-center">
+                                        @php
+                                            $actual_pax_row2_total += is_numeric($item->pax_a_actual)
+                                                ? $item->pax_a_actual
+                                                : 0;
+                                        @endphp
                                         <input type="text" name="text" value="{{ $item->pax_a_actual }}"
                                             autocomplete="off"
                                             class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
@@ -1018,6 +1080,11 @@
                             @if ($flight_details['flight']['sector_ldm'] != '[]')
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="border-0 text-center">
+                                        @php
+                                            $actual_pax_row2_total += is_numeric($item->pax_c_actual)
+                                                ? $item->pax_c_actual
+                                                : 0;
+                                        @endphp
                                         <input type="text" name="text" value="{{ $item->pax_c_actual }}"
                                             autocomplete="off"
                                             class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
@@ -1035,6 +1102,11 @@
                             @if ($flight_details['flight']['sector_ldm'] != '[]')
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="border-0 text-center">
+                                        @php
+                                            $actual_pax_row2_total += is_numeric($item->pax_w_actual)
+                                                ? $item->pax_w_actual
+                                                : 0;
+                                        @endphp
                                         <input type="text" name="text" value="{{ $item->pax_w_actual }}"
                                             autocomplete="off"
                                             class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
@@ -1052,6 +1124,11 @@
                             @if ($flight_details['flight']['sector_ldm'] != '[]')
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="border-0 text-center">
+                                        @php
+                                            $actual_pax_row2_total += is_numeric($item->pax_y_actual)
+                                                ? $item->pax_y_actual
+                                                : 0;
+                                        @endphp
                                         <input type="text" name="text" value="{{ $item->pax_y_actual }}"
                                             autocomplete="off"
                                             class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
@@ -1069,7 +1146,7 @@
                             @if ($flight_details['flight']['sector_ldm'] != '[]')
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="text-center">
-                                        <input type="text" name="text" value="" autocomplete="off"
+                                        <input type="text" name="text" value="{{ $actual_pax_row2_total > 0 ? $actual_pax_row2_total : '-' }}" autocomplete="off"
                                             class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0">
                                     </td>
                                 @endforeach
@@ -1077,7 +1154,7 @@
                                 <td class="fs-9 text-dark text-nowrap text-center">
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
-                                        value="-" disabled>
+                                           value="{{ $actual_pax_row2_total > 0 ? $actual_pax_row2_total : '-' }}" disabled>
                                 </td>
                             @endif
 
@@ -1115,6 +1192,9 @@
 
                         </tr>
                         <tr class="h-30px">
+                            @php
+                                $actual_pax_row3_total = 0;
+                            @endphp
                             <td class="fs-9 text-dark text-nowrap">Total</td>
                             @php
                                 $total_value = 0;
@@ -1126,6 +1206,8 @@
                                 $total_value += is_numeric($flight_details['flight']['pax_a_actual'])
                                     ? $flight_details['flight']['pax_a_actual']
                                     : 0;
+
+                                  $actual_pax_row3_total += $total_value;
                             @endphp
                             <td class="border-0 text-center">
                                 <input type="text" name="text"
@@ -1145,6 +1227,8 @@
                                     $total_value += is_numeric($flight_details['flight']['pax_c_actual'])
                                         ? $flight_details['flight']['pax_c_actual']
                                         : 0;
+
+                                       $actual_pax_row3_total += $total_value;
                                 @endphp
                                 <input type="text" name="text"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}" autocomplete="off"
@@ -1163,6 +1247,8 @@
                                     $total_value += is_numeric($flight_details['flight']['pax_w_actual'])
                                         ? $flight_details['flight']['pax_w_actual']
                                         : 0;
+
+                                     $actual_pax_row3_total += $total_value;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}"
@@ -1181,13 +1267,15 @@
                                     $total_value += is_numeric($flight_details['flight']['pax_y_actual'])
                                         ? $flight_details['flight']['pax_y_actual']
                                         : 0;
+
+                                    $actual_pax_row3_total += $total_value;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                             </td>
                             <td class="border-0 text-center">
-                                <input type="text" name="text" autocomplete="off" value=" "
+                                <input type="text" name="text" autocomplete="off" value="{{ $actual_pax_row3_total }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                             </td>
                             <td class="border-0 text-center">
@@ -1215,6 +1303,9 @@
                             </td>
                         </tr>
                         <tr class="h-30px">
+                            @php
+                                $actual_pax_row4_total = 0;
+                            @endphp
                             <td class="fs-9 text-dark">Available</td>
                             <td class="border-0 text-center">
                                 @php
@@ -1230,10 +1321,15 @@
                                         ? $flight_details['flight']['pax_a_actual']
                                         : 0;
                                 @endphp
+
+                                @php
+                                    $result = intval($flight_details['flight']['capacity_f']) - $total_value;
+                                    $actual_pax_row4_total += $result;
+                                @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                     @php
-$result = intval($flight_details['flight']['capacity_f']) - $total_value; @endphp
+                                     $result = intval($flight_details['flight']['capacity_f']) - $total_value; @endphp
                                     value="{{ $result == 0 ? '-' : $result }}">
                             </td>
                             <td class="border-0 text-center">
@@ -1251,16 +1347,25 @@ $result = intval($flight_details['flight']['capacity_f']) - $total_value; @endph
                                         : 0;
                                 @endphp
                                 @if ($flight_details['flight']['capacity_j'] == null)
+
+                                    @php
+                                        $result = intval($flight_details['flight']['capacity_c']) - $total_value;
+                                        $actual_pax_row4_total += $result;
+                                    @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         @php
-$result = intval($flight_details['flight']['capacity_c']) - $total_value; @endphp
+                                        $result = intval($flight_details['flight']['capacity_c']) - $total_value; @endphp
                                         value="{{ $result == 0 ? '-' : $result }}">
                                 @else
+                                    @php
+                                        $result = intval($flight_details['flight']['capacity_j']) - $total_value;
+                                        $actual_pax_row4_total += $result;
+                                    @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         @php
-$result = intval($flight_details['flight']['capacity_j']) - $total_value; @endphp
+                                        $result = intval($flight_details['flight']['capacity_j']) - $total_value; @endphp
                                         value="{{ $result == 0 ? '-' : $result }}">
                                 @endif
 
@@ -1280,16 +1385,24 @@ $result = intval($flight_details['flight']['capacity_j']) - $total_value; @endph
                                         : 0;
                                 @endphp
                                 @if ($flight_details['flight']['capacity_s'] == null)
+                                    @php
+                                        $result = intval($flight_details['flight']['capacity_w']) - $total_value;
+                                        $actual_pax_row4_total += $result;
+                                    @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         @php
-$result = intval($flight_details['flight']['capacity_w']) - $total_value; @endphp
+                                        $result = intval($flight_details['flight']['capacity_w']) - $total_value; @endphp
                                         value="{{ $result == 0 ? '-' : $result }}">
                                 @else
+                                    @php
+                                        $result = intval($flight_details['flight']['capacity_s']) - $total_value;
+                                        $actual_pax_row4_total += $result;
+                                    @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         @php
-$result = intval($flight_details['flight']['capacity_s']) - $total_value; @endphp
+                                        $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endphp
                                         value="{{ $result == 0 ? '-' : $result }}">
                                 @endif
                             </td>
@@ -1309,21 +1422,33 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
 
                                 @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                    @php
+                                        $actual_pax_row4_total +=
+                                            intval($flight_details['flight']['capacity_y']) - $total_value;
+                                    @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         value="{{ intval($flight_details['flight']['capacity_y']) - $total_value }}">
                                 @elseif($flight_details['flight']['capacity_m'] == null)
+                                    @php
+                                        $actual_pax_row4_total +=
+                                            intval($flight_details['flight']['capacity_y']) - $total_value;
+                                    @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         value="{{ intval($flight_details['flight']['capacity_y']) - $total_value }}">
                                 @else
+                                    @php
+                                        $actual_pax_row4_total +=
+                                            intval($flight_details['flight']['capacity_m']) - $total_value;
+                                    @endphp
                                     <input type="text" name="text" autocomplete="off"
                                         class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                         value="{{ intval($flight_details['flight']['capacity_m']) - $total_value }}">
                                 @endif
                             </td>
                             <td class="border-0 text-center">
-                                <input type="text" name="text" autocomplete="off" value=" "
+                                <input type="text" name="text" autocomplete="off" value="{{ $actual_pax_row4_total }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                             </td>
                             <td class="border-0 text-center">
@@ -1369,8 +1494,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
             <tr style="width: 40%;">
                 <td class="px-3 pt-2 border border-0 d-flex">
                     <div class="input-group mb-2">
-                        <textarea type="text" name="text" autocomplete="off" class="input rounded" id="flight_special"
-                            rows="2">{{ $flight_details['flight']['flight_special'] }}</textarea>
+                        <textarea type="text" name="text" autocomplete="off" class="input rounded" id="flight_special" rows="2">{{ $flight_details['flight']['flight_special'] }}</textarea>
                         <label class="user-label">SPECIALS</label>
                     </div>
                 </td>
@@ -1535,29 +1659,47 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                     </thead>
                     <tbody>
                         <tr class="h-30px">
+                            @php
+                                $pax_type_row1_total = 0;
+                            @endphp
                             <td class="fs-9 text-dark text-nowrap ">
                                 {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}
                             </td>
                             <td class="border-0 text-center">
-
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                     value="{{ $flight_details['flight']['pax_adults_actual'] }}"
                                     id="pax_adults_actual">
 
+                                @php
+                                    $pax_type_row1_total += is_numeric(
+                                        $flight_details['flight']['pax_adults_actual'],
+                                    )
+                                        ? $flight_details['flight']['pax_adults_actual']
+                                        : 0;
+                                @endphp
                             </td>
                             <td class="border-0 text-center">
-
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                     value="{{ $flight_details['flight']['pax_m_actual'] }}" id="pax_m_actual">
 
+                                @php
+                                    $pax_type_row1_total += is_numeric($flight_details['flight']['pax_m_actual'])
+                                        ? $flight_details['flight']['pax_m_actual']
+                                        : 0;
+                                @endphp
                             </td>
                             <td class="border-0 text-center">
 
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                     value="{{ $flight_details['flight']['pax_f_actual'] }}" id="pax_f_actual">
+                                @php
+                                    $pax_type_row1_total += is_numeric($flight_details['flight']['pax_f_actual'])
+                                        ? $flight_details['flight']['pax_f_actual']
+                                        : 0;
+                                @endphp
 
                             </td>
                             <td class="border-0 text-center">
@@ -1565,13 +1707,18 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                     value="{{ $flight_details['flight']['pax_ch_actual'] }}" id="pax_ch_actual">
+                                @php
+                                    $pax_type_row1_total += is_numeric($flight_details['flight']['pax_ch_actual'])
+                                        ? $flight_details['flight']['pax_ch_actual']
+                                        : 0;
+                                @endphp
 
                             </td>
                             <td class="border-0 text-center">
 
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="">
+                                       value="{{ $pax_type_row1_total == 0 ? '-' : $pax_type_row1_total }}" disabled>
 
                             </td>
                             <td class="border-0 text-center">
@@ -1591,7 +1738,9 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                             </td>
                         </tr>
                         <tr class="h-30px">
-
+                            @php
+                                $pax_type_row2_total = 0;
+                            @endphp
                             @if ($flight_details['flight']['sector_ldm'] != '[]')
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="fs-9 text-dark text-nowrap">
@@ -1612,6 +1761,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             id="pax_adults_actual_sector">
                                     </td>
+
+                                    @php
+                                        $pax_type_row2_total += is_numeric($item->pax_adults_actual)
+                                            ? $item->pax_adults_actual
+                                            : 0;
+                                    @endphp
                                 @endforeach
                             @else
                                 <td class="fs-9 text-dark text-nowrap text-center">
@@ -1629,6 +1784,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             id="pax_m_actual_sector">
                                     </td>
+
+                                    @php
+                                        $pax_type_row2_total += is_numeric($item->pax_m_actual)
+                                            ? $item->pax_m_actual
+                                            : 0;
+                                    @endphp
                                 @endforeach
                             @else
                                 <td class="fs-9 text-dark text-nowrap text-center">
@@ -1646,6 +1807,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             id="pax_f_actual_sector">
                                     </td>
+
+                                    @php
+                                        $pax_type_row2_total += is_numeric($item->pax_f_actual)
+                                            ? $item->pax_f_actual
+                                            : 0;
+                                    @endphp
                                 @endforeach
                             @else
                                 <td class="fs-9 text-dark text-nowrap text-center">
@@ -1663,6 +1830,11 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
                                             id="pax_ch_actual_sector">
                                     </td>
+                                    @php
+                                        $pax_type_row2_total += is_numeric($item->pax_ch_actual)
+                                            ? $item->pax_ch_actual
+                                            : 0;
+                                    @endphp
                                 @endforeach
                             @else
                                 <td class="fs-9 text-dark text-nowrap text-center">
@@ -1675,7 +1847,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                             @if ($flight_details['flight']['sector_ldm'] != '[]')
                                 @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                     <td class="border-0 text-center">
-                                        <input type="text" name="text" value="" autocomplete="off"
+                                        <input type="text" name="text" value="{{ $pax_type_row2_total == 0 ? '-' : $pax_type_row2_total }}" autocomplete="off"
                                             class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                                     </td>
                                 @endforeach
@@ -1721,6 +1893,10 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
 
                         </tr>
                         <tr class="h-30px">
+                            @php
+                                $pax_type_totals = 0;
+                            @endphp
+
                             <td class="fs-9 text-dark text-nowrap ">Total</td>
                             @php
                                 $total_value = 0;
@@ -1734,11 +1910,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 $total_value += is_numeric($flight_details['flight']['pax_adults_actual'])
                                     ? $flight_details['flight']['pax_adults_actual']
                                     : 0;
+                                  $pax_type_totals += $total_value;
                             @endphp
                             <td class="border-0 text-center">
                                 <input type="text" name="text"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0" disabled>
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -1753,10 +1930,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     $total_value += is_numeric($flight_details['flight']['pax_m_actual'])
                                         ? $flight_details['flight']['pax_m_actual']
                                         : 0;
+
+                                     $pax_type_totals += $total_value;
                                 @endphp
                                 <input type="text" name="text"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -1771,10 +1950,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     $total_value += is_numeric($flight_details['flight']['pax_f_actual'])
                                         ? $flight_details['flight']['pax_f_actual']
                                         : 0;
+
+                                     $pax_type_totals += $total_value;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -1789,10 +1970,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     $total_value += is_numeric($flight_details['flight']['pax_ch_actual'])
                                         ? $flight_details['flight']['pax_ch_actual']
                                         : 0;
+
+                                     $pax_type_totals += $total_value;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -1808,9 +1991,10 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                         ? $flight_details['flight']['pax_inf_actual']
                                         : 0;
                                 @endphp
-                                <input type="text" name="text" autocomplete="off" value=" "
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                <input type="text" name="text" autocomplete="off" value="{{ $pax_type_totals == 0 ? '-' : $pax_type_totals }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
+                            {{--total--}}
                             <td class="border-0 text-center">
                                 @php
                                     $total_value = 0;
@@ -1827,7 +2011,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     value="{{ $total_value == 0 ? '-' : $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -1844,7 +2028,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                         : 0;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off" value=""
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" disabled>
                             </td>
                         </tr>
                     </tbody>
@@ -1870,11 +2054,14 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                         <td class="border-0">OC</td>
                         <td class="border-0">OD</td>
                         <td class="border-0">OE</td>
-                        <td class="border-0">OF</td>
+                        <td class="border-0">Total</td>
                     </tr>
                 </thead>
                 <tbody>
                     <tr class="h-30px">
+                        @php
+                            $zone_seating_row1_total = 0;
+                        @endphp
                         <td class="fs-9 text-dark text-nowrap">
                             {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}
                         </td>
@@ -1884,6 +2071,14 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                 value="{{ $flight_details['flight']['zone_seating']['oa'] }}" id="oa">
 
+                            @php
+                                $zone_seating_row1_total += is_numeric(
+                                    $flight_details['flight']['zone_seating']['oa'],
+                                )
+                                    ? $flight_details['flight']['zone_seating']['oa']
+                                    : 0;
+                            @endphp
+
                         </td>
                         <td class="border-0 text-center">
 
@@ -1891,12 +2086,27 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                 value="{{ $flight_details['flight']['zone_seating']['ob'] }}" id="ob">
 
+                            @php
+                                $zone_seating_row1_total += is_numeric(
+                                    $flight_details['flight']['zone_seating']['ob'],
+                                )
+                                    ? $flight_details['flight']['zone_seating']['ob']
+                                    : 0;
+                            @endphp
+
                         </td>
                         <td class="border-0 text-center">
 
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                 value="{{ $flight_details['flight']['zone_seating']['oc'] }}" id="oc">
+                            @php
+                                $zone_seating_row1_total += is_numeric(
+                                    $flight_details['flight']['zone_seating']['oc'],
+                                )
+                                    ? $flight_details['flight']['zone_seating']['oc']
+                                    : 0;
+                            @endphp
 
                         </td>
                         <td class="border-0 text-center">
@@ -1905,24 +2115,41 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                 value="{{ $flight_details['flight']['zone_seating']['od'] }}" id="od">
 
+                            @php
+                                $zone_seating_row1_total += is_numeric(
+                                    $flight_details['flight']['zone_seating']['od'],
+                                )
+                                    ? $flight_details['flight']['zone_seating']['od']
+                                    : 0;
+                            @endphp
+
                         </td>
                         <td class="border-0 text-center">
 
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                 value="{{ $flight_details['flight']['zone_seating']['oe'] }}" id="oe">
+                            @php
+                                $zone_seating_row1_total += is_numeric(
+                                    $flight_details['flight']['zone_seating']['oe'],
+                                )
+                                    ? $flight_details['flight']['zone_seating']['oe']
+                                    : 0;
+                            @endphp
 
                         </td>
                         <td class="border-0 text-center">
 
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value=" " id=" ">
+                                   value="{{ $zone_seating_row1_total == 0 ? '-' : $zone_seating_row1_total }}" id=" " disabled>
 
                         </td>
                     </tr>
                     <tr class="h-30px">
-
+                        @php
+                            $zone_seating_row2_total = 0;
+                        @endphp
                         @if ($flight_details['flight']['sector_ldm'] != '[]')
                             @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                 <td class="fs-9 text-dark text-nowrap">
@@ -1943,6 +2170,9 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                         id="oa_sector">
                                 </td>
+                                @php
+                                    $zone_seating_row2_total += is_numeric($item->oa) ? $item->oa : 0;
+                                @endphp
                             @endforeach
                         @else
                             <td class="border-0 text-center">
@@ -1961,6 +2191,9 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                         id="ob_sector">
                                 </td>
+                                @php
+                                    $zone_seating_row2_total += is_numeric($item->ob) ? $item->ob : 0;
+                                @endphp
                             @endforeach
                         @else
                             <td class="border-0 text-center">
@@ -1979,6 +2212,9 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                         id="oc_sector">
                                 </td>
+                                @php
+                                    $zone_seating_row2_total += is_numeric($item->oc) ? $item->oc : 0;
+                                @endphp
                             @endforeach
                         @else
                             <td class="border-0 text-center">
@@ -1997,6 +2233,9 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                         id="od_sector">
                                 </td>
+                                @php
+                                    $zone_seating_row2_total += is_numeric($item->od) ? $item->od : 0;
+                                @endphp
                             @endforeach
                         @else
                             <td class="border-0 text-center">
@@ -2015,6 +2254,9 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                         id="oe_sector">
                                 </td>
+                                @php
+                                    $zone_seating_row2_total += is_numeric($item->oe) ? $item->oe : 0;
+                                @endphp
                             @endforeach
                         @else
                             <td class="border-0 text-center">
@@ -2026,9 +2268,9 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                         @if ($flight_details['flight']['sector_ldm'] != '[]')
                             @foreach ($flight_details['flight']['sector_ldm'] as $item)
                                 <td class="border-0 text-center">
-                                    <input type="text" name="text" value=" " autocomplete="off"
+                                    <input type="text" name="text" value="{{ $zone_seating_row2_total == 0 ? '-' : $zone_seating_row2_total }}" autocomplete="off"
                                         class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                        id=" ">
+                                        id=" " >
                                 </td>
                             @endforeach
                         @else
@@ -2041,6 +2283,9 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
 
                     </tr>
                     <tr class="h-30px">
+                        @php
+                            $zone_seating_total = 0;
+                        @endphp
                         <td class="fs-9 text-dark">Total</td>
                         <td class="border-0 text-center">
                             @php
@@ -2053,10 +2298,11 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 $total_value += is_numeric($flight_details['flight']['zone_seating']['oa'])
                                     ? $flight_details['flight']['zone_seating']['oa']
                                     : 0;
+                                 $zone_seating_total += $total_value;
                             @endphp
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                         </td>
                         <td class="border-0 text-center">
                             @php
@@ -2069,10 +2315,11 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 $total_value += is_numeric($flight_details['flight']['zone_seating']['ob'])
                                     ? $flight_details['flight']['zone_seating']['ob']
                                     : 0;
+                                 $zone_seating_total += $total_value;
                             @endphp
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                         </td>
                         <td class="border-0 text-center">
                             @php
@@ -2085,10 +2332,11 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 $total_value += is_numeric($flight_details['flight']['zone_seating']['oc'])
                                     ? $flight_details['flight']['zone_seating']['oc']
                                     : 0;
+                                 $zone_seating_total += $total_value;
                             @endphp
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                         </td>
                         <td class="border-0 text-center">
                             @php
@@ -2101,10 +2349,11 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 $total_value += is_numeric($flight_details['flight']['zone_seating']['od'])
                                     ? $flight_details['flight']['zone_seating']['od']
                                     : 0;
+                                $zone_seating_total += $total_value;
                             @endphp
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                         </td>
                         <td class="border-0 text-center">
                             @php
@@ -2117,10 +2366,11 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 $total_value += is_numeric($flight_details['flight']['zone_seating']['oe'])
                                     ? $flight_details['flight']['zone_seating']['oe']
                                     : 0;
+                                 $zone_seating_total += $total_value;
                             @endphp
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                value="{{ $total_value == 0 ? '-' : $total_value }}" disabled>
                         </td>
                         <td class="border-0 text-center">
                             {{-- @php
@@ -2136,7 +2386,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                         @endphp --}}
                             <input type="text" name="text" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                value="{{ $total_value == 0 ? '-' : $total_value }}">
+                                   value="{{ $zone_seating_total == 0 ? '-' : $zone_seating_total }}" disabled>
                         </td>
                     </tr>
                 </tbody>
@@ -2189,6 +2439,9 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                         </tr>
                     <tbody>
                         <tr class="h-30px">
+                            @php
+                                $payload_total = 0;
+                            @endphp
                             <td class="fs-9 text-dark text-nowrap border-">
                                 {{ $flight_details['departure_airport']['iata_code'] }}-{{ $flight_details['arrival_airport']['iata_code'] }}
                             </td>
@@ -2200,6 +2453,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="cargo_pcs">
 
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['cargo_pcs'])
+                                        ? $flight_details['flight']['cargo_pcs']
+                                        : 0;
+                                @endphp
+
                             </td>
                             <td class="text-center">
 
@@ -2207,6 +2466,11 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     value="{{ $flight_details['flight']['cargo'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="cargo">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['cargo'])
+                                        ? $flight_details['flight']['cargo']
+                                        : 0;
+                                @endphp
 
                             </td>
                             <td class="ps-5 text-center">
@@ -2215,6 +2479,11 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     value="{{ $flight_details['flight']['baggage_pcs'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="baggage_pcs">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['baggage_pcs'])
+                                        ? $flight_details['flight']['baggage_pcs']
+                                        : 0;
+                                @endphp
 
                             </td>
                             <td class="text-center">
@@ -2223,6 +2492,11 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     value="{{ $flight_details['flight']['baggage'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="baggage">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['baggage'])
+                                        ? $flight_details['flight']['baggage']
+                                        : 0;
+                                @endphp
 
                             </td>
                             <td class="ps-5 text-center">
@@ -2231,6 +2505,11 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     value="{{ $flight_details['flight']['mail_pcs'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="mail_pcs">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['mail_pcs'])
+                                        ? $flight_details['flight']['mail_pcs']
+                                        : 0;
+                                @endphp
 
                             </td>
                             <td class="text-center">
@@ -2239,6 +2518,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     value="{{ $flight_details['flight']['mail'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="mail">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['mail'])
+                                        ? $flight_details['flight']['mail']
+                                        : 0;
+                                @endphp
+                            </td>
 
                             <td class="ps-5 text-center">
 
@@ -2246,6 +2531,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     value="{{ $flight_details['flight']['eic_pcs'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="eic_pcs">
+                                    @php
+                                        $payload_total += is_numeric($flight_details['flight']['eic_pcs'])
+                                            ? $flight_details['flight']['eic_pcs']
+                                            : 0;
+                                    @endphp
+                            </td>
 
 
                             <td class="text-center">
@@ -2254,6 +2545,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     value="{{ $flight_details['flight']['eic'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="eic">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['eic'])
+                                        ? $flight_details['flight']['eic']
+                                        : 0;
+                                @endphp
+                            </td>
 
                             <td class="ps-5 text-center">
 
@@ -2261,6 +2558,12 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     value="{{ $flight_details['flight']['transit_pcs'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="transit_pcs">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['transit_pcs'])
+                                        ? $flight_details['flight']['transit_pcs']
+                                        : 0;
+                                @endphp
+                            </td>
 
 
                             <td class="text-center">
@@ -2269,11 +2572,19 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                     value="{{ $flight_details['flight']['transit'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
                                     id="transit">
+                                @php
+                                    $payload_total += is_numeric($flight_details['flight']['transit'])
+                                        ? $flight_details['flight']['transit']
+                                        : 0;
+                                @endphp
+                            </td>
+
 
                             <td class="ps-3">
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $flight_details['flight']['cmp_total_wt'] }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8">
+                                    value="{{ $payload_total }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8" disabled>
+
                             </td>
                         </tr>
                         <tr class="h-30px">
@@ -2497,7 +2808,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="text-center">
@@ -2517,7 +2828,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="ps-5 text-center">
@@ -2537,7 +2848,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="text-center">
@@ -2557,7 +2868,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="ps-5 text-center">
@@ -2577,7 +2888,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="text-center">
@@ -2597,7 +2908,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
 
@@ -2618,7 +2929,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="text-center">
@@ -2638,7 +2949,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
                             <td class="ps-5 text-center">
@@ -2658,7 +2969,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
 
 
@@ -2679,7 +2990,7 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
-                                    value="{{ $total_value }}">
+                                    value="{{ $total_value }}" disabled>
                             </td>
                             <td class="ps-3">
                                 @php
@@ -2699,8 +3010,9 @@ $result = intval($flight_details['flight']['capacity_s']) - $total_value; @endph
                                         : 0;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1">
+                                    value="{{ $payload_total }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8 ps-1"
+                                  disabled>
                             </td>
 
                         </tr>

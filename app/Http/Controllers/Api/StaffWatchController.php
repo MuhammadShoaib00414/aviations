@@ -386,7 +386,7 @@ class StaffWatchController extends Controller
         $firstQuery = DB::table('flights')
                         ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
                         ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
-                        ->select('flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id','airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req','airline_sla_services.dep_staff_req','flights.itinerary','flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time','flights.flight_info','flights.airline_id','airline_sla_services.abbr','airline_sla_services.id AS service_id','airline_sla_services.departure_service','airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service','airline_sla_services.dep_release_time','airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+                        ->select('airline_sla.service_id as airline_sla_service_id','flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id','airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req','airline_sla_services.dep_staff_req','flights.itinerary','flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time','flights.flight_info','flights.airline_id','airline_sla_services.abbr','airline_sla_services.id AS service_id','airline_sla_services.departure_service','airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service','airline_sla_services.dep_release_time','airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
                         ->where('flights.id', $flight_id)
                         ->where('flights.departure_airport_id', $airport_id)
                         ->where('airline_sla.airport_id', $airport_id)
@@ -397,7 +397,7 @@ class StaffWatchController extends Controller
         $secondQuery = DB::table('flights')
                 ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
                 ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
-                ->select('flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+                ->select('airline_sla.service_id as airline_sla_service_id', 'flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
                 ->where('flights.id', $flight_id)
                 ->where('flights.arrival_airport_id', $airport_id)
                 ->where('airline_sla.airport_id', $airport_id)
@@ -408,7 +408,7 @@ class StaffWatchController extends Controller
         $thirdQuery = DB::table('flights')
                 ->join('airline_sla', 'flights.airline_id', '=', 'airline_sla.airline_id')
                 ->join('airline_sla_services', 'airline_sla.id', '=', 'airline_sla_services.airline_sla_id')
-                ->select('flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
+                ->select('airline_sla.service_id as airline_sla_service_id', 'flights.id as flight_id', 'airline_sla_services.turn_report_type', 'airline_sla_services.turn_release_type', 'airline_sla_services.turn_release_time', 'airline_sla_services.turn_report_time', 'flights.master_id', 'airline_sla_services.turn_staff_req', 'airline_sla_services.arr_staff_req', 'airline_sla_services.dep_staff_req', 'flights.itinerary', 'flights.scheduled_arrival_time', 'flights.sta', 'flights.eta', 'flights.ata', 'flights.std', 'flights.etd', 'flights.atd', 'flights.scheduled_departure_time', 'flights.flight_info', 'flights.airline_id', 'airline_sla_services.abbr', 'airline_sla_services.id AS service_id', 'airline_sla_services.departure_service', 'airline_sla_services.arrival_service', 'airline_sla_services.turnaround_service', 'airline_sla_services.dep_release_time', 'airline_sla_services.dep_report_time', 'airline_sla_services.arr_report_time', 'airline_sla_services.arr_release_time', 'airline_sla_services.arr_report_type', 'airline_sla_services.arr_release_type', 'airline_sla_services.dep_report_type', 'airline_sla_services.dep_release_type')
                 ->where('flights.id', $flight_id)
                 ->where('flights.departure_airport_id', $airport_id)
                 ->where('airline_sla.airport_id', $airport_id)
@@ -426,14 +426,12 @@ class StaffWatchController extends Controller
                             ->first();
 
         $employees = Employee::with('user.staffAirlineServices')
-                        ->whereHas('user', function ($query) use ($airport_id, $airline_id) {
-                            $query->where('airport_id', $airport_id)
-                                ->whereHas('staffAirlineServices', function ($query) use ($airline_id) {
-                                    $query->where('airline_id', $airline_id);
-                                });
-                        })
+                                ->whereHas('user.staffAirlineServices', function ($query) use ($airline_id, $airport_id) {
+                                    $query->where('airline_id', $airline_id)->where('airport_id', $airport_id)->where('service_id', '!=', Null);
+                                })
                             ->orderBy('first_name')
                             ->get();
+
         return view('partials.modals.add_staff_form_popup', compact('flights', 'employees', 'airport_name', 'flight_id', 'roster', 'startDate', 'endDate'));
 
     }
@@ -733,7 +731,9 @@ class StaffWatchController extends Controller
         $roster_services = StaffSequence::where('is_active', 1)
                                         ->where('airport_id', $airport_id)
                                         ->where('row','!=', null)
-                                        ->whereBetween('date', [$startDate, $endDate])->get();
+                                        ->whereBetween('date', [$startDate, $endDate])
+                                        ->orderBy('row')
+                                        ->get();
 
         if ($roster_services) {
             foreach ($roster_services as $roster_service) {
@@ -853,14 +853,13 @@ class StaffWatchController extends Controller
         //        $staffSequence=StaffSequence::where('row',Null)->where('date', $date)->orderBy('flight_id')->orderBy('sla_time_in')->get();
 
 
-        // // Fetch services ordered by flight and time
-        $services = StaffSequence::where('row', Null)->where('date', $date)
-            ->orderBy('flight_id')
-            ->orderBy('sla_time_in')
-            ->get();
+        // // // Fetch services ordered by flight and time
+        // $services = StaffSequence::with('airlineSla')->where('row', Null)->where('date', $date)
+        //     ->orderBy('sla_time_in')
+        //     ->get();
 
-         $rows = []; // Array to store row data
-         $rowCounter = 1; // Start row numbering at 1
+        //  $rows = []; // Array to store row data
+        //  $rowCounter = 1; // Start row numbering at 1
 
         // foreach ($services as $service) {
         //     $timeIn = Carbon::parse($service->sla_time_in);
@@ -910,78 +909,436 @@ class StaffWatchController extends Controller
 
 
 
-        // Function to calculate the total time for a row, including any gaps
-        function calculateRowTotalTime($row)
-        {
-            $totalTime = 0;
-            $lastEndTime = null;
 
-            foreach ($row as $service) {
-                $startTime = Carbon::parse($service->sla_time_in);
-                $endTime = Carbon::parse($service->sla_time_out);
 
-                // Add gap time between services if there was a previous service
-                if ($lastEndTime && $startTime->gt($lastEndTime)) {
-                    $totalTime += $startTime->diffInMinutes($lastEndTime);
-                }
 
-                // Add service duration
-                $totalTime += $startTime->diffInMinutes($endTime);
-                $lastEndTime = $endTime;
-            }
 
-            return $totalTime / 60; // Convert total time to hours
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        // // Fetch services ordered by flight and time
+        // $services = StaffSequence::with('airlineSla')->where('row', Null)->where('date', $date)
+        // ->orderBy('sla_time_in')
+        // ->get();
+
+        // $rows = []; // Array to store row data
+        // $rowCounter = 1; // Start row numbering at 1
+
+
+        // // Function to calculate the total time for a row, including any gaps
+        // function calculateRowTotalTime($row)
+        // {
+        //     $totalTime = 0;
+        //     $lastEndTime = null;
+
+        //     foreach ($row as $service) {
+        //         $startTime = Carbon::parse($service->sla_time_in);
+        //         $endTime = Carbon::parse($service->sla_time_out);
+
+        //         // Add gap time between services if there was a previous service
+        //         if ($lastEndTime && $startTime->gt($lastEndTime)) {
+        //             $totalTime += $startTime->diffInMinutes($lastEndTime);
+        //         }
+
+        //         // Add service duration
+        //         $totalTime += $startTime->diffInMinutes($endTime);
+        //         $lastEndTime = $endTime;
+        //     }
+
+        //     return $totalTime / 60; // Convert total time to hours
+        // }
+
+        // // Inside your loop for assigning services
+        // foreach ($services as $service) {
+        //     $timeIn = Carbon::parse($service->sla_time_in);
+        //     $timeOut = Carbon::parse($service->sla_time_out);
+
+        //     $assignedRow = null;
+
+        //     // Check existing rows for availability based on time and 8-hour max limit
+        //     foreach ($rows as $rowNumber => $row) {
+        //         $rowTotalTime = calculateRowTotalTime($row);
+        //         $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+        //         // If adding this service would exceed the 8-hour limit, move to the next row
+        //         if (($rowTotalTime + $newServiceTime) <= 8) {
+        //             $isOverlap = false;
+
+        //             foreach ($row as $assignedService) {
+        //                 $existingIn = Carbon::parse($assignedService->sla_time_in);
+        //                 $existingOut = Carbon::parse($assignedService->sla_time_out);
+
+        //                 if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
+        //                     $isOverlap = true;
+        //                     break;
+        //                 }
+        //             }
+
+        //             if (!$isOverlap) {
+        //                 $assignedRow = $rowNumber;
+        //                 break;
+        //             }
+        //         }
+        //     }
+
+        //     // If no suitable row is found or time exceeds 8 hours, create a new row
+        //     if (is_null($assignedRow)) {
+        //         $assignedRow = $rowCounter++;
+        //         $rows[$assignedRow] = [];
+        //     }
+
+        //     $rows[$assignedRow][] = $service;
+
+        //     // Update the database with the row assignment
+        //     DB::table('staff_sequences')
+        //         ->where('id', $service->id)
+        //         ->update(['row' => $assignedRow]);
+        // }
+
+        // echo "Services have been assigned to rows, avoiding overlaps and exceeding 8 hours per row.";
+
+        // Fetch services ordered by flight and time
+        // $services = StaffSequence::with('slaService.airlineSla')
+        //     // ->whereHas('slaService.airlineSla', function ($query)  {
+        //     //     $query->where('service_id','!=',38);
+        //     // })
+        //     ->where('row', null)
+        //     ->where('date', $date)
+        //     ->orderBy('sla_time_in')
+        //     ->get();
+
+
+// use Carbon\Carbon;
+
+// // Fetch services ordered by flight and time
+// $services = StaffSequence::with('slaService.airlineSla')
+//     ->where('row', null)
+//     ->where('date', $date)
+//     ->orderBy('sla_time_in')
+//     ->get();
+
+// $rows = []; // Array to store row data
+// $rowCounter = 1; // Start row numbering at 1
+
+// // Function to calculate the total time for a row, including gaps
+// function calculateRowTotalTime($row)
+// {
+//     $totalTime = 0;
+//     $lastEndTime = null;
+
+//     foreach ($row as $service) {
+//         $startTime = Carbon::parse($service->sla_time_in);
+//         $endTime = Carbon::parse($service->sla_time_out);
+
+//         // Add gap time between services if there was a previous service
+//         if ($lastEndTime && $startTime->gt($lastEndTime)) {
+//             $totalTime += $startTime->diffInMinutes($lastEndTime);
+//         }
+
+//         // Add service duration
+//         $totalTime += $startTime->diffInMinutes($endTime);
+//         $lastEndTime = $endTime;
+//     }
+
+//     return $totalTime / 60; // Convert total time to hours
+// }
+
+// // Function to check for time overlaps
+// function isOverlap($timeIn, $timeOut, $row)
+// {
+//     foreach ($row as $assignedService) {
+//         $existingIn = Carbon::parse($assignedService->sla_time_in);
+//         $existingOut = Carbon::parse($assignedService->sla_time_out);
+
+//         // Check if the times overlap
+//         if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
+//             return true;
+//         }
+//     }
+//     return false;
+// }
+
+// // Function to check if a row contains services with a specific service_id
+// function containsSpecificService($row, $serviceId)
+// {
+//     foreach ($row as $service) {
+//         if ($service->slaService->airlineSla->service_id == $serviceId) {
+//             return true;
+//         }
+//     }
+//     return false;
+// }
+
+// foreach ($services as $service) {
+//     $timeIn = Carbon::parse($service->sla_time_in);
+//     $timeOut = Carbon::parse($service->sla_time_out);
+//     $serviceId = $service->slaService->airlineSla->service_id;
+
+//     $assignedRow = null;
+
+//     // Handle service_id == 37
+//     if ($serviceId == 37) {
+//         // Check for rows containing only services with service_id == 37
+//         foreach ($rows as $rowNumber => $row) {
+//             if (containsSpecificService($row, 37) && !isOverlap($timeIn, $timeOut, $row)) {
+//                 $rowTotalTime = calculateRowTotalTime($row);
+//                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+//                 if (($rowTotalTime + $newServiceTime) <= 8) {
+//                     $assignedRow = $rowNumber;
+//                     break;
+//                 }
+//             }
+//         }
+
+//         // If no suitable row found, create a new row
+//         if (is_null($assignedRow)) {
+//             $assignedRow = $rowCounter++;
+//             $rows[$assignedRow] = [];
+//         }
+//     }
+//     // Handle service_id == 38 or 57
+//     elseif (in_array($serviceId, [38, 57])) {
+//         // Check for rows containing only services with service_id == 38 or 57
+//         foreach ($rows as $rowNumber => $row) {
+//             if (containsSpecificService($row, $serviceId) && !isOverlap($timeIn, $timeOut, $row)) {
+//                 $rowTotalTime = calculateRowTotalTime($row);
+//                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+//                 if (($rowTotalTime + $newServiceTime) <= 8) {
+//                     $assignedRow = $rowNumber;
+//                     break;
+//                 }
+//             }
+//         }
+
+//         // If no suitable row found, create a new row
+//         if (is_null($assignedRow)) {
+//             $assignedRow = $rowCounter++;
+//             $rows[$assignedRow] = [];
+//         }
+//     }
+//     // Handle other services
+//     else {
+//         foreach ($rows as $rowNumber => $row) {
+//             // Skip rows containing services with restricted service_ids
+//             if (containsSpecificService($row, 37) || containsSpecificService($row, 38) || containsSpecificService($row, 57)) {
+//                 continue;
+//             }
+
+//             $rowTotalTime = calculateRowTotalTime($row);
+//             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+//             // If it fits within the row's time limit and does not overlap, assign to this row
+//             if (($rowTotalTime + $newServiceTime) <= 8 && !isOverlap($timeIn, $timeOut, $row)) {
+//                 $assignedRow = $rowNumber;
+//                 break;
+//             }
+//         }
+
+//         // If no suitable row is found, create a new row
+//         if (is_null($assignedRow)) {
+//             $assignedRow = $rowCounter++;
+//             $rows[$assignedRow] = [];
+//         }
+//     }
+
+//     // Add the service to the row
+//     $rows[$assignedRow][] = $service;
+
+//     // Update the database with the row assignment
+//     DB::table('staff_sequences')
+//         ->where('id', $service->id)
+//         ->update(['row' => $assignedRow]);
+// }
+
+// echo "Services have been assigned to rows, avoiding overlaps, filling gaps, and respecting time limits.";
+
+
+
+
+
+
+
+
+// Fetch services ordered by flight and time
+$services = StaffSequence::with('slaService.airlineSla')
+    ->where('row', null)
+    ->where('date', $date)
+    ->orderBy('sla_time_in')
+    ->get();
+
+$rows = []; // Array to store row data
+$rowCounter = 1; // Start row numbering at 1
+
+// Function to calculate the total time for a row, including gaps
+function calculateRowTotalTime($row)
+{
+    $totalTime = 0;
+    $lastEndTime = null;
+
+    foreach ($row as $service) {
+        $startTime = Carbon::parse($service->sla_time_in);
+        $endTime = Carbon::parse($service->sla_time_out);
+
+        // Add gap time between services if there was a previous service
+        if ($lastEndTime && $startTime->gt($lastEndTime)) {
+            $totalTime += $startTime->diffInMinutes($lastEndTime);
         }
 
-        // Inside your loop for assigning services
-        foreach ($services as $service) {
-            $timeIn = Carbon::parse($service->sla_time_in);
-            $timeOut = Carbon::parse($service->sla_time_out);
+        // Add service duration
+        $totalTime += $startTime->diffInMinutes($endTime);
+        $lastEndTime = $endTime;
+    }
 
-            $assignedRow = null;
+    return $totalTime / 60; // Convert total time to hours
+}
 
-            // Check existing rows for availability based on time and 8-hour max limit
-            foreach ($rows as $rowNumber => $row) {
+// Function to check for time overlaps
+function isOverlap($timeIn, $timeOut, $row)
+{
+    foreach ($row as $assignedService) {
+        $existingIn = Carbon::parse($assignedService->sla_time_in);
+        $existingOut = Carbon::parse($assignedService->sla_time_out);
+
+        // Check if the times overlap
+        if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
+            return true;
+        }
+    }
+    return false;
+}
+
+// Function to check if a row contains services with a specific service_id
+function containsSpecificService($row, $serviceId)
+{
+    foreach ($row as $service) {
+        if ($service->slaService->airlineSla->service_id == $serviceId) {
+            return true;
+        }
+    }
+    return false;
+}
+
+foreach ($services as $service) {
+    $timeIn = Carbon::parse($service->sla_time_in);
+    $timeOut = Carbon::parse($service->sla_time_out);
+    $serviceId = $service->slaService->airlineSla->service_id;
+
+    $assignedRow = null;
+
+    // Handle service_id == 37
+    if ($serviceId == 37) {
+        // Check for rows containing only services with service_id == 37
+        foreach ($rows as $rowNumber => $row) {
+            if (containsSpecificService($row, 37) && !isOverlap($timeIn, $timeOut, $row)) {
                 $rowTotalTime = calculateRowTotalTime($row);
                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
-                // If adding this service would exceed the 8-hour limit, move to the next row
                 if (($rowTotalTime + $newServiceTime) <= 8) {
-                    $isOverlap = false;
-
-                    foreach ($row as $assignedService) {
-                        $existingIn = Carbon::parse($assignedService->sla_time_in);
-                        $existingOut = Carbon::parse($assignedService->sla_time_out);
-
-                        if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
-                            $isOverlap = true;
-                            break;
-                        }
-                    }
-
-                    if (!$isOverlap) {
-                        $assignedRow = $rowNumber;
-                        break;
-                    }
+                    $assignedRow = $rowNumber;
+                    break;
                 }
             }
-
-            // If no suitable row is found or time exceeds 8 hours, create a new row
-            if (is_null($assignedRow)) {
-                $assignedRow = $rowCounter++;
-                $rows[$assignedRow] = [];
-            }
-
-            $rows[$assignedRow][] = $service;
-
-            // Update the database with the row assignment
-            DB::table('staff_sequences')
-                ->where('id', $service->id)
-                ->update(['row' => $assignedRow]);
         }
 
-        echo "Services have been assigned to rows, avoiding overlaps and exceeding 8 hours per row.";
+        // If no suitable row found, create a new row
+        if (is_null($assignedRow)) {
+            $assignedRow = $rowCounter++;
+            $rows[$assignedRow] = [];
+        }
+    }
+    // Handle service_id == 38 or 57
+    elseif (in_array($serviceId, [38, 57])) {
+        // Check for rows containing only services with service_id == 38 or 57
+        foreach ($rows as $rowNumber => $row) {
+            if (containsSpecificService($row, $serviceId) && !isOverlap($timeIn, $timeOut, $row)) {
+                $rowTotalTime = calculateRowTotalTime($row);
+                $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
+                if (($rowTotalTime + $newServiceTime) <= 8) {
+                    $assignedRow = $rowNumber;
+                    break;
+                }
+            }
+        }
+
+        // If no suitable row found, create a new row
+        if (is_null($assignedRow)) {
+            $assignedRow = $rowCounter++;
+            $rows[$assignedRow] = [];
+        }
+    }
+    // Handle service_id == 36 or 56
+    elseif (in_array($serviceId, [36,56])) {
+        // Check for rows containing services with service_id == 36 or 56
+        foreach ($rows as $rowNumber => $row) {
+            if ((containsSpecificService($row, 36) || containsSpecificService($row, 56))) {
+                $rowTotalTime = calculateRowTotalTime($row);
+
+                // Add service even if overlapping
+                $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+                if (($rowTotalTime + $newServiceTime) <= 8) {
+                    $assignedRow = $rowNumber;
+                    break;
+                }
+            }
+        }
+
+        // If no suitable row found, create a new row
+        if (is_null($assignedRow)) {
+            $assignedRow = $rowCounter++;
+            $rows[$assignedRow] = [];
+        }
+    }
+    // Handle other services
+    else {
+        foreach ($rows as $rowNumber => $row) {
+            // Skip rows containing restricted service_ids
+            if (containsSpecificService($row, 37) || containsSpecificService($row, 38) || containsSpecificService($row, 57)) {
+                continue;
+            }
+
+            $rowTotalTime = calculateRowTotalTime($row);
+            $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+            // If it fits within the row's time limit and does not overlap, assign to this row
+            if (($rowTotalTime + $newServiceTime) <= 8 && !isOverlap($timeIn, $timeOut, $row)) {
+                $assignedRow = $rowNumber;
+                break;
+            }
+        }
+
+        // If no suitable row is found, create a new row
+        if (is_null($assignedRow)) {
+            $assignedRow = $rowCounter++;
+            $rows[$assignedRow] = [];
+        }
+    }
+
+    // Add the service to the row
+    $rows[$assignedRow][] = $service;
+
+    // Update the database with the row assignment
+    DB::table('staff_sequences')
+        ->where('id', $service->id)
+        ->update(['row' => $assignedRow]);
+}
+
+echo "Services have been assigned to rows, respecting overlaps, time limits, and service-specific constraints.";
 
  }   
 }
