@@ -257,6 +257,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::post('/staff-modules-permissions-save-airports', [StaffModulePermissionController::class, 'saveAirports'])->name('save.airports');
 
         Route::post('/get-airports-by-airlines', [StaffModulePermissionController::class, 'getAirportsByAirlines']);
+        Route::post('/get-airlines-by-airports', [StaffModulePermissionController::class, 'getAirlinesByAirports']);
+
 
         Route::post('/store-staff-service', [StaffController::class, 'storeStaffservice'])->name('storeStaffservice');
 

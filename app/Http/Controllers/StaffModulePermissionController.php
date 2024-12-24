@@ -31,15 +31,15 @@ class StaffModulePermissionController extends Controller
         $user = Employee::where('id', $id)->select('user_id')->first();
 
         $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
-        ->get()
-        ->groupBy('airline_id')
-        ->map(function ($group) {
-            return [ 
-                'airline_name' => $group->first()->airline->name, // Replace 'name' with the actual column for airline name
-                'airports' => $group->map(fn($item) => $item->airport->icao_code . ' | ' . $item->airport->iata_code)->toArray(), // Replace 'name' with the actual column for airport name
-            ];
-        });
-    
+            ->get()
+            ->groupBy('airline_id')
+            ->map(function ($group) {
+                return [
+                    'airline_name' => $group->first()->airline->name, // Replace 'name' with the actual column for airline name
+                    'airports' => $group->map(fn($item) => $item->airport->icao_code . ' | ' . $item->airport->iata_code)->toArray(), // Replace 'name' with the actual column for airport name
+                ];
+            });
+
 
         $documents = Document::where('created_by', \Auth::user()->creatorId())->get();
         $branches = Branch::where('created_by', \Auth::user()->creatorId())->get()->pluck('name', 'id');
@@ -56,7 +56,7 @@ class StaffModulePermissionController extends Controller
 
         $instance = Airline::query()->orderBy('picture', 'desc');
 
-        
+
         $services = Service::distinct('abbr')->get();
         $airlineData = Airline::with('country', 'airlineSlas')
             ->orderByDesc('picture')->get();
@@ -139,68 +139,126 @@ class StaffModulePermissionController extends Controller
     // }
 
 
+    // public function saveAirlinesAndAirports(Request $request)
+    // {
+
+    //     // Validate the input data
+    //     // $validated = $request->validate([
+    //     //     'employee_id' => 'required|integer|exists:hrm_employees,id',
+    //     //     'airline_id' => 'required|integer|exists:airline,id',
+    //     //     'airport_ids' => 'required|array',
+    //     //     'airport_ids.*' => 'integer|exists:airports,id',
+    //     // ]);
+    //     $employeeId = $request->input('employee_id');
+    //     $airlineIds = $request->input('airline_ids');
+    //     $airportIds = $request->input('airport_ids');
+
+    //     // If airline or airport_ids are empty, return a flasher error
+    //     if (empty($airlineId) || empty($airportIds)) {
+    //         Flasher::addError('Airline or Airports cannot be empty!');
+    //         return response()->json([
+    //             'success' => false,
+    //             'message' => 'Airline or Airports cannot be empty!',
+    //         ]);
+    //     }
+
+    //     // Clear previous records for this employee and airline with the selected airports
+    //     DB::table('staff_airport')
+    //         ->where('employee_id', $employeeId)
+    //         ->where('airline_id', $airlineId)
+    //         ->whereIn('airport_id', $airportIds)
+    //         ->delete();
+
+    //     // Prepare the data for bulk insert
+    //     $data = array_map(function ($airportId) use ($employeeId, $airlineId) {
+    //         return [
+    //             'employee_id' => $employeeId,
+    //             'airline_id' => $airlineId,
+    //             'airport_id' => $airportId,
+    //             'created_at' => now(),
+    //             'updated_at' => now(),
+    //         ];
+    //     }, $airportIds);
+
+    //     // Insert the new records into the table
+    //     DB::table('staff_airport')->insert($data);
+    //     Flasher::addSuccess('Staff Airlines saved successfully!');
+    //     $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
+    //         ->get()
+    //         ->groupBy('airline_id')
+    //         ->map(function ($group) {
+    //             return [
+    //                 'airline_name' => $group->first()->airline->name, // Replace 'name' with the actual column for airline name
+    //                 'airports' => $group->map(fn($item) => $item->airport->icao_code . ' | ' . $item->airport->iata_code)->toArray(), // Replace 'name' with the actual column for airport name
+    //             ];
+    //         });
+
+    //     // Return a success response
+    //     return response()->json([
+    //         'airports' => $employeeAirlineAirport,
+    //         'success' => true,
+    //         'message' => 'Airports assigned successfully!',
+    //     ]);
+    // }
+
     public function saveAirlinesAndAirports(Request $request)
     {
         // Validate the input data
-        // $validated = $request->validate([
-        //     'employee_id' => 'required|integer|exists:hrm_employees,id',
-        //     'airline_id' => 'required|integer|exists:airline,id',
-        //     'airport_ids' => 'required|array',
-        //     'airport_ids.*' => 'integer|exists:airports,id',
-        // ]);
-
         $employeeId = $request->input('employee_id');
-        $airlineId = $request->input('airline_id');
+        $airlineIds = $request->input('airline_ids');
         $airportIds = $request->input('airport_ids');
 
-        // If airline or airport_ids are empty, return a flasher error
-        if (empty($airlineId) || empty($airportIds)) {
-            Flasher::addError('Airline or Airports cannot be empty!');
-            return response()->json([
-                'success' => false,
-                'message' => 'Airline or Airports cannot be empty!',
-            ]);
+        // Prepare the data for Cartesian product, checking existing entries
+        $data = [];
+        foreach ($airlineIds as $airlineId) {
+            foreach ($airportIds as $airportId) {
+                $exists = DB::table('staff_airport')
+                    ->where('employee_id', $employeeId)
+                    ->where('airline_id', $airlineId)
+                    ->where('airport_id', $airportId)
+                    ->exists();
+
+                if (!$exists) {
+                    $data[] = [
+                        'employee_id' => $employeeId,
+                        'airline_id' => $airlineId,
+                        'airport_id' => $airportId,
+                        'created_at' => now(),
+                        'updated_at' => now(),
+                    ];
+                }
+            }
         }
 
-        // Clear previous records for this employee and airline with the selected airports
-        DB::table('staff_airport')
-            ->where('employee_id', $employeeId)
-            ->where('airline_id', $airlineId)
-            ->whereIn('airport_id', $airportIds)
-            ->delete();
+        // Insert the Cartesian product data if new entries exist
+        if (!empty($data)) {
+            DB::table('staff_airport')->insert($data);
+        }
 
-        // Prepare the data for bulk insert
-        $data = array_map(function ($airportId) use ($employeeId, $airlineId) {
-            return [
-                'employee_id' => $employeeId,
-                'airline_id' => $airlineId,
-                'airport_id' => $airportId,
-                'created_at' => now(),
-                'updated_at' => now(),
-            ];
-        }, $airportIds);
-
-        // Insert the new records into the table
-        DB::table('staff_airport')->insert($data);
-        Flasher::addSuccess('Staff Airlines saved successfully!');
+        // Fetch updated airlines and airports for response
         $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
-        ->get()
-        ->groupBy('airline_id')
-        ->map(function ($group) {
-            return [ 
-                'airline_name' => $group->first()->airline->name, // Replace 'name' with the actual column for airline name
-                'airports' => $group->map(fn($item) => $item->airport->icao_code . ' | ' . $item->airport->iata_code)->toArray(), // Replace 'name' with the actual column for airport name
-            ];
-        });
-    
-        // Return a success response
+            ->where('employee_id', $employeeId)
+            ->get()
+            ->groupBy('airline_id')
+            ->map(function ($group) {
+                return [
+                    'airline_name' => $group->first()->airline->name,
+                    'airports' => $group->map(fn($item) => $item->airport->icao_code . ' | ' . $item->airport->iata_code)->toArray(),
+                ];
+            })
+            ->values(); // Ensure it is returned as an array
+
+        Flasher::addSuccess('Staff Airlines saved successfully!');
+        
+        // Return success response
         return response()->json([
             'airports' => $employeeAirlineAirport,
             'success' => true,
-            'message' => 'Airports assigned successfully!',
+            'message' => 'Airlines and Airports assigned successfully!',
         ]);
     }
-    
+
+
 
     public function getAirportsByAirlines(Request $request)
     {
@@ -217,6 +275,40 @@ class StaffModulePermissionController extends Controller
 
 
     }
+
+
+    // public function getAirlinesByAirports(Request $request)
+    // {
+    //     $airlineIds = $request->input('airport_id');
+
+    //     $slaData = Sla::where('airport_id', $airlineIds)->get();
+
+    //     $uniqueAirports = collect($slaData)->unique('airline_id');
+
+    //     $airlines = Airline::whereIn('id', $uniqueAirports->pluck('airline_id'))->get(['id', 'icao', 'iata','name']);
+
+    //     return response()->json(['airlines' => $airlines]);
+
+    // }
+    public function getAirlinesByAirports(Request $request)
+    {
+        $airportIds = $request->input('airport_id');
+
+        if (!$airportIds || !is_array($airportIds)) {
+            return response()->json(['airlines' => []]); // Return an empty array if input is invalid
+        }
+
+        $uniqueAirlineIds = Sla::whereIn('airport_id', $airportIds)
+            ->distinct()
+            ->pluck('airline_id');
+
+        $airlines = Airline::whereIn('id', $uniqueAirlineIds)
+            ->get(['id', 'icao', 'iata', 'name']);
+
+        return response()->json(['airlines' => $airlines]);
+    }
+
+
 
     /**
      * Show the form for creating a new resource.
