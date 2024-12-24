@@ -28,9 +28,11 @@ class StaffModulePermissionController extends Controller
     public function index($id)
     {
         $id = Crypt::decrypt($id);
+        // dd($id);
         $user = Employee::where('id', $id)->select('user_id')->first();
 
         $employeeAirlineAirport = StaffAirport::with('airport', 'airline')
+             ->where('employee_id', $id )
             ->get()
             ->groupBy('airline_id')
             ->map(function ($group) {
