@@ -2610,189 +2610,218 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         }
     }
 
+
+    // Save Check In
+
+    var checkInFieldsArray  =   [];
+    $(document).ready(function(){
+
+        checkInFieldsArray.push({ name: 'flight_id', value: flight_id });
+
+        // Map selected staff options to an array of objects with id and name
+        $(document).on("change", "#ckin_staff", function() {
+            // Convert selected options to an array of objects with id and name
+            const ckinStaffArray = Array.from(this.selectedOptions); // Get all selected options
+            const ckinStaff = ckinStaffArray
+                .map(option => `{id:${option.value},name:${option.text}}`)
+                .join(',');
+            checkInFieldsArray = checkInFieldsArray.filter(field => field.name !== 'ckinStaff');
+
+            checkInFieldsArray.push({ name: 'ckinStaff', value: ckinStaff });
+        });
+
+        $(document).on("change", "#gate_staff", function () {
+            const gateStaffArray = Array.from(this.selectedOptions); // Get all selected options
+            const gateStaff = gateStaffArray
+                .map(option => `{id:${option.value},name:${option.text}}`) // Format each option as a string
+                .join(','); // Join all strings with a comma
+
+            // Remove any existing 'gateStaff' entries from gateInFieldsArray
+            gateInFieldsArray = checkInFieldsArray.filter(field => field.name !== 'gateStaff');
+
+            // Add the new gateStaff data to gateInFieldsArray
+            checkInFieldsArray.push({ name: 'gateStaff', value: gateStaff });
+
+        });
+
+        $(document).on("change", "#spvr", function () {
+            const spvrStaffArray = Array.from(this.selectedOptions); // Get all selected options
+            const spvrStaff = spvrStaffArray
+                .map(option => `{id:${option.value},name:${option.text}}`) // Format each option as a string
+                .join(','); // Join all strings with a comma
+
+            checkInFieldsArray = checkInFieldsArray.filter(field => field.name !== 'spvrStaff');
+
+            checkInFieldsArray.push({ name: 'spvrStaff', value: spvrStaff });
+
+        });
+
+
+        $(document).on("change",
+            "#cfg_capacity_a_ci, #cfg_capacity_c_ci, #cfg_capacity_j_ci, #cfg_capacity_w_ci, #cfg_capacity_s_ci, #cfg_capacity_y_ci, #cfg_capacity_m_ci," +
+            "#gate_c_in, #stand_ci, #baggage_belt_ci, #ckin_secured, #secured_gate, #ckin_desk_no, #ckin_desk_used, #ckin_opened, #ckin_closed, #bdg_gate_opened," +
+            "#bdg_gate_started, #bdg_gate_completed, #bdg_gate_closed, #spvr_remarks, #pax_a_booked, #pax_c_booked, #pax_w_booked, #pax_y_booked, " +
+            "#pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, " +
+            "#oa, #ob, #oc, #od, #oe, #cargo_pcs, #cargo, #baggage_pcs, #baggage, #mail_pcs, #mail, #eic_pcs, #eic, #transit_pcs, #transit,#flight_special,#flight_booking_status,#flight_schedule_info,#flight_docs_check,#flight_ramp,#flight_other, #pax_m_actual" ,
+            function() {
+
+            const fieldName = $(this).attr('name');
+            console.log(fieldName);
+            const fieldValue = $(this).val();
+                console.log(fieldValue);
+
+                console.log('aleem');
+
+            const existingFieldIndex = checkInFieldsArray.findIndex(field => field.name === fieldName);
+
+            if (existingFieldIndex > -1) {
+                checkInFieldsArray[existingFieldIndex].value = fieldValue;
+            } else {
+                checkInFieldsArray.push({ name: fieldName, value: fieldValue });
+            }
+        });
+    });
+
+
     function check_in_save() {
-        var flight_id = document.getElementById('c_flight_id').value;
-        var gate = document.getElementById('gate_c_in').value;
-        var stand_ci = document.getElementById('stand_ci').value;
-        var baggage_belt_ci = document.getElementById('baggage_belt_ci').value;
 
-        var cfg_capacity_a_ci = document.getElementById('cfg_capacity_a_ci')?.value;
-        var cfg_capacity_c_ci = document.getElementById('cfg_capacity_c_ci')?.value;
-        var cfg_capacity_j_ci = document.getElementById('cfg_capacity_j_ci')?.value;
-        var cfg_capacity_w_ci = document.getElementById('cfg_capacity_w_ci')?.value;
-        var cfg_capacity_s_ci = document.getElementById('cfg_capacity_s_ci')?.value;
-        var cfg_capacity_y_ci = document.getElementById('cfg_capacity_y_ci')?.value;
-        var cfg_capacity_m_ci = document.getElementById('cfg_capacity_m_ci')?.value;
+        // var cfg_capacity_a_ci = document.getElementById('cfg_capacity_a_ci')?.value;
+        // var cfg_capacity_c_ci = document.getElementById('cfg_capacity_c_ci')?.value;
+        // var cfg_capacity_j_ci = document.getElementById('cfg_capacity_j_ci')?.value;
+        // var cfg_capacity_w_ci = document.getElementById('cfg_capacity_w_ci')?.value;
+        // var cfg_capacity_s_ci = document.getElementById('cfg_capacity_s_ci')?.value;
+        // var cfg_capacity_y_ci = document.getElementById('cfg_capacity_y_ci')?.value;
+        // var cfg_capacity_m_ci = document.getElementById('cfg_capacity_m_ci')?.value;
 
 
-        // var pos = document.getElementById('pos_c_in').value;
-        var ckin_desk_no = document.getElementById('ckin_desk_no').value;
-        if ($('#ckin_secured').is(':checked')) {
-            var ckin_secured = "yes";
-        } else {
-            var ckin_secured = null;
-        }
+        // var ckin_opened = document.getElementById('ckin_opened').value;
+        // var ckin_closed = document.getElementById('ckin_closed').value;
+        // var bdg_gate_opened = document.getElementById('bdg_gate_opened').value;
+        // var bdg_gate_started = document.getElementById('bdg_gate_started').value;
 
-        if ($('#secured_gate').is(':checked')) {
-            var secured_gate = "yes";
-        } else {
-            var secured_gate = null;
-        }
-        var ckin_desk_used = document.getElementById('ckin_desk_used').value;
-        var ckin_opened = document.getElementById('ckin_opened').value;
-        var ckin_closed = document.getElementById('ckin_closed').value;
-        var bdg_gate_opened = document.getElementById('bdg_gate_opened').value;
-        var bdg_gate_started = document.getElementById('bdg_gate_started').value;
-        var bdg_gate_completed = document.getElementById('bdg_gate_completed').value;
-        var bdg_gate_closed = document.getElementById('bdg_gate_closed').value;
+        // var bdg_gate_closed = document.getElementById('bdg_gate_closed').value;
+
 
 
         // const ckin_staff_id = document.getElementById('ckin_staff');
-        // const ckin_staff = Array.from(ckin_staff_id.selectedOptions).map(option => option.value);
-
-        const ckin_staff_id = document.getElementById('ckin_staff');
-        const ckin_staff_array = Array.from(ckin_staff_id.selectedOptions);
+        // const ckin_staff_array = Array.from(ckin_staff_id.selectedOptions);
 
 
         // Prepare an array to hold the selected IDs and names
-        const ckin_staff = ckin_staff_array.map(option => {
-            return {
-                id: option.value,
-                name: option.text
-            };
-        })
+        // const ckin_staff = ckin_staff_array.map(option => {
+        //     return {
+        //         id: option.value,
+        //         name: option.text
+        //     };
+        // })
 
-        var gate_staff = document.getElementById('gate_staff').value;
-        var spvr = document.getElementById('spvr').value;
-        var flight_special = document.getElementById('flight_special').value;
-        var flight_booking_status = document.getElementById('flight_booking_status').value;
-        var flight_schedule_info = document.getElementById('flight_schedule_info').value;
-        var flight_docs_check = document.getElementById('flight_docs_check').value;
-        var flight_ramp = document.getElementById('flight_ramp').value;
-        var flight_other = document.getElementById('flight_other').value;
-        var spvr_remarks = document.getElementById('spvr_remarks').value;
+        // var gate_staff = document.getElementById('gate_staff').value;
+        // var spvr = document.getElementById('spvr').value;
 
-        //Booked Pax Begin
-        var pax_a_booked = document.getElementById('pax_a_booked').value;
-        var pax_c_booked = document.getElementById('pax_c_booked').value;
-        var pax_w_booked = document.getElementById('pax_w_booked').value;
-        var pax_y_booked = document.getElementById('pax_y_booked').value;
-        var pax_inf_booked = document.getElementById('pax_inf_booked').value;
-        //Booked Pax End
 
-        //Actual Pax Begin
-        var pax_a_actual = document.getElementById('pax_a_actual').value;
-        var pax_c_actual = document.getElementById('pax_c_actual').value;
-        var pax_w_actual = document.getElementById('pax_w_actual').value;
-        var pax_y_actual = document.getElementById('pax_y_actual').value;
-        var pax_inf_actual= document.getElementById('pax_inf_actual').value;
 
-        //Pax type
-        var pax_adults_actual = document.getElementById('pax_adults_actual').value;
-        var pax_m_actual = document.getElementById('pax_m_actual').value;
-        var pax_f_actual = document.getElementById('pax_f_actual').value;
-        var pax_ch_actual = document.getElementById('pax_ch_actual').value;
-        var pax_inf_actual_pax = document.getElementById('pax_inf_actual_pax').value;
 
-        // Zone Seating
-        var oa = document.getElementById('oa').value;
-        var ob = document.getElementById('ob').value;
-        var oc = document.getElementById('oc').value;
-        var od = document.getElementById('od').value;
-        var oe = document.getElementById('oe').value;
 
-        // Payload
-        var cargo_pcs = document.getElementById('cargo_pcs').value;
-        var cargo = document.getElementById('cargo').value;
-        var baggage_pcs = document.getElementById('baggage_pcs').value;
-        var baggage = document.getElementById('baggage').value;
-        var mail_pcs = document.getElementById('mail_pcs').value;
-        var mail = document.getElementById('mail').value;
-        var eic_pcs = document.getElementById('eic_pcs').value;
-        var eic = document.getElementById('eic').value;
-        var transit_pcs = document.getElementById('transit_pcs').value;
-        var transit = document.getElementById('transit').value;
+        // // Zone Seating
+        // var oa = document.getElementById('oa').value;
+        // var ob = document.getElementById('ob').value;
+        // var oc = document.getElementById('oc').value;
+        // var od = document.getElementById('od').value;
+        // var oe = document.getElementById('oe').value;
+        //
+        // // Payload
+        // var cargo_pcs = document.getElementById('cargo_pcs').value;
+        // var cargo = document.getElementById('cargo').value;
+        // var baggage_pcs = document.getElementById('baggage_pcs').value;
+        // var baggage = document.getElementById('baggage').value;
+        // var mail_pcs = document.getElementById('mail_pcs').value;
+        // var mail = document.getElementById('mail').value;
+        // var eic_pcs = document.getElementById('eic_pcs').value;
+        // var eic = document.getElementById('eic').value;
+        // var transit_pcs = document.getElementById('transit_pcs').value;
+        // var transit = document.getElementById('transit').value;
 
 
         $.ajax({
             type: 'POST',
             url: 'flight-comm/check_in_save',
-            data: {
-                flight_id: flight_id,
-                gate: gate,
-                stand_ci:stand_ci,
-                baggage_belt_ci:baggage_belt_ci,
-                cfg_capacity_a: cfg_capacity_a_ci,
-                cfg_capacity_j: cfg_capacity_j_ci,
-                cfg_capacity_s: cfg_capacity_s_ci,
-                cfg_capacity_c: cfg_capacity_c_ci,
-                cfg_capacity_w: cfg_capacity_w_ci,
-                cfg_capacity_y: cfg_capacity_y_ci,
-                cfg_capacity_m: cfg_capacity_m_ci,
-
-                // pos: pos,
-                ckin_desk_no: ckin_desk_no,
-                ckin_secured: ckin_secured,
-                ckin_desk_used: ckin_desk_used,
-                secured_gate: secured_gate,
-                ckin_opened: ckin_opened,
-                ckin_closed: ckin_closed,
-                bdg_gate_opened: bdg_gate_opened,
-                bdg_gate_started: bdg_gate_started,
-                bdg_gate_completed: bdg_gate_completed,
-                bdg_gate_closed: bdg_gate_closed,
-                ckin_staff: ckin_staff,
-                gate_staff: gate_staff,
-                spvr: spvr,
-                spvr_remarks: spvr_remarks,
-                flight_other: flight_other,
-                flight_ramp: flight_ramp,
-                flight_docs_check: flight_docs_check,
-                flight_schedule_info: flight_schedule_info,
-                flight_booking_status: flight_booking_status,
-                flight_special: flight_special,
-
-                pax_a_booked: pax_a_booked,
-                pax_c_booked: pax_c_booked,
-                pax_w_booked: pax_w_booked,
-                pax_y_booked: pax_y_booked,
-                pax_inf_booked: pax_inf_booked,
-
-                pax_a_actual: pax_a_actual,
-                pax_c_actual: pax_c_actual,
-                pax_w_actual: pax_w_actual,
-                pax_y_actual: pax_y_actual,
-                pax_inf_actual: pax_inf_actual,
-
-                pax_adults_actual: pax_adults_actual,
-                pax_m_actual: pax_m_actual,
-                pax_f_actual: pax_f_actual,
-                pax_ch_actual: pax_ch_actual,
-                pax_inf_actual_pax: pax_inf_actual_pax,
-
-                oa: oa,
-                ob: ob,
-                oc: oc,
-                od: od,
-                oe: oe,
-
-                cargo_pcs: cargo_pcs,
-                cargo: cargo,
-                baggage_pcs: baggage_pcs,
-                baggage: baggage,
-                mail_pcs: mail_pcs,
-                mail: mail,
-                eic_pcs: eic_pcs,
-                eic:eic,
-                transit_pcs: transit_pcs,
-                transit: transit,
-
-            },
+            data: checkInFieldsArray,
+            // data: {
+            //     flight_id: flight_id,
+            //     gate: gate,
+            //     stand_ci:stand_ci,
+            //     baggage_belt_ci:baggage_belt_ci,
+            //     cfg_capacity_a: cfg_capacity_a_ci,
+            //     cfg_capacity_j: cfg_capacity_j_ci,
+            //     cfg_capacity_s: cfg_capacity_s_ci,
+            //     cfg_capacity_c: cfg_capacity_c_ci,
+            //     cfg_capacity_w: cfg_capacity_w_ci,
+            //     cfg_capacity_y: cfg_capacity_y_ci,
+            //     cfg_capacity_m: cfg_capacity_m_ci,
+            //
+            //     // pos: pos,
+            //     ckin_desk_no: ckin_desk_no,
+            //     ckin_secured: ckin_secured,
+            //     ckin_desk_used: ckin_desk_used,
+            //     secured_gate: secured_gate,
+            //     ckin_opened: ckin_opened,
+            //     ckin_closed: ckin_closed,
+            //     bdg_gate_opened: bdg_gate_opened,
+            //     bdg_gate_started: bdg_gate_started,
+            //     bdg_gate_completed: bdg_gate_completed,
+            //     bdg_gate_closed: bdg_gate_closed,
+            //     ckin_staff: ckin_staff,
+            //     gate_staff: gate_staff,
+            //     spvr: spvr,
+            //     spvr_remarks: spvr_remarks,
+            //     flight_other: flight_other,
+            //     flight_ramp: flight_ramp,
+            //     flight_docs_check: flight_docs_check,
+            //     flight_schedule_info: flight_schedule_info,
+            //     flight_booking_status: flight_booking_status,
+            //     flight_special: flight_special,
+            //
+            //     pax_a_booked: pax_a_booked,
+            //     pax_c_booked: pax_c_booked,
+            //     pax_w_booked: pax_w_booked,
+            //     pax_y_booked: pax_y_booked,
+            //     pax_inf_booked: pax_inf_booked,
+            //
+            //     pax_a_actual: pax_a_actual,
+            //     pax_c_actual: pax_c_actual,
+            //     pax_w_actual: pax_w_actual,
+            //     pax_y_actual: pax_y_actual,
+            //     pax_inf_actual: pax_inf_actual,
+            //
+            //     pax_adults_actual: pax_adults_actual,
+            //     pax_m_actual: pax_m_actual,
+            //     pax_f_actual: pax_f_actual,
+            //     pax_ch_actual: pax_ch_actual,
+            //     pax_inf_actual_pax: pax_inf_actual_pax,
+            //
+            //     oa: oa,
+            //     ob: ob,
+            //     oc: oc,
+            //     od: od,
+            //     oe: oe,
+            //
+            //     cargo_pcs: cargo_pcs,
+            //     cargo: cargo,
+            //     baggage_pcs: baggage_pcs,
+            //     baggage: baggage,
+            //     mail_pcs: mail_pcs,
+            //     mail: mail,
+            //     eic_pcs: eic_pcs,
+            //     eic:eic,
+            //     transit_pcs: transit_pcs,
+            //     transit: transit,
+            //
+            // },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
+                // checkInFieldsArray = [];
                 get_chat(flight_id);
             },
             error: function() {
@@ -3086,13 +3115,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     */
         var trcFieldsArray  =   [];
         $(document).ready(function(){
-           
+
             trcFieldsArray.push({ name: 'flight_id', value: flight_id });
-            
+
             $(document).on("change","#aircraft_type_id_trc, #aircraft_id, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",function(){
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val();
-               
+
                 const existingFieldIndex = trcFieldsArray.findIndex(field => field.name === fieldName);
 
                 if (existingFieldIndex > -1) {
@@ -3104,47 +3133,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
 
         function trc_save() {
-            /*var flight_id = document.getElementById('c_flight_id').value;
-
-            var aircraft_type_id_trc = document.getElementById('aircraft_type_id_trc').value??"";
-            var aircraft_id = document.getElementById('aircraft_id_trc').value??"";
-
-            var name = document.getElementById('trc_name').value??"";
-            var mobile = document.getElementById('trc_mobile').value??"";
-            var remarks = document.getElementById('trc_remarks').value??"";
-
-            var gate_trc = document.getElementById('gate_trc').value??"";
-            // var pos_trc = document.getElementById('pos_trc').value??"";
-            var crew = document.getElementById('crew').value??"";
-            var pantry = document.getElementById('pantry').value;
-            // var uplifted = document.getElementById('uplifted').value??"";
-            var captain = document.getElementById('captain').value??"";
-            var dow = document.getElementById('dow').value;
-            var doi_trc = document.getElementById('doi_trc').value;
-            var mtow = document.getElementById('mtow').value;
-            var rtow = document.getElementById('rtow').value;
-            var taxi = document.getElementById('taxi').value;
-            var block = document.getElementById('block').value;
-            // var altn = document.getElementById('altn').value;
-            // var take_off = document.getElementById('take_off').value;
-            var trip = document.getElementById('trip').value;
-            var eet = document.getElementById('eet').value;
-
-            var dest = document.getElementById('dest').value;
-            var pos_2 = document.getElementById('pos_2').value;
-            var lr = document.getElementById('lr').value;
-            var content = document.getElementById('content').value;
-            var uld_id = document.getElementById('uld_id').value;
-            var owner = document.getElementById('owner').value;
-            var pcs = document.getElementById('pcs').value;
-            var wt = document.getElementById('wt').value;
-            var vr = document.getElementById('vr').value;
-            var noctoc = document.getElementById('noctoc').value;
-            var details = document.getElementById('details').value;
-            var stand_trc = document.getElementById('stand_trc').value;
-            var baggage_belt_trc = document.getElementById('baggage_belt_trc').value;
-            var tof_fuel = document.getElementById('tof_fuel').value;*/
-
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -3152,45 +3140,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 type: 'POST',
                 url: 'flight-comm/trc_save',
                 data : trcFieldsArray,
-                // data: {
-                //     flight_id: flight_id,
-                //     mobile: mobile,
-                //     name: name,
-                //     remarks: remarks,
-                //     aircraft_type_id: aircraft_type_id_trc,
-                //     aircraft_id: aircraft_id,
-                //     crew: crew,
-                //     pantry: pantry,
-                //     // uplifted: uplifted,
-                //     captain: captain,
-                //     dow: dow,
-                //     doi_trc: doi_trc,
-                //     mtow: mtow,
-                //     rtow: rtow,
-                //     taxi: taxi,
-                //     block: block,
-                //     // altn: altn,
-                //     // take_off: take_off,
-                //     trip: trip,
-                //     eet: eet,
-                //     dest: dest,
-                //     pos_2: pos_2,
-                //     lr: lr,
-                //     content: content,
-                //     uld_id: uld_id,
-                //     owner: owner,
-                //     pcs: pcs,
-                //     wt: wt,
-                //     vr: vr,
-                //     noctoc: noctoc,
-                //     details: details,
-                //     gate_trc: gate_trc,
-                //     // pos_trc: pos_trc,
-                //     stand: stand_trc,
-                //     baggage_belt: baggage_belt_trc,
-                //     tof_fuel: tof_fuel,
-                // },
+
                 success: function(response) {
+                    trcFieldsArray = [];
                     get_chat(flight_id);
                 },
                 error: function() {
