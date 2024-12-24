@@ -523,12 +523,12 @@ class FlightCommModalResource extends JsonResource
                 'pax_y_actual'      => $this->pax_y_actual ?? '-',
                 'pax_inf_actual'    => $this->pax_inf_actual ?? '-',
 
-                'pax_a_booked'      => $this->pax_a_booked ?? '-',
-                'pax_f_booked'      => $this->pax_f_booked ?? '-',
-                'pax_c_booked'      => $this->pax_c_booked ?? '-',
-                'pax_w_booked'      => $this->pax_w_booked ?? '-',
-                'pax_y_booked'      => $this->pax_y_booked ?? '-',
-                'pax_inf_booked'    => $this->pax_inf_booked ?? '-',
+                'pax_a_booked'      => $this->pax_a_booked ?? '',
+                'pax_f_booked'      => $this->pax_f_booked ?? '',
+                'pax_c_booked'      => $this->pax_c_booked ?? '',
+                'pax_w_booked'      => $this->pax_w_booked ?? '',
+                'pax_y_booked'      => $this->pax_y_booked ?? '',
+                'pax_inf_booked'    => $this->pax_inf_booked ?? '',
 
                 'cmp_total_wt'      => $this->cmp_total_wt ?? '-',
                 'cmp_1_wt'          => $this->cmp_1_wt ?? '-',
