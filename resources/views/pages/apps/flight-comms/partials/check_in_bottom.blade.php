@@ -528,8 +528,7 @@
                 <table class=" inline-table h-175px w-100">
                     <thead>
                         <tr>
-                            <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
-                                Booked Pax</th>
+                            <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">Booked Pax</th>
                         </tr>
                         <tr>
                             <th></th>
@@ -581,8 +580,7 @@
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $flight_details['flight']['pax_a_booked'] }}" id="pax_a_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_a_booked'] }}" id="pax_a_booked">
                                 @php
                                     $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_a_booked'])
                                         ? $flight_details['flight']['pax_a_booked']
@@ -591,8 +589,7 @@
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $flight_details['flight']['pax_c_booked'] }}" id="pax_c_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_c_booked'] }}" id="pax_c_booked">
                                 @php
                                     $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_c_booked'])
                                         ? $flight_details['flight']['pax_c_booked']
@@ -601,8 +598,7 @@
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $flight_details['flight']['pax_w_booked'] }}" id="pax_w_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_w_booked'] }}" id="pax_w_booked">
                                 @php
                                     $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_w_booked'])
                                         ? $flight_details['flight']['pax_w_booked']
@@ -611,8 +607,7 @@
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $flight_details['flight']['pax_y_booked'] }}" id="pax_y_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_y_booked'] }}" id="pax_y_booked">
 
                                 @php
                                     $booked_pax_row1_total += is_numeric($flight_details['flight']['pax_y_booked'])
@@ -622,13 +617,11 @@
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                       value="{{ $booked_pax_row1_total }}" id="">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $booked_pax_row1_total }}" id="">
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="text" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $flight_details['flight']['pax_inf_booked'] }}" id="pax_inf_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_inf_booked'] }}" id="pax_inf_booked">
                             </td>
                         </tr>
 
@@ -787,8 +780,7 @@
                                  $booked_pax_final_total += $total_value;
                             @endphp
                             <td class="border-0 text-center">
-                                <input type="text" name="text"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}" autocomplete="off"
+                                <input type="text" name="text" placeholder="-" value="{{ $total_value == 0 ? '' : $total_value }}" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
                             </td>
                             <td class="border-0 text-center">
@@ -806,8 +798,7 @@
                                         : 0;
                                      $booked_pax_final_total += $total_value;
                                 @endphp
-                                <input type="text" name="text"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}" autocomplete="off"
+                                <input type="text" name="text" placeholder="-" value="{{ $total_value == 0 ? '' : $total_value }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                             </td>
                             <td class="border-0 text-center">
@@ -827,7 +818,7 @@
                                      $booked_pax_final_total += $total_value;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}"
+                                    value="{{ $total_value == 0 ? '' : $total_value }}" placeholder="-" 
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
                             </td>
                             <td class="border-0 text-center">
@@ -847,14 +838,14 @@
                                     $booked_pax_final_total += $total_value;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    value="{{ $total_value == 0 ? '' : $total_value }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-">
                             </td>
                             <td class="border-0 text-center">
 
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $booked_pax_final_total == 0 ? '-' : $booked_pax_final_total }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    value="{{ $booked_pax_final_total == 0 ? '' : $booked_pax_final_total }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-">
                             </td>
                             <td class="border-0 text-center">
                                 @php
@@ -871,8 +862,8 @@
                                         : 0;
                                 @endphp
                                 <input type="text" name="text" autocomplete="off"
-                                    value="{{ $total_value == 0 ? '-' : $total_value }}"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8">
+                                    value="{{ $total_value == 0 ? '' : $total_value }}"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-">
                             </td>
                         </tr>
 
