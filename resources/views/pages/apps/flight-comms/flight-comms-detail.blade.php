@@ -1530,7 +1530,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-100px">LOFO
                                 STAFF</label>
                             <div class="greysmallFeild  w-275px border-0 ps-2">
-                                {{ $flight_details['flight']['lofo'] }}</div>
+                                {{$lastArr->lofo}}</div>
                         </div>
                     </div>
                 </div>
@@ -1540,7 +1540,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-100px">LOFO
                                 RMKS</label>
                             <div class="greysmallFeild  w-100 border-0 ps-2 ms-3">
-                                {{ $flight_details['flight']['lofo_remarks'] }}
+                                {{$lastArr->lofo_remarks}}
                             </div>
                         </div>
                     </div>
@@ -1551,13 +1551,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-100px">START
                                 TIME</label>
                             <div class="greysmallFeild  w-90px border-0 ps-2">
-                                {{ $flight_details['flight']['start_time'] }}</div>
+                                {{$lastArr->start_time}}</div>
                         </div>
                         <div class="form-group mb-2 d-flex ms-2">
                             <label class=" h-20px text-start ps-2 w-80px">END
                                 TIME</label>
                             <div class="greysmallFeild  w-90px border-0 ps-2">
-                                {{ $flight_details['flight']['end_time'] }}</div>
+                                {{$lastArr->end_time}}</div>
                         </div>
                     </div>
                     <div class="col d-flex pe-1">
@@ -1565,17 +1565,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-75px ">MHB
                                 AHL </label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{ $flight_details['flight']['mhb_ahl'] }}</div>
+                                {{$lastArr->mhb_ahl}}</div>
                         </div>
                         <div class="form-group mb-2 d-flex">
                             <label class=" h-20px text-start ps-2 w-75px">OHD</label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{ $flight_details['flight']['ohd'] }}</div>
+                                {{$lastArr->ohd}}</div>
                         </div>
                         <div class="form-group mb-2 d-flex">
                             <label class=" h-20px text-start ps-2 w-75px">DPR</label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{ $flight_details['flight']['dpr'] }}</div>
+                                {{$lastArr->dpr}}</div>
                         </div>
                     </div>
                 </div>
@@ -2848,7 +2848,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
                 get_chat(flight_id);
             },
             error: function() {
@@ -2896,6 +2895,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     function dsr_save() {
 
         var flight_id = document.getElementById('c_flight_id').value;
+        var flight_no = document.getElementById('flight_no').value;
         var doi = document.getElementById('doi').value;
         var date = document.getElementById('date').value;
         var pax_name = document.getElementById('pax_name').value;
@@ -2910,6 +2910,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             url: 'flight-comm/dsr_save',
             data: {
                 flight_id: flight_id,
+                flight_no: flight_no,
                 doi: doi,
                 date: date,
                 pax_name: pax_name,
@@ -2923,8 +2924,19 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
                 get_chat(flight_id);
+
+                // Clear all form fields
+
+                $('#flight_no').val('').trigger('change');
+                document.getElementById('doi').value = '';
+                document.getElementById('date').value = '';
+                document.getElementById('pax_name').value = '';
+                $('#currency').val('').trigger('change');
+                document.getElementById('amount').value = '';
+                document.getElementById('pnr').value = '';
+                $('#fop').val('').trigger('change');
+                $('#service_type').val('').trigger('change');
             },
             error: function() {
                 alert('error occured .');

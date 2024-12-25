@@ -818,14 +818,20 @@ class FlightCommController extends Controller
 
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
+        $flightNbr = FlightNumber::get();
+
+
         // Show Last save TRC Data
         $lastTrc = TRC::where('flight_id', $flight_id)->orderBy('id','desc')->first();
 
         // Show Last save Ckin Data
         $lastCkin = CKIN::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
+        //Show Last SSR Data
+        $lastSsr = ChatSsr::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
-
+        //Show Last ARR Data
+        $lastArr = ARR::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
 
 
@@ -891,15 +897,15 @@ class FlightCommController extends Controller
         return view('pages.apps.flight-comms.flight-comms-detail',
             compact('flight_details', 'flight_messages', 'chat_flight',
                 'aircraftTypes', 'aircrafts', 'flight_numbers', 'h_airports', 'inbound_pairing_flight',
-                'outbound_pairing_flight','lastCkin','staffs','lastTrc'));
+                'outbound_pairing_flight','lastCkin','staffs','lastTrc','lastSsr','lastArr','flightNbr'));
     }
 
     public function check_in_save(Request $request)
     {
         // return $request->all();
 
-        $ckin_staff_ids     =   []; 
-        $ckin_staff_names   =   []; 
+        $ckin_staff_ids     =   [];
+        $ckin_staff_names   =   [];
         $ckin_staffs = $request->ckin_staff;
         if (!empty($ckin_staffs)) {
             $ckin_staffs = json_decode($ckin_staffs, true);
@@ -1027,12 +1033,12 @@ class FlightCommController extends Controller
             if (!empty($capacity_a) || !empty($capacity_c) || !empty($capacity_w) || !empty($capacity_y) || !empty($capacity_j) || !empty($capacity_s) || !empty($capacity_m)) {
 
                 $capacity_f     =   !empty($capacity_a)?$request->cfg_capacity_a:$flight_details['flight']['capacity_f'];
-                $capacity_j     =   !empty($capacity_j)?$request->cfg_capacity_j:$flight_details['flight']['capacity_j']; 
-                $capacity_c     =   !empty($capacity_c)?$request->cfg_capacity_c:$flight_details['flight']['capacity_c']; 
-                $capacity_s     =   !empty($capacity_c)?$request->cfg_capacity_s:$flight_details['flight']['capacity_s']; 
-                $capacity_w     =   !empty($capacity_w)?$request->cfg_capacity_w:$flight_details['flight']['capacity_w']; 
-                $capacity_m     =   !empty($capacity_m)?$request->cfg_capacity_m:$flight_details['flight']['capacity_m']; 
-                $capacity_y     =   !empty($capacity_y)?$request->cfg_capacity_y:$flight_details['flight']['capacity_y']; 
+                $capacity_j     =   !empty($capacity_j)?$request->cfg_capacity_j:$flight_details['flight']['capacity_j'];
+                $capacity_c     =   !empty($capacity_c)?$request->cfg_capacity_c:$flight_details['flight']['capacity_c'];
+                $capacity_s     =   !empty($capacity_c)?$request->cfg_capacity_s:$flight_details['flight']['capacity_s'];
+                $capacity_w     =   !empty($capacity_w)?$request->cfg_capacity_w:$flight_details['flight']['capacity_w'];
+                $capacity_m     =   !empty($capacity_m)?$request->cfg_capacity_m:$flight_details['flight']['capacity_m'];
+                $capacity_y     =   !empty($capacity_y)?$request->cfg_capacity_y:$flight_details['flight']['capacity_y'];
 
                 $aircraftTypeIcao   =   "";
                 $aircraftTypeIata   =   "";
@@ -1050,7 +1056,7 @@ class FlightCommController extends Controller
                 } else {
                     $airlineIata .= '-'.$flight_details['aircraft']['aircraftType']['iata'];
                 }
-                
+
                 $group_first .= '<table class="table chat-table">
                         <thead>
                         <tr>
@@ -1137,7 +1143,7 @@ class FlightCommController extends Controller
         //First Group End
 
         //Second group begin
-            $second_group   =   ""; 
+            $second_group   =   "";
             if (!is_null($request->gate)) {
                 $flight->gate = $request->gate;
             }
@@ -1193,16 +1199,16 @@ class FlightCommController extends Controller
             $bdg_gate_closed    =   isset($request->bdg_gate_closed)?$request->bdg_gate_closed : '';
 
             if (
-                !empty($ckin_secured)|| 
-                !empty($secured_gate) || 
-                !empty($ckin_desk_no) || 
-                !empty($ckin_desk_used) || 
-                !empty($ckin_opened) || 
-                !empty($ckin_closed) || 
-                !empty($bdg_gate_opened) || 
-                !empty($bdg_gate_started) || 
-                !empty($bdg_gate_completed) || 
-                !empty($bdg_gate_closed)) 
+                !empty($ckin_secured)||
+                !empty($secured_gate) ||
+                !empty($ckin_desk_no) ||
+                !empty($ckin_desk_used) ||
+                !empty($ckin_opened) ||
+                !empty($ckin_closed) ||
+                !empty($bdg_gate_opened) ||
+                !empty($bdg_gate_started) ||
+                !empty($bdg_gate_completed) ||
+                !empty($bdg_gate_closed))
             {
                 $ckin_secured      =   !empty($ckin_secured) && ($ckin_secured == 'on')?'yes':$ckin_exist->secured_at_ckin??null;
                 $secured_gate      =   !empty($secured_gate) && ($secured_gate == 'on')?'yes':$ckin_exist->secured_at_gate??null;
@@ -1214,7 +1220,7 @@ class FlightCommController extends Controller
                 $bdg_gate_started      =   !empty($bdg_gate_started)?$bdg_gate_started:$ckin_exist->bdg_started??null;
                 $bdg_gate_completed      =   !empty($bdg_gate_completed)?$bdg_gate_completed:$ckin_exist->bdg_completed??null;
                 $bdg_gate_closed      =   !empty($bdg_gate_closed)?$bdg_gate_closed:$ckin_exist->gate_closed??null;
-                
+
                 $group_3   .=  '<table class="table chat-table">
                         <tbody>
                             <tr>
@@ -1394,65 +1400,43 @@ class FlightCommController extends Controller
         }
 
 
+        $group   =   "";
+
         $ssr_name = isset($request->ssr_name) ? ' ' . $request->ssr_name : ' ';
         $umnr = isset($request->umnr) ? ' ' . $request->umnr : ' ';
         $vip = isset($request->vip) ? ' ' . $request->vip : ' ';
         $maas = isset($request->maas) ? ' ' . $request->maas : ' ';
 
-        $name = Auth::user()->name;
+        if (!empty($ssr_name) || !empty($umnr) || !empty($vip) || !empty($maas)) {
+            $ssr_name   =   !empty($ssr_name)?$ssr_name:$ssr_exist->ssr_name;
+            $umnr       =   !empty($umnr)?$umnr:$ssr_exist->umnr;
+            $vip        =   !empty($vip)?$vip:$ssr_exist->vip;
+            $maas       =   !empty($maas)?$maas:$ssr_exist->maas;
+            $group   .=  '<table class="table chat-table">
+                        <thead>
+                            <tr>
+                                <th>SSR Name</th>
+                                <th>UMNR</th>
+                                <th>VIP</th>
+                                <th>MAAS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                          <td>'.$ssr_name.'</td>
+                          <td>'.$umnr.'</td>
+                          <td>'.$vip.'</td>
+                          <td>'.$maas.'</td>
+                        </tr>
+                        </tbody>
+                    </table>';
+
+            $group = preg_replace('/\s+/', ' ', $group);
+            $group = trim($group);
+        }
 
 
-        $my_ssr_name = isset($request->ssr_name) ? " <div class='row'>
-                        <div class='col-4 '>
-                            <div class='lowerTabLabel fs-8 '>
-                            NAME
-                            </div>
-                        </div>
-                        <div class='col-8 '>
-                            <div class='lowerTabValue fs-8'>
-                            $ssr_name
-                            </div>
-                        </div>
-                    </div>" : '';
 
-        $my_umnr = isset($request->umnr) ? " <div class='row'>
-                                        <div class='col-4 '>
-                                            <div class='lowerTabLabel fs-8 '>
-                                                UMNR
-                                            </div>
-                                        </div>
-                                        <div class='col-8 '>
-                                            <div class='lowerTabValue fs-8'>
-                                            $umnr
-                                            </div>
-                                        </div>
-                                    </div>" : '';
-
-        $my_vip = isset($request->vip) ? " <div class='row'>
-                                <div class='col-4 '>
-                                    <div class='lowerTabLabel fs-8 '>
-                                      VIP
-                                    </div>
-                                </div>
-                                <div class='col-8 '>
-                                    <div class='lowerTabValue fs-8'>
-                                    $vip
-                                    </div>
-                                </div>
-                            </div>" : '';
-
-        $my_maas = isset($request->maas) ? " <div class='row'>
-                        <div class='col-4 '>
-                            <div class='lowerTabLabel fs-8 '>
-                           MAAS
-                            </div>
-                        </div>
-                        <div class='col-8 '>
-                            <div class='lowerTabValue fs-8'>
-                            $maas
-                            </div>
-                        </div>
-                    </div>" : '';
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
@@ -1460,10 +1444,7 @@ class FlightCommController extends Controller
 
 
             <div class='border border-secondary p-1 rounded mt-2'>
-                $my_ssr_name
-                $my_umnr
-                $my_vip
-                $my_maas
+               $group
             </div>"
         ];
 
@@ -1533,6 +1514,8 @@ class FlightCommController extends Controller
             $arr->save();
         }
 
+        $group   =   "";
+
         $lofo = isset($request->lofo) ? ' ' . $request->lofo : ' ';
         $lofo_remarks = isset($request->lofo_remarks) ? ' ' . $request->lofo_remarks : ' ';
         $start_time = isset($request->start_time) ? ' ' . $request->start_time : ' ';
@@ -1542,97 +1525,45 @@ class FlightCommController extends Controller
         $dpr = isset($request->dpr) ? ' ' . $request->dpr : ' ';
 
 
+        if (!empty($lofo) || !empty($lofo_remarks) || !empty($start_time) || !empty($end_time)
+            || !empty($mhb_ahl) || !empty($ohd) || !empty($ohd) ) {
+            $lofo               =   !empty($lofo)?$lofo:$arr_exist->lofo;
+            $lofo_remarks       =   !empty($lofo_remarks)?$lofo_remarks:$arr_exist->lofo_remarks;
+            $start_time         =   !empty($start_time)?$start_time:$arr_exist->start_time;
+            $end_time           =   !empty($end_time)?$end_time:$arr_exist->end_time;
+            $mhb_ahl            =   !empty($mhb_ahl)?$mhb_ahl:$arr_exist->mhb_ahl;
+            $ohd                =   !empty($ohd)?$ohd:$arr_exist->ohd;
+            $dpr                =   !empty($dpr)?$dpr:$arr_exist->dpr;
 
-        $my_lofo = isset($request->lofo) ? " <div class='row'>
-                        <div class='col-4 '>
-                            <div class='lowerTabLabel fs-8 '>
-                            Lofo
-                            </div>
-                        </div>
-                        <div class='col-8 '>
-                            <div class='lowerTabValue fs-8'>
-                            $lofo
-                            </div>
-                        </div>
-                    </div>" : '';
+            $group   .=  '<table class="table chat-table">
+                        <thead>
+                            <tr>
+                                <th>Lofo Staff</th>
+                                <th>Lofo Remarks</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
+                                <th>MHB AHL</th>
+                                <th>OHD</th>
+                                <th>DPR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                          <td>'.$lofo.'</td>
+                          <td>'.$lofo_remarks.'</td>
+                          <td>'.$start_time.'</td>
+                          <td>'.$end_time.'</td>
+                          <td>'.$mhb_ahl.'</td>
+                          <td>'.$ohd.'</td>
+                          <td>'.$dpr.'</td>
+                        </tr>
+                        </tbody>
+                    </table>';
 
-        $my_lofo_remarks = isset($request->lofo_remarks) ? " <div class='row'>
-                                        <div class='col-4 '>
-                                            <div class='lowerTabLabel fs-8 '>
-                                                Lofo Remarks
-                                            </div>
-                                        </div>
-                                        <div class='col-8 '>
-                                            <div class='lowerTabValue fs-8'>
-                                            $lofo_remarks
-                                            </div>
-                                        </div>
-                                    </div>" : '';
+            $group = preg_replace('/\s+/', ' ', $group);
+            $group = trim($group);
+        }
 
-        $my_start_time = isset($request->start_time) ? " <div class='row'>
-                                <div class='col-4 '>
-                                    <div class='lowerTabLabel fs-8 '>
-                                      Start Time
-                                    </div>
-                                </div>
-                                <div class='col-8 '>
-                                    <div class='lowerTabValue fs-8'>
-                                    $start_time
-                                    </div>
-                                </div>
-                            </div>" : '';
-
-        $my_end_time = isset($request->end_time) ? " <div class='row'>
-                        <div class='col-4 '>
-                            <div class='lowerTabLabel fs-8 '>
-                           End Time
-                            </div>
-                        </div>
-                        <div class='col-8 '>
-                            <div class='lowerTabValue fs-8'>
-                            $end_time
-                            </div>
-                        </div>
-                    </div>" : '';
-
-        $my_mhb_ahl = isset($request->mhb_ahl) ? " <div class='row'>
-                    <div class='col-4 '>
-                        <div class='lowerTabLabel fs-8 '>
-                        Mhb Ahl
-                        </div>
-                    </div>
-                    <div class='col-8 '>
-                        <div class='lowerTabValue fs-8'>
-                        $mhb_ahl
-                        </div>
-                    </div>
-                </div>" : '';
-
-        $my_ohd = isset($request->ohd) ? " <div class='row'>
-                    <div class='col-4 '>
-                        <div class='lowerTabLabel fs-8 '>
-                        OHD
-                        </div>
-                    </div>
-                    <div class='col-8 '>
-                        <div class='lowerTabValue fs-8'>
-                        $ohd
-                        </div>
-                    </div>
-                </div>" : '';
-
-        $my_dpr = isset($request->dpr) ? " <div class='row'>
-                <div class='col-4 '>
-                    <div class='lowerTabLabel fs-8 '>
-                     DPR
-                    </div>
-                </div>
-                <div class='col-8 '>
-                    <div class='lowerTabValue fs-8'>
-                    $dpr
-                    </div>
-                </div>
-            </div>" : '';
 
         $data = [
             'flight_id' => $request->flight_id,
@@ -1640,13 +1571,7 @@ class FlightCommController extends Controller
             'other' => "
 
             <div class='border border-secondary p-1 rounded mt-2'>
-                $my_lofo
-                $my_lofo_remarks
-                $my_start_time
-                $my_end_time
-                $my_mhb_ahl
-                $my_ohd
-                $my_dpr
+                $group
             </div>"
         ];
 
@@ -1659,16 +1584,21 @@ class FlightCommController extends Controller
     public function dsr_save(Request $request)
     {
 
+
         $flight_id = $request->flight_id;
 
         $dsr_exits = Dsr::where('flight_id', $flight_id)->first();
 
         if ($dsr_exits) {
+            if(!is_null($request->flight_no)){
+                $dsr_exits->flt_no = $request->flight_no;
+            }
+
             if (!is_null($request->doi)) {
-                $dsr_exits->doi = $request->doi;
+                $dsr_exits->doi = date('Y-m-d', strtotime($request->doi));
             }
             if (!is_null($request->date)) {
-                $dsr_exits->date = $request->date;
+                $dsr_exits->date = date('Y-m-d', strtotime($request->date));
             }
             if (!is_null($request->pax_name)) {
                 $dsr_exits->pax_name = $request->pax_name;
@@ -1691,11 +1621,14 @@ class FlightCommController extends Controller
             $dsr_exits->save();
         } else {
             $dsr = new Dsr;
+            if(!is_null($request->flight_no)){
+                $dsr->flt_no = $request->flight_no;
+            }
             if (!is_null($request->doi)) {
-                $dsr->doi = $request->doi;
+                $dsr->doi = date('Y-m-d', strtotime($request->doi));
             }
             if (!is_null($request->date)) {
-                $dsr->date = $request->date;
+                $dsr->date = date('Y-m-d', strtotime($request->date));
             }
             if (!is_null($request->pax_name)) {
                 $dsr->pax_name = $request->pax_name;
@@ -1720,6 +1653,9 @@ class FlightCommController extends Controller
             $dsr->save();
         }
 
+        $group   =   "";
+
+        $flight_no = isset($request->flight_no) ? ' ' . $request->flight_no : ' ';
         $doi = isset($request->doi) ? ' ' . $request->doi : ' ';
         $date = isset($request->date) ? ' ' . $request->date : ' ';
         $pax_name = isset($request->pax_name) ? ' ' . $request->pax_name : ' ';
@@ -1729,111 +1665,55 @@ class FlightCommController extends Controller
         $fop = isset($request->fop) ? ' ' . $request->fop : ' ';
         $service_type = isset($request->service_type) ? ' ' . $request->service_type : ' ';
 
+        if (!empty($flight_no) || !empty($doi) || !empty($date) || !empty($pax_name)
+            || !empty($currency) || !empty($amount) || !empty($pnr) || !empty($fop) || !empty($service_type) )  {
+
+             $flight_info = FlightNumber::where('id', $request->flight_no)->value('flight_info');
+
+//            $flight_no          =   !empty($flight_no)?$flight_no:$dsr_exits->flt_no;
+//            $doi                =   !empty($doi)?$doi:$dsr_exits->doi;
+//            $date               =   !empty($date)?$date:$dsr_exits->date;
+//            $pax_name           =   !empty($pax_name)?$pax_name:$dsr_exits->pax_name;
+//            $currency           =   !empty($currency)?$currency:$dsr_exits->currency;
+//            $amount             =   !empty($amount)?$amount:$dsr_exits->amount;
+//            $pnr                =   !empty($pnr)?$pnr:$dsr_exits->pnr;
+//            $fop                =   !empty($fop)?$fop:$dsr_exits->fop;
+//            $service_type       =   !empty($service_type)?$service_type:$dsr_exits->service_type;
+
+            $group   .=  '<table class="table chat-table">
+                        <thead>
+                            <tr>
+                                <th>Flight No</th>
+                                <th>DOI</th>
+                                <th>Date</th>
+                                <th>Pax Name</th>
+                                <th>Currency</th>
+                                <th>Amount</th>
+                                <th>PNR</th>
+                                <th>FOP</th>
+                                <th>Service Type</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                          <td>'.$flight_info.'</td>
+                          <td>'.$doi.'</td>
+                          <td>'.$date.'</td>
+                          <td>'.$pax_name.'</td>
+                          <td>'.$currency.'</td>
+                          <td>'.$amount.'</td>
+                          <td>'.$pnr.'</td>
+                          <td>'.$fop.'</td>
+                          <td>'.$service_type.'</td>
+                        </tr>
+                        </tbody>
+                    </table>';
+
+            $group = preg_replace('/\s+/', ' ', $group);
+            $group = trim($group);
+        }
 
 
-        $my_doi = isset($request->doi) ? " <div class='row'>
-                        <div class='col-4 '>
-                            <div class='lowerTabLabel fs-8 '>
-                            DOI
-                            </div>
-                        </div>
-                        <div class='col-8 '>
-                            <div class='lowerTabValue fs-8'>
-                            $doi
-                            </div>
-                        </div>
-                    </div>" : '';
-
-        $my_date = isset($request->date) ? " <div class='row'>
-                                        <div class='col-4 '>
-                                            <div class='lowerTabLabel fs-8 '>
-                                                DATE
-                                            </div>
-                                        </div>
-                                        <div class='col-8 '>
-                                            <div class='lowerTabValue fs-8'>
-                                            $date
-                                            </div>
-                                        </div>
-                                    </div>" : '';
-
-        $my_pax_name = isset($request->pax_name) ? " <div class='row'>
-                                <div class='col-4 '>
-                                    <div class='lowerTabLabel fs-8 '>
-                                      PAX NAME
-                                    </div>
-                                </div>
-                                <div class='col-8 '>
-                                    <div class='lowerTabValue fs-8'>
-                                    $pax_name
-                                    </div>
-                                </div>
-                            </div>" : '';
-
-        $my_currency = isset($request->currency) ? " <div class='row'>
-                        <div class='col-4 '>
-                            <div class='lowerTabLabel fs-8 '>
-                           CURRENCY
-                            </div>
-                        </div>
-                        <div class='col-8 '>
-                            <div class='lowerTabValue fs-8'>
-                            $currency
-                            </div>
-                        </div>
-                    </div>" : '';
-
-        $my_amount = isset($request->amount) ? " <div class='row'>
-                    <div class='col-4 '>
-                        <div class='lowerTabLabel fs-8 '>
-                        AMOUNT
-                        </div>
-                    </div>
-                    <div class='col-8 '>
-                        <div class='lowerTabValue fs-8'>
-                        $amount
-                        </div>
-                    </div>
-                </div>" : '';
-
-        $my_pnr = isset($request->pnr) ? " <div class='row'>
-                    <div class='col-4 '>
-                        <div class='lowerTabLabel fs-8 '>
-                        PNR
-                        </div>
-                    </div>
-                    <div class='col-8 '>
-                        <div class='lowerTabValue fs-8'>
-                        $pnr
-                        </div>
-                    </div>
-                </div>" : '';
-
-        $my_fop = isset($request->fop) ? " <div class='row'>
-                <div class='col-4 '>
-                    <div class='lowerTabLabel fs-8 '>
-                     FOP
-                    </div>
-                </div>
-                <div class='col-8 '>
-                    <div class='lowerTabValue fs-8'>
-                    $fop
-                    </div>
-                </div>
-            </div>" : '';
-
-        $my_service_type = isset($request->service_type) ? " <div class='row'>
-                <div class='col-4 '>
-                    <div class='lowerTabLabel fs-8 '>
-                    SERVICE TYPE
-                    </div>
-                </div>
-                <div class='col-8 '>
-                    <div class='lowerTabValue fs-8'>
-                    $service_type
-                    </div>
-                </div>
-            </div>" : '';
 
 
         $data = [
@@ -1842,14 +1722,7 @@ class FlightCommController extends Controller
             'other' => "
 
             <div class='border border-secondary p-1 rounded mt-2'>
-                $my_doi
-                $my_date
-                $my_pax_name
-                $my_currency
-                $my_amount
-                $my_pnr
-                $my_fop
-                $my_service_type
+               $group
             </div>"
         ];
 
