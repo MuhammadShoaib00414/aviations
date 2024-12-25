@@ -48,13 +48,13 @@
             <td class="{{ $data['total'] > 0 ? 'text-success' : 'text-danger' }}">{{ $data['total'] > 0 ? '+' : '' }}{{ $data['total'] }}</td>
         </tr>
 
-        <!-- @if(!isset($table_data->keys()[$loop->index + 1]) || substr($table_data->keys()[$loop->index + 1], 0, 4) !== $year)
+        @if(!isset($table_data->keys()[$loop->index + 1]) || substr($table_data->keys()[$loop->index + 1], 0, 4) !== $year)
         <tr class="fw-bold bg-light">
             <td>{{ $year }} Total</td>
             <td class="text-success">+{{ $yearlyTotals[$year]['joined'] }}</td>
             <td class="text-danger">-{{ $yearlyTotals[$year]['left'] }}</td>
             <td class="{{ $yearlyTotals[$year]['total'] > 0 ? 'text-success' : 'text-danger' }}">{{ $yearlyTotals[$year]['total'] > 0 ? '+' : '' }}{{ $yearlyTotals[$year]['total'] }}</td>
-        </tr> -->
+        </tr>
         @endif
         @endforeach
         @else
