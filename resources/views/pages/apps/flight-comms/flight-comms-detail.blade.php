@@ -2616,18 +2616,18 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     var checkInFieldsArray  =   [];
     $(document).ready(function(){
 
-        checkInFieldsArray.push({ name: 'flight_id', value: flight_id });
-
-        // Map selected staff options to an array of objects with id and name
+        // checkInFieldsArray.push({ name: 'flight_id', value: flight_id });
         $(document).on("change", "#ckin_staff", function() {
-            // Convert selected options to an array of objects with id and name
-            const ckinStaffArray = Array.from(this.selectedOptions); // Get all selected options
-            const ckinStaff = ckinStaffArray
-                .map(option => `{id:${option.value},name:${option.text}}`)
-                .join(',');
-            checkInFieldsArray = checkInFieldsArray.filter(field => field.name !== 'ckinStaff');
+            const ckinStaffArray = Array.from(this.selectedOptions);
+            const ckinStaff = ckinStaffArray.map(option => ({ id: option.value, name: option.text }));
 
-            checkInFieldsArray.push({ name: 'ckinStaff', value: ckinStaff });
+            const existingIndex = checkInFieldsArray.findIndex(field => field.name === 'ckin_staff');
+
+            if (existingIndex !== -1) {
+                checkInFieldsArray[existingIndex].value = JSON.stringify(ckinStaff);
+            } else {
+                checkInFieldsArray.push({ name: 'ckin_staff', value: JSON.stringify(ckinStaff) });
+            }
         });
 
         $(document).on("change", "#gate_staff", function () {
@@ -2666,11 +2666,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             function() {
 
             const fieldName = $(this).attr('name');
-            console.log(fieldName);
             const fieldValue = $(this).val();
-                console.log(fieldValue);
-
-                console.log('aleem');
 
             const existingFieldIndex = checkInFieldsArray.findIndex(field => field.name === fieldName);
 
@@ -2684,7 +2680,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
 
     function check_in_save() {
-
+        checkInFieldsArray.push({ name: 'flight_id', value: flight_id });
         // var cfg_capacity_a_ci = document.getElementById('cfg_capacity_a_ci')?.value;
         // var cfg_capacity_c_ci = document.getElementById('cfg_capacity_c_ci')?.value;
         // var cfg_capacity_j_ci = document.getElementById('cfg_capacity_j_ci')?.value;
@@ -2821,7 +2817,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                // checkInFieldsArray = [];
+                checkInFieldsArray = [];
                 get_chat(flight_id);
             },
             error: function() {
@@ -3176,7 +3172,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         $('.getTimeButton').click(function() {
             const utcTime = getCurrentUTCTime();
             let parentDiv = $(this).parent();
-            parentDiv.find('.utcTimeInput').val(utcTime);
+            parentDiv.find('.utcTimeInput').val(utcTime).change();
         });
 
 
