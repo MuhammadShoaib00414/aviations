@@ -2,19 +2,19 @@
     <div id="flash-message-container"></div>
     @push('styles')
         <!-- <style>
-                .input:focus~label,
-                input:valid~label,
-                select:valid~label,
-                textarea:valid~label {
-                    transform: translateY(0%) scale(0.8);
-                }
+                                                                                                .input:focus~label,
+                                                                                                input:valid~label,
+                                                                                                select:valid~label,
+                                                                                                textarea:valid~label {
+                                                                                                    transform: translateY(0%) scale(0.8);
+                                                                                                }
 
-                .tableStandard td,
-                #tabgeneral td,
-                .airlineDetailsTable td {
-                    text-align: center !important;
-                }
-            </style> -->
+                                                                                                .tableStandard td,
+                                                                                                #tabgeneral td,
+                                                                                                .airlineDetailsTable td {
+                                                                                                    text-align: center !important;
+                                                                                                }
+                                                                                            </style> -->
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
@@ -73,404 +73,98 @@
                 @include('pages.apps.hr-module.staff-list.profile.employee-header')
             @endif
             <div class="card p-5">
-                <div class="row">
-                    <div class="col-xl-12">
-                        <div class="data-tables table-responsives align-middle">
-                            <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
-                                <thead class="">
-                                    <tr>
-                                        <th colspan="2">Preferences</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <!-- <tr>
-                                        <td>Airport</td>
-                                        <td class="text-primary text-start">FRA</td>
-                                    </tr> -->
-                                    <tr>
-
-                                        <td>Airport</td>
-                                        <td class="text-primary d-flex">
-                                            <div class="d-flex align-items-center">
-                                                @if (count($employee_airport) > 0)
-                                                    <div class="me-2 m-02">
-                                                        @if (count($employee_airport) > 0)
-                                                            @foreach ($airports as $airport)
-                                                                @if (in_array($airport->id, $employee_airport))
-                                                                    <span class="badge bg-secondary me-1">{{ $airport->iata_code }} , </span>
-                                                                @endif
-                                                            @endforeach
-                                                        @else
-                                                            <span class="badge bg-secondary me-1">N/A</span>
-                                                        @endif
-                                                    </div>
-                                                @else
-                                                    <span class="badge bg-secondary me-1">N/A</span>
-                                                @endif
-                                                <div class="input-group w-200px">
-                                                    <select name="airports_ids[]" multiple
-                                                        class="input rounded multiselect h-20px" required
-                                                        id="airports-select">
-                                                        @if (isset($employee_airport) && count($employee_airport) > 0)
-                                                            @foreach ($airports as $airport)
-                                                                <option value="{{ $airport->id }}" {{ in_array($airport->id, $employee_airport) ? 'selected' : '' }}>
-                                                                {{ $airport->icao_code }} | {{ $airport->iata_code }}
-                                                                </option>
-                                                            @endforeach
-                                                        @else
-                                                            @foreach ($airports as $airport)
-                                                                <option value="{{ $airport->id }}">
-                                                                {{ $airport->icao_code }} | {{ $airport->iata_code }}
-                                                                </option>
-                                                            @endforeach
-                                                        @endif
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="btn-group btn-group-sx ms-6 p-0" role="group"
-                                                aria-label="Basic example">
-                                                <button type="button" id="save-airports-btn"
-                                                    class="blueBtn rounded-start">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                        fill="currentColor" class="bi bi-check-lg " viewBox="0 0 16 16">
-                                                        <path
-                                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                                <!-- <button type="button" class="deleteBtn rounded-end">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                        fill="currentColor" class="bi bi-x-lg w-15px h-16px"
-                                                        viewBox="0 0 16 16">
-                                                        <path
-                                                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z">
-                                                        </path>
-                                                    </svg>
-                                                </button> -->
-                                            </div>
-
-                                        </td>
-
-                                    </tr>
-                                    <tr>
-                                        <!-- <div class="input-group">
-                                            <select name="airline_ids[]" multiple
-                                                class="input rounded multiselect h-20px" required>
-                                                @foreach ($airlines as $airline)
-                                                    <option value="{{ $airline->id }}">
-                                                        {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
-                                                    </option>
-                                                @endforeach
-                                            </select>
-                                        </div> -->
-                                        <td>Airline</td>
-                                        <td class="text-primary d-flex">
-                                            <div class="d-flex align-items-center">
-                                                @if (count($employee_airline) > 0)
-                                                    <div class="me-2">
-                                                        @foreach ($airlines as $airline)
-                                                            @if (in_array($airline->id, $employee_airline))
-                                                                <span class="badge bg-secondary me-1">{{ $airline->iata }} , </span>
-                                                            @endif
-                                                        @endforeach
-                                                    </div>
-                                                @else
-                                                    <span class="badge bg-secondary me-1">N/A</span>
-                                                @endif
-                                                <div class="input-group w-200px">
-                                                    <select name="airline_ids[]" multiple
-                                                        class="input rounded multiselect h-20px" required
-                                                        id="airline-select">
-                                                        @foreach ($airlines as $airline)
-                                                            <option value="{{ $airline->id }}" {{ in_array($airline->id, $employee_airline) ? 'selected' : '' }}>
-                                                                {{ $airline->iata }} | {{ $airline->icao }} |
-                                                                {{ $airline->name }}
-                                                            </option>
-                                                        @endforeach
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div class="btn-group btn-group-sx ms-6 p-0" role="group"
-                                                aria-label="Basic example">
-                                                <button type="button" id="save-airlines-btn"
-                                                    class="blueBtn rounded-start">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                        fill="currentColor" class="bi bi-check-lg " viewBox="0 0 16 16">
-                                                        <path
-                                                            d="M12.736 3.97a.733.733 0 0 1 1.047 0c.286.289.29.756.01 1.05L7.88 12.01a.733.733 0 0 1-1.065.02L3.217 8.384a.757.757 0 0 1 0-1.06.733.733 0 0 1 1.047 0l3.052 3.093 5.4-6.425a.247.247 0 0 1 .02-.022Z">
-                                                        </path>
-                                                    </svg>
-                                                </button>
-                                                <!-- <button type="button" class="deleteBtn rounded-end">
-                                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
-                                                        fill="currentColor" class="bi bi-x-lg w-15px h-16px"
-                                                        viewBox="0 0 16 16">
-                                                        <path
-                                                            d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8 2.146 2.854Z">
-                                                        </path>
-                                                    </svg>
-                                                </button> -->
-                                            </div>
-
-                                        </td>
-
-                                    </tr>
-                                </tbody>
-                            </table>
-
-                        </div>
-                        <div class="data-table table-responsive align-middle" style="display:none">
-                            <div class="" role="group" aria-label="Basic example">
-                                <button type="button" class="greenBtn">Select All</button>
-                                <button type="button" class="editBtn ">Deselect All</button>
-                                <button type="button" class="blueBtn ">Save</button>
-                                <button type="button" class="deleteBtn ">Cancel</button>
+                <div class="card-body py-3 px-5">
+                    <div class="row justify-content-center pb-4">
+                        <div class="row justify-content-center">
+                            <!-- Airline Dropdown -->
+                            <div class="col mx-2 mt-4">
+                                <label class="">Airline</label>
+                                <div class="d-flex">
+                                    <!-- onchange="fetchAirportsByAirlines()" -->
+                                    <div class="input-group justify-content-center">
+                                        <select name="airline_id[]" class="form-select rounded multi-select multiselect"
+                                            multiple id="airline-select">
+                                            <!-- <option value="">Select Airline</option> -->
+                                            @foreach ($airlines as $airline)
+                                                <option value="{{ $airline->id }}">
+                                                    {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
                             </div>
-                            <table class="table tableStandard table-bordered border-dark mt-2 align-middle">
-                                <thead class="">
-                                    <tr>
-                                        <th colspan="5">Admin</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>Aircraft Registration</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Aircraft Types</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Airline</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Airport</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Department</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Organisaion</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Users Admin</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Flight Numbers</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Delay Codes</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Flights</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Email Notification</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                    <tr>
-                                        <td>Airline Service</td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">View</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Create</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Edit</span></td>
-                                        <td class="text-primary"><input type="checkbox"
-                                                class="form-check-input rounded-0 h-15px w-15px"
-                                                style="border-radius:3px !important" id="exampleCheck1"><span
-                                                class="ms-2">Delete</span></td>
-                                    </tr>
-                                </tbody>
-                            </table>
+
+                            <!-- Airport Dropdown -->
+                            <div class="col mx-2 mt-4">
+                                <label class="">Airport</label>
+                                <div class="d-flex">
+                                    <div class="input-group justify-content-center">
+                                        <!-- onchange="fetchAirlinesByAirports()" -->
+                                        <select name="airport_id[]" class="form-select rounded multi-select multiselect"
+                                            multiple id="airport-select">
+                                            <!-- <option value="">Select Airport</option> -->
+                                            @foreach ($airports as $airport)
+                                                <option value="{{ $airport->id }}">
+                                                    {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="col mx-2 mt-8">
+                                <button type="button" id="submitSelection"
+                                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                                    Save
+                                    <i class="fa-save fa-solid"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xl-12">
+                                <div class="data-tables table-responsive align-middle">
+                                    <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>Airline</th>
+                                                <th>Airports</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            @forelse ($employeeAirlineAirport as $airline)
+                                                <tr>
+                                                    <td class="text-center">{{ $airline['airline_name'] }}</td>
+
+                                                    <td class="text-center">
+                                                        @foreach ($airline['airports'] as $airport)
+                                                            <span class="badge bg-secondary me-1">{{ $airport }}</span>
+                                                        @endforeach
+                                                        <span class="badge bg-secondary me-1 airport-badges"></span>
+                                                    </td>
+                                                </tr>
+                                            @empty
+                                                <tr>
+                                                    <td colspan="2" class="text-center">No data available</td>
+                                                </tr>
+                                            @endforelse
+                                        </tbody>
+                                    </table>
+
+                                </div>
+                            </div>
                         </div>
                     </div>
-
                 </div>
-            </div>
-        </div>
 
+            </div>
+
+        </div>
     </div>
+    </div>
+
+
     @push('scripts')
 
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
@@ -487,6 +181,14 @@
                     selectAll: true
                 });
             }
+
+            $(document).ready(function () {
+                $('.select2').select2();
+                $('#designation_id').select2();
+                $('#report_id').select2();
+                $('#department_id').select2();
+                $('#branch_id').select2();
+            });
 
             function initDateTimePicker() {
                 $(".datetimepicker-input").datetimepicker({
@@ -525,35 +227,17 @@
 
             });
 
-
-            $(document).ready(function () {
-                $('.select2').select2();
-                $('#designation_id').select2();
-                $('#report_id').select2();
-                $('#department_id').select2();
-                $('#branch_id').select2();
-            });
-
-
-            $('.datepicker').datetimepicker({
-                format: 'Y-m-d',
-                timepicker: false
-            });
-
-            $(".datetimepicker").datetimepicker({
-                format: 'Y-m-d H:i',
-                step: 5,
-            });
         </script>
 
         <script>
-
             $(document).ready(function () {
-                $('#save-airlines-btn').on('click', function () {
-                    const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
-
-                    if (!selectedAirlines) {
-                        alert('Please select at least one airline.');
+                $('#submitSelection').on('click', function () {
+                    const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs as an array
+                    const selectedAirports = $('#airport-select').val(); // Get selected airport IDs as an array
+                    console.log('selectedAirlines:', selectedAirlines);
+                    console.log('selectedAirports:', selectedAirports);
+                    if (!selectedAirlines || selectedAirlines.length === 0 || !selectedAirports || selectedAirports.length === 0) {
+                        alert('Please select at least one airline and one airport.');
                         return;
                     }
 
@@ -561,81 +245,285 @@
                         url: "{{ url('staff-modules-permissions-save-airlines') }}", // Laravel route
                         type: "POST",
                         data: {
-                            airline_ids: selectedAirlines,
-                            employee_id: "{{ $employee->user_id }}",
+                            airline_ids: selectedAirlines, // Pass airline IDs array
+                            airport_ids: selectedAirports, // Pass airport IDs array
+                            employee_id: "{{ $employee->id }}",
                             _token: "{{ csrf_token() }}" // CSRF token for security
                         },
                         dataType: 'json',
                         success: function (response) {
                             if (response.success) {
-                                // Update the badge list with the newly selected airlines
-                                const updatedAirlines = response.data; // New airline data from the server
-                                const badgesContainer = $('.d-flex .me-2'); // Target the badges container
-                                badgesContainer.empty(); // Clear the current badges
-                                updatedAirlines.forEach(airline => {
-                                    badgesContainer.append(
-                                        `<span class="badge bg-secondary me-1">${airline.iata}</span>`
-                                    );
-                                });
+                                const airlineBadgesContainer = $('.airline-badges');
+                                const airportBadgesContainer = $('.airport-badges');
+
+                                airlineBadgesContainer.empty(); // Clear current airline badges
+                                airportBadgesContainer.empty(); // Clear current airport badges
+
+                                // response.airports.forEach(item => {
+                                //     airlineBadgesContainer.append(
+                                //         `<span class="badge bg-secondary me-1">${item.airline_name}</span>`
+                                //     );
+
+                                //     item.airports.forEach(airport => {
+                                //         airportBadgesContainer.append(
+                                //             `<span class="badge bg-secondary me-1">${airport}</span>`
+                                //         );
+                                //     });
+                                // });
                                 $.get('/get-flash-message', function (flasherHtml) {
                                     $('#flash-message-container').html(flasherHtml);
                                 });
-                                $('#airline-select').val(null).trigger('change'); 
+                                setTimeout(function () {
+                                    window.location.reload();
+                                }, 5000);
+
+                                $('#airline-select').val(null).trigger('change'); // Reset airline dropdown
+                                $('#airport-select').val(null).trigger('change'); // Reset airport dropdown
+                                // alert(response.message); // Success message
+                            } else {
+                                // alert(response.message); // Error message
                             }
                         },
-                        error: function (xhr, status, error) {
-                            alert('An error occurred: ' + xhr.responseJSON.message);
+                        error: function (xhr) {
+                            // alert('An error occurred: ' + (xhr.responseJSON.message || 'Unable to process request.'));
                         }
                     });
                 });
             });
-            
 
-            $(document).ready(function () {
-                $('#save-airports-btn').on('click', function () {
-                    const selectedAirlines = $('#airports-select').val(); // Get selected airline IDs
+            // $(document).ready(function () {
+            //     $('#submitSelection').on('click', function () {
+            //         const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
+            //         const selectedAirports = $('#airport-select').val(); // Get selected airport IDs
 
-                    if (!selectedAirlines) {
-                        alert('Please select at least one Airport.');
-                        return;
+            //         // if (!selectedAirlines || !selectedAirports) {
+            //         //     alert('Please select at least one airline and one airport.');
+            //         //     return;
+            //         // }
+
+            //         $.ajax({
+            //             url: "{{ url('staff-modules-permissions-save-airlines') }}", // Laravel route
+            //             type: "POST",
+            //             data: {
+            //                 airline_id: selectedAirlines,   // Pass airline IDs array
+            //                 airport_ids: selectedAirports,  // Pass airport IDs array
+            //                 employee_id: "{{ $employee->id }}",
+            //                 _token: "{{ csrf_token() }}"   // CSRF token for security
+            //             },
+            //             dataType: 'json',
+            //             success: function (response) {
+            //                 console.log('response', response.success);
+            //                 if (response.success) {
+            //                     console.log('response p')
+            //                     $.get('/get-flash-message', function (flasherHtml) {
+            //                         $('#flash-message-container').html(flasherHtml);
+            //                     });
+            //                     // Update the badge list with the newly selected airlines and airports
+            //                     // const updatedAirlines = response.data.airlines; // Updated airline data from the server
+            //                     const updatedAirports = response.data.airports; // Updated airport data from the server
+
+            //                     const airlineBadgesContainer = $('.airline-badges'); // Target the airline badges container
+            //                     const airportBadgesContainer = $('.airport-badges'); // Target the airport badges container
+
+            //                     airlineBadgesContainer.empty(); // Clear the current airline badges
+            //                     airportBadgesContainer.empty(); // Clear the current airport badges
+
+            //                     updatedAirlines.forEach(airline => {
+            //                         airlineBadgesContainer.append(
+            //                             `<span class="badge bg-secondary me-1">${airline.iata}</span>`
+            //                         );
+            //                     });
+
+            //                     updatedAirports.forEach(airport => {
+            //                         airportBadgesContainer.append(
+            //                             `<span class="badge bg-primary me-1">${airport.name}</span>`
+            //                         );
+            //                     });
+
+            //                     // Fetch flash messages (optional)
+
+
+            //                     // Reset the selects
+            //                     $('#airline-select').val(null).trigger('change');
+            //                     $('#airport-select').val(null).trigger('change');
+            //                 }
+            //                 else {
+
+            //                     $.get('/get-flash-message', function (flasherHtml) {
+            //                         $('#flash-message-container').html(flasherHtml);
+            //                     });
+            //                 }
+
+            //             },
+            //             error: function (xhr, status, error) {
+            //                 alert('An error occurred: ' + xhr.responseJSON.message);
+            //             }
+            //         });
+            //     });
+            // });
+
+            // function fetchAirportsByAirlines() {
+            //     const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
+
+            //     // If no airline is selected, clear the airport dropdown container
+            //     if (!selectedAirlines || selectedAirlines.length === 0) {
+            //         $('.airport-dropdown').html(''); // Clear existing dropdown
+            //         return;
+            //     }
+
+            //     // Send AJAX request to get airports
+            //     fetch('{{ url('get-airports-by-airlines') }}', {
+            //         method: 'POST',
+            //         headers: {
+            //             'Content-Type': 'application/json',
+            //             'X-CSRF-TOKEN': '{{ csrf_token() }}'
+            //         },
+            //         body: JSON.stringify({ airline_id: selectedAirlines })
+            //     })
+            //         .then(response => {
+            //             if (!response.ok) throw new Error('Network response was not ok');
+            //             return response.json();
+            //         })
+            //         .then(data => {
+            //             console.log(data); // Debug the data
+            //             const airportDropdownContainer = $('.airport-dropdown'); // Target container
+
+            //             // Clear current dropdown
+            //             airportDropdownContainer.html('');
+
+            //             // Populate new dropdown
+            //             if (data.airports && data.airports.length > 0) {
+            //                 // Clear the container
+            //                 airportDropdownContainer.html('');
+
+            //                 // Create label and dropdown
+            //                 const label = $('<label>', {
+            //                     class: 'mb-0 ps-5 w-65px',
+            //                     text: 'Airport',
+            //                 });
+
+            //                 const dropdown = $('<select>', {
+            //                     name: 'airports_ids[]',
+            //                     multiple: true,
+            //                     class: 'form-select rounded multiselect h-30px',
+            //                     id: 'airport-select',
+            //                 });
+
+            //                 // Add airport options
+            //                 data.airports.forEach(airport => {
+            //                     const option = $('<option>', {
+            //                         value: airport.id,
+            //                         text: `${airport.icao_code} | ${airport.iata_code}`,
+            //                     });
+            //                     dropdown.append(option);
+            //                 });
+
+            //                 // Append label and dropdown to the container
+            //                 airportDropdownContainer.append(label);
+            //                 airportDropdownContainer.append(dropdown);
+
+            //                 // Reinitialize the multi-select plugin for the new dropdown
+            //                 dropdown.multiselect({
+            //                     columns: 1,
+            //                     texts: {
+            //                         placeholder: 'Select',
+            //                         search: 'Search',
+            //                     },
+            //                     search: true,
+            //                     selectAll: true,
+            //                 });
+            //             } else {
+            //                 // Show a "No airports available" message
+            //                 airportDropdownContainer.html('<p>No airports available</p>');
+            //             }
+
+
+            //         })
+            //         .catch(error => console.error('Error fetching airports:', error));
+            // }
+
+            // $(document).ready(function () {
+            //     $('#airline-select').select2({
+            //         placeholder: "Select an airline",
+            //         allowClear: true,
+            //     });
+            // });
+
+            // Function to fetch airports based on selected airlines
+            function fetchAirportsByAirlines() {
+                const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
+
+                // If no airline is selected, clear the airport dropdown
+                if (!selectedAirlines || selectedAirlines.length === 0) {
+                    $('#airport-select').html('<option value="">Select Airport</option>'); // Reset dropdown
+                    return;
+                }
+
+                // AJAX request to fetch airports
+                $.ajax({
+                    url: "{{ url('get-airports-by-airlines') }}",
+                    type: "POST",
+                    data: {
+                        airline_id: selectedAirlines,
+                        _token: "{{ csrf_token() }}" // CSRF token for security
+                    },
+                    dataType: 'json',
+                    success: function (response) {
+                        const airportDropdown = $('#airport-select');
+                        airportDropdown.html('<option value="">Select Airport</option>'); // Reset dropdown
+                        if (response.airports && response.airports.length > 0) {
+                            response.airports.forEach(airport => {
+                                airportDropdown.append(`<option value="${airport.id}">
+                                                    ${airport.icao_code} | ${airport.iata_code}</option>`);
+                            });
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error fetching airports:', error);
                     }
-
-                    $.ajax({
-                        url: "{{ url('staff-modules-permissions-save-airports') }}", // Laravel route
-                        type: "POST",
-                        data: {
-                            type:'airports',
-                            airport_ids: selectedAirlines,
-                            employee_id: "{{ $employee->user_id }}",
-                            _token: "{{ csrf_token() }}" // CSRF token for security
-                        },
-                        dataType: 'json',
-                        success: function (response) {
-                            if (response.success) {
-                                // Update the badge list with the newly selected airlines
-                                const updatedAirlines = response.data; // New airline data from the server
-                                const badgesContainer = $('.d-flex .m-02'); // Target the badges container
-                                badgesContainer.empty(); // Clear the current badges
-                                updatedAirlines.forEach(airport => {
-                                    badgesContainer.append(
-                                        `<span class="badge bg-secondary me-1">${airport.iata_code}</span>`
-                                    );
-                                });
-                                $.get('/get-flash-message', function (flasherHtml) {
-                                    $('#flash-message-container').html(flasherHtml);
-                                });
-                                $('#airports-select').val(null).trigger('change'); 
-                            }
-                        },
-                        error: function (xhr, status, error) {
-                            alert('An error occurred: ' + xhr.responseJSON.message);
-                        }
-                    });
                 });
-            });
-            
+            }
+
+            // Function to fetch airlines based on selected airports
+            function fetchAirlinesByAirports() {
+                const selectedAirports = $('#airport-select').val(); // Get selected airport IDs
+                if (!selectedAirports || selectedAirports.length === 0) {
+                    $('#airline-select').html('<option value="">Select Airline</option>'); // Reset dropdown
+                    return;
+                }
+
+                // AJAX request to fetch airlines
+                $.ajax({
+                    url: "{{ url('get-airlines-by-airports') }}",
+                    type: "POST",
+                    data: {
+                        airport_id: selectedAirports,
+                        _token: "{{ csrf_token() }}" // CSRF token for security
+                    },
+                    dataType: 'json',
+                    success: function (response) {
+                        const airlineDropdown = $('#airline-select');
+                        airlineDropdown.html('<option value="">Select Airline</option>'); // Reset dropdown
+
+                        // Check if response contains airlines and populate
+                        if (response.airlines && response.airlines.length > 0) {
+                            response.airlines.forEach(airline => {
+                                airlineDropdown.append(`<option value="${airline.id}">
+                                            ${airline.iata} | ${airline.icao} | ${airline.name}
+                                        </option>`);
+                            });
+                        } else {
+                            console.warn('No airlines found for the selected airport(s).');
+                        }
+                    },
+                    error: function (xhr, status, error) {
+                        console.error('Error fetching airlines:', error);
+                    }
+                });
+            }
 
         </script>
+
 
     @endpush
 </x-default-layout>

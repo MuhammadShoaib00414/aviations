@@ -13,13 +13,15 @@ return new class extends Migration
     {
         Schema::create('staff_airport', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id'); // Reference to staff
+            $table->unsignedBigInteger('employee_id'); // Reference to staff
             $table->unsignedBigInteger('airport_id'); // Reference to airport
+            $table->unsignedBigInteger('airline_id'); // Reference to airline
             $table->timestamps();
 
-            // Add foreign key constraints (optional, if corresponding tables exist)
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
+            // Add foreign key constraints
+            $table->foreign('employee_id')->references('id')->on('hrm_employees')->onDelete('cascade');
             $table->foreign('airport_id')->references('id')->on('airports')->onDelete('cascade');
+            $table->foreign('airline_id')->references('id')->on('airline')->onDelete('cascade');
         });
     }
 

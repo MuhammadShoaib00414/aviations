@@ -8,6 +8,7 @@ use App\Models\HRM\Leave;
 use App\Models\HRM\Roster;
 use App\Models\HRM\Shift;
 use App\Models\LeaveApproval;
+use App\Models\StaffAirport;
 use File;
 use App\Models\NOC;
 use App\Models\User;
@@ -56,6 +57,7 @@ use App\Models\Admin\ReadAndSign;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\Admin\LicenseApproval;
 use App\Imports\StaffImport;
+use App\Models\Admin\AirlineSlaService;
 use App\Models\EmployeeOffDay;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use App\Models\HRM\StaffBreak;
@@ -67,7 +69,7 @@ class StaffController extends Controller
 
     public function index()
     {
-        
+
 
         // $user = auth()->user();
         // dd(\Auth::user()->can('Staff View'));
@@ -101,7 +103,7 @@ class StaffController extends Controller
             if (isset($employee->user) && !empty($employee->user->avatar)) {
                 $profileImage = asset('uploads/avatar/' . $employee->user->avatar);
             } else {
-                
+
                 // Check gender and set default image
                 if ($employee->gender === 'Male') {
                     $profileImage = asset('uploads/avatar/male.jpg');
@@ -111,7 +113,7 @@ class StaffController extends Controller
                     $profileImage = asset('uploads/avatar/male.jpg'); // Default avatar for unspecified gender
                 }
             }
-        
+
             // Picture HTML
             $picture = "
                 <span class='theme-avtar'>
@@ -126,13 +128,13 @@ class StaffController extends Controller
             //     ? asset('uploads/avatar/' . $employee->user->avatar)
             //     : asset('uploads/avatar/avatar.png'); // Replace with the actual default avatar path
 
-        //     $picture = "
-        //     <span class='theme-avtar'>
-        //         <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
-        //             <img id='blah' width='35' src='{$profileImage}' />
-        //         </a>
-        //     </span>
-        // ";
+            //     $picture = "
+            //     <span class='theme-avtar'>
+            //         <a href='{$editUrl}' class='text-white rounded-start ps-2 pe-1' data-bs-original-title='Edit'>
+            //             <img id='blah' width='35' src='{$profileImage}' />
+            //         </a>
+            //     </span>
+            // ";
 
 
             $deleteUrl = route('hr.staff.destroy', $employee->id);
@@ -187,7 +189,7 @@ class StaffController extends Controller
                 'staff_no' => '#EMP00' . $employee->id,
                 'email' => "
                 <span>
-                    {$employee->user->email }
+                    {$employee->user->email}
                     <br>
                     <div>
                         <a href='{$impersonateUrl}' target='_blank' class='greenBtn rounded-start px-1 pb-1-1 fs-7 rounded-end'>
@@ -794,7 +796,7 @@ class StaffController extends Controller
             })
             ->orderBy('time_index')
             ->get();
-// dd($employeenotavailabilityDate,$id);
+        // dd($employeenotavailabilityDate,$id);
         $leaves = LocalLeave::where('employee_id', '=', $id)->with(['employees', 'leaveType'])->get();
 
         $allLeaveQuery = LocalLeave::query()
@@ -862,7 +864,7 @@ class StaffController extends Controller
                 'finalApprovalDeclinedLeaves',
                 'day_off'
             ));
-        }elseif ($user->type === 'roaster') {
+        } elseif ($user->type === 'roaster') {
             return view('pages.apps.hr-module.staff-list.roaster-profile.roaster-view-profile', compact(
                 'positionName',
                 'allLeave',
@@ -898,8 +900,7 @@ class StaffController extends Controller
                 'finalApprovalDeclinedLeaves',
                 'day_off'
             ));
-        }
-         else{
+        } else {
             return view('pages.apps.hr-module.staff-list.edit', compact(
                 'positionName',
                 'allLeave',
@@ -1204,16 +1205,16 @@ class StaffController extends Controller
         $services = Service::distinct('abbr')->get();
 
         $staffAirlineSlaIds = DB::table('staff_airline_slas')
-        ->where('staff_id', $employee->user_id)
-        // ->groupBy('staff_id')
-        ->pluck('airline_id')
-        ->toArray();
-        $airlineData = Airline::with('country','airlineSlas')
+            ->where('staff_id', $employee->user_id)
+            // ->groupBy('staff_id')
+            ->pluck('airline_id')
+            ->toArray();
+        $airlineData = Airline::with('country', 'airlineSlas')
             ->orderByDesc('picture')
             ->whereIn('id', $staffAirlineSlaIds)
             ->get();
-            // dd($airlineData);
-            $employees_airports = DB::table('client_airport_airline_mapping as caam')
+        // dd($airlineData);
+        $employees_airports = DB::table('client_airport_airline_mapping as caam')
             ->join('airports as a', 'caam.airport_id', '=', 'a.id')
             ->join('users as u', 'u.airport_id', '=', 'a.id')
             ->join('hrm_employees as e', 'e.user_id', '=', 'u.id')
@@ -1221,15 +1222,15 @@ class StaffController extends Controller
             ->whereIn('caam.airline_id', $staffAirlineSlaIds)
             // ->whereNotIn('u.id', $staffAirlineSlaIds)
             ->get();
-            // dd($airlineData[0]->airlineSlas);
+        // dd($airlineData[0]->airlineSlas);
         $userDetail = Employee::with('user', 'airports')->find($id);
         $reportToPositionId = $userDetail->report_id;
         $employeesReportingTo = Employee::where('report_id', $reportToPositionId)
             ->where('id', '!=', $id)
             ->first();
-            $staffapproservices = Service::select('name', 'id', 'abbr')->get();
+        $staffapproservices = Service::select('name', 'id', 'abbr')->get();
         // return view('assets.index', compact('assets'));
-        return view('pages.apps.hr-module.staff-list.staff-services', compact('staffAirlineSlaIds','staffapproservices','employees_airports','employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
+        return view('pages.apps.hr-module.staff-list.staff-services', compact('staffAirlineSlaIds', 'staffapproservices', 'employees_airports', 'employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         // } else {
         //     return redirect()->back()->with('error', __('Permission denied.'));
         // }
@@ -1264,34 +1265,61 @@ class StaffController extends Controller
         }
     }
 
-    public function storeStaffAllServices(Request $request)
-    {
-        foreach ($request->allCheckboxes as $data) {
-            $isChecked = $data['isChecked'];
+    // public function storeStaffAllServices(Request $request)
+    // {
+    //     dd($request->all());
+    //     foreach ($request->allCheckboxes as $data) {
+    //         $isChecked = $data['isChecked'];
 
-            $data = [
-                'staff_id' => $data['userId'],
-                'service_id' => $data['serviceId'],
-                'airline_id' => $data['airlineId'],
-            ];
+    //         $data = [
+    //             'staff_id' => $data['userId'],
+    //             'service_id' => $data['serviceId'],
+    //             'airline_id' => $data['airlineId'],
+    //         ];
 
-            if ($isChecked) {
-                StaffAirlineSla::create($data);
-            } else {
-                StaffAirlineSla::where($data)->delete();
-            }
-        }
-        Flasher::addSuccess('Employees successfully authorized.');
-        // , 'data' => $newData
-        // Return the response with new data
-        // return response()->json(['success' => true, 'data' => $newData]);
-    // } catch (\Exception $e) {
-    //     \Log::error('Error authorizing access: ' . $e->getMessage());
-    //     return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
+    //         if ($isChecked) {
+    //             StaffAirlineSla::create($data);
+    //         } else {
+    //             StaffAirlineSla::where($data)->delete();
+    //         }
+    //     }
+    //     Flasher::addSuccess('Employees successfully authorized.');
+    //     // , 'data' => $newData
+       
+
+    //     return response()->json(['success' => 'Service updated successfully'], 200);
     // }
+    public function storeStaffAllServices(Request $request)
+{
+    // Dump and inspect the incoming data
+    // dd($request->all());
+    
+    foreach ($request->allCheckboxes as $data) {
+        $employeeId = Employee::where('user_id',$data['userId'])->first();
+        // $employeeId->id,
+        $isChecked = $data['isChecked'];
 
-        return response()->json(['success' => 'Service updated successfully'], 200);
+        $recordData = [
+            'staff_id' => $data['userId'],
+            'service_id' => $data['serviceId'],
+            'airline_id' => $data['airlineId'],
+            'airport_id' => $data['airportId'], // Include airport_id
+        ];
+
+        if ($isChecked) {
+            // Create the record if the checkbox is checked
+            StaffAirlineSla::updateOrCreate($recordData);
+        } else {
+            // Delete the record if the checkbox is unchecked
+            StaffAirlineSla::where($recordData)->delete();
+        }
     }
+
+    Flasher::addSuccess('Employees successfully authorized.');
+
+    return response()->json(['success' => 'Service updated successfully'], 200);
+}
+
 
 
     public function update(Request $request, $id)
@@ -2241,7 +2269,7 @@ class StaffController extends Controller
 
 
 
-//    public function staffOfficeDuties(Request $request)
+    //    public function staffOfficeDuties(Request $request)
 //    {
 //        $user_id = Auth::user();
 //        $employee = Employee::where('user_id', $user_id->id)->first();
@@ -2414,7 +2442,7 @@ class StaffController extends Controller
 
         // Default date range: last 30 days
         $from_date = $request->from_date ? Carbon::parse($request->from_date) : Carbon::now()->subDays(30);
-//        dd($from_date);
+        //        dd($from_date);
         $to_date = $request->to_date ? Carbon::parse($request->to_date) : Carbon::now();
 
         $from_date_leave = $from_date->copy();
@@ -2830,7 +2858,7 @@ class StaffController extends Controller
     // Attendance Time In
     public function timeIn(Request $request)
     {
-//        dd($request->all());
+        //        dd($request->all());
 
         $user = Auth::user();
         $employee = Employee::where('user_id', $user->id)->first();
@@ -2922,5 +2950,154 @@ class StaffController extends Controller
         return response()->json($staffData[0]);
     }
 
+
+    // public function StaffServices(Request $request)
+    // {
+    //     $emp_id = $request->input('id');
+    //     $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
+    //     $services = Service::get();
+    //     $airports = Airport::where('handling_airport', 1)->get();
+
+    //     $staffAssignments = StaffAirport::where('employee_id', $emp_id)->get();
+
+    //     $staffairlineIds = $staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
+    //     $staffairports = $staffAssignments->unique('airport_id')->pluck('airport_id')->toArray();
+
+
+
+    //     $data = [];
+    //     foreach ($airlines as $airline) {
+    //         if (in_array($airline->id, $staffairlineIds)) {
+    //             $airportCount = 0;
+    //             $validAirportRows = [];
+
+    //             foreach ($airports as $airport) {
+    //                 if (in_array($airport->id, $staffairports)) {
+    //                     $row = [
+    //                         'DT_RowIndex' => $airportCount + 1, // Added for DataTable index
+    //                         'id' => null, // Default to null; set if necessary for first valid row
+    //                         'name' => null,
+    //                         'iata' => null,
+    //                         'icao' => null,
+    //                         'airport' => $airport->icao_code . ' | ' . $airport->iata_code,
+    //                         'picture' => null,
+    //                         'rowspan' => 0 // Default; will update for grouped rows
+    //                     ];
+    //                 }
+    //                 $hasAssignedService = false;
+    //                 foreach ($services as $service) {
+    //                     $assigned = $airline->airlineSlas()
+    //                         ->where('service_id', $service->id)
+    //                         ->where('airport_id', $airport->id)
+    //                         ->exists();
+    //                     $row['service_' . $service->id] = $assigned ? true : false;
+
+    //                     if ($assigned) {
+    //                         $hasAssignedService = true;
+    //                     }
+    //                 }
+
+    //                 // Only add the row if at least one service is assigned
+    //                 if ($hasAssignedService) {
+    //                     $validAirportRows[] = $row;
+    //                 }
+
+    //                 $airportCount++;
+    //             }
+
+    //             if (count($validAirportRows) > 0) {
+    //                 $validAirportRows[0]['id'] = $airline->id;
+    //                 $validAirportRows[0]['name'] = $airline->name;
+    //                 $validAirportRows[0]['iata'] = $airline->iata;
+    //                 $validAirportRows[0]['icao'] = $airline->icao;
+    //                 $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+    //                 $validAirportRows[0]['rowspan'] = count($validAirportRows);
+
+    //                 $data = array_merge($data, $validAirportRows);
+    //             }
+    //         }
+    //     }
+
+    //     return response()->json($data);
+    // }
+    public function StaffServices(Request $request)
+    {
+        $emp_id = $request->input('id');
+        $airlines = Airline::with(['airlineSlas'])->orderBy('name', 'asc')->get();
+        $services = Service::get();
+
+        $staffAssignments = StaffAirport::where('employee_id', $emp_id)->get();
+
+        $staffairlineIds = $staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
+        $staffairports = $staffAssignments->unique('airport_id')->pluck('airport_id')->toArray();
+
+        $data = [];
+        foreach ($airlines as $airline) {
+            if (in_array($airline->id, $staffairlineIds)) {
+                $airportCount = 0;
+                $validAirportRows = [];
+                // Get the airports assigned to this airline and employee
+                $staffAirports = StaffAirport::where('employee_id', $emp_id)
+                    ->where('airline_id', $airline->id)
+                    ->get();
+        
+                $airportIds = $staffAirports->pluck('airport_id')->toArray();
+                // Fetch only the airports assigned to this employee for this airline
+                $airports = Airport::whereIn('id', $airportIds)->where('handling_airport', 1)->get();
+        
+                foreach ($airports as $airport) {
+                    $row = [
+                        'DT_RowIndex' => $airportCount + 1,
+                        'id' => null,
+                        'name' => null,
+                        'iata' => null,
+                        'icao' => null,
+                        'airport' => $airport->icao_code . ' | ' . $airport->iata_code,
+                        'picture' => null,
+                        'rowspan' => 0,
+                        'airline_id' => $airline->id,
+                        'airport_id' => $airport->id
+                    ];
+        
+                    $hasAssignedService = false;
+                    foreach ($services as $service) {
+                        $assigned = $airline->airlineSlas()
+                            ->where('service_id', $service->id)
+                            ->where('airport_id', $airport->id)
+                            ->exists();
+                        $row['service_' . $service->id] = $assigned ? true : false;
+        
+                        if ($assigned) {
+                            $hasAssignedService = true;
+                        }
+                    }
+        
+                    // Only add if the airport has a valid service assigned
+                    if ($hasAssignedService) {
+                        $validAirportRows[] = $row;
+                    }
+        
+                    $airportCount++;
+                }
+        
+                if (count($validAirportRows) > 0) {
+                    $validAirportRows[0]['id'] = $airline->id;
+                    $validAirportRows[0]['name'] = $airline->name;
+                    $validAirportRows[0]['iata'] = $airline->iata;
+                    $validAirportRows[0]['icao'] = $airline->icao;
+                    $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
+                    $validAirportRows[0]['rowspan'] = count($validAirportRows);
+        
+                    $data = array_merge($data, $validAirportRows);
+                }
+            }
+        }
+        
+
+        return response()->json([
+            'data' => $data,
+            'staffairports' => $staffairports // Pass staffairports here
+        ]);
+    }
 
 }
