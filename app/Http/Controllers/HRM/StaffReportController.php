@@ -1890,9 +1890,17 @@ class StaffReportController extends Controller
     // Updated Controller Method
     public function staff_turnover_index(Request $request)
     {
+
         $handling_airlines = Airport::where('handling_airport', 1)->get();
         $staff_turnover = Employee::with(['user.airport', 'designation']);
+        // Default filter for current month and year if no filters selected
+        if (!$request->has('airport') && !$request->has('filterType')) {
+            $currentMonth = date('m');
+            $currentYear = date('Y');
 
+            $staff_turnover->whereYear('company_doj', $currentYear)
+                ->whereMonth('company_doj', $currentMonth);
+        }
         // Filter by airport if selected
         if ($request->has('airport') && !empty($request->airport)) {
             $staff_turnover->whereHas('user.airport', function ($query) use ($request) {
@@ -1906,9 +1914,23 @@ class StaffReportController extends Controller
             $toDate = Carbon::parse($request->date_to)->endOfDay();
             $staff_turnover->whereBetween('company_doj', [$fromDate, $toDate]);
         } elseif ($request->filterType === 'monthYear') {
+            // dd($request->has('total_only'));
             if ($request->filled('year')) {
                 $staff_turnover->where(function ($query) use ($request) {
                     $query->whereIn(DB::raw('YEAR(company_doj)'), (array)$request->year);
+                });
+            }
+            // Add this condition before other period checks
+            if ($request->filled(['month', 'year'])) {
+                $staff_turnover->where(function ($query) use ($request) {
+                    foreach ((array)$request->year as $year) {
+                        foreach ((array)$request->month as $month) {
+                            $query->orWhere(function ($subQuery) use ($year, $month) {
+                                $subQuery->whereYear('company_doj', $year)
+                                    ->whereMonth('company_doj', $month);
+                            });
+                        }
+                    }
                 });
             }
 
@@ -1935,56 +1957,56 @@ class StaffReportController extends Controller
                 });
             }
 
-            // if ($request->period === 'monthly' && $request->filled(['month', 'year'])) {
-            //     $staff_turnover->where(function ($query) use ($request) {
-            //         foreach ((array)$request->year as $year) {
-            //             foreach ((array)$request->month as $month) {
-            //                 $query->orWhere(function ($subQuery) use ($year, $month) {
-            //                     $subQuery->whereYear('company_doj', $year)
-            //                         ->whereMonth('company_doj', $month);
-            //                 });
-            //             }
-            //         }
-            //     });
-            // }
-            if ($request->period === 'yearly' && $request->filled(['month', 'year'])) {
-                $staff_turnover->where(function ($query) use ($request) {
-                    foreach ((array)$request->year as $year) {
-                        $query->orWhere(function ($subQuery) use ($year, $request) {
-                            $subQuery->whereYear('company_doj', $year);
-                            if ($request->filled('month')) {
-                                $subQuery->whereIn(DB::raw('MONTH(company_doj)'), (array)$request->month);
-                            }
-                        });
-                    }
-                });
-            }
-
-
-            if ($request->period === 'weekly' && $request->filled(['month', 'year'])) {
+            if ($request->period === 'monthly' && $request->filled(['month', 'year'])) {
                 $staff_turnover->where(function ($query) use ($request) {
                     foreach ((array)$request->year as $year) {
                         foreach ((array)$request->month as $month) {
-                            $startOfMonth = Carbon::create($year, $month, 1)->startOfMonth();
-                            $endOfMonth = Carbon::create($year, $month, 1)->endOfMonth();
-
-                            while ($startOfMonth->lte($endOfMonth)) {
-                                $startOfWeek = $startOfMonth->copy()->startOfWeek();
-                                $endOfWeek = $startOfMonth->copy()->endOfWeek();
-
-                                $query->orWhere(function ($subQuery) use ($startOfWeek, $endOfWeek, $year, $month) {
-                                    $subQuery->whereYear('company_doj', $year)
-                                        ->whereMonth('company_doj', $month)
-                                        ->whereBetween('company_doj', [$startOfWeek, $endOfWeek]);
-                                });
-
-                                $startOfMonth->addWeek();
-                            }
+                            $query->orWhere(function ($subQuery) use ($year, $month) {
+                                $subQuery->whereYear('company_doj', $year)
+                                    ->whereMonth('company_doj', $month);
+                            });
                         }
                     }
                 });
             }
         }
+
+        if ($request->has('total_only') && $request->total_only) {
+            $staff_turnover = $staff_turnover->get();
+
+            // Group data based on selected period
+            if ($request->period === 'quarterly') {
+                $grouped_data = $staff_turnover->groupBy(function ($item) {
+                    $month = (int) date('n', strtotime($item->company_doj));
+                    $quarter = (int) ceil($month / 3);
+                    $year = (int) date('Y', strtotime($item->company_doj));
+                    return "$year-Q$quarter";
+                });
+            } elseif ($request->period === 'yearly') {
+                $grouped_data = $staff_turnover->groupBy(function ($item) {
+                    return date('Y', strtotime($item->company_doj));
+                });
+            } else {
+                $grouped_data = $staff_turnover->groupBy(function ($item) {
+                    return date('Y-m', strtotime($item->company_doj));
+                });
+            }
+
+            $sorted_grouped_data = $grouped_data->sortKeysDesc();
+
+            $table_data = $sorted_grouped_data->map(function ($employees, $dateKey) {
+                return [
+                    'joined' => $employees->count(),
+                    'left' => $employees->whereNotNull('date_of_termination')->count(),
+                    'total' => $employees->count() - $employees->whereNotNull('date_of_termination')->count()
+                ];
+            });
+
+            if ($request->ajax()) {
+                return view('pages.apps.hr-module.staff-turnover._table', compact('table_data'))->render();
+            }
+        }
+
 
         $staff_turnover = $staff_turnover->get();
 
@@ -2004,20 +2026,6 @@ class StaffReportController extends Controller
             $grouped_data = $staff_turnover->groupBy(function ($item) {
                 return date('Y-m', strtotime($item->company_doj)); // Extract year-month
             });
-        } elseif ($request->period === 'weekly') {
-            $grouped_data = $staff_turnover->groupBy(function ($item) {
-                $weekOfMonth = Carbon::parse($item->company_doj)->weekOfMonth;
-                $monthName = Carbon::parse($item->company_doj)->format('F');
-                $year = Carbon::parse($item->company_doj)->format('Y');
-                $sortableKey = Carbon::parse($item->company_doj)->format('Y-m-W'); // Sortable key
-                return "$sortableKey|Week $weekOfMonth, $monthName $year"; // Display and sort key
-            });
-
-            // Sort by the sortable key
-            $grouped_data = $grouped_data->sortKeys()->mapWithKeys(function ($group, $key) {
-                [$sortableKey, $displayKey] = explode('|', $key); // Split the sortable key and display key
-                return [$displayKey => $group]; // Use display key for the view
-            });
         } else {
             $grouped_data = $staff_turnover->groupBy(function ($item) {
                 return date('Y-m', strtotime($item->company_doj)); // Extract year-month
@@ -2033,7 +2041,7 @@ class StaffReportController extends Controller
         $totals = [];
         foreach ($sorted_grouped_data as $dateKey => $employees) {
             $total_joined = $employees->count();
-            $total_left = $employees->whereNotNull('company_dot')->count();
+            $total_left = $employees->whereNotNull('date_of_termination')->count();
             $totals[$dateKey] = $total_joined - $total_left;
         }
 
