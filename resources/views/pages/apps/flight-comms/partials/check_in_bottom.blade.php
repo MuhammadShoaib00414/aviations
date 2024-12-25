@@ -8,12 +8,12 @@
                             <th colspan="1" class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
                                 A/C </th>
                             <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap">
+                            </th>
                             <th colspan="2"
                                 class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap text-center">
                                 {{ $flight_details['aircraft']['name'] }}
                             </th>
 
-                            </th>
                             <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap">
 
                             </th>
@@ -90,8 +90,7 @@
                             <td class="border-0 text-center">
                                 @if ($flight_details['flight']['capacity_f'] != null)
                                 <input type="text" name="cfg_capacity_a" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                    value="{{ $flight_details['flight']['capacity_f'] }}" id="cfg_capacity_a_ci">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['flight']['capacity_f'] }}" id="cfg_capacity_a_ci">
                                 @else
                                     <input type="text" name="text" autocomplete="off"
                                            class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
@@ -103,8 +102,7 @@
                                 @if($flight_details['flight']['capacity_c'] != null)
                                 <td class="border-0 text-center">
                                     <input type="text" name="cfg_capacity_c" autocomplete="off"
-                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                        value="{{ $flight_details['flight']['capacity_c'] }}" id="cfg_capacity_c_ci">
+                                        class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['flight']['capacity_c'] }}" id="cfg_capacity_c_ci">
                                 </td>
                                 @else
                                 <td class="border-0 text-center">
@@ -143,7 +141,6 @@
                                         disabled>
                                 </td>
                                 @endif
-
                             @else
 
                                 @if($flight_details['flight']['capacity_s'] != null)
@@ -262,6 +259,7 @@
                         id="secured_gate" {{ isset($lastCkin) && $lastCkin->secured_at_gate == 'yes' ? 'checked' : '' }}>
                 </div>
             </div>
+
             <div class="col-lg-2 col-sm-6 px-0 ms-n2">
                 <div class="input-group mt-1">
                     <input type="text" name="ckin_desk_no" class="input rounded mb-1 w-150px" placeholder="Ctr"
@@ -288,8 +286,7 @@
                                             <input type="text" id="ckin_opened" name="ckin_opened" autocomplete="off"
                                                 class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
                                                  value="{{!empty( $lastCkin ) ? $lastCkin->ckin_opened : ''}}">
-                                            <a
-                                                class=" darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
+                                            <a class="darkBlueBtn w-35px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
                                                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
                                                     stroke-width="1.5" stroke="currentColor" class="w-6 h-6 h-20px ">
                                                     <path stroke-linecap="round" stroke-linejoin="round"
