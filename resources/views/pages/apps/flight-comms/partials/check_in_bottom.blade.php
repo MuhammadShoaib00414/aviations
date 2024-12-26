@@ -642,11 +642,9 @@
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="pax_inf_booked" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                       placeholder="-" value="{{ $flight_details['flight']['pax_inf_booked'] }}" id="pax_inf_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_inf_booked'] }}" id="pax_inf_booked">
                             </td>
                         </tr>
-
                         <tr>
                             @php
                                 $booked_pax_row2_total = 0;
@@ -666,8 +664,7 @@
                                     <td class="border-0 text-center">
                                         <input type="text" name="pax_a_booked_sector" value="{{ $item->pax_a_booked }}"
                                             autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                            id="pax_a_booked_sector">
+                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0" id="pax_a_booked_sector">
                                     </td>
                                     @php
                                         $booked_pax_row2_total += is_numeric($item->pax_a_booked)
@@ -921,7 +918,7 @@
             </div>
         </div>
 
-            {{-- Actual Pax--}}
+        {{-- Actual Pax--}}
         <div class="col-lg-6 col-sm-12">
             <div class="table-responsive payloadTableMain">
                 <table class=" inline-table w-100 h-175px mt-2">
@@ -981,39 +978,31 @@
                             <td class="border-0 text-center">
                                 <input type="text" name="pax_a_actual"
                                     value="{{ $flight_details['flight']['pax_a_actual'] }}" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    id="pax_a_actual">
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0" id="pax_a_actual" placeholder="-">
                             </td>
                             <td class="border-0 text-center">
 
                                 <input type="text" name="pax_c_actual"
                                     value="{{ $flight_details['flight']['pax_c_actual'] }}" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    id="pax_c_actual">
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0" id="pax_c_actual" placeholder="-">
 
                             </td>
                             <td class="border-0 text-center">
-
                                 <input type="text" name="pax_w_actual"
                                     value="{{ $flight_details['flight']['pax_w_actual'] }}" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    id="pax_w_actual">
-
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0" id="pax_w_actual" placeholder="-">
                             </td>
                             <td class="border-0 text-center">
 
                                 @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                     <input type="text" name="pax_y_actual"
                                         value="{{ $flight_details['flight']['pax_mvt_total'] }}" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
-                                        id="pax_y_actual">
+                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0" id="pax_y_actual" placeholder="-">
                                 @else
                                     <input type="text" name="pax_y_actual"
                                         value="{{ $flight_details['flight']['pax_y_actual'] }}" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
-                                        id="pax_y_actual">
+                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0" id="pax_y_actual" placeholder="-">
                                 @endif
-
                             </td>
                             <td class="border-0 text-center">
                                 <?php
@@ -1037,13 +1026,10 @@
                             <td class="border-0 text-center">
                                 <input type="text" name="pax_inf_actual"
                                     value="{{ $flight_details['flight']['pax_inf_actual'] }}" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
-                                    id="pax_inf_actual">
-
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0" id="pax_inf_actual" placeholder="-">
                             </td>
                             <td class="border-0 text-center">
-                                <input type="text" name="text" value="" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
+                                <input type="text" name="pax_jmp_actual" value="{{ $flight_details['flight']['pax_jmp_actual'] }}" autocomplete="off" class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0" id="pax_jmp_actual" placeholder="-">
                             </td>
                         </tr>
                         <tr class="h-30px">
@@ -2045,8 +2031,7 @@
                 <thead>
                     <tr>
                         <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
-                            Zone
-                            Seating
+                            Zone Seating
                         </th>
                     </tr>
                     <tr>
@@ -2395,13 +2380,11 @@
                     </tr>
                     <thead>
                         <tr>
-                            <th colspan="1"
-                                class="table-heading-conf border-bottom py-0 border-dark fw-semibold ps-1">
+                            <th colspan="1" class="table-heading-conf border-bottom py-0 border-dark fw-semibold ps-1">
                                 Payload</th>
                             <th colspan="2" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
                                 CARGO
                             </th>
-
                             <th colspan="2" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
                                 BAG
                             </th>

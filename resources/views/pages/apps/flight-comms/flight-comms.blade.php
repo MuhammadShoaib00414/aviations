@@ -4,9 +4,7 @@
         Flight Comms
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
-    <script src="assets/plugins/global/plugins.bundle.js"></script>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
     @push('styles')
     <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
