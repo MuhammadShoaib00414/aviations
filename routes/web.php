@@ -248,6 +248,11 @@ Route::middleware(['auth', 'verified'])->group(function () {
             Route::get('/hr/staff/{staff}/edit', [StaffController::class, 'edit'])->name('staff.edit');
             Route::put('/hr/staff/{staff}', [StaffController::class, 'update'])->name('staff.update')->middleware('can:Staff List Edit');
             Route::delete('/hr/staff/{staff}', [StaffController::class, 'destroy'])->name('staff.destroy')->middleware('can:Staff List Delete');
+
+            Route::get('/hr/staff/service', [StaffController::class, 'StaffServices'])->name('staff-service.index');
+
+
+
         });
 
         Route::get('/hr/json', [StaffController::class, 'json'])->name('json');
@@ -273,15 +278,23 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::get('staff-service/{id}', [StaffController::class, 'staffservice'])->name('staffservice');
 
         Route::get('staff-modules-permissions/{id}', [StaffModulePermissionController::class, 'index'])->name('staff-modules-permissions');
-        Route::post('/staff-modules-permissions-save-airlines', [StaffModulePermissionController::class, 'saveAirlines'])->name('save.airlines');
-        Route::post('/staff-modules-permissions-save-airports', [StaffModulePermissionController::class, 'saveAirports'])->name('save.airports');
+        Route::post('/staff-modules-permissions-save-airlines', [StaffModulePermissionController::class, 'saveAirlinesAndAirports'])->name('save.airlines');
+        // Route::post('/staff-modules-permissions-save-airports', [StaffModulePermissionController::class, 'saveAirports'])->name('save.airports');
+
+        Route::post('/get-airports-by-airlines', [StaffModulePermissionController::class, 'getAirportsByAirlines']);
+        Route::post('/get-airlines-by-airports', [StaffModulePermissionController::class, 'getAirlinesByAirports']);
+
 
         Route::post('/store-staff-service', [StaffController::class, 'storeStaffservice'])->name('storeStaffservice');
 
         Route::post('/hr/store-staff-all-services', [StaffController::class, 'storeStaffAllServices'])->name('storeStaffAllServices');
 
 
+
+
         Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
+
+
         Route::post('hr/read&sign-update-last-viewed', [StaffController::class, 'updateLastViewedReadSign']);
         Route::post('hr/read&sign-update-sign-at', [StaffController::class, 'updateSignReadSign']);
 
