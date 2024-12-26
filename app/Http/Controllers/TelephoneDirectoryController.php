@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Http\Controllers;
 
 use App\Models\Department;
@@ -13,21 +14,34 @@ class TelephoneDirectoryController extends Controller
 {
     public function indexAirlines()
     {
-        $departments = Department::select( 'id','name')->get();
-        $airlines = Airline::select('id', 'name', 'iata', 'icao')->get();
-        $telephoneData = TelephoneDirectory::with(['airline', 'department', 'airport'])->get();
+        $departments = Department::all();
+        $airlines = Airline::all();
 
-               $tab = 'airlines';
+        $tab = 'airlines';
 
-        // Return the view with the correct airlines data
-        return view('pages.apps.telephone-directory.index', compact('airlines','departments','telephoneData'))
-               ->with('type', 'Airline')  // Pass 'type' variable
-               ->with('tab', $tab);  // Pass 'tab' variable
-    }public function store(Request $request)
+        return view('pages.apps.telephone-directory.index', compact('airlines', 'departments'))
+            ->with('type', 'Airline')  // Pass 'type' variable
+            ->with('tab', $tab);  // Pass 'tab' variable
+    }
+
+    public function show($id)
     {
-        Log::info('Request Data: ', $request->all());
-        // Validate the incoming request
-        $validatedData = $request->validate([
+        try {
+            // Find the asset by ID
+            $TelephoneDirectory = TelephoneDirectory::findOrFail($id);
+
+            // Return the asset data as a JSON response
+            return response()->json($TelephoneDirectory);
+        } catch (\Exception $e) {
+            // Handle errors if asset not found or other issues
+            return response()->json(['error' => 'Telephone Directory not found'], 404);
+        }
+    }
+    public function store(Request $request)
+    {
+        // Validate the input
+        $request->validate([
+            'telephone_id' => 'required|exists:telephone_directory,id',
             'airline_id' => 'required|exists:airline,id',
             'department_id' => 'required|exists:departments,id',
             'phone_number' => 'required|string',
@@ -35,26 +49,21 @@ class TelephoneDirectoryController extends Controller
             'location' => 'nullable|string',
         ]);
 
-        $telephoneDirectory = TelephoneDirectory::create([
-            'airline_id' => $validatedData['airline_id'],
-            'department_id' => $validatedData['department_id'],
-            'name' => $validatedData['name'],
-            'phone_number' => $validatedData['phone_number'],
-            'email' => $validatedData['email'],
-            'location' => $validatedData['location'],
-            'type' => $validatedData['type'],
+        $TelephoneDirectory = TelephoneDirectory::create([
+            'airline_id' => $request->input('airline_id'),
+            'department_id' => $request->input('department_id'),
+            'phone_number' => $request->input('phone_number'),
+            'email' => $request->input('email'),
+            'location' => $request->input('location'),
+            'type' => $request->input('type'),
+
         ]);
-        
-        Log::info('Telephone Directory Entry Created: ', $telephoneDirectory->toArray());
-        // Return success response
-        return response()->json(['success' => true, 'data' => $telephoneDirectory]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Telephone created successfully!',
+        ], 201);
     }
-
-
-
-
-
-
     public function updateAirline(Request $request, $id)
     {
         $entry = TelephoneDirectory::findOrFail($id);
@@ -75,8 +84,8 @@ class TelephoneDirectoryController extends Controller
         $airports = TelephoneDirectory::where('type', 'airport')->get();
         $tab = 'airport';  // Set the tab variable
         return view('pages.apps.telephone-directory.index', compact('airports'))
-               ->with('type', 'Airport')  // Pass 'type' variable
-               ->with('tab', $tab);  // Pass 'tab' variable
+            ->with('type', 'Airport')  // Pass 'type' variable
+            ->with('tab', $tab);  // Pass 'tab' variable
     }
 
     public function storeAirport(Request $request)

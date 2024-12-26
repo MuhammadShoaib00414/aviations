@@ -2163,7 +2163,7 @@
                             defaultContent: 'N/A'
                         },
                         {
-                            data: 'department',
+                            data: 'department_acc',
                             name: 'department',
                             defaultContent: 'N/A'
                         },
@@ -2173,7 +2173,7 @@
                             defaultContent: 'N/A'
                         },
                         {
-                            data: 'employee',
+                            data: 'staff_id',
                             name: 'employee',
                             defaultContent: 'N/A'
                         },
@@ -2181,16 +2181,19 @@
                             data: 'documentD',
                             name: 'documentD',
                             render: function(data, type, row) {
-                                if (data && data !== 'N/A') {
+                                if (row.department_acc && data && data !== 'N/A') {
                                     return `
                           <div class="btn-group btn-group-sm" role="group">
                               <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
                               <button class="editBtn w-45px editDocument" data-id="${row.id}">Edit</button>
                               <button class="deleteBtn w-45px deleteDocument" data-id="${row.id}">Delete</button>
                           </div>`;
-                                } else {
+                                } else if (row.department_acc) {
                                     return `<button class="blueBtn rounded uploadDocument" data-id="${row.id}">Upload</button>`;
                                 }
+                                else {
+                                  return ''; // Return empty string if employee data is null
+                               }
                             },
                             defaultContent: '',
                         },
@@ -2224,16 +2227,18 @@
                             data: 'documentE',
                             name: 'documentE',
                             render: function(data, type, row) {
-                                if (data && data !== 'N/A') {
-                                    return `
-                <div class="btn-group btn-group-sm" role="group">
-                    <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
-                    <button class="editBtn w-45px editDocumentE" data-id="${row.id}">Edit</button>
-                    <button class="deleteBtn w-45px deleteDocumentE" data-id="${row.id}">Delete</button>
-                </div>`;
-                                } else {
-                                    return `<button class="blueBtn rounded uploadDocumentE" data-id="${row.id}">Upload</button>`;
-                                }
+                                if (row.employee && data && data !== 'N/A') {
+        return `
+            <div class="btn-group btn-group-sm" role="group">
+            <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
+            <button class="editBtn w-45px editDocumentE" data-id="${row.id}">Edit</button>
+            <button class="deleteBtn w-45px deleteDocumentE" data-id="${row.id}">Delete</button>
+            </div>`;
+    } else if (row.employee) {
+        return `<button class="blueBtn rounded uploadDocumentE" data-id="${row.id}">Upload</button>`;
+    } else {
+        return ''; // Return empty string if employee data is null
+    }
                             },
                             defaultContent: '',
                         },
@@ -2494,27 +2499,6 @@
                     }
                 });
             });
-            // $(document).on('click', '.deleteDocumentE', function () {
-            //     const id = $(this).data('id');
-            //     console.log('Edit document for ID:', id);
-
-            //     if (confirm('Are you sure you want to delete this document?')) {
-            //         $.ajax({
-            //             url: `/asset-assignment/${id}/delete-documentE`, // Backend route for deleting the document
-            //             type: 'DELETE',
-            //             success: function (response) {
-            //                 Swal.fire({
-            //                     icon: 'success',
-            //                     title:'Deleted!',
-            //                     text: response.message,
-            //                 });                $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
-            //             },
-            //             error: function (xhr) {
-            //                 alert('Error deleting the document.');
-            //             },
-            //         });
-            //     }
-            // });
 
             $(document).on('click', '.uploadDocumentE', function() {
                 const id = $(this).data('id');
@@ -2658,6 +2642,9 @@
                     }
                 });
             });
+            </script>
+
+            <script>
             $(document).on('click', '.uploadDocument', function() {
                 const id = $(this).data('id');
                 console.log('Upload document for ID:', id);

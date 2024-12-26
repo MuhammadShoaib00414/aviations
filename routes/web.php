@@ -886,6 +886,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         //     return view('pages.apps.hr-module.staff-list.module-permissions',compact('userDetail'));
         // });
         // Route::view('/modulespermissions', 'pages.apps.hr-module.staff-list.module-permissions');
+        Route::view('/comments', 'pages.apps.comments.index');
         Route::view('/rostershours', 'pages.apps.hr-module.staff-list.roster-hours');
         Route::view('/officedutiestraining', 'pages.apps.hr-module.staff-list.office-duties');
         Route::view('/License-History', 'pages.apps.hr-module.staff-list.license-history');

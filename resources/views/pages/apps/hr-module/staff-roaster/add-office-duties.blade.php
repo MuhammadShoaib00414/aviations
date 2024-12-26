@@ -5,7 +5,7 @@
                 <div class="modal-header darkbluebg text-white px-2 py-0">
                     <h5 class="modal-title fs-6 text-white fw-bold">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
-                        Add 
+                        Add
                     </h5>
                     <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal"
                         aria-label="Close">
@@ -22,7 +22,7 @@
                                         <option value="" selected disabled>SELECT</option>
                                         @foreach ($handling_airlines as $handling_airline)
                                             <option value="{{ $handling_airline->id }}">
-                                                {{ $handling_airline->icao_code }} | {{ $handling_airline->iata_code }}
+                                             {{ $handling_airline->iata_code }}  |  {{ $handling_airline->icao_code }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -98,7 +98,7 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                
+
                                 <div class="col-sm-2 px-1">
                                     <label>Date</label>
                                     <input type="text" name="dates[]" id="multiDatePicker" placeholder="Select dates" class="input rounded h-25px border border-dark fs-8 border-opacity-50">
@@ -207,7 +207,7 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-           
+
             $('.addOfficeDuties').on('click', function (e) {
                 $('select[data-control="select2"]').each(function () {
                             $(this).select2({
@@ -435,7 +435,7 @@
                         var year = formattedDate.getFullYear();
                         var month = formattedDate.getMonth() + 1; // Months are zero-indexed
                         var day = formattedDate.getDate();
-        
+
                         var dayOfWeek = formattedDate.toLocaleDateString('en-US', {
                             weekday: 'long'
                         });
@@ -604,7 +604,7 @@
                 $('#CreateConditionMultiple').modal('show');
             });
         });
-    
+
             function loadEmployees(airportId) {
                 // Set the selected airport ID in the hidden input
                 $('#selectedAirportId').val(airportId);
@@ -640,7 +640,7 @@
                     }
                 });
             }
-            
+
 
         </script>
 @endpush
