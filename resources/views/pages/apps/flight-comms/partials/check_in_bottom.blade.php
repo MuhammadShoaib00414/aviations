@@ -6,23 +6,19 @@
                     <thead>
                         <tr>
                             <th colspan="1" class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
-                                A/C </th>
-                            <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap">
-                            </th>
+                                A/C REG</th>
+                            <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap"></th>
                             <th colspan="2"
                                 class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap text-center">
                                 {{ $flight_details['aircraft']['name'] }}
                             </th>
-
-                            <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap">
-
-                            </th>
+                            <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap"></th>
                         </tr>
                         <tr>
                             <th></th>
                         </tr>
-                        <tr>
-                            <th class="w-65px fw-semibold table-heading-conf">TYPE</th>
+                        <tr class="h-25px">
+                            <th class="fw-semibold table-heading-conf ">A/C Type</th>
                             <th colspan="1" class="fw-semibold table-heading-conf text-center text-nowrap px-3">
                                 @if ($flight_details['flight']['aircraft_type_id'] != null and $flight_details['flight']['aircraft_type_id'] != 0)
                                     {{ $flight_details['aircraftType']['icao'] }}
@@ -43,18 +39,18 @@
                                 @else
                                     {{ $flight_details['aircraft']['aircraftType']['iata'] }}
                                 @endif
-
                             </th>
                         </tr>
+                        <tr class="fw-semibold table-heading-conf h-20px">
+                            <td colspan="5">Config</td>
+                        </tr>
                         <tr class="fs-8 fw-normal text-center">
-
                             <td class="border-0"></td>
                             @if ($flight_details['flight']['capacity_f'] != null)
                                 <td class="border-0">F</td>
                             @else
                                 <td class="border-0"></td>
                             @endif
-
                             @if ($flight_details['flight']['capacity_j'] != null)
                                 <td class="border-0">J</td>
                             @elseif($flight_details['flight']['capacity_c'] != null)
@@ -62,7 +58,6 @@
                             @else
                                 <td class="border-0"></td>
                             @endif
-
                             @if ($flight_details['flight']['capacity_s'] != null)
                                 <td class="border-0">S</td>
                             @elseif($flight_details['flight']['capacity_w'] != null)
@@ -70,7 +65,6 @@
                             @else
                                 <td class="border-0"></td>
                             @endif
-
                             @if ($flight_details['flight']['capacity_m'] != null)
                                 <td class="border-0">M</td>
                             @elseif($flight_details['flight']['capacity_y'] != null)
@@ -80,7 +74,6 @@
                             @else
                                 <td class="border-0"></td>
                             @endif
-
                         </tr>
                     </thead>
                     <tbody>
@@ -244,41 +237,27 @@
 
 
 
-    <div class="card px-2 py-3 justify-content-between">
+    <div class="card px-2 py-3 justify-content-between mt-4">
         <div class="row mt-4 w-100 ms-2">
-
-            <div class="col-lg-3 col-sm-6 px-0">
-                <div class="mt-3 fs-8 d-flex">
-                    <p class="mb-0">ALL MATERIAL SECURED AT CKIN</p>
-                    <input class="h-15px w-15px ms-2" type="checkbox" name="ckin_secured"
-                    id="ckin_secured" {{ isset($lastCkin) && $lastCkin->secured_at_ckin == 'yes' ? 'checked' : '' }}>
-                </div>
-                <div class="mt-7 fs-8 d-flex">
-                    <p class="mb-0">ALL MATERIAL SECURED AT GATE</p>
-                     <input class="h-15px w-15px ms-2" type="checkbox" name="secured_gate"
-                        id="secured_gate" {{ isset($lastCkin) && $lastCkin->secured_at_gate == 'yes' ? 'checked' : '' }}>
-                </div>
-            </div>
-
             <div class="col-lg-2 col-sm-6 px-0 ms-n2">
                 <div class="input-group mt-1">
-                    <input type="text" name="ckin_desk_no" class="input rounded mb-1 w-150px" placeholder="Ctr"
+                    <input type="text" name="ckin_desk_no" class="input rounded mb-1" placeholder="Ctr"
                         id="ckin_desk_no" value="{{!empty( $lastCkin ) ? $lastCkin->desk_no : ''}}">
-                    <label class="user-label">CKIN DESKS NO.</label>
+                    <label class="user-label fs-9">CKIN DESKS NO.</label>
                 </div>
                 <div class="input-group mt-4">
-                    <input type="text" name="ckin_desk_used" class="input rounded mb-1 w-150px"
+                    <input type="text" name="ckin_desk_used" class="input rounded mb-1"
                         placeholder="How many?" id="ckin_desk_used" value="{{!empty( $lastCkin ) ? $lastCkin->desk_used : ''}}">
-                    <label class="user-label">No OF CKIN DESKS USED</label>
+                    <label class="user-label fs-9">No OF CKIN DESKS USED</label>
                 </div>
             </div>
             <div class="col-lg-7 col-sm-12 ms-2">
-                <div class="row me-1">
-                    <div class="col pe-0 ps-1">
+                <div class="row w-100">
+                    <div class="col-lg-4 col-sm-6 pe-0 ps-1">
                         <table class="w-100">
                             <tbody>
                                 <tr>
-                                    <td class="w-100px fs-9">
+                                    <td class="w-100px" style="font-size:0.6rem">
                                         CKIN OPENED
                                     </td>
                                     <td>
@@ -300,11 +279,11 @@
                             </tbody>
                         </table>
                     </div>
-                    <div class="col pe-0 ps-1">
+                    <div class="col-lg-4 col-sm-6 pe-0 ps-1">
                         <table class="w-100">
                             <tbody>
                                 <tr>
-                                    <td class="w-125px fs-9">
+                                    <td class="w-125px" style="font-size:0.6rem">
                                         CKIN CLOSED
                                     </td>
                                     <td>
@@ -327,11 +306,11 @@
                             </tbody>
                         </table>
                     </div>
-                    <div class="col pe-0 ps-1">
+                    <div class="col-lg-4 col-sm-6 pe-0 ps-1">
                         <table class="w-100">
                             <tbody>
                                 <tr>
-                                    <td class="w-125px fs-9">
+                                    <td class="w-125px" style="font-size:0.6rem">
                                         BDG GATE OPENED
                                     </td>
                                     <td>
@@ -355,12 +334,12 @@
                         </table>
                     </div>
                 </div>
-                <div class="row me-1">
-                    <div class="col mt-3 pe-0 ps-1">
+                <div class="row w-100">
+                    <div class="col-lg-4 col-sm-6 mt-3 pe-0 ps-1">
                         <table class="w-100">
                             <tbody>
                                 <tr>
-                                    <td class="w-100px fs-9">
+                                    <td class="w-100px" style="font-size:0.6rem">
                                         BDG STARTED
                                     </td>
                                     <td>
@@ -384,12 +363,12 @@
                         </table>
 
                     </div>
-                    <div class="col mt-3 pe-0 ps-1">
+                    <div class="col-lg-4 col-sm-6 mt-3 pe-0 ps-1">
                         <table class="w-100">
                             <tbody>
                                 <tr>
-                                    <td class="w-125px fs-9">
-                                        BDG COMPLETED
+                                    <td class="w-125px" style="font-size:0.6rem">
+                                        BDG CMPL
                                     </td>
                                     <td>
                                         <div class=" d-flex">
@@ -411,11 +390,11 @@
                             </tbody>
                         </table>
                     </div>
-                    <div class="col mt-3 pe-0 ps-1">
+                    <div class="col-lg-4 col-sm-6 mt-3 pe-0 ps-1">
                         <table class="w-100">
                             <tbody>
                                 <tr>
-                                    <td class="w-125px fs-9">
+                                    <td class="w-125px" style="font-size:0.6rem">
                                         BDG GATE CLOSED
                                     </td>
                                     <td>
@@ -438,6 +417,18 @@
                             </tbody>
                         </table>
                     </div>
+                </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 px-0">
+                <div class="mt-3 d-flex" style="font-size:0.6rem">
+                    <p class="mb-0">ALL MATERIAL SECURED AT CKIN</p>
+                    <input class="h-15px w-15px ms-2" type="checkbox" name="ckin_secured"
+                    id="ckin_secured" {{ isset($lastCkin) && $lastCkin->secured_at_ckin == 'yes' ? 'checked' : '' }}>
+                </div>
+                <div class="mt-7 d-flex" style="font-size:0.6rem">
+                    <p class="mb-0">ALL MATERIAL SECURED AT GATE</p>
+                     <input class="h-15px w-15px ms-2" type="checkbox" name="secured_gate"
+                        id="secured_gate" {{ isset($lastCkin) && $lastCkin->secured_at_gate == 'yes' ? 'checked' : '' }}>
                 </div>
             </div>
         </div>
@@ -642,11 +633,9 @@
                             </td>
                             <td class="border-0 text-center">
                                 <input type="text" name="pax_inf_booked" autocomplete="off"
-                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
-                                       placeholder="-" value="{{ $flight_details['flight']['pax_inf_booked'] }}" id="pax_inf_booked">
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" placeholder="-" value="{{ $flight_details['flight']['pax_inf_booked'] }}" id="pax_inf_booked">
                             </td>
                         </tr>
-
                         <tr>
                             @php
                                 $booked_pax_row2_total = 0;
@@ -666,8 +655,7 @@
                                     <td class="border-0 text-center">
                                         <input type="text" name="pax_a_booked_sector" value="{{ $item->pax_a_booked }}"
                                             autocomplete="off"
-                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0"
-                                            id="pax_a_booked_sector">
+                                            class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8  text-center ps-0" id="pax_a_booked_sector">
                                     </td>
                                     @php
                                         $booked_pax_row2_total += is_numeric($item->pax_a_booked)
@@ -921,7 +909,7 @@
             </div>
         </div>
 
-            {{-- Actual Pax--}}
+        {{-- Actual Pax--}}
         <div class="col-lg-6 col-sm-12">
             <div class="table-responsive payloadTableMain">
                 <table class=" inline-table w-100 h-175px mt-2">
@@ -981,39 +969,31 @@
                             <td class="border-0 text-center">
                                 <input type="text" name="pax_a_actual"
                                     value="{{ $flight_details['flight']['pax_a_actual'] }}" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    id="pax_a_actual">
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0" id="pax_a_actual" placeholder="-">
                             </td>
                             <td class="border-0 text-center">
 
                                 <input type="text" name="pax_c_actual"
                                     value="{{ $flight_details['flight']['pax_c_actual'] }}" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    id="pax_c_actual">
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0" id="pax_c_actual" placeholder="-">
 
                             </td>
                             <td class="border-0 text-center">
-
                                 <input type="text" name="pax_w_actual"
                                     value="{{ $flight_details['flight']['pax_w_actual'] }}" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    id="pax_w_actual">
-
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0" id="pax_w_actual" placeholder="-">
                             </td>
                             <td class="border-0 text-center">
 
                                 @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                     <input type="text" name="pax_y_actual"
                                         value="{{ $flight_details['flight']['pax_mvt_total'] }}" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
-                                        id="pax_y_actual">
+                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0" id="pax_y_actual" placeholder="-">
                                 @else
                                     <input type="text" name="pax_y_actual"
                                         value="{{ $flight_details['flight']['pax_y_actual'] }}" autocomplete="off"
-                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
-                                        id="pax_y_actual">
+                                        class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0" id="pax_y_actual" placeholder="-">
                                 @endif
-
                             </td>
                             <td class="border-0 text-center">
                                 <?php
@@ -1037,13 +1017,10 @@
                             <td class="border-0 text-center">
                                 <input type="text" name="pax_inf_actual"
                                     value="{{ $flight_details['flight']['pax_inf_actual'] }}" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0"
-                                    id="pax_inf_actual">
-
+                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0" id="pax_inf_actual" placeholder="-">
                             </td>
                             <td class="border-0 text-center">
-                                <input type="text" name="text" value="" autocomplete="off"
-                                    class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0">
+                                <input type="text" name="pax_jmp_actual" value="{{ $flight_details['flight']['pax_jmp_actual'] }}" autocomplete="off" class="border border-dark border-opacity-50 input rounded mb-1 w-40px  fs-8 text-center ps-0" id="pax_jmp_actual" placeholder="-">
                             </td>
                         </tr>
                         <tr class="h-30px">
@@ -2045,8 +2022,7 @@
                 <thead>
                     <tr>
                         <th colspan="7" class="table-heading-conf border-bottom py-0 border-dark fw-semibold">
-                            Zone
-                            Seating
+                            Zone Seating
                         </th>
                     </tr>
                     <tr>
@@ -2395,13 +2371,11 @@
                     </tr>
                     <thead>
                         <tr>
-                            <th colspan="1"
-                                class="table-heading-conf border-bottom py-0 border-dark fw-semibold ps-1">
+                            <th colspan="1" class="table-heading-conf border-bottom py-0 border-dark fw-semibold ps-1">
                                 Payload</th>
                             <th colspan="2" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
                                 CARGO
                             </th>
-
                             <th colspan="2" class="text-center border-bottom border-dark fs-8 py-0 fw-semibold">
                                 BAG
                             </th>

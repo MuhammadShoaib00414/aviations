@@ -49,7 +49,7 @@
                     @foreach ($airports as $airport)
                     <option value="{{ $airport->id }}"
                         {{ in_array($airport->id, (array) request('airport')) ? 'selected' : '' }}>
-                        {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                       {{ $airport->iata_code }}  |  {{ $airport->icao_code }}
                     </option>
                     @endforeach
                 </select>

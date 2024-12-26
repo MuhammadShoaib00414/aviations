@@ -2630,38 +2630,37 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             }
         });
 
-        $(document).on("change", "#gate_staff", function () {
-            const gateStaffArray = Array.from(this.selectedOptions); // Get all selected options
-            const gateStaff = gateStaffArray
-                .map(option => `{id:${option.value},name:${option.text}}`) // Format each option as a string
-                .join(','); // Join all strings with a comma
+        $(document).on("change", "#gate_staff", function() {
+            const gateStaffArray = Array.from(this.selectedOptions);
+            const gate_staff = gateStaffArray.map(option => ({ id: option.value, name: option.text }));
 
-            // Remove any existing 'gateStaff' entries from gateInFieldsArray
-            gateInFieldsArray = checkInFieldsArray.filter(field => field.name !== 'gateStaff');
+            const existingIndex = checkInFieldsArray.findIndex(field => field.name === 'gate_staff');
 
-            // Add the new gateStaff data to gateInFieldsArray
-            checkInFieldsArray.push({ name: 'gateStaff', value: gateStaff });
-
+            if (existingIndex !== -1) {
+                checkInFieldsArray[existingIndex].value = JSON.stringify(gate_staff);
+            } else {
+                checkInFieldsArray.push({ name: 'gate_staff', value: JSON.stringify(gate_staff) });
+            }
         });
 
-        $(document).on("change", "#spvr", function () {
-            const spvrStaffArray = Array.from(this.selectedOptions); // Get all selected options
-            const spvrStaff = spvrStaffArray
-                .map(option => `{id:${option.value},name:${option.text}}`) // Format each option as a string
-                .join(','); // Join all strings with a comma
+        $(document).on("change", "#spvr", function() {
+            const spvrArray = Array.from(this.selectedOptions);
+            const spvr = spvrArray.map(option => ({ id: option.value, name: option.text }));
 
-            checkInFieldsArray = checkInFieldsArray.filter(field => field.name !== 'spvrStaff');
+            const existingIndex = checkInFieldsArray.findIndex(field => field.name === 'spvr');
 
-            checkInFieldsArray.push({ name: 'spvrStaff', value: spvrStaff });
-
+            if (existingIndex !== -1) {
+                checkInFieldsArray[existingIndex].value = JSON.stringify(spvr);
+            } else {
+                checkInFieldsArray.push({ name: 'spvr', value: JSON.stringify(spvr) });
+            }
         });
-
 
         $(document).on("change",
             "#cfg_capacity_a_ci, #cfg_capacity_c_ci, #cfg_capacity_j_ci, #cfg_capacity_w_ci, #cfg_capacity_s_ci, #cfg_capacity_y_ci, #cfg_capacity_m_ci," +
             "#gate_c_in, #stand_ci, #baggage_belt_ci, #ckin_secured, #secured_gate, #ckin_desk_no, #ckin_desk_used, #ckin_opened, #ckin_closed, #bdg_gate_opened," +
             "#bdg_gate_started, #bdg_gate_completed, #bdg_gate_closed, #spvr_remarks, #pax_a_booked, #pax_c_booked, #pax_w_booked, #pax_y_booked, " +
-            "#pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, " +
+            "#pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_jmp_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, " +
             "#oa, #ob, #oc, #od, #oe, #cargo_pcs, #cargo, #baggage_pcs, #baggage, #mail_pcs, #mail, #eic_pcs, #eic, #transit_pcs, #transit,#flight_special,#flight_booking_status,#flight_schedule_info,#flight_docs_check,#flight_ramp,#flight_other, #pax_m_actual" ,
             function() {
 
@@ -3138,7 +3137,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         var trcFieldsArray  =   [];
         $(document).ready(function(){
 
-            trcFieldsArray.push({ name: 'flight_id', value: flight_id });
+            // trcFieldsArray.push({ name: 'flight_id', value: flight_id });
 
             $(document).on("change","#aircraft_type_id_trc, #aircraft_id, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",function(){
                 const fieldName = $(this).attr('name');
@@ -3155,6 +3154,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
 
         function trc_save() {
+            trcFieldsArray.push({ name: 'flight_id', value: flight_id });
             $.ajax({
                 headers: {
                     'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
