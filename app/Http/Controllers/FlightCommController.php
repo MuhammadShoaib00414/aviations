@@ -3881,34 +3881,42 @@ $mhb_dhr
             $stand              =   isset($request->stand)?$request->stand:$flight->pos;
             $baggage_belt_trc   =   isset($request->baggage_belt_trc)?$request->baggage_belt_trc:$flight->baggage;
 
-            $group_1    =   "<div class='row'>";
-            if (!empty($aircraft_type_id)) {
+            $group_1 .= '<table class="table chat-table">
+                <thead>
+                    <tr>
+                        <th>Aircraft Type</th>
+                        <th>Aircraft Reg</th>
+                        <th>Gate</th>
+                        <th>Stand</th>
+                        <th>Baggage Belt</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>';
+
                 $aircraftType = AircraftType::select('icao')->where('id',$aircraft_type_id)->first();
                 if (!empty($aircraftType)) {
-                    $group_1    .=  "<div class='col-md-4'>Aircraft Type: </div><div class='col-md-8'>".$aircraftType->icao."</div>";
+                    $group_1 .= '<td>'.$aircraftType->icao.'</td>';
+                } else {
+                    $group_1 .= '<td></td>';
                 }
-            }
 
-            if (!empty($aircraft_id)) {
                 $aircraft = Aircraft::select('icao_code')->where('id',$aircraft_id)->first();
                 if (!empty($aircraft)) {
-                    $group_1    .=  "<div class='col-md-4'>Aircraft Reg: </div><div class='col-md-8'>".$aircraft->icao_code."</div>";
+                    $group_1 .= '<td>'.$aircraft->icao_code.'</td>';
+                } else {
+                    $group_1 .= '<td></td>';
                 }
-            }
+                                
+                $group_1 .= '<td>'.$gate_trc.'</td>';
+                $group_1 .= '<td>'.$stand.'</td>';
+                $group_1 .= '<td>'.$baggage_belt_trc.'</td>';
+            $group_1 .= '</tr>
+                        </tbody></table>';
 
-            if (!empty($gate_trc)) {
-                $group_1    .=  "<div class='col-md-4'>Gate: </div><div class='col-md-8'>".$gate_trc."</div>";
-            }
+            $group_1 = preg_replace('/\s+/', ' ', $group_1);
+            $group_1 = trim($group_1);
 
-            if (!empty($stand)) {
-                $group_1    .=  "<div class='col-md-4'>Stand: </div><div class='col-md-8'>".$stand."</div>";
-            }
-
-            if (!empty($baggage_belt_trc)) {
-                $group_1    .=  "<div class='col-md-4'>Baggage Belt: </div><div class='col-md-8'>".$baggage_belt_trc."</div>";
-            }
-
-            $group_1    .=   "</div>";
         }
 
 
@@ -3921,21 +3929,24 @@ $mhb_dhr
             $mobile = isset($request->mobile) ?$request->mobile : $trc_exist->mobile;
             $remarks = isset($request->remarks) ?$request->remarks : $trc_exist->remarks;
 
-            $group_2    =   "<div class='row'>";
+            $group_2 .= '<table class="table chat-table">';
+                
+                $group_2 .= '<tr>';
+                    $group_2 .= '<th>Name</th>';
+                    $group_2 .= '<td>'.$name.'</td>';
+                    $group_2 .= '<th>Mobile</th>';
+                    $group_2 .= '<td>'.$mobile.'</td>';
+                $group_2 .= '</tr>';
 
-            if (!empty($name)) {
-                $group_2    .=  "<div class='col-md-4'>Name: </div><div class='col-md-8'>".$name."</div>";
-            }
+                $group_2 .= '<tr>';
+                    $group_2 .= '<th>Remarks</th>';
+                    $group_2 .= '<td colspan="3">'.$remarks.'</td>';
+                $group_2 .= '</tr>';
 
-            if (!empty($mobile)) {
-                $group_2    .=  "<div class='col-md-4'>Mobile: </div><div class='col-md-8'>".$mobile."</div>";
-            }
+            $group_2 .= '</table>';
 
-            if (!empty($remarks)) {
-                $group_2    .=  "<div class='col-md-4'>Remarks: </div><div class='col-md-8'>".$remarks."</div>";
-            }
-
-            $group_2    .=   "</div>";
+            $group_1 = preg_replace('/\s+/', ' ', $group_1);
+            $group_1 = trim($group_1);
         }
 
         $group_3 = "";
@@ -4028,7 +4039,6 @@ $mhb_dhr
                 $group_1
                 $group_2
                 $group_3
-
              </div>"
         ];
 
