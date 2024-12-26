@@ -30,7 +30,6 @@
         .text-success {
             color: green !important;
         }
-
     </style>
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
@@ -52,7 +51,7 @@
                             @foreach ($airports as $airport)
                             <option value="{{ $airport->id }}"
                                 {{ in_array($airport->id, (array) request('airport')) ? 'selected' : '' }}>
-                             {{ $airport->iata_code }}   |  {{ $airport->icao_code }}
+                                {{ $airport->iata_code }} | {{ $airport->icao_code }}
                             </option>
                             @endforeach
                         </select>
@@ -82,18 +81,11 @@
                             <input id="monthYearRadio" class="form-check-input me-2 w-17px h-15px mt-1-3" type="radio"
                                 name="filterType" value="monthYear" checked>
                             <select id="monthSelect" name="month[]" class="multiselect input rounded h-25px" multiple>
-                                <option value="1">Jan</option>
-                                <option value="2">Feb</option>
-                                <option value="3">Mar</option>
-                                <option value="4">Apr</option>
-                                <option value="5">May</option>
-                                <option value="6">Jun</option>
-                                <option value="7">Jul</option>
-                                <option value="8">Aug</option>
-                                <option value="9">Sep</option>
-                                <option value="10">Oct</option>
-                                <option value="11">Nov</option>
-                                <option value="12">Dec</option>
+                                @foreach (range(1, 12) as $month)
+                                <option value="{{ $month }}" selected>
+                                    {{ date('M', mktime(0, 0, 0, $month, 1)) }} <!-- Get month name -->
+                                </option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
@@ -103,18 +95,20 @@
                         </div>
                         <div class="d-flex">
                             <select id="yearSelect" name="year[]" class="multiselect input rounded h-25px" multiple>
-                                @for ($year = 2018; $year <= date('Y'); $year++)
-                                    <option value="{{ $year }}">{{ $year }}</option>
-                                    @endfor
+                                @foreach ($years as $year)
+                                <option value="{{ $year }}" {{ in_array($year, $defaultYears) ? 'selected' : '' }}>
+                                    {{ $year }}
+                                </option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 mt-4 d-flex justify-content-center align-items-center flex-column">
                         <label class="mb-0 ps-5 w-100">Period</label>
                         <select class="input rounded h-25px" id="tabSelector" name="period" style="width: 90%">
-                            <option value="yearly" selected>Yearly</option>
-                            <option value="quarterly">Quarterly</option>
-                            <option value="monthly">Monthly</option>
+                            <option value="yearly" {{ $defaultPeriod == 'yearly' ? 'selected' : '' }}>Yearly</option>
+                            <option value="quarterly" {{ $defaultPeriod == 'quarterly' ? 'selected' : '' }}>Quarterly</option>
+                            <option value="monthly" {{ $defaultPeriod == 'monthly' ? 'selected' : '' }}>Monthly</option>
                         </select>
                     </div>
                 </div>
@@ -167,7 +161,7 @@
                     <th class="px-4 align-middle">Total</th>
                 </tr>
             </thead>
-            <tbody>
+            <!-- <tbody>
                 @foreach($sorted_grouped_data as $monthYear => $employees)
                 <tr class="dateRow" style="background-color: #e3f2fd;">
                     <td>{{ \Carbon\Carbon::parse($monthYear . '-01')->format('M, Y') }}</td>
@@ -192,7 +186,7 @@
 
                 @foreach($employees as $staff_data)
                 <tr>
-                    <td>{{ $employeeCounter++ }}</td> <!-- Increment counter per month block -->
+                    <td>{{ $employeeCounter++ }}</td> 
                     <td>
                         <a href="{{ route('hr.staff.edit', ['staff' => \Illuminate\Support\Facades\Crypt::encrypt($staff_data->id)]) }}">
                             {{ $staff_data->first_name }}
@@ -212,7 +206,7 @@
                 </tr>
                 @endforeach
                 @endforeach
-            </tbody>
+            </tbody> -->
         </table>
 
     </div>
