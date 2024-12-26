@@ -2488,17 +2488,17 @@ class AirlineController extends Controller
                 ->where('airline_id', $id)
                 ->groupBy('employee_id')
                 ->pluck('employee_id')
-                ->toArray(); 
+                ->toArray();
 
-            $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();    
+            $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();
 
 
             $employees = Employee::with('user')
             ->whereIn('user_id', $employees_ids)
             ->distinct()
             ->get();
-           
-                
+
+
             $employees_airports = DB::table('client_airport_airline_mapping as caam')
                 ->join('airports as a', 'caam.airport_id', '=', 'a.id')
                 ->join('users as u', 'u.airport_id', '=', 'a.id')
@@ -2907,7 +2907,7 @@ class AirlineController extends Controller
                     'name' => null,
                     'iata' => null,
                     'icao' => null,
-                    'airport' => $airport->icao_code . ' | ' . $airport->iata_code,
+                    'airport' => $airport->iata_code . ' | ' . $airport->icao_code,
                     'picture' => null,
                     'rowspan' => 0 // Default; will update for grouped rows
                 ];
@@ -2952,7 +2952,7 @@ class AirlineController extends Controller
 
 
 
-    
+
 
 
 
@@ -3278,7 +3278,7 @@ class AirlineController extends Controller
     {
         try {
             $employeeIds = $request->input('employee_ids');
-           
+
             $airlineId = $request->input('airline_id');
 
             $user = Employee::where('id', $employeeIds[0])->first();
