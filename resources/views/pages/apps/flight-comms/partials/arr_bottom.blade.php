@@ -3,7 +3,7 @@
                             <div class="col">
                                 <div class="input-group mb-4 mt-2">
                                     <input type="text" name="text" autocomplete="off" class="input rounded"
-                                        id="lofo" value="{{$lastArr->lofo}}">
+                                        id="lofo" value="{{isset($lastArr->lofo) ? $lastArr->lofo : ''}}">
                                     <label class="user-label">LOFO</label>
                                 </div>
                             </div>
@@ -14,7 +14,7 @@
                         <div class="row">
                             <div class="col">
                                 <div class="input-group mb-4">
-                                    <textarea type="text" name="text" autocomplete="off" class="input rounded" rows="3" id="lofo_remarks">{{$lastArr->lofo_remarks}}</textarea>
+                                    <textarea type="text" name="text" autocomplete="off" class="input rounded" rows="3" id="lofo_remarks">{{isset($lastArr->lofo_remarks) ? $lastArr->lofo_remarks : ''}}</textarea>
                                     <label class="user-label">LOFO RMKS</label>
                                 </div>
                             </div>
@@ -25,7 +25,7 @@
                                 <div class=" d-flex">
                                     <input type="text" name="text" autocomplete="off"
                                         class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                        id="start_time" value="{{$lastArr->start_time}}">
+                                        id="start_time" value="{{isset($lastArr->start_time) ? $lastArr->start_time : ''}}">
                                     <a
                                         class=" darkBlueBtn w-35px h-25px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -42,7 +42,7 @@
                                 <div class=" d-flex">
                                     <input type="text" name="text" autocomplete="off"
                                         class="utcTimeInput flatpickr-input input kt_datepicker_8 rounded-start rounded-0 h-25px w-lg-70px"
-                                        id="end_time" value="{{$lastArr->end_time}}">
+                                        id="end_time" value="{{isset($lastArr->end_time) ? $lastArr->end_time : ''}}">
                                     <a
                                         class=" darkBlueBtn w-35px h-25px rounded-end fs-7 getTimeButton d-flex justify-content-center align-items-center ">
                                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
@@ -57,21 +57,21 @@
                             <div class="col pe-1">
                                 <div class="input-group mb-4">
                                     <input type="text" name="text" autocomplete="off" class="input rounded"
-                                        id="mhb_ahl" value="{{$lastArr->mhb_ahl}}">
+                                        id="mhb_ahl" value="{{isset($lastArr->mhb_ahl) ? $lastArr->mhb_ahl : ''}}">
                                     <label class="user-label">MHB AHL</label>
                                 </div>
                             </div>
                             <div class="col pe-1">
                                 <div class="input-group mb-4">
                                     <input type="text" name="text" autocomplete="off" class="input rounded"
-                                        id="ohd" value="{{$lastArr->ohd}}">
+                                        id="ohd" value="{{isset($lastArr->ohd) ? $lastArr->ohd : ''}}">
                                     <label class="user-label">OHD</label>
                                 </div>
                             </div>
                             <div class="col pe-1">
                                 <div class="input-group mb-4">
                                     <input type="text" name="text" autocomplete="off" class="input rounded"
-                                        id="dpr" value="{{$lastArr->dpr}}">
+                                        id="dpr" value="{{isset($lastArr->dpr) ? $lastArr->dpr : ''}}">
                                     <label class="user-label">DPR</label>
                                 </div>
                             </div>

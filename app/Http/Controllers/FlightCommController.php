@@ -819,6 +819,8 @@ class FlightCommController extends Controller
         $h_airports = Airport::where('handling_airport', 1)->pluck('id')->toArray();
 
         $flightNbr = FlightNumber::get();
+        $airlines = Airline::all();
+        $airports = Airport::where('handling_airport', 1)->get();
 
 
         // Show Last save TRC Data
@@ -897,7 +899,8 @@ class FlightCommController extends Controller
         return view('pages.apps.flight-comms.flight-comms-detail',
             compact('flight_details', 'flight_messages', 'chat_flight',
                 'aircraftTypes', 'aircrafts', 'flight_numbers', 'h_airports', 'inbound_pairing_flight',
-                'outbound_pairing_flight','lastCkin','staffs','lastTrc','lastSsr','lastArr','flightNbr'));
+                'outbound_pairing_flight','lastCkin','staffs','lastTrc','lastSsr','lastArr',
+                'flightNbr','airlines','airports'));
     }
 
     public function check_in_save(Request $request)
@@ -1916,117 +1919,147 @@ class FlightCommController extends Controller
 
     public function occ_save(Request $request)
     {
+//        dd($request->date);
+
+        $newDate = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+
 
         $flight_id = $request->flight_id;
 
         $occ_exist = Occ::where('flight_id', $flight_id)->first();
-        if ($occ_exist) {
-            if (!is_null($request->date)) {
-                $occ_exist->date = $request->date;
-            }
-            if (!is_null($request->airport)) {
-                $occ_exist->airport = $request->airport;
-            }
-            if (!is_null($request->airline)) {
-                $occ_exist->airline = $request->airline;
-            }
-            if (!is_null($request->type_departure_arrival)) {
-                $occ_exist->type_departure_arrival = $request->type_departure_arrival;
-            }
-            if (!is_null($request->broadcast_message)) {
-                $occ_exist->broadcast_message = $request->broadcast_message;
-            }
-            $occ_exist->save();
-        } else {
+//        if ($occ_exist) {
+//            if (!is_null($request->date)) {
+//                $occ_exist->date = $request->date;
+//            }
+//            if (!is_null($request->airport)) {
+//                $occ_exist->airport = $request->airport;
+//            }
+//            if (!is_null($request->airline)) {
+//                $occ_exist->airline = $request->airline;
+//            }
+//            if (!is_null($request->type_departure_arrival)) {
+//                $occ_exist->type_departure_arrival = $request->type_departure_arrival;
+//            }
+//            if (!is_null($request->broadcast_message)) {
+//                $occ_exist->broadcast_message = $request->broadcast_message;
+//            }
+//            $occ_exist->save();
+//        } else {
 
             $occ = new Occ;
             if (!is_null($request->date)) {
                 $occ->date = $request->date;
             }
             if (!is_null($request->airport)) {
-                $occ->airport = $request->airport;
+                $occ->airport = json_encode($request->airport);
             }
             if (!is_null($request->airline)) {
-                $occ->airline = $request->airline;
+                $occ->airline = json_encode($request->airline);
             }
-            if (!is_null($request->type_departure_arrival)) {
-                $occ->type_departure_arrival = $request->type_departure_arrival;
+            if (!is_null($request->type)) {
+                $occ->type_departure_arrival = $request->type;
             }
             if (!is_null($request->broadcast_message)) {
                 $occ->broadcast_message = $request->broadcast_message;
             }
             $occ->flight_id = $request->flight_id;
 
-            $occ->save();
-        }
+//            $occ->save();
+//        }
 
-        $date = isset($request->date) ? ' ' . $request->date : ' ';
-        $airline = isset($request->airline) ? ' ' . $request->airline : ' ';
-        $airport = isset($request->airport) ? ' ' . $request->airport : ' ';
-        $type_depature_arrival = isset($request->type_depature_arrival) ? ' ' . $request->type_depature_arrival : ' ';
+        $group   =   "";
+
+        $date = isset($request->date) ? ' ' . $request->date : null;
+
+        $airline = $request->airline ?? [];
+        $airport = $request->airport ?? [];
+        $type = $request->type ?? '';
         $broadcast_message = isset($request->broadcast_message) ? ' ' . $request->broadcast_message : ' ';
 
-        $my_airline = isset($request->airline) ? " <div class='row'>
-                        <div class='col-4 '>
-                            <div class='lowerTabLabel fs-8 '>
-                                AIRPORT
-                            </div>
-                        </div>
-                        <div class='col-8 '>
-                            <div class='lowerTabValue fs-8'>
-                                $airline
-                            </div>
-                        </div>
-                    </div>" : '';
+        if (!empty($date) || !empty($airline) || !empty($airport) || !empty($type)
+            || !empty($broadcast_message) ) {
 
-        $my_airport = isset($request->airport) ? " <div class='row'>
-                                        <div class='col-4 '>
-                                            <div class='lowerTabLabel fs-8 '>
-                                                AIRPORT
-                                            </div>
-                                        </div>
-                                        <div class='col-8 '>
-                                            <div class='lowerTabValue fs-8'>
-                                                $airport
-                                            </div>
-                                        </div>
-                                    </div>" : '';
 
-        $mybroadcast_message = isset($request->broadcast_message) ? " <div class='row'>
-                                <div class='col-4 '>
-                                    <div class='lowerTabLabel fs-8 '>
-                                        BROADCAST MESSAGE
-                                    </div>
-                                </div>
-                                <div class='col-8 '>
-                                    <div class='lowerTabValue fs-8'>
-                                    $broadcast_message
-                                    </div>
-                                </div>
-                            </div>" : '';
+            $group   .=  '<table class="table chat-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Airlines</th>
+                                <th>Airport</th>
+                                <th>Type</th>
+                                <th>Message</th>
 
-        $mytype_depature_arrival = isset($request->type_depature_arrival) ? " <div class='row'>
-                            <div class='col-4 '>
-                                <div class='lowerTabLabel fs-8 '>
-                                    Type
-                                </div>
-                            </div>
-                            <div class='col-8 '>
-                                <div class='lowerTabValue fs-8'>
-                                $type_depature_arrival
-                                </div>
-                            </div>
-                            </div>" : '';
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                          <td>'.$date.'</td>
+                          <td>'.$date.'</td>
+                          <td>'.$date.'</td>
+                          <td>'.$type.'</td>
+                          <td>'.$broadcast_message.'</td>
+                        </tr>
+                        </tbody>
+                    </table>';
+
+            $group = preg_replace('/\s+/', ' ', $group);
+            $group = trim($group);
+        }
+
+//        $fli = [];
+
+//        if ($type == "arrival") {
+//            $startOfDay = $newDate . ' 00:00:00';
+//            $endOfDay = $newDate . ' 23:59:59';
+//
+//            $fli = Flight::query();
+//
+//            if (!empty($airline)) {
+//                $fli->whereIn('airline_id', $airline);
+//            }
+//
+//            if (!empty($startOfDay) && !empty($endOfDay)) {
+//                $fli->whereBetween('scheduled_arrival_time', [$startOfDay, $endOfDay]);
+//            }
+//
+//            if (!empty($airport)) {
+//                $fli->orWhereIn('arrival_airport_id', $airport);
+//            }
+//
+//        }
+//        elseif ($type == "departure") {
+//
+//            $startOfDay = $newDate . ' 00:00:00';
+//            $endOfDay = $newDate . ' 23:59:59';
+//
+//            $fli = Flight::query();
+//
+//            if (!empty($airline)) {
+//                $fli->whereIn('airline_id', $airline);
+//            }
+//
+//            if (!empty($startOfDay) && !empty($endOfDay)) {
+//                $fli->whereBetween('scheduled_departure_time', [$startOfDay, $endOfDay]);
+//            }
+//
+//            if (!empty($airport)) {
+//                $fli->orWhereIn('departure_airport_id', $airport);
+//            }
+//
+//            $fli = $fli->select('id')->get();
+//        }
+
+
+        dd($fli);
+
+
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
             'other' => "
 
                 <div class='border border-secondary p-1 rounded mt-2'>
-                    $my_airline
-                   $my_airport
-                   $mybroadcast_message
-                   $mytype_depature_arrival
+                   $group
                </div>"
         ];
 

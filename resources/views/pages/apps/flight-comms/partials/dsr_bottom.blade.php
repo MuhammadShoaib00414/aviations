@@ -143,7 +143,7 @@
 
 
     $(".datepicker").datetimepicker({
-        format: 'y-M-d',
+        format:'d-M-Y',
         closeOnDateSelect: true,
         timepicker:false,
     });

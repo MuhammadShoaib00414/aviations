@@ -1530,7 +1530,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-100px">LOFO
                                 STAFF</label>
                             <div class="greysmallFeild  w-275px border-0 ps-2">
-                                {{$lastArr->lofo}}</div>
+                                {{isset($lastArr->lofo) ? $lastArr->lofo : ''}}</div>
                         </div>
                     </div>
                 </div>
@@ -1540,7 +1540,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-100px">LOFO
                                 RMKS</label>
                             <div class="greysmallFeild  w-100 border-0 ps-2 ms-3">
-                                {{$lastArr->lofo_remarks}}
+                                {{isset($lastArr->lofo_remarks) ? $lastArr->lofo_remarks : ''}}
                             </div>
                         </div>
                     </div>
@@ -1551,13 +1551,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-100px">START
                                 TIME</label>
                             <div class="greysmallFeild  w-90px border-0 ps-2">
-                                {{$lastArr->start_time}}</div>
+                                {{isset($lastArr->start_time) ? $lastArr->start_time : ''}}</div>
                         </div>
                         <div class="form-group mb-2 d-flex ms-2">
                             <label class=" h-20px text-start ps-2 w-80px">END
                                 TIME</label>
                             <div class="greysmallFeild  w-90px border-0 ps-2">
-                                {{$lastArr->end_time}}</div>
+                                {{isset($lastArr->end_time) ? $lastArr->end_time : ''}}</div>
                         </div>
                     </div>
                     <div class="col d-flex pe-1">
@@ -1565,17 +1565,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-75px ">MHB
                                 AHL </label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{$lastArr->mhb_ahl}}</div>
+                                {{isset($lastArr->mhb_ahl) ? $lastArr->mhb_ahl : ''}}</div>
                         </div>
                         <div class="form-group mb-2 d-flex">
                             <label class=" h-20px text-start ps-2 w-75px">OHD</label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{$lastArr->ohd}}</div>
+                                {{isset($lastArr->ohd) ? $lastArr->ohd : ''}}</div>
                         </div>
                         <div class="form-group mb-2 d-flex">
                             <label class=" h-20px text-start ps-2 w-75px">DPR</label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{$lastArr->dpr}}</div>
+                                {{isset($lastArr->dpr) ? $lastArr->dpr : ''}}</div>
                         </div>
                     </div>
                 </div>
@@ -2984,35 +2984,49 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     function occ_save() {
 
         var flight_id = document.getElementById('c_flight_id').value;
-        var date = document.getElementById('date').value;
-        var airline = document.getElementById('airline').value;
-        var airport = document.getElementById('airport').value;
-        var type_departure_arrival = document.getElementById('type_departure_arrival').value;
+        var date = document.getElementById('occ_date').value;
+
+
+        var airlineSelect = document.getElementById('occ_airline_id');
+        var selectedAirlines = Array.from(airlineSelect.selectedOptions).map(option => option.value);
+
+        // Get selected airports
+        var airportSelect = document.getElementById('occ_airport_id');
+        var selectedAirports = Array.from(airportSelect.selectedOptions).map(option => option.value);
+
+        // Get type of departure/arrival
+        var type_departure_arrival = document.getElementById('occ_type').value;
+
+        // Get broadcast message
         var broadcast_message = document.getElementById('broadcast_message').value;
 
+
+
+        // AJAX Request
         $.ajax({
             type: 'POST',
             url: 'flight-comm/occ_save',
             data: {
                 flight_id: flight_id,
                 date: date,
-                airline: airline,
-                airport: airport,
-                type_departure_arrival: type_departure_arrival,
+                airline: selectedAirlines, // Corrected
+                airport: selectedAirports, // Corrected
+                type: type_departure_arrival,
                 broadcast_message: broadcast_message,
             },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
-                get_chat(flight_id);
+                get_chat(flight_id); // Assuming get_chat is defined elsewhere
             },
-            error: function() {
-                alert('error occured .');
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+                alert('An error occurred while saving.');
             },
         });
     }
+
 
     function pts_save() {
 
