@@ -484,7 +484,7 @@
                     href="{{ url('/comments') }}" target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
-                    </span>
+                    </span> 
                     <span class="menu-title">Comments</span>
                 </a>
             </div>
