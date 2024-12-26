@@ -484,13 +484,15 @@
                     href="{{ url('/comments') }}" target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
-                    </span>
+                    </span> 
                     <span class="menu-title">Comments</span>
                 </a>
             </div>
+
             @php
                 }
                 @endphp
+
             @php
                 $module = \App\Models\Module::where('name','Modules')->with(['childModules.permission'])->first();
                 $user = auth()->user();
