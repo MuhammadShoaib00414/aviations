@@ -1893,14 +1893,20 @@ class StaffReportController extends Controller
 
         $handling_airlines = Airport::where('handling_airport', 1)->get();
         $staff_turnover = Employee::with(['user.airport', 'designation']);
+        // Set default values
+        $currentYear = date('Y');
+        $currentMonth = date('n');
+        $defaultMonths = [$currentMonth]; 
+        $defaultYears = [$currentYear]; 
+        $defaultPeriod = 'monthly'; 
         // Default filter for current month and year if no filters selected
-        if (!$request->has('airport') && !$request->has('filterType')) {
-            $currentMonth = date('m');
-            $currentYear = date('Y');
+        // if (!$request->has('airport') && !$request->has('filterType')) {
+        //     $currentMonth = date('m');
+        //     $currentYear = date('Y');
 
-            $staff_turnover->whereYear('company_doj', $currentYear)
-                ->whereMonth('company_doj', $currentMonth);
-        }
+        //     $staff_turnover->whereYear('company_doj', $currentYear)
+        //         ->whereMonth('company_doj', $currentMonth);
+        // }
         // Filter by airport if selected
         if ($request->has('airport') && !empty($request->airport)) {
             $staff_turnover->whereHas('user.airport', function ($query) use ($request) {
@@ -2049,7 +2055,7 @@ class StaffReportController extends Controller
         $airlines = Airline::orderBy('name', 'ASC')->get();
         $currentYear = date('Y');
         $airports = Airport::where('handling_airport', 1)->get();
-        $years = range(2018, $currentYear);
+        $years = range(2018, $currentYear + 2);
 
         if ($request->ajax()) {
             return view('pages.apps.hr-module.staff-turnover._table', compact(
@@ -2064,7 +2070,10 @@ class StaffReportController extends Controller
             'handling_airlines',
             'airlines',
             'years',
-            'airports'
+            'airports',
+            'defaultMonths',
+            'defaultYears',  
+            'defaultPeriod' 
         ));
     }
 }
