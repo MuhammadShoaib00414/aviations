@@ -46,19 +46,19 @@
                 <div class="row justify-content-center">
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
-                    <div class="col mx-2 mt-4">
+                    <div class="col-lg-2 col-sm-6 mt-4">
                         <label class="mb-0 ps-5 w-65px">Airport</label>
                         <select class="multiselect" name="airport[]" multiple="multiple">
                             @foreach ($airports as $airport)
                             <option value="{{ $airport->id }}"
                                 {{ in_array($airport->id, (array) request('airport')) ? 'selected' : '' }}>
-                                {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                             {{ $airport->iata_code }}   |  {{ $airport->icao_code }}
                             </option>
                             @endforeach
                         </select>
                     </div>
 
-                    <div class="col mx-2 mt-4">
+                    <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
                             <label class="mb-0 ps-8">From</label>
                         </div>
@@ -69,15 +69,12 @@
                                 autocomplete="off">
                         </div>
                     </div>
-                    <div class="col mx-2 mt-4">
+                    <div class="col-lg-2 col-sm-6 mt-4">
                         <label class="mb-0 ps-2 w-65px">To </label>
                         <input class="input rounded h-25px datepicker" name="date_to" autocomplete="off"
                             id="dateTo">
                     </div>
-                </div>
-
-                <div class="row justify-content-center">
-                    <div class="col me-4 mt-4">
+                    <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
                             <label class="mb-0 ps-8">Month</label>
                         </div>
@@ -100,7 +97,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-2 mt-4">
+                    <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
                             <label class="mb-0 ps-4 w-65px">Year</label>
                         </div>
@@ -112,7 +109,7 @@
                             </select>
                         </div>
                     </div>
-                    <div class="col mx-2 mt-4 d-flex justify-content-center align-items-center flex-column">
+                    <div class="col-lg-2 col-sm-6 mt-4 d-flex justify-content-center align-items-center flex-column">
                         <label class="mb-0 ps-5 w-100">Period</label>
                         <select class="input rounded h-25px" id="tabSelector" name="period" style="width: 90%">
                             <option value="yearly" selected>Yearly</option>
@@ -125,7 +122,7 @@
             <div class="card-footer p-3">
                 <div class="row">
                     <div class="col-lg-2 col-sm-6">
-                        <div class="form-check">
+                        <div class="form-check ps-2">
                             <input class="w-15px h-15px" type="checkbox" id="flexCheckChecked" name="total_only">
                             <label class="mb-0 fs-5 ms-n2" for="flexCheckChecked"
                                 style="transform: translateY(-8%) scale(0.8);">
@@ -134,7 +131,7 @@
                         </div>
                     </div>
                     <div class="col-lg-10 col-sm-6 mt-1">
-                        <div class="d-flex justify-content-end pe-6">
+                        <div class="d-flex justify-content-end pe-4">
                             <button type="button" onclick="resetForm()"
                                 class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
                                 Reset
@@ -153,7 +150,7 @@
     </div>
 
     <div class="row mt-2">
- 
+
     </div>
     <div class="data-table table-responsive  ">
         <table class="table  dataTable mt-4 tableStandard">
@@ -220,7 +217,7 @@
 
     </div>
 
-    
+
     @push('scripts')
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
@@ -334,7 +331,7 @@
             function showLoading() {
                 if (!document.getElementById('loadingOverlay')) {
                     const overlay = `
-                <div id="loadingOverlay" class="position-fixed top-0 left-0 w-100 h-100 d-flex justify-content-center align-items-center" 
+                <div id="loadingOverlay" class="position-fixed top-0 left-0 w-100 h-100 d-flex justify-content-center align-items-center"
                      style="background: rgba(255,255,255,0.8); z-index: 9999;">
                     <div class="spinner-border text-primary" role="status">
                         <span class="visually-hidden">Loading...</span>

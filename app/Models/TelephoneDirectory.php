@@ -3,6 +3,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Admin\Airline;
+use App\Models\Department;
 use App\Models\Admin\Airport;
 class TelephoneDirectory extends Model
 {
@@ -11,9 +12,10 @@ class TelephoneDirectory extends Model
     protected $table = 'telephone_directory';
 
     protected $fillable = [
-        'phone_number', // Corrected to match the migration
+        'phone_number',
         'email',
         'department_id',
+        'location',
         'type',
         'airline_id',
         'airport_id',
@@ -24,7 +26,7 @@ class TelephoneDirectory extends Model
         return $this->belongsTo(Airline::class);
     }
     public function department(){
-        return $this->hasOne('App\Models\Department','id','department_id');
+        return $this->belongsTo(Department::class);
     }
 
     public function airport()
