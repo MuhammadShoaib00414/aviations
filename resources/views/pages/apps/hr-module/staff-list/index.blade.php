@@ -55,18 +55,14 @@
     @section('title')
     Staff List
     @endsection
-    <!-- <div class=" d-flex align-items-start">
+    <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">HR</a></li>
                 <li><a href="#" class="secondStep">Staff List</a></li>
             </ul>
         </div>
-    </div> -->
-
-    @include('pages.apps.hr-module.breadcrumb')
-    
-
+    </div> 
     <div class="row my-2">
 
         <div class="row mt-2 pe-0">
