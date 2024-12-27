@@ -102,9 +102,9 @@
                                 @foreach ($airports as $airport)
                                     <option value="{{ $airport->id }}" class="airport-option"
                                         data-icao="{{ $airport->icao_code ?? 'X' }}"
-                                        data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                        data-iata="{{ $airport->iata_code ?? 'X' }}"><span>{{ $airport->iata_code ?? 'X' }}</span>
                                         <span>{{ $airport->icao_code ?? 'X' }}</span> |
-                                        <span>{{ $airport->iata_code ?? 'X' }}</span>
+
                                     </option>
                                 @endforeach
                             </select>

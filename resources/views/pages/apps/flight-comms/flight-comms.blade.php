@@ -4,9 +4,7 @@
         Flight Comms
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    <link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
-    <script src="assets/plugins/global/plugins.bundle.js"></script>
-    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    
     @push('styles')
     <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -832,6 +830,25 @@
             background-color: transparent !important
         }
 
+        table.table.chat-table {
+            margin-bottom: 0px;
+        }
+        table.table.chat-table thead {
+            border-bottom: 1px solid slategrey;
+        }
+        table.table.chat-table th {
+            padding-right: 12px;
+            padding-left: 12px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        table.table.chat-table td {
+            padding-left: 12px;
+            padding-right: 12px;
+            font-size: 12px;
+            padding-top: 0;
+            padding-bottom: 0;
+        }
     </style>
 
     @endpush

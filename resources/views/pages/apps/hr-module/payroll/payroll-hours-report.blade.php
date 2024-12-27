@@ -45,9 +45,9 @@
                 <div class="col mx-4 mt-4  ">
                     <label class="mb-0 w-60px">Airport</label>
                     <select class="input  rounded h-25px">
-                        <option>EDDF | FRA</option>
-                        <option>EDDH | HAM</option>
-                        <option>EDDL | DUS</option>
+                        <option>FRA | EDDF</option>
+                        <option>HAM | EDDH</option>
+                        <option>DUS | EDDL</option>
                     </select>
                 </div>
                 <div class="col mx-4 mt-4 ">

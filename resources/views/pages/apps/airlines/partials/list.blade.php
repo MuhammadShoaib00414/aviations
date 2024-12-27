@@ -33,7 +33,7 @@
 
 
                 @if ($airlineName)
-                    <li class="text-nowrap px-5"><a href="#">{{ $airlineName }}</a></li>
+                    <li class="text-nowrap "><a href="#" class="px-5">{{ $airlineName }}</a></li>
                 @endif
             </ul>
         </div>

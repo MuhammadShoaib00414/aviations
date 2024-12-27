@@ -2489,6 +2489,7 @@ class AirlineController extends Controller
                 ->groupBy('employee_id')
                 ->pluck('employee_id')
                 ->toArray();
+
             $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();
 
             $employees = Employee::with('user')
@@ -2496,6 +2497,8 @@ class AirlineController extends Controller
                 ->distinct()
                 ->get();
 
+
+            $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();
 
             $employees_airports = DB::table('client_airport_airline_mapping as caam')
                 ->join('airports as a', 'caam.airport_id', '=', 'a.id')
@@ -2900,7 +2903,7 @@ class AirlineController extends Controller
                     'name' => null,
                     'iata' => null,
                     'icao' => null,
-                    'airport' => $airport->icao_code . ' | ' . $airport->iata_code,
+                    'airport' => $airport->iata_code . ' | ' . $airport->icao_code,
                     'picture' => null,
                     'rowspan' => 0 // Default; will update for grouped rows
                 ];
@@ -3303,7 +3306,7 @@ class AirlineController extends Controller
     //         return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
     //     }
     // }
-    public function authorizeAccess(Request $request)
+   public function authorizeAccess(Request $request)
     {
         // dd($request->all());    
         $validated = $request->validate([
@@ -3353,6 +3356,5 @@ class AirlineController extends Controller
     }
 
     
-
 
 }
