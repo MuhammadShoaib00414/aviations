@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\CKIN;
+use App\Models\Admin\FlightSequences;
 use App\Models\HRM\Employee;
 use App\Models\ZoneSeating;
 use Illuminate\Http\Request;
@@ -918,8 +919,8 @@ class FlightCommController extends Controller
             }
         }
 
-        $gate_staff_ids     =   []; 
-        $gate_staff_names   =   []; 
+        $gate_staff_ids     =   [];
+        $gate_staff_names   =   [];
         $gate_staffs = $request->gate_staff;
         if (!empty($gate_staffs)) {
             $gate_staffs = json_decode($gate_staffs, true);
@@ -929,8 +930,8 @@ class FlightCommController extends Controller
             }
         }
 
-        $spvr_ids     =   []; 
-        $spvr_names   =   []; 
+        $spvr_ids     =   [];
+        $spvr_names   =   [];
         $spvrs = $request->spvr;
         if (!empty($spvrs)) {
             $spvrs = json_decode($spvrs, true);
@@ -1275,7 +1276,7 @@ class FlightCommController extends Controller
         //Group 4 begin
             $group_4 = "";
             if (count($ckin_staff_names) > 0 || count($gate_staff_names) || count($spvr_names) || !empty($request->spvr_remarks)) {
-                
+
                 $ckin_staff_names   =   count($ckin_staff_names) > 0? $ckin_staff_names:$ckin_exist->ckin_staff_names??'';
                 $ckin_staff_names_str = "";
                 if (!empty($ckin_staff_names)) {
@@ -1312,7 +1313,7 @@ class FlightCommController extends Controller
                 $spvr_remarks   =   !empty($spvr_remarks)?$spvr_remarks:$ckin_exist->spvr_remark??'';
 
                 $group_4    .=  '<table class="table chat-table"><tbody>';
-                    
+
                 if(!empty($ckin_staff_names_str)){
                     $group_4 .= '<tr>
                             <th>CKIN Staff:</th>
@@ -1386,7 +1387,7 @@ class FlightCommController extends Controller
                             <th colspan="7">Booked Pax</th>
                         </tr>
                     </thead><tbody><tr>';
-                    
+
                     $group_5 .= '<th></th>';
 
                     if ($flight_details['flight']['capacity_f'] != null){
@@ -1420,7 +1421,7 @@ class FlightCommController extends Controller
                     } else {
                         $group_5 .= '<th></th>';
                     }
-                    
+
                     $group_5 .= '<th>Total</th>';
                     $group_5 .= '<th>INF</th></tr>';
 
@@ -1434,15 +1435,15 @@ class FlightCommController extends Controller
                         $group_5 .= '<td>'.$pax_y_booked.'</td>';
                         $group_5 .= '<td>'.($pax_a_booked+$pax_c_booked+$pax_w_booked+$pax_y_booked).'</td>';
                         $group_5 .= '<td>'.$pax_inf_booked.'</td>';
-                
+
                     $group_5 .= '</tr>';
-                
+
                 $group_5    .= '</tbody></table>';
 
                 $group_5 = preg_replace('/\s+/', ' ', $group_5);
                 $group_5 = trim($group_5);
             }
-        //Group 5 end    
+        //Group 5 end
 
         //Group 6 begin
             $group_6    =   "";
@@ -1487,7 +1488,7 @@ class FlightCommController extends Controller
                             <th colspan="8">Actual Pax</th>
                         </tr>
                     </thead><tbody><tr>';
-                    
+
                     $group_6 .= '<th></th>';
 
                     if ($flight_details['flight']['capacity_f'] != null){
@@ -1521,7 +1522,7 @@ class FlightCommController extends Controller
                     } else {
                         $group_6 .= '<th></th>';
                     }
-                    
+
                     $group_6 .= '<th>Total</th>';
                     $group_6 .= '<th>INF</th>';
                     $group_6 .= '<th>JMP</th></tr>';
@@ -1537,16 +1538,16 @@ class FlightCommController extends Controller
                         $group_6 .= '<td>'.($pax_a_actual+$pax_c_actual+$pax_w_actual+$pax_y_actual).'</td>';
                         $group_6 .= '<td>'.$pax_inf_actual.'</td>';
                         $group_6 .= '<td>'.$pax_jmp_actual.'</td>';
-                
+
                     $group_6 .= '</tr>';
-                
+
                 $group_6    .= '</tbody></table>';
 
                 $group_6 = preg_replace('/\s+/', ' ', $group_6);
                 $group_6 = trim($group_6);
             }
-           
-        //Group 6 end 
+
+        //Group 6 end
 
         //Group 7 begin
             $group_7 = "";
@@ -1557,7 +1558,7 @@ class FlightCommController extends Controller
             $flight_docs_check       =   isset($request->flight_docs_check)?$request->flight_docs_check:"";
             $flight_ramp             =   isset($request->flight_ramp)?$request->flight_ramp:"";
             $flight_other            =   isset($request->flight_other)?$request->flight_other:"";
-            
+
             if (!empty($flight_special)) {
                 $flight->flight_special = $flight_special;
             }
@@ -1565,7 +1566,7 @@ class FlightCommController extends Controller
             if (!empty($flight_booking_status)) {
                 $flight->flight_booking_status = $flight_booking_status;
             }
-            
+
             if (!empty($flight_schedule_info)) {
                 $flight->flight_schedule_info = $flight_schedule_info;
             }
@@ -1581,7 +1582,7 @@ class FlightCommController extends Controller
             if (!empty($flight_other)) {
                 $flight->flight_other = $flight_other;
             }
-            
+
 
             if (!empty($flight_special) || !empty($flight_schedule_info) || !empty($flight_booking_status) ||
             !empty($flight_docs_check) || !empty($flight_ramp) || !empty($flight_other)) {
@@ -1592,9 +1593,9 @@ class FlightCommController extends Controller
                 $flight_docs_check        =  isset($request->flight_docs_check)?$request->flight_docs_check:$flight->flight_docs_check;
                 $flight_ramp              =  isset($request->flight_ramp)?$request->flight_ramp:$flight->flight_ramp;
                 $flight_other             =   isset($request->flight_other)?$request->flight_other:$flight->flight_other;
-                
+
                 $group_7    .=  '<table class="table chat-table"><tbody>';
-                    
+
                 if(!empty($flight_special)){
                     $group_7 .= '<tr>
                             <th>SPECIALS:</th>
@@ -1684,7 +1685,7 @@ class FlightCommController extends Controller
                             <th colspan="8">Pax Type</th>
                         </tr>
                     </thead><tbody>';
-                    
+
                     $group_8 .= '<tr>';
 
                         $group_8 .= '<th></th>';
@@ -1709,9 +1710,9 @@ class FlightCommController extends Controller
                         $group_8 .= '<td>'.($pax_adults_actual+$pax_m_actual+$pax_f_actual+$pax_ch_actual).'</td>';
                         $group_8 .= '<td>'.$pax_inf_actual_pax.'</td>';
                         $group_8 .= '<td></td>';
-                
+
                     $group_8 .= '</tr>';
-                
+
                 $group_8    .= '</tbody></table>';
 
                 $group_8 = preg_replace('/\s+/', ' ', $group_8);
@@ -1763,7 +1764,7 @@ class FlightCommController extends Controller
                             <th colspan="7">Zone Seating</th>
                         </tr>
                     </thead><tbody>';
-                    
+
                     $group_9 .= '<tr>';
 
                         $group_9 .= '<th></th>';
@@ -1786,9 +1787,9 @@ class FlightCommController extends Controller
                         $group_9 .= '<td>'.$od.'</td>';
                         $group_9 .= '<td>'.$oe.'</td>';
                         $group_9 .= '<td>'.($oa+$ob+$oc+$od+$oe).'</td>';
-                
+
                     $group_9 .= '</tr>';
-                
+
                 $group_9    .= '</tbody></table>';
 
                 $group_9 = preg_replace('/\s+/', ' ', $group_9);
@@ -1817,31 +1818,31 @@ class FlightCommController extends Controller
 
                 $cargo_pcs       =  isset($request->cargo_pcs)?$request->cargo_pcs:$flight->cargo_pcs??null;
                 $flight->cargo_pcs  =   $cargo_pcs;
-                
+
                 $cargo           =  isset($request->cargo)?$request->cargo:$flight->cargo??null;
-                $flight->cargo  =   $cargo;  
+                $flight->cargo  =   $cargo;
 
                 $baggage_pcs     =  isset($request->baggage_pcs)?$request->baggage_pcs:$flight->baggage_pcs??null;
                 $flight->baggage_pcs  =   $baggage_pcs;
 
                 $baggage         =  isset($request->baggage)?$request->baggage:$flight->baggage??null;
                 $flight->baggage  =   $baggage;
-                
+
                 $mail_pcs        =  isset($request->mail_pcs)?$request->mail_pcs:$flight->mail_pcs??null;
                 $flight->mail_pcs  =   $mail_pcs;
-                
+
                 $mail            =  isset($request->mail)?$request->mail:$flight->mail??null;
                 $flight->mail  =   $mail;
-                
+
                 $eic_pcs         =  isset($request->eic_pcs)?$request->eic_pcs:$flight->eic_pcs??null;
                 $flight->eic_pcs  =   $eic_pcs;
-                
+
                 $eic             =  isset($request->eic)?$request->eic:$flight->eic??null;
                 $flight->eic  =   $eic;
 
                 $transit_pcs     =  isset($request->transit_pcs)?$request->transit_pcs:$flight->transit_pcs??null;
                 $flight->transit_pcs  =   $transit_pcs;
-                
+
                 $transit         =  isset($request->transit)?$request->transit:$flight->transit??null;
                 $flight->transit  =   $transit;
 
@@ -1857,7 +1858,7 @@ class FlightCommController extends Controller
                             <th>TOTAL</th>
                         </tr>
                     </thead><tbody>';
-                    
+
                     $group_10 .= '<tr>';
 
                         $group_10 .= '<th></th>';
@@ -1890,9 +1891,9 @@ class FlightCommController extends Controller
                         $group_10 .= '<td>'.$transit_pcs.'</td>';
                         $group_10 .= '<td>'.$transit.'</td>';
                         $group_10 .= '<td>'.($cargo_pcs+$cargo+$baggage_pcs+$baggage+$mail_pcs+$mail+$eic_pcs+$eic+$transit_pcs+$transit).'</td>';
-                
+
                     $group_10 .= '</tr>';
-                
+
                 $group_10    .= '</tbody></table>';
 
                 $group_10 = preg_replace('/\s+/', ' ', $group_10);
@@ -2402,7 +2403,7 @@ class FlightCommController extends Controller
         $fhr_exist = Fhr::where('flight_id', $flight_id)->first();
         if ($fhr_exist) {
             if (!is_null($request->invol_denied_boarding)) {
-                $fhr_exist->date = $request->invol_denied_boarding;
+                $fhr_exist->invol_denied_boarding = $request->invol_denied_boarding;
             }
             if (!is_null($request->other)) {
                 $fhr_exist->other = $request->other;
@@ -2427,7 +2428,7 @@ class FlightCommController extends Controller
         } else {
             $fhr = new Fhr;
             if (!is_null($request->invol_denied_boarding)) {
-                $fhr->date = $request->invol_denied_boarding;
+                $fhr->invol_denied_boarding = $request->invol_denied_boarding;
             }
             if (!is_null($request->other)) {
                 $fhr->other = $request->other;
@@ -2452,106 +2453,56 @@ class FlightCommController extends Controller
             $fhr->save();
         }
 
-        $invol_denied_boarding = isset($request->invol_denied_boarding) ? ' ' . $request->invol_denied_boarding : ' ';
-        $other = isset($request->other) ? ' ' . $request->other : ' ';
-        $ramp = isset($request->ramp) ? ' ' . $request->ramp : ' ';
-        $checkin_issue = isset($request->checkin_issue) ? ' ' . $request->checkin_issue : ' ';
-        $safety = isset($request->safety) ? ' ' . $request->safety : ' ';
-        $delay_explanation = isset($request->delay_explanation) ? ' ' . $request->delay_explanation : ' ';
-        $missed_artsg = isset($request->missed_artsg) ? ' ' . $request->missed_artsg : ' ';
+        $group   =   "";
+        $invol_denied_boarding = isset($request->invol_denied_boarding) ?$request->invol_denied_boarding : '';
+        $other = isset($request->other) ?$request->other : '';
+        $ramp = isset($request->ramp) ? $request->ramp : '';
+        $checkin_issue = isset($request->checkin_issue) ?$request->checkin_issue : '';
+        $safety = isset($request->safety) ?$request->safety : '';
+        $delay_explanation = isset($request->delay_explanation) ?$request->delay_explanation : '';
+        $missed_artsg = isset($request->missed_artsg) ?$request->missed_artsg : '';
+
+        if (!empty($invol_denied_boarding) || !empty($other) || !empty($ramp) || !empty($checkin_issue)
+            || !empty($safety) || !empty($delay_explanation) || !empty($missed_artsg) ) {
+
+            $invol_denied_boarding    =   !empty($invol_denied_boarding)?$invol_denied_boarding:$fhr_exist->invol_denied_boarding;
+            $other                    =   !empty($other)?$other:$fhr_exist->other;
+            $ramp                     =   !empty($ramp)?$ramp:$fhr_exist->ramp;
+            $checkin_issue            =   !empty($checkin_issue)?$checkin_issue:$fhr_exist->checkin_issue;
+            $safety                   =   !empty($safety)?$safety:$fhr_exist->safety;
+            $delay_explanation        =   !empty($delay_explanation)?$delay_explanation:$fhr_exist->delay_explanation;
+            $missed_artsg             =   !empty($missed_artsg)?$missed_artsg:$fhr_exist->missed_artsg;
+
+            $group   .=  '<table class="table chat-table">
+                        <thead>
+                            <tr>
+                                <th>MISSED ARTSG 5 EXPLANATION</th>
+                                <th>DELAY EXPLANATION</th>
+                                <th>CHECK-IN/TKTG ISSUES</th>
+                                <th>RAMP/CREWDISRUPTIVE PAX ETC</th>
+                                <th>SAFETY/SECURITY/SYSTEM</th>
+                                <th>OTHER</th>
+                                <th>INVOL DENIED BOARDING</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                          <td>'.$missed_artsg.'</td>
+                          <td>'.$delay_explanation.'</td>
+                          <td>'.$checkin_issue.'</td>
+                          <td>'.$ramp.'</td>
+                          <td>'.$safety.'</td>
+                          <td>'.$other.'</td>
+                          <td>'.$invol_denied_boarding.'</td>
+                        </tr>
+                        </tbody>
+                    </table>';
+
+            $group = preg_replace('/\s+/', ' ', $group);
+            $group = trim($group);
+        }
 
 
-
-        $my_invol_denied_boarding = isset($request->invol_denied_boarding) ? " <div class='row'>
-                        <div class='col-4 '>
-                            <div class='lowerTabLabel fs-8 '>
-                            INVOL DENIED BOARDING
-                            </div>
-                        </div>
-                        <div class='col-8 '>
-                            <div class='lowerTabValue fs-8'>
-                            $invol_denied_boarding
-                            </div>
-                        </div>
-                    </div>" : '';
-
-        $my_other = isset($request->other) ? " <div class='row'>
-                                        <div class='col-4 '>
-                                            <div class='lowerTabLabel fs-8 '>
-                                                OTHER
-                                            </div>
-                                        </div>
-                                        <div class='col-8 '>
-                                            <div class='lowerTabValue fs-8'>
-                                                $other
-                                            </div>
-                                        </div>
-                                    </div>" : '';
-
-        $myramp = isset($request->ramp) ? " <div class='row'>
-                                <div class='col-4 '>
-                                    <div class='lowerTabLabel fs-8 '>
-                                      RAMP
-                                    </div>
-                                </div>
-                                <div class='col-8 '>
-                                    <div class='lowerTabValue fs-8'>
-                                    $ramp
-                                    </div>
-                                </div>
-                            </div>" : '';
-
-        $my_checkin_issue = isset($request->checkin_issue) ? " <div class='row'>
-                        <div class='col-4 '>
-                            <div class='lowerTabLabel fs-8 '>
-                           CHECKIN-ISSUE
-                            </div>
-                        </div>
-                        <div class='col-8 '>
-                            <div class='lowerTabValue fs-8'>
-                            $checkin_issue
-                            </div>
-                        </div>
-                    </div>" : '';
-
-        $my_safety = isset($request->safety) ? " <div class='row'>
-                    <div class='col-4 '>
-                        <div class='lowerTabLabel fs-8 '>
-                        SAFETY
-                        </div>
-                    </div>
-                    <div class='col-8 '>
-                        <div class='lowerTabValue fs-8'>
-                        $safety
-                        </div>
-                    </div>
-                </div>" : '';
-
-        $my_delay_explanation = isset($request->delay_explanation) ? " <div class='row'>
-                    <div class='col-4 '>
-                        <div class='lowerTabLabel fs-8 '>
-                      DELAY EXPLANATION
-                        </div>
-                    </div>
-                    <div class='col-8 '>
-                        <div class='lowerTabValue fs-8'>
-                        $delay_explanation
-                        </div>
-                    </div>
-                </div>" : '';
-
-        $my_missed_artsg = isset($request->missed_artsg) ? " <div class='row'>
-                <div class='col-4 '>
-                    <div class='lowerTabLabel fs-8 '>
-                    MISSED ARTSG
-                    </div>
-                </div>
-                <div class='col-8 '>
-                    <div class='lowerTabValue fs-8'>
-                    $missed_artsg
-                    </div>
-                </div>
-            </div>" : '';
 
 
         $data = [
@@ -2560,13 +2511,7 @@ class FlightCommController extends Controller
             'other' => "
 
             <div class='border border-secondary p-1 rounded mt-2'>
-                    $my_invol_denied_boarding
-                    $my_other
-                    $myramp
-                    $my_checkin_issue
-                    $my_safety
-                    $my_delay_explanation
-                    $my_missed_artsg
+                  $group
             </div>"
         ];
 
@@ -2607,7 +2552,7 @@ class FlightCommController extends Controller
 
             $occ = new Occ;
             if (!is_null($request->date)) {
-                $occ->date = $request->date;
+                $occ->date = $request->$newDate;
             }
             if (!is_null($request->airport)) {
                 $occ->airport = json_encode($request->airport);
@@ -2623,21 +2568,31 @@ class FlightCommController extends Controller
             }
             $occ->flight_id = $request->flight_id;
 
-//            $occ->save();
+            $occ->save();
 //        }
 
         $group   =   "";
+
+
 
         $date = isset($request->date) ? ' ' . $request->date : null;
 
         $airline = $request->airline ?? [];
         $airport = $request->airport ?? [];
         $type = $request->type ?? '';
-        $broadcast_message = isset($request->broadcast_message) ? ' ' . $request->broadcast_message : ' ';
+        $broadcast_message = isset($request->broadcast_message) ? $request->broadcast_message : '';
 
         if (!empty($date) || !empty($airline) || !empty($airport) || !empty($type)
             || !empty($broadcast_message) ) {
 
+             $airline_names = Airline::whereIn('id', $airline)->pluck('name')->toArray();
+             $names = implode(", ", $airline_names);
+
+            $airports = Airport::whereIn('id', $airport)->get(['iata_code', 'icao_code']);
+
+            $airport_data = $airports->map(function ($airport) {
+                return $airport->iata_code . ' | ' . $airport->icao_code;
+            })->implode(', ');
 
             $group   .=  '<table class="table chat-table">
                         <thead>
@@ -2653,8 +2608,8 @@ class FlightCommController extends Controller
                         <tbody>
                         <tr>
                           <td>'.$date.'</td>
-                          <td>'.$date.'</td>
-                          <td>'.$date.'</td>
+                          <td>'.$names.'</td>
+                          <td>'.$airport_data.'</td>
                           <td>'.$type.'</td>
                           <td>'.$broadcast_message.'</td>
                         </tr>
@@ -2665,65 +2620,70 @@ class FlightCommController extends Controller
             $group = trim($group);
         }
 
-//        $fli = [];
 
-//        if ($type == "arrival") {
-//            $startOfDay = $newDate . ' 00:00:00';
-//            $endOfDay = $newDate . ' 23:59:59';
-//
-//            $fli = Flight::query();
-//
-//            if (!empty($airline)) {
-//                $fli->whereIn('airline_id', $airline);
-//            }
-//
-//            if (!empty($startOfDay) && !empty($endOfDay)) {
-//                $fli->whereBetween('scheduled_arrival_time', [$startOfDay, $endOfDay]);
-//            }
-//
-//            if (!empty($airport)) {
-//                $fli->orWhereIn('arrival_airport_id', $airport);
-//            }
-//
-//        }
-//        elseif ($type == "departure") {
-//
-//            $startOfDay = $newDate . ' 00:00:00';
-//            $endOfDay = $newDate . ' 23:59:59';
-//
-//            $fli = Flight::query();
-//
-//            if (!empty($airline)) {
-//                $fli->whereIn('airline_id', $airline);
-//            }
-//
-//            if (!empty($startOfDay) && !empty($endOfDay)) {
-//                $fli->whereBetween('scheduled_departure_time', [$startOfDay, $endOfDay]);
-//            }
-//
-//            if (!empty($airport)) {
-//                $fli->orWhereIn('departure_airport_id', $airport);
-//            }
-//
-//            $fli = $fli->select('id')->get();
-//        }
-
-
-        dd($fli);
-
+        $flight_id = $request->flight_id;
 
         $data = [
-            'flight_id' => $request->flight_id,
+            'flight_id' => $flight_id, // User's specific flight ID
             'sender_id' => Auth::user()->id,
             'other' => "
-
-                <div class='border border-secondary p-1 rounded mt-2'>
-                   $group
-               </div>"
+        <div class='border border-secondary p-1 rounded mt-2'>
+            $group
+        </div>"
         ];
 
-
         Chat::create($data);
+
+
+        $parseDate  =   Carbon::parse($newDate);
+        $startDate  =   $parseDate->startOfDay();
+        $endDate    =   $parseDate->copy()->endOfDay();
+
+        $flights = FlightSequences::query();
+          if (!empty($airline)) {
+              $flights->whereIn('airline_id', $airline);
+          }
+          if (!empty($date)){
+              $flights->whereBetween('flight_date', [$startDate, $endDate]);
+          }
+          if(!empty($type) || !empty($airport)){
+              if ($type === "arrival") {
+                  $flights->whereIn('arrival_airport_id', $airport);
+              } elseif ($type === "departure") {
+                  $flights->whereIn('departure_airport_id', $airport);
+              } else {
+                  $flights->where(function ($query) use ($airport) {
+                      $query->whereIn('departure_airport_id', $airport)
+                          ->orWhereIn('arrival_airport_id', $airport);
+                  });
+              }
+          }
+
+          $flight_ids = $flights->pluck('flight_id')->toArray();
+
+//          return $flight_ids;
+
+
+
+
+//        $data = [];
+
+        foreach ($flight_ids as $flightid) {
+            $data= [
+                'flight_id' => $flightid,
+                'sender_id' => Auth::user()->id,
+                'other' => "
+            <div class='border border-secondary p-1 rounded mt-2'>
+                $group
+            </div>"
+            ];
+            Chat::create($data);
+        }
+
+//        if (!empty($flight_ids)) {
+//            Chat::insert($data);
+//        }
+
 
         return response()->json($flight_id);
     }
