@@ -1315,7 +1315,7 @@ class StaffController extends Controller
         }
     }
 
-    Flasher::addSuccess('Employees successfully authorized.');
+    Flasher::addSuccess('Service updated successfully.');
 
     return response()->json(['success' => 'Service updated successfully'], 200);
 }

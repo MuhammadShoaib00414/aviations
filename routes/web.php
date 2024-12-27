@@ -471,6 +471,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::resource('/admin/airlines', AirlineController::class);
 
+        
+
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
 

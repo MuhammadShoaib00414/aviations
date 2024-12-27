@@ -803,18 +803,18 @@ class AirlineController extends Controller
                                         //             ->orWhere('arrival_airport_id', $airport->id);
                                         //     })
                                         $count = $airline->flights()
-                                        ->where(function ($query) use ($airport, $request) {
-                                            if ($request->get('type') === 'Departure') {
-                                                $query->where('departure_airport_id', $airport->id);
-                                            } elseif ($request->get('type') === 'Arrival') {
-                                                $query->where('arrival_airport_id', $airport->id);
-                                            } else {
-                                                $query->where(function ($q) use ($airport) {
-                                                    $q->where('departure_airport_id', $airport->id)
-                                                    ->orWhere('arrival_airport_id', $airport->id);
-                                                });
-                                            }
-                                        })
+                                            ->where(function ($query) use ($airport, $request) {
+                                                if ($request->get('type') === 'Departure') {
+                                                    $query->where('departure_airport_id', $airport->id);
+                                                } elseif ($request->get('type') === 'Arrival') {
+                                                    $query->where('arrival_airport_id', $airport->id);
+                                                } else {
+                                                    $query->where(function ($q) use ($airport) {
+                                                        $q->where('departure_airport_id', $airport->id)
+                                                            ->orWhere('arrival_airport_id', $airport->id);
+                                                    });
+                                                }
+                                            })
                                             ->whereDate('departure_date', $date->toDateString())
                                             ->count();
 
@@ -946,7 +946,7 @@ class AirlineController extends Controller
                                         $key = "week_{$month}_{$week}_{$year}";
                                         if (!in_array($key, $columns)) {
                                             $columns[] = $key;
-                                    }
+                                        }
 
                                         // Count flights for the airport in the given week
                                         // $count = $airline->flights()
@@ -955,18 +955,18 @@ class AirlineController extends Controller
                                         //             ->orWhere('arrival_airport_id', $airport->id);
                                         //     })
                                         $count = $airline->flights()
-                                        ->where(function ($query) use ($airport, $request) {
-                                            if ($request->get('type') === 'Departure') {
-                                                $query->where('departure_airport_id', $airport->id);
-                                            } elseif ($request->get('type') === 'Arrival') {
-                                                $query->where('arrival_airport_id', $airport->id);
-                                            } else {
-                                                $query->where(function ($q) use ($airport) {
-                                                    $q->where('departure_airport_id', $airport->id)
-                                                    ->orWhere('arrival_airport_id', $airport->id);
-                                                });
-                                            }
-                                        })
+                                            ->where(function ($query) use ($airport, $request) {
+                                                if ($request->get('type') === 'Departure') {
+                                                    $query->where('departure_airport_id', $airport->id);
+                                                } elseif ($request->get('type') === 'Arrival') {
+                                                    $query->where('arrival_airport_id', $airport->id);
+                                                } else {
+                                                    $query->where(function ($q) use ($airport) {
+                                                        $q->where('departure_airport_id', $airport->id)
+                                                            ->orWhere('arrival_airport_id', $airport->id);
+                                                    });
+                                                }
+                                            })
                                             ->whereBetween('departure_date', [$startOfWeek, $endOfWeek])
                                             ->count();
 
@@ -1752,18 +1752,18 @@ class AirlineController extends Controller
                                         //             ->orWhere('arrival_airport_id', $airport->id);
                                         //     })
                                         $count = $airline->flights()
-                                        ->where(function ($query) use ($airport, $request) {
-                                            if ($request->get('type') === 'Departure') {
-                                                $query->where('departure_airport_id', $airport->id);
-                                            } elseif ($request->get('type') === 'Arrival') {
-                                                $query->where('arrival_airport_id', $airport->id);
-                                            } else {
-                                                $query->where(function ($q) use ($airport) {
-                                                    $q->where('departure_airport_id', $airport->id)
-                                                    ->orWhere('arrival_airport_id', $airport->id);
-                                                });
-                                            }
-                                        })
+                                            ->where(function ($query) use ($airport, $request) {
+                                                if ($request->get('type') === 'Departure') {
+                                                    $query->where('departure_airport_id', $airport->id);
+                                                } elseif ($request->get('type') === 'Arrival') {
+                                                    $query->where('arrival_airport_id', $airport->id);
+                                                } else {
+                                                    $query->where(function ($q) use ($airport) {
+                                                        $q->where('departure_airport_id', $airport->id)
+                                                            ->orWhere('arrival_airport_id', $airport->id);
+                                                    });
+                                                }
+                                            })
                                             ->whereBetween('departure_date', [$startOfWeek, $endOfWeek])
                                             ->count();
 
@@ -2492,24 +2492,22 @@ class AirlineController extends Controller
 
             $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();
 
-
             $employees = Employee::with('user')
-            ->whereIn('user_id', $employees_ids)
-            ->distinct()
-            ->get();
+                ->whereIn('user_id', $employees_ids)
+                ->distinct()
+                ->get();
 
+
+            $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();
 
             $employees_airports = DB::table('client_airport_airline_mapping as caam')
                 ->join('airports as a', 'caam.airport_id', '=', 'a.id')
                 ->join('users as u', 'u.airport_id', '=', 'a.id')
                 ->join('hrm_employees as e', 'e.user_id', '=', 'u.id')
-                ->select('e.id as employee_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
+                ->select('e.id as employee_id', 'a.id as airport_id', 'a.iata_code as airport_iata', DB::raw('CONCAT(e.first_name, " ", e.last_name) as employee_name'))
                 ->where('caam.airline_id', $airlineId)
                 ->whereNotIn('u.id', $employees_ids)
                 ->get();
-
-
-
 
             $staffapproservices = Service::select('name', 'id', 'abbr')->get();
             // $airportData = DB::table('airports')->pluck('icao_code', 'id');
@@ -2594,8 +2592,6 @@ class AirlineController extends Controller
                     ->where('sas.airline_id', $airlineId);
             })
             ->get();
-
-
 
 
 
@@ -3274,23 +3270,72 @@ class AirlineController extends Controller
     }
 
 
-    public function authorizeAccess(Request $request)
+    // public function authorizeAccess(Request $request)
+    // {
+    //     try {
+    //         $employeeIds = $request->input('employee_ids');
+    //         $airlineId = $request->input('airline_id');
+    //         $user = Employee::where('id', $employeeIds[0])->first();
+
+    //         foreach ($employeeIds as $employeeId) {
+    //             $user = Employee::where('id', $employeeId)->first();
+    //             if (!DB::table('staff_airline_slas')->where([
+    //                 'staff_id' => $user->user_id,
+    //                 'airline_id' => $airlineId,
+    //             ])->exists()) {
+    //                 DB::table('staff_airline_slas')->insert([
+    //                     'staff_id' => $user->user_id,
+    //                     'airline_id' => $airlineId,
+    //                     'created_at' => now(),
+    //                     'updated_at' => now(),
+    //                 ]);
+    //             }
+
+    //         }
+
+    //         $newData = Employee::whereIn('id', $employeeIds)
+    //             ->with(['user.airport'])
+    //             ->get();
+
+    //         Flasher::addSuccess('Employees successfully authorized.');
+    //         // , 'data' => $newData
+    //         // Return the response with new data
+    //         return response()->json(['success' => true, 'data' => $newData]);
+    //     } catch (\Exception $e) {
+    //         \Log::error('Error authorizing access: ' . $e->getMessage());
+    //         return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
+    //     }
+    // }
+   public function authorizeAccess(Request $request)
     {
+        // dd($request->all());    
+        $validated = $request->validate([
+            'employee_ids' => 'required|array',
+            'airport_ids' => 'required|array',
+            'airline_id' => 'required|integer',
+        ]);
+        $employeeIds = $validated['employee_ids'];
+        $airportIds = $validated['airport_ids'];
+        $airlineId = $validated['airline_id'];
         try {
-            $employeeIds = $request->input('employee_ids');
-
-            $airlineId = $request->input('airline_id');
-
-            $user = Employee::where('id', $employeeIds[0])->first();
-
-            foreach ($employeeIds as $employeeId) {
-                if (!DB::table('staff_airline_slas')->where([
-                    'staff_id' => $user->user_id,
-                    'airline_id' => $airlineId,
-                ])->exists()) {
-                    DB::table('staff_airline_slas')->insert([
-                        'staff_id' => $user->user_id,
+            foreach ($employeeIds as $index => $employeeId) {
+                // Match each employee with the corresponding airport_id
+                $airportId = $airportIds[$index] ?? null;
+                if (!$airportId) {
+                    continue; // Skip if there's no corresponding airport_id
+                }
+                $user = Employee::where('id', $employeeId)->first();
+                if (
+                    $user && !DB::table('staff_airport')->where([
+                        'employee_id' => $employeeId,
                         'airline_id' => $airlineId,
+                        'airport_id' => $airportId,
+                    ])->exists()
+                ) {
+                    DB::table('staff_airport')->insert([
+                        'employee_id' => $employeeId,
+                        'airline_id' => $airlineId,
+                        'airport_id' => $airportId,
                         'created_at' => now(),
                         'updated_at' => now(),
                     ]);
@@ -3302,13 +3347,14 @@ class AirlineController extends Controller
                 ->get();
 
             Flasher::addSuccess('Employees successfully authorized.');
-            // , 'data' => $newData
-            // Return the response with new data
+
             return response()->json(['success' => true, 'data' => $newData]);
         } catch (\Exception $e) {
             \Log::error('Error authorizing access: ' . $e->getMessage());
             return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
         }
     }
+
+    
 
 }
