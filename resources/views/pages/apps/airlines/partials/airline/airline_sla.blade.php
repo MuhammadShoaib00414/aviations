@@ -173,8 +173,8 @@
                                     class="input rounded multiselect w-100">
                                     @foreach ($airlineAirports as $airport)
                                         <option value="{{ $airport->id }}"><span
-                                                class="w-35px">{{ $airport->icao_code ?? '' }} </span> | <span
-                                                class="w-30px">{{ $airport->iata_code ?? '' }}</span></option>
+                                                class="w-35px">{{ $airport->iata_code ?? '' }} </span> | <span
+                                                class="w-30px">{{ $airport->icao_code ?? '' }}</span></option>
                                     @endforeach
                                 </select>
                             </div>

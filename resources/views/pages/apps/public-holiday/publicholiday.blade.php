@@ -147,7 +147,7 @@ hr {
 
                                     // Prepare a string of airport codes
                                     $airportNames = $airportss->map(function ($airport) {
-                                        return "{$airport->icao_code} | {$airport->iata_code}";
+                                        return "{$airport->iata_code} | {$airport->icao_code} ";
                                     })->implode(', ');
                                 }
                             @endphp

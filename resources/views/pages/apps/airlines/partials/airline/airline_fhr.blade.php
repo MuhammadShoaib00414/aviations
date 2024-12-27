@@ -40,7 +40,7 @@
                             <option value="" disabled selected>Select Airport</option>
                             @forelse($airport1 as $airport)
                                 <option value="{{$airport->iata_code}}">
-                                    {{ $airport->icao_code }}  | {{ $airport->iata_code }}
+                                    {{ $airport->iata_code }}  | {{ $airport->icao_code }}
                             </option> @empty
                                 <option value="" disabled>No airports available</option>
                             @endforelse
