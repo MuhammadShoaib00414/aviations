@@ -65,6 +65,7 @@ use App\Http\Controllers\Admin\AdminFlightNumberController;
 use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\Occ\OpsReportController;
+use App\Http\Controllers\CommentController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 use App\Http\Controllers\OTPNetworkController;
@@ -195,7 +196,17 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     Route::get('/assets/{id}', [AssetsController::class, 'show']);
     Route::put('/assets/{id}', [AssetsController::class, 'updateAsset'])->name('update.asset');    Route::view('/Admin-Inventory', 'pages.apps.inventory.index');
-
+    Route::get('/comment', [CommentController::class, 'index']);
+    Route::POST('/comments-assign', [CommentController::class, 'create'])->name('comments.create');
+    Route::POST('/comments-assign/{id}', [CommentController::class, 'create'])->name('comments.create.id');
+    Route::get('/comments-assign/data', [CommentController::class, 'getComments'])->name('comments.assign.data');
+    Route::delete('/comments-assign/{id}/delete-document', [CommentController::class, 'deleteDocument'])->name('comments.assign.delete.document');
+    Route::post('/upload-comments-document', [CommentController::class, 'uploadDocument'])->name('comments.upload.document');
+    Route::post('/comments.edit-document', [CommentController::class, 'updateDocument'])->name('comments.edit.document');
+    Route::post('/comments-assign/{id}/update-status', [CommentController::class, 'updateStatus'])->name('comments.assign.update.status');
+    Route::get('/comments-assign/{id}/edit', [CommentController::class, 'edit'])->name('comments.assign.edit');
+    Route::put('/comments-assign/{id}', [CommentController::class, 'update'])->name('comments.assign.update');
+    Route::delete('/comments-assign/{id}/delete', [CommentController::class, 'destroy'])->name('comments.destroy');
     // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
     // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
 
@@ -459,6 +470,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('/admin/staff-location/{staff_locations}/{airport}', [StaffLocationController::class, 'update_airport_stafflocation'])->name('airport.update_stafflocation');
 
         Route::resource('/admin/airlines', AirlineController::class);
+
+        
 
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');

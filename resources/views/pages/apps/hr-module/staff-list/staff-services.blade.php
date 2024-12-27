@@ -205,18 +205,20 @@
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
-                                                    @if ($loop->first)
+                                                  
                                                         <a href="#" target="_blank">{{ $airline->iata ?? '' }}</a>
+                                                        @if ($loop->first)
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
-                                                    @if ($loop->first)
+                                                   
                                                         <a href="#" target="_blank">{{ $airline->icao ?? '' }}</a>
+                                                        @if ($loop->first)
                                                     @endif
                                                 </td>
 
                                                 <!-- Airport IATA code -->
-                                                <td class="text-center">{{ $airport->iata_code }}</td>
+                                                 <td class="text-center"> {{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
 
                                                 <!-- Checkboxes for services -->
                                                 @foreach ($staffservices as $service)
@@ -228,7 +230,14 @@
                                                                 ->where('airline_id', $airline->id)
                                                                 ->where('airport_id', $airport->id)
                                                                 ->isNotEmpty() ? 'checked' : '';
+
+                                                                $filteredServicedata = DB::table('airline_sla')
+                                                                    ->where('airline_id', $airline->id)
+                                                                    ->where('airport_id', $airport->id)
+                                                                    ->where('service_id', $service->id)
+                                                                    ->first();
                                                         @endphp
+                                                         @if ($filteredServicedata?->airport_id == $airport->id)
                                                         <td class="text-center">
                                                             <input
                                                                 class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox {{ $isChecked == '' ? 'un-selected' : '' }}"
@@ -237,6 +246,7 @@
                                                                 type="checkbox" {{ $isChecked }} {{ !$isServiceAssigned ? 'disabled' : '' }}
                                                                 style="border-radius: 3px !important;" />
                                                         </td>
+                                                        @endif
                                                 @endforeach
                                             </tr>
                                         @endforeach
@@ -248,23 +258,6 @@
                 @endforelse
             </tbody>
         </table>
-        <!-- <table class="table mt-4 align-middle table tableStandard" id="kt_table_handling_airline_service_2"
-            style="display: none;">
-            <thead>
-                <tr>
-                    <th class="text-center">No 2</th>
-                    <th class="text-center">Airline</th>
-                    <th class="text-center">Name</th>
-                    <th class="text-center">IATA</th>
-                    <th class="text-center">ICAO</th>
-                    <th class="text-center">Airport</th>
-                    @foreach($services as $service)
-                        <th class="text-center">{{ $service->abbr }}</th>
-                    @endforeach
-                </tr>
-            </thead>
-            <tbody id="airline_service_body_2"></tbody>
-        </table> -->
         <table class="table mt-4 align-middle table tableStandard" id="kt_table_handling_airline_service_2"
             style="display: none;">
             <thead>
@@ -323,18 +316,20 @@
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
-                                                    @if ($loop->first)
+                                                  
                                                         <a href="#" target="_blank">{{ $airline->iata ?? '' }}</a>
+                                                        @if ($loop->first)
                                                     @endif
                                                 </td>
                                                 <td class="text-center">
-                                                    @if ($loop->first)
+                                                  
                                                         <a href="#" target="_blank">{{ $airline->icao ?? '' }}</a>
+                                                        @if ($loop->first)
                                                     @endif
                                                 </td>
 
                                                 <!-- Airport IATA code -->
-                                                <td class="text-center">{{ $airport->iata_code }}</td>
+                                                 <td class="text-center"> {{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
 
                                                 <!-- Checkboxes for services -->
                                                 @foreach ($services as $service)
@@ -346,13 +341,24 @@
                                                                 ->where('airline_id', $airline->id)
                                                                 ->where('airport_id', $airport->id)
                                                                 ->isNotEmpty() ? 'checked' : '';
+                                                                $filteredServicedata = DB::table('airline_sla')
+                                                                    ->where('airline_id', $airline->id)
+                                                                    ->where('airport_id', $airport->id)
+                                                                    ->where('service_id', $service->id)
+                                                                    ->first();
                                                         @endphp
-                                                        <td class="text-center">
+                                                         <td class="text-center">
+                                                         @if ($filteredServicedata?->airport_id == $airport->id)
+                                                       
                                                             <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
                                                                 data-airline-id="{{ $airline->id }}" data-service-id="{{ $service->id }}"
                                                                 data-airport-id="{{ $airport->id }}" data-user-id="{{ $userDetail->user->id }}"
                                                                 type="checkbox" {{ $isChecked }} {{ !$isServiceAssigned ? 'disabled' : '' }}
                                                                 style="border-radius: 3px !important;" />
+                                                        
+                                                    
+
+                                                        @endif
                                                         </td>
                                                 @endforeach
                                             </tr>
