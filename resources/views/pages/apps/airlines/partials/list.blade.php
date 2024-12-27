@@ -15,7 +15,6 @@
             .steps [aria-current] {
                 display: flex;
             }
-
         </style>
     @endpush
 
@@ -229,11 +228,17 @@
                             </li>
                             @endCan
                             @can('Airline Detail Approved Staff')
-                            <li class="nav-item-inner" role="presentation">
+                            <!-- <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
                                     data-bs-toggle="tab" href="#appstaff" aria-selected="false" role="tab"
-                                    tabindex="-1">Approved Staff</a>
+                                    tabindex="-1" onclick="window.location.href += '#appstaff'">Approved Staff</a>
+                            </li> -->
+                            <li class="nav-item-inner" role="presentation">
+                                <a id="approvedStaffTab"
+                                    class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
+                                    data-bs-toggle="tab" href="#appstaff" role="tab" tabindex="-1">Approved Staff</a>
                             </li>
+
                             @endCan
                             @can('Aircraft')
                             <li class="nav-item-inner" role="presentation">
@@ -266,8 +271,8 @@
                             @can('Airline Detail Library')
                             <li class="nav-item-inner" role="presentation">
                                 <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 libraryTab"
-                                   href="{{url('/airline-library/'.$airlineId)}}" aria-selected="false" tabindex="-1"
-                                    >Library</a>
+                                    href="{{url('/airline-library/' . $airlineId)}}" aria-selected="false"
+                                    tabindex="-1">Library</a>
                             </li>
                             @endCan
                             @can('Airline Detail Contact')
@@ -300,8 +305,12 @@
                             aria-labelledby="flightsTab-tab">
                             @include('pages.apps.airlines.partials.airline.airline_approval')
                         </div>
-                        <div class="tab-pane fade airlineDetailsTable" id="appstaff" role="tabpanel"
+                        <!-- <div class="tab-pane fade airlineDetailsTable active show" id="appstaff" role="tabpanel"
                             aria-labelledby="flightsTab-tab">
+                            @include('pages.apps.airlines.partials.airline.airline_approved_staff')
+                        </div> -->
+                        <div class="tab-pane fade airlineDetailsTable" id="appstaff" role="tabpanel"
+                            aria-labelledby="approvedStaffTab">
                             @include('pages.apps.airlines.partials.airline.airline_approved_staff')
                         </div>
                         <div class="tab-pane fade airlineDetailsTable" id="tabflightno" role="tabpanel"
@@ -546,6 +555,42 @@
                     }
                 });
             });
+            document.addEventListener('DOMContentLoaded', () => {
+                const tabElement = document.getElementById('approvedStaffTab');
+                const tabPane = document.getElementById('appstaff');
+                const currentUrl = window.location.href;
+
+                // Check if #appstaff is already in the URL
+                if (currentUrl.includes('#appstaff')) {
+                    activateTab(tabElement, tabPane);
+                }
+
+                // Add click event listener to the tab
+                tabElement.addEventListener('click', (event) => {
+                    event.preventDefault(); // Prevent the default behavior
+
+                    if (!currentUrl.includes('#appstaff')) {
+                        window.location.href += '#appstaff'; // Append #appstaff to the URL
+                    }
+                    activateTab(tabElement, tabPane); // Activate the tab and pane
+                });
+            });
+
+            // Function to activate the tab and its pane
+            function activateTab(tabElement, tabPane) {
+                const allTabs = document.querySelectorAll('.nav-link');
+                const allTabPanes = document.querySelectorAll('.tab-pane');
+
+                // Remove 'active' and 'show' classes from all tabs and panes
+                allTabs.forEach(tab => tab.classList.remove('active'));
+                allTabPanes.forEach(pane => pane.classList.remove('active', 'show'));
+
+                // Add 'active' to the clicked tab and 'active show' to the corresponding pane
+                tabElement.classList.add('active');
+                tabPane.classList.add('active', 'show');
+            }
+
+
         </script>
     @endpush
 </x-default-layout>
