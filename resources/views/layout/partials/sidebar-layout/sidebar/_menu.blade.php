@@ -481,7 +481,7 @@
                 @endphp
             <div class="menu-item pt-1">
                 <a class="menu-link border border-light pe-2 rounded-0"
-                    href="{{ url('/comments') }}" target="_blank">
+                    href="{{ url('/comment') }}" target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
                     </span> 
