@@ -2032,7 +2032,7 @@ class StaffWatchController extends Controller
             $services = $services->sortBy(function ($service) {
                 return [
                     Carbon::parse($service->sla_time_in),         // Sort by sla_time_in
-                    //$service->flight_id,                          // Sort by flight_id
+                    $service->flight_id,                          // Sort by flight_id
                     $service->slaService->airlineSla->services->position??50  // Sort by service_id
                 ];
             });
@@ -2126,7 +2126,7 @@ class StaffWatchController extends Controller
 
                 // Try to find a row that contains a service of ID 56 but not exceeding 5 services
                 foreach ($rows as $rowNumber => $row) {
-                    if (!containsSpecificService($row, [35]) &&  containsSpecificService($row, [56]) && isOverlap($timeIn, $timeOut, $row) && !isMaxServicesReached($row, $serviceId)) {
+                    if (!containsSpecificService($row, [34,35]) &&  containsSpecificService($row, [56]) && isOverlap($timeIn, $timeOut, $row) && !isMaxServicesReached($row, $serviceId)) {
                         $rowTotalTime = calculateRowTotalTime($row);
                         $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
