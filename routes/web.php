@@ -240,7 +240,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::resource('/hr/staff', StaffController::class);
 
         Route::group(['middleware' => 'auth'], function () {
-            Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff List');
+            Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff Lists');
             Route::get('get-employee-data', [StaffController::class, 'getEmployeeData'])->name('get-employee-data');
             // ->middleware('can:Staff List Create');
             Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Add New Staff');
