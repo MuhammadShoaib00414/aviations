@@ -73,11 +73,10 @@
                 @include('pages.apps.hr-module.staff-list.profile.employee-header')
             @endif
             <div class="card p-5">
-                <div class="card-body py-3 px-5">
-                    <div class="row justify-content-center pb-4">
+                <div class="card-body p-0">
                         <div class="row justify-content-center pb-3">
                             <!-- Airline Dropdown -->
-                            <div class="col mx-2 mt-4">
+                            <div class="col mx-2">
                                 <label class="">Airline</label>
                                 <div class="d-flex">
                                     <!-- onchange="fetchAirportsByAirlines()" -->
@@ -98,7 +97,7 @@
 
                            
                             <!-- Airport Dropdown -->
-                            <div class="col mx-2 mt-4  ">
+                            <div class="col mx-2  ">
                                 <label class="">Airport</label>
                                 <div class="airport-dropdown"></div>
                                 <div class="d-flex airport-dropdown-hide">
@@ -118,9 +117,8 @@
                                 </div>
                             </div>
 
-                            <div class="col mx-2 mt-8">
-                                <button type="button" id="submitSelection"
-                                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
+                            <div class="col mx-2 mt-5">
+                                <button type="button" id="submitSelection" class="submitButton h-25px py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
                                     Save
                                     <i class="fa-save fa-solid"></i>
                                 </button>
@@ -139,13 +137,13 @@
                                         <tbody>
                                             @forelse ($employeeAirlineAirport as $airline)
                                                 <tr>
-                                                    <td class="text-center">{{ $airline['airline_name'] }}</td>
+                                                    <td class="ms-15">{{ $airline['airline_name'] }}</td>
 
                                                     <td class="text-center">
                                                         @foreach ($airline['airports'] as $airport)
-                                                            <span class="badge bg-secondary me-1">{{ $airport }}</span>
+                                                            <span class="me-1">{{ $airport }}</span>
                                                         @endforeach
-                                                        <span class="badge bg-secondary me-1 airport-badges"></span>
+                                                        <span class="me-1 airport-badges"></span>
                                                     </td>
                                                 </tr>
                                             @empty
@@ -159,7 +157,6 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
                 </div>
 
             </div>
@@ -265,12 +262,12 @@
 
                                 // response.airports.forEach(item => {
                                 //     airlineBadgesContainer.append(
-                                //         `<span class="badge bg-secondary me-1">${item.airline_name}</span>`
+                                //         `<span class="me-1">${item.airline_name}</span>`
                                 //     );
 
                                 //     item.airports.forEach(airport => {
                                 //         airportBadgesContainer.append(
-                                //             `<span class="badge bg-secondary me-1">${airport}</span>`
+                                //             `<span class="me-1">${airport}</span>`
                                 //         );
                                 //     });
                                 // });
@@ -334,7 +331,7 @@
 
             //                     updatedAirlines.forEach(airline => {
             //                         airlineBadgesContainer.append(
-            //                             `<span class="badge bg-secondary me-1">${airline.iata}</span>`
+            //                             `<span class="me-1">${airline.iata}</span>`
             //                         );
             //                     });
 
