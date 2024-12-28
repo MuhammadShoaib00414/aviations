@@ -81,7 +81,7 @@
                                 </button>
                             </a>
                             @endCan
-                            @can('Upload staff')
+                            @can('Upload Staff List')
                             <a href="{{ url('/upload-staff') }}" class="text-dark">
                                 <button type="button" class="submitButton rounded w-100px ms-2">Upload
                                     Staff</button></a>
