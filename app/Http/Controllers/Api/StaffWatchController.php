@@ -2107,7 +2107,7 @@ class StaffWatchController extends Controller
         function isMaxServicesReached($row, $serviceId)
         {
             if ($serviceId == 56) {
-                return count($row) >= 5; // Allow no more than 5 services of ID 56 in a row
+                return count($row) >= 10; // Allow no more than 5 services of ID 56 in a row
             }
             return false;
         }
@@ -2126,11 +2126,12 @@ class StaffWatchController extends Controller
 
                 // Try to find a row that contains a service of ID 56 but not exceeding 5 services
                 foreach ($rows as $rowNumber => $row) {
-                    if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56]) && !isMaxServicesReached($row, $serviceId)) {
+                    if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56])) {
+                    //if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56]) && !isMaxServicesReached($row, $serviceId)) {
                         $rowTotalTime = calculateRowTotalTime($row);
                         $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
-                        if (($rowTotalTime + $newServiceTime) <= 8) {
+                        if (($rowTotalTime + $newServiceTime) <= 10) {
                             $assignedRow = $rowNumber;
                             break;
                         }
@@ -2206,7 +2207,7 @@ class StaffWatchController extends Controller
                     $rowTotalTime = calculateRowTotalTime($row);
                     $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
-                    if (($rowTotalTime + $newServiceTime) <= 8) {
+                    if (($rowTotalTime + $newServiceTime) <= 12) {
                         $assignedRow = $rowNumber;
                         break;
                     }
@@ -2229,15 +2230,50 @@ class StaffWatchController extends Controller
         }
 
         // Assign special services (38, 57) to the last rows
-        foreach ($specialServices as $service) {
-            $assignedRow = $rowCounter++;
-            $rows[$assignedRow] = [$service];
+        // foreach ($specialServices as $service) {
+        //     $assignedRow = $rowCounter++;
+        //     $rows[$assignedRow] = [$service];
 
+        //     DB::table('staff_sequences')
+        //         ->where('id', $service->id)
+        //         ->update(['row' => $assignedRow]);
+        // }
+
+
+
+      //  / Assign service 37 at the end using the same logic as before
+        foreach ($specialServices as $service) {
+            $timeIn = Carbon::parse($service->sla_time_in);
+            $timeOut = Carbon::parse($service->sla_time_out);
+            $assignedRow = null;
+
+            // Check for already assigned rows for 37 services
+            foreach ($rows as $rowNumber => $row) {
+                if (containsSpecificService($row, [38, 57]) && !isOverlap($timeIn, $timeOut, $row)) {
+                    $rowTotalTime = calculateRowTotalTime($row);
+                    $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                    if (($rowTotalTime + $newServiceTime) <= 12) {
+                        $assignedRow = $rowNumber;
+                        break;
+                    }
+                }
+            }
+
+            // If no row found, create a new one
+            if (is_null($assignedRow)) {
+                $assignedRow = $rowCounter++;
+                $rows[$assignedRow] = [];
+            }
+
+            // Assign the service to the row
+            $rows[$assignedRow][] = $service;
+
+            // Update the database with the row assignment
             DB::table('staff_sequences')
-                ->where('id', $service->id)
+            ->where('id', $service->id)
                 ->update(['row' => $assignedRow]);
         }
-
         
 
         echo "Services have been assigned to rows, with special services assigned to the last rows, and ID 37 assigned to the end with all its specific logic.";
