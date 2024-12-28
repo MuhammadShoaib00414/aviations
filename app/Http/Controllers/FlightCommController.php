@@ -2465,13 +2465,13 @@ class FlightCommController extends Controller
         if (!empty($invol_denied_boarding) || !empty($other) || !empty($ramp) || !empty($checkin_issue)
             || !empty($safety) || !empty($delay_explanation) || !empty($missed_artsg) ) {
 
-            $invol_denied_boarding    =   !empty($invol_denied_boarding)?$invol_denied_boarding:$fhr_exist->invol_denied_boarding;
-            $other                    =   !empty($other)?$other:$fhr_exist->other;
-            $ramp                     =   !empty($ramp)?$ramp:$fhr_exist->ramp;
-            $checkin_issue            =   !empty($checkin_issue)?$checkin_issue:$fhr_exist->checkin_issue;
-            $safety                   =   !empty($safety)?$safety:$fhr_exist->safety;
-            $delay_explanation        =   !empty($delay_explanation)?$delay_explanation:$fhr_exist->delay_explanation;
-            $missed_artsg             =   !empty($missed_artsg)?$missed_artsg:$fhr_exist->missed_artsg;
+//            $invol_denied_boarding    =   !empty($invol_denied_boarding)?$invol_denied_boarding:$fhr_exist->invol_denied_boarding;
+//            $other                    =   !empty($other)?$other:$fhr_exist->other;
+//            $ramp                     =   !empty($ramp)?$ramp:$fhr_exist->ramp;
+//            $checkin_issue            =   !empty($checkin_issue)?$checkin_issue:$fhr_exist->checkin_issue;
+//            $safety                   =   !empty($safety)?$safety:$fhr_exist->safety;
+//            $delay_explanation        =   !empty($delay_explanation)?$delay_explanation:$fhr_exist->delay_explanation;
+//            $missed_artsg             =   !empty($missed_artsg)?$missed_artsg:$fhr_exist->missed_artsg;
 
             $group   .=  '<table class="table chat-table">
                         <thead>
@@ -2523,36 +2523,26 @@ class FlightCommController extends Controller
 
     public function occ_save(Request $request)
     {
-//        dd($request->date);
 
-        $newDate = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+
+//        $newDate = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+        $fromDate = Carbon::createFromFormat('d-M-Y', $request->from)->format('Y-m-d');
+        $toDate = Carbon::createFromFormat('d-M-Y', $request->to)->format('Y-m-d');
 
 
         $flight_id = $request->flight_id;
 
-        $occ_exist = Occ::where('flight_id', $flight_id)->first();
-//        if ($occ_exist) {
-//            if (!is_null($request->date)) {
-//                $occ_exist->date = $request->date;
-//            }
-//            if (!is_null($request->airport)) {
-//                $occ_exist->airport = $request->airport;
-//            }
-//            if (!is_null($request->airline)) {
-//                $occ_exist->airline = $request->airline;
-//            }
-//            if (!is_null($request->type_departure_arrival)) {
-//                $occ_exist->type_departure_arrival = $request->type_departure_arrival;
-//            }
-//            if (!is_null($request->broadcast_message)) {
-//                $occ_exist->broadcast_message = $request->broadcast_message;
-//            }
-//            $occ_exist->save();
-//        } else {
 
             $occ = new Occ;
-            if (!is_null($request->date)) {
-                $occ->date = $request->$newDate;
+//            if (!is_null($request->date)) {
+//                $occ->date = $request->$newDate;
+//            }
+
+            if (!is_null($request->from)) {
+                $occ->from = $fromDate;
+            }
+            if (!is_null($request->to)) {
+                $occ->to = $toDate;
             }
             if (!is_null($request->airport)) {
                 $occ->airport = json_encode($request->airport);
@@ -2569,48 +2559,32 @@ class FlightCommController extends Controller
             $occ->flight_id = $request->flight_id;
 
             $occ->save();
-//        }
 
         $group   =   "";
 
 
 
-        $date = isset($request->date) ? ' ' . $request->date : null;
+//        $date = isset($request->date) ? ' ' . $request->date : null;
 
+        $from = isset($request->from) ? $request->from : '';
+        $to = isset($request->to) ? $request->to : '';
         $airline = $request->airline ?? [];
         $airport = $request->airport ?? [];
         $type = $request->type ?? '';
         $broadcast_message = isset($request->broadcast_message) ? $request->broadcast_message : '';
 
-        if (!empty($date) || !empty($airline) || !empty($airport) || !empty($type)
-            || !empty($broadcast_message) ) {
+        if (!empty($broadcast_message) ) {
 
-             $airline_names = Airline::whereIn('id', $airline)->pluck('name')->toArray();
-             $names = implode(", ", $airline_names);
 
-            $airports = Airport::whereIn('id', $airport)->get(['iata_code', 'icao_code']);
-
-            $airport_data = $airports->map(function ($airport) {
-                return $airport->iata_code . ' | ' . $airport->icao_code;
-            })->implode(', ');
 
             $group   .=  '<table class="table chat-table">
                         <thead>
                             <tr>
-                                <th>Date</th>
-                                <th>Airlines</th>
-                                <th>Airport</th>
-                                <th>Type</th>
-                                <th>Message</th>
-
+                               <th>Broadcast Message</th>
                             </tr>
                         </thead>
                         <tbody>
                         <tr>
-                          <td>'.$date.'</td>
-                          <td>'.$names.'</td>
-                          <td>'.$airport_data.'</td>
-                          <td>'.$type.'</td>
                           <td>'.$broadcast_message.'</td>
                         </tr>
                         </tbody>
@@ -2619,7 +2593,6 @@ class FlightCommController extends Controller
             $group = preg_replace('/\s+/', ' ', $group);
             $group = trim($group);
         }
-
 
         $flight_id = $request->flight_id;
 
@@ -2631,21 +2604,25 @@ class FlightCommController extends Controller
             $group
         </div>"
         ];
-
         Chat::create($data);
 
 
-        $parseDate  =   Carbon::parse($newDate);
-        $startDate  =   $parseDate->startOfDay();
-        $endDate    =   $parseDate->copy()->endOfDay();
+//        $parseDate  =   Carbon::parse($newDate);
+//        $startDate  =   $parseDate->startOfDay();
+//        $endDate    =   $parseDate->copy()->endOfDay();
+//        dd($fromDate, $toDate);
 
         $flights = FlightSequences::query();
           if (!empty($airline)) {
               $flights->whereIn('airline_id', $airline);
           }
-          if (!empty($date)){
-              $flights->whereBetween('flight_date', [$startDate, $endDate]);
-          }
+//          if (!empty($date)){
+//              $flights->whereBetween('flight_date', [$startDate, $endDate]);
+//          }
+        // Apply date filter
+        if (!empty($from) && !empty($to)) {
+            $flights->whereBetween('flight_date', [$fromDate, $toDate]);
+        }
           if(!empty($type) || !empty($airport)){
               if ($type === "arrival") {
                   $flights->whereIn('arrival_airport_id', $airport);
@@ -3604,7 +3581,7 @@ $mhb_dhr
         $flight_update_array = [];
         $flight_seq_update_array = [];
 
-        
+
 
         $group_1            =   "";
         $aircraft_type_id   =   isset($request->aircraft_type_id)?$request->aircraft_type_id:'';
@@ -3646,7 +3623,7 @@ $mhb_dhr
                 } else {
                     $group_1 .= '<td></td>';
                 }
-                                
+
                 $group_1 .= '<td>'.$gate_trc.'</td>';
                 $group_1 .= '<td>'.$stand.'</td>';
                 $group_1 .= '<td>'.$baggage_belt_trc.'</td>';
@@ -3669,7 +3646,7 @@ $mhb_dhr
             $remarks = !empty($remarks) ?$this->highlightChanges($trc_exist->remarks, $remarks) : $trc_exist->remarks??null;
 
             $group_2 .= '<table class="table chat-table"><tbody>';
-                
+
                 $group_2 .= '<tr>';
                     $group_2 .= '<th>Name</th>';
                     $group_2 .= '<td>'.$name.'</td>';
@@ -3723,7 +3700,7 @@ $mhb_dhr
                     </tr>
                 </thead>
                 ';
-                
+
                 $group_3 .= '<tr>';
                     $group_3 .= '<th>CREW</th>';
                     $group_3 .= '<td>'.$crew.'</td>';
