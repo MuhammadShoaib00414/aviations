@@ -2033,7 +2033,7 @@ class StaffWatchController extends Controller
                 return [
                     Carbon::parse($service->sla_time_in),         // Sort by sla_time_in
                     //$service->flight_id,                          // Sort by flight_id
-                    $service->slaService->airlineSla->services->position??4  // Sort by service_id
+                    $service->slaService->airlineSla->services->position??50  // Sort by service_id
                 ];
             });
 
