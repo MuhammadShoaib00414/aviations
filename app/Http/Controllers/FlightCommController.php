@@ -2465,13 +2465,13 @@ class FlightCommController extends Controller
         if (!empty($invol_denied_boarding) || !empty($other) || !empty($ramp) || !empty($checkin_issue)
             || !empty($safety) || !empty($delay_explanation) || !empty($missed_artsg) ) {
 
-            $invol_denied_boarding    =   !empty($invol_denied_boarding)?$invol_denied_boarding:$fhr_exist->invol_denied_boarding;
-            $other                    =   !empty($other)?$other:$fhr_exist->other;
-            $ramp                     =   !empty($ramp)?$ramp:$fhr_exist->ramp;
-            $checkin_issue            =   !empty($checkin_issue)?$checkin_issue:$fhr_exist->checkin_issue;
-            $safety                   =   !empty($safety)?$safety:$fhr_exist->safety;
-            $delay_explanation        =   !empty($delay_explanation)?$delay_explanation:$fhr_exist->delay_explanation;
-            $missed_artsg             =   !empty($missed_artsg)?$missed_artsg:$fhr_exist->missed_artsg;
+//            $invol_denied_boarding    =   !empty($invol_denied_boarding)?$invol_denied_boarding:$fhr_exist->invol_denied_boarding;
+//            $other                    =   !empty($other)?$other:$fhr_exist->other;
+//            $ramp                     =   !empty($ramp)?$ramp:$fhr_exist->ramp;
+//            $checkin_issue            =   !empty($checkin_issue)?$checkin_issue:$fhr_exist->checkin_issue;
+//            $safety                   =   !empty($safety)?$safety:$fhr_exist->safety;
+//            $delay_explanation        =   !empty($delay_explanation)?$delay_explanation:$fhr_exist->delay_explanation;
+//            $missed_artsg             =   !empty($missed_artsg)?$missed_artsg:$fhr_exist->missed_artsg;
 
             $group   .=  '<table class="table chat-table">
                         <thead>
@@ -2597,20 +2597,11 @@ class FlightCommController extends Controller
             $group   .=  '<table class="table chat-table">
                         <thead>
                             <tr>
-                                <th>Date</th>
-                                <th>Airlines</th>
-                                <th>Airport</th>
-                                <th>Type</th>
-                                <th>Message</th>
-
+                               <th>Broadcast Message</th>
                             </tr>
                         </thead>
                         <tbody>
                         <tr>
-                          <td>'.$date.'</td>
-                          <td>'.$names.'</td>
-                          <td>'.$airport_data.'</td>
-                          <td>'.$type.'</td>
                           <td>'.$broadcast_message.'</td>
                         </tr>
                         </tbody>
@@ -3867,7 +3858,7 @@ $mhb_dhr
                 } else {
                     $group_1 .= '<td></td>';
                 }
-                                
+
                 $group_1 .= '<td>'.$gate_trc.'</td>';
                 $group_1 .= '<td>'.$stand.'</td>';
                 $group_1 .= '<td>'.$baggage_belt_trc.'</td>';
@@ -3890,7 +3881,7 @@ $mhb_dhr
             $remarks = isset($request->remarks) ?$request->remarks : $trc_exist->remarks;
 
             $group_2 .= '<table class="table chat-table">';
-                
+
                 $group_2 .= '<tr>';
                     $group_2 .= '<th>Name</th>';
                     $group_2 .= '<td>'.$name.'</td>';
