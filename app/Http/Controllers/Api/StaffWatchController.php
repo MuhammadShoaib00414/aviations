@@ -765,7 +765,7 @@ class StaffWatchController extends Controller
                 $aircraft_type = $roster_flight->aircraftType->icao ?? '';
                 $abbr          = $service->abbr ?? '';
                 $abbr2          = $service->abbr.'-'.$service->airlineSla->service_id;
-                $display       = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
+                $display       = $this->slaBars($flight_info, $abbr2, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
@@ -2126,7 +2126,7 @@ class StaffWatchController extends Controller
 
                 // Try to find a row that contains a service of ID 56 but not exceeding 5 services
                 foreach ($rows as $rowNumber => $row) {
-                    if (!containsSpecificService($row, [37]) && isOverlap($timeIn, $timeOut, $row) && !isMaxServicesReached($row, $serviceId)) {
+                    if (!containsSpecificService($row, [35]) &&  containsSpecificService($row, [56]) && isOverlap($timeIn, $timeOut, $row) && !isMaxServicesReached($row, $serviceId)) {
                         $rowTotalTime = calculateRowTotalTime($row);
                         $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
