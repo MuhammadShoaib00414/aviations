@@ -39,7 +39,7 @@ class FlightCommModalResource extends JsonResource
         }
 
         // $total_pax = ($this->pax_adults_actual + $this->pax_m_actual + $this->pax_f_actual + $this->pax_ch_actual ) ?? 0;
-        
+
         $baggage = is_numeric($this->baggage)?$this->baggage:0;
         $cargo = is_numeric($this->cargo)?$this->cargo:0;
         $mail = is_numeric($this->mail)?$this->mail:0;
@@ -76,7 +76,7 @@ class FlightCommModalResource extends JsonResource
                             $booked_pax_total += is_numeric($item['pax_a_booked'])
                                 ? $item['pax_a_booked']
                                 : 0;
-                        }                         
+                        }
                     }
 
                     if (!empty($this->pax_a_booked) && $this->pax_a_booked != '-' ) {
@@ -95,7 +95,7 @@ class FlightCommModalResource extends JsonResource
                             $booked_pax_total += is_numeric($item['pax_c_booked'])
                                 ? $item['pax_c_booked']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_c_booked) && $this->pax_c_booked != '-' ) {
                         $booked_pax_total += is_numeric($this->pax_c_booked) ? $this->pax_c_booked : 0;
@@ -113,7 +113,7 @@ class FlightCommModalResource extends JsonResource
                             $booked_pax_total += is_numeric($item['pax_c_booked'])
                                 ? $item['pax_c_booked']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_c_booked) && $this->pax_c_booked != '-' ) {
                         $booked_pax_total += is_numeric($this->pax_c_booked) ? $this->pax_c_booked : 0;
@@ -131,7 +131,7 @@ class FlightCommModalResource extends JsonResource
                             $booked_pax_total += is_numeric($item['pax_w_booked'])
                                 ? $item['pax_w_booked']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_w_booked) && $this->pax_w_booked != '-' ) {
                         $booked_pax_total += is_numeric($this->pax_w_booked) ? $this->pax_w_booked : 0;
@@ -149,7 +149,7 @@ class FlightCommModalResource extends JsonResource
                             $booked_pax_total += is_numeric($item['pax_w_booked'])
                                 ? $item['pax_w_booked']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_w_booked) && $this->pax_w_booked != '-' ) {
                         $booked_pax_total += is_numeric($this->pax_w_booked) ? $this->pax_w_booked : 0;
@@ -167,7 +167,7 @@ class FlightCommModalResource extends JsonResource
                             $booked_pax_total += is_numeric($item['pax_y_booked'])
                                 ? $item['pax_y_booked']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_y_booked) && $this->pax_y_booked != '-' ) {
                         $booked_pax_total += is_numeric($this->pax_y_booked) ? $this->pax_y_booked : 0;
@@ -185,7 +185,7 @@ class FlightCommModalResource extends JsonResource
                             $booked_pax_total += is_numeric($item['pax_y_booked'])
                                 ? $item['pax_y_booked']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_y_booked) && $this->pax_y_booked != '-' ) {
                         $booked_pax_total += is_numeric($this->pax_y_booked) ? $this->pax_y_booked : 0;
@@ -203,7 +203,7 @@ class FlightCommModalResource extends JsonResource
                             $booked_pax_total += is_numeric($item['pax_y_booked'])
                                 ? $item['pax_y_booked']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_y_booked) && $this->pax_y_booked != '-' ) {
                         $booked_pax_total += is_numeric($this->pax_y_booked) ? $this->pax_y_booked : 0;
@@ -221,7 +221,7 @@ class FlightCommModalResource extends JsonResource
                             $booked_pax_total += is_numeric($item['pax_inf_booked'])
                                 ? $item['pax_inf_booked']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_inf_booked) && $this->pax_inf_booked != '-' ) {
                         $booked_pax_total += is_numeric($this->pax_inf_booked)
@@ -248,7 +248,7 @@ class FlightCommModalResource extends JsonResource
                             $pax_actual_total += is_numeric($item['pax_a_actual'])
                                 ? $item['pax_a_actual']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_a_actual) && $this->pax_a_actual != '-' ) {
                         $pax_actual_total += is_numeric($this->pax_a_actual)
@@ -267,7 +267,7 @@ class FlightCommModalResource extends JsonResource
                             $pax_actual_total += is_numeric($item['pax_c_actual'])
                                 ? $item['pax_c_actual']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_c_actual) && $this->pax_c_actual != '-' ) {
                         $pax_actual_total += is_numeric($this->pax_c_actual)
@@ -286,7 +286,7 @@ class FlightCommModalResource extends JsonResource
                             $pax_actual_total += is_numeric($item['pax_c_actual'])
                                 ? $item['pax_c_actual']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_c_actual) && $this->pax_c_actual != '-' ) {
                         $pax_actual_total += is_numeric($this->pax_c_actual)
@@ -305,7 +305,7 @@ class FlightCommModalResource extends JsonResource
                             $pax_actual_total += is_numeric($item['pax_w_actual'])
                                 ? $item['pax_w_actual']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_w_actual) && $this->pax_w_actual != '-' ) {
                         $pax_actual_total += is_numeric($this->pax_w_actual)
@@ -324,7 +324,7 @@ class FlightCommModalResource extends JsonResource
                             $pax_actual_total += is_numeric($item['pax_w_actual'])
                                 ? $item['pax_w_actual']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_w_actual) && $this->pax_w_actual != '-' ) {
                         $pax_actual_total += is_numeric($this->pax_w_actual)
@@ -343,7 +343,7 @@ class FlightCommModalResource extends JsonResource
                             $pax_actual_total += is_numeric($item['pax_y_actual'])
                                 ? $item['pax_y_actual']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_y_actual) && $this->pax_y_actual != '-' ) {
                         $pax_actual_total += is_numeric($this->pax_y_actual)
@@ -362,7 +362,7 @@ class FlightCommModalResource extends JsonResource
                             $pax_actual_total += is_numeric($item['pax_y_actual'])
                                 ? $item['pax_y_actual']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_y_actual) && $this->pax_y_actual != '-' ) {
                         $pax_actual_total += is_numeric($this->pax_y_actual)
@@ -380,7 +380,7 @@ class FlightCommModalResource extends JsonResource
                             $pax_actual_total += is_numeric($item['pax_mvt_total'])
                                 ? $item['pax_mvt_total']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_mvt_total) && $this->pax_mvt_total != '-' ) {
                         $pax_actual_total += is_numeric($this->pax_mvt_total)
@@ -399,7 +399,7 @@ class FlightCommModalResource extends JsonResource
                             $pax_actual_total += is_numeric($item['pax_inf_actual'])
                                 ? $item['pax_inf_actual']
                                 : 0;
-                        }                         
+                        }
                     }
                     if (!empty($this->pax_inf_actual) && $this->pax_inf_actual != '-' ) {
                         $pax_actual_total += is_numeric($this->pax_inf_actual)
@@ -513,9 +513,9 @@ class FlightCommModalResource extends JsonResource
                 'pax_mvt_inf'       => $this->pax_mvt_inf ?? '-',
                 'pax_total'         => ($this->pax_mvt_total + $this->pax_mvt_inf ?? '-'),
 
-                'pax_adults_actual' => $this->pax_adults_actual ?? '-',
-                'pax_m_actual'      => $this->pax_m_actual ?? '-',
-                'pax_ch_actual'     => $this->pax_ch_actual ?? '-',
+                'pax_adults_actual' => $this->pax_adults_actual ?? '',
+                'pax_m_actual'      => $this->pax_m_actual ?? '',
+                'pax_ch_actual'     => $this->pax_ch_actual ?? '',
 
                 'pax_f_actual'      => $this->pax_f_actual ?? '',
                 'pax_w_actual'      => $this->pax_w_actual ?? '',
@@ -531,23 +531,23 @@ class FlightCommModalResource extends JsonResource
                 'pax_y_booked'      => $this->pax_y_booked ?? '',
                 'pax_inf_booked'    => $this->pax_inf_booked ?? '',
 
-                'cmp_total_wt'      => $this->cmp_total_wt ?? '-',
-                'cmp_1_wt'          => $this->cmp_1_wt ?? '-',
+                'cmp_total_wt'      => $this->cmp_total_wt ?? '',
+                'cmp_1_wt'          => $this->cmp_1_wt ?? '',
                 'cmp_2_wt'          => $this->cmp_2_wt ?? '-',
                 'cmp_3_wt'          => $this->cmp_3_wt ?? '-',
                 'cmp_4_wt'          => $this->cmp_4_wt ?? '-',
                 'cmp_5_wt'          => $this->cmp_5_wt ?? '-',
-                'crew'              => $this->crew ?? '-',
-                'baggage'           => $this->baggage ?? '-',
-                'baggage_pcs'       => $this->baggage_pcs ?? '-',
-                'transit'               => $this->transit ?? '-',
-                'transit_pcs'               => $this->transit_pcs ?? '-',
-                'cargo'             => $this->cargo ?? '-',
-                'cargo_pcs'         => $this->cargo_pcs ?? '-',
-                'mail'              => $this->mail ?? '-',
-                'mail_pcs'          => $this->mail_pcs ?? '-',
-                'eic'                   => $this->eic ?? '-',
-                'eic_pcs'                   => $this->eic_pcs ?? '-',
+                'crew'              => $this->crew ?? '',
+                'baggage'           => $this->baggage ?? '',
+                'baggage_pcs'       => $this->baggage_pcs ?? '',
+                'transit'               => $this->transit ?? '',
+                'transit_pcs'               => $this->transit_pcs ?? '',
+                'cargo'             => $this->cargo ?? '',
+                'cargo_pcs'         => $this->cargo_pcs ?? '',
+                'mail'              => $this->mail ?? '',
+                'mail_pcs'          => $this->mail_pcs ?? '',
+                'eic'                   => $this->eic ?? '',
+                'eic_pcs'                   => $this->eic_pcs ?? '',
                 'total_bcem'        => $total_bcem ?? '-',
                 'fuel'              => '-',
                 'capacity_f'            => str_replace('F','', $this->capacity_f) ?? '-',

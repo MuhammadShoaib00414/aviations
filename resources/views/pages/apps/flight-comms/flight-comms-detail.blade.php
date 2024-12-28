@@ -2971,8 +2971,15 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
                 get_chat(flight_id);
+                document.getElementById('missed_artsg').value = '';
+                document.getElementById('delay_explanation').value ='';
+                document.getElementById('checkin_issue').value ='';
+                document.getElementById('ramp').value = '';
+                document.getElementById('safety').value ='';
+                document.getElementById('other').value='';
+                document.getElementById('invol_denied_boarding').value='';
+
             },
             error: function() {
                 alert('error occured .');
@@ -2983,20 +2990,19 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     function occ_save() {
 
         var flight_id = document.getElementById('c_flight_id').value;
-        var date = document.getElementById('occ_date').value;
+        // var date = document.getElementById('occ_date').value;
+        var from = document.getElementById('occ_from').value;
+        var to = document.getElementById('occ_to').value;
 
 
         var airlineSelect = document.getElementById('occ_airline_id');
         var selectedAirlines = Array.from(airlineSelect.selectedOptions).map(option => option.value);
 
-        // Get selected airports
         var airportSelect = document.getElementById('occ_airport_id');
         var selectedAirports = Array.from(airportSelect.selectedOptions).map(option => option.value);
 
-        // Get type of departure/arrival
         var type_departure_arrival = document.getElementById('occ_type').value;
 
-        // Get broadcast message
         var broadcast_message = document.getElementById('broadcast_message').value;
 
 
@@ -3007,7 +3013,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             url: 'flight-comm/occ_save',
             data: {
                 flight_id: flight_id,
-                date: date,
+                // date: date,
+                from : from,
+                to : to,
                 airline: selectedAirlines, // Corrected
                 airport: selectedAirports, // Corrected
                 type: type_departure_arrival,
@@ -3017,7 +3025,15 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                get_chat(flight_id); // Assuming get_chat is defined elsewhere
+                // document.getElementById('occ_date').value ='';
+                document.getElementById('occ_from').value ='';
+                document.getElementById('occ_to').value ='';
+                $('#occ_airline_id').multiselect('reset');
+                $('#occ_airport_id').multiselect('reset');
+                $('#occ_type').val('').trigger('change');
+                document.getElementById('broadcast_message').value = '';
+
+                get_chat(flight_id);
             },
             error: function(xhr, status, error) {
                 console.error('Error:', error);
