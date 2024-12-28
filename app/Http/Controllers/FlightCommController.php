@@ -3574,6 +3574,9 @@ $mhb_dhr
     private function highlightChanges($original, $new)
     {
         $highlighted = '';
+        if (empty($original)) {
+            return $new;
+        }
         $length = max(strlen($original), strlen($new));
 
         for ($i = 0; $i < $length; $i++) {
@@ -3611,11 +3614,11 @@ $mhb_dhr
         $baggage_belt_trc   =   isset($request->baggage_belt_trc)?$request->baggage_belt_trc:'';
         if (!empty($aircraft_type_id) || !empty($aircraft_id) || !empty($gate_trc) || !empty($stand) || !empty($baggage_belt_trc) ) {
 
-            $aircraft_type_id   =   isset($request->aircraft_type_id)?$request->aircraft_type_id:$flight->aircraft_type_id;
-            $aircraft_id        =   isset($request->aircraft_id)?$request->aircraft_id:$flight->aircraft_id;
-            $gate_trc           =   isset($request->gate_trc)?$request->gate_trc:$flight->gate;
-            $stand              =   isset($request->stand)?$request->stand:$flight->pos;
-            $baggage_belt_trc   =   isset($request->baggage_belt_trc)?$request->baggage_belt_trc:$flight->baggage;
+            $aircraft_type_id   =   isset($request->aircraft_type_id)?$request->aircraft_type_id:$flight->aircraft_type_id??null;
+            $aircraft_id        =   isset($request->aircraft_id)?$request->aircraft_id:$flight->aircraft_id??null;
+            $gate_trc           =   isset($request->gate_trc)?$request->gate_trc:$flight->gate??null;
+            $stand              =   isset($request->stand)?$request->stand:$flight->pos??null;
+            $baggage_belt_trc   =   isset($request->baggage_belt_trc)?$request->baggage_belt_trc:$flight->baggage??null;
 
             $group_1 .= '<table class="table chat-table">
                 <thead>
@@ -3661,9 +3664,9 @@ $mhb_dhr
         $mobile = isset($request->mobile) ?$request->mobile : '';
         $remarks = isset($request->remarks) ?$request->remarks : '';
         if (!empty($name) || !empty($mobile) || !empty($remarks)) {
-            $name = !empty($name) ? $this->highlightChanges($trc_exist->name, $name):$trc_exist->name;
-            $mobile = !empty($mobile) ?$this->highlightChanges($trc_exist->mobile, $mobile) : $trc_exist->mobile;
-            $remarks = !empty($remarks) ?$this->highlightChanges($trc_exist->remarks, $remarks) : $trc_exist->remarks;
+            $name = !empty($name) ? $this->highlightChanges($trc_exist->name??'', $name):$trc_exist->name??null;
+            $mobile = !empty($mobile) ?$this->highlightChanges($trc_exist->mobile, $mobile) : $trc_exist->mobile??null;
+            $remarks = !empty($remarks) ?$this->highlightChanges($trc_exist->remarks, $remarks) : $trc_exist->remarks??null;
 
             $group_2 .= '<table class="table chat-table"><tbody>';
                 
@@ -3762,58 +3765,6 @@ $mhb_dhr
 
             $group_3 = preg_replace('/\s+/', ' ', $group_3);
             $group_3 = trim($group_3);
-
-            /*$group_3    =   "<div class='row'>";
-
-            if (!empty($crew)) {
-                $group_3    .=  "<div class='col-md-4'>Crew: </div><div class='col-md-8'>".$crew."</div>";
-            }
-
-            if (!empty($pantry)) {
-                $group_3    .=  "<div class='col-md-4'>Pantry: </div><div class='col-md-8'>".$pantry."</div>";
-            }
-
-            if (!empty($dow)) {
-                $group_3    .=  "<div class='col-md-4'>Dow: </div><div class='col-md-8'>".$dow."</div>";
-            }
-
-            if (!empty($doi_trc)) {
-                $group_3    .=  "<div class='col-md-4'>Doi: </div><div class='col-md-8'>".$doi_trc."</div>";
-            }
-
-            if (!empty($mtow)) {
-                $group_3    .=  "<div class='col-md-4'>Mtow: </div><div class='col-md-8'>".$mtow."</div>";
-            }
-
-            if (!empty($rtow)) {
-                $group_3    .=  "<div class='col-md-4'>Rtow: </div><div class='col-md-8'>".$rtow."</div>";
-            }
-
-            if (!empty($eet)) {
-                $group_3    .=  "<div class='col-md-4'>E.E.T: </div><div class='col-md-8'>".$eet."</div>";
-            }
-
-            if (!empty($block)) {
-                $group_3    .=  "<div class='col-md-4'>Block: </div><div class='col-md-8'>".$block."</div>";
-            }
-
-            if (!empty($taxi)) {
-                $group_3    .=  "<div class='col-md-4'>Taxi: </div><div class='col-md-8'>".$taxi."</div>";
-            }
-
-            if (!empty($tof_fuel)) {
-                $group_3    .=  "<div class='col-md-4'>TOF: </div><div class='col-md-8'>".$tof_fuel."</div>";
-            }
-
-            if (!empty($trip)) {
-                $group_3    .=  "<div class='col-md-4'>TRIP: </div><div class='col-md-8'>".$trip."</div>";
-            }
-
-            if (!empty($captain)) {
-                $group_3    .=  "<div class='col-md-4'>Captain: </div><div class='col-md-8'>".$captain."</div>";
-            }
-
-            $group_3    .=   "</div>";*/
         }
 
         if (!is_null($request->aircraft_type_id)) {
