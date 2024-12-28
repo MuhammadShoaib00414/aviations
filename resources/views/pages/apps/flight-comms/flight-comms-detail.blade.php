@@ -2990,7 +2990,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     function occ_save() {
 
         var flight_id = document.getElementById('c_flight_id').value;
-        var date = document.getElementById('occ_date').value;
+        // var date = document.getElementById('occ_date').value;
+        var from = document.getElementById('occ_from').value;
+        var to = document.getElementById('occ_to').value;
 
 
         var airlineSelect = document.getElementById('occ_airline_id');
@@ -3011,7 +3013,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             url: 'flight-comm/occ_save',
             data: {
                 flight_id: flight_id,
-                date: date,
+                // date: date,
+                from : from,
+                to : to,
                 airline: selectedAirlines, // Corrected
                 airport: selectedAirports, // Corrected
                 type: type_departure_arrival,
@@ -3021,7 +3025,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                document.getElementById('occ_date').value ='';
+                // document.getElementById('occ_date').value ='';
+                document.getElementById('occ_from').value ='';
+                document.getElementById('occ_to').value ='';
                 $('#occ_airline_id').multiselect('reset');
                 $('#occ_airport_id').multiselect('reset');
                 $('#occ_type').val('').trigger('change');

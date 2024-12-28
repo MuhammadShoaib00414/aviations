@@ -2523,36 +2523,26 @@ class FlightCommController extends Controller
 
     public function occ_save(Request $request)
     {
-//        dd($request->date);
 
-        $newDate = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+
+//        $newDate = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
+        $fromDate = Carbon::createFromFormat('d-M-Y', $request->from)->format('Y-m-d');
+        $toDate = Carbon::createFromFormat('d-M-Y', $request->to)->format('Y-m-d');
 
 
         $flight_id = $request->flight_id;
 
-        $occ_exist = Occ::where('flight_id', $flight_id)->first();
-//        if ($occ_exist) {
-//            if (!is_null($request->date)) {
-//                $occ_exist->date = $request->date;
-//            }
-//            if (!is_null($request->airport)) {
-//                $occ_exist->airport = $request->airport;
-//            }
-//            if (!is_null($request->airline)) {
-//                $occ_exist->airline = $request->airline;
-//            }
-//            if (!is_null($request->type_departure_arrival)) {
-//                $occ_exist->type_departure_arrival = $request->type_departure_arrival;
-//            }
-//            if (!is_null($request->broadcast_message)) {
-//                $occ_exist->broadcast_message = $request->broadcast_message;
-//            }
-//            $occ_exist->save();
-//        } else {
 
             $occ = new Occ;
-            if (!is_null($request->date)) {
-                $occ->date = $request->$newDate;
+//            if (!is_null($request->date)) {
+//                $occ->date = $request->$newDate;
+//            }
+
+            if (!is_null($request->from)) {
+                $occ->from = $fromDate;
+            }
+            if (!is_null($request->to)) {
+                $occ->to = $toDate;
             }
             if (!is_null($request->airport)) {
                 $occ->airport = json_encode($request->airport);
@@ -2569,30 +2559,23 @@ class FlightCommController extends Controller
             $occ->flight_id = $request->flight_id;
 
             $occ->save();
-//        }
 
         $group   =   "";
 
 
 
-        $date = isset($request->date) ? ' ' . $request->date : null;
+//        $date = isset($request->date) ? ' ' . $request->date : null;
 
+        $from = isset($request->from) ? $request->from : '';
+        $to = isset($request->to) ? $request->to : '';
         $airline = $request->airline ?? [];
         $airport = $request->airport ?? [];
         $type = $request->type ?? '';
         $broadcast_message = isset($request->broadcast_message) ? $request->broadcast_message : '';
 
-        if (!empty($date) || !empty($airline) || !empty($airport) || !empty($type)
-            || !empty($broadcast_message) ) {
+        if (!empty($broadcast_message) ) {
 
-             $airline_names = Airline::whereIn('id', $airline)->pluck('name')->toArray();
-             $names = implode(", ", $airline_names);
 
-            $airports = Airport::whereIn('id', $airport)->get(['iata_code', 'icao_code']);
-
-            $airport_data = $airports->map(function ($airport) {
-                return $airport->iata_code . ' | ' . $airport->icao_code;
-            })->implode(', ');
 
             $group   .=  '<table class="table chat-table">
                         <thead>
@@ -2611,7 +2594,6 @@ class FlightCommController extends Controller
             $group = trim($group);
         }
 
-
         $flight_id = $request->flight_id;
 
         $data = [
@@ -2622,21 +2604,25 @@ class FlightCommController extends Controller
             $group
         </div>"
         ];
-
         Chat::create($data);
 
 
-        $parseDate  =   Carbon::parse($newDate);
-        $startDate  =   $parseDate->startOfDay();
-        $endDate    =   $parseDate->copy()->endOfDay();
+//        $parseDate  =   Carbon::parse($newDate);
+//        $startDate  =   $parseDate->startOfDay();
+//        $endDate    =   $parseDate->copy()->endOfDay();
+//        dd($fromDate, $toDate);
 
         $flights = FlightSequences::query();
           if (!empty($airline)) {
               $flights->whereIn('airline_id', $airline);
           }
-          if (!empty($date)){
-              $flights->whereBetween('flight_date', [$startDate, $endDate]);
-          }
+//          if (!empty($date)){
+//              $flights->whereBetween('flight_date', [$startDate, $endDate]);
+//          }
+        // Apply date filter
+        if (!empty($from) && !empty($to)) {
+            $flights->whereBetween('flight_date', [$fromDate, $toDate]);
+        }
           if(!empty($type) || !empty($airport)){
               if ($type === "arrival") {
                   $flights->whereIn('arrival_airport_id', $airport);

@@ -1,11 +1,25 @@
 
 <div class="tab-pane fade bg-color-white editable_div" id="occ" role="tabpanel">
                         <div class="row mt-2">
+{{--                            <div class="col d-flex">--}}
+{{--                                <label class="pe-3">DATE</label>--}}
+{{--                                <div class="input-group mb-4">--}}
+{{--                                    <input class="datepicker input rounded h-25px"--}}
+{{--                                           id="occ_date">--}}
+{{--                                </div>--}}
+{{--                            </div>--}}
                             <div class="col d-flex">
-                                <label class="pe-3">DATE</label>
+                                <label class="pe-3">From</label>
                                 <div class="input-group mb-4">
                                     <input class="datepicker input rounded h-25px"
-                                           id="occ_date">
+                                           id="occ_from">
+                                </div>
+                            </div>
+                            <div class="col d-flex">
+                                <label class="pe-3">To</label>
+                                <div class="input-group mb-4">
+                                    <input class="datepicker input rounded h-25px"
+                                           id="occ_to">
                                 </div>
                             </div>
                             <div class="col">
