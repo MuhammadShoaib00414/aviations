@@ -2207,7 +2207,7 @@ class StaffWatchController extends Controller
                     $rowTotalTime = calculateRowTotalTime($row);
                     $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
-                    if (($rowTotalTime + $newServiceTime) <= 12) {
+                    if (($rowTotalTime + $newServiceTime) <= 16) {
                         $assignedRow = $rowNumber;
                         break;
                     }
