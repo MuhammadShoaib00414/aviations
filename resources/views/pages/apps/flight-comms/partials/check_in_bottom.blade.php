@@ -8,8 +8,7 @@
                             <th colspan="1" class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
                                 A/C REG</th>
                             <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap"></th>
-                            <th colspan="2"
-                                class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap text-center">
+                            <th colspan="2" class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap text-center">
                                 {{ $flight_details['aircraft']['name'] }}
                             </th>
                             <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap"></th>
@@ -77,9 +76,36 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @if(!empty($flight_details['aircraft']))
+                        <tr class="h-30px">
+                            <td class=" text-dark fs-8">CAP</td>
+                            <td class="border-0 text-center">
+                                <input type="text" name="config_a" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                    value="{{ $flight_details['aircraft']['config_a'] }}" id="aircraft_config_a">
+                            </td>
+                            <td class="border-0 text-center">
+                                <input type="text" name="config_c" autocomplete="off"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                    value="{{ $flight_details['aircraft']['config_c'] }}" id="aircraft_config_c">
+                            </td>
+                            <td class="border-0 text-center">
+                                <input type="text" name="config_w" autocomplete="off"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                    value="{{ $flight_details['aircraft']['config_w'] }}" id="aircraft_config_w">
+                            </td>
+                            @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="config_y" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['aircraft']['config_y'] }}" id="aircraft_config_y1">
+                                </td>
+                            @else
+                                <td class="border-0 text-center">
+                                    <input type="text" name="config_y" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['aircraft']['config_y'] }}" id="aircraft_config_y2">
+                                </td>
+                            @endif
+                        </tr>
+                        @endif
                         <tr>
                             <td class=" text-dark fs-8">CFG</td>
-
                             <td class="border-0 text-center">
                                 @if ($flight_details['flight']['capacity_f'] != null)
                                 <input type="text" name="cfg_capacity_a" autocomplete="off"
@@ -152,7 +178,6 @@
 
                             @endif
 
-
                             @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                 @if($flight_details['flight']['capacity_y'] != null)
                                 <td class="border-0 text-center">
@@ -193,7 +218,6 @@
                                 @endif
                             @endif
                         </tr>
-
                     </tbody>
                 </table>
 
