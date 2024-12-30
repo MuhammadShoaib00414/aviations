@@ -29,9 +29,8 @@
             text-align: left !important;
         }
         div#approvedstaff_table_edit {
-    display: inline !important;
+    width: 100%;
 }
-       
     </style>
 
     @if ($mode == 'edit')
@@ -60,7 +59,16 @@
     <div class="">
         <div class="" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2">
-               
+            <div class="col searchCol ">
+                    <div class="d-flex align-items-center position-relative">
+                        <i>
+                            <span class="path1"></span>
+                            <span class="path2"></span>
+                        </i>
+                        <input type="text" id="searchInput" onkeyup="filterTable()" name="datatables-search"
+                            class="input rounded py-2 w-250px ps-4 h-30px" placeholder="Search">
+                    </div>
+                </div>
                 <div class="col-md-12 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
@@ -530,7 +538,6 @@
 
         // $(document).ready(function () {
         //     if (!$.fn.DataTable.isDataTable('#approvedstaff_table')) {
-                
         //         var staffList = $('#approvedstaff_table').DataTable({
         //             processing: true,
         //             searching: true,
@@ -540,9 +547,9 @@
         //             dom: 'lfrtip',
         //             fixedHeader: true,
         //             scrollX: true,
-        //             // fixedColumns: {
-        //             //     leftColumns: 4
-        //             // },
+        //             fixedColumns: {
+        //                 leftColumns: 4
+        //             },
         //             language: {
         //                 info: "_TOTAL_ entries"
         //             }
@@ -767,7 +774,63 @@
             let message = xhr.responseJSON?.message || 'An unexpected error occurred.';
             toastr.error(message);
         }
-       
+        function filterTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('approvedstaff_table_default');
+            const rows = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                let match = false;
+
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].innerText.toLowerCase().includes(filter)) {
+                        match = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = match ? '' : 'none';
+            }
+        }
+        function filterTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('approvedstaff_table_edit');
+            const rows = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                let match = false;
+
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].innerText.toLowerCase().includes(filter)) {
+                        match = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = match ? '' : 'none';
+            }
+        }
+        function filterTable() {
+            const input = document.getElementById('searchInput');
+            const filter = input.value.toLowerCase();
+            const table = document.getElementById('approvedstaff_tables_edit');
+            const rows = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < rows.length; i++) {
+                const cells = rows[i].getElementsByTagName('td');
+                let match = false;
+
+                for (let j = 0; j < cells.length; j++) {
+                    if (cells[j].innerText.toLowerCase().includes(filter)) {
+                        match = true;
+                        break;
+                    }
+                }
+                rows[i].style.display = match ? '' : 'none';
+            }
+        }
        
     </script>
 @endpush
