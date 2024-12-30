@@ -4782,7 +4782,6 @@ class FlightWatchController extends Controller
             $aircraft_id = $request->aircraft_id;
             $aircraft = Aircraft::where('id', $aircraft_id)->first();
             if (isset($aircraft)) {
-
                 $aircraft->config_a = $request->aircraft_config_a;
                 $aircraft->config_c = $request->aircraft_config_c;
                 $aircraft->config_w = $request->aircraft_config_w;

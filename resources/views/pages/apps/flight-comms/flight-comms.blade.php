@@ -101,7 +101,7 @@
             bottom: 0;
         }
         .chat-body .answer.left .text {
-            background: #ffe5ca;
+            background: #FFF4E8;
             border-radius: 0px 8px 8px 8px;
 /*            min-width: 400px;*/
             text-align: left !important
@@ -115,7 +115,7 @@
         .chat-body .answer.left .text:before {
             left: -11px;
             top: 0;
-            border-right-color: #ffe5ca;
+            border-right-color: #FFF4E8;
             border-right-width: 13px;
         }
         .chat-body .answer .text:before {
@@ -152,7 +152,7 @@
             left: 4px;
         }
         .chat-body .answer.right .text {
-            background: #c7eafd;
+            background: #E6F6FE;
             border-radius: 8px 0px 8px 8px;
             /*max-width: 500px;
             min-width: 315px;*/
@@ -161,7 +161,7 @@
         .chat-body .answer.right .text:before {
             right: -9px;
             top: 0;
-            border-left-color: #c7eafd;
+            border-left-color: #E6F6FE;
             border-left-width: 10px;
         }
         .chat-body .answer.right .time {
@@ -222,6 +222,12 @@
         /**************ADD FORM ***************/
         .timeline.timeline-5 .timeline-items .timeline-item {
             position: relative;
+        }
+        .chat-datetime{
+            font-size:10px!important;
+        }
+        .message-text {
+            font-size:12px!important;
         }
         /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
             content: "";
@@ -834,12 +840,13 @@
             margin-bottom: 0px;
         }
         table.table.chat-table thead {
+            height:0px!important;
             border-bottom: 1px solid slategrey;
         }
         table.table.chat-table th {
             padding-right: 12px;
             padding-left: 12px;
-            font-weight: bold;
+            font-weight: 500;
             font-size: 12px;
         }
         table.table.chat-table td {
@@ -848,6 +855,7 @@
             font-size: 12px;
             padding-top: 0;
             padding-bottom: 0;
+            font-weight:300!important;
         }
     </style>
 
@@ -1057,6 +1065,8 @@
     <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
     <script>
+        var firstLoad = 0;
+
         // var depFlightsTable = $('#departure_all').DataTable();
         var depFlightsTable;
         var arrFlightsTable;
@@ -1329,7 +1339,7 @@
             }
             loadFlightsInterval = setInterval(function() {
                 loadFlights(true);
-            }, 20000);
+            }, 5000);
         }
 
         function loadFlights(updateOnly = false) {
@@ -1431,23 +1441,33 @@
                 success: function(response) {
                     $('.flightcommdetailget').empty();
                     $('.flightcommdetailget').html(response);
-                    get_attach(flight_id);
-                    get_chat(flight_id);
-
+                    
                     if (loadChatsInterval) {
                         clearInterval(loadChatsInterval);
                     }
 
+                    firstLoad = 0;
+                    get_chat(flight_id);
+                    seenMessage(flight_id);
+                    get_attach(flight_id);
                     loadChatsInterval = setInterval(function() {
                         get_chat(flight_id);
                     }, 5000);
+                    
+                    /*let r = get_chat(flight_id);
+                    if(r == "get_chat"){
+                        seenMessage(flight_id);
+                        get_attach(flight_id);
+                        loadChatsInterval = setInterval(function() {
+                            get_chat(flight_id);
+                        }, 5000);
+                    }*/
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');
                 },
             });
         }
-
 
     </script>
     @endpush

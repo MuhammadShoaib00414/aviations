@@ -1157,6 +1157,7 @@ if($hasPermission){
 
         @php
             $module = \App\Models\Module::where('name','Operation Flight List')->with(['childModules.permission'])->first();
+            if(!empty($module)) {
             $user = auth()->user();
             $hasPermission = $user->hasPermissionTo($module->name) ||
             $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
@@ -1173,7 +1174,7 @@ if($hasPermission){
 
         </div>
         @php
-            }
+            }}
             @endphp
 
         @php
