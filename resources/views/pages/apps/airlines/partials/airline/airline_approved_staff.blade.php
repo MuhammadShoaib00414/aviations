@@ -130,7 +130,7 @@
                 </div>
 
                 <button type="button" onclick="toggleTables()" create="" id=""
-                    class="submitButton h-30px submitButton-green w-95px px-3 d-flex justify-content-between align-items-center text-nowrap px-1 float-end mx-0 my-0">Edit<i
+                    class="submitButton h-30px submitButton-yellow w-95px px-3 d-flex justify-content-between align-items-center text-nowrap px-1 float-end mx-0 my-0">Edit<i
                         class="fa-edit fa-solid"></i></button>
             </div>
             <div class="d-flex justify-content-end w-100">
