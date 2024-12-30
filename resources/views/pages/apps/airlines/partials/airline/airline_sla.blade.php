@@ -56,16 +56,18 @@
         </span> --}}
         @php
             $uniqueAirports = collect($slaData)->unique('airport_id');
+
+              $defaultAirportId = $uniqueAirports->first()->airport_id;
         @endphp
 
         @foreach ($uniqueAirports as $sla)
             <span role="presentation" class="mr-3 nav-item-inner">
-                <a role="tab" aria-selected="true" href="javascript:void(0)"
-                    class="nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2  text-dark border-0 position-relative text-center filter-anchor airport-tab ms-2"
-                    data-airport-id="{{ $sla->airport_id }}" data-airline-id="{{ $airlineId }}">
+                <a role="tab" aria-selected="{{ $sla->airport_id == $defaultAirportId ? 'true' : 'false' }}"
+                   href="javascript:void(0)"
+                   class="nav-link subNav rounded-0 py-2 px-2 fs-6 mb-2 text-dark border-0 position-relative text-center filter-anchor airport-tab ms-2 {{ $sla->airport_id == $defaultAirportId ? 'active' : '' }}"
+                   data-airport-id="{{ $sla->airport_id }}" data-airline-id="{{ $airlineId }}">
                     {{ $sla->airport_iata_code }}
                     <span class="underline"></span>
-
                 </a>
             </span>
         @endforeach
@@ -865,8 +867,27 @@
 
 @push('scripts')
     <script>
+
+
         var airlineId = window.location.pathname.split('/').pop();
         var Slatables;
+
+        $(document).ready(function () {
+            var defaultAirportId = "{{ $defaultAirportId }}";
+            initializeDataTable(defaultAirportId);
+            $('.airport-tab[data-airport-id="' + defaultAirportId + '"]').addClass('active').attr('aria-selected', true);
+        });
+
+        $(document).on('click', '.airport-tab', function () {
+            var selectedAirportId = $(this).data('airport-id');
+
+            // Tab selection ko update karna
+            $('.airport-tab').removeClass('active').attr('aria-selected', false);
+            $(this).addClass('active').attr('aria-selected', true);
+
+            // DataTable initialize karna
+            initializeDataTable(selectedAirportId);
+        });
 
         function initializeDataTable(selectedAirportId) {
             if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_sla')) {
@@ -1131,23 +1152,21 @@
                 parentDiv.find('.utcTimeInput').val(utcTime);
             });
 
-            $(document).on('click', '.airport-tab', function (e) {
-                if ($(".airport-tab").hasClass("active")) {
-                    $(".airport-tab").removeClass("active");
-                }
-                $(this).addClass("active")
-                e.preventDefault();
-                var selectedAirportId = $(this).data('airport-id');
-                initializeDataTable(selectedAirportId);
-            });
+            // $(document).on('click', '.airport-tab', function () {
+            //     var selectedAirportId = $(this).data('airport-id');
+            //     initializeDataTable(selectedAirportId);
+            //     $('.airport-tab').attr('aria-selected', false); // Deselect all tabs
+            //     $(this).attr('aria-selected', true); // Select clicked tab
+            // });
+            //
+            // $('#sla').on('click', function (e) {
+            //     var selectedAirportId = $(this).data('airport-id');
+            //     initializeDataTable(selectedAirportId);
+            // });
 
-            $('#sla').on('click', function (e) {
-                initializeDataTable();0
-            });
-
-            $('.all-airports-tab').on('click', function (e) {
-                initializeDataTable();
-            });
+            // $('.all-airports-tab').on('click', function (e) {
+            //     initializeDataTable();
+            // });
             var fetchedId;
 
             $(document).on('click', '.editBtn-sla', function () {
