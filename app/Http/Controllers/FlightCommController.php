@@ -1602,48 +1602,72 @@ class FlightCommController extends Controller
                 $flight_ramp              =  isset($request->flight_ramp)?$request->flight_ramp:$flight->flight_ramp;
                 $flight_other             =   isset($request->flight_other)?$request->flight_other:$flight->flight_other;
 
-                $group_7    .=  '<table class="table chat-table"><tbody>';
+                $group_7    .=  '<table class="table chat-table">
+                    <thead>
+                        <tr>
+                            <th>Flight Briefing</th>
+                        </tr>
+                    </thead>
+                <tbody>';
 
                 if(!empty($flight_special)){
-                    $group_7 .= '<tr>
-                            <td>SPECIALS:</td>
-                            <td>'.$flight_special.'</td>
-                        </tr>';
+                    $group_7 .= '
+                    <tr>
+                        <td>SPECIALS:</td>
+                    </tr>
+                    <tr>
+                        <td><div class="border">'.$flight_special.'</div></td>
+                    </tr>';
                 }
 
                 if(!empty($flight_booking_status)){
-                    $group_7 .= '<tr>
-                            <td>BOOKING STATUS:</td>
-                            <td>'.$flight_booking_status.'</td>
-                        </tr>';
+                    $group_7 .= '
+                    <tr>
+                        <td>BOOKING STATUS:</td>
+                    </tr>
+                    <trc>    
+                        <td><div class="border">'.$flight_booking_status.'</div></td>
+                    </tr>';
                 }
 
                 if(!empty($flight_schedule_info)){
-                    $group_7 .= '<tr>
-                            <td>SCHEDULE INFO:</td>
-                            <td>'.$flight_schedule_info.'</td>
-                        </tr>';
+                    $group_7 .= '
+                    <tr>
+                        <td>SCHEDULE INFO:</td>
+                    </tr>
+                    <tr>
+                        <td><div class="border">'.$flight_schedule_info.'</div></td>
+                    </tr>';
                 }
 
                 if(!empty($flight_docs_check)){
-                    $group_7 .= '<tr>
-                            <td>DOCS CHECK:</td>
-                            <td>'.$flight_docs_check.'</td>
-                        </tr>';
+                    $group_7 .= '
+                    <tr>
+                        <td>DOCS CHECK:</td>
+                    </tr>
+                    <tr>
+                        <td><div class="border">'.$flight_docs_check.'</div></td>
+                    </tr>';
                 }
 
                 if(!empty($flight_ramp)){
-                    $group_7 .= '<tr>
-                            <td>RAMP (SPECIAL):</td>
-                            <td>'.$flight_ramp.'</td>
-                        </tr>';
+                    $group_7 .= '
+                    <tr>
+                        <td>RAMP (SPECIAL):</td>
+                    </tr>
+                    <tr>
+                        <td><div class="border">'.$flight_ramp.'</div></td>
+                    </tr>';
                 }
 
                 if(!empty($flight_other)){
-                    $group_7 .= '<tr>
-                            <td>OTHERS:</td>
-                            <td>'.$flight_other.'</td>
-                        </tr>';
+                    $group_7 .= '
+                    <tr>
+                        <td>OTHERS:</td>
+                    </tr>
+                    <tr>
+                        <td><div class="border">'.$flight_other.'</div></td>
+                    </tr>';
                 }
 
                 $group_7    .= '</tbody></table>';
@@ -1910,34 +1934,25 @@ class FlightCommController extends Controller
             }
         //Group 10 end
         $flight->save();
+        if (!empty($group_first) || !empty($second_group) || !empty($group_3) || !empty($group_4)|| !empty($group_5) || !empty($group_6) || !empty($group_7) || !empty($group_8) || !empty($group_9) || !empty($group_10)) {
+            $data = [
+                'flight_id' => $request->flight_id,
+                'sender_id' => Auth::user()->id,
+                'other' => "<div class='p-1 rounded'>$group_first$second_group$group_3$group_4$group_5$group_6$group_7$group_8$group_9$group_10</div>",
+                'message_from'  =>  'CHECK IN'
+            ];
 
-        $data = [
-            'flight_id' => $request->flight_id,
-            'sender_id' => Auth::user()->id,
-            'other' => "<div class='p-1 rounded'>
-                    $group_first
-                    $second_group
-                    $group_3
-                    $group_4
-                    $group_5
-                    $group_6
-                    $group_7
-                    $group_8
-                    $group_9
-                    $group_10
-            </div>"
-        ];
-
-        $chat = Chat::create($data);
-        if (!empty($chat)) {
-            $users = User::select('id')->get();
-            foreach ($users as $key => $user) {
-                // $is_seen    =   0;
-                if (Auth::user()->id != $user->id) {
-                    ChatRecipient::create([
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $user->id,
-                    ]);
+            $chat = Chat::create($data);
+            if (!empty($chat)) {
+                $users = User::select('id')->get();
+                foreach ($users as $key => $user) {
+                    // $is_seen    =   0;
+                    if (Auth::user()->id != $user->id) {
+                        ChatRecipient::create([
+                            'chat_id' => $chat->id,
+                            'recipient_id' => $user->id,
+                        ]);
+                    }
                 }
             }
         }
@@ -2108,7 +2123,8 @@ class FlightCommController extends Controller
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
-            'other' => "<div class='p-1 rounded'>$group</div>"
+            'other' => "<div class='p-1 rounded'>$group</div>",
+            'message_from'  =>  'SSR'
         ];
 
 
@@ -2188,7 +2204,8 @@ class FlightCommController extends Controller
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
-            'other' => "<div class='p-1 rounded'>$group</div>"
+            'other' => "<div class='p-1 rounded'>$group</div>",
+            'message_from'  =>  'ARR',
         ];
 
         if ($arr_exist) {
@@ -2265,8 +2282,6 @@ class FlightCommController extends Controller
         $flight_id = $request->flight_id;
 
         $dsr_exits = Dsr::where('flight_id', $flight_id)->first();
-
-        
 
         $group   =   "";
 
@@ -2396,7 +2411,8 @@ class FlightCommController extends Controller
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
-            'other' => "<div class='p-1 rounded'>$group</div>"
+            'other' => "<div class='p-1 rounded'>$group</div>",
+            'message_from'  =>  'DSR'
         ];
 
         $chat = Chat::create($data);
@@ -2525,7 +2541,8 @@ class FlightCommController extends Controller
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
-            'other' => "<div class='p-1 rounded'>$group</div>"
+            'other' => "<div class='p-1 rounded'>$group</div>",
+            'message_from'  =>  'FHR'
         ];
 
 
@@ -2620,7 +2637,8 @@ class FlightCommController extends Controller
         $data = [
             'flight_id' => $flight_id, // User's specific flight ID
             'sender_id' => Auth::user()->id,
-            'other' => "<div class='p-1 rounded'>$group</div>"
+            'other' => "<div class='p-1 rounded'>$group</div>",
+            'message_from'  =>  'OCC'
         ];
         $chat = Chat::create($data);
         if (!empty($chat)) {
@@ -4014,26 +4032,29 @@ $mhb_dhr
             $trc->save();
         }
 
-        $data = [
-            'flight_id' => $request->flight_id,
-            'sender_id' => Auth::user()->id,
-            'other' => "<div class='p-1 rounded'>
-                $group_1
-                $group_2
-                $group_3
-             </div>"
-        ];
+        if (!empty($group_1) || !empty($group_2) || !empty($group_3)) {
+            $data = [
+                'flight_id' => $request->flight_id,
+                'sender_id' => Auth::user()->id,
+                'other' => "<div class='p-1 rounded'>
+                    $group_1
+                    $group_2
+                    $group_3
+                 </div>",
+                 'message_from' =>  'TRC'
+            ];
 
-        $chat = Chat::create($data);
-        if (!empty($chat)) {
-            $users = User::select('id')->get();
-            foreach ($users as $key => $user) {
-                // $is_seen    =   0;
-                if (Auth::user()->id != $user->id) {
-                    ChatRecipient::create([
-                        'chat_id' => $chat->id,
-                        'recipient_id' => $user->id,
-                    ]);
+            $chat = Chat::create($data);
+            if (!empty($chat)) {
+                $users = User::select('id')->get();
+                foreach ($users as $key => $user) {
+                    // $is_seen    =   0;
+                    if (Auth::user()->id != $user->id) {
+                        ChatRecipient::create([
+                            'chat_id' => $chat->id,
+                            'recipient_id' => $user->id,
+                        ]);
+                    }
                 }
             }
         }
