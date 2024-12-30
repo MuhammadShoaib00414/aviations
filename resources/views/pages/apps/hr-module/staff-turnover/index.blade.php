@@ -46,7 +46,7 @@
                     <h4 class="text-muted">Filter Criteria</h4>
                     <hr class="m-0">
                     <div class="col-lg-2 col-sm-6 mt-4">
-                        <label class="mb-0 ps-5 w-65px">Airport</label>
+                        <label class="mb-0 ps-2 w-65px">Airport</label>
                         <select class="multiselect" name="airport[]" multiple="multiple">
                             @foreach ($airports as $airport)
                             <option value="{{ $airport->id }}"
@@ -91,7 +91,7 @@
                     </div>
                     <div class="col-lg-2 col-sm-6 mt-4">
                         <div>
-                            <label class="mb-0 ps-4 w-65px">Year</label>
+                            <label class="mb-0 ps-2 w-65px">Year</label>
                         </div>
                         <div class="d-flex">
                             <select id="yearSelect" name="year[]" class="multiselect input rounded h-25px" multiple>
@@ -104,8 +104,8 @@
                         </div>
                     </div>
                     <div class="col-lg-2 col-sm-6 mt-4 d-flex justify-content-center align-items-center flex-column">
-                        <label class="mb-0 ps-5 w-100">Period</label>
-                        <select class="input rounded h-25px" id="tabSelector" name="period" style="width: 90%">
+                        <label class="mb-0 ps-2 w-100">Period</label>
+                        <select class="input rounded h-25px" id="tabSelector" name="period">
                             <option value="yearly" {{ $defaultPeriod == 'yearly' ? 'selected' : '' }}>Yearly</option>
                             <option value="quarterly" {{ $defaultPeriod == 'quarterly' ? 'selected' : '' }}>Quarterly</option>
                             <option value="monthly" {{ $defaultPeriod == 'monthly' ? 'selected' : '' }}>Monthly</option>
@@ -142,9 +142,7 @@
             </div>
         </form>
     </div>
-
     <div class="row mt-2">
-
     </div>
     <div class="data-table table-responsive  ">
         <table class="table  dataTable mt-4 tableStandard">
@@ -222,7 +220,7 @@
             selectAll: true,
             placeholder: 'Select options',
             selectAllText: 'Select All',
-            maxHeight: 200,
+            maxHeight: 215,
             buttonWidth: '100%'
         });
 

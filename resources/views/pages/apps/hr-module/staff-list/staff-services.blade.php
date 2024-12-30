@@ -63,6 +63,11 @@
             margin-right: 8px !important;
             margin-left: 7px !important;
         }
+        #kt_table_handling_airline_service_1 tr,
+        #kt_table_handling_airline_service_2 tr{
+            background-color: white !important;
+            height: 33px;
+        }
     </style>
 
     @section('title')
@@ -102,8 +107,8 @@
         @include('pages.apps.hr-module.staff-list.profile.employee-header')
     @endif
     {{ Form::close() }}
-    <div class="d-flex justify-content-start w-100">
-        <button type="button" id="toggleButton" class="blueBtn p-2" onclick="toggleTables()">Edit <i
+    <div class="d-flex justify-content-end w-100 mt-2">
+        <button type="button" id="toggleButton" class="submitButton h-30px submitButton-yellow d-flex justify-content-between align-items-center text-nowrap px-1 float-end mx-0 my-0" onclick="toggleTables()">Edit <i
                 class="fa-edit fa-solid"></i> </button>
     </div>
     @php
@@ -129,6 +134,13 @@
         $staffservices = \App\Models\Admin\Service::whereIn('id', values: $checkstaffServices)->get();  
         $services = \App\Models\Admin\Service::whereIn('id', $staff_sla)->get();  
     @endphp
+            @if(\Auth::user()->type === 'admin')
+            <div class="d-flex justify-content-end w-100">
+                <button type="button" id="submitSelection"
+                    class="submitButton h-30px submitButton-green d-flex justify-content-between me-0 align-items-center d-none">Save
+                    <i class="fa-save fa-solid"></i></button>
+            </div>
+        @endif
     <div class="data-table table-responsive align-middle">
         <!-- <table class="table mt-4 align-middle table tableStandard" id="kt_table_handling_airline_service_1"
             style="display: table;">
@@ -147,18 +159,18 @@
             </thead>
             <tbody id="airline_service_body"></tbody>
         </table> -->
-        <table class="table mt-4 align-middle table tableStandard" id="kt_table_handling_airline_service_1">
+        <table class="table mt-2 align-middle table tableStandard" id="kt_table_handling_airline_service_1">
             <thead>
                 <tr>
-                    <th class="text-center">No</th>
-                    <th class="text-center">Airline</th>
-                    <th class="text-center">Name</th>
-                    <th class="text-center">IATA</th>
-                    <th class="text-center">ICAO</th>
-                    <th class="text-center">Airport</th>
+                    <th class="text-center text-nowrap align-middle px-2">No</th>
+                    <th class="text-center text-nowrap align-middle px-2">Airline</th>
+                    <th class="text-center text-nowrap align-middle px-2">Name</th>
+                    <th class="text-center text-nowrap align-middle px-2">IATA</th>
+                    <th class="text-center text-nowrap align-middle px-2">ICAO</th>
+                    <th class="text-center text-nowrap align-middle px-2">Airport</th>
                 
                     @foreach($staffservices as $service)
-                        <th class="text-center">{{ $service->abbr }}</th>
+                        <th class="text-center text-nowrap align-middle px-2">{{ $service->abbr }}</th>
                     @endforeach
                 </tr>
             </thead>
@@ -258,18 +270,18 @@
                 @endforelse
             </tbody>
         </table>
-        <table class="table mt-4 align-middle table tableStandard" id="kt_table_handling_airline_service_2"
+        <table class="table mt-2 align-middle table tableStandard" id="kt_table_handling_airline_service_2"
             style="display: none;">
             <thead>
                 <tr>
-                    <th class="text-center">No</th>
-                    <th class="text-center">Airline</th>
-                    <th class="text-center">Name</th>
-                    <th class="text-center">IATA</th>
-                    <th class="text-center">ICAO</th>
-                    <th class="text-center">Airport</th>
+                    <th class="text-center text-nowrap align-middle px-2">No</th>
+                    <th class="text-center text-nowrap align-middle px-2">Airline</th>
+                    <th class="text-center text-nowrap align-middle px-2">Name</th>
+                    <th class="text-center text-nowrap align-middle px-2">IATA</th>
+                    <th class="text-center text-nowrap align-middle px-2">ICAO</th>
+                    <th class="text-center text-nowrap align-middle px-2">Airport</th>
                     @foreach($services as $service)
-                        <th class="text-center">{{ $service->abbr }}</th>
+                        <th class="text-center text-nowrap align-middle px-2">{{ $service->abbr }}</th>
                     @endforeach
                 </tr>
             </thead>
@@ -371,14 +383,6 @@
                 @endforelse
             </tbody>
         </table>
-
-        @if(\Auth::user()->type === 'admin')
-            <div class="d-flex justify-content-end w-100">
-                <button type="button" id="submitSelection"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center d-none">Save
-                    <i class="fa-save fa-solid"></i></button>
-            </div>
-        @endif
     </div>
 
 

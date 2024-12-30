@@ -699,12 +699,14 @@
             // Toggle visibility
             if (table1.style.display === "none") {
                 table1.style.display = "table";  // Show table1
+                table1.classList.add('d-inline-block');
                 table2.style.display = "none";   // Hide table2
 
                 $('#submitSelection').removeClass('d-none');
 
             } else {
                 table1.style.display = "none";   // Hide table1
+                table1.classList.remove('d-inline-block');
                 table2.style.display = "table";  // Show table2
                 $('#submitSelection').addClass('d-none');
 

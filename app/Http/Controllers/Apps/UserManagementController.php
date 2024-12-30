@@ -53,8 +53,12 @@ class UserManagementController extends Controller
         $roles = ModelsRole::all();
 
         // Filter roles to exclude specific patterns
+        // $filteredRoles = $roles->filter(function ($role) {
+        //     return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name);
+        // });
+
         $filteredRoles = $roles->filter(function ($role) {
-            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name);
+            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
         });
 
         // Query employees with filters
@@ -294,58 +298,54 @@ class UserManagementController extends Controller
     public function updateUserType(Request $request, $id)
     {
         $employee = Employee::findOrFail($id);
-        // $selectedAction = $request->input('user_actions');
         $roleId = $request->input('privilege');
         $permissions = $request->input('permissions', []);
-
+    
         // Ensure permissions are valid
         $permissions = array_filter($permissions, function ($permission) {
             return is_numeric($permission) && Permission::find($permission);
         });
         $permissions = $permissions ?: []; // Default to empty array
-
-        // // Handle special actions
-        // if ($selectedAction) {
-        //     return $this->handleSpecialActions($employee, $selectedAction, $request);
-        // }
-
+    
         // Validate role
         if (!$roleId) {
             Flasher::addError('No valid role selected.');
             return response()->json(['success' => false, 'flash' => true]);
         }
-
+    
         $role = Role::find($roleId);
         if (!$role) {
             Flasher::addError('Invalid role selected.');
             return response()->json(['success' => false, 'flash' => true]);
         }
-
+    
         // Check if permissions have changed
         $currentPermissions = $role->permissions->pluck('id')->toArray();
         $permissionsChanged = !empty(array_diff($permissions, $currentPermissions)) ||
             !empty(array_diff($currentPermissions, $permissions));
-
+    
         if (!$permissionsChanged) {
             $user = $employee->user;
             $user->type = $role->name;
             $user->syncRoles([$role->name]);
             $user->save();
-
+    
             Flasher::addSuccess('Existing role assigned successfully.');
             return response()->json(['success' => true, 'flash' => true]);
         }
-
+    
         // Create a new dynamic role if permissions changed
         $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
         $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
-        $newRole->syncPermissions(array_merge($currentPermissions, $permissions));
-
+        
+        // Use only the new permissions instead of merging with current permissions
+        $newRole->syncPermissions($permissions);
+    
         $user = $employee->user;
         $user->type = $role->name;
         $user->syncRoles([$newRole->name]);
         $user->save();
-
+    
         Flasher::addSuccess('New role created and assigned successfully.');
         return response()->json([
             'success' => true,

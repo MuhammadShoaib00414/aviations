@@ -925,6 +925,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Monthly Statics' => [
                     'View'
                 ],
+                'Operation Flight List' => [
+                    'View'
+                ],
                 'OPS Report' => [
                     'View'
                 ],

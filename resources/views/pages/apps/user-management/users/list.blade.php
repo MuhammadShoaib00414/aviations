@@ -67,6 +67,7 @@
                             @endforeach
                         </select>
                     </div>
+                    
                 </div>
             </div>
             <div class="card-footer p-3">
@@ -180,7 +181,6 @@
                     <th class="text-center align-middle text-nowrap px-5">Position</th>
                     <th class="text-center align-middle text-nowrap px-5">Status</th>
                     <th class="text-center align-middle text-nowrap px-5">Privilige</th>
-                    <th class="text-center align-middle text-nowrap px-5">Modules</th>
                     <th class="text-center align-middle text-nowrap px-5">Action</th>
                 </tr>
             </thead>
@@ -242,9 +242,6 @@
                                 data-user-id="{{ $employee->user->id }}">Save</button>
 
                         </div>
-                    </td>
-                    <td class="text-center align-middle text-nowrap px-5">
-                        <span class="badge badge-primary rounded-pill">12</span>
                     </td>
                     <td class="text-center align-middle text-nowrap px-5">
                         <div class="d-flex justify-content-center align-items-center">

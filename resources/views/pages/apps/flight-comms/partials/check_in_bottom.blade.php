@@ -8,8 +8,7 @@
                             <th colspan="1" class="table-heading-conf border-bottom py-0 border-dark fw-semibold ">
                                 A/C REG</th>
                             <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap"></th>
-                            <th colspan="2"
-                                class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap text-center">
+                            <th colspan="2" class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap text-center">
                                 {{ $flight_details['aircraft']['name'] }}
                             </th>
                             <th class="fs-8 border-bottom py-0 border-dark fw-semibold text-nowrap"></th>
@@ -77,9 +76,36 @@
                         </tr>
                     </thead>
                     <tbody>
+                        @if(!empty($flight_details['aircraft']))
+                        <tr class="h-30px">
+                            <td class=" text-dark fs-8">CAP</td>
+                            <td class="border-0 text-center">
+                                <input type="text" name="config_a" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                    value="{{ $flight_details['aircraft']['config_a'] }}" id="aircraft_config_a">
+                            </td>
+                            <td class="border-0 text-center">
+                                <input type="text" name="config_c" autocomplete="off"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                    value="{{ $flight_details['aircraft']['config_c'] }}" id="aircraft_config_c">
+                            </td>
+                            <td class="border-0 text-center">
+                                <input type="text" name="config_w" autocomplete="off"
+                                    class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8"
+                                    value="{{ $flight_details['aircraft']['config_w'] }}" id="aircraft_config_w">
+                            </td>
+                            @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
+                                <td class="border-0 text-center">
+                                    <input type="text" name="config_y" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['aircraft']['config_y'] }}" id="aircraft_config_y1">
+                                </td>
+                            @else
+                                <td class="border-0 text-center">
+                                    <input type="text" name="config_y" autocomplete="off" class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-40px  fs-8" value="{{ $flight_details['aircraft']['config_y'] }}" id="aircraft_config_y2">
+                                </td>
+                            @endif
+                        </tr>
+                        @endif
                         <tr>
                             <td class=" text-dark fs-8">CFG</td>
-
                             <td class="border-0 text-center">
                                 @if ($flight_details['flight']['capacity_f'] != null)
                                 <input type="text" name="cfg_capacity_a" autocomplete="off"
@@ -152,7 +178,6 @@
 
                             @endif
 
-
                             @if ($flight_details['airline']['flag_mvt_ldm'] == 1)
                                 @if($flight_details['flight']['capacity_y'] != null)
                                 <td class="border-0 text-center">
@@ -193,7 +218,6 @@
                                 @endif
                             @endif
                         </tr>
-
                     </tbody>
                 </table>
 
@@ -1650,7 +1674,7 @@
                             <td class="border-0 text-center">
                                 <input type="text" name="pax_adults_actual" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="{{ $flight_details['flight']['pax_adults_actual'] }}"
+                                    value="{{ $flight_details['flight']['pax_adults_actual'] }}" placeholder="-"
                                     id="pax_adults_actual">
 
                                 @php
@@ -1664,7 +1688,7 @@
                             <td class="border-0 text-center">
                                 <input type="text" name="pax_m_actual" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="{{ $flight_details['flight']['pax_m_actual'] }}" id="pax_m_actual">
+                                    value="{{ $flight_details['flight']['pax_m_actual'] }}" id="pax_m_actual" placeholder="-">
 
                                 @php
                                     $pax_type_row1_total += is_numeric($flight_details['flight']['pax_m_actual'])
@@ -1676,7 +1700,7 @@
 
                                 <input type="text" name="pax_f_actual" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="{{ $flight_details['flight']['pax_f_actual'] }}" id="pax_f_actual">
+                                    value="{{ $flight_details['flight']['pax_f_actual'] }}" id="pax_f_actual" placeholder="-">
                                 @php
                                     $pax_type_row1_total += is_numeric($flight_details['flight']['pax_f_actual'])
                                         ? $flight_details['flight']['pax_f_actual']
@@ -1688,7 +1712,7 @@
 
                                 <input type="text" name="pax_ch_actual" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="{{ $flight_details['flight']['pax_ch_actual'] }}" id="pax_ch_actual">
+                                    value="{{ $flight_details['flight']['pax_ch_actual'] }}" id="pax_ch_actual" placeholder="-">
                                 @php
                                     $pax_type_row1_total += is_numeric($flight_details['flight']['pax_ch_actual'])
                                         ? $flight_details['flight']['pax_ch_actual']
@@ -1708,14 +1732,14 @@
                                 <input type="text" name="pax_inf_actual_pax" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
                                     value="{{ $flight_details['flight']['pax_inf_actual'] }}"
-                                    id="pax_inf_actual_pax">
+                                    id="pax_inf_actual_pax" placeholder="-">
 
                             </td>
                             <td class="border-0 text-center">
 
                                 <input type="text" name="text" autocomplete="off"
                                     class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                    value="">
+                                    value="" placeholder="-">
 
                             </td>
                         </tr>
@@ -2050,7 +2074,7 @@
 
                             <input type="text" name="oa" autocomplete="off"
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['zone_seating']['oa'] }}" id="oa">
+                                value="{{ $flight_details['flight']['zone_seating']['oa'] }}" id="oa" placeholder="-">
 
                             @php
                                 $zone_seating_row1_total += is_numeric(
@@ -2065,7 +2089,7 @@
 
                             <input type="text" name="ob" autocomplete="off"
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['zone_seating']['ob'] }}" id="ob">
+                                value="{{ $flight_details['flight']['zone_seating']['ob'] }}" id="ob" placeholder="-">
 
                             @php
                                 $zone_seating_row1_total += is_numeric(
@@ -2080,7 +2104,7 @@
 
                             <input type="text" name="oc" autocomplete="off"
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['zone_seating']['oc'] }}" id="oc">
+                                value="{{ $flight_details['flight']['zone_seating']['oc'] }}" id="oc" placeholder="-">
                             @php
                                 $zone_seating_row1_total += is_numeric(
                                     $flight_details['flight']['zone_seating']['oc'],
@@ -2094,7 +2118,7 @@
 
                             <input type="text" name="od" autocomplete="off"
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['zone_seating']['od'] }}" id="od">
+                                value="{{ $flight_details['flight']['zone_seating']['od'] }}" id="od" placeholder="-">
 
                             @php
                                 $zone_seating_row1_total += is_numeric(
@@ -2109,7 +2133,7 @@
 
                             <input type="text" name="oe" autocomplete="off"
                                 class="border border-dark border-opacity-50 input rounded mb-1 w-40px fs-8 text-center ps-0"
-                                value="{{ $flight_details['flight']['zone_seating']['oe'] }}" id="oe">
+                                value="{{ $flight_details['flight']['zone_seating']['oe'] }}" id="oe" placeholder="-">
                             @php
                                 $zone_seating_row1_total += is_numeric(
                                     $flight_details['flight']['zone_seating']['oe'],
@@ -2422,7 +2446,7 @@
                                 <input type="text" name="cargo_pcs"
                                     value="{{ $flight_details['flight']['cargo_pcs'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="cargo_pcs">
+                                    id="cargo_pcs" placeholder="-">
 
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['cargo_pcs'])
@@ -2436,7 +2460,7 @@
                                 <input type="text" name="cargo"
                                     value="{{ $flight_details['flight']['cargo'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="cargo">
+                                    id="cargo" placeholder="-">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['cargo'])
                                         ? $flight_details['flight']['cargo']
@@ -2449,7 +2473,7 @@
                                 <input type="text" name="baggage_pcs"
                                     value="{{ $flight_details['flight']['baggage_pcs'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="baggage_pcs">
+                                    id="baggage_pcs" placeholder="-">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['baggage_pcs'])
                                         ? $flight_details['flight']['baggage_pcs']
@@ -2462,7 +2486,7 @@
                                 <input type="text" name="baggage"
                                     value="{{ $flight_details['flight']['baggage'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="baggage">
+                                    id="baggage" placeholder="-">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['baggage'])
                                         ? $flight_details['flight']['baggage']
@@ -2475,7 +2499,7 @@
                                 <input type="text" name="mail_pcs"
                                     value="{{ $flight_details['flight']['mail_pcs'] }}" autocomplete="off"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="mail_pcs">
+                                    id="mail_pcs" placeholder="-">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['mail_pcs'])
                                         ? $flight_details['flight']['mail_pcs']
@@ -2488,7 +2512,7 @@
                                 <input type="text" name="mail" autocomplete="off"
                                     value="{{ $flight_details['flight']['mail'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="mail">
+                                    id="mail" placeholder="-">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['mail'])
                                         ? $flight_details['flight']['mail']
@@ -2501,7 +2525,7 @@
                                 <input type="text" name="eic_pcs" autocomplete="off"
                                     value="{{ $flight_details['flight']['eic_pcs'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="eic_pcs">
+                                    id="eic_pcs" placeholder="-">
                                     @php
                                         $payload_total += is_numeric($flight_details['flight']['eic_pcs'])
                                             ? $flight_details['flight']['eic_pcs']
@@ -2515,7 +2539,7 @@
                                 <input type="text" name="eic" autocomplete="off"
                                     value="{{ $flight_details['flight']['eic'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="eic">
+                                    id="eic" placeholder="-">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['eic'])
                                         ? $flight_details['flight']['eic']
@@ -2528,7 +2552,7 @@
                                 <input type="text" name="transit_pcs" autocomplete="off"
                                     value="{{ $flight_details['flight']['transit_pcs'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="transit_pcs">
+                                    id="transit_pcs" placeholder="-">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['transit_pcs'])
                                         ? $flight_details['flight']['transit_pcs']
@@ -2542,7 +2566,7 @@
                                 <input type="text" name="transit" autocomplete="off"
                                     value="{{ $flight_details['flight']['transit'] }}"
                                     class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-55px w-xxl-60px fs-8"
-                                    id="transit">
+                                    id="transit" placeholder="-">
                                 @php
                                     $payload_total += is_numeric($flight_details['flight']['transit'])
                                         ? $flight_details['flight']['transit']

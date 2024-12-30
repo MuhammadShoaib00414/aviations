@@ -127,15 +127,13 @@
 
             Operatortables = $('#kt_table_handling_airlines').DataTable({
                 processing: true,
-                enableExport: true,
-                paging: false,
-                searching: true,
-                lengthChange: false,
-                fixedHeader: {
-                    header: true,
-                    footer: false
-                },
-                scrollX: true,
+            searching: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            dom: 'lfrtip',
+            fixedHeader: true,
+            scrollX: true,   // Enable horizontal scrolling
                 reportName: "Export Handling Airlines Services",
                 ajax: {
                     url: "{{ route('admin.airlines.index') }}",
