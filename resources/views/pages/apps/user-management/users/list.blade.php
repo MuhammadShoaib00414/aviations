@@ -67,7 +67,7 @@
                             @endforeach
                         </select>
                     </div>
-                    
+
                 </div>
             </div>
             <div class="card-footer p-3">
@@ -267,7 +267,6 @@
 
 
                 </tr>
-
                 <tr>
                     <td colspan="13" class="p-0">
                         <div class="data-table table-responsive align-top toggleTable">
@@ -289,6 +288,7 @@
                         </div>
                     </td>
                 </tr>
+
                 @endforeach
 
             </tbody>
@@ -296,20 +296,6 @@
     </div>
     @push('scripts')
     <script>
-        //       $(document).ready(function() {
-        //     // Count header columns
-        //     const headerColumns = $('#userTable thead th').length;
-        //     console.log('Header columns:', headerColumns);
-
-        //     // Count columns in each body row
-        //     $('#userTable tbody tr').each(function(index) {
-        //         const rowColumns = $(this).find('td').length;
-        //         console.log(`Row ${index} columns:`, rowColumns);
-        //     });
-        // });
-
-
-
         $(document).ready(function() {
             $.fn.dataTable.ext.errMode = 'none';
 
@@ -334,39 +320,62 @@
             var employeeId = $(this).data('id');
             var userId = $(this).data('user-id');
             var selectedAction = $(this).val();
-
+            var selectElement = $(this);
             if (selectedAction !== "") {
-                var confirmAction = confirm("Are you sure you want to perform the '" + selectedAction + "' action?");
-                if (confirmAction) {
-                    $.ajax({
-                        url: '/handle-user-action/' + employeeId, // New route
-                        type: 'POST',
-                        data: {
-                            _token: '{{ csrf_token() }}',
-                            employee_id: employeeId,
-                            user_id: userId,
-                            user_actions: selectedAction // Make sure this matches the controller input
-                        },
-                        success: function(response) {
-                            console.log(response);
-                            if (response.success === true) {
-                                // Handle success scenario
-                                // alert('Action performed successfully.');
-                                location.reload();
-                            } else {
-                                // Handle error scenario
-                                alert('Something went wrong. Please try again.');
-                            }
-                        },
-                        error: function(error) {
-                            console.error(error);
-                            alert('An unexpected error occurred.');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "Do you want to perform the '" + selectedAction + "' action?",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, do it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        if (selectedAction === 'View Logs') {
+                            window.location.href = '/user/' + userId + '/logs';
+                            return;
                         }
-                    });
-
-                } else {
-                    $(this).val('');
-                }
+                        $.ajax({
+                            url: '/handle-user-action/' + employeeId,
+                            type: 'POST',
+                            data: {
+                                _token: '{{ csrf_token() }}',
+                                employee_id: employeeId,
+                                user_id: userId,
+                                user_actions: selectedAction
+                            },
+                            success: function(response) {
+                                console.log(response);
+                                if (response.success === true) {
+                                    // Swal.fire(
+                                    //     'Success!',
+                                    //     'Action performed successfully.',
+                                    //     'success'
+                                    // ).then(() => {
+                                    location.reload();
+                                    // });
+                                } else {
+                                    Swal.fire(
+                                        'Error!',
+                                        'Something went wrong. Please try again.',
+                                        'error'
+                                    );
+                                }
+                            },
+                            error: function(error) {
+                                console.error(error);
+                                Swal.fire(
+                                    'Error!',
+                                    'An unexpected error occurred.',
+                                    'error'
+                                );
+                            }
+                        });
+                    } else {
+                        selectElement.val(''); // Reset select value if cancelled
+                    }
+                });
             }
         });
 
@@ -419,42 +428,38 @@
         $(document).ready(function() {
             $(".toggleTable").hide();
 
-            // $(".toggleRow").on("click", function(e) {
-            //     if (!$(e.target).is("select, button, input, label")) {
-            //         const permissionRow = $(this).closest("tr").next().find(".toggleTable");
-            //         $(".toggleTable").not(permissionRow).slideUp(500);
-            //         permissionRow.slideToggle(500);
-            //     }
-            // });
+            // Row click event to toggle the permissions table
             $(".toggleRow").on("click", function(e) {
+                // Ensure the target is not a select, button, or input element
                 if (!$(e.target).is("select, button, input, label")) {
+                    // Get the next row for the current clicked row to toggle
                     const permissionRow = $(this).closest("tr").next().find(".toggleTable");
                     const employeeId = $(this).data("id");
                     const selectedRole = $(this).find('select[name="privilege"]').val();
 
-                    // First close other open tables
+                    // Close all other open permission tables
                     $(".toggleTable").not(permissionRow).slideUp(500);
 
+                    // If the selected role exists, toggle the visibility of the permissions table
                     if (selectedRole) {
-                        // If the permissions table is already visible, hide it
                         if (permissionRow.is(":visible")) {
                             permissionRow.slideUp(500);
                         } else {
-                            // If it's hidden, fetch permissions and show it
+                            // Fetch permissions and display
                             fetchPermissions(selectedRole, employeeId, permissionRow);
                         }
                     }
                 }
             });
 
-            // Modified change handler for role selection
+            // When a role is changed, fetch permissions dynamically (without showing the table yet)
             $('select[name="privilege"]').change(function() {
-                let roleId = $(this).val();
-                let employeeId = $(this).closest("tr").data("id");
+                const roleId = $(this).val();
+                const employeeId = $(this).closest("tr").data("id");
 
                 if (!roleId) return;
 
-                // Only fetch permissions, don't show the table
+                // Fetch permissions for the selected role, without showing the table immediately
                 fetchPermissions(roleId, employeeId, null);
             });
 

@@ -105,7 +105,7 @@ Route::get('email-test', function () {
 //});
 
 Route::post('/detect-delay-code', [DelayCodeController::class, 'detectAndNotifyDelayCode']);
-
+Route::get('/user/{id}/logs', [UserManagementController::class, 'showUserLogs'])->name('usercheck.logs');
 Route::get('/clear-cache', function () {
 
     Artisan::call('config:clear');
@@ -236,7 +236,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/users-admin', [UserManagementController::class, 'userAdminList'])->name('admin-list');
     Route::post('/update-user-type/{id}', [UserManagementController::class, 'updateUserType'])->name('update.user.type');
     Route::post('/handle-user-action/{id}', [UserManagementController::class, 'handleUserAction'])->name('handle.user.action');
-    Route::get('/user/{id}/logs', [UserManagementController::class, 'viewUserLog'])->name('user.logs');
+
+    // Route::get('/user/logs', [UserManagementController::class, 'showUserLogs'])->name('test.logs');
 
     Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions'])->name('get-role-permissions');
 
@@ -251,7 +252,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
         // Route::resource('/hr/staff', StaffController::class);
 
         Route::group(['middleware' => 'auth'], function () {
-            Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff Lists');
+            Route::get('/hr/staff', [StaffController::class, 'index'])->name('staff.index')->middleware('can:Staff List');
             Route::get('get-employee-data', [StaffController::class, 'getEmployeeData'])->name('get-employee-data');
             // ->middleware('can:Staff List Create');
             Route::get('/hr/staff/create', [StaffController::class, 'create'])->name('staff.create')->middleware('can:Add New Staff');
