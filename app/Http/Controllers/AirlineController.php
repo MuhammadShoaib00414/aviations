@@ -53,7 +53,6 @@ class AirlineController extends Controller
                 $currentYear = date('Y');
                 $years = range(2018, $currentYear);
                 $groupByAirport = $request->get('group_by_airport') === 'true';
-                // dd($groupByAirport);
                 $query = Airline::withCount('flights');
 
                 $isFilterApplied = $request->has('airline') || $request->has('airport') ||
@@ -61,31 +60,43 @@ class AirlineController extends Controller
                     $request->has('month') || $request->has('year');
 
                 if (!$isFilterApplied) {
+                    $query = Airline::withCount('flights');
                     $airlines = $query->get();
 
                     $yearlyData = $airlines->map(function ($airline) use ($years) {
                         $airline_name = $airline->name;
                         $icao = $airline->icao;
                         $iata = $airline->iata;
-                        $data = [
-                            'id' => $airline->id,
-                            'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
-                            'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
-                            'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                            'flights_count' => $airline->flights()->count(),
-                        ];
+                        $flights_count = $airline->flights()
+                            ->whereYear('departure_date', date('Y'))
+                            ->count();
 
-                        foreach ($years as $year) {
-                            $yearKey = 'flights_' . $year;
-                            $count = $airline->flights()
-                                ->whereYear('departure_date', $year)
-                                ->count();
-                            $data[$yearKey] = $count;
+                        if ($flights_count > 0) {
+                            $data = [
+                                'id' => $airline->id,
+                                'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
+                                'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
+                                'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
+                                'flights_count' => $flights_count,
+                            ];
+                            $currentYears = date('Y');
+                            $yearss = range(2024, $currentYears);
+
+                            foreach ($yearss as $year) {
+                                $yearKey = 'flights_' . $year;
+                                $count = \DB::table('flights')
+                                    ->whereYear('departure_date', date('Y'))
+                                    ->where('airline_id', $airline->id)
+                                    ->count();
+
+
+                                $data[$yearKey] = $count;
+                            }
+
+                            $data['flights_count'] = (int) $data['flights_' . date('Y')];
+                            return $data;
                         }
-
-                        return $data;
-                    });
-
+                    })->filter()->sortByDesc('flights_count')->values();
                     return response()->json([
                         'data' => $yearlyData,
                     ]);
@@ -103,7 +114,7 @@ class AirlineController extends Controller
                 }
 
 
-                if ($request->has('month') && !empty($request->get('month'))) {
+                if (!$groupByAirport && $request->has('month') && !empty($request->get('month'))) {
                     $selectedMonths = $request->get('month');
                     $query->whereHas('flights', function ($q) use ($selectedMonths) {
                         $q->whereIn(\DB::raw('MONTH(departure_date)'), $selectedMonths);
@@ -116,6 +127,8 @@ class AirlineController extends Controller
 
                     $airlines = $query->get(); // Retrieve all airlines matching query
 
+
+                    // return response()->json(['data' => $dailyData]);
                     $dailyData = $airlines->map(function ($airline) use ($selectedYears, $selectedMonths) {
                         $airlineData = [
                             'id' => $airline->id,
@@ -127,29 +140,167 @@ class AirlineController extends Controller
 
                         foreach ($selectedYears as $year) {
                             foreach ($selectedMonths as $month) {
+                                if ($month < 1 || $month > 12)
+                                    continue; // Validate month
+
                                 $daysInMonth = Carbon::create($year, $month)->daysInMonth;
 
-                                foreach (range(1, $daysInMonth) as $day) {
+                                for ($day = 1; $day <= $daysInMonth; $day++) {
                                     $date = Carbon::create($year, $month, $day);
-                                    $columnKey = $date->format('Y_m_d'); // e.g., 2024_01_01
+                                    $columnKey = $date->format('Y_m_d'); // e.g., "2024_12_01"
 
                                     $flightCount = $airline->flights()
                                         ->whereDate('departure_date', $date->toDateString())
                                         ->count();
 
-                                    $airlineData[$columnKey] = $flightCount; // Assign count to the date column
-                                    $airlineData['flights_count'] += $flightCount; // Increment total flights
+                                    // Add the date-specific column to the airline data
+                                    $airlineData[$columnKey] = $flightCount;
+                                    $airlineData['flights_count'] += $flightCount;
                                 }
                             }
                         }
 
-                        return $airlineData; // Return data for this airline
+                        return $airlineData;
                     });
-
-                    return response()->json([
-                        'data' => $dailyData, // Send daily data to the front-end
-                    ]);
+                    // Return JSON response
+                    return response()->json(['data' => $dailyData]);
                 }
+                // if ($groupByAirport && $request->get('period') === 'daily' && $request->has('year') && $request->has('month')) {
+
+                //     $selectedMonths = $request->get('month');
+                //     $selectedYears = $request->get('year');
+                //     $airlines = $query->get();
+                //     $monthlyData = [];
+                //     $columns = [];
+
+                //     foreach ($airlines as $airline) {
+
+                //         $airlineRow = [
+                //             'id' => $airline->id,
+                //             'name' => '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px image_airline" />',
+                //             'airport_name' => '', // Empty
+                //             'airports' => '', // Empty
+                //             'flights_count' => '', // Empty
+                //         ];
+
+                //         // Add columns dynamically for each week
+                //         foreach ($selectedYears as $year) {
+                //             foreach ($selectedMonths as $month) {
+                //                 $daysInMonth = Carbon::create($year, $month)->daysInMonth;
+
+                //                 foreach (range(1, $daysInMonth) as $day) {
+                //                     $date = Carbon::create($year, $month, $day);
+                //                     $columnKey = $date->format('Y_m_d'); // e.g., 2024_01_01
+                //                     $airlineRow[$daysInMonth] = ''; // Set empty value for the first row
+                //                 }
+                //             }
+                //         }
+
+                //         $monthlyData[] = $airlineRow; // Add the airline header row
+
+
+                //         $airlineTotalRow = [
+                //             'id' => '',
+                //             'name' => '', // Empty
+                //             'airport_name' => '<strong>Total</strong>',
+                //             'airports' => '', // Empty
+                //             'flights_count' => 0, // Total flights for this airline
+                //         ];
+
+                //         foreach ($selectedYears as $year) {
+                //             foreach ($selectedMonths as $month) {
+                //                 $daysInMonth = Carbon::create($year, $month)->daysInMonth;
+
+                //                 foreach (range(1, $daysInMonth) as $day) {
+                //                     $date = Carbon::create($year, $month, $day);
+                //                     $columnKey = $date->format('Y_m_d'); // e.g., 2024_01_01
+
+                //                     $airlineTotalRow[$columnKey] = 0; // Initialize totals for each month
+                //                 }
+                //             }
+                //         }
+
+                //         if ($request->has('airport') && !empty($request->get('airport'))) {
+                //             $query->whereHas('flights', function ($q) use ($request) {
+                //                 $q->whereIn('departure_airport_id', $request->get('airport'));
+                //             });
+                //         }
+
+                //         // Add rows for each airport under the airline
+                //         $airportIds = ClientAirportAirlineMapping::where('airline_id', $airline->id)
+                //             ->pluck('airport_id');
+                //         if ($request->has('airport') && !empty($request->get('airport'))) {
+                //             $airports = Airport::whereIn('id', $request->get('airport'))->get();
+                //         } else {
+                //             $airports = Airport::whereIn('id', $airportIds)->get();
+                //         }
+
+                //         foreach ($airports as $airport) {
+                //             $airportRow = [
+                //                 'id' => $airport->id,
+                //                 'name' => '',
+                //                 'airport_name' => $airport->name,
+                //                 'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
+                //                 'flights_count' => 0,
+                //             ];
+
+                //             foreach ($selectedYears as $year) {
+                //                 foreach ($selectedMonths as $month) {
+                //                     $daysInMonth = Carbon::create($year, $month)->daysInMonth;
+
+                //                     foreach (range(1, $daysInMonth) as $day) {
+                //                         $date = Carbon::create($year, $month, $day);
+                //                         $columnKey = $date->format('Y_m_d'); // e.g., 2024_01_01
+
+                //                         $count = $airline->flights()
+                //                             ->where(function ($query) use ($airport, $request) {
+                //                                 if ($request->get('type') === 'Departure') {
+                //                                     $query->where('departure_airport_id', $airport->id);
+                //                                 } elseif ($request->get('type') === 'Arrival') {
+                //                                     $query->where('arrival_airport_id', $airport->id);
+                //                                 } else {
+                //                                     $query->where(function ($q) use ($airport) {
+                //                                         $q->where('departure_airport_id', $airport->id)
+                //                                             ->orWhere('arrival_airport_id', $airport->id);
+                //                                     });
+                //                                 }
+                //                             })
+                //                             ->whereDate('departure_date', $date->toDateString())
+                //                             ->count();
+
+                //                         if ($count > 0) {
+                //                             $airportRow[$columnKey] = $count;
+                //                             $airportRow['flights_count'] += $count;
+                //                             $airlineTotalRow[$columnKey] += $count;
+                //                         }
+                //                     }
+                //                 }
+                //             }
+
+                //             if ($airportRow['flights_count'] > 0) {
+                //                 $airlineTotalRow['flights_count'] += $airportRow['flights_count']; // Add airport's total to airline's total
+                //                 $airportRow['flights_count'] = '<strong>' . $airportRow['flights_count'] . '</strong>';
+                //                 $monthlyData[] = $airportRow;
+                //             }
+                //         }
+                //         $airlineTotalRow['name'] = '<strong>' . $airlineTotalRow['name'] . '</strong>';
+                //         $airlineTotalRow['airport_name'] = '<strong>' . $airlineTotalRow['airport_name'] . '</strong>';
+                //         $airlineTotalRow['flights_count'] = '<strong>' . $airlineTotalRow['flights_count'] . '</strong>';
+
+
+                //         if (intval(str_replace('<strong>', '', str_replace('</strong>', '', $airlineTotalRow['flights_count']))) > 0) {
+                //             $monthlyData[] = $airlineTotalRow; // Add the airline total row
+                //         } else {
+                //             $airlineRow['name'] = '';
+                //             $monthlyData[] = $airlineRow;
+                //         }
+                //     }
+
+                //     return response()->json([
+                //         'data' => $monthlyData,
+                //         'all_columns' => $columns
+                //     ]);
+                // }
                 if ($groupByAirport && $request->get('period') === 'daily' && $request->has('year') && $request->has('month')) {
 
                     $selectedMonths = $request->get('month');
@@ -159,16 +310,16 @@ class AirlineController extends Controller
                     $columns = [];
 
                     foreach ($airlines as $airline) {
-
+                        // Initialize the row for this airline
                         $airlineRow = [
                             'id' => $airline->id,
-                            'name' => '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px" />',
+                            'name' => '',
                             'airport_name' => '', // Empty
                             'airports' => '', // Empty
                             'flights_count' => '', // Empty
                         ];
 
-                        // Add columns dynamically for each week
+                        // Add columns dynamically for each day in the selected months/years
                         foreach ($selectedYears as $year) {
                             foreach ($selectedMonths as $month) {
                                 $daysInMonth = Carbon::create($year, $month)->daysInMonth;
@@ -176,14 +327,36 @@ class AirlineController extends Controller
                                 foreach (range(1, $daysInMonth) as $day) {
                                     $date = Carbon::create($year, $month, $day);
                                     $columnKey = $date->format('Y_m_d'); // e.g., 2024_01_01
-                                    $airlineRow[$daysInMonth] = ''; // Set empty value for the first row
+                                    $airlineRow[$columnKey] = ''; // Set empty value for the first row
                                 }
                             }
                         }
 
-                        $monthlyData[] = $airlineRow; // Add the airline header row
+                        // Calculate total flights count for the airline across all selected months and years
+                        $totalFlightsCount = 0;
+                        foreach ($selectedYears as $year) {
+                            foreach ($selectedMonths as $month) {
+                                $daysInMonth = Carbon::create($year, $month)->daysInMonth;
 
+                                foreach (range(1, $daysInMonth) as $day) {
+                                    $date = Carbon::create($year, $month, $day);
+                                    $columnKey = $date->format('Y_m_d'); // e.g., 2024_01_01
 
+                                    // Calculate flights count for the specific day
+                                    $totalFlightsCount += $airline->flights()
+                                        ->whereDate('departure_date', $date->toDateString())
+                                        ->count();
+                                }
+                            }
+                        }
+
+                        // Only show the airline logo if there are flights
+                        if ($totalFlightsCount > 0) {
+                            $airlineRow['name'] = '<img src="/storage/airline_img/' . $airline->picture . '" class="mh-35px mw-80px image_airline" />';
+                            $monthlyData[] = $airlineRow; // Add the airline row if there are flights
+                        }
+
+                        // Initialize the airline total row (if there are flights)
                         $airlineTotalRow = [
                             'id' => '',
                             'name' => '', // Empty
@@ -205,12 +378,6 @@ class AirlineController extends Controller
                             }
                         }
 
-                        if ($request->has('airport') && !empty($request->get('airport'))) {
-                            $query->whereHas('flights', function ($q) use ($request) {
-                                $q->whereIn('departure_airport_id', $request->get('airport'));
-                            });
-                        }
-
                         // Add rows for each airport under the airline
                         $airportIds = ClientAirportAirlineMapping::where('airline_id', $airline->id)
                             ->pluck('airport_id');
@@ -225,7 +392,7 @@ class AirlineController extends Controller
                                 'id' => $airport->id,
                                 'name' => '',
                                 'airport_name' => $airport->name,
-                                'airports' => '<span class="bgLightYellow text-center">' . $airport->iata_code . '</span>',
+                                'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
 
@@ -237,12 +404,6 @@ class AirlineController extends Controller
                                         $date = Carbon::create($year, $month, $day);
                                         $columnKey = $date->format('Y_m_d'); // e.g., 2024_01_01
 
-                                        // Count flights for the airport in the given week
-                                        // $count = $airline->flights()
-                                        //     ->where(function ($query) use ($airport) {
-                                        //         $query->where('departure_airport_id', $airport->id)
-                                        //               ->orWhere('arrival_airport_id', $airport->id);
-                                        //     })
                                         $count = $airline->flights()
                                             ->where(function ($query) use ($airport, $request) {
                                                 if ($request->get('type') === 'Departure') {
@@ -259,22 +420,29 @@ class AirlineController extends Controller
                                             ->whereDate('departure_date', $date->toDateString())
                                             ->count();
 
-                                        $airportRow[$columnKey] = $count;
-                                        $airportRow['flights_count'] += $count; // Add to the airport's total
-                                        $airlineTotalRow[$columnKey] += $count; // Add to the airline's total
+                                        if ($count > 0) {
+                                            $airportRow[$columnKey] = $count;
+                                            $airportRow['flights_count'] += $count;
+                                            $airlineTotalRow[$columnKey] += $count;
+                                        }
                                     }
                                 }
                             }
 
-                            $airlineTotalRow['flights_count'] += $airportRow['flights_count']; // Add airport's total to airline's total
-                            $monthlyData[] = $airportRow;
+                            if ($airportRow['flights_count'] > 0) {
+                                $airlineTotalRow['flights_count'] += $airportRow['flights_count']; // Add airport's total to airline's total
+                                $airportRow['flights_count'] = '<strong>' . $airportRow['flights_count'] . '</strong>';
+                                $monthlyData[] = $airportRow;
+                            }
                         }
 
-                        $airlineTotalRow['name'] = '<strong>' . $airlineTotalRow['name'] . '</strong>';
-                        $airlineTotalRow['airport_name'] = '<strong>' . $airlineTotalRow['airport_name'] . '</strong>';
-                        $airlineTotalRow['flights_count'] = '<strong>' . $airlineTotalRow['flights_count'] . '</strong>';
-
-                        $monthlyData[] = $airlineTotalRow; // Add the airline total row
+                        // Add the airline total row if its flight count is greater than 0
+                        if ($airlineTotalRow['flights_count'] > 0) {
+                            $airlineTotalRow['name'] = '<strong>' . $airlineTotalRow['name'] . '</strong>';
+                            $airlineTotalRow['airport_name'] = '<strong>' . $airlineTotalRow['airport_name'] . '</strong>';
+                            $airlineTotalRow['flights_count'] = '<strong>' . $airlineTotalRow['flights_count'] . '</strong>';
+                            $monthlyData[] = $airlineTotalRow; // Add the airline total row if there are flights
+                        }
                     }
 
                     return response()->json([
@@ -282,6 +450,7 @@ class AirlineController extends Controller
                         'all_columns' => $columns
                     ]);
                 }
+
                 if (!$groupByAirport && $request->get('period') === 'weekdays' && $request->has('month') && $request->has('year')) {
                     $selectedMonths = $request->get('month');
                     $selectedYears = $request->get('year');
@@ -333,18 +502,16 @@ class AirlineController extends Controller
                 }
                 if (!$groupByAirport && $request->get('period') === 'weekly' && $request->has('year') && $request->has('month')) {
                     $selectedMonths = $request->get('month');
-                    // $selectedYear = $request->get('year')[0];
                     $selectedYears = $request->get('year');
-                    $airlines = Airline::withCount('flights')->get();
-
+                    $airlines = $query->get();
                     $columns = [];
 
-                    $weeklyData = $airlines->map(function ($airline) use ($selectedMonths, $selectedYears, &$columns): array {
-
+                    $weeklyData = $airlines->map(function ($airline) use ($selectedMonths, $selectedYears, &$columns): ?array {
                         $airline_name = $airline->name;
                         $icao = $airline->icao;
                         $iata = $airline->iata;
 
+                        // Initialize the data array with the airline details
                         $data = [
                             'id' => $airline->id,
                             'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
@@ -353,40 +520,54 @@ class AirlineController extends Controller
                             'flights_count' => 0,
                         ];
 
+                        // Loop over the selected years and months to generate weekly data
                         foreach ($selectedYears as $year) {
                             foreach ($selectedMonths as $month) {
+                                // Get the number of days in the month
                                 $daysInMonth = cal_days_in_month(CAL_GREGORIAN, $month, $year);
                                 $firstDayOfMonth = Carbon::create($year, $month, 1);
                                 $weeksInMonth = ceil(($daysInMonth + $firstDayOfMonth->dayOfWeek) / 7);
 
+                                // Loop over the weeks in the month
                                 for ($week = 1; $week <= $weeksInMonth; $week++) {
-                                    $startOfWeek = $firstDayOfMonth->copy()->addWeeks($week - 1)->startOfWeek();
-                                    $endOfWeek = $startOfWeek->copy()->endOfWeek();
+                                    // Calculate the start of the week
+                                    $startOfWeek = $firstDayOfMonth->copy()->addDays(($week - 1) * 7);
+                                    $endOfWeek = $startOfWeek->copy()->addDays(6);
 
+                                    // Ensure the week stays within the month
                                     $startOfWeek = max($startOfWeek, Carbon::create($year, $month, 1));
                                     $endOfWeek = min($endOfWeek, Carbon::create($year, $month, $daysInMonth));
 
-                                    $key = "week_{$month}_{$week}_{$year}";
-                                    $columns[] = $key;
+                                    // Generate the week key (e.g., "week_11_1_2024")
+                                    $weekKey = "week_{$month}_{$week}_{$year}";
+                                    $columns[] = $weekKey; // Add the week key to the columns array
 
+                                    // Generate the title for the week (e.g., "WK 45 (03 Nov - 09 Nov 2024)")
+                                    $title = "WK {$week} ({$startOfWeek->format('d M')} - {$endOfWeek->format('d M Y')})";
+                                    $data[$weekKey] = $title;
+
+                                    // Get the number of flights for the airline in this week
                                     $weeklyCount = $airline->flights()
                                         ->whereBetween('departure_date', [$startOfWeek, $endOfWeek])
                                         ->count();
 
-                                    $data[$key] = $weeklyCount;
-                                    $data['flights_count'] += $weeklyCount;
+                                    // Add the weekly flight count to the data array
+                                    $data[$weekKey] = $weeklyCount;
+                                    $data['flights_count'] += $weeklyCount; // Add to the total flight count for the airline
                                 }
                             }
                         }
 
-                        return $data;
-                    });
+                        return $data['flights_count'] > 0 ? $data : null; // Only include airlines with flights
+                    })->filter()->values();
 
-
+                    // Return the data response with weekly data and columns
                     return response()->json([
                         'data' => $weeklyData,
-                        'all_columns' => $columns
+                        'all_columns' => array_unique($columns),
                     ]);
+
+
                 }
                 if ($groupByAirport && $request->get('period') === 'monthly' && $request->has('month') && $request->has('year')) {
                     $selectedMonths = $request->get('month');
@@ -566,20 +747,58 @@ class AirlineController extends Controller
                             $airports = Airport::whereIn('id', $airportIds)->get();
 
                         }
+                        // foreach ($airports as $airport) {
+                        //     $airportRow = [
+                        //         'id' => $airport->id,
+                        //         'name' => '',
+                        //         'airport_name' => $airport->name,
+                        //         'airports' => '<span class="bgLightYellow text-center">' . $airport->iata_code . '</span>',
+                        //         'flights_count' => 0,
+                        //     ];
+
+                        //     foreach ($selectedYears as $year) {
+
+                        //         $monthKey = 'flights_' . $year;
+
+                        //         // Count flights for this airport
+                        //         $count = $airline->flights()
+                        //             ->where(function ($query) use ($airport, $request) {
+                        //                 if ($request->get('type') === 'Departure') {
+                        //                     $query->where('departure_airport_id', $airport->id);
+                        //                 } elseif ($request->get('type') === 'Arrival') {
+                        //                     $query->where('arrival_airport_id', $airport->id);
+                        //                 } else {
+                        //                     $query->where(function ($q) use ($airport) {
+                        //                         $q->where('departure_airport_id', $airport->id)
+                        //                             ->orWhere('arrival_airport_id', $airport->id);
+                        //                     });
+                        //                 }
+                        //             })
+                        //             ->whereYear('departure_date', $year)
+                        //             ->count();
+
+                        //         $airportRow[$monthKey] = $count;
+                        //         $airportRow['flights_count'] += $count; // Add to the airport's total
+                        //         $airlineTotalRow[$monthKey] += $count; // Add to the airline's monthly total
+
+                        //     }
+
+                        //     $airlineTotalRow['flights_count'] += $airportRow['flights_count']; // Add airport's total to airline's total
+                        //     $monthlyData[] = $airportRow;
+                        // }
                         foreach ($airports as $airport) {
                             $airportRow = [
                                 'id' => $airport->id,
                                 'name' => '',
                                 'airport_name' => $airport->name,
-                                'airports' => '<span class="bgLightYellow text-center">' . $airport->iata_code . '</span>',
+                                'airports' => '<span class="bold text-center"><strong>' . $airport->iata_code . '</strong></span>',
                                 'flights_count' => 0,
                             ];
 
                             foreach ($selectedYears as $year) {
 
-                                $monthKey = 'flights_' . $year;
 
-                                // Count flights for this airport
+                                $monthKey = 'flights_' . $year;
                                 $count = $airline->flights()
                                     ->where(function ($query) use ($airport, $request) {
                                         if ($request->get('type') === 'Departure') {
@@ -595,23 +814,29 @@ class AirlineController extends Controller
                                     })
                                     ->whereYear('departure_date', $year)
                                     ->count();
+                                if ($count > 0) {
+                                    $airportRow[$monthKey] = $count;
+                                    $airportRow['flights_count'] += $count;
+                                    $airlineTotalRow[$monthKey] += $count;
+                                }
 
-                                $airportRow[$monthKey] = $count;
-                                $airportRow['flights_count'] += $count; // Add to the airport's total
-                                $airlineTotalRow[$monthKey] += $count; // Add to the airline's monthly total
 
                             }
 
-                            $airlineTotalRow['flights_count'] += $airportRow['flights_count']; // Add airport's total to airline's total
-                            $monthlyData[] = $airportRow;
+                            if ($airportRow['flights_count'] > 0) {
+                                $airlineTotalRow['flights_count'] += $airportRow['flights_count']; // Add airport's total to airline's total
+                                $airportRow['flights_count'] = '<strong>' . $airportRow['flights_count'] . '</strong>';
+                                $monthlyData[] = $airportRow;
+                            }
                         }
 
-
+                        if ($airlineTotalRow['flights_count'] > 0) {
                         $airlineTotalRow['name'] = '<strong>' . $airlineTotalRow['name'] . '</strong>';
                         $airlineTotalRow['airport_name'] = '<strong>' . $airlineTotalRow['airport_name'] . '</strong>';
                         $airlineTotalRow['flights_count'] = '<strong>' . $airlineTotalRow['flights_count'] . '</strong>';
-
+                       
                         $monthlyData[] = $airlineTotalRow; // Add the airline total row
+                    }
 
                     }
 
@@ -619,6 +844,7 @@ class AirlineController extends Controller
                         'data' => $monthlyData,
                     ]);
                 }
+
                 if ($groupByAirport && $request->get('period') === 'quarterly' && $request->has('year')) {
                     $selectedMonths = $request->get('month');
                     $selectedYears = $request->get('year');
@@ -1018,6 +1244,8 @@ class AirlineController extends Controller
                                 $endMonth = $startMonth + 2;
 
                                 $quarterKey = 'flights_Q' . $quarter . '_' . $year;
+
+
                                 $count = $airline->flights()
                                     ->whereYear('departure_date', $year)
                                     ->whereMonth('departure_date', '>=', $startMonth)
@@ -1048,24 +1276,47 @@ class AirlineController extends Controller
                         $icao = $airline->icao;
                         $iata = $airline->iata;
 
+                        $flights_count = 0;
+                        if (is_array($selectedYears)) {
+                            foreach ($selectedYears as $year) {
+                                $flights_count += $airline->flights()
+                                    ->whereYear('departure_date', $year)
+                                    ->count();
+                            }
+                        } else {
+                            $flights_count = $airline->flights()
+                                ->whereYear('departure_date', $selectedYears)
+                                ->count();
+                        }
+
+                        if ($flights_count == 0) {
+                            return null;
+                        }
+
                         $data = [
                             'id' => $airline->id,
                             'name' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $airline_name . '</a>',
                             'icao' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $icao . '</a>',
                             'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
-                            'flights_count' => $airline->flights()->count(),
+                            'flights_count' => $flights_count,
                         ];
 
                         foreach ($selectedYears as $year) {
                             $yearKey = 'flights_' . $year;
-                            $count = $airline->flights()
-                                ->whereYear('departure_date', $year)
+                            // $count = $airline->flights()
+                            //     ->whereYear('departure_date', $year)
+                            //     ->count();
+                            $count = \DB::table('flights')
+                                ->whereYear('departure_date', date('Y'))
+                                ->where('airline_id', $airline->id)
                                 ->count();
                             $data[$yearKey] = $count;
                         }
 
+                        $data['flights_count'] = (int) $data['flights_' . date('Y')];
                         return $data;
-                    });
+                    })->filter()->sortByDesc('flights_count')->values();
+
 
                     return response()->json([
                         'data' => $yearlyData,
@@ -1095,9 +1346,15 @@ class AirlineController extends Controller
                             foreach ($selectedMonths as $month) {
                                 $monthKey = 'flights_' . $month . '_' . $year;
 
-                                $count = $airline->flights()
+                                // $count = $airline->flights()
+                                //     ->whereYear('departure_date', $year)
+                                //     ->whereMonth('departure_date', $month)
+                                //     ->count();
+
+                                $count = \DB::table('flights')
                                     ->whereYear('departure_date', $year)
                                     ->whereMonth('departure_date', $month)
+                                    ->where('airline_id', $airline->id)
                                     ->count();
 
                                 $data[$monthKey] = $count;
@@ -2496,10 +2753,10 @@ class AirlineController extends Controller
                 ->whereIn('user_id', $employees_ids)
                 ->distinct()
                 ->get();
-
+               
 
             $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();
-
+           
             $employees_airports = DB::table('client_airport_airline_mapping as caam')
                 ->join('airports as a', 'caam.airport_id', '=', 'a.id')
                 ->join('users as u', 'u.airport_id', '=', 'a.id')
@@ -3306,7 +3563,7 @@ class AirlineController extends Controller
     //         return response()->json(['message' => 'An error occurred while authorizing access.'], 500);
     //     }
     // }
-   public function authorizeAccess(Request $request)
+    public function authorizeAccess(Request $request)
     {
         // dd($request->all());    
         $validated = $request->validate([
@@ -3355,6 +3612,6 @@ class AirlineController extends Controller
         }
     }
 
-    
+
 
 }
