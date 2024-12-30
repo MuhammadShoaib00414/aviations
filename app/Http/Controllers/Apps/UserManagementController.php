@@ -403,15 +403,6 @@ class UserManagementController extends Controller
             $employee->delete();
             Flasher::addSuccess('Employee permanently deleted.');
         }
-        elseif ($action === 'View Logs') {
-            try {
-                $this->viewUserLog($employee);
-                Flasher::addSuccess('User Log');
-            } catch (\Exception $e) {
-                Flasher::addError($e->getMessage());
-                return response()->json(['success' => false, 'message' => $e->getMessage()]);
-            }
-        }
 
         return response()->json(['success' => true, 'flash' => true]);
     }
@@ -453,23 +444,19 @@ class UserManagementController extends Controller
             'user_id' => $employee->user->id,
             'ip_address' => $ipAddress
         ]);
+        return true;
     }
 
 
-
-
-    public function viewUserLog($userId)
+    public function showUserLogs($id)
     {
         $logs = DB::table('user_logs')
-            ->where('user_id', $userId)
+            ->where('user_id', $id)
             ->orderBy('created_at', 'desc')
             ->get();
-
+    
         return view('pages.user-logs', compact('logs'));
     }
-
-
-
 
     /**
      * Show the form for creating a new resource.

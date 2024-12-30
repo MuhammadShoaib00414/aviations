@@ -739,7 +739,7 @@ if($hasPermission){
 
 
         @php
-        $module = \App\Models\Module::where('name','Staff Lists')->with(['childModules.permission'])->first();
+        $module = \App\Models\Module::where('name','Staff List')->with(['childModules.permission'])->first();
         $user = auth()->user();
         $hasPermission = $user->hasPermissionTo($module->name) ||
         $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
