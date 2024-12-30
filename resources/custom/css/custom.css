@@ -554,7 +554,7 @@ textarea:valid ~ label {
 }
 
 .flatpickr-calendar {
-    width: 70px !important;
+    width: 90px !important;
     font-size: 0.9rem !important;
 }
 .flatpickr-am-pm {
@@ -787,7 +787,7 @@ input[type="file"]::file-selector-button {
     padding: 0.25rem;
 }
 .rounded {
-    border-radius: 0.3rem !important;
+    border-radius: 8px !important;
 }
 .level-3-wrapper {
     grid-template-columns: repeat(3, 1fr);
@@ -1115,3 +1115,29 @@ button.disabled {
     border-color: transparent;
     border-left-color: #3b557c;
   }
+  .form-select-sm {
+    padding-bottom: .25rem !important;
+    padding-top: .25rem !important;
+}
+
+.form-select {
+    padding: .5rem 4.9rem .5rem 0.5rem !important;
+}
+div.dataTables_wrapper div.dataTables_length {
+    padding: 0.5rem 0 0 0;
+    float: inline-end;
+}
+select.form-select.form-select-sm.form-select-solid {
+    border: 1.5px solid #032e66 !important;
+    border-radius: 8px !important;
+}
+div.dataTables_wrapper div.dataTables_filter {
+    display: none;
+}
+.searchCol .position-relative{
+    top: 40px;
+}
+.dataTables_length::before{
+    content: "Show";
+    padding-right: 10px;
+}

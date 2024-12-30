@@ -2488,7 +2488,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             },
             success: function(response) {
                 document.getElementById('chat_message').value = '';
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
+                // get_chat(flight_id);
                 // anyChange(flight_id);
                 // loadFlights();
             },
@@ -2497,7 +2507,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             },
         });
     }
-
 
     function attach_send() {
         var flight_id = document.getElementById('attach_flight_id').value;
@@ -2531,9 +2540,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     }
 
     function get_attach(flight_id) {
-
         var flight_id = document.getElementById('flight_id').value;
-
         $.ajax({
             type: 'GET',
             url: 'flight-comm/get_attach',
@@ -2553,16 +2560,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
     }
 
-
     function get_chat(flight_id = "") {
-        if (loadChatsInterval) {
-            clearInterval(loadChatsInterval);
-        }
-
-        if (loadFlightsInterval) {
-                clearInterval(loadFlightsInterval);
-        }
-
         if (flight_id == "") {
             flight_id = $('#c_flight_id').val();
         }
@@ -2576,18 +2574,25 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             },
             success: function(response) {
                 $('.chat-body').html(response);
-                setTimeout(function() {
-                    scrollToBottom();
-                    loadFlights(true);
-
-                    // var chatBody = $('.chat-body');
-                    // chatBody.scrollTop(chatBody.prop('scrollHeight'));
-                }, 50);
+                if(firstLoad == 0){
+                    setTimeout(function() {
+                        scrollToBottom();
+                    }, 50);
+                    firstLoad = 1;
+                }
             },
             error: function() {
                 console.log("error in getting chat");
             },
         });
+
+        return "get_chat";
+    }
+
+    function seenMessage(flight_id){
+        if (flight_id == "") {
+            flight_id = $('#c_flight_id').val();
+        }
 
         var msgCount = $("#msg-count-"+flight_id).text();
         if (msgCount && !isNaN(parseInt(msgCount)) && parseInt(msgCount) > 0) {
@@ -2609,7 +2614,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             });
         }
     }
-
 
     // Save Check In
 
@@ -2657,25 +2661,20 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
 
         $(document).on("change",
-            "#cfg_capacity_a_ci, #cfg_capacity_c_ci, #cfg_capacity_j_ci, #cfg_capacity_w_ci, #cfg_capacity_s_ci, #cfg_capacity_y_ci, #cfg_capacity_m_ci," +
-            "#gate_c_in, #stand_ci, #baggage_belt_ci, #ckin_secured, #secured_gate, #ckin_desk_no, #ckin_desk_used, #ckin_opened, #ckin_closed, #bdg_gate_opened," +
-            "#bdg_gate_started, #bdg_gate_completed, #bdg_gate_closed, #spvr_remarks, #pax_a_booked, #pax_c_booked, #pax_w_booked, #pax_y_booked, " +
-            "#pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_jmp_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, " +
-            "#oa, #ob, #oc, #od, #oe, #cargo_pcs, #cargo, #baggage_pcs, #baggage, #mail_pcs, #mail, #eic_pcs, #eic, #transit_pcs, #transit,#flight_special,#flight_booking_status,#flight_schedule_info,#flight_docs_check,#flight_ramp,#flight_other, #pax_m_actual" ,
+            "#cfg_capacity_a_ci, #cfg_capacity_c_ci, #cfg_capacity_j_ci, #cfg_capacity_w_ci, #cfg_capacity_s_ci, #cfg_capacity_y_ci, #cfg_capacity_m_ci, #aircraft_config_a, #aircraft_config_c, #aircraft_config_w, #aircraft_config_y1,#aircraft_config_y2, #gate_c_in, #stand_ci, #baggage_belt_ci, #ckin_secured, #secured_gate, #ckin_desk_no, #ckin_desk_used, #ckin_opened, #ckin_closed, #bdg_gate_opened, #bdg_gate_started, #bdg_gate_completed, #bdg_gate_closed, #spvr_remarks, #pax_a_booked, #pax_c_booked, #pax_w_booked, #pax_y_booked, #pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_jmp_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, oa, #ob, #oc, #od, #oe, #cargo_pcs, #cargo, #baggage_pcs, #baggage, #mail_pcs, #mail, #eic_pcs, #eic, #transit_pcs, #transit,#flight_special,#flight_booking_status,#flight_schedule_info,#flight_docs_check,#flight_ramp,#flight_other, #pax_m_actual" ,
             function() {
+                const fieldName = $(this).attr('name');
+                const fieldValue = $(this).val() || "";
 
-            const fieldName = $(this).attr('name');
-            const fieldValue = $(this).val();
+                const existingFieldIndex = checkInFieldsArray.findIndex(field => field.name === fieldName);
 
-            const existingFieldIndex = checkInFieldsArray.findIndex(field => field.name === fieldName);
-
-            if (existingFieldIndex > -1) {
-                checkInFieldsArray[existingFieldIndex].value = fieldValue;
-            } else {
-                checkInFieldsArray.push({ name: fieldName, value: fieldValue });
-            }
+                if (existingFieldIndex > -1) {
+                    checkInFieldsArray[existingFieldIndex].value = fieldValue;
+                } else {
+                    checkInFieldsArray.push({ name: fieldName, value: fieldValue });
+                }
+            });
         });
-    });
 
 
     function check_in_save() {
@@ -2817,7 +2816,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             },
             success: function(response) {
                 checkInFieldsArray = [];
+                // get_chat(flight_id);
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('error occured .');
@@ -2847,7 +2856,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
+                // get_chat(flight_id);
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('error occured .');
@@ -2882,8 +2901,16 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('error occured .');
@@ -2923,7 +2950,16 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
 
                 // Clear all form fields
 
@@ -2944,7 +2980,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     }
 
     function fhr_save() {
-
         var flight_id = document.getElementById('c_flight_id').value;
         var missed_artsg = document.getElementById('missed_artsg').value;
         var delay_explanation = document.getElementById('delay_explanation').value;
@@ -2971,7 +3006,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
+                
                 document.getElementById('missed_artsg').value = '';
                 document.getElementById('delay_explanation').value ='';
                 document.getElementById('checkin_issue').value ='';
@@ -3033,7 +3078,16 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 $('#occ_type').val('').trigger('change');
                 document.getElementById('broadcast_message').value = '';
 
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function(xhr, status, error) {
                 console.error('Error:', error);
@@ -3181,7 +3235,18 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
                 success: function(response) {
                     trcFieldsArray = [];
-                    get_chat(flight_id);
+                    if(response.status == 'success'){
+                        if (loadChatsInterval) {
+                            clearInterval(loadChatsInterval);
+                        }
+                        firstLoad = 0;
+                        get_chat(flight_id);
+                        seenMessage(flight_id);
+                        get_attach(flight_id);
+                        loadChatsInterval = setInterval(function() {
+                            get_chat(flight_id);
+                        }, 5000);
+                    }
                 },
                 error: function() {
                     alert('Error occurred.');

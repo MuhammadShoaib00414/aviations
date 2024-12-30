@@ -907,7 +907,6 @@ class FlightCommController extends Controller
     public function check_in_save(Request $request)
     {
         // return $request->all();
-
         $ckin_staff_ids     =   [];
         $ckin_staff_names   =   [];
         $ckin_staffs = $request->ckin_staff;
@@ -977,8 +976,17 @@ class FlightCommController extends Controller
         $flight = Flight::where('id', $flight_id)->first();
         $flight_details     = \App\Http\Resources\FlightWatchModalResource::make($flight)->toArray($request);
 
-
         //First Group Begin
+
+            $aircraft = Aircraft::where('id', $flight->aircraft_id)->first();
+            if (!empty($aircraft)) {
+                $aircraft->config_a = (!is_null($request->config_a) && $request->config_a != '-')?$request->config_a:$aircraft->config_a;
+                $aircraft->config_c = (!is_null($request->config_c) && $request->config_c != '-')?$request->config_c:$aircraft->config_c;
+                $aircraft->config_w = (!is_null($request->config_w) && $request->config_w != '-')?$request->config_w:$aircraft->config_w;
+                $aircraft->config_y = (!is_null($request->config_y) && $request->config_y != '-')?$request->config_y:$aircraft->config_y;
+                $aircraft->save();
+            }
+
             $group_first = "";
 
             $capacity_a = "";
@@ -1087,18 +1095,18 @@ class FlightCommController extends Controller
 
                 $group_first .= '<table class="table chat-table">
                         <thead>
-                        <tr>
-                            <th colspan="1">A/C</th>
-                            <th></th>
-                            <th colspan="3" class="text-end">'.$flight_details['aircraft']['name'].'</th>
-                        </tr>
+                            <tr>
+                                <th colspan="1">A/C</th>
+                                <th></th>
+                                <th colspan="3" class="text-end">'.$flight_details['aircraft']['name'].'</th>
+                            </tr>
                         </thead>
                         <tbody>
                         <tr>
-                            <th>TYPE</th>
-                            <th colspan="1">'.$aircraftTypeIcao.'</th>
-                            <th colspan="2">'.$aircraftTypeIata.'</th>
-                            <th colspan="1">'.$airlineIata.'</th>
+                            <td>TYPE</td>
+                            <td colspan="1">'.$aircraftTypeIcao.'</td>
+                            <td colspan="2">'.$aircraftTypeIata.'</td>
+                            <td colspan="1">'.$airlineIata.'</td>
                         </tr>
                         <tr>
                             <td></td>';
@@ -1252,18 +1260,18 @@ class FlightCommController extends Controller
                 $group_3   .=  '<table class="table chat-table">
                         <tbody>
                             <tr>
-                                <td><strong>ALL MATERIAL SECURED AT CKIN:</strong> '.$ckin_secured.'</td>
-                                <td><strong>CKIN DESKS NO:</strong> '.$ckin_desk_no.'</td>
-                                <td><strong>CKIN OPENED:</strong> '.$ckin_opened.'</td>
-                                <td><strong>CKIN CLOSED:</strong> '.$ckin_closed.'</td>
-                                <td><strong>BDG GATE OPENED:</strong> '.$bdg_gate_opened.'</td>
+                                <td>ALL MATERIAL SECURED AT CKIN: '.$ckin_secured.'</td>
+                                <td>CKIN DESKS NO: '.$ckin_desk_no.'</td>
+                                <td>CKIN OPENED: '.$ckin_opened.'</td>
+                                <td>CKIN CLOSED: '.$ckin_closed.'</td>
+                                <td>BDG GATE OPENED: '.$bdg_gate_opened.'</td>
                             </tr>
                             <tr>
-                                <td><strong>ALL MATERIAL SECURED AT GATE:</strong> '.$secured_gate.'</td>
-                                <td><strong>NO OF CKIN DESKS USED:</strong> '.$ckin_desk_used.'</td>
-                                <td><strong>BDG STARTED:</strong> '.$bdg_gate_started.'</td>
-                                <td><strong>BDG COMPLETED:</strong> '.$bdg_gate_completed.'</td>
-                                <td><strong>BDG GATE CLOSED:</strong> '.$bdg_gate_closed.'</td>
+                                <td>ALL MATERIAL SECURED AT GATE: '.$secured_gate.'</td>
+                                <td>NO OF CKIN DESKS USED: '.$ckin_desk_used.'</td>
+                                <td>BDG STARTED: '.$bdg_gate_started.'</td>
+                                <td>BDG COMPLETED: '.$bdg_gate_completed.'</td>
+                                <td>BDG GATE CLOSED: '.$bdg_gate_closed.'</td>
                             </tr>
                         </tbody>
                     </table>';
@@ -1316,28 +1324,28 @@ class FlightCommController extends Controller
 
                 if(!empty($ckin_staff_names_str)){
                     $group_4 .= '<tr>
-                            <th>CKIN Staff:</th>
+                            <td>CKIN Staff:</td>
                             <td>'.$ckin_staff_names_str.'</td>
                         </tr>';
                 }
 
                 if(!empty($gate_staff_names_str)){
                     $group_4 .= '<tr>
-                            <th>Gate Staff:</th>
+                            <td>Gate Staff:</td>
                             <td>'.$gate_staff_names_str.'</td>
                         </tr>';
                 }
 
                 if(!empty($spvr_names_str)){
                     $group_4 .= '<tr>
-                            <th>SPVR Staff:</th>
+                            <td>SPVR Staff:</td>
                             <td>'.$spvr_names_str.'</td>
                         </tr>';
                 }
 
                 if(!empty($spvr_remarks)){
                     $group_4 .= '<tr>
-                            <th>SPVR Remarks:</th>
+                            <td>SPVR Remarks:</td>
                             <td>'.$spvr_remarks.'</td>
                         </tr>';
                 }
@@ -1391,39 +1399,39 @@ class FlightCommController extends Controller
                     $group_5 .= '<th></th>';
 
                     if ($flight_details['flight']['capacity_f'] != null){
-                        $group_5 .= '<th>F</th>';
+                        $group_5 .= '<td>F</td>';
                     } else {
-                        $group_5 .= '<th></th>';
+                        $group_5 .= '<td></td>';
                     }
 
                     if ($flight_details['flight']['capacity_j'] != null){
-                        $group_5 .= '<th>J</th>';
+                        $group_5 .= '<td>J</td>';
                     } elseif($flight_details['flight']['capacity_c'] != null){
-                        $group_5 .= '<th>C</th>';
+                        $group_5 .= '<td>C</td>';
                     } else {
-                        $group_5 .= '<th></th>';
+                        $group_5 .= '<td></td>';
                     }
 
                     if ($flight_details['flight']['capacity_s'] != null){
-                        $group_5 .= '<th>S</th>';
+                        $group_5 .= '<td>S</td>';
                     } elseif($flight_details['flight']['capacity_w'] != null){
-                        $group_5 .= '<th>W</th>';
+                        $group_5 .= '<td>W</td>';
                     } else {
-                        $group_5 .= '<th></th>';
+                        $group_5 .= '<td></td>';
                     }
 
                     if($flight_details['flight']['capacity_m'] != null){
-                        $group_5 .= '<th>M</th>';
+                        $group_5 .= '<td>M</td>';
                     } elseif($flight_details['flight']['capacity_y'] != null){
-                        $group_5 .= '<th>Y</th>';
+                        $group_5 .= '<td>Y</td>';
                     } elseif($flight_details['airline']['flag_mvt_ldm'] == 1){
-                        $group_5 .= '<th>Y</th>';
+                        $group_5 .= '<td>Y</td>';
                     } else {
-                        $group_5 .= '<th></th>';
+                        $group_5 .= '<td></td>';
                     }
 
-                    $group_5 .= '<th>Total</th>';
-                    $group_5 .= '<th>INF</th></tr>';
+                    $group_5 .= '<td>Total</td>';
+                    $group_5 .= '<td>INF</td></tr>';
 
 
                     $group_5 .= '<tr>';
@@ -1433,7 +1441,7 @@ class FlightCommController extends Controller
                         $group_5 .= '<td>'.$pax_c_booked.'</td>';
                         $group_5 .= '<td>'.$pax_w_booked.'</td>';
                         $group_5 .= '<td>'.$pax_y_booked.'</td>';
-                        $group_5 .= '<td>'.($pax_a_booked+$pax_c_booked+$pax_w_booked+$pax_y_booked).'</td>';
+                        $group_5 .= '<td>'.( ($pax_a_booked??0)+($pax_c_booked??0)+($pax_w_booked??0)+($pax_y_booked??0)).'</td>';
                         $group_5 .= '<td>'.$pax_inf_booked.'</td>';
 
                     $group_5 .= '</tr>';
@@ -1492,40 +1500,40 @@ class FlightCommController extends Controller
                     $group_6 .= '<th></th>';
 
                     if ($flight_details['flight']['capacity_f'] != null){
-                        $group_6 .= '<th>F</th>';
+                        $group_6 .= '<td>F</td>';
                     } else {
-                        $group_6 .= '<th></th>';
+                        $group_6 .= '<td></td>';
                     }
 
                     if ($flight_details['flight']['capacity_j'] != null){
-                        $group_6 .= '<th>J</th>';
+                        $group_6 .= '<td>J</td>';
                     } elseif($flight_details['flight']['capacity_c'] != null){
-                        $group_6 .= '<th>C</th>';
+                        $group_6 .= '<td>C</td>';
                     } else {
-                        $group_6 .= '<th></th>';
+                        $group_6 .= '<td></td>';
                     }
 
                     if ($flight_details['flight']['capacity_s'] != null){
-                        $group_6 .= '<th>S</th>';
+                        $group_6 .= '<td>S</td>';
                     } elseif($flight_details['flight']['capacity_w'] != null){
-                        $group_6 .= '<th>W</th>';
+                        $group_6 .= '<td>W</td>';
                     } else {
-                        $group_6 .= '<th></th>';
+                        $group_6 .= '<td></td>';
                     }
 
                     if($flight_details['flight']['capacity_m'] != null){
-                        $group_6 .= '<th>M</th>';
+                        $group_6 .= '<td>M</td>';
                     } elseif($flight_details['flight']['capacity_y'] != null){
-                        $group_6 .= '<th>Y</th>';
+                        $group_6 .= '<td>Y</td>';
                     } elseif($flight_details['airline']['flag_mvt_ldm'] == 1){
-                        $group_6 .= '<th>Y</th>';
+                        $group_6 .= '<td>Y</td>';
                     } else {
-                        $group_6 .= '<th></th>';
+                        $group_6 .= '<td></td>';
                     }
 
-                    $group_6 .= '<th>Total</th>';
-                    $group_6 .= '<th>INF</th>';
-                    $group_6 .= '<th>JMP</th></tr>';
+                    $group_6 .= '<td>Total</td>';
+                    $group_6 .= '<td>INF</td>';
+                    $group_6 .= '<td>JMP</td></tr>';
 
 
                     $group_6 .= '<tr>';
@@ -1535,7 +1543,7 @@ class FlightCommController extends Controller
                         $group_6 .= '<td>'.$pax_c_actual.'</td>';
                         $group_6 .= '<td>'.$pax_w_actual.'</td>';
                         $group_6 .= '<td>'.$pax_y_actual.'</td>';
-                        $group_6 .= '<td>'.($pax_a_actual+$pax_c_actual+$pax_w_actual+$pax_y_actual).'</td>';
+                        $group_6 .= '<td>'.(($pax_a_actual??0)+($pax_c_actual??0)+($pax_w_actual??0)+($pax_y_actual??0)).'</td>';
                         $group_6 .= '<td>'.$pax_inf_actual.'</td>';
                         $group_6 .= '<td>'.$pax_jmp_actual.'</td>';
 
@@ -1598,42 +1606,42 @@ class FlightCommController extends Controller
 
                 if(!empty($flight_special)){
                     $group_7 .= '<tr>
-                            <th>SPECIALS:</th>
+                            <td>SPECIALS:</td>
                             <td>'.$flight_special.'</td>
                         </tr>';
                 }
 
                 if(!empty($flight_booking_status)){
                     $group_7 .= '<tr>
-                            <th>BOOKING STATUS:</th>
+                            <td>BOOKING STATUS:</td>
                             <td>'.$flight_booking_status.'</td>
                         </tr>';
                 }
 
                 if(!empty($flight_schedule_info)){
                     $group_7 .= '<tr>
-                            <th>SCHEDULE INFO:</th>
+                            <td>SCHEDULE INFO:</td>
                             <td>'.$flight_schedule_info.'</td>
                         </tr>';
                 }
 
                 if(!empty($flight_docs_check)){
                     $group_7 .= '<tr>
-                            <th>DOCS CHECK:</th>
+                            <td>DOCS CHECK:</td>
                             <td>'.$flight_docs_check.'</td>
                         </tr>';
                 }
 
                 if(!empty($flight_ramp)){
                     $group_7 .= '<tr>
-                            <th>RAMP (SPECIAL):</th>
+                            <td>RAMP (SPECIAL):</td>
                             <td>'.$flight_ramp.'</td>
                         </tr>';
                 }
 
                 if(!empty($flight_other)){
                     $group_7 .= '<tr>
-                            <th>OTHERS:</th>
+                            <td>OTHERS:</td>
                             <td>'.$flight_other.'</td>
                         </tr>';
                 }
@@ -1688,14 +1696,14 @@ class FlightCommController extends Controller
 
                     $group_8 .= '<tr>';
 
-                        $group_8 .= '<th></th>';
-                        $group_8 .= '<th>A</th>';
-                        $group_8 .= '<th>M</th>';
-                        $group_8 .= '<th>F</th>';
-                        $group_8 .= '<th>C</th>';
-                        $group_8 .= '<th>Total</th>';
-                        $group_8 .= '<th>INF</th>';
-                        $group_8 .= '<th>JMP</th>';
+                        $group_8 .= '<td></td>';
+                        $group_8 .= '<td>A</td>';
+                        $group_8 .= '<td>M</td>';
+                        $group_8 .= '<td>F</td>';
+                        $group_8 .= '<td>C</td>';
+                        $group_8 .= '<td>Total</td>';
+                        $group_8 .= '<td>INF</td>';
+                        $group_8 .= '<td>JMP</td>';
 
                     $group_8 .= '</tr>';
 
@@ -1707,7 +1715,7 @@ class FlightCommController extends Controller
                         $group_8 .= '<td>'.$pax_m_actual.'</td>';
                         $group_8 .= '<td>'.$pax_f_actual.'</td>';
                         $group_8 .= '<td>'.$pax_ch_actual.'</td>';
-                        $group_8 .= '<td>'.($pax_adults_actual+$pax_m_actual+$pax_f_actual+$pax_ch_actual).'</td>';
+                        $group_8 .= '<td>'.(($pax_adults_actual??0)+($pax_m_actual??0)+($pax_f_actual??0)+($pax_ch_actual??0)).'</td>';
                         $group_8 .= '<td>'.$pax_inf_actual_pax.'</td>';
                         $group_8 .= '<td></td>';
 
@@ -1767,13 +1775,13 @@ class FlightCommController extends Controller
 
                     $group_9 .= '<tr>';
 
-                        $group_9 .= '<th></th>';
-                        $group_9 .= '<th>OA</th>';
-                        $group_9 .= '<th>OB</th>';
-                        $group_9 .= '<th>OC</th>';
-                        $group_9 .= '<th>OD</th>';
-                        $group_9 .= '<th>OE</th>';
-                        $group_9 .= '<th>Total</th>';
+                        $group_9 .= '<td></td>';
+                        $group_9 .= '<td>OA</td>';
+                        $group_9 .= '<td>OB</td>';
+                        $group_9 .= '<td>OC</td>';
+                        $group_9 .= '<td>OD</td>';
+                        $group_9 .= '<td>OE</td>';
+                        $group_9 .= '<td>Total</td>';
 
                     $group_9 .= '</tr>';
 
@@ -1786,7 +1794,7 @@ class FlightCommController extends Controller
                         $group_9 .= '<td>'.$oc.'</td>';
                         $group_9 .= '<td>'.$od.'</td>';
                         $group_9 .= '<td>'.$oe.'</td>';
-                        $group_9 .= '<td>'.($oa+$ob+$oc+$od+$oe).'</td>';
+                        $group_9 .= '<td>'.(($oa??0)+($ob??0)+($oc??0)+($od??0)+($oe??0)).'</td>';
 
                     $group_9 .= '</tr>';
 
@@ -1861,18 +1869,18 @@ class FlightCommController extends Controller
 
                     $group_10 .= '<tr>';
 
-                        $group_10 .= '<th></th>';
-                        $group_10 .= '<th>PCS</th>';
-                        $group_10 .= '<th>WT</th>';
-                        $group_10 .= '<th>PCS</th>';
-                        $group_10 .= '<th>WT</th>';
-                        $group_10 .= '<th>PCS</th>';
-                        $group_10 .= '<th>WT</th>';
-                        $group_10 .= '<th>PCS</th>';
-                        $group_10 .= '<th>WT</th>';
-                        $group_10 .= '<th>PCS</th>';
-                        $group_10 .= '<th>WT</th>';
-                        $group_10 .= '<th>Total</th>';
+                        $group_10 .= '<td></td>';
+                        $group_10 .= '<td>PCS</td>';
+                        $group_10 .= '<td>WT</td>';
+                        $group_10 .= '<td>PCS</td>';
+                        $group_10 .= '<td>WT</td>';
+                        $group_10 .= '<td>PCS</td>';
+                        $group_10 .= '<td>WT</td>';
+                        $group_10 .= '<td>PCS</td>';
+                        $group_10 .= '<td>WT</td>';
+                        $group_10 .= '<td>PCS</td>';
+                        $group_10 .= '<td>WT</td>';
+                        $group_10 .= '<td>Total</td>';
 
                     $group_10 .= '</tr>';
 
@@ -1890,7 +1898,7 @@ class FlightCommController extends Controller
                         $group_10 .= '<td>'.$eic.'</td>';
                         $group_10 .= '<td>'.$transit_pcs.'</td>';
                         $group_10 .= '<td>'.$transit.'</td>';
-                        $group_10 .= '<td>'.($cargo_pcs+$cargo+$baggage_pcs+$baggage+$mail_pcs+$mail+$eic_pcs+$eic+$transit_pcs+$transit).'</td>';
+                        $group_10 .= '<td>'.(($cargo_pcs??0)+($cargo??0)+($baggage_pcs??0)+($baggage??0)+($mail_pcs??0)+($mail??0)+($eic_pcs??0)+($eic??0)+($transit_pcs??0)+($transit??0)).'</td>';
 
                     $group_10 .= '</tr>';
 
@@ -1906,7 +1914,7 @@ class FlightCommController extends Controller
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
-            'other' => "<div class='border border-secondary p-1 rounded mt-2'>
+            'other' => "<div class='p-1 rounded'>
                     $group_first
                     $second_group
                     $group_3
@@ -2028,41 +2036,6 @@ class FlightCommController extends Controller
 
         $ssr_exist = ChatSsr::where('flight_id', $flight_id)->first();
 
-        if ($ssr_exist) {
-            if (!is_null($request->ssr_name)) {
-                $ssr_exist->ssr_name = $request->ssr_name;
-            }
-            if (!is_null($request->umnr)) {
-                $ssr_exist->umnr = $request->umnr;
-            }
-            if (!is_null($request->vip)) {
-                $ssr_exist->vip = $request->vip;
-            }
-            if (!is_null($request->maas)) {
-                $ssr_exist->maas = $request->maas;
-            }
-            $ssr_exist->save();
-        } else {
-            $ssr = new ChatSsr;
-            if (!is_null($request->ssr_name)) {
-                $ssr->ssr_name = $request->ssr_name;
-            }
-            if (!is_null($request->umnr)) {
-                $ssr->umnr = $request->umnr;
-            }
-            if (!is_null($request->vip)) {
-                $ssr->vip = $request->vip;
-            }
-            if (!is_null($request->maas)) {
-                $ssr->maas = $request->maas;
-            }
-
-            $ssr->flight_id = $request->flight_id;
-
-            $ssr->save();
-        }
-
-
         $group   =   "";
 
         $ssr_name = isset($request->ssr_name) ? ' ' . $request->ssr_name : ' ';
@@ -2098,23 +2071,62 @@ class FlightCommController extends Controller
             $group = trim($group);
         }
 
+        if ($ssr_exist) {
+            if (!is_null($request->ssr_name)) {
+                $ssr_exist->ssr_name = $request->ssr_name;
+            }
+            if (!is_null($request->umnr)) {
+                $ssr_exist->umnr = $request->umnr;
+            }
+            if (!is_null($request->vip)) {
+                $ssr_exist->vip = $request->vip;
+            }
+            if (!is_null($request->maas)) {
+                $ssr_exist->maas = $request->maas;
+            }
+            $ssr_exist->save();
+        } else {
+            $ssr = new ChatSsr;
+            if (!is_null($request->ssr_name)) {
+                $ssr->ssr_name = $request->ssr_name;
+            }
+            if (!is_null($request->umnr)) {
+                $ssr->umnr = $request->umnr;
+            }
+            if (!is_null($request->vip)) {
+                $ssr->vip = $request->vip;
+            }
+            if (!is_null($request->maas)) {
+                $ssr->maas = $request->maas;
+            }
 
+            $ssr->flight_id = $request->flight_id;
+
+            $ssr->save();
+        }
 
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
-            'other' => "
-
-
-            <div class='border border-secondary p-1 rounded mt-2'>
-               $group
-            </div>"
+            'other' => "<div class='p-1 rounded'>$group</div>"
         ];
 
 
-        Chat::create($data);
+        $chat = Chat::create($data);
 
-        return response()->json($flight_id);
+        if (!empty($chat)) {
+            $users = User::select('id')->get();
+            foreach ($users as $key => $user) {
+                // $is_seen    =   0;
+                if (Auth::user()->id != $user->id) {
+                    ChatRecipient::create([
+                        'chat_id' => $chat->id,
+                        'recipient_id' => $user->id,
+                    ]);
+                }
+            }
+        }
+        return response()->json(['status'=>'success']);
     }
 
     public function arr_save(Request $request)
@@ -2123,6 +2135,61 @@ class FlightCommController extends Controller
         $flight_id = $request->flight_id;
 
         $arr_exist = Arr::where('flight_id', $flight_id)->first();
+
+        $group   =   "";
+
+        $lofo = isset($request->lofo) ? ' ' . $request->lofo : ' ';
+        $lofo_remarks = isset($request->lofo_remarks) ? ' ' . $request->lofo_remarks : ' ';
+        $start_time = isset($request->start_time) ? ' ' . $request->start_time : ' ';
+        $end_time = isset($request->end_time) ? ' ' . $request->end_time : ' ';
+        $mhb_ahl = isset($request->mhb_ahl) ? ' ' . $request->mhb_ahl : ' ';
+        $ohd = isset($request->ohd) ? ' ' . $request->ohd : ' ';
+        $dpr = isset($request->dpr) ? ' ' . $request->dpr : ' ';
+
+        if (!empty($lofo) || !empty($lofo_remarks) || !empty($start_time) || !empty($end_time)
+            || !empty($mhb_ahl) || !empty($ohd) || !empty($ohd) ) {
+            $lofo               =   !empty($lofo)?$lofo:$arr_exist->lofo;
+            $lofo_remarks       =   !empty($lofo_remarks)?$lofo_remarks:$arr_exist->lofo_remarks;
+            $start_time         =   !empty($start_time)?$start_time:$arr_exist->start_time;
+            $end_time           =   !empty($end_time)?$end_time:$arr_exist->end_time;
+            $mhb_ahl            =   !empty($mhb_ahl)?$mhb_ahl:$arr_exist->mhb_ahl;
+            $ohd                =   !empty($ohd)?$ohd:$arr_exist->ohd;
+            $dpr                =   !empty($dpr)?$dpr:$arr_exist->dpr;
+
+            $group   .=  '<table class="table chat-table">
+                        <thead>
+                            <tr>
+                                <th>Lofo Staff</th>
+                                <th>Lofo Remarks</th>
+                                <th>Start Time</th>
+                                <th>End Time</th>
+                                <th>MHB AHL</th>
+                                <th>OHD</th>
+                                <th>DPR</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        <tr>
+                          <td>'.$lofo.'</td>
+                          <td>'.$lofo_remarks.'</td>
+                          <td>'.$start_time.'</td>
+                          <td>'.$end_time.'</td>
+                          <td>'.$mhb_ahl.'</td>
+                          <td>'.$ohd.'</td>
+                          <td>'.$dpr.'</td>
+                        </tr>
+                        </tbody>
+                    </table>';
+
+            $group = preg_replace('/\s+/', ' ', $group);
+            $group = trim($group);
+        }
+
+        $data = [
+            'flight_id' => $request->flight_id,
+            'sender_id' => Auth::user()->id,
+            'other' => "<div class='p-1 rounded'>$group</div>"
+        ];
 
         if ($arr_exist) {
 
@@ -2177,48 +2244,82 @@ class FlightCommController extends Controller
             $arr->save();
         }
 
+        $chat = Chat::create($data);
+        if (!empty($chat)) {
+            $users = User::select('id')->get();
+            foreach ($users as $key => $user) {
+                // $is_seen    =   0;
+                if (Auth::user()->id != $user->id) {
+                    ChatRecipient::create([
+                        'chat_id' => $chat->id,
+                        'recipient_id' => $user->id,
+                    ]);
+                }
+            }
+        }
+        return response()->json(['status'=>'success']);
+    }
+
+    public function dsr_save(Request $request)
+    {
+        $flight_id = $request->flight_id;
+
+        $dsr_exits = Dsr::where('flight_id', $flight_id)->first();
+
+        
+
         $group   =   "";
 
-        $lofo = isset($request->lofo) ? ' ' . $request->lofo : ' ';
-        $lofo_remarks = isset($request->lofo_remarks) ? ' ' . $request->lofo_remarks : ' ';
-        $start_time = isset($request->start_time) ? ' ' . $request->start_time : ' ';
-        $end_time = isset($request->end_time) ? ' ' . $request->end_time : ' ';
-        $mhb_ahl = isset($request->mhb_ahl) ? ' ' . $request->mhb_ahl : ' ';
-        $ohd = isset($request->ohd) ? ' ' . $request->ohd : ' ';
-        $dpr = isset($request->dpr) ? ' ' . $request->dpr : ' ';
+        $flight_no = isset($request->flight_no) ? ' ' . $request->flight_no : ' ';
+        $doi = isset($request->doi) ? ' ' . $request->doi : ' ';
+        $date = isset($request->date) ? ' ' . $request->date : ' ';
+        $pax_name = isset($request->pax_name) ? ' ' . $request->pax_name : ' ';
+        $currency = isset($request->currency) ? ' ' . $request->currency : ' ';
+        $amount = isset($request->amount) ? ' ' . $request->amount : ' ';
+        $pnr = isset($request->pnr) ? ' ' . $request->pnr : ' ';
+        $fop = isset($request->fop) ? ' ' . $request->fop : ' ';
+        $service_type = isset($request->service_type) ? ' ' . $request->service_type : ' ';
 
+        if (!empty($flight_no) || !empty($doi) || !empty($date) || !empty($pax_name)
+            || !empty($currency) || !empty($amount) || !empty($pnr) || !empty($fop) || !empty($service_type) )  {
 
-        if (!empty($lofo) || !empty($lofo_remarks) || !empty($start_time) || !empty($end_time)
-            || !empty($mhb_ahl) || !empty($ohd) || !empty($ohd) ) {
-            $lofo               =   !empty($lofo)?$lofo:$arr_exist->lofo;
-            $lofo_remarks       =   !empty($lofo_remarks)?$lofo_remarks:$arr_exist->lofo_remarks;
-            $start_time         =   !empty($start_time)?$start_time:$arr_exist->start_time;
-            $end_time           =   !empty($end_time)?$end_time:$arr_exist->end_time;
-            $mhb_ahl            =   !empty($mhb_ahl)?$mhb_ahl:$arr_exist->mhb_ahl;
-            $ohd                =   !empty($ohd)?$ohd:$arr_exist->ohd;
-            $dpr                =   !empty($dpr)?$dpr:$arr_exist->dpr;
+             $flight_info = FlightNumber::where('id', $request->flight_no)->value('flight_info');
+
+//            $flight_no          =   !empty($flight_no)?$flight_no:$dsr_exits->flt_no;
+//            $doi                =   !empty($doi)?$doi:$dsr_exits->doi;
+//            $date               =   !empty($date)?$date:$dsr_exits->date;
+//            $pax_name           =   !empty($pax_name)?$pax_name:$dsr_exits->pax_name;
+//            $currency           =   !empty($currency)?$currency:$dsr_exits->currency;
+//            $amount             =   !empty($amount)?$amount:$dsr_exits->amount;
+//            $pnr                =   !empty($pnr)?$pnr:$dsr_exits->pnr;
+//            $fop                =   !empty($fop)?$fop:$dsr_exits->fop;
+//            $service_type       =   !empty($service_type)?$service_type:$dsr_exits->service_type;
 
             $group   .=  '<table class="table chat-table">
                         <thead>
                             <tr>
-                                <th>Lofo Staff</th>
-                                <th>Lofo Remarks</th>
-                                <th>Start Time</th>
-                                <th>End Time</th>
-                                <th>MHB AHL</th>
-                                <th>OHD</th>
-                                <th>DPR</th>
+                                <th>Flight No</th>
+                                <th>DOI</th>
+                                <th>Date</th>
+                                <th>Pax Name</th>
+                                <th>Currency</th>
+                                <th>Amount</th>
+                                <th>PNR</th>
+                                <th>FOP</th>
+                                <th>Service Type</th>
                             </tr>
                         </thead>
                         <tbody>
                         <tr>
-                          <td>'.$lofo.'</td>
-                          <td>'.$lofo_remarks.'</td>
-                          <td>'.$start_time.'</td>
-                          <td>'.$end_time.'</td>
-                          <td>'.$mhb_ahl.'</td>
-                          <td>'.$ohd.'</td>
-                          <td>'.$dpr.'</td>
+                          <td>'.$flight_info.'</td>
+                          <td>'.$doi.'</td>
+                          <td>'.$date.'</td>
+                          <td>'.$pax_name.'</td>
+                          <td>'.$currency.'</td>
+                          <td>'.$amount.'</td>
+                          <td>'.$pnr.'</td>
+                          <td>'.$fop.'</td>
+                          <td>'.$service_type.'</td>
                         </tr>
                         </tbody>
                     </table>';
@@ -2227,30 +2328,6 @@ class FlightCommController extends Controller
             $group = trim($group);
         }
 
-
-        $data = [
-            'flight_id' => $request->flight_id,
-            'sender_id' => Auth::user()->id,
-            'other' => "
-
-            <div class='border border-secondary p-1 rounded mt-2'>
-                $group
-            </div>"
-        ];
-
-
-        Chat::create($data);
-
-        return response()->json($flight_id);
-    }
-
-    public function dsr_save(Request $request)
-    {
-
-
-        $flight_id = $request->flight_id;
-
-        $dsr_exits = Dsr::where('flight_id', $flight_id)->first();
 
         if ($dsr_exits) {
             if(!is_null($request->flight_no)){
@@ -2316,58 +2393,75 @@ class FlightCommController extends Controller
             $dsr->save();
         }
 
+        $data = [
+            'flight_id' => $request->flight_id,
+            'sender_id' => Auth::user()->id,
+            'other' => "<div class='p-1 rounded'>$group</div>"
+        ];
+
+        $chat = Chat::create($data);
+
+        if (!empty($chat)) {
+            $users = User::select('id')->get();
+            foreach ($users as $key => $user) {
+                // $is_seen    =   0;
+                if (Auth::user()->id != $user->id) {
+                    ChatRecipient::create([
+                        'chat_id' => $chat->id,
+                        'recipient_id' => $user->id,
+                    ]);
+                }
+            }
+        }
+        return response()->json(['status'=>'success']);
+    }
+
+    public function fhr_save(Request $request)
+    {
+        $flight_id = $request->flight_id;
+        $fhr_exist = Fhr::where('flight_id', $flight_id)->first();
+        
         $group   =   "";
+        $invol_denied_boarding = isset($request->invol_denied_boarding) ?$request->invol_denied_boarding : '';
+        $other = isset($request->other) ?$request->other : '';
+        $ramp = isset($request->ramp) ? $request->ramp : '';
+        $checkin_issue = isset($request->checkin_issue) ?$request->checkin_issue : '';
+        $safety = isset($request->safety) ?$request->safety : '';
+        $delay_explanation = isset($request->delay_explanation) ?$request->delay_explanation : '';
+        $missed_artsg = isset($request->missed_artsg) ?$request->missed_artsg : '';
 
-        $flight_no = isset($request->flight_no) ? ' ' . $request->flight_no : ' ';
-        $doi = isset($request->doi) ? ' ' . $request->doi : ' ';
-        $date = isset($request->date) ? ' ' . $request->date : ' ';
-        $pax_name = isset($request->pax_name) ? ' ' . $request->pax_name : ' ';
-        $currency = isset($request->currency) ? ' ' . $request->currency : ' ';
-        $amount = isset($request->amount) ? ' ' . $request->amount : ' ';
-        $pnr = isset($request->pnr) ? ' ' . $request->pnr : ' ';
-        $fop = isset($request->fop) ? ' ' . $request->fop : ' ';
-        $service_type = isset($request->service_type) ? ' ' . $request->service_type : ' ';
+        if (!empty($invol_denied_boarding) || !empty($other) || !empty($ramp) || !empty($checkin_issue)
+            || !empty($safety) || !empty($delay_explanation) || !empty($missed_artsg) ) {
 
-        if (!empty($flight_no) || !empty($doi) || !empty($date) || !empty($pax_name)
-            || !empty($currency) || !empty($amount) || !empty($pnr) || !empty($fop) || !empty($service_type) )  {
-
-             $flight_info = FlightNumber::where('id', $request->flight_no)->value('flight_info');
-
-//            $flight_no          =   !empty($flight_no)?$flight_no:$dsr_exits->flt_no;
-//            $doi                =   !empty($doi)?$doi:$dsr_exits->doi;
-//            $date               =   !empty($date)?$date:$dsr_exits->date;
-//            $pax_name           =   !empty($pax_name)?$pax_name:$dsr_exits->pax_name;
-//            $currency           =   !empty($currency)?$currency:$dsr_exits->currency;
-//            $amount             =   !empty($amount)?$amount:$dsr_exits->amount;
-//            $pnr                =   !empty($pnr)?$pnr:$dsr_exits->pnr;
-//            $fop                =   !empty($fop)?$fop:$dsr_exits->fop;
-//            $service_type       =   !empty($service_type)?$service_type:$dsr_exits->service_type;
+//            $invol_denied_boarding    =   !empty($invol_denied_boarding)?$invol_denied_boarding:$fhr_exist->invol_denied_boarding;
+//            $other                    =   !empty($other)?$other:$fhr_exist->other;
+//            $ramp                     =   !empty($ramp)?$ramp:$fhr_exist->ramp;
+//            $checkin_issue            =   !empty($checkin_issue)?$checkin_issue:$fhr_exist->checkin_issue;
+//            $safety                   =   !empty($safety)?$safety:$fhr_exist->safety;
+//            $delay_explanation        =   !empty($delay_explanation)?$delay_explanation:$fhr_exist->delay_explanation;
+//            $missed_artsg             =   !empty($missed_artsg)?$missed_artsg:$fhr_exist->missed_artsg;
 
             $group   .=  '<table class="table chat-table">
                         <thead>
                             <tr>
-                                <th>Flight No</th>
-                                <th>DOI</th>
-                                <th>Date</th>
-                                <th>Pax Name</th>
-                                <th>Currency</th>
-                                <th>Amount</th>
-                                <th>PNR</th>
-                                <th>FOP</th>
-                                <th>Service Type</th>
+                                <th>MISSED ARTSG 5 EXPLANATION</th>
+                                <th>DELAY EXPLANATION</th>
+                                <th>CHECK-IN/TKTG ISSUES</th>
+                                <th>RAMP/CREWDISRUPTIVE PAX ETC</th>
+                                <th>SAFETY/SECURITY/SYSTEM</th>
+                                <th>OTHER</th>
+                                <th>INVOL DENIED BOARDING</th>
                             </tr>
                         </thead>
                         <tbody>
                         <tr>
-                          <td>'.$flight_info.'</td>
-                          <td>'.$doi.'</td>
-                          <td>'.$date.'</td>
-                          <td>'.$pax_name.'</td>
-                          <td>'.$currency.'</td>
-                          <td>'.$amount.'</td>
-                          <td>'.$pnr.'</td>
-                          <td>'.$fop.'</td>
-                          <td>'.$service_type.'</td>
+                          <td>'.$missed_artsg.'</td>
+                          <td>'.$delay_explanation.'</td>
+                          <td>'.$checkin_issue.'</td>
+                          <td>'.$ramp.'</td>
+                          <td>'.$safety.'</td>
+                          <td>'.$other.'</td>
+                          <td>'.$invol_denied_boarding.'</td>
                         </tr>
                         </tbody>
                     </table>';
@@ -2376,31 +2470,6 @@ class FlightCommController extends Controller
             $group = trim($group);
         }
 
-
-
-
-        $data = [
-            'flight_id' => $request->flight_id,
-            'sender_id' => Auth::user()->id,
-            'other' => "
-
-            <div class='border border-secondary p-1 rounded mt-2'>
-               $group
-            </div>"
-        ];
-
-
-        Chat::create($data);
-
-        return response()->json($flight_id);
-    }
-
-    public function fhr_save(Request $request)
-    {
-
-        $flight_id = $request->flight_id;
-
-        $fhr_exist = Fhr::where('flight_id', $flight_id)->first();
         if ($fhr_exist) {
             if (!is_null($request->invol_denied_boarding)) {
                 $fhr_exist->invol_denied_boarding = $request->invol_denied_boarding;
@@ -2453,79 +2522,31 @@ class FlightCommController extends Controller
             $fhr->save();
         }
 
-        $group   =   "";
-        $invol_denied_boarding = isset($request->invol_denied_boarding) ?$request->invol_denied_boarding : '';
-        $other = isset($request->other) ?$request->other : '';
-        $ramp = isset($request->ramp) ? $request->ramp : '';
-        $checkin_issue = isset($request->checkin_issue) ?$request->checkin_issue : '';
-        $safety = isset($request->safety) ?$request->safety : '';
-        $delay_explanation = isset($request->delay_explanation) ?$request->delay_explanation : '';
-        $missed_artsg = isset($request->missed_artsg) ?$request->missed_artsg : '';
-
-        if (!empty($invol_denied_boarding) || !empty($other) || !empty($ramp) || !empty($checkin_issue)
-            || !empty($safety) || !empty($delay_explanation) || !empty($missed_artsg) ) {
-
-//            $invol_denied_boarding    =   !empty($invol_denied_boarding)?$invol_denied_boarding:$fhr_exist->invol_denied_boarding;
-//            $other                    =   !empty($other)?$other:$fhr_exist->other;
-//            $ramp                     =   !empty($ramp)?$ramp:$fhr_exist->ramp;
-//            $checkin_issue            =   !empty($checkin_issue)?$checkin_issue:$fhr_exist->checkin_issue;
-//            $safety                   =   !empty($safety)?$safety:$fhr_exist->safety;
-//            $delay_explanation        =   !empty($delay_explanation)?$delay_explanation:$fhr_exist->delay_explanation;
-//            $missed_artsg             =   !empty($missed_artsg)?$missed_artsg:$fhr_exist->missed_artsg;
-
-            $group   .=  '<table class="table chat-table">
-                        <thead>
-                            <tr>
-                                <th>MISSED ARTSG 5 EXPLANATION</th>
-                                <th>DELAY EXPLANATION</th>
-                                <th>CHECK-IN/TKTG ISSUES</th>
-                                <th>RAMP/CREWDISRUPTIVE PAX ETC</th>
-                                <th>SAFETY/SECURITY/SYSTEM</th>
-                                <th>OTHER</th>
-                                <th>INVOL DENIED BOARDING</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                        <tr>
-                          <td>'.$missed_artsg.'</td>
-                          <td>'.$delay_explanation.'</td>
-                          <td>'.$checkin_issue.'</td>
-                          <td>'.$ramp.'</td>
-                          <td>'.$safety.'</td>
-                          <td>'.$other.'</td>
-                          <td>'.$invol_denied_boarding.'</td>
-                        </tr>
-                        </tbody>
-                    </table>';
-
-            $group = preg_replace('/\s+/', ' ', $group);
-            $group = trim($group);
-        }
-
-
-
-
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
-            'other' => "
-
-            <div class='border border-secondary p-1 rounded mt-2'>
-                  $group
-            </div>"
+            'other' => "<div class='p-1 rounded'>$group</div>"
         ];
 
 
-        Chat::create($data);
-
-        return response()->json($flight_id);
+        $chat = Chat::create($data);
+        if (!empty($chat)) {
+            $users = User::select('id')->get();
+            foreach ($users as $key => $user) {
+                // $is_seen    =   0;
+                if (Auth::user()->id != $user->id) {
+                    ChatRecipient::create([
+                        'chat_id' => $chat->id,
+                        'recipient_id' => $user->id,
+                    ]);
+                }
+            }
+        }
+        return response()->json(['status'=>'success']);
     }
 
     public function occ_save(Request $request)
     {
-
-
-//        $newDate = Carbon::createFromFormat('d-M-Y', $request->date)->format('Y-m-d');
         $fromDate = Carbon::createFromFormat('d-M-Y', $request->from)->format('Y-m-d');
         $toDate = Carbon::createFromFormat('d-M-Y', $request->to)->format('Y-m-d');
 
@@ -2599,12 +2620,21 @@ class FlightCommController extends Controller
         $data = [
             'flight_id' => $flight_id, // User's specific flight ID
             'sender_id' => Auth::user()->id,
-            'other' => "
-        <div class='border border-secondary p-1 rounded mt-2'>
-            $group
-        </div>"
+            'other' => "<div class='p-1 rounded'>$group</div>"
         ];
-        Chat::create($data);
+        $chat = Chat::create($data);
+        if (!empty($chat)) {
+            $users = User::select('id')->get();
+            foreach ($users as $key => $user) {
+                // $is_seen    =   0;
+                if (Auth::user()->id != $user->id) {
+                    ChatRecipient::create([
+                        'chat_id' => $chat->id,
+                        'recipient_id' => $user->id,
+                    ]);
+                }
+            }
+        }
 
 
 //        $parseDate  =   Carbon::parse($newDate);
@@ -2649,10 +2679,7 @@ class FlightCommController extends Controller
             $data= [
                 'flight_id' => $flightid,
                 'sender_id' => Auth::user()->id,
-                'other' => "
-            <div class='border border-secondary p-1 rounded mt-2'>
-                $group
-            </div>"
+                'other' => "<div class='border border-secondary p-1 rounded mt-2'>$group</div>"
             ];
             Chat::create($data);
         }
@@ -3600,16 +3627,15 @@ $mhb_dhr
             $group_1 .= '<table class="table chat-table">
                 <thead>
                     <tr>
-                        <th>Aircraft Type</th>
-                        <th>Aircraft Reg</th>
-                        <th>Gate</th>
-                        <th>Stand</th>
-                        <th>Baggage Belt</th>
+                        <td>Aircraft Type</td>
+                        <td>Aircraft Reg</td>
+                        <td>Gate</td>
+                        <td>Stand</td>
+                        <td>Baggage Belt</td>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>';
-
                 $aircraftType = AircraftType::select('icao')->where('id',$aircraft_type_id)->first();
                 if (!empty($aircraftType)) {
                     $group_1 .= '<td>'.$aircraftType->icao.'</td>';
@@ -3642,20 +3668,20 @@ $mhb_dhr
         $remarks = isset($request->remarks) ?$request->remarks : '';
         if (!empty($name) || !empty($mobile) || !empty($remarks)) {
             $name = !empty($name) ? $this->highlightChanges($trc_exist->name??'', $name):$trc_exist->name??null;
-            $mobile = !empty($mobile) ?$this->highlightChanges($trc_exist->mobile, $mobile) : $trc_exist->mobile??null;
-            $remarks = !empty($remarks) ?$this->highlightChanges($trc_exist->remarks, $remarks) : $trc_exist->remarks??null;
+            $mobile = !empty($mobile) ?$this->highlightChanges($trc_exist->mobile??'', $mobile) : $trc_exist->mobile??null;
+            $remarks = !empty($remarks) ?$this->highlightChanges($trc_exist->remarks??'', $remarks) : $trc_exist->remarks??null;
 
             $group_2 .= '<table class="table chat-table"><tbody>';
 
                 $group_2 .= '<tr>';
-                    $group_2 .= '<th>Name</th>';
+                    $group_2 .= '<td>Name</td>';
                     $group_2 .= '<td>'.$name.'</td>';
-                    $group_2 .= '<th>Mobile</th>';
+                    $group_2 .= '<td>Mobile</td>';
                     $group_2 .= '<td>'.$mobile.'</td>';
                 $group_2 .= '</tr>';
 
                 $group_2 .= '<tr>';
-                    $group_2 .= '<th>Remarks</th>';
+                    $group_2 .= '<td>Remarks</td>';
                     $group_2 .= '<td colspan="3">'.$remarks.'</td>';
                 $group_2 .= '</tr>';
 
@@ -3702,39 +3728,39 @@ $mhb_dhr
                 ';
 
                 $group_3 .= '<tr>';
-                    $group_3 .= '<th>CREW</th>';
+                    $group_3 .= '<td>CREW</td>';
                     $group_3 .= '<td>'.$crew.'</td>';
-                    $group_3 .= '<th>PANTRY</th>';
+                    $group_3 .= '<td>PANTRY</td>';
                     $group_3 .= '<td>'.$pantry.'</td>';
-                    $group_3 .= '<th>DOW</th>';
+                    $group_3 .= '<td>DOW</td>';
                     $group_3 .= '<td>'.$dow.'</td>';
-                    $group_3 .= '<th>DOI</th>';
+                    $group_3 .= '<td>DOI</td>';
                     $group_3 .= '<td>'.$doi_trc.'</td>';
                 $group_3 .= '</tr>';
 
                 $group_3 .= '<tr>';
-                    $group_3 .= '<th>MTOW</th>';
+                    $group_3 .= '<td>MTOW</td>';
                     $group_3 .= '<td>'.$mtow.'</td>';
-                    $group_3 .= '<th>RTOW</th>';
+                    $group_3 .= '<td>RTOW</td>';
                     $group_3 .= '<td>'.$rtow.'</td>';
-                    $group_3 .= '<th>E.E.T.</th>';
+                    $group_3 .= '<td>E.E.T.</td>';
                     $group_3 .= '<td>'.$eet.'</td>';
                     $group_3 .= '<td colspan="2"></td>';
                 $group_3 .= '</tr>';
 
                 $group_3 .= '<tr>';
-                    $group_3 .= '<th>BLOCK FUEL</th>';
+                    $group_3 .= '<td>BLOCK FUEL</td>';
                     $group_3 .= '<td>'.$block.'</td>';
-                    $group_3 .= '<th>TAXI</th>';
+                    $group_3 .= '<td>TAXI</td>';
                     $group_3 .= '<td>'.$taxi.'</td>';
-                    $group_3 .= '<th>TOF</th>';
+                    $group_3 .= '<td>TOF</td>';
                     $group_3 .= '<td>'.$tof_fuel.'</td>';
-                    $group_3 .= '<th>TRIP</th>';
+                    $group_3 .= '<td>TRIP</td>';
                     $group_3 .= '<td>'.$trip.'</td>';
                 $group_3 .= '</tr>';
 
                 $group_3 .= '<tr>';
-                    $group_3 .= '<th>CAPTAIN</th>';
+                    $group_3 .= '<td>CAPTAIN</td>';
                     $group_3 .= '<td colspan="7">'.$captain.'</td>';
                 $group_3 .= '</tr>';
 
@@ -3991,7 +4017,7 @@ $mhb_dhr
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
-            'other' => "<div class='border border-secondary p-1 rounded mt-2'>
+            'other' => "<div class='p-1 rounded'>
                 $group_1
                 $group_2
                 $group_3
@@ -4011,7 +4037,7 @@ $mhb_dhr
                 }
             }
         }
-        return response()->json($flight_id);
+        return response()->json(['status'=>'success']);
     }
 
     public function get_flight_departure(Request $request)
