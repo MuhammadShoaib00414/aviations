@@ -23,17 +23,8 @@
     </div>
 
     <div class="row mt-2">
-        <div class="col ms-0 searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i>
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                    class="input rounded py-2 w-250px ps-4" placeholder="Search Master Aircraft Type">
-            </div>
-        </div>
-        <div class="col-sm-5 mt-1 m-t-1">
+
+        <div class="col-12 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
@@ -215,12 +206,19 @@
         <script>
             $(document).ready(function () {
                 var ATtable = $('#masterAircraftTypeTable').DataTable({
-                    "processing": true,
-                    "serverSide": true,
                     "ajax": "{{ route('admin.master-aircraft-type.index') }}",
-                    "pageLength": 500,
-                    fixedHeader: true,
-                    scrollX: true,
+                    processing: true,
+                        serverSide: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        scrollX: true,
                     fixedColumns: {
                         leftColumns: 2,
                     },

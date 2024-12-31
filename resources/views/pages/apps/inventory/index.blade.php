@@ -16,60 +16,69 @@
             <div class="row justify-content-center">
                 <h4 class="text-muted">Filter Criteria</h4>
                 <hr class="m-0">
-                <div class="col mt-4 ">
-                    <label class="mb-0">Asset type</label>
-                    <select class="input rounded h-25px">
-
-                        <option value="5">Mobile</option>
-                        <option value="6">Vehicle</option>
-                        <option value="7">Laptop</option>
+                <div class="col mt-4">
+                    <label class="mb-0">Asset Type</label>
+                    <select class="input rounded h-25px" id="filter-asset-type">
+                        <option value="" selected disabled>Select Type</option>
+                        @foreach ($assetTypes as $item)
+                            <option value="{{ $item->id }}">{{ $item->name }}</option>
+                        @endforeach
                     </select>
                 </div>
-
-                <div class="col mt-4  ">
+                
+                <div class="col mt-4">
                     <label class="mb-0">Department</label>
-                    <select class="input  rounded h-25px">
-                        <option>Security Services (SEC)</option>
-                        <option>Passenger Handling Services (PHS)</option>
-                        <option>Head Office (HDQ)</option>
+                    <select class="input rounded h-25px" id="filter-department">
+                        <option value="">All</option>
+                        @foreach ($department as $item)
+                        <option value="{{ $item->name }}">{{ $item->name }}</option>
+                    @endforeach
                     </select>
                 </div>
-                <div class="col mt-4  ">
+                
+                <div class="col mt-4">
                     <label class="mb-0">Asset Location</label>
-                    <select class="input  rounded h-25px">
-                        <option>EDDF | FRA</option>
-                        <option>EDDH | HAM</option>
-                        <option>EDDL | DUS</option>
+                    <select class="input rounded h-25px" id="filter-asset-location">
+                        <option value="">All</option>
+                        @foreach ($handling as $item)
+                        <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
+                    @endforeach
                     </select>
                 </div>
-                <div class="col mt-4  ">
+                
+                <div class="col mt-4">
                     <label class="mb-0">Asset Status</label>
-                    <select class="input  rounded h-25px">
-                        <option>In Use</option>
-                        <option>In Stock</option>
+                    <select class="input rounded h-25px" id="filter-asset-status">
+                        <option value="">All</option>
+                        <option>Assigned to staff</option>
+                        <option>In Hand</option>
+                        <option>Assigned to Department</option>
                     </select>
                 </div>
-                <div class="col mt-4 ">
-                        <label class="my-0 ms-2">From</label>
-                        <input class="datepicker  input  rounded h-25px  ">
+                
+                <div class="col mt-4">
+                    <label class="my-0 ms-2">From</label>
+                    <input type="text" class="datepicker input rounded h-25px" id="filter-from">
                 </div>
-                <div class="col mt-4   ">
-                    <label class="my-0 ms-2">To </label>
-                    <input class="datepicker input  rounded h-25px" id="input4">
+                
+                <div class="col mt-4">
+                    <label class="my-0 ms-2">To</label>
+                    <input type="text" class="datepicker input rounded h-25px" id="filter-to">
                 </div>
-        </div>
-        <div class="card-footer p-3 pe-0">
-            <div class="col-sm-12 mt-1 ">
-                <div class="d-flex justify-content-end">
-                    <button type="submit" class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4">
-                        Reset
-                 <i class="fa-refresh  fa-solid"></i>   </button>
-                    <button type="submit" class="submitButton h-30px d-flex justify-content-between align-items-center w-95px me-0" >
-                        Search <i class="fa-search  fa-solid"></i>
-                    </button>
+                
+                <div class="card-footer p-3 pe-0">
+                    <div class="col-sm-12 mt-1">
+                        <div class="d-flex justify-content-end">
+                            <button type="button" class="submitButton h-30px submitButton-orange w-95px me-4" id="reset-filters">
+                                Reset
+                                <i class="fa fa-refresh"></i>
+                            </button>
+                            <button type="button" class="submitButton h-30px w-95px me-0" id="apply-filters">
+                                Search <i class="fa fa-search"></i>
+                            </button>
+                        </div>
+                    </div>
                 </div>
-            </div>
-        </div>
     </div>
     </div>
     <div class="row mt-2">
@@ -146,18 +155,25 @@
         </div>
     </div>
     <div class="data-table table-responsive">
-        <table class="table dataTable no-footer mt-4 tableStandard">
+        <table class="table dataTable no-footer mt-4 tableStandard" id="InventoryTable">
             <thead>
                 <tr>
                     <th class="text-center align-middle text-nowrap px-5 w-1">No</th>
                     <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
                     <th class="text-center align-middle text-nowrap px-5">Asset Type</th>
                     <th class="text-center align-middle text-nowrap px-5">Asset Name</th>
+                    <th class="text-center align-middle text-nowrap px-5">Brand</th>
+                    <th class="text-center align-middle text-nowrap px-5">Model</th>
+                    <th class="text-center align-middle text-nowrap px-5">Serial_Number</th>
+                    <th class="text-center align-middle text-nowrap px-5">Details</th>
                     <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
                     <th class="text-center align-middle text-nowrap px-5">Warranty Expiry Date</th>
-                    <th class="text-center align-middle text-nowrap px-5">Purchase Cost/Value</th>
+                    <th class="text-center align-middle text-nowrap px-5">Purchase Cost</th>
                     <th class="text-center align-middle text-nowrap px-5">Condition </th>
-                    <th class="text-center align-middle text-nowrap px-5">Department</th>
+                    <th class="text-center align-middle text-nowrap px-5">Current Location </th>
+                    <th class="text-center align-middle text-nowrap px-5">Authorised By </th>
+                    <th class="text-center align-middle text-nowrap px-5">Order By </th>
+                    <th class="text-center align-middle text-nowrap px-5">Recieve By</th>
                     <th class="text-center align-middle text-nowrap px-5">Position</th>
                     <th class="text-center align-middle text-nowrap px-5">Accountability</th>
                     <th class="text-center align-middle text-nowrap px-5">Asset Status</th>
@@ -166,140 +182,93 @@
                     <th class="text-center align-middle text-nowrap px-5">Assignment Date</th>
                     <th class="text-center align-middle text-nowrap px-5">Usage Purpose </th>
                     <th class="text-center align-middle text-nowrap px-5">Asset Location</th>
-                    <th class="text-center align-middle text-nowrap px-5">Action</th>
+                    {{-- <th class="text-center align-middle text-nowrap px-5">Action</th> --}}
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td class="">1</td>
-                    <td class="">ASSET001</td>
-                    <td class="">Ground Support Equipment</td>
-                    <td class="">Pushback Tug</td>
-                    <td class="">2023-01-15</td>
-                    <td class="">2025-01-14</td>
-                    <td class="">$125,000</td>
-                    <td class="">Good</td>
-                    <td class="">Passenger Handling Services (PHS)</td>
-                    <td class="">Passenger Handling - Passenger Service Agent</td>
-                    <td class="">Cherish Monilio</td>
-                    <td class="">In Use</td>
-                    <td class="">Cherish Monilio</td>
-                    <td class="">Max Tow</td>
-                    <td class="">2024-11-01</td>
-                    <td class=""></td>
-                    <td class="">FRA</td>
-                    <td class="">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">2</td>
-                    <td class="">C78901</td>
-                    <td class="">Vehicle</td>
-                    <td class="">Toyota Camry 2023</td>
-                    <td class="">2024-01-10</td>
-                    <td class="">2027-01-10</td>
-                    <td class="">$30,000</td>
-                    <td class="">New</td>
-                    <td class="">Head Office (HDQ)</td>
-                    <td class="">Director Operations</td>
-                    <td class="">Carmelio Foller</td>
-                    <td class="">In Use</td>
-                    <td class="">Carmelio Foller</td>
-                    <td class="">Pamanop Kamigo</td>
-                    <td class="">2024-12-15</td>
-                    <td class="">travel</td>
-                    <td class="">remote location</td>
-                    <td class="">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">3</td>
-                    <td class="">ASSET002</td>
-                    <td class="">Ground Support Equipment</td>
-                    <td class="">Aircraft Loader</td>
-                    <td class="">2022-08-10</td>
-                    <td class="">2024-08-10</td>
-                    <td class="">$80,000</td>
-                    <td class="">Excellent</td>
-                    <td class="">Security Services (SEC)</td>
-                    <td class="">Security Agent</td>
-                    <td class="">Vasakoda Leta</td>
-                    <td class="">In Stock</td>
-                    <td class=""></td>
-                    <td class=""></td>
-                    <td class=""></td>
-                    <td class=""></td>
-                    <td class="">HAM</td>
-                    <td class="">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px">Edit</button>
-                            <button class="blueBtn w-50px" data-bs-toggle="modal"
-                                data-bs-target="#assignAsset">Assign</button>
-                            <button class="deleteBtn rounded-end w-45px">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">4</td>
-                    <td class="">A12345</td>
-                    <td class="">Laptop</td>
-                    <td class="">Toyota Camry 2023</td>
-                    <td class="">2024-01-15</td>
-                    <td class="">2026-01-14</td>
-                    <td class="">$1,200</td>
-                    <td class="">New</td>
-                    <td class="">Head Office (HDQ)</td>
-                    <td class="">Manager Operational Safety and Quality</td>
-                    <td class="">Linea Keblucia</td>
-                    <td class="">In Use</td>
-                    <td class="">Linea Keblucia</td>
-                    <td class="">Olevia Ostiologorm</td>
-                    <td class="">2024-11-15</td>
-                    <td class="">office work</td>
-                    <td class="">office</td>
-                    <td class="">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px">Edit</button>
-                            <button class="deleteBtn rounded-end w-45px">Delete</button>
-                        </div>
-                    </td>
-                </tr>
-                <tr>
-                    <td class="">5</td>
-                    <td class="">P45678</td>
-                    <td class="">Smartphone</td>
-                    <td class="">iPhone 15 Pro</td>
-                    <td class="">2024-10-01</td>
-                    <td class="">2025-10-01</td>
-                    <td class="">$1,300</td>
-                    <td class="">New</td>
-                    <td class="">Operations Control Center (OCC)</td>
-                    <td class="">Operation Control Center - Controller</td>
-                    <td class="">Ander Romaniaka</td>
-                    <td class="">In Stock</td>
-                    <td class=""></td>
-                    <td class=""></td>
-                    <td class=""></td>
-                    <td class=""></td>
-                    <td class=""></td>
-                    <td class="">
-                        <div class="btn-group btn-group-sm" role="group">
-                            <button class="editBtn rounded-start w-45px">Edit</button>
-                            <button class="blueBtn w-50px" data-bs-toggle="modal"
-                                data-bs-target="#assignAsset">Assign</button>
-                            <button class="deleteBtn rounded-end w-45px">Delete</button>
-                        </div>
-                    </td>
-                </tr>
+
             </tbody>
         </table>
     </div>
 </x-default-layout>
+<script>
+$(document).ready(function () {
+    // Initialize DataTable and assign it to the `table` variable
+    let table = $('#InventoryTable').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: {
+            url: '{{ route("asset.inventory.data") }}',
+            data: function (d) {
+                d.asset_type = $('#filter-asset-type').val();
+                d.department = $('#filter-department').val();
+                d.asset_location = $('#filter-asset-location').val();
+                d.asset_status = $('#filter-asset-status').val();
+                d.date_from = $('#filter-from').val();
+                d.date_to = $('#filter-to').val();
+            }
+        },        columns: [
+            { data: 'no', name: 'no', className: 'text-center align-middle' },
+            { data: 'asset_id', name: 'asset_id', className: 'text-center align-middle' },
+            { data: 'asset_type', name: 'asset_type', className: 'text-center align-middle' },
+            { data: 'asset_name', name: 'asset_name', className: 'text-center align-middle' },
+            { data: 'brand', name: 'brand', className: 'text-center align-middle' },
+            { data: 'model', name: 'model', className: 'text-center align-middle' },
+            { data: 'serial_number', name: 'serial_number', className: 'text-center align-middle' },
+            { data: 'details', name: 'details', className: 'text-center align-middle' },
+            { data: 'purchase_date', name: 'purchase_date', className: 'text-center align-middle' },
+            { data: 'warranty_expiry_date', name: 'warranty_expiry_date', className: 'text-center align-middle' },
+            { data: 'purchase_cost', name: 'purchase_cost', className: 'text-center align-middle' },
+            { data: 'condition', name: 'condition', className: 'text-center align-middle' },
+            { data: 'current_location', name: 'current_location', className: 'text-center align-middle' },
+            { data: 'authorised_by', name: 'authorised_by', className: 'text-center align-middle' },
+            { data: 'order_by', name: 'order_by', className: 'text-center align-middle' },
+            { data: 'receive_by', name: 'receive_by', className: 'text-center align-middle' },
+            { data: 'position', name: 'position', className: 'text-center align-middle' },
+            { data: 'accountability', name: 'accountability', className: 'text-center align-middle' },
+            { data: 'asset_status', name: 'asset_status', className: 'text-center align-middle' },
+            { data: 'assigned_by', name: 'assigned_by', className: 'text-center align-middle' },
+            { data: 'employee_assigned_to', name: 'employee_assigned_to', className: 'text-center align-middle' },
+            { data: 'assignment_date', name: 'assignment_date', className: 'text-center align-middle' },
+            { data: 'usage_purpose', name: 'usage_purpose', className: 'text-center align-middle' },
+            { data: 'asset_location', name: 'asset_location', className: 'text-center align-middle' },
+            // { data: 'action', name: 'action', orderable: false, searchable: false, className: 'text-center align-middle' },
+        ]
+    });
+
+    // Apply filters
+    $('#apply-filters').on('click', function () {
+        table.ajax.reload();
+    });
+
+    // Reset filters
+    $('#reset-filters').on('click', function () {
+        $('#filter-asset-type').val('');
+        $('#filter-department').val('');
+        $('#filter-asset-location').val('');
+        $('#filter-asset-status').val('');
+        $('#filter-from').val('');
+        $('#filter-to').val('');
+        table.ajax.reload();
+    });
+    //  // Handle Edit button click
+    //  $('#InventoryTable').on('click', '.edit-btn', function () {
+    //     const id = $(this).data('id'); // Retrieve the ID from data-id attribute
+    //     alert(`Edit asset with ID: ${id}`);
+    //     // Add your edit logic here
+    // });
+
+    // // Handle Delete button click
+    // $('#InventoryTable').on('click', '.delete-btn', function () {
+    //     const id = $(this).data('id'); // Retrieve the ID from data-id attribute
+    //     if (confirm(`Are you sure you want to delete asset with ID: ${id}?`)) {
+    //         // Add your delete logic here
+    //         alert('Delete confirmed');
+    //     }
+    // });
+$('#search-input').on('keyup', function() {
+    table.search(this.value).draw();
+});
+
+});
+</script>

@@ -27,18 +27,25 @@
                         Equipments
                     </a>
                 </li>
-                <li class="nav-item-inner ms-2" role="presentation">
+                {{-- <li class="nav-item-inner ms-2" role="presentation">
                     <a role="tab" aria-selected="false" href="#AllAssets" data-bs-toggle="tab"
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                         tabindex="-1">
                         All
                     </a>
-                </li>
+                </li> --}}
                 <li class="nav-item-inner ms-2" role="presentation">
                     <a role="tab" aria-selected="false" href="#AssetType" data-bs-toggle="tab"
                         class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
                         tabindex="-1">
                         Asset Type
+                    </a>
+                </li>
+                <li class="nav-item-inner ms-2" role="presentation">
+                    <a role="tab" aria-selected="false" href="#EquipmentType" data-bs-toggle="tab"
+                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
+                        tabindex="-1">
+                        Equipment Type
                     </a>
                 </li>
             </ul>
@@ -274,26 +281,26 @@
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard">
+                <table class="table dataTable no-footer mt-4 tableStandard" id="EquipnmentTable">
                     <thead>
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
-                            <th class="text-center align-middle text-nowrap px-5" colspan="13">Asset Identification
+                            <th class="text-center align-middle text-nowrap px-5" colspan="13">Equipment Identification
                             </th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="5">Ownership and
                                 Location</th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="4">Specifications</th>
                             <th class="text-center align-middle text-nowrap px-5" colspan="3">Financial Details
                             </th>
-                            <th class="text-center align-middle text-nowrap px-5" colspan="4">Maintenance and
+                            {{-- <th class="text-center align-middle text-nowrap px-5" colspan="4">Maintenance and --}}
                                 Safety</th>
-                            <th class="text-center align-middle text-nowrap px-5" colspan="3">Usage Tracking</th>
-                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Asset Status</th>
+                            {{-- <th class="text-center align-middle text-nowrap px-5" colspan="3">Usage Tracking</th> --}}
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Equipment Status</th>
                             <th class="text-center align-middle text-nowrap px-5" rowspan="2">Action</th>
 
                         </tr>
                         <tr>
-                            <th class="text-center align-middle text-nowrap px-5">Asset ID</th>
+                            <th class="text-center align-middle text-nowrap px-5">Equipment ID</th>
                             <th class="text-center align-middle text-nowrap px-5">Equipment Type</th>
                             <th class="text-center align-middle text-nowrap px-5">Owner/Company Name</th>
                             <th class="text-center align-middle text-nowrap px-5">Equipment Name</th>
@@ -318,186 +325,62 @@
                             <th class="text-center align-middle text-nowrap px-5">Purchase Cost</th>
                             <th class="text-center align-middle text-nowrap px-5">Current Value</th>
                             <th class="text-center align-middle text-nowrap px-5">Asset Life Span</th>
-                            <th class="text-center align-middle text-nowrap px-5">Last Maintenance Date</th>
-                            <th class="text-center align-middle text-nowrap px-5">Maintenance Schedule</th>
-                            <th class="text-center align-middle text-nowrap px-5">Condition</th>
-                            <th class="text-center align-middle text-nowrap px-5">Tracking Number</th>
-                            <th class="text-center align-middle text-nowrap px-5">Operating Hours</th>
-                            <th class="text-center align-middle text-nowrap px-5">Mileage/Usage Count</th>
-                            <th class="text-center align-middle text-nowrap px-5">Fuel Consumption</th>
+                            {{-- <th class="text-center align-middle text-nowrap px-5">Last Maintenance Date</th> --}}
+                            {{-- <th class="text-center align-middle text-nowrap px-5">Maintenance Schedule</th> --}}
+                            {{-- <th class="text-center align-middle text-nowrap px-5">Condition</th> --}}
+                            {{-- <th class="text-center align-middle text-nowrap px-5">Tracking Number</th> --}}
+                            {{-- <th class="text-center align-middle text-nowrap px-5">Operating Hours</th> --}}
+                            {{-- <th class="text-center align-middle text-nowrap px-5">Mileage/Usage Count</th> --}}
+                            {{-- <th class="text-center align-middle text-nowrap px-5">Fuel Consumption</th> --}}
+                            
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="">1</td>
-                            <td class="">ASSET001</td>
-                            <td class="">Ground Support Equipment</td>
-                            <td class="">Sky Ground Services Ltd.</td>
-                            <td class="">Pushback Tug</td>
-                            <td class="">TLD TMX-150</td>
-                            <td class="">TMX15020231234</td>
-                            <td class="">REG12345TG</td>
-                            <td class="">https://example.com/asset/ASSET001</td>
-                            <td class="">2023-01-15</td>
-                            <td class="">2025-01-14</td>
-                            <td class="">Abdul Rehman Lodhi</td>
-                            <td class="">Adelina Alexandra Gutui</td>
-                            <td class="">Adelina Alexandra Gutui</td>
-                            <td class="">FRA</td>
-                            <td class="">Passenger Handling Services (PHS)</td>
-                            <td class="">Passenger Handling - Passenger Service Agent</td>
-                            <td class="">Cherish Monilio</td>
-                            <td><button class="blueBtn rounded">Upload</button></td>
-                            <td class="">2022</td>
-                            <td class="">Max Tow Weight: 150,000 lbs, Speed: 25 mph</td>
-                            <td class="">Diesel</td>
-                            <td class="">Towing Aircraft</td>
-                            <td class="">$125,000</td>
-                            <td class="">$100,000</td>
-                            <td class="">10 years</td>
-                            <td class="">2024-11-01</td>
-                            <td class="">Quarterly</td>
-                            <td class="">Good</td>
-                            <td class="">GPS enabled</td>
-                            <td class="">3,000 hrs</td>
-                            <td class="">50,000 miles</td>
-                            <td class="">15 MPG</td>
-                            <td class="">In Use</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">2</td>
-                            <td class="">ASSET002</td>
-                            <td class="">Ground Support Equipment</td>
-                            <td class="">AirPro Handling Services</td>
-                            <td class="">Aircraft Loader</td>
-                            <td class="">Genie GTH-844</td>
-                            <td class="">GTH84412345678</td>
-                            <td class="">ALD22344G</td>
-                            <td class="">https://example.com/asset/ASSET002</td>
-                            <td class="">2022-08-10</td>
-                            <td class="">2024-08-10</td>
-                            <td class="">Abdul Rehman Lodhi</td>
-                            <td class="">Adelina Alexandra Gutui</td>
-                            <td class="">Adelina Alexandra Gutui</td>
-                            <td class="">HAM</td>
-                            <td class="">Security Services (SEC)</td>
-                            <td class="">Security Agent</td>
-                            <td class="">Vasakoda Leta</td>
-                            <td><button class="blueBtn rounded">Upload</button></td>
-                            <td class="">2020</td>
-                            <td class="">Lift Capacity: 8,000 kg, Reach: 14.5 m</td>
-                            <td class="">Gasoline</td>
-                            <td class="">Loading and unloading cargo</td>
-                            <td class="">$80,000</td>
-                            <td class="">$60,000</td>
-                            <td class="">12 years</td>
-                            <td class="">2024-07-30</td>
-                            <td class="">Annually</td>
-                            <td class="">Excellent</td>
-                            <td class="">45486559</td>
-                            <td class="">1,200 hrs</td>
-                            <td class="">10,000 miles</td>
-                            <td class="">20 MPG</td>
-                            <td class="">In Stock</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">3</td>
-                            <td class="">ASSET003</td>
-                            <td class="">Ground Support Equipment</td>
-                            <td class="">AeroGround Services</td>
-                            <td class="">Belt Loader</td>
-                            <td class="">Konecranes B-628</td>
-                            <td class="">B628SKL78456</td>
-                            <td class="">BLD45876</td>
-                            <td class="">https://example.com/asset/ASSET003</td>
-                            <td class="">2021-12-01</td>
-                            <td class="">2023-12-01</td>
-                            <td class="">Abdul Rehman Lodhi</td>
-                            <td class="">Adelina Alexandra Gutui</td>
-                            <td class="">Adelina Alexandra Gutui</td>
-                            <td class="">DUS</td>
-                            <td class="">Passenger Handling Services (PHS)</td>
-                            <td class="">Passenger Handling - Turnaround Coordinator</td>
-                            <td class="">Michael Taylor</td>
-                            <td><button class="blueBtn rounded">Upload</button></td>
-                            <td class="">2018</td>
-                            <td class="">Load Capacity: 2,500 kg, Speed: 20 km/h</td>
-                            <td class="">Diesel</td>
-                            <td class="">Transporting luggage</td>
-                            <td class="">$45,000</td>
-                            <td class="">$35,000</td>
-                            <td class="">8 years</td>
-                            <td class="">2024-05-15</td>
-                            <td class="">Quarterly</td>
-                            <td class="">Need Repair</td>
-                            <td class="">N/A</td>
-                            <td class="">2,500 hrs</td>
-                            <td class="">15,000 miles</td>
-                            <td class="">10 MPG</td>
-                            <td class="">Under Maintenance</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">4</td>
-                            <td class="">ASSET004</td>
-                            <td class="">Ground Support Equipment</td>
-                            <td class="">GroundForce</td>
-                            <td class="">Aircraft Towbar</td>
-                            <td class="">JBT TUG-50</td>
-                            <td class="">TUG50123456789</td>
-                            <td class="">TBG77654</td>
-                            <td class="">https://example.com/asset/ASSET004</td>
-                            <td class="">2020-06-25</td>
-                            <td class="">2023-06-25</td>
-                            <td class="">Abdul Rehman Lodhi</td>
-                            <td class="">Adelina Alexandra Gutui</td>
-                            <td class="">Adelina Alexandra Gutui</td>
-                            <td class="">MUC</td>
-                            <td class="">Passenger Handling Services (PHS)</td>
-                            <td class="">Passenger Handling - Supervisor</td>
-                            <td class="">Sarah Lee</td>
-                            <td><button class="blueBtn rounded">Upload</button></td>
-                            <td class="">2015</td>
-                            <td class="">Max Tow Weight: 50,000 lbs, Speed: 20 mph</td>
-                            <td class="">Diesel</td>
-                            <td class="">Towing Aircraft</td>
-                            <td class="">$100,000</td>
-                            <td class="">$85,000</td>
-                            <td class="">10 years</td>
-                            <td class="">2024-04-10</td>
-                            <td class="">Annually</td>
-                            <td class="">Not Good</td>
-                            <td class="">Standard operation</td>
-                            <td class="">2,000 hrs</td>
-                            <td class="">30,000 miles</td>
-                            <td class="">12 MPG</td>
-                            <td class="">Retired</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
+                    {{-- <tr>
+                    <td class="">1</td>
+                    <td class="">ASSET001</td>
+                    <td class="">Ground Support Equipment</td>
+                    <td class="">Sky Ground Services Ltd.</td>
+                    <td class="">Pushback Tug</td>
+                    <td class="">TLD TMX-150</td>
+                    <td class="">TMX15020231234</td>
+                    <td class="">REG12345TG</td>
+                    <td class="">https://example.com/asset/ASSET001</td>
+                    <td class="">2023-01-15</td>
+                    <td class="">2025-01-14</td>
+                    <td class="">Abdul Rehman Lodhi</td>
+                    <td class="">Adelina Alexandra Gutui</td>
+                    <td class="">Adelina Alexandra Gutui</td>
+                    <td class="">FRA</td>
+                    <td class="">Passenger Handling Services (PHS)</td>
+                    <td class="">Passenger Handling - Passenger Service Agent</td>
+                    <td class="">Cherish Monilio</td>
+                    <td><button class="blueBtn rounded">Upload</button></td>
+                    <td class="">2022</td>
+                    <td class="">Max Tow Weight: 150,000 lbs, Speed: 25 mph</td>
+                    <td class="">Diesel</td>
+                    <td class="">Towing Aircraft</td>
+                    <td class="">$125,000</td>
+                    <td class="">$100,000</td>
+                    <td class="">10 years</td>
+                    <td class="">2024-11-01</td>
+                    <td class="">Quarterly</td>
+                    <td class="">Good</td>
+                    <td class="">GPS enabled</td>
+                    <td class="">3,000 hrs</td>
+                    <td class="">50,000 miles</td>
+                    <td class="">15 MPG</td>
+                    <td class="">In Use</td>
+                    <td class="">
+                        <div class="btn-group btn-group-sm" role="group">
+                            <button class="editBtn rounded-start w-45px">Edit</button>
+                            <button class="deleteBtn rounded-end w-45px">Delete</button>
+                        </div>
+                    </td>
+                </tr>  --}}
                     </tbody>
                 </table>
+
             </div>
         </div>
         <div class="tab-pane fade" id="AllAssets" role="tabpanel">
@@ -824,7 +707,7 @@
             </div>
             <!-- Device Data Table -->
             <div class="data-table table-responsive">
-                <table class="table dataTable no-footer mt-4 tableStandard">
+                <table class="table dataTable no-footer mt-4 tableStandard" id="assetTypeTable">
                     <thead>
                         <tr>
                             <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
@@ -841,62 +724,116 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="">1</td>
-                            <td class="">Laptop</td>
-                            <td class="">Linea Keblucia</td>
-                            <td class="">2024-12-04 11:35</td>
-                            <td class="">Linea Keblucia</td>
-                            <td class="">2024-12-14 21:40</td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
+                       
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="tab-pane fade" id="EquipmentType" role="tabpanel">
+            <div class="add-button  col-11  col-lg-3 mt-2 text-md-start">
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " data-bs-toggle="modal"
+                    data-bs-target="#addEquipmentsNewType" id="addAssetType">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add New Equipment Type
+                </button>
+            </div>
+            <div class="row mt-2">
+                <div class="col ms-0 searchCol">
+                    <div class="d-flex align-items-center position-relative my-1">
+                        <input type="text" id="search-input" class="input rounded py-2 w-250px ps-4"
+                            placeholder="Search">
+                    </div>
+                </div>
+                <div class="col-sm-5 mt-1 ">
+                    <div class="d-flex justify-content-end exportBtns">
+                        <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
+                            data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
+                            <i class="ki-duotone ki-exit-up fs-2">
+                                <span class="path1"></span>
+                                <span class="path2"></span>
+                            </i>
+                            Export
+                        </button>
+                        <div id="kt_datatable_export_menu"
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to clipboard</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="excel">Export as Excel</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                            </div>
+                            <div class="menu-item px-3">
+                                <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                            </div>
+                        </div>
+                        <div id="kt_datatable_export_buttons" class="d-none"></div>
+                        <div data-kt-docs-table-toolbar="base">
+                            <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                                data-kt-menu-placement="bottom-end">
+                                <i class="ki-duotone ki-filter fs-2">
+                                    <span class="path1"></span>
+                                    <span class="path2"></span>
+                                </i>
+                                Filters
+                            </button>
+                            <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                                id="kt-toolbar-filter">
+                                <div class="px-7 py-5">
+                                    <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                 </div>
-                            </td>
+                                <div class="separator border-gray-200"></div>
+                                <div class="px-7 py-5">
+                                    <section class="mb-10">
+                                        <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
+                                        <div class="d-flex flex-column flex-wrap fw-semibold">
+                                            <select class="form-select form-select-sm form-select-solid"
+                                                name="filter_status" id="filter_status">
+
+                                                <option selected="" value="Y">Online</option>
+                                                <option value="N">Offline</option>&gt;
+                                            </select>
+                                        </div>
+                                    </section>
+
+                                    <div class="d-flex justify-content-end">
+                                        <button
+                                            class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="reset">Reset</button>
+                                        <button class="btn-filter-apply btn btn-sm btn-primary"
+                                            data-kt-menu-dismiss="true"
+                                            data-kt-docs-table-filter="filter">Apply</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Device Data Table -->
+            <div class="data-table table-responsive">
+                <table class="table dataTable no-footer mt-4 tableStandard" id="equipmentTypeTable">
+                    <thead>
+                        <tr>
+                            <th class="text-center align-middle text-nowrap px-5 w-1" rowspan="2">No</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Name</th>
+                            <th class="text-center align-middle text-nowrap px-5" colspan="2">Created</th>
+                            <th class="text-center align-middle text-nowrap px-5" colspan="2">Updated</th>
+                            <th class="text-center align-middle text-nowrap px-5" rowspan="2">Action</th>
                         </tr>
                         <tr>
-                            <td class="">2</td>
-                            <td class="">Smartphone</td>
-                            <td class="">Carmelio Foller</td>
-                            <td class="">2024-11-19 19:40</td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
+                            <th>User</th>
+                            <th>Datetime</th>
+                            <th>User</th>
+                            <th>Datetime</th>
                         </tr>
-                        <tr>
-                            <td class="">3</td>
-                            <td class="">Vehicle</td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="">4</td>
-                            <td class="">Ground Support Equipment</td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class=""></td>
-                            <td class="">
-                                <div class="btn-group btn-group-sm" role="group">
-                                    <button class="editBtn rounded-start w-45px">Edit</button>
-                                    <button class="deleteBtn rounded-end w-45px">Delete</button>
-                                </div>
-                            </td>
-                        </tr>
+                    </thead>
+                    <tbody>
+                        
                     </tbody>
                 </table>
             </div>
@@ -928,11 +865,14 @@
 
                                 <label class="w-250px">Asset Type</label>
                                 <div class="input-group">
-                                    <select class="input rounded h-25px w-250px" name="asset_type" required>
+                                    {{-- <select class="input rounded h-25px w-250px" name="asset_type" id="assetTypeDropdown">
                                         <option value="">Select Asset Type</option>
                                         @foreach ($assetTypes as $item)
                                             <option value="{{ $item->name }}">{{ $item->name }}</option>
                                         @endforeach
+                                    </select> --}}
+                                    <select class="input rounded h-25px" style="width: 170px" name="asset_type" id="assetTypeDropdown">
+                                        <option value="">Select Asset Type</option>
                                     </select>
                                     <button type="button" class=" bg-transparent border-0 pe-0"
                                         data-bs-toggle="modal" data-bs-target="#addNewType">
@@ -950,7 +890,7 @@
                                 <label class="w-250px">Asset ID</label>
                                 <div class="input-group">
                                     <input required="" type="text" autocomplete="off" class="input rounded"
-                                        value="" name="asset">
+                                        value="" name="asset" readonly>
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
@@ -1094,7 +1034,7 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <button type="submit"
-                        class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButton"
+                        class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButtonasset"
                         data-bs-toggle="modal" data-bs-target="#allocateStaff">
                         Next
                         <i class="fa-arrow-right fa-solid"></i>
@@ -1114,7 +1054,7 @@
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
-                    <h5 class="modal-title fs-6 text-white fw-bold">
+                    <h5 class="modal-title fs-6 text-white fw-bold" id="eqEditModalTitle">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Add New Equipment
                     </h5>
@@ -1123,6 +1063,7 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
+                <form id="EquipmentsForm">
                 <div class="modal-body py-2">
                     <div class="row">
                         <div class="col-6">
@@ -1132,12 +1073,13 @@
                                         <label class="serviceHeading">Asset Identification</label>
                                     </div>
                                 </div>
+                                <input type="hidden" id="Equipment_ID" name="Equipment_ID" value="">
+
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Equipment Type</label>
                                     <div class="input-group">
-                                        <select class="input rounded h-25px" style="width: 170px">
+                                        <select class="input rounded h-25px" style="width: 170px" name="equipment_type" id="equipmentTypeDropdown">
                                             <option value="">Select Equipment Type</option>
-                                            <option value="5">Ground Support Equipment</option>
                                         </select>
                                         <button type="button" class=" bg-transparent border-0 pe-0"
                                             data-bs-toggle="modal" data-bs-target="#addEquipmentsNewType">
@@ -1153,59 +1095,67 @@
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
+                                    <label class="w-250px">Equipment ID</label>
+                                    <div class="input-group">
+                                        <input required="" type="text" autocomplete="off" class="input rounded"
+                                            value="" name="equipment" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Equipment Name</label>
                                     <div class="input-group">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded" value="">
+                                            class="input rounded" value=""  name="Equipment_name">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-150px">Company Name</label>
                                     <div class="input-group w-200px h-25px">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded w-200px h-25px" value="">
+                                            class="input rounded w-200px h-25px" value="" name="Company_name">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Model</label>
                                     <div class="input-group">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded" value="">
+                                            class="input rounded" value="" name="Model">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Serial Number</label>
                                     <div class="input-group">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded" value="">
+                                            class="input rounded" value="" name="Serial_number">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Registration Number</label>
                                     <div class="input-group">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded" value="">
+                                            class="input rounded" value="" name="Registration_number">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">QR Code</label>
                                     <div class="input-group">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded" value="">
+                                            class="input rounded" value="" name="QR_code">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Purchase Date</label>
                                     <div class="input-group">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded datepicker" value="">
+                                            class="input rounded datepicker" value="" name="Purchase_date">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Warranty Date</label>
                                     <div class="input-group">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded datepicker" value="">
+                                            class="input rounded datepicker" value="" name="Warranty_date">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
@@ -1217,7 +1167,7 @@
                                             name="authorised_by">
                                             <option value="" selected disabled>Select Staff</option>
                                             @foreach ($employee as $item)
-                                                <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -1230,7 +1180,7 @@
                                         <select autocomplete="off" class="input rounded h-25px" name="order_by">
                                             <option value="" selected disabled>Select Staff</option>
                                             @foreach ($employee as $item)
-                                                <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -1244,7 +1194,7 @@
                                         <select autocomplete="off" class="input rounded h-25px" name="receive_by">
                                             <option value="" selected disabled>Select Staff</option>
                                             @foreach ($employee as $item)
-                                                <option value="{{ $item->name }}">{{ $item->name }}</option>
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -1264,28 +1214,28 @@
                                             <label class="w-250px">Year of Manufacture</label>
                                             <div class="input-group">
                                                 <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="">
+                                                    class="input rounded" value="" name="year_of_manufacture">
                                             </div>
                                         </div>
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Details</label>
                                             <div class="input-group">
                                                 <textarea required="" type="text" autocomplete="off" class="input rounded" rows="1"
-                                                    value=""></textarea>
+                                                    value="" name="details"></textarea>
                                             </div>
                                         </div>
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Fuel Type</label>
                                             <div class="input-group">
                                                 <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="">
+                                                    class="input rounded" value="" name="fuel_type">
                                             </div>
                                         </div>
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Operational Use</label>
                                             <div class="input-group">
                                                 <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="">
+                                                    class="input rounded" value="" name="operational_use">
                                             </div>
                                         </div>
                                     </div>
@@ -1304,21 +1254,21 @@
                                             <label class="w-250px">Purchase Cost</label>
                                             <div class="input-group">
                                                 <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="">
+                                                    class="input rounded" value="" name="purchase_cost">
                                             </div>
                                         </div>
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Current Value</label>
                                             <div class="input-group">
                                                 <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="">
+                                                    class="input rounded" value="" name="current_value">
                                             </div>
                                         </div>
                                         <div class="col-sm-12 d-flex mt-4">
                                             <label class="w-250px">Asset Life Span</label>
                                             <div class="input-group">
                                                 <input required="" type="text" autocomplete="off"
-                                                    class="input rounded" value="">
+                                                    class="input rounded" value="" name="asset_life_span">
                                             </div>
                                         </div>
                                     </div>
@@ -1360,13 +1310,14 @@
                         Next
                         <i class="fa-arrow-right fa-solid"></i>
                     </button>
-                    <button type="submit" id="btnSubmit"
+                    <button type="submit" id="BtnSubmit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">
                         Save
                         <i class="fa-save fa-solid"></i>
                     </button>
                 </div>
             </div>
+        </form>
         </div>
     </div>
     <div class="modal fade" id="UnassignStaff" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
@@ -1411,7 +1362,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Department Return to</label>
+                                <label class="w-250px">Department Returned to</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" name="department_id">
                                         <option value="" selected disabled>Select Department</option>
@@ -1422,7 +1373,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Position Return To</label>
+                                <label class="w-250px">Position Returned To</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" name="position_id">
                                         <option value="" selected disabled>Select Postion</option>
@@ -1433,7 +1384,7 @@
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Employee Return To</label>
+                                <label class="w-250px">Employee Returned To</label>
                                 <div class="input-group">
                                     <select autocomplete="off" class="input rounded h-25px" name="employee_id">
                                         <option value="" selected disabled>Select employee</option>
@@ -1486,12 +1437,13 @@
                     @csrf
                     <div class="modal-body py-2">
                         <div class="row">
-
+                            <input type="hidden" id="actionType" name="actionType" value="add"> <!-- Add or Edit -->
+                            <input type="hidden" id="assetTypeId" name="id" value=""> <!-- ID for editing -->
                             <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-250px">Asset Type</label>
+                                <label class="w-250px" >Asset Type</label>
                                 <div class="input-group">
                                     <input required="" name="name" type="text" autocomplete="off"
-                                        class="input rounded" value="">
+                                        class="input rounded" value="" id="name">
                                     <span class="text-danger" id="nameError"></span>
                                 </div>
                             </div>
@@ -1526,18 +1478,23 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <div class="modal-body py-2">
-                    <div class="row">
+                <form id="Equipment_type">
+                    @csrf
 
+                    <div class="modal-body py-2">
+                        <input type="hidden" id="ActionMethod" name="ActionMethod" value="add">
+                        <input type="hidden" id="equipmentTypeId" name="equipmentTypeId" value="">
+                    <div class="row">
                         <div class="col-sm-12 d-flex mt-4">
                             <label class="w-250px">Equipment Type</label>
                             <div class="input-group">
                                 <input required="" name="name" type="text" autocomplete="off"
-                                    class="input rounded" value="">
+                                    class="input rounded" value="" id="Ename">
                                 <span class="text-danger" id="nameError"></span>
                             </div>
                         </div>
                     </div>
+                    
                 </div>
                 <span id="output" class="alert alert-success p-2 rounded" style="display: none"></span>
 
@@ -1550,6 +1507,7 @@
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                         <i class="fa-save fa-solid"></i></button>
                 </div>
+            </form>
             </div>
 
         </div>
@@ -1594,7 +1552,7 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Department</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" name="department_id">
+                                    <select autocomplete="off" class="input rounded h-25px" id="department_id" name="department_id">
                                         <option value="" selected disabled>Select Department</option>
                                         @foreach ($department as $item)
                                             <option value="{{ $item->id }}">{{ $item->name }}</option>
@@ -1605,7 +1563,7 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Position</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" name="position_id">
+                                    <select autocomplete="off" class="input rounded h-25px" id="position_id" name="position_id">
                                         <option value="" selected disabled>Select Postion</option>
                                         @foreach ($position as $item)
                                             <option value="{{ $item->id }}">{{ $item->name }}</option>
@@ -1616,7 +1574,7 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Accountable (Staff)</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" name="staff_id">
+                                    <select autocomplete="off" class="input rounded h-25px" id="staff_id" name="staff_id">
                                         <option value="" selected disabled>Select Staff</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->id }}">{{ $item->name }}</option>
@@ -1652,7 +1610,7 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Employee</label>
                                 <div class="input-group">
-                                    <select autocomplete="off" class="input rounded h-25px" name="employee_id">
+                                    <select autocomplete="off" class="input rounded h-25px" id="employee_id" name="employee_id">
                                         <option value="" selected disabled>Select Employee</option>
                                         @foreach ($employee as $item)
                                             <option value="{{ $item->id }}">{{ $item->name }}</option>
@@ -1664,20 +1622,20 @@
                                 <label class="w-250px">Assigning Date</label>
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" class="input rounded datepicker"
-                                        value="" name="assigning_date">
+                                        value="" name="assigning_date" id="assigning_date">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Review Date</label>
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" class="input rounded datepicker"
-                                        value="" name="review_date">
+                                        value="" name="review_date" id="review_date">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-250px">Usage Purpose</label>
                                 <div class="input-group">
-                                    <input type="text" autocomplete="off" class="input rounded"
+                                    <input type="text" autocomplete="off" id="usage_purpose" class="input rounded"
                                         value="" name="usage_purpose">
                                 </div>
                             </div>
@@ -1688,7 +1646,7 @@
                             class="submitButton submitButton-red d-flex justify-content-between align-items-center"
                             data-bs-toggle="modal" data-bs-target="#addNewAsset" id="BackBtn"><i
                                 class="fa-arrow-left fa-solid"></i> Back</button>
-                        <button type="submit"
+                        <button type="submit" id="btnsub"
                             class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                             <i class="fa-save fa-solid"></i></button>
                     </div>
@@ -1711,7 +1669,7 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-
+                <form id="equipmentassign">
                 <div class="modal-body py-2">
                     <div class="row">
                         <div class="col-12 d-flex justify-content-end">
@@ -1722,46 +1680,67 @@
                                     </div>
                                 </div>
 
+                                <input type="hidden" name="equipment_id" id="equipment_id" value="" />
+
+
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Asset Location</label>
                                     <div class="input-group h-25px">
-                                        <input required="" type="text" autocomplete="off"
-                                            class="input rounded h-25px" value="">
+                                        {{-- <input required="" type="text" autocomplete="off"
+                                            class="input rounded h-25px" value="" name="asset_location"> --}}
+                                            <select autocomplete="off" class="input rounded h-25px" name="asset_location" id="asset_location">
+                                                <option value="" selected disabled>Select Location</option>
+                                                @foreach ($handling as $item)
+                                                    <option value="{{ $item->iata_code }}">{{ $item->iata_code }}</option>
+                                                @endforeach
+                                            </select>
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Attachment</label>
                                     <div class="input-group">
-                                        <input required="" type="file" autocomplete="off"
-                                            class="input rounded h-25px" value="">
+                                        <input type="file" autocomplete="off"
+                                            class="input rounded h-25px" value="" name="attachment">
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Assigned Department</label>
                                     <div class="input-group h-25px">
-                                        <select required="" type="text" autocomplete="off"
-                                            class="input rounded h-25px" value=""></select>
+                                        <select autocomplete="off" class="input rounded h-25px" name="department_id" id="departmentid">
+                                            <option value="" selected disabled>Select Department</option>
+                                            @foreach ($department as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Assigned Position</label>
                                     <div class="input-group h-25px">
-                                        <select required="" type="text" autocomplete="off"
-                                            class="input rounded h-25px" value=""></select>
+                                        <select autocomplete="off" class="input rounded h-25px" name="position_id" id="positionid">
+                                            <option value="" selected disabled>Select Postion</option>
+                                            @foreach ($position as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Assigned Employee</label>
                                     <div class="input-group h-25px">
-                                        <select required="" type="text" autocomplete="off"
-                                            class="input rounded h-25px" value=""></select>
+                                        <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="employeeid">
+                                            <option value="" selected disabled>Select Employee</option>
+                                            @foreach ($employee as $item)
+                                                <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select>
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Assignment Date</label>
                                     <div class="input-group h-25px">
                                         <input required="" type="text" autocomplete="off"
-                                            class="input rounded h-25px datepicker" value="">
+                                            class="input rounded h-25px datepicker" value="" name="assignment_date" id="assignment_date">
                                     </div>
                                 </div>
                             </div>
@@ -1773,12 +1752,13 @@
                         class="submitButton submitButton-red d-flex justify-content-between align-items-center"
                         data-bs-toggle="modal" data-bs-target="#addNewEquipment" id="BackBtn"><i
                             class="fa-arrow-left fa-solid"></i> Back</button>
-                    <button type="submit"
+                    <button type="submit" id="BtnSubmit"
                         class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center">Save
                         <i class="fa-save fa-solid"></i></button>
                 </div>
             </div>
         </div>
+    </form>
     </div>
     <div id="documentModal" class="modal" tabindex="-1">
         <div class="modal-dialog modal-lg">
@@ -1872,6 +1852,59 @@
             </div>
         </div>
     </div>
+    <div id="editDocumentModalEQ" class="modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Edit Document</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="editDocumentFormEQ" enctype="multipart/form-data">
+                        @csrf
+                        <input type="hidden" name="equipment_id" id="equipmentid">
+                        <div class="mb-3">
+                            <label for="documentFile" class="form-label">Upload New File</label>
+                            <input type="file" class="form-control" name="attachment" id="documentFile"
+                                required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveDocumentEQ">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="EQuploadDocumentModal" class="modal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Upload Document</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                        aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <form id="uploadDocumentFormEQ" enctype="multipart/form-data">
+                        @csrf
+                        <input type="hidden" name="equipment_id" id="equipmentids">
+                        <div class="mb-3">
+                            <label for="documentFile" class="form-label">Choose File</label>
+                            <input type="file" class="form-control" name="attachment" id="documentFile"
+                                required>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="EQuploadDocumentButton">Upload</button>
+                </div>
+            </div>
+        </div>
+    </div>
     <div id="uploadDocumentModalE" class="modal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -1902,10 +1935,20 @@
             $(document).ready(function() {
                 $("#flexRadioDefault2").on("change", function() {
                     if ($(this).is(":checked")) {
-                        $(".nextButton").removeClass("disabled").removeAttr("disabled");
+                        $(".nextButtonasset").removeClass("disabled").removeAttr("disabled");
                     }
                 });
                 $("#flexRadioDefault1").on("change", function() {
+                    if ($(this).is(":checked")) {
+                        $(".nextButtonasset").addClass("disabled").attr("disabled", "true");
+                    }
+                });
+                $("#flexRadioDefault4").on("change", function() {
+                    if ($(this).is(":checked")) {
+                        $(".nextButton").removeClass("disabled").removeAttr("disabled");
+                    }
+                });
+                $("#flexRadioDefault3").on("change", function() {
                     if ($(this).is(":checked")) {
                         $(".nextButton").addClass("disabled").attr("disabled", "true");
                     }
@@ -1920,47 +1963,914 @@
                     $('#BackBtn').removeClass('d-none');
                     $('#typeBackBtn').removeClass('d-none');
                 });
-                $("#asset-type").submit(function(event) {
-                    event.preventDefault();
-                    $('#nameError').text('');
+            });
 
-                    var form = $("#asset-type")[0];
-                    var formData = new FormData(form);
-                    $("#btnSubmit").prop("disabled", true)
-
+                $('#EquipnmentTable').on('click', '.deleteEquipnment', function() {
+                const equipmentId = $(this).data('id'); // Get the asset ID from the button's data-id attribute
+                // Show SweetAlert confirmation dialog
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        // Perform the delete operation via AJAX
                     $.ajax({
-                        url: "{{ route('Assets.type') }}", // Ensure this line ends with a comma
-                        type: "POST",
-                        data: $(this).serialize(),
+                        url: `/equipment/${equipmentId}`, // Your API endpoint for deleting assets
+                        type: 'DELETE',
                         success: function(response) {
-                            $('#output')
-                                .text(response.message)
-                                .fadeIn()
-                                .delay(3000)
-                                .fadeOut();
-                            $('#asset-type')[0].reset();
-                            $("#btnSubmit").prop("disabled", false);
-                            location.reload(); // Optionally refresh the table
-
+                            // alert(response.message); // Show success message
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Deleted!',
+                                text: response.message,
+                            });
+                            $('#EquipnmentTable').DataTable().ajax.reload(); // Reload the DataTable
                         },
                         error: function(xhr) {
-                            if (xhr.status === 422) {
-                                // Get validation errors from response
-                                const errors = xhr.responseJSON.errors;
-
-                                // Display error for 'name' field
-                                if (errors.name) {
-                                    $('#nameError').text(errors.name[0]); // Show the first error
-                                }
-                            }
-                            console.log(xhr);
-                            $("#btnSubmit").prop("disabled", false)
-
-                            $('#assetForm')[0].reset();
+                            alert('Error: Unable to delete the asset.');
                         }
                     });
+                }
+            });
+        });
+
+           $('#EquipnmentTable').on('click', '.deleteDocumentEQ', function() {
+                const id = $(this).data('id'); 
+
+                
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+
+                    $.ajax({
+                        url: `/equipment/${id}/delete-document`, 
+                        type: 'DELETE',
+                        headers: {
+                       'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                        },
+                        success: function(response) {
+                            
+                            Swal.fire({
+                                icon: 'success',
+                                title: 'Deleted!',
+                                text: response.message,
+                            });
+                            $('#EquipnmentTable').DataTable().ajax.reload(); 
+                        },
+                        error: function(xhr) {
+                            alert('Error: Unable to delete the asset.');
+                        }
+                    });
+                }
+            });
+        });
+
+
+            $(document).on('click', '.EQuploadDocument', function() {
+                const id = $(this).data('id');
+                console.log('Upload document for ID:', id);
+
+                
+                $('#equipmentids').val(id);
+
+                // Show the modal
+                $('#EQuploadDocumentModal').modal('show');
+            });
+
+                        // Handle the file upload form submission
+             $('#EQuploadDocumentButton').on('click', function() {
+                const formData = new FormData($('#uploadDocumentFormEQ')[0]);
+
+                $.ajax({
+                    url: '/upload-equipment-document', // Backend route for upload
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'Uploaded!',
+                            text: response.message,
+                        });
+                        // alert('Document uploaded successfully!');
+                        $('#EQuploadDocumentModal').modal('hide');
+                        $('#EquipnmentTable').DataTable().ajax.reload(); // Reload the DataTable
+
+                    },
+                    error: function(xhr) {
+                        alert('Error uploading the document.');
+                    },
                 });
             });
+
+            $(document).on('click', '.editDocumentEq', function() {
+                const id = $(this).data('id');
+                console.log(id);
+                $('#equipmentid').val(id); // Populate the modal form with the document ID
+                $('#editDocumentModalEQ').modal('show');
+            });
+           // Save updated document
+           $('#saveDocumentEQ').on('click', function() {
+                const formData = new FormData($('#editDocumentFormEQ')[0]);
+
+                $.ajax({
+                    url: '/equipment.edit-document', // Backend route for editing
+                    type: 'POST',
+                    data: formData,
+                    processData: false,
+                    contentType: false,
+                    success: function(response) {
+                        $('#editDocumentModalEQ').modal('hide');
+                        Swal.fire({
+                            icon: 'success',
+                            title: 'updated!',
+                            text: response.message,
+                        });
+                        $('#EquipnmentTable').DataTable().ajax.reload();
+                        // location.reload(); // Optionally refresh the table
+                    },
+                    error: function(xhr) {
+                        alert('Error updating the document.');
+                    },
+                });
+            });
+
+
+                $(document).ready(function() {
+    // Initialize DataTable
+    $('#EquipnmentTable').DataTable({
+        processing: true,
+        serverSide: true,
+        ajax: {
+            url: "/equipment/data", // URL to fetch data
+        },
+        columns: [
+            { 
+            data: null, // Use null to indicate that the data is derived
+            name: 'serial',
+            render: function (data, type, row, meta) {
+                return meta.row + 1; // meta.row provides the row index
+            }
+        },
+            { data: 'equipment_id', name: 'equipment_id', defaultContent: 'N/A'},
+    { data: 'equipment_type', name: 'equipment_type' , defaultContent: 'N/A'},
+    { data: 'company_name', name: 'company_name', defaultContent: 'N/A' },
+    { data: 'equipment_name', name: 'equipment_name' , defaultContent: 'N/A'},
+    { data: 'model', name: 'model' , defaultContent: 'N/A'},
+    { data: 'serial_number', name: 'serial_number' , defaultContent: 'N/A'},
+    { data: 'registration_number', name: 'registration_number', defaultContent: 'N/A' },
+    { data: 'qr_code', name: 'qr_code', defaultContent: 'N/A' },
+    { data: 'purchase_date', name: 'purchase_date' , defaultContent: 'N/A'},
+    { data: 'warranty_date', name: 'warranty_date', defaultContent: 'N/A' },
+    { data: 'authorised_by', name: 'authorised_by' , defaultContent: 'N/A'},
+    { data: 'order_by', name: 'order_by' , defaultContent: 'N/A'},
+    { data: 'receive_by', name: 'receive_by' , defaultContent: 'N/A'},
+    { data: 'asset_location', name: 'asset_location', defaultContent: 'N/A'},
+    { data: 'department', name: 'department' , defaultContent: 'N/A'},
+    { data: 'position', name: 'position' , defaultContent: 'N/A'},
+    { data: 'employee', name: 'employee' , defaultContent: 'N/A'},
+    {
+                            data: 'attachment',
+                            name: 'attachment',
+                            render: function(data, type, row) {
+                                if (row.employee && data && data !== 'N/A') {
+                                    return `
+                          <div class="btn-group btn-group-sm" role="group">
+                              <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
+                              <button class="editBtn w-45px editDocumentEq" data-id="${row.id}">Edit</button>
+                              <button class="deleteBtn w-45px deleteDocumentEQ" data-id="${row.id}">Delete</button>
+                          </div>`;
+                                } else if (row.employee) {
+                                    return `<button class="blueBtn rounded EQuploadDocument" data-id="${row.id}">Upload</button>`;
+                                }
+                                else {
+                                  return ''; // Return empty string if employee data is null
+                               }
+                            },
+                            defaultContent: '',
+                        },
+    { data: 'year_of_manufacture', name: 'year_of_manufacture', defaultContent: 'N/A' },
+    { data: 'details', name: 'details', defaultContent: 'N/A' },
+    { data: 'fuel_type', name: 'fuel_type' },
+    { data: 'operational_use', name: 'operational_use' , defaultContent: 'N/A'},
+    { data: 'purchase_cost', name: 'purchase_cost', defaultContent: 'N/A' },
+    { data: 'current_value', name: 'current_value' , defaultContent: 'N/A'},
+    { data: 'asset_life_span', name: 'asset_life_span' , defaultContent: 'N/A'},
+    { data: 'equipment_status', name: 'equipment_status' , defaultContent: 'N/A'},
+    {
+      data: 'action', name: 'action',
+           render: function(data, type, row) {
+             // Check if the asset is assigned
+             if (row.employee) {
+              return `
+                <div class="btn-group btn-group-sm" role="group">
+                    <button class="editBtn editequipment rounded-start w-45px" data-id="${row.id}">Edit</button>
+                    <button class="deleteBtn deleteEquipnment rounded-end w-45px" data-id="${row.id}">Delete</button>
+                </div>`;
+               } else {
+                return `
+                <div class="btn-group btn-group-sm" role="group">
+                    <button class="editBtn editequipment rounded-start w-45px" data-id="${row.id}">Edit</button>
+                    <button class="deleteBtn deleteEquipnment rounded-end w-45px" data-id="${row.id}">Delete</button>
+                </div>`;
+                   }
+             },
+         defaultContent: ''
+      }
+]
+    });
+});
+
+                $(document).ready(function(){
+                    $("#equipmentassign").submit(function(event){
+                        event.preventDefault();
+                        var form = $("#equipmentassign")[0];
+                        var formData = new FormData(form)
+
+                        $.ajax({
+                            url: '/equipment-assign',
+                            type: 'POST',
+                            data: formData,
+                            processData: false,
+                            contentType: false,
+                            success: function(data){
+                                Swal.fire({
+                                icon: 'success',
+                                title: 'Added!',
+                                text: data.message,
+                              });     
+                              $("#allocateEquipmentStaff").modal('hide');
+                              $("#equipmentassign")[0].reset();
+                              $('#EquipnmentTable').DataTable().ajax.reload(null, false);
+
+                              },
+                              error: function (xhr) {
+                let errorMessage = 'Failed to save the equipment.';
+                
+                // Check for a detailed error message from the server
+                if (xhr.responseJSON) {
+                    const serverMessage = xhr.responseJSON.message || '';
+                    const errors = xhr.responseJSON.errors;
+
+                    // Use the detailed server error message if available
+                    if (serverMessage) {
+                        errorMessage = serverMessage;
+                    }
+
+                    // Include validation errors if present
+                    if (errors) {
+                        errorMessage += '\n' + Object.values(errors).map(err => err[0]).join('\n');
+                    }
+                }
+
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error!',
+                    text: errorMessage,
+                });
+            },
+                        });
+                    });
+                });
+
+
+     $(document).ready(function () {
+    // Handle form submission
+    $("#EquipmentsForm").submit(function (event) {
+        event.preventDefault(); // Prevent default form submission
+
+        const form = $("#EquipmentsForm")[0];
+        const formData = new FormData(form);
+
+        const equipmentid = $('#Equipment_ID').val(); // Check for comment ID (to distinguish between create and update)
+        const url = equipmentid ? `/new-equipment/${equipmentid}` : '/new-equipment';
+        const method = equipmentid ? 'POST' : 'POST'; // Always use POST, add _method for PUT
+        console.log(equipmentid);
+        if (equipmentid) {
+            formData.append('_method', 'PUT'); // Add _method for PUT requests (update)
+        }
+
+        $("#BtnSubmit").prop("disabled", true); // Disable submit button to prevent duplicates
+
+        $.ajax({
+            url: url,
+            type: method,
+            data: formData,
+            processData: false,
+            contentType: false,
+            success: function (response) {
+                // Display success feedback
+
+                if (response.redirect_to_assignment) {
+                                $('#equipment_id').val(response.equipment_id);
+                                $('#asset_location').val(response.asset_location);
+                                $('#departmentid').val(response.department_id);
+                                $('#positionid').val(response.position_id);
+                                $('#employeeid').val(response.employee_id);
+                                $('#assignment_date').val(response.assignment_date);
+
+                            }
+                            if (!response.redirect_to_assignment) {
+                                Swal.fire({
+                                icon: 'success',
+                                title: equipmentid ? 'Updated!' : 'Added!',
+                                text: response.message,
+                                });
+                                $('#addNewEquipment').modal('hide');
+
+                            }
+
+
+                // Hide modal and reload DataTable
+                // $('#addNewComment').modal('hide');
+                $('#EquipnmentTable').DataTable().ajax.reload(null, false);
+
+                // Reset form and re-enable submit button
+                // $('#comments')[0].reset();
+                $("#BtnSubmit").prop("disabled", false);
+            },
+            error: function (xhr) {
+                if (xhr.status === 422) {
+                    const errors = xhr.responseJSON.errors;
+                    // Handle validation errors
+                    if (errors.equipment) {
+                        $('#equipmentError').text(errors.equipment[0]); // Example error handling for 'comment'
+                    }
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Validation Error',
+                        text: xhr.responseJSON.message || 'Please check the form fields.',
+                    });
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: xhr.responseJSON.message || 'An error occurred.',
+                    });
+                }
+                $("#BtnSubmit").prop("disabled", false);
+            },
+        });
+    });
+    $('#allocateEquipmentStaff').on('hidden.bs.modal', function () {
+        $('#equipmentassign')[0].reset(); // Reset form fields
+        $('#equipment_id').val(''); // Clear the comment ID field
+        $('.text-danger').text(''); // Clear validation error messages
+        $("#BtnSubmit").prop("disabled", false); // Re-enable submit button
+    });
+    // Reset form and clear errors when modal is closed
+    $('#addNewEquipment').on('hidden.bs.modal', function () {
+        $('#eqEditModalTitle').text('Add New Equipment');
+        $('#EquipmentsForm')[0].reset(); // Reset form fields
+        $('#Equipment_ID').val(''); // Clear the comment ID field
+        $('.text-danger').text(''); // Clear validation error messages
+        $("#BtnSubmit").prop("disabled", false); // Re-enable submit button
+    });
+
+    // Edit button logic
+    $('#EquipnmentTable').on('click', '.editequipment', function () {
+        const equipmentid = $(this).data('id');
+        $('#eqEditModalTitle').text('Update Equipment');
+
+        $.get(`/equipment/${equipmentid}/edit`, function (data) {
+            console.log(data); // Ensure `data.id` exists
+            $('#Equipment_ID').val(data.id);
+            // $('textarea[name="comment"]').val(data.comment);
+            $('select[name="equipment_type"]').val(data.equipment_type);
+            $('input[name="equipment"]').val(data.equipment_id);
+            $('input[name="Equipment_name"]').val(data.equipment_name);
+            $('input[name="Company_name"]').val(data.company_name);
+            $('input[name="Model"]').val(data.model);
+            $('input[name="Serial_number"]').val(data.serial_number);
+            $('input[name="Registration_number"]').val(data.registration_number);
+            $('input[name="QR_code"]').val(data.qr_code);
+            $('input[name="Purchase_date"]').val(data.purchase_date);
+            $('input[name="Warranty_date"]').val(data.warranty_date);
+            $('select[name="authorised_by"]').val(data.authorised_by);
+            $('select[name="order_by"]').val(data.order_by);
+            $('select[name="receive_by"]').val(data.receive_by);
+            $('input[name="year_of_manufacture"]').val(data.year_of_manufacture);
+            $('textarea[name="details"]').val(data.details);
+            $('input[name="fuel_type"]').val(data.fuel_type);
+            $('input[name="operational_use"]').val(data.operational_use);
+            $('input[name="purchase_cost"]').val(data.purchase_cost);
+            $('input[name="current_value"]').val(data.current_value);
+            $('input[name="asset_life_span"]').val(data.asset_life_span);
+
+            // Show modal
+            $('#addNewEquipment').modal('show');
+        });
+    });
+});
+//                 $(document).ready(function () {
+//     $('#EquipmentsForm').submit(function (event) {
+//         event.preventDefault(); // Prevent the default form submission
+
+//         const formData = new FormData(this);
+
+//         $.ajax({
+//             url: '/new-equipment', // Route to the controller method
+//             type: 'POST',
+//             data: formData,
+//             processData: false, // Prevent jQuery from processing the FormData
+//             contentType: false, // Prevent jQuery from setting content type
+//             success: function (response) {
+//                 if (response.redirect_to_assignment) {
+//                   $('#equipment_id').val(response.equipment_id);
+//                  }
+//                  if (!response.redirect_to_assignment) {
+//                  Swal.fire({
+//                  icon: 'success',
+//                  title: 'Added!',
+//                  text: response.message,
+//                  });
+//                 }
+//                 // Optionally reset the form
+//                 $('#EquipmentsForm')[0].reset();
+
+//                 // Refresh dropdown or other related UI if needed
+//                 refreshEquipmentTypeDropdown();
+//             },
+//             error: function (xhr) {
+//                 const errors = xhr.responseJSON.errors;
+//                 let errorMessage = 'Failed to save the equipment.';
+
+//                 // Display validation errors if present
+//                 if (errors) {
+//                     errorMessage = Object.values(errors).map(err => err[0]).join('\n');
+//                 }
+
+//                 Swal.fire({
+//                     icon: 'error',
+//                     title: 'Error!',
+//                     text: errorMessage,
+//                 });
+//             },
+//         });
+//     });
+// });
+
+function refreshEquipmentTypeDropdown() {
+
+    // Fetch equipment types on page load
+    $.ajax({
+        url: '/equipment-types', // Backend route
+        type: 'GET',
+        success: function (response) {
+            if (response.success) {
+                // Populate the dropdown
+                let options = '<option value="">Select Equipment Type</option>';
+                response.data.forEach(function (type) {
+                    options += `<option value="${type.id}">${type.name}</option>`;
+                });
+                $('#equipmentTypeDropdown').html(options);
+            }
+        },
+        error: function () {
+            alert('Failed to load equipment types.');
+        },
+    });
+}
+refreshEquipmentTypeDropdown()
+
+
+//                 $(document).ready(function () {
+//     $("#Equipment_type").on("submit", function (e) {
+//         e.preventDefault(); // Prevent default form submission
+
+//         let formData = $(this).serialize();
+
+//         $.ajax({
+//             url: "/equipment-types", // Update the route accordingly
+//             type: "POST",
+//             data: formData,
+//             success: function (response) {
+//                 if (response.success) {
+//                     Swal.fire({
+//                                     icon: 'success',
+//                                     title: 'Added!',
+//                                     text: response.message,
+//                                 });
+
+//                     // Reset the form
+
+//                     $("#Equipment_type")[0].reset();
+//                     $('#addEquipmentsNewType').modal('hide');
+//                     refreshEquipmentTypeDropdown()
+//                 }
+//             },
+//             error: function (xhr) {
+//                 let errors = xhr.responseJSON.errors;
+//                 if (errors.name) {
+//                     Swal.fire({
+//                                     icon: 'error',
+//                                     title: 'error!',
+//                                     text: xhr.responseJSON.errors,
+//                                 });
+//                     $("#nameError").text(errors.name[0]);
+//                 }
+//             },
+//         });
+//     });
+// });
+function refreshAssetTypeDropdown() {
+
+// Fetch equipment types on page load
+$.ajax({
+    url: '/asset-types', // Backend route
+    type: 'GET',
+    success: function (response) {
+        if (response.success) {
+            // Populate the dropdown
+            let options = '<option value="">Select Asset Type</option>';
+            response.data.forEach(function (type) {
+                options += `<option value="${type.id}">${type.name}</option>`;
+            });
+            $('#assetTypeDropdown').html(options);
+        }
+    },
+    error: function () {
+        alert('Failed to load asset types.');
+    },
+});
+}
+refreshAssetTypeDropdown()
+
+$(document).ready(function () {
+    // Open the modal for "Add New Equipment Type"
+    $("#addNewEquipmentTypeBtn").click(function () {
+        $("#Equipment_type")[0].reset(); // Reset the form
+        $("#ActionMethod").val("add"); // Set action to "add"
+        $("#equipmentTypeId").val(""); // Clear ID
+        $("#btnSubmit").text("Add Equipment Type"); // Update button text
+        $('#addEquipmentsNewType').modal('show'); // Show the modal
+    });
+
+    // Open the modal for "Edit Equipment Type"
+    $('#equipmentTypeTable').on('click', '.edit-btn', function () {
+        const id = $(this).data('id');
+
+        // Fetch the equipment type data
+        $.ajax({
+            url: `/equipment-types/${id}/edit`,
+            type: 'GET',
+            success: function (response) {
+                const equipmentType = response.equipmentType;
+
+                if (equipmentType) {
+                    $("#Ename").val(equipmentType.name); // Populate form
+                    $("#ActionMethod").val("edit"); // Set action to "edit"
+                    $("#equipmentTypeId").val(equipmentType.id); // Set ID
+                    $("#btnSubmit").text("Update Equipment Type"); // Update button text
+                    $('#addEquipmentsNewType').modal('show'); // Show modal
+                }
+            },
+            error: function (xhr) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Error',
+                    text: 'Unable to fetch equipment type data.',
+                });
+            },
+        });
+    });
+
+    // Handle form submission (Add or Edit)
+    $("#Equipment_type").on("submit", function (e) {
+        e.preventDefault();
+
+        const ActionMethod = $("#ActionMethod").val(); // Determine action
+        const id = $("#equipmentTypeId").val();
+        const formData = $(this).serialize();
+        const url = ActionMethod === "edit" ? `/equipment-types/${id}` : "/equipment-types";
+        const method = ActionMethod === "edit" ? "PUT" : "POST";
+
+        $("#btnSubmit").prop("disabled", true); // Disable the button to prevent multiple submissions
+
+        $.ajax({
+            url: url,
+            type: method,
+            data: formData,
+            success: function (response) {
+                Swal.fire({
+                    icon: 'success',
+                    title: ActionMethod === "edit" ? 'Updated!' : 'Added!',
+                    text: response.message,
+                }).then(() => {
+                    $('#addEquipmentsNewType').modal('hide'); // Hide modal
+                    $("#Equipment_type")[0].reset(); // Reset the form
+                    $("#btnSubmit").prop("disabled", false);
+                    $('#equipmentTypeTable').DataTable().ajax.reload(null,
+                    false); 
+                refreshEquipmentTypeDropdown()
+});
+            },
+            error: function (xhr) {
+                $("#btnSubmit").prop("disabled", false);
+                if (xhr.status === 422) {
+                    let errors = xhr.responseJSON.errors;
+                    if (errors && errors.name) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Validation Error!',
+                            text: errors.name[0],
+                        });
+                        $("#nameError").text(errors.name[0]); // Show error on form
+                    }
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Something went wrong.',
+                    });
+                }
+            },
+        });
+    });
+});
+
+
+
+
+
+//                 $(document).ready(function () {
+//     $("#asset-type").on("submit", function (e) {
+//         e.preventDefault(); // Prevent default form submission
+
+//         let formData = $(this).serialize();
+//         $("#btnSubmit").prop("disabled", true); // Disable the button to prevent multiple submissions
+
+//         $.ajax({
+//             url: "{{ route('Assets.type') }}", // Ensure this route is correct in your Laravel routes
+//             type: "POST",
+//             data: formData,
+//             success: function (response) {
+//                 console.log(response); // Debugging: Check the server response
+//                 if (response.message) {
+//                     Swal.fire({
+//                         icon: 'success',
+//                         title: 'Added!',
+//                         text: response.message,
+//                     }).then(() => {
+//                         // Reset the form and hide the modal after confirmation
+//                         $("#asset-type")[0].reset();
+//                         $('#addNewType').modal('hide');
+//                         refreshAssetTypeDropdown(); // Refresh dropdown or table (if implemented)
+//                     });
+//                 } else {
+//                     Swal.fire({
+//                         icon: 'error',
+//                         title: 'Error!',
+//                         text: 'Unexpected response. Please try again.',
+//                     });
+//                 }
+//                 $("#btnSubmit").prop("disabled", false);
+//             },
+//             error: function (xhr) {
+//                 console.log(xhr); // Debugging: Check the error response
+//                 $("#btnSubmit").prop("disabled", false); // Re-enable the button
+                
+//                 if (xhr.status === 422) {
+//                     let errors = xhr.responseJSON.errors;
+
+//                     if (errors && errors.name) {
+//                         Swal.fire({
+//                             icon: 'error',
+//                             title: 'Validation Error!',
+//                             text: errors.name[0],
+//                         });
+
+//                         $("#nameError").text(errors.name[0]); // Show error on form
+//                     }
+//                 } else {
+//                     Swal.fire({
+//                         icon: 'error',
+//                         title: 'Oops...',
+//                         text: 'Something went wrong. Please try again later.',
+//                     });
+//                 }
+//             },
+//         });
+//     });
+// });
+
+$(document).ready(function () {
+    // Open the modal for "Add New" (Reset Fields)
+    $("#addNewTypeBtn").click(function () {
+        $("#asset-type")[0].reset();
+        $("#actionType").val("add"); // Set action type to "add"
+        $("#assetTypeId").val(""); // Clear asset type ID
+        $("#btnSubmit").text("Add Asset Type"); // Update button text
+        $('#addNewType').modal('show'); // Show the modal
+    });
+
+    // Open the modal for "Edit"
+    $('#assetTypeTable').on('click', '.edit-btn', function () {
+        const id = $(this).data('id');
+
+        // Fetch the data for the selected asset type
+        $.ajax({
+            url: `/asset-types/${id}/edit`, // Laravel route to fetch the asset type
+            type: 'GET',
+            success: function (response) {
+                const assetType = response.assetType; // Adjust key based on response structure
+                $("#name").val(assetType.name); // Populate name field
+                $("#actionType").val("edit"); // Set action type to "edit"
+                $("#assetTypeId").val(assetType.id); // Set the ID
+                $("#btnSubmit").text("Update Asset Type"); // Update button text
+                $('#addNewType').modal('show'); // Show the modal
+            },
+            error: function (xhr) {
+                console.log(xhr);
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Oops...',
+                    text: 'Failed to fetch asset type data.',
+                });
+            },
+        });
+    });
+
+    // Handle form submission (Add or Edit)
+    $("#asset-type").on("submit", function (e) {
+        e.preventDefault();
+
+        const actionType = $("#actionType").val(); // Determine action
+        const id = $("#assetTypeId").val();
+        const formData = $(this).serialize();
+        const url = actionType === "edit" ? `/asset-types/${id}` : "{{ route('Assets.type') }}";
+        const method = actionType === "edit" ? "PUT" : "POST";
+
+        $("#btnSubmit").prop("disabled", true);
+
+        $.ajax({
+            url: url,
+            type: method,
+            data: formData,
+            success: function (response) {
+                Swal.fire({
+                    icon: 'success',
+                    title: actionType === "edit" ? 'Updated!' : 'Added!',
+                    text: response.message,
+                }).then(() => {
+                    $('#addNewType').modal('hide'); // Hide modal
+                    $("#asset-type")[0].reset(); // Reset form
+                    $("#btnSubmit").prop("disabled", false);
+                    refreshAssetTypeTable(); // Reload the table
+                    $('#assetTypeTable').DataTable().ajax.reload(); // Reload the DataTable
+                });
+                $('#assetTypeTable').DataTable().ajax.reload(null,
+                false);
+            },
+            error: function (xhr) {
+                $("#btnSubmit").prop("disabled", false);
+                if (xhr.status === 422) {
+                    let errors = xhr.responseJSON.errors;
+                    if (errors && errors.name) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Validation Error!',
+                            text: errors.name[0],
+                        });
+                        $("#nameError").text(errors.name[0]); // Show error on form
+                    }
+                } else {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Oops...',
+                        text: 'Something went wrong.',
+                    });
+                }
+            },
+        });
+    });
+});
+
+$(document).ready(function () {
+    const assetTypeTable = $('#assetTypeTable').DataTable({
+        processing: true,
+        serverSide: false, // Set to true if fetching large data from the server
+        ajax: {
+            url: '/asset-types-data', // Replace with your route
+            type: 'GET',
+        },
+        columns: [
+            { 
+            data: null, // Use null to indicate that the data is derived
+            name: 'serial',
+            render: function (data, type, row, meta) {
+                return meta.row + 1; // meta.row provides the row index
+            }
+        },            { data: 'name', name: 'name' },
+            { data: 'created_by', name: 'created_by' },
+            { data: 'created_date', name: 'created_date' },
+            { data: 'updated_by', name: 'updated_by' },
+            { data: 'updated_date', name: 'updated_date' },
+            { data: 'actions', name: 'actions', orderable: false, searchable: false },
+        ],
+    });
+    // Handle Delete Button Click
+    $('#assetTypeTable').on('click', '.delete-btn', function () {
+        const id = $(this).data('id');
+        Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {            $.ajax({
+                url: `/assets-types/${id}/delete`,
+                type: 'DELETE',
+                success: function (response) {
+                    Swal.fire({
+                                    icon: 'success',
+                                    title:'Deleted!',
+                                    text: response.message,
+                                });
+                    assetTypeTable.ajax.reload(); // Refresh table
+                },
+                error: function (xhr) {
+                    alert('Error deleting asset type');
+                },
+            });
+        }
+    });
+});
+});
+
+
+$(document).ready(function () {
+    const equipmentTypeTable = $('#equipmentTypeTable').DataTable({
+        processing: true,
+        serverSide: false, // Set to true if fetching large data from the server
+        ajax: {
+            url: '/equipment-types-data', // Replace with your route
+            type: 'GET',
+        },
+        columns: [
+            { 
+            data: null, // Use null to indicate that the data is derived
+            name: 'serial',
+            render: function (data, type, row, meta) {
+                return meta.row + 1; // meta.row provides the row index
+            }
+        },            { data: 'name', name: 'name' },
+            { data: 'created_by', name: 'created_by' },
+            { data: 'created_date', name: 'created_date' },
+            { data: 'updated_by', name: 'updated_by' },
+            { data: 'updated_date', name: 'updated_date' },
+            { data: 'actions', name: 'actions', orderable: false, searchable: false },
+        ],
+    });
+    // Handle Delete Button Click
+    $('#equipmentTypeTable').on('click', '.delete-btn', function () {
+        const id = $(this).data('id');
+        console.log(id);
+        Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {           
+             $.ajax({
+                url: `/equipment-types/${id}/delete`,
+                type: 'DELETE',
+                success: function (response) {
+                    Swal.fire({
+                                    icon: 'success',
+                                    title:'Deleted!',
+                                    text: response.message,
+                                });
+                                equipmentTypeTable.ajax.reload(); // Refresh table
+                },
+                error: function (xhr) {
+                    alert('Error deleting asset type');
+                },
+            });
+        }
+    });
+});
+});
         </script>
         <script>
             $(document).ready(function() {
@@ -1971,8 +2881,7 @@
                     var form = $("#addasset")[0];
                     var formData = new FormData(form);
 
-                    $("#btnSubmit").prop("disabled",
-                        true); // Disable the submit button to prevent duplicate submissions
+                    $("#btnSubmit").prop("disabled",true);
                     // Add _method field for PUT requests
                     const assetId = $('#assetId').val();
                     if (assetId) {
@@ -1996,6 +2905,13 @@
                             // Show assignment form if applicable
                             if (response.redirect_to_assignment) {
                                 $('#asset_id').val(response.asset_id);
+                                $('#department_id').val(response.department_id);
+                                $('#position_id').val(response.position_id);
+                                $('#staff_id').val(response.staff_id);
+                                $('#employee_id').val(response.employee_id);
+                                $('#assigning_date').val(response.assigning_date);
+                                $('#review_date').val(response.review_date);
+                                $('#usage_purpose').val(response.usage_purpose);
                             }
                             if (!response.redirect_to_assignment) {
                                 Swal.fire({
@@ -2007,6 +2923,7 @@
 
                             $('#addNewAsset').modal('hide');
 
+                            $("#btnSubmit").prop("disabled",false);
 
                             $('#addasset')[0].reset(); // Reset the form
 
@@ -2033,6 +2950,21 @@
                     });
                 });
             });
+
+                // Reset form and clear errors when modal is closed
+    $('#addNewAsset').on('hidden.bs.modal', function () {
+        $('#addEditModalTitle').text('Add New Asset');
+        $('#addasset')[0].reset(); // Reset form fields
+        $('#asset_id').val(''); // Clear the comment ID field
+        $('.text-danger').text(''); // Clear validation error messages
+        $("#btnSubmit").prop("disabled", false); // Re-enable submit button
+    });
+    $('#allocateStaff').on('hidden.bs.modal', function () {
+        $('#assignAssetForm')[0].reset(); // Reset form fields
+        $('#asset_id').val(''); // Clear the comment ID field
+        $('.text-danger').text(''); // Clear validation error messages
+        $("#btnsub").prop("disabled", false); // Re-enable submit button
+    });
         </script>
 
         <script>
@@ -2052,6 +2984,7 @@
                         contentType: false, // Use content type set by FormData
                         success: function(response) {
                             console.log(response.message);
+                            $('#allocateStaff').modal('hide'); // Hide modal
                             $("#btnSubmit").prop("disabled", false);
                             $('#assetTable').DataTable().ajax.reload(null,
                                 false); // Reload without resetting pagination
@@ -2060,6 +2993,7 @@
                                 title: 'Updated!',
                                 text: response.message,
                             });
+
                         },
                         error: function(xhr) {
                             if (xhr.status === 422) {
@@ -2083,10 +3017,15 @@
                     processing: true,
                     serverSide: true,
                     ajax: "{{ route('asset.assignments.data') }}",
-                    columns: [{
-                            data: 'id',
-                            name: 'id'
-                        },
+                    columns: [       
+                         { 
+            data: null,
+            orderable: false,
+            searchable: false,
+            render: function (data, type, row, meta) {
+                return meta.row + 1;
+            }
+        },
                         {
                             data: 'asset_id',
                             name: 'asset_id',
@@ -2327,8 +3266,8 @@
                         $('select[name="authorised_by"]').val(response.authorised_by).trigger('change');
                         $('select[name="order_by"]').val(response.order_by).trigger('change');
                         $('select[name="receive_by"]').val(response.receive_by).trigger('change');
-                        $(`input[name="allocate_now"][value="${response.allocate_now}"]`).prop('checked',
-                            true);
+                        // $(`input[name="allocate_now"][value="${response.allocate_now}"]`).prop('checked',
+                        //     true);
                     },
                     error: function(xhr) {
                         console.error('Error fetching asset details:', xhr);
@@ -2339,22 +3278,55 @@
                 $('#addNewAsset').modal('show');
             });
 
-            $('#addNewAsset').on('show.bs.modal', function(event) {
-                const button = $(event.relatedTarget); // Button that triggered the modal
+            $(document).on('click', '.nextButtonasset', function () {
+    const assetId = $('#assetId').val(); // Ensure you have asset ID in a hidden input field.
 
-                if (button.hasClass('addNewBtn')) { // If "Add New Asset" button is clicked
-                    $('#addEditModalTitle').text('Add New Asset');
-                    $('#addasset')[0].reset(); // Reset the form
-                    $('#assetId').val(''); // Clear the asset ID
-                }
-            });
+    // Fetch and populate data for the next modal
+    $.ajax({
+        url: `/assets/${assetId}`, // Your route for fetching asset data
+        type: 'GET',
+        success: function (response) {
+            // Populate fields in #allocateStaff modal
+            $('#asset_id').val(response.id);
+            $('select[name="department_id"]').val(response.department_id).trigger('change');
+            $('select[name="position_id"]').val(response.position_id).trigger('change');
+            $('select[name="staff_id"]').val(response.staff_id).trigger('change');
+            $('input[name="assigning_date"]').val(response.assigning_date);
+            $('input[name="review_date"]').val(response.review_date);
+            $('input[name="usage_purpose"]').val(response.usage_purpose);
+        },
+        error: function (xhr) {
+            console.error('Error fetching asset details:', xhr);
+        },
+    });
+
+    // Open the next modal
+    $('#allocateStaff').modal('show');
+});
+            // $('#addNewAsset').on('show.bs.modal', function(event) {
+            //     const button = $(event.relatedTarget); // Button that triggered the modal
+
+            //     if (button.hasClass('addNewBtn')) { // If "Add New Asset" button is clicked
+            //         $('#addEditModalTitle').text('Add New Asset');
+            //         $('#addasset')[0].reset(); // Reset the form
+            //         $('#assetId').val(''); // Clear the asset ID
+            //     }
+            // });
 
             $('#assetTable').on('click', '.deleteasset', function() {
                 const assetId = $(this).data('id'); // Get the asset ID from the button's data-id attribute
 
-                // Confirm deletion
-                if (confirm('Are you sure you want to delete this asset?')) {
-                    // Send AJAX request to delete the asset
+                // Show SweetAlert confirmation dialog
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
                     $.ajax({
                         url: `/assets/${assetId}`, // Your API endpoint for deleting assets
                         type: 'DELETE',
@@ -2372,6 +3344,8 @@
                         }
                     });
                 }
+            });
+
             });
 
             $(document).ready(function() {
@@ -2400,9 +3374,38 @@
                 });
             });
 
+            
+            $(document).ready(function() {
+                // Handle Unassign button click
+                $('#assetTable').on('click', '.editasset', function() {
+                    // Get the row data from DataTable
+                    const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
+
+                    // Populate the modal fields with the row data
+                    $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id);
+                    $('#allocateStaff').find('select[name="department_id"]').val(rowData.department);
+                    $('#allocateStaff').find('input[name="position_id"]').val(rowData.asset_name);
+                    // Open the modal (Bootstrap automatically handles this via data-bs-target)
+                });
+
+                // Handle Assign button click
+                $('#assetTable').on('click', 'button#allocateStaff', function() {
+                    // Get the row data from DataTable
+                    const rowData = $('#assetTable').DataTable().row($(this).closest('tr')).data();
+
+                    // Populate the Assign modal fields with the row data
+                    $('#allocateStaff').find('select[name="department_id"]').val(rowData.department);
+                    $('#allocateStaff').find('input[name="asset_id"]').val(rowData.id);
+
+                    // Open the modal (Bootstrap automatically handles this via data-bs-target)
+                });
+            });
+
+
+
             $('#returnsubmit').on('click', function() {
                 const formData = new FormData($('#returnForm')[0]);
-                $("#returnsubmit").prop("disabled", true)
+                $("#returnsubmit").prop("disabled", true);
 
                 $.ajax({
                     url: '/return-Form',
@@ -2417,12 +3420,15 @@
                             title: 'Assigned!',
                             text: response.message,
                         });
+                        $("#returnsubmit").prop("disabled", false);
+
                         // alert('Document Unassigne successfully!');
                         $('#UnassignStaff').modal('hide');
                         $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
                     },
                     error: function(xhr) {
                         alert('Error updating the document.');
+                      $("#returnsubmit").prop("disabled", false);
                     },
                 });
             });
@@ -2708,6 +3714,30 @@
                     }
                 });
             });
+
+            document.addEventListener('DOMContentLoaded', function () {
+    const equipmentTypeDropdown = document.querySelector('select[name="equipment_type"]');
+    const equipmentIdInput = document.querySelector('input[name="equipment"]');
+
+    equipmentTypeDropdown.addEventListener('change', function () {
+        const equipmentType = equipmentTypeDropdown.value;
+
+        if (equipmentType) {
+            // Make an AJAX request to fetch the next equipment ID
+            fetch(`/get-next-equipment-id/${equipmentType}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.nextEquipmentId) {
+                        // Update the input field with the next equipment ID
+                        equipmentIdInput.value = data.nextEquipmentId;
+                    }
+                })
+                .catch(error => console.error('Error fetching equipment ID:', error));
+        } else {
+            equipmentIdInput.value = ''; // Clear input if no equipment type is selected
+        }
+    });
+});
         </script>
     @endpush
 

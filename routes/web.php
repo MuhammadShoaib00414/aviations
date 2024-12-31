@@ -66,6 +66,8 @@ use App\Http\Controllers\RolesPermissionsController;
 use App\Http\Controllers\Occ\MonthlyStaticsController;
 use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\CommentController;
+use App\Http\Controllers\EquipmentsController;
+use App\Http\Controllers\AssetInventoryController;
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 use App\Http\Controllers\OTPNetworkController;
@@ -174,28 +176,36 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/Admin-Assets', [AssetsController::class, 'index'])->name('assets');
     Route::post('/Assetstype', [AssetsController::class, 'AssetType'])->name('Assets.type');
     Route::POST('/NewAssets', [AssetsController::class, 'NewAsset'])->name('new.assets');
-
+    
     Route::POST('/assign-asset', [AssetsController::class, 'assignAsset'])->name('assign.asset');
     Route::get('/asset-assignments/data', [AssetsController::class, 'getAssignments'])->name('asset.assignments.data');
     Route::get('/get-next-asset-id/{assetType}', [AssetsController::class, 'getNextAssetId']);
-
+    
     Route::post('/upload-document', [AssetsController::class, 'uploadDocument'])->name('upload.document');
     Route::post('/edit-document', [AssetsController::class, 'updateDocument'])->name('edit.document');
     Route::post('/update-document', [AssetsController::class, 'updateEDocument'])->name('update.document');
     Route::delete('/asset-assignment/{id}/delete-document', [AssetsController::class, 'deleteDocument'])->name('asset.assignment.delete.documentE');
-
+    
     Route::post('/upload-documentE', [AssetsController::class, 'uploadDocumentE'])->name('upload.documentE');
     Route::post('/edit-documentE', [AssetsController::class, 'updateDocumentE'])->name('edit.documentE');
     Route::delete('/asset-assignment/{id}/delete-documentE', [AssetsController::class, 'deleteDocumentE'])->name('asset.assignment.delete.documentE');
-
-
+    
+    
     Route::post('/return-Form', [AssetsController::class, 'returnform'])->name('return.Form');
     Route::delete('/assets/{id}', [AssetsController::class, 'destroy'])->name('assets.destroy');
     Route::get('/asset-types', [AssetsController::class, 'getAssetTypes'])->name('asset-types.get');
-
-
+    
+    
     Route::get('/assets/{id}', [AssetsController::class, 'show']);
-    Route::put('/assets/{id}', [AssetsController::class, 'updateAsset'])->name('update.asset');    Route::view('/Admin-Inventory', 'pages.apps.inventory.index');
+    Route::put('/assets/{id}', [AssetsController::class, 'updateAsset'])->name('update.asset');
+    Route::get('/assets/{id}/edit', [AssetsController::class, 'edit'])->name('assets.assign.edit');
+    Route::get('/asset-types-data', [AssetsController::class, 'AssetTypeShow'])->name('asset.types.data');
+    Route::get('/asset-types', [AssetsController::class, 'getassetTypes']);
+    Route::delete('/assets-types/{id}/delete', [AssetsController::class, 'assetTypeDelete'])->name('assets.type.delete');
+    Route::get('/asset-types/{id}/edit', [AssetsController::class, 'edittype']);
+    Route::put('/asset-types/{id}', [AssetsController::class, 'updatetype']);
+    // Route::view('/comment', 'pages.apps.comments.index');
+    
     Route::get('/comment', [CommentController::class, 'index']);
     Route::POST('/comments-assign', [CommentController::class, 'create'])->name('comments.create');
     Route::POST('/comments-assign/{id}', [CommentController::class, 'create'])->name('comments.create.id');
@@ -207,9 +217,28 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/comments-assign/{id}/edit', [CommentController::class, 'edit'])->name('comments.assign.edit');
     Route::put('/comments-assign/{id}', [CommentController::class, 'update'])->name('comments.assign.update');
     Route::delete('/comments-assign/{id}/delete', [CommentController::class, 'destroy'])->name('comments.destroy');
+    
+    Route::post('/equipment-types', [EquipmentsController::class, 'store']);
+    Route::get('/equipment-types', [EquipmentsController::class, 'getEquipmentTypes']);
+    Route::put('/equipment-types/{id}', [EquipmentsController::class, 'updatetype']);
+    Route::get('/get-next-equipment-id/{equipmentType}', [EquipmentsController::class, 'getNextEquipmentId'])->name('next.equipment.id');
+    Route::post('/new-equipment', [EquipmentsController::class, 'NewEquipment'])->name('new.equipment');
+    Route::post('/equipment-assign', [EquipmentsController::class, 'EquipmentAssign'])->name('assign.equipment');
+    Route::get('/equipment/data', [EquipmentsController::class, 'getAssignments'])->name('equipment.data');
+    Route::post('/equipment.edit-document', [EquipmentsController::class, 'equipmentupdateDocument'])->name('equipment.edit.document');
+    Route::post('/upload-equipment-document', [EquipmentsController::class, 'EQuploadDocument'])->name('equipment.upload.document');
+    Route::delete('/equipment/{id}/delete-document', [EquipmentsController::class, 'deleteDocument'])->name('equipment.delete.document');
+    Route::put('/new-equipment/{id}', [EquipmentsController::class, 'updateEquipment'])->name('New.Equipment.create.id');
+    Route::get('/equipment/{id}/edit', [EquipmentsController::class, 'edit'])->name('equipment.assign.edit');
+    Route::delete('/equipment/{id}', [EquipmentsController::class, 'destroy'])->name('equipment.destroy');
+    Route::get('/equipment-types-data', [EquipmentsController::class, 'EquipmentTypeShow'])->name('Equipment.types.data');
+    Route::delete('/equipment-types/{id}/delete', [EquipmentsController::class, 'equipmentTypeDelete'])->name('equipment.type.delete');
+    Route::get('/equipment-types/{id}/edit', [EquipmentsController::class, 'edittype']);
+    Route::get('/asset-inventory/data', [AssetInventoryController::class, 'getAssignments'])->name('asset.inventory.data');
+Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name('asset.inventory');
     // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
     // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
-
+    Route::view('/Admin-Inventory', 'pages.apps.inventory.index');
     Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration');
 
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');

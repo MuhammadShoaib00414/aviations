@@ -129,12 +129,3 @@
 
 </script>
 @endpush
-<style>
-    div#employeeTable_length {
-    position: absolute !important;
-    right: 0 !important;
-}
-div.dataTables_wrapper div.dataTables_filter {
-    text-align: left !important;
-}
-</style>

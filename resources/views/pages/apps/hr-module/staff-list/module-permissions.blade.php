@@ -141,9 +141,9 @@
 
                                                     <td class="text-center">
                                                         @foreach ($airline['airports'] as $airport)
-                                                            <span class="me-1">{{ $airport }}</span>
+                                                            <span class="badge bg-secondary me-1">{{ $airport }}</span>
                                                         @endforeach
-                                                        <span class="me-1 airport-badges"></span>
+                                                        <span class="badge bg-secondary me-1 airport-badges"></span>
                                                     </td>
                                                 </tr>
                                             @empty
