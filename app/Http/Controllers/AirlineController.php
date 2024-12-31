@@ -2750,7 +2750,7 @@ class AirlineController extends Controller
             $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();
 
             $employees = Employee::with('user')
-                ->whereIn('user_id', $employees_ids)
+                // ->whereIn('user_id', $employees_ids)
                 ->distinct()
                 ->get();
                
@@ -2765,7 +2765,7 @@ class AirlineController extends Controller
                 ->where('caam.airline_id', $airlineId)
                 ->whereNotIn('u.id', $employees_ids)
                 ->get();
-
+// dd(($employees));
             $staffapproservices = Service::select('name', 'id', 'abbr')->get();
             // $airportData = DB::table('airports')->pluck('icao_code', 'id');
             $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();

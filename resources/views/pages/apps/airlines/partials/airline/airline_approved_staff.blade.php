@@ -59,15 +59,43 @@
     @if ($mode == 'edit')
 
         <div class="add-button px-1 ms-2 d-flex pb-3 pt-4  row">
-            <div class="col-lg-4">
+            <div class="col-lg-3">
                 <select id="employeeSelection" type="text"
                     class="multiselect border-0 w-100 h-30px bg-opacity-10 bg-primary me-3" multiple>
-                    @foreach($employees_airports->sortBy('employee_name') as $employee_airport)
-                                                <option value="{{ $employee_airport->employee_id }}"
-                            data-airport-id="{{ $employee_airport->airport_id }}">
-                            {{ $employee_airport->airport_iata . ' - ' . $employee_airport->employee_name }}
-                        </option>
+                    @php
+                    // Fetch necessary data upfront to minimize database queries inside the loop
+                    $users = \DB::table('users')
+                        ->whereIn('id', $employees->pluck('user_id'))
+                        ->get()
+                        ->keyBy('id');
+
+                    $airports = \DB::table('airports')
+                        ->where('handling_airport', 1)
+                        ->whereIn('id', $users->pluck('airport_id'))
+                        ->get()
+                        ->keyBy('id');
+
+   
+                    @endphp
+
+                    @foreach($employees->sortBy('name') as $employee_airport)
+                        @php
+                        $staff_exist = \DB::table('staff_airport')
+                        ->where('employee_id', $employee_airport->id)
+                        ->where('airline_id', $airlineId)
+                        ->first();
+                        
+                        $user = $users->get($employee_airport->user_id);
+                        $airport = $airports->get($user->airport_id ?? null);
+                        @endphp
+                        @if($airport && !$staff_exist)
+                            <option value="{{ $employee_airport->id }}"
+                                data-airport-id="{{ $airport->id }}">
+                              {{ $airport->iata_code . ' - ' . $employee_airport->first_name . ' ' .$employee_airport->last_name}}
+                            </option>
+                        @endif
                     @endforeach
+
 
                 </select>
             </div>
@@ -111,6 +139,10 @@
     <div class="">
         <div class="" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2 p-3">
+            <div class="col-lg-3">
+                <input type="text" id="searchInput" onkeyup="filterTable()" name="datatables-search"
+                class="input rounded py-2 ps-4 h-30px" placeholder="Search">
+            </div>
             <div class="col searchCol ">
                     <div class="d-flex align-items-center position-relative">
                         <i>
@@ -118,7 +150,7 @@
                             <span class="path2"></span>
                         </i>
                         <input type="text" id="searchInput" onkeyup="filterTable()" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-4 h-30px" placeholder="Search">
+                            class="input rounded py-2 w-250px ps-4 h-30px" placeholder="Search" style="display: none;">
                     </div>
                 </div>
                 <div class="col-md-12 mt-1 ">
