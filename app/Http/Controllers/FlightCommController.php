@@ -2044,251 +2044,69 @@ class FlightCommController extends Controller
         return view('pages.apps.flight-comms.pic', compact('chat_flight'));
     }
 
-//    public function ssr_save(Request $request)
-//    {
-//        dd($request->all());
-//
-//        $flight_id = $request->flight_id;
-//
-//        $ssr_exist = ChatSsr::where('flight_id', $flight_id)->first();
-//
-//        $group   =   "";
-//
-//        $ssr_name = isset($request->ssr_name) ? ' ' . $request->ssr_name : ' ';
-//        $umnr = isset($request->umnr) ? ' ' . $request->umnr : ' ';
-//        $vip = isset($request->vip) ? ' ' . $request->vip : ' ';
-//        $maas = isset($request->maas) ? ' ' . $request->maas : ' ';
-//
-//        if (!empty($ssr_name) || !empty($umnr) || !empty($vip) || !empty($maas)) {
-//            $ssr_name   =   !empty($ssr_name)?$ssr_name:$ssr_exist->ssr_name;
-//            $umnr       =   !empty($umnr)?$umnr:$ssr_exist->umnr;
-//            $vip        =   !empty($vip)?$vip:$ssr_exist->vip;
-//            $maas       =   !empty($maas)?$maas:$ssr_exist->maas;
-//            $group   .=  '<table class="table chat-table">
-//                        <thead>
-//                            <tr>
-//                                <th>SSR Name</th>
-//                                <th>UMNR</th>
-//                                <th>VIP</th>
-//                                <th>MAAS</th>
-//                            </tr>
-//                        </thead>
-//                        <tbody>
-//                        <tr>
-//                          <td>'.$ssr_name.'</td>
-//                          <td>'.$umnr.'</td>
-//                          <td>'.$vip.'</td>
-//                          <td>'.$maas.'</td>
-//                        </tr>
-//                        </tbody>
-//                    </table>';
-//
-//            $group = preg_replace('/\s+/', ' ', $group);
-//            $group = trim($group);
-//        }
-//
-//        if ($ssr_exist) {
-//            if (!is_null($request->ssr_name)) {
-//                $ssr_exist->ssr_name = $request->ssr_name;
-//            }
-//            if (!is_null($request->umnr)) {
-//                $ssr_exist->umnr = $request->umnr;
-//            }
-//            if (!is_null($request->vip)) {
-//                $ssr_exist->vip = $request->vip;
-//            }
-//            if (!is_null($request->maas)) {
-//                $ssr_exist->maas = $request->maas;
-//            }
-//            $ssr_exist->save();
-//        } else {
-//            $ssr = new ChatSsr;
-//            if (!is_null($request->ssr_name)) {
-//                $ssr->ssr_name = $request->ssr_name;
-//            }
-//            if (!is_null($request->umnr)) {
-//                $ssr->umnr = $request->umnr;
-//            }
-//            if (!is_null($request->vip)) {
-//                $ssr->vip = $request->vip;
-//            }
-//            if (!is_null($request->maas)) {
-//                $ssr->maas = $request->maas;
-//            }
-//
-//            $ssr->flight_id = $request->flight_id;
-//
-//            $ssr->save();
-//        }
-//
-//        $data = [
-//            'flight_id' => $request->flight_id,
-//            'sender_id' => Auth::user()->id,
-//            'other' => "<div class='p-1 rounded'>$group</div>",
-//            'message_from'  =>  'SSR'
-//        ];
-//
-//
-//        $chat = Chat::create($data);
-//
-//        if (!empty($chat)) {
-//            $users = User::select('id')->get();
-//            foreach ($users as $key => $user) {
-//                // $is_seen    =   0;
-//                if (Auth::user()->id != $user->id) {
-//                    ChatRecipient::create([
-//                        'chat_id' => $chat->id,
-//                        'recipient_id' => $user->id,
-//                    ]);
-//                }
-//            }
-//        }
-//        return response()->json(['status'=>'success']);
-//    }
-
-
     public function ssr_save(Request $request)
     {
-
-
         $flight_id = $request->flight_id;
         $ssrFields = $request->ssr_fields;
-
-         foreach ($ssrFields as $key=> $ssr){
-             $data = [
-                'flight_id' => $flight_id,
-                'ssr_name' => $key,
-                'ssr_value' => $ssr,
-            ];
-
-            // Save or update the data in a single entry
-            ChatSsr::updateOrCreate(
-                ['flight_id' => $flight_id],
-                $data
-            );
-         }
-
-
-        $group = '';
+        if (isset($ssrFields) && count($ssrFields) > 0) {
+            ChatSsr::where('flight_id',$flight_id)->delete();
+            $group = '';
 
             $group .= '
             <table class="table chat-table">
                 <thead>
                     <tr>
                         <th>SSR Name</th>
-                        <th>UMNR</th>
-                        <th>VIP</th>
-                        <th>MAAS</th>
+                        <th>SSR Value</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr>
-                        <td>' . $ssr_name . '</td>
-                        <td>' . $umnr . '</td>
-                        <td>' . $vip . '</td>
-                        <td>' . $maas . '</td>
-                    </tr>
-                </tbody>
+                <tbody>';
+            
+            foreach ($ssrFields as $key=> $ssr){
+                $data = [
+                    'flight_id' => $flight_id,
+                    'ssr_name' => $key,
+                    'ssr_value' => $ssr,
+                ];
+
+                if (!empty($ssr)) {
+                    $group .= '<tr>
+                        <td>' . $key . '</td>
+                        <td>' . $ssr . '</td>
+                    </tr>';
+                    ChatSsr::create($data);
+                }
+            }
+
+
+            $group .= '</tbody>
             </table>';
+
             $group = preg_replace('/\s+/', ' ', $group);
             $group = trim($group);
 
+            $data = [
+                'flight_id' => $flight_id,
+                'sender_id' => Auth::id(),
+                'other' => "<div class='p-1 rounded'>$group</div>",
+                'message_from' => 'SSR',
+            ];
 
-        // Save the chat message
-        $data = [
-            'flight_id' => $flight_id,
-            'sender_id' => Auth::id(),
-            'other' => "<div class='p-1 rounded'>$group</div>",
-            'message_from' => 'SSR',
-        ];
+            $chat = Chat::create($data);
 
-        $chat = Chat::create($data);
-
-        // Assign the chat to all other users
-        if ($chat) {
-            $recipients = User::where('id', '!=', Auth::id())->pluck('id');
-            foreach ($recipients as $recipient_id) {
-                ChatRecipient::create([
-                    'chat_id' => $chat->id,
-                    'recipient_id' => $recipient_id,
-                ]);
+            if ($chat) {
+                $recipients = User::where('id', '!=', Auth::id())->pluck('id');
+                foreach ($recipients as $recipient_id) {
+                    ChatRecipient::create([
+                        'chat_id' => $chat->id,
+                        'recipient_id' => $recipient_id,
+                    ]);
+                }
             }
-        }
+        }        
 
         return response()->json(['status' => 'success']);
     }
-
-//    public function ssr_save(Request $request)
-//    {
-//        return $request->all();
-//
-//
-//        $flightId = $request->flight_id;
-//        $ssrFields = $request->ssr_fields; // This should be an array with field names and their values
-//
-//        if ($flightId && $ssrFields) {
-//            // Prepare the data to save
-//            $data = [
-//                'flight_id' => $flightId,
-//                'ssr_name' => implode(',', array_keys($ssrFields)), // Optional: Save SSR names as a comma-separated string
-//                'umnr' => $ssrFields['UMNR'] ?? null,
-//                'vip' => $ssrFields['VIP'] ?? null,
-//                'maas' => $ssrFields['MAAS'] ?? null,
-//            ];
-//
-//            // Save or update the data in a single entry
-//            ChatSsr::updateOrCreate(
-//                ['flight_id' => $flightId],
-//                $data
-//            );
-//        }
-//
-//        // Create group HTML (for chat or other display purposes)
-//        $group = '<table class="table chat-table">
-//        <thead>
-//            <tr>
-//                <th>SSR Name</th>
-//                <th>UMNR</th>
-//                <th>VIP</th>
-//                <th>MAAS</th>
-//            </tr>
-//        </thead>
-//        <tbody>
-//            <tr>
-//                <td>' . implode(', ', array_keys($ssrFields)) . '</td>
-//                <td>' . ($ssrFields['UMNR'] ?? '') . '</td>
-//                <td>' . ($ssrFields['VIP'] ?? '') . '</td>
-//                <td>' . ($ssrFields['MAAS'] ?? '') . '</td>
-//            </tr>
-//        </tbody>
-//    </table>';
-//
-//        // Save chat entry
-//        $data = [
-//            'flight_id' => $flightId,
-//            'sender_id' => Auth::user()->id,
-//            'other' => "<div class='p-1 rounded'>$group</div>",
-//            'message_from' => 'SSR',
-//        ];
-//
-//        $chat = Chat::create($data);
-//
-//        if (!empty($chat)) {
-//            $users = User::select('id')->get();
-//            foreach ($users as $user) {
-//                if (Auth::user()->id != $user->id) {
-//                    ChatRecipient::create([
-//                        'chat_id' => $chat->id,
-//                        'recipient_id' => $user->id,
-//                    ]);
-//                }
-//            }
-//        }
-//
-//        return response()->json(['status' => 'success']);
-//    }
-
-
 
     public function arr_save(Request $request)
     {
@@ -3753,7 +3571,7 @@ $mhb_dhr
             if ($originalChar === $newChar) {
                 $highlighted .= $originalChar;
             } else {
-                $highlighted .= '<span style="color: red;">' . e($newChar) . '</span>';
+                $highlighted .= '<span style="color: blue;">' . e($newChar) . '</span>';
             }
         }
 
@@ -3771,21 +3589,20 @@ $mhb_dhr
         $flight_update_array = [];
         $flight_seq_update_array = [];
 
-
-
         $group_1            =   "";
         $aircraft_type_id   =   isset($request->aircraft_type_id)?$request->aircraft_type_id:'';
         $aircraft_id        =   isset($request->aircraft_id)?$request->aircraft_id:'';
         $gate_trc           =   isset($request->gate_trc)?$request->gate_trc:'';
         $stand              =   isset($request->stand)?$request->stand:'';
         $baggage_belt_trc   =   isset($request->baggage_belt_trc)?$request->baggage_belt_trc:'';
+
         if (!empty($aircraft_type_id) || !empty($aircraft_id) || !empty($gate_trc) || !empty($stand) || !empty($baggage_belt_trc) ) {
 
-            $aircraft_type_id   =   isset($request->aircraft_type_id)?$request->aircraft_type_id:$flight->aircraft_type_id??null;
-            $aircraft_id        =   isset($request->aircraft_id)?$request->aircraft_id:$flight->aircraft_id??null;
-            $gate_trc           =   isset($request->gate_trc)?$request->gate_trc:$flight->gate??null;
-            $stand              =   isset($request->stand)?$request->stand:$flight->pos??null;
-            $baggage_belt_trc   =   isset($request->baggage_belt_trc)?$request->baggage_belt_trc:$flight->baggage??null;
+            $aircraft_type_id   =   !empty($request->aircraft_type_id)?$request->aircraft_type_id:$flight->aircraft_type_id??null;
+            $aircraft_id        =   !empty($request->aircraft_id)?$request->aircraft_id:$flight->aircraft_id??null;
+            $gate_trc           =   !empty($gate_trc)?$this->highlightChanges($flight->gate??'', $gate_trc):$flight->gate??null;
+            $stand              =   !empty($stand)?$this->highlightChanges($flight->pos??'', $stand):$flight->pos??null;
+            $baggage_belt_trc   =   !empty($baggage_belt_trc)?$this->highlightChanges($flight->baggage??'', $baggage_belt_trc):$flight->baggage??null;
 
             $group_1 .= '<table class="table chat-table">
                 <thead>
@@ -3801,14 +3618,22 @@ $mhb_dhr
                     <tr>';
                 $aircraftType = AircraftType::select('icao')->where('id',$aircraft_type_id)->first();
                 if (!empty($aircraftType)) {
-                    $group_1 .= '<td>'.$aircraftType->icao.'</td>';
+                    if(!empty($request->aircraft_type_id)){
+                        $group_1 .= '<td><span style="color: blue;">'.$aircraftType->icao.'</span></td>';
+                    } else {
+                        $group_1 .= '<td>'.$aircraftType->icao.'</td>';
+                    }
                 } else {
                     $group_1 .= '<td></td>';
                 }
 
                 $aircraft = Aircraft::select('icao_code')->where('id',$aircraft_id)->first();
                 if (!empty($aircraft)) {
-                    $group_1 .= '<td>'.$aircraft->icao_code.'</td>';
+                    if (!empty($request->aircraft_id)) {
+                        $group_1 .= '<td><span style="color: blue;">'.$aircraft->icao_code.'</span></td>';
+                    } else {
+                        $group_1 .= '<td>'.$aircraft->icao_code.'</td>';
+                    }
                 } else {
                     $group_1 .= '<td></td>';
                 }
@@ -3869,18 +3694,19 @@ $mhb_dhr
         $captain =    $request->captain?$request->captain:"";
 
         if (!empty($crew) || !empty($pantry) || !empty($dow) || !empty($doi_trc) || !empty($mtow) || !empty($rtow) || !empty($eet) || !empty($block) || !empty($taxi) || !empty($tof_fuel) || !empty($trip) || !empty($captain)) {
-            $crew   =   !empty($crew)?$crew:$trc_exist->crew;
-            $pantry   =   !empty($pantry)?$pantry:$trc_exist->pantry;
-            $dow   =   $request->crew?$request->dow:$trc_exist->dow;
-            $doi_trc   =   $request->crew?$request->doi_trc:$trc_exist->doi_trc;
-            $mtow   =   $request->mtow?$request->mtow:$trc_exist->mtow;
-            $rtow   =   $request->rtow?$request->rtow:$trc_exist->rtow;
-            $eet   =   $request->eet?$request->eet:$trc_exist->eet;
-            $block =    $request->block?$request->block:$trc_exist->block;
-            $taxi =    $request->taxi?$request->taxi:$trc_exist->text;
-            $tof_fuel =    $request->tof_fuel?$request->tof_fuel:$trc_exist->tof_fuel;
-            $trip =    $request->trip?$request->trip:$trc_exist->trip;
-            $captain =    $request->captain?$request->captain:$trc_exist->captain;
+            
+            $crew   =   !empty($crew)?$this->highlightChanges($trc_exist->crew??'', $crew):$trc_exist->crew;
+            $pantry   =   !empty($pantry)?$this->highlightChanges($trc_exist->pantry??'', $pantry):$trc_exist->pantry;
+            $dow   =   !empty($dow)?$this->highlightChanges($trc_exist->dow??'', $dow):$trc_exist->dow;
+            $doi_trc   =   !empty($doi_trc)?$this->highlightChanges($trc_exist->doi_trc??'', $doi_trc):$trc_exist->doi_trc;
+            $mtow   =   !empty($mtow)?$this->highlightChanges($trc_exist->mtow??'', $mtow):$trc_exist->mtow;
+            $rtow   =   !empty($rtow)?$this->highlightChanges($trc_exist->rtow??'', $rtow):$trc_exist->rtow;
+            $eet   =   !empty($eet)?$this->highlightChanges($trc_exist->eet??'', $eet):$trc_exist->eet;
+            $block   =   !empty($block)?$this->highlightChanges($trc_exist->block??'', $block):$trc_exist->block;
+            $taxi   =   !empty($taxi)?$this->highlightChanges($trc_exist->taxi??'', $taxi):$trc_exist->taxi;
+            $tof_fuel   =   !empty($tof_fuel)?$this->highlightChanges($trc_exist->tof_fuel??'', $tof_fuel):$trc_exist->tof_fuel;
+            $trip   =   !empty($trip)?$this->highlightChanges($trc_exist->trip??'', $trip):$trc_exist->trip;
+            $captain   =   !empty($captain)?$this->highlightChanges($trc_exist->captain??'', $captain):$trc_exist->captain;
 
             $group_3 .= '<table class="table chat-table">
                 <thead>
@@ -3943,8 +3769,8 @@ $mhb_dhr
             $flight_seq_update_array['aircraft_id']   =  $request->aircraft_id;
         }
 
-        if (!is_null($request->baggage_belt)) {
-            $flight_update_array['baggage'] =   $request->baggage_belt;
+        if (!is_null($request->baggage_belt_trc)) {
+            $flight_update_array['baggage'] =   $request->baggage_belt_trc;
         }
 
         if (!is_null($request->gate_trc)) {
@@ -4181,11 +4007,7 @@ $mhb_dhr
             $data = [
                 'flight_id' => $request->flight_id,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='p-1 rounded'>
-                    $group_1
-                    $group_2
-                    $group_3
-                 </div>",
+                'other' => "<div class='p-1 rounded'>$group_1$group_2$group_3</div>",
                  'message_from' =>  'TRC'
             ];
 
