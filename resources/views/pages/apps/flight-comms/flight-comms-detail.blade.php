@@ -3206,10 +3206,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     */
         var trcFieldsArray  =   [];
         $(document).ready(function(){
-
-            // trcFieldsArray.push({ name: 'flight_id', value: flight_id });
-
-            $(document).on("change","#aircraft_type_id_trc, #aircraft_id, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",function(){
+            $(document).on("change","#aircraft_type_id_trc, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",function(){
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val();
 

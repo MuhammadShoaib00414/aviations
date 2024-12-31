@@ -859,7 +859,10 @@
             height:0px!important;
             border-bottom: 1px solid slategrey;
         }
+
         table.table.chat-table th {
+            padding-top: 0px!important;
+            padding-bottom: 0px!important;
             padding-right: 12px;
             padding-left: 12px;
             font-weight: 500;
@@ -893,6 +896,27 @@
             padding: 2px;
             font-weight: bolder;
         }
+        table#allArrivalsFlightTable thead {
+            display:none!important;
+        }
+        table#allArrivalsFlightTable.dataTable {
+            margin-top:0px!important;
+        }
+        
+        table#allFlightTable thead {
+            display:none!important;
+        }
+        table#allFlightTable.dataTable {
+            margin-top:0px!important;
+        }
+
+        table#allDeparturesFlightTable thead {
+            display:none!important;
+        }
+        table#allDeparturesFlightTable.dataTable {
+            margin-top:0px!important;
+        }
+
     </style>
 
     @endpush
@@ -1486,9 +1510,9 @@
                     get_chat(flight_id);
                     seenMessage(flight_id);
                     get_attach(flight_id);
-                    // loadChatsInterval = setInterval(function() {
-                    //     get_chat(flight_id);
-                    // }, 5000);
+                    loadChatsInterval = setInterval(function() {
+                        get_chat(flight_id);
+                    }, 5000);
 
                     /*let r = get_chat(flight_id);
                     if(r == "get_chat"){
