@@ -473,7 +473,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
         Route::resource('/admin/airlines', AirlineController::class);
 
-        
+
 
         Route::get('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports'])->name('airline.airline_handling_airports');
         Route::post('/admin/airline/handling-airport', [AirlineController::class, 'airline_handling_airports_submit'])->name('airline.airline_handling_airports.submit');
@@ -990,6 +990,7 @@ Route::any('/flight-comm/occ_save', [FlightCommController::class, 'occ_save'])->
 Route::get('/flight-comms/departure', [FlightCommController::class, 'departure'])->name('flight.departure');
 Route::get('/flight-comms/arrival', [FlightCommController::class, 'arrival'])->name('flight.arrival');
 Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('flight.all');
+Route::get('/get-flight-number-by-airline',[FlightCommController::class, 'getFlightNumbers']);
 
 Route::get('/update-sequence/{date}', function ($date) {
     // FlightSequence::truncate();
