@@ -2837,20 +2837,20 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
     function ssr_save() {
         var flight_id = document.getElementById('c_flight_id').value;
-        var ssr_name = document.getElementById('ssr_name').value;
-        var umnr = document.getElementById('umnr').value;
-        var vip = document.getElementById('vip').value;
-        var maas = document.getElementById('maas').value;
+
+        var ssrData = {};
+        $('.ssr_field input').each(function () {
+            var fieldId = $(this).attr('id');
+            var fieldValue = $(this).val();
+            ssrData[fieldId] = fieldValue;
+        });
 
         $.ajax({
             type: 'POST',
             url: 'flight-comm/ssr_save',
             data: {
                 flight_id: flight_id,
-                ssr_name: ssr_name,
-                umnr: umnr,
-                vip: vip,
-                maas: maas,
+                ssr_fields: ssrData,
             },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
@@ -3016,7 +3016,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
-                
+
                 document.getElementById('missed_artsg').value = '';
                 document.getElementById('delay_explanation').value ='';
                 document.getElementById('checkin_issue').value ='';
@@ -3035,13 +3035,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     function occ_save() {
 
         var flight_id = document.getElementById('c_flight_id').value;
-        // var date = document.getElementById('occ_date').value;
         var from = document.getElementById('occ_from').value;
         var to = document.getElementById('occ_to').value;
+        var airline_id = document.getElementById('occ_airline_id').value;
 
-
-        var airlineSelect = document.getElementById('occ_airline_id');
-        var selectedAirlines = Array.from(airlineSelect.selectedOptions).map(option => option.value);
+        var flightNoSelect = document.getElementById('occ_flight_no_id');
+        var selectedflightNo = Array.from(flightNoSelect.selectedOptions).map(option => option.value);
 
         var airportSelect = document.getElementById('occ_airport_id');
         var selectedAirports = Array.from(airportSelect.selectedOptions).map(option => option.value);
@@ -3061,9 +3060,10 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 // date: date,
                 from : from,
                 to : to,
-                airline: selectedAirlines, // Corrected
+                airline:airline_id , // Corrected
                 airport: selectedAirports, // Corrected
                 type: type_departure_arrival,
+                flight_no : selectedflightNo,
                 broadcast_message: broadcast_message,
             },
             headers: {

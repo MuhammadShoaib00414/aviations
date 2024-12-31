@@ -4,7 +4,7 @@
         Flight Comms
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    
+
     @push('styles')
     <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -398,6 +398,19 @@
         #pts select.input-field {
             font-size: 0.8rem;
         }
+
+        .numInput.flatpickr-hour,
+        .numInput.flatpickr-minute {
+            border: 0px !important
+        }
+
+        .flatpickr-time {
+            position: absolute;
+            top: -21px;
+            left: 22px;
+            background-color: rgb(255, 255, 179)
+        }
+
         .ptsLongCol {
             width: 219px !important;
         }
@@ -1464,7 +1477,7 @@
                 success: function(response) {
                     $('.flightcommdetailget').empty();
                     $('.flightcommdetailget').html(response);
-                    
+
                     if (loadChatsInterval) {
                         clearInterval(loadChatsInterval);
                     }
@@ -1473,10 +1486,10 @@
                     get_chat(flight_id);
                     seenMessage(flight_id);
                     get_attach(flight_id);
-                    loadChatsInterval = setInterval(function() {
-                        get_chat(flight_id);
-                    }, 5000);
-                    
+                    // loadChatsInterval = setInterval(function() {
+                    //     get_chat(flight_id);
+                    // }, 5000);
+
                     /*let r = get_chat(flight_id);
                     if(r == "get_chat"){
                         seenMessage(flight_id);
