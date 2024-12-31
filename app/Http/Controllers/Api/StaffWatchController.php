@@ -789,11 +789,12 @@ class StaffWatchController extends Controller
 
         $request->validate([
             'start_date' => 'required',
-            'end_date' => 'required',
+           // 'end_date' => 'required',
             'airport_id' => 'required|exists:airports,id',
         ]);
+
         $startDate              = Carbon::parse($request->get('start_date'));
-        $endDate                = Carbon::parse($request->get('end_date'));
+        $endDate                = Carbon::parse($request->get('start_date').' 11:59:59');
         return $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
     }
     
@@ -2278,7 +2279,8 @@ class StaffWatchController extends Controller
         }
         
 
-        echo "Services have been assigned to rows, with special services assigned to the last rows, and ID 37 assigned to the end with all its specific logic.";
+        echo "Services have been assigned to rows.";
+        //echo "Services have been assigned to rows, with special services assigned to the last rows, and ID 37 assigned to the end with all its specific logic.";
 
 
 
