@@ -8,6 +8,7 @@ use App\Models\Admin\DelayCodeGroup;
 use App\Models\Admin\Airline;
 use App\Models\Admin\Airport;
 use App\Models\Admin\Aircraft;
+use App\Models\Admin\AirlineSlaService;
 use App\Models\Admin\Country;
 use App\Models\Admin\Delay;
 use App\Models\Admin\Flighttype;
@@ -44,6 +45,24 @@ class AirlineController extends Controller
     public function index(Request $request)
     {
 
+        //         SELECT COUNT(*)
+// FROM flights
+// WHERE airline_id IN (49)
+//   AND (scheduled_arrival_time >= '2024-01-01' AND scheduled_departure_time <= '2024-12-31')
+//   AND status = 'Active'
+//   AND airline_id IS NOT NULL
+//   AND flights.deleted_at IS NULL
+
+
+        // SELECT COUNT(*)
+// FROM `flights`
+// WHERE `airline_id` IN (49)
+//   AND YEAR(`scheduled_arrival_time`) = 2024
+//   AND YEAR(`scheduled_departure_time`) = 2024
+//   AND `status` = 'Active'
+//   AND `airline_id` IS NOT NULL
+//   AND `flights`.`deleted_at` IS NULL;
+
         if ($request->ajax()) {
 
 
@@ -67,8 +86,13 @@ class AirlineController extends Controller
                         $airline_name = $airline->name;
                         $icao = $airline->icao;
                         $iata = $airline->iata;
+
+                        // Get count of flights for the current year
                         $flights_count = $airline->flights()
-                            ->whereYear('departure_date', date('Y'))
+                            ->whereBetween('scheduled_arrival_time', ['2024-01-01', '2024-12-31'])
+                            ->whereBetween('scheduled_departure_time', ['2024-01-01', '2024-12-31'])
+                            ->where('status', 'Active')
+                            ->whereNull('deleted_at')
                             ->count();
 
                         if ($flights_count > 0) {
@@ -79,28 +103,35 @@ class AirlineController extends Controller
                                 'iata' => '<a href="' . url('/admin/airlines/list/' . $airline->id) . '">' . $iata . '</a>',
                                 'flights_count' => $flights_count,
                             ];
+
                             $currentYears = date('Y');
                             $yearss = range(2024, $currentYears);
 
                             foreach ($yearss as $year) {
                                 $yearKey = 'flights_' . $year;
+                                // Update query to count flights based on year range for both arrival and departure
                                 $count = \DB::table('flights')
-                                    ->whereYear('departure_date', date('Y'))
+                                    ->whereYear('scheduled_arrival_time', $year)
+                                    ->whereYear('scheduled_departure_time', $year)
                                     ->where('airline_id', $airline->id)
+                                    ->where('status', 'Active')
+                                    ->whereNull('deleted_at')
                                     ->count();
-
 
                                 $data[$yearKey] = $count;
                             }
 
+                            // Set the current year's flight count
                             $data['flights_count'] = (int) $data['flights_' . date('Y')];
                             return $data;
                         }
                     })->filter()->sortByDesc('flights_count')->values();
+
                     return response()->json([
                         'data' => $yearlyData,
                     ]);
                 }
+
 
 
                 if ($request->has('airline') && !empty($request->get('airline'))) {
@@ -831,12 +862,12 @@ class AirlineController extends Controller
                         }
 
                         if ($airlineTotalRow['flights_count'] > 0) {
-                        $airlineTotalRow['name'] = '<strong>' . $airlineTotalRow['name'] . '</strong>';
-                        $airlineTotalRow['airport_name'] = '<strong>' . $airlineTotalRow['airport_name'] . '</strong>';
-                        $airlineTotalRow['flights_count'] = '<strong>' . $airlineTotalRow['flights_count'] . '</strong>';
-                       
-                        $monthlyData[] = $airlineTotalRow; // Add the airline total row
-                    }
+                            $airlineTotalRow['name'] = '<strong>' . $airlineTotalRow['name'] . '</strong>';
+                            $airlineTotalRow['airport_name'] = '<strong>' . $airlineTotalRow['airport_name'] . '</strong>';
+                            $airlineTotalRow['flights_count'] = '<strong>' . $airlineTotalRow['flights_count'] . '</strong>';
+
+                            $monthlyData[] = $airlineTotalRow; // Add the airline total row
+                        }
 
                     }
 
@@ -1268,6 +1299,7 @@ class AirlineController extends Controller
                 }
 
                 if ($request->get('period') === 'yearly' && $request->has('year')) {
+
                     $selectedYears = $request->get('year');
 
                     $airlines = $query->get();
@@ -1307,8 +1339,14 @@ class AirlineController extends Controller
                             //     ->whereYear('departure_date', $year)
                             //     ->count();
                             $count = \DB::table('flights')
-                                ->whereYear('departure_date', date('Y'))
+                                // ->whereYear('departure_date', date('Y'))
+                                // ->where('airline_id', $airline->id)
+                                // ->count();
+                                ->whereYear('scheduled_arrival_time', $year)
+                                ->whereYear('scheduled_departure_time', $year)
                                 ->where('airline_id', $airline->id)
+                                ->where('status', 'Active')
+                                ->whereNull('deleted_at')
                                 ->count();
                             $data[$yearKey] = $count;
                         }
@@ -1370,15 +1408,16 @@ class AirlineController extends Controller
                     ]);
                 }
                 // from and two date show
+
+
                 if (!$groupByAirport && $request->has('date_from') && $request->has('date_to') && $request->get('period') === 'yearly') {
                     // Independent From and To filter logic
-                    $dateFrom = Carbon::parse($request->get('date_from'));
-                    $dateTo = Carbon::parse($request->get('date_to'));
+                    $dateFrom = Carbon::parse($request->get('date_from'))->startOfDay(); // Start of day
+                    $dateTo = Carbon::parse($request->get('date_to'))->endOfDay(); // End of day
 
                     $airlines = $query->get();
 
                     $dateFilteredData = $airlines->map(function ($airline) use ($dateFrom, $dateTo) {
-
                         $airline_name = $airline->name;
                         $icao = $airline->icao;
                         $iata = $airline->iata;
@@ -1394,22 +1433,33 @@ class AirlineController extends Controller
                         foreach (range($dateFrom->year, $dateTo->year) as $year) {
                             $yearKey = 'flights_' . $year;
 
+                            // Query to match the SQL conditions
                             $count = $airline->flights()
-                                ->whereBetween('departure_date', [$dateFrom->toDateString(), $dateTo->toDateString()])
-                                ->whereYear('departure_date', $year)
+                                ->where('status', 'Active')
+                                ->whereNotNull('airline_id')
+                                ->whereNull('deleted_at')
+                                ->where('airline_id', $airline->id)
+                                ->whereBetween('scheduled_arrival_time', [$dateFrom, $dateTo])
+                                ->whereBetween('scheduled_departure_time', [$dateFrom, $dateTo])
                                 ->count();
 
                             $data[$yearKey] = $count;
                             $data['flights_count'] += $count;
                         }
 
-                        return $data;
-                    });
+                        if ($data['flights_count'] > 0) {
+                            $data['flights_count'] = (int) $data['flights_' . date('Y')];
+                            return $data;
+                        }
+
+                    })->filter()->sortByDesc('flights_count')->values();
+
 
                     return response()->json([
                         'data' => $dateFilteredData,
                     ]);
                 }
+
 
                 if ($groupByAirport && $request->has('date_from') && $request->has('date_to') && $request->get('period') === 'yearly') {
 
@@ -2715,8 +2765,47 @@ class AirlineController extends Controller
             $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id', $id)->pluck('airport_id')->toArray();
 
             $airlineAirports = Airport::select('id', 'name', 'iata_code', 'icao_code')->whereIn('id', $airlineAirportMappingIds)->get();
+            $customOrder = ['CKIN', 'CKIN-T', 'Gate', 'GATE-T', 'Admn', 'ADMN-T', 'SPVR', 'SPVR-T', 'TRC', 'TRC-T', 'LOFO', 'LOFO-T'];
+            $query = AirlineSlaService::query();
 
+            $query->with('airlineSlaServiceConfigs');
+          
+            $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airlineAirportMappingIds) {
+                $subquery->where('airline_id', $airlineId->id);
+                if ($airlineAirportMappingIds && $airlineAirportMappingIds != 'all_airports') {
+                    $subquery->whereIn('airport_id', $airlineAirportMappingIds);
+                }
+            });
+           
 
+            // Create a CASE statement for ordering
+            $orderByCase = [];
+            foreach ($customOrder as $index => $abbr) {
+                $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
+            }
+
+            $orderByQuery = implode(' ', $orderByCase);
+
+            $staffServiceedit = $query->where('status', 'Active')
+                ->orderByRaw("CASE {$orderByQuery} ELSE 99 END") // Use ELSE for items not in the array
+                ->get();
+           
+            $airport_ids = DB::table('airline_sla')->where('airline_id', $airline->id)->distinct()->pluck('airport_id')->toArray();
+
+            $staffServiceedit_ids = DB::table('airline_sla')
+                ->whereIn('airport_id', $airport_ids)
+                ->where('airline_id', $airline->id)
+                ->pluck('service_id')
+                ->toArray();
+
+            $staffServiceedit = DB::table('services')
+                ->whereIn('id', $staffServiceedit_ids)
+                ->get();
+
+// dd($staffServiceedit);
+            
+            $staffServiceedit_ids = DB::table('airline_sla')->whereIn('id',$staffServiceedit->pluck('id')->toArray())->pluck('service_id')->toArray();
+            //    dd($staffServiceedit_ids,$staffServiceedit->pluck('id')->toArray());                                                           
             $countryid = Airline::where('id', $airline->id)->value('country_id');
             $unique_airport_ids = $airports;
             $iata_code = Airport::select('iata_code')->get();
@@ -2730,6 +2819,7 @@ class AirlineController extends Controller
                 $airport = Airport::find($sla->airport_id);
                 $sla->airport_iata_code = $airport ? $airport->iata_code : null;
             }
+
             $delayCodeGroups = DelayCodeGroup::all();
             $emailNotificationGroups = EmailNotificationGroup::all();
             $contact_airline = ContactGeneral::where('airline_id', $id)->get();
@@ -2740,6 +2830,7 @@ class AirlineController extends Controller
                 ->groupBy('staff_id')
                 ->pluck('staff_id')
                 ->toArray();
+
 
             $staffAirlineSla = DB::table('staff_airport')
                 ->where('airline_id', $id)
@@ -2753,10 +2844,10 @@ class AirlineController extends Controller
                 // ->whereIn('user_id', $employees_ids)
                 ->distinct()
                 ->get();
-               
+
 
             $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();
-           
+
             $employees_airports = DB::table('client_airport_airline_mapping as caam')
                 ->join('airports as a', 'caam.airport_id', '=', 'a.id')
                 ->join('users as u', 'u.airport_id', '=', 'a.id')
@@ -2765,7 +2856,7 @@ class AirlineController extends Controller
                 ->where('caam.airline_id', $airlineId)
                 ->whereNotIn('u.id', $employees_ids)
                 ->get();
-// dd(($employees));
+            // dd(($employees));
             $staffapproservices = Service::select('name', 'id', 'abbr')->get();
             // $airportData = DB::table('airports')->pluck('icao_code', 'id');
             $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
@@ -2799,7 +2890,7 @@ class AirlineController extends Controller
                     'aircraft_types' => $aircraft_types,
                     'employees' => $employees,
                     'staffapproservices' => $staffapproservices,
-                    // 'staffAirlineSlas' => $staffAirlineSlas,
+                    'staffServiceedit' => $staffServiceedit,
                     'airportData' => $airportData,
                     'employees_airports' => $employees_airports
                 ]
