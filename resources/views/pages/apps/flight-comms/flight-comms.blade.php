@@ -863,15 +863,15 @@
         table.table.chat-table th {
             padding-top: 0px!important;
             padding-bottom: 0px!important;
-            padding-right: 12px;
-            padding-left: 12px;
+            padding-right: 8px;
+            padding-left: 8px;
             font-weight: 500;
-            font-size: 12px;
+            font-size: 11px;
         }
         table.table.chat-table td {
-            padding-left: 12px;
-            padding-right: 12px;
-            font-size: 12px;
+            padding-left: 8px;
+            padding-right: 8px;
+            font-size: 11px;
             padding-top: 0;
             padding-bottom: 0;
             font-weight:300!important;
@@ -882,6 +882,11 @@
             padding: 5px!important;
             border-radius: 5px!important;
         }
+
+        .chat-table tr.border {
+            border-bottom: 1px solid #80808080!important;
+        }
+
         .messageFrom {
             font-size: 8px;
             text-align: left;
@@ -1510,18 +1515,10 @@
                     get_chat(flight_id);
                     seenMessage(flight_id);
                     get_attach(flight_id);
-                    loadChatsInterval = setInterval(function() {
-                        get_chat(flight_id);
-                    }, 5000);
+                    // loadChatsInterval = setInterval(function() {
+                    //     get_chat(flight_id);
+                    // }, 5000);
 
-                    /*let r = get_chat(flight_id);
-                    if(r == "get_chat"){
-                        seenMessage(flight_id);
-                        get_attach(flight_id);
-                        loadChatsInterval = setInterval(function() {
-                            get_chat(flight_id);
-                        }, 5000);
-                    }*/
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');
