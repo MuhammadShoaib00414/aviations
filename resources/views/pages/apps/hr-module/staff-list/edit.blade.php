@@ -49,7 +49,7 @@
         }
     </style>
     <?php
-    
+
     ?>
     <div class="row">
         <div class="col-xl-12 mt-4">
@@ -87,7 +87,7 @@
                             {{ __('Days Off') }}
                             <span class="underline"></span>
                         </a>
-                        
+
                     </li>
                     <li class="nav-item-inner ms-1" role="presentation">
                         <a role="tab" aria-selected="false" data-bs-toggle="tab" tabindex="-1"
@@ -344,8 +344,8 @@
                                             <th class="text-center align-middle text-nowrap px-5">Purchase Date</th>
                                             <th class="text-center align-middle text-nowrap px-5">Assigned By</th>
                                             <th class="text-center align-middle text-nowrap px-5">Attachment</th>
-                                            <th class="text-center align-middle text-nowrap px-5">Operating Hours</th>
                                             <th class="text-center align-middle text-nowrap px-5">Last Location</th>
+                                            <th class="text-center align-middle text-nowrap px-5">Operating Hours</th>
                                             <th class="text-center align-middle text-nowrap px-5">Mileage/Usage Count
                                             </th>
                                             <th class="text-center align-middle text-nowrap px-5">Fuel Consumption</th>
@@ -370,8 +370,12 @@
                                             <td class="">15 MPG</td>
                                             <td class="">
                                                 <div class="btn-group btn-group-sm" role="group">
-                                                    <button class="editBtn rounded w-80px" data-bs-target="#markHours"
-                                                        data-bs-toggle="modal">Mark Hours</button>
+                                                    <button class="editBtn rounded-start w-80px"
+                                                        data-bs-target="#markHours" data-bs-toggle="modal">Mark
+                                                        Hours</button>
+                                                        <a href="{{ url('EquipmentHistory') }}" target="_blank">
+                                                            <button class="blueBtn rounded-end">History</button>
+                                                        </a>
                                                 </div>
                                             </td>
                                         </tr>
@@ -392,8 +396,12 @@
                                             <td class="">20 MPG</td>
                                             <td class="">
                                                 <div class="btn-group btn-group-sm" role="group">
-                                                    <button class="editBtn rounded w-80px" data-bs-target="#markHours"
-                                                        data-bs-toggle="modal">Mark Hours</button>
+                                                    <button class="editBtn rounded-start w-80px"
+                                                        data-bs-target="#markHours" data-bs-toggle="modal">Mark
+                                                        Hours</button>
+                                                    <a href="{{ url('EquipmentHistory') }}" target="_blank">
+                                                        <button class="blueBtn rounded-end">History</button>
+                                                    </a>
                                                 </div>
                                             </td>
                                         </tr>
@@ -450,7 +458,8 @@
                                             <td class="">
                                                 <div class="btn-group btn-group-sm" role="group">
                                                     <button class="editBtn rounded w-80px"
-                                                        data-bs-target="#markMaintainance" data-bs-toggle="modal">Edit</button>
+                                                        data-bs-target="#markMaintainance"
+                                                        data-bs-toggle="modal">Edit</button>
                                                 </div>
                                             </td>
                                         </tr>
@@ -473,7 +482,8 @@
                                             <td class="">
                                                 <div class="btn-group btn-group-sm" role="group">
                                                     <button class="editBtn rounded w-80px"
-                                                        data-bs-target="#markMaintainance" data-bs-toggle="modal">Edit</button>
+                                                        data-bs-target="#markMaintainance"
+                                                        data-bs-toggle="modal">Edit</button>
                                                 </div>
                                             </td>
                                         </tr>
@@ -574,29 +584,29 @@
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px">Maintenance Schedule</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                        class="input rounded" value="">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px">Condition</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                        class="input rounded" value="">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px">Tracking Number</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                        class="input rounded" value="">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="">
                                 </div>
                             </div>
                             <div class="col-sm-12 d-flex mt-4">
                                 <label class="w-150px">Status</label>
                                 <div class="input-group">
-                                    <input required="" type="text" autocomplete="off"
-                                        class="input rounded" value="">
+                                    <input required="" type="text" autocomplete="off" class="input rounded"
+                                        value="">
                                 </div>
                             </div>
                         </div>

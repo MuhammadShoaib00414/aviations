@@ -33,11 +33,17 @@ class Equipment extends Model
         'asset_life_span',
         'equipment_status'
     ];
+    // Relationship with EquipmentType
+    public function equipmentType()
+    {
+        return $this->belongsTo(EquipmentType::class, 'equipment_type', 'id'); // Adjust column names as needed
+    }
 
     public function EquipmentsAssign()
     {
         return $this->hasOne(EquipmentAssignment::class, 'equipment_id');
     }
+
     public function authorisedBy()
     {
         return $this->belongsTo(Employee::class, 'authorised_by');

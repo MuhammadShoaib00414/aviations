@@ -27,6 +27,11 @@ class Asset extends Model
         'receive_by',
         'asset_status'
     ];
+
+    public function assetType()
+    {
+        return $this->belongsTo(AssetType::class, 'asset_type', 'id'); // Adjust foreign and local key names as needed
+    }
     public function assignment()
     {
         return $this->hasOne(AssetAssignment::class, 'asset_id');

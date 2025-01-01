@@ -2,33 +2,62 @@
 
 namespace App\Http\Controllers;
 
+use Exception;
 use App\Models\Equipment;
 use Illuminate\Http\Request;
 use App\Models\EquipmentType;
+use App\Models\Employee;
+use App\Models\Position;
 use App\Models\EquipmentAssignment;
+use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\Validator;
 
 class EquipmentsController extends Controller
 {
+
+    public function getPositions(Request $request)
+    {
+        $positions = Position::where('department_id', $request->department_id)->get();
+        return response()->json(['positions' => $positions]);
+    }
+
+    public function getEmployees(Request $request)
+    {
+        $employees = Employee::where('department_id', $request->department_id)->get();
+        return response()->json(['employees' => $employees]);
+    }
+
     public function store(Request $request)
     {
-        $request->validate([
-            'name' => 'required|string|unique:equipment_types,name',
-        ]);
-
-        $equipmentType = EquipmentType::create([
-            'name' => $request->name,
-            'created_by' => auth()->user()->name,
-            'created_date' => now(),
-    ]);
-
-        return response()->json([
-            'success' => true,
-            'message' => 'Equipment type saved successfully.',
-            'data' => $equipmentType,
-        ]);
+        try {
+            $request->validate([
+                'name' => 'required|string|unique:equipment_types,name',
+            ]);
+    
+            $equipmentType = EquipmentType::create([
+                'name' => $request->name,
+                'created_by' => auth()->user()->name,
+                'created_date' => now(),
+            ]);
+    
+            Flasher::addSuccess('Equipment Type Created successfully!');
+    
+            return response()->json([
+                'success' => true,
+                'flasher' => Flasher::render(),
+                'data' => $equipmentType,
+            ]);
+        } catch (\Illuminate\Validation\ValidationException $e) {
+            Flasher::addError('Validation error occurred.');
+    
+            return response()->json([
+                'success' => false,
+                'errors' => $e->errors(),
+                'flasher' => Flasher::render(),
+            ], 422);
+        }
     }
 
     public function EquipmentTypeShow()
@@ -53,10 +82,13 @@ class EquipmentsController extends Controller
         return response()->json(['data' => $formattedequipmentTypes]);
     }
 
+
+//Equipment Type Update
+
     public function updatetype(Request $request, $id)
     {
         $data = $request->validate([
-            'name' => 'required|string|unique:asset_types,name,' . $id . '|max:100',
+            'name' => 'required|string|unique:equipment_types,name,' . $id . '|max:100',
         ]);
     
         $equipmentType = EquipmentType::find($id);
@@ -70,9 +102,16 @@ class EquipmentsController extends Controller
             'updated_by' => Auth::user()->name, // Add your logic for updated_by
             'updated_date' => now(),
         ]);
+
+        Flasher::addSuccess('Equipment Type successfully updated!');
     
-        return response()->json(['message' => 'Equipment Type successfully updated']);
+        return response()->json([
+            'flasher' =>Flasher::render(),
+        ]);
     }
+
+
+//Equipment Type Update Data Show
 
     public function edittype($id)
     {
@@ -85,6 +124,8 @@ class EquipmentsController extends Controller
         return response()->json(['equipmentType' => $equipmentType]);
     }
 
+//Equipment Type Delete
+
     public function equipmentTypeDelete($id){
         $equipmentTypes = EquipmentType::find($id);
 
@@ -93,9 +134,15 @@ class EquipmentsController extends Controller
         }
     
         $equipmentTypes->delete();
-    
-        return response()->json(['message' => 'Asset type deleted successfully']);
+        Flasher::addSuccess('Equipment type deleted successfully!');
+
+        return response()->json([
+            'flasher' =>Flasher::render(),
+        ]);
     }
+
+
+
 
     public function getEquipmentTypes()
     {
@@ -153,6 +200,8 @@ class EquipmentsController extends Controller
     }
     public function NewEquipment(Request $request)
 {
+
+    try {
     // Validate the input
     $request->validate([
         'equipment_type' => 'required|string',
@@ -231,6 +280,9 @@ class EquipmentsController extends Controller
 
     ]);
     if ($request->allocate_now2) {
+
+        Flasher::addSuccess('Equipment has been successfully created and ready for assign!');
+        
         return response()->json([
             'success' => true,
             'redirect_to_assignment' => true,
@@ -239,14 +291,33 @@ class EquipmentsController extends Controller
         ]);
     }
     
-    // If not allocating, return a success message
+    Flasher::addSuccess('Equipment has been successfully Created!');
+
     return response()->json([
         'success' => true,
-        'message' => 'Equipment has been successfully saved!',
+        'flasher' =>Flasher::render(),
     ], 201);
+} catch (\Illuminate\Validation\ValidationException $e) {
+    Flasher::addError('Validation error occurred.');
+    return response()->json([
+        'success' => false,
+        'flasher' => Flasher::render(),
+        'errors' => $e->errors(),
+    ], 422);
+} catch (Exception $e) {
+    Flasher::addError($e->getMessage());
+    return response()->json([
+        'success' => false,
+        'flasher' => Flasher::render(),
+        'message' => $e->getMessage(),
+    ], 400);
+}
 }
 
+
 public function EquipmentAssign(Request $request){
+    try {
+
     $validated = $request->validate([
         'equipment_id' => 'required|exists:equipments,id',
         'asset_location' => 'nullable|string',
@@ -280,8 +351,30 @@ public function EquipmentAssign(Request $request){
         // Update asset status
         Equipment::findOrFail($validated['equipment_id'])->update(['equipment_status' => 'In Use']);
     
+        Flasher::addSuccess('Equipment assigned successfully!');
 
-    return response()->json(['message' => 'equipment assigned successfully'], 201);
+    return response()->json([
+        'flasher' =>Flasher::render(),
+    ], 201);
+} catch (\Illuminate\Validation\ValidationException $e) {
+    // Add error flash message
+    Flasher::addError('Validation error occurred.');
+
+    return response()->json([
+        'success' => false,
+        'flasher' => Flasher::render(),
+        'errors' => $e->errors(),
+    ], 422);
+} catch (\Exception $e) {
+    // Add generic error flash message
+    Flasher::addError('An unexpected error occurred.');
+
+    return response()->json([
+        'success' => false,
+        'flasher' => Flasher::render(),
+        'message' => $e->getMessage(),
+    ], 500);
+}
 }
 
 public function getAssignments(Request $request)
@@ -356,8 +449,14 @@ public function equipmentupdateDocument(Request $request){
     // Save the updated assignment
     $equipment->save();
 
-    return response()->json(['message' => 'Document updated successfully.']);
+    Flasher::addSuccess('Document updated successfully!');
+
+    return response()->json([
+        'flasher' =>Flasher::render(),
+    ]);
 }
+
+
 
 public function EQuploadDocument(Request $request)
 {
@@ -377,7 +476,11 @@ public function EQuploadDocument(Request $request)
     }
     $equipment->save();
 
-    return response()->json(['message' => 'Document uploaded successfully.']);
+    Flasher::addSuccess('Document uploaded successfully!');
+
+    return response()->json([
+        'flasher' =>Flasher::render(),
+    ]);
 }
 
 public function deleteDocument($id)
@@ -396,13 +499,24 @@ public function deleteDocument($id)
             $equipment->attachment = null; // Remove the file reference in the database
             $equipment->save();
 
-            return response()->json(['message' => 'Document deleted successfully.']);
+            Flasher::addSuccess('Document deleted successfully!');
+
+            return response()->json([
+                'flasher' =>Flasher::render(),
+            ]);
         } else {
-            return response()->json(['message' => 'File not found on server.'], 404);
+            Flasher::addSuccess('File not found on server!');
+
+            return response()->json([
+                'flasher' =>Flasher::render(),
+            ], 404);
         }
     }
+    Flasher::addSuccess('No document found to delete!');
 
-    return response()->json(['message' => 'No document found to delete.'], 404);
+    return response()->json([
+        'flasher' =>Flasher::render(),
+    ], 404);
 }
 
 public function edit($id)
@@ -448,11 +562,16 @@ public function updateEquipment(Request $request, $id)
         'asset_life_span' => 'nullable|string|max:255',
         'allocate_now2' => 'required|boolean',
     ]);
+
+    
         // Handle validation errors
         if ($validator->fails()) {
+
+            Flasher::addError('Validation errors occurred');
+
             return response()->json([
                 'success' => false,
-                'message' => 'Validation errors occurred.',
+                'flasher' =>Flasher::render(),
                 'errors' => $validator->errors(),
             ], 422);
         }
@@ -488,18 +607,20 @@ public function updateEquipment(Request $request, $id)
             'success' => true,
             'redirect_to_assignment' => true,
             'equipment_id' => $equipments->id,
-            'asset_location' => $equipmentassign->asset_location,
-            'department_id' => $equipmentassign->department_id,
-            'position_id' => $equipmentassign->position_id,
-            'employee_id' => $equipmentassign->employee_id,
-            'assignment_date' => $equipmentassign->assignment_date,
+            'asset_location' => $equipmentassign->asset_location ?? null,
+            'department_id' => $equipmentassign->department_id ?? null,
+            'position_id' => $equipmentassign->position_id ?? null,
+            'employee_id' => $equipmentassign->employee_id ?? null,
+            'assignment_date' => $equipmentassign->assignment_date ?? null,
             'message' => 'Equipment has been successfully created and ready for assign!',
         ]);
     }
 
+    Flasher::addSuccess('Equipment updated successfully!');
+
     return response()->json([
         'success' => true,
-        'message' => 'Equipment updated successfully.',
+        'flasher' =>Flasher::render(),
         'data' => $equipments,
     ], 200);
 }
@@ -515,6 +636,11 @@ public function destroy($id)
     if ($equipemtsassign) {
         $equipemtsassign->delete();
     }
-    return response()->json(['message' => 'Equipment deleted successfully']);
+
+    Flasher::addSuccess('Equipment deleted successfully!');
+
+    return response()->json([    
+        'flasher' =>Flasher::render(),
+    ]);
 }
 }

@@ -3,6 +3,12 @@
     @section('title')
         Assets
     @endsection
+
+    <div id="flash-message-container">
+        {!! Flasher::render() !!}
+        <!-- Initial message rendering if available -->
+    </div>
+
     <div class=" d-flex align-items-start">
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
@@ -1034,8 +1040,8 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <button type="submit"
-                        class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButtonasset"
-                        data-bs-toggle="modal" data-bs-target="#allocateStaff">
+                    class="submitButton h-30px d-flex justify-content-between align-items-center disabled nextButtonasset"
+                    id="nextAssetButton" data-bs-toggle="modal" data-bs-target="#allocateStaff">
                         Next
                         <i class="fa-arrow-right fa-solid"></i>
                     </button>
@@ -1706,10 +1712,16 @@
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Assigned Department</label>
                                     <div class="input-group h-25px">
-                                        <select autocomplete="off" class="input rounded h-25px" name="department_id" id="departmentid">
+                                        {{-- <select autocomplete="off" class="input rounded h-25px" name="department_id" id="departmentid">
                                             <option value="" selected disabled>Select Department</option>
                                             @foreach ($department as $item)
                                                 <option value="{{ $item->id }}">{{ $item->name }}</option>
+                                            @endforeach
+                                        </select> --}}
+                                        <select autocomplete="off" class="input rounded h-25px" name="department_id" id="departmentid">
+                                            <option value="" selected disabled>Select Department</option>
+                                            @foreach ($department as $department)
+                                                <option value="{{ $department->id }}">{{ $department->name }}</option>
                                             @endforeach
                                         </select>
                                     </div>
@@ -1717,22 +1729,28 @@
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Assigned Position</label>
                                     <div class="input-group h-25px">
-                                        <select autocomplete="off" class="input rounded h-25px" name="position_id" id="positionid">
+                                        {{-- <select autocomplete="off" class="input rounded h-25px" name="position_id" id="positionid">
                                             <option value="" selected disabled>Select Postion</option>
                                             @foreach ($position as $item)
                                                 <option value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
+                                        </select> --}}
+                                        <select autocomplete="off" class="input rounded h-25px" name="position_id" id="positionid">
+                                            <option value="" selected disabled>Select Position</option>
                                         </select>
                                     </div>
                                 </div>
                                 <div class="col-sm-12 d-flex mt-4">
                                     <label class="w-250px">Assigned Employee</label>
                                     <div class="input-group h-25px">
-                                        <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="employeeid">
+                                        {{-- <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="employeeid">
                                             <option value="" selected disabled>Select Employee</option>
                                             @foreach ($employee as $item)
                                                 <option value="{{ $item->id }}">{{ $item->name }}</option>
                                             @endforeach
+                                        </select> --}}
+                                        <select autocomplete="off" class="input rounded h-25px" name="employee_id" id="employeeid">
+                                            <option value="" selected disabled>Select Employee</option>
                                         </select>
                                     </div>
                                 </div>
@@ -1932,6 +1950,54 @@
     </div>
     @push('scripts')
         <script>
+
+$(document).ready(function () {
+        // Handle department selection
+        $('#departmentid').change(function () {
+            let departmentId = $(this).val();
+            
+            if (departmentId) {
+                // Fetch positions
+                $.ajax({
+                    url: '/get-positions', // Backend route for fetching positions
+                    method: 'GET',
+                    data: { department_id: departmentId },
+                    success: function (response) {
+                        // Populate the position dropdown
+                        $('#positionid').empty().append('<option value="" selected disabled>Select Position</option>');
+                        response.positions.forEach(position => {
+                            $('#positionid').append(`<option value="${position.id}">${position.name}</option>`);
+                        });
+
+                        // Reset the employee dropdown
+                        $('#employeeid').empty().append('<option value="" selected disabled>Select Employee</option>');
+                    },
+                    error: function () {
+                        alert('Failed to fetch positions.');
+                    }
+                });
+
+                // Fetch employees
+                $.ajax({
+                    url: '/get-employees', // Backend route for fetching employees
+                    method: 'GET',
+                    data: { department_id: departmentId },
+                    success: function (response) {
+                        // Populate the employee dropdown
+                        $('#employeeid').empty().append('<option value="" selected disabled>Select Employee</option>');
+                        response.employees.forEach(employee => {
+                            $('#employeeid').append(`<option value="${employee.id}">${employee.name}</option>`);
+                        });
+                    },
+                    error: function () {
+                        alert('Failed to fetch employees.');
+                    }
+                });
+            }
+        });
+    });
+
+
             $(document).ready(function() {
                 $("#flexRadioDefault2").on("change", function() {
                     if ($(this).is(":checked")) {
@@ -1965,30 +2031,49 @@
                 });
             });
 
+
+
+
+ $(document).on('click', '#nextAssetButton', function () {
+    const assetId = $('#assetId').val(); // Ensure you have asset ID in a hidden input field.
+
+    // Fetch and populate data for the #allocateStaff modal
+    $.ajax({
+        url: `/assets/${assetId}`, // Your route for fetching asset data
+        type: 'GET',
+        success: function (response) {
+            // Populate fields in #allocateStaff modal
+            $('#asset_id').val(response.id);
+            $('select[name="department_id"]').val(response.department_id).trigger('change');
+            $('select[name="position_id"]').val(response.position_id).trigger('change');
+            $('select[name="staff_id"]').val(response.staff_id).trigger('change');
+            $('input[name="assigning_date"]').val(response.assigning_date);
+            $('input[name="review_date"]').val(response.review_date);
+            $('input[name="usage_purpose"]').val(response.usage_purpose);
+        },
+        error: function (xhr) {
+            console.error('Error fetching asset details:', xhr);
+        },
+    });
+
+    // Open the next modal
+    $('#allocateStaff').modal('show');
+});
+
+
+
+
                 $('#EquipnmentTable').on('click', '.deleteEquipnment', function() {
                 const equipmentId = $(this).data('id'); // Get the asset ID from the button's data-id attribute
-                // Show SweetAlert confirmation dialog
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {
-                        // Perform the delete operation via AJAX
+                if (confirm("Are you sure you want to delete this?")) {
+
                     $.ajax({
                         url: `/equipment/${equipmentId}`, // Your API endpoint for deleting assets
                         type: 'DELETE',
                         success: function(response) {
                             // alert(response.message); // Show success message
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted!',
-                                text: response.message,
-                            });
+                            $('#flash-message-container').html(response.flasher);
+
                             $('#EquipnmentTable').DataTable().ajax.reload(); // Reload the DataTable
                         },
                         error: function(xhr) {
@@ -1997,22 +2082,12 @@
                     });
                 }
             });
-        });
+
 
            $('#EquipnmentTable').on('click', '.deleteDocumentEQ', function() {
                 const id = $(this).data('id'); 
 
-                
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {
+                if (confirm("Are you sure you want to delete this?")) {
 
                     $.ajax({
                         url: `/equipment/${id}/delete-document`, 
@@ -2022,11 +2097,8 @@
                         },
                         success: function(response) {
                             
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted!',
-                                text: response.message,
-                            });
+                            $('#flash-message-container').html(response.flasher);
+
                             $('#EquipnmentTable').DataTable().ajax.reload(); 
                         },
                         error: function(xhr) {
@@ -2035,8 +2107,9 @@
                     });
                 }
             });
-        });
 
+
+// Uplaod Equipment Documnet
 
             $(document).on('click', '.EQuploadDocument', function() {
                 const id = $(this).data('id');
@@ -2049,7 +2122,6 @@
                 $('#EQuploadDocumentModal').modal('show');
             });
 
-                        // Handle the file upload form submission
              $('#EQuploadDocumentButton').on('click', function() {
                 const formData = new FormData($('#uploadDocumentFormEQ')[0]);
 
@@ -2060,15 +2132,12 @@
                     processData: false,
                     contentType: false,
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Uploaded!',
-                            text: response.message,
-                        });
+                        $('#flash-message-container').html(response.flasher);
+
                         // alert('Document uploaded successfully!');
                         $('#EQuploadDocumentModal').modal('hide');
                         $('#EquipnmentTable').DataTable().ajax.reload(); // Reload the DataTable
-
+                        $('#uploadDocumentFormEQ')[0].reset();
                     },
                     error: function(xhr) {
                         alert('Error uploading the document.');
@@ -2094,13 +2163,12 @@
                     contentType: false,
                     success: function(response) {
                         $('#editDocumentModalEQ').modal('hide');
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'updated!',
-                            text: response.message,
-                        });
+                        $('#flash-message-container').html(response.flasher);
+
                         $('#EquipnmentTable').DataTable().ajax.reload();
                         // location.reload(); // Optionally refresh the table
+                        $('#editDocumentModalEQ')[0].reset();
+
                     },
                     error: function(xhr) {
                         alert('Error updating the document.');
@@ -2207,41 +2275,40 @@
                             processData: false,
                             contentType: false,
                             success: function(data){
-                                Swal.fire({
-                                icon: 'success',
-                                title: 'Added!',
-                                text: data.message,
-                              });     
+
+                                $('#flash-message-container').html(data.flasher);
+ 
                               $("#allocateEquipmentStaff").modal('hide');
                               $("#equipmentassign")[0].reset();
                               $('#EquipnmentTable').DataTable().ajax.reload(null, false);
 
                               },
                               error: function (xhr) {
-                let errorMessage = 'Failed to save the equipment.';
-                
-                // Check for a detailed error message from the server
-                if (xhr.responseJSON) {
-                    const serverMessage = xhr.responseJSON.message || '';
-                    const errors = xhr.responseJSON.errors;
+    let errorMessage = 'Failed to save the equipment.';
+    
+    // Check for server response JSON
+    if (xhr.responseJSON) {
+        const serverMessage = xhr.responseJSON.message || '';
+        const errors = xhr.responseJSON.errors;
 
-                    // Use the detailed server error message if available
-                    if (serverMessage) {
-                        errorMessage = serverMessage;
-                    }
+        // Use detailed server error message if available
+        if (serverMessage) {
+            errorMessage = serverMessage;
+        }
 
-                    // Include validation errors if present
-                    if (errors) {
-                        errorMessage += '\n' + Object.values(errors).map(err => err[0]).join('\n');
-                    }
-                }
+        // Append validation errors if present
+        if (errors) {
+            errorMessage += '\n' + Object.values(errors).map(err => err[0]).join('\n');
+        }
 
-                Swal.fire({
-                    icon: 'error',
-                    title: 'Error!',
-                    text: errorMessage,
-                });
-            },
+        // Update the flash message container with the server-provided flasher
+        if (xhr.responseJSON.flasher) {
+            $('#flash-message-container').html(xhr.responseJSON.flasher);
+        }
+    }
+    // Re-enable the submit button
+    $("#BtnSubmit").prop("disabled", false);
+},
                         });
                     });
                 });
@@ -2273,6 +2340,7 @@
             contentType: false,
             success: function (response) {
                 // Display success feedback
+                if (response.success) {
 
                 if (response.redirect_to_assignment) {
                                 $('#equipment_id').val(response.equipment_id);
@@ -2284,15 +2352,13 @@
 
                             }
                             if (!response.redirect_to_assignment) {
-                                Swal.fire({
-                                icon: 'success',
-                                title: equipmentid ? 'Updated!' : 'Added!',
-                                text: response.message,
-                                });
+                                $('#flash-message-container').html(response.flasher);
                                 $('#addNewEquipment').modal('hide');
-
                             }
-
+                        }else{
+                            // $('#addNewEquipment').modal('hide');
+                            $('#flash-message-container').html(response.flasher);
+                        }
 
                 // Hide modal and reload DataTable
                 // $('#addNewComment').modal('hide');
@@ -2302,27 +2368,28 @@
                 // $('#comments')[0].reset();
                 $("#BtnSubmit").prop("disabled", false);
             },
+
             error: function (xhr) {
-                if (xhr.status === 422) {
-                    const errors = xhr.responseJSON.errors;
-                    // Handle validation errors
-                    if (errors.equipment) {
-                        $('#equipmentError').text(errors.equipment[0]); // Example error handling for 'comment'
-                    }
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Validation Error',
-                        text: xhr.responseJSON.message || 'Please check the form fields.',
-                    });
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Error',
-                        text: xhr.responseJSON.message || 'An error occurred.',
-                    });
-                }
-                $("#BtnSubmit").prop("disabled", false);
-            },
+    if (xhr.status === 422) {
+        const errors = xhr.responseJSON.errors;
+        // Populate flash message container
+        if (xhr.responseJSON.flasher) {
+            $('#flash-message-container').html(xhr.responseJSON.flasher);
+        }
+        // Handle specific field error display
+        if (errors.equipment) {
+            $('#equipmentError').text(errors.equipment[0]); // Example field-specific error handling
+        }
+    } else {
+        // General error handling
+        if (xhr.responseJSON.flasher) {
+            $('#flash-message-container').html(xhr.responseJSON.flasher);
+        }
+    }
+    // Re-enable the submit button
+    $("#BtnSubmit").prop("disabled", false);
+},
+
         });
     });
     $('#allocateEquipmentStaff').on('hidden.bs.modal', function () {
@@ -2510,13 +2577,30 @@ $.ajax({
 refreshAssetTypeDropdown()
 
 $(document).ready(function () {
+    // Reset the form and validation messages when the modal is closed
+    $('#addEquipmentsNewType').on('hidden.bs.modal', function () {
+        // Reset the form
+        $('#Equipment_type')[0].reset();
+
+        // Clear validation error messages
+        $('#nameError').text('');
+
+        // Clear hidden input values
+        $('#ActionMethod').val('add');
+        $('#equipmentTypeId').val('');
+
+        // Clear output alert if present
+        $('#output').hide().text('');
+    });
+});
+$(document).ready(function () {
     // Open the modal for "Add New Equipment Type"
-    $("#addNewEquipmentTypeBtn").click(function () {
+    $("#addNewEquipment").click(function () {
         $("#Equipment_type")[0].reset(); // Reset the form
         $("#ActionMethod").val("add"); // Set action to "add"
         $("#equipmentTypeId").val(""); // Clear ID
-        $("#btnSubmit").text("Add Equipment Type"); // Update button text
-        $('#addEquipmentsNewType').modal('show'); // Show the modal
+        // $("#btnSubmit").text("Add Equipment Type"); // Update button text
+        // $('#addEquipmentsNewType').modal('show'); // Show the modal
     });
 
     // Open the modal for "Edit Equipment Type"
@@ -2565,39 +2649,30 @@ $(document).ready(function () {
             type: method,
             data: formData,
             success: function (response) {
-                Swal.fire({
-                    icon: 'success',
-                    title: ActionMethod === "edit" ? 'Updated!' : 'Added!',
-                    text: response.message,
-                }).then(() => {
+                $('#flash-message-container').html(response.flasher);
+
                     $('#addEquipmentsNewType').modal('hide'); // Hide modal
                     $("#Equipment_type")[0].reset(); // Reset the form
                     $("#btnSubmit").prop("disabled", false);
                     $('#equipmentTypeTable').DataTable().ajax.reload(null,
                     false); 
                 refreshEquipmentTypeDropdown()
-});
             },
             error: function (xhr) {
-                $("#btnSubmit").prop("disabled", false);
-                if (xhr.status === 422) {
-                    let errors = xhr.responseJSON.errors;
-                    if (errors && errors.name) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Validation Error!',
-                            text: errors.name[0],
-                        });
-                        $("#nameError").text(errors.name[0]); // Show error on form
-                    }
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Something went wrong.',
-                    });
-                }
-            },
+        $("#btnSubmit").prop("disabled", false);
+
+        if (xhr.status === 422) {
+            const errors = xhr.responseJSON.errors;
+
+            // Display validation errors
+            if (errors && errors.name) {
+                $('#flash-message-container').html(xhr.responseJSON.flasher); // Show flasher message
+                $("#nameError").text(errors.name[0]); // Inline error display
+            }
+        } else {
+            $('#flash-message-container').html('<div class="alert alert-danger">Something went wrong!</div>');
+        }
+    }
         });
     });
 });
@@ -2668,6 +2743,24 @@ $(document).ready(function () {
 // });
 
 $(document).ready(function () {
+    // Reset the form and validation messages when the modal is closed
+    $('#addNewType').on('hidden.bs.modal', function () {
+        // Reset the form
+        $('#asset-type')[0].reset();
+
+        // Clear validation error messages
+        $('#nameError').text('');
+
+        // Clear hidden input values
+        $('#actionType').val('add');
+        $('#assetTypeId').val('');
+
+        // Clear output alert if present
+        $('#output').hide().text('');
+    });
+});
+
+$(document).ready(function () {
     // Open the modal for "Add New" (Reset Fields)
     $("#addNewTypeBtn").click(function () {
         $("#asset-type")[0].reset();
@@ -2721,40 +2814,37 @@ $(document).ready(function () {
             type: method,
             data: formData,
             success: function (response) {
-                Swal.fire({
-                    icon: 'success',
-                    title: actionType === "edit" ? 'Updated!' : 'Added!',
-                    text: response.message,
-                }).then(() => {
-                    $('#addNewType').modal('hide'); // Hide modal
-                    $("#asset-type")[0].reset(); // Reset form
-                    $("#btnSubmit").prop("disabled", false);
-                    refreshAssetTypeTable(); // Reload the table
-                    $('#assetTypeTable').DataTable().ajax.reload(); // Reload the DataTable
-                });
-                $('#assetTypeTable').DataTable().ajax.reload(null,
-                false);
-            },
-            error: function (xhr) {
-                $("#btnSubmit").prop("disabled", false);
-                if (xhr.status === 422) {
-                    let errors = xhr.responseJSON.errors;
-                    if (errors && errors.name) {
-                        Swal.fire({
-                            icon: 'error',
-                            title: 'Validation Error!',
-                            text: errors.name[0],
-                        });
-                        $("#nameError").text(errors.name[0]); // Show error on form
-                    }
-                } else {
-                    Swal.fire({
-                        icon: 'error',
-                        title: 'Oops...',
-                        text: 'Something went wrong.',
-                    });
-                }
-            },
+    if (response.success) {
+        // Display the flash message
+        $('#flash-message-container').html(response.flasher);
+
+        // Hide the modal
+        $('#addNewType').modal('hide');
+
+        // Reset the form
+        $("#asset-type")[0].reset();
+
+        // Enable the submit button
+        $("#btnSubmit").prop("disabled", false);
+
+        // Refresh the DataTable
+        const table = $('#assetTypeTable').DataTable();
+        table.ajax.reload(null, false); // Reload the DataTable without resetting pagination
+    }
+},
+error: function (xhr) {
+        if (xhr.status === 422) {
+            const errors = xhr.responseJSON.errors;
+
+            // Display validation errors
+            if (errors.name) {
+                $('#nameError').text(errors.name[0]);
+            }
+
+            // Inject the Flasher script into the DOM
+            $('#flash-message-container').html(xhr.responseJSON.flasher);
+        }
+    },
         });
     });
 });
@@ -2785,24 +2875,13 @@ $(document).ready(function () {
     // Handle Delete Button Click
     $('#assetTypeTable').on('click', '.delete-btn', function () {
         const id = $(this).data('id');
-        Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {            $.ajax({
+        if (confirm("Are you sure you want to delete this?")) {
+       
+                          $.ajax({
                 url: `/assets-types/${id}/delete`,
                 type: 'DELETE',
                 success: function (response) {
-                    Swal.fire({
-                                    icon: 'success',
-                                    title:'Deleted!',
-                                    text: response.message,
-                                });
+                    $('#flash-message-container').html(response.flasher);
                     assetTypeTable.ajax.reload(); // Refresh table
                 },
                 error: function (xhr) {
@@ -2811,7 +2890,6 @@ $(document).ready(function () {
             });
         }
     });
-});
 });
 
 
@@ -2830,7 +2908,8 @@ $(document).ready(function () {
             render: function (data, type, row, meta) {
                 return meta.row + 1; // meta.row provides the row index
             }
-        },            { data: 'name', name: 'name' },
+        },            
+            { data: 'name', name: 'name' },
             { data: 'created_by', name: 'created_by' },
             { data: 'created_date', name: 'created_date' },
             { data: 'updated_by', name: 'updated_by' },
@@ -2838,31 +2917,23 @@ $(document).ready(function () {
             { data: 'actions', name: 'actions', orderable: false, searchable: false },
         ],
     });
+
+
     // Handle Delete Button Click
     $('#equipmentTypeTable').on('click', '.delete-btn', function () {
         const id = $(this).data('id');
         console.log(id);
-        Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {           
+
+        if (confirm("Are you sure you want to delete this?")) {
+        
              $.ajax({
                 url: `/equipment-types/${id}/delete`,
                 type: 'DELETE',
                 success: function (response) {
-                    Swal.fire({
-                                    icon: 'success',
-                                    title:'Deleted!',
-                                    text: response.message,
-                                });
-                                equipmentTypeTable.ajax.reload(); // Refresh table
+                    $('#flash-message-container').html(response.flasher);
+                     equipmentTypeTable.ajax.reload(); // Refresh table
                 },
+
                 error: function (xhr) {
                     alert('Error deleting asset type');
                 },
@@ -2870,8 +2941,9 @@ $(document).ready(function () {
         }
     });
 });
-});
-        </script>
+
+
+</script>
         <script>
             $(document).ready(function() {
                 $("#addasset").submit(function(event) {
@@ -2898,6 +2970,9 @@ $(document).ready(function () {
                         processData: false, // Prevent jQuery from automatically processing the FormData
                         contentType: false, // Prevent jQuery from setting contentType (it needs to be multipart/form-data)
                         success: function(response) {
+                            if (response.success) {
+                            // $('#flash-message-container').html(response.flasher);
+                            
                             // Hide modal and reload DataTable
                             $('#addNewAsset').modal('hide');
                             $('#assetTable').DataTable().ajax.reload(null,
@@ -2914,11 +2989,7 @@ $(document).ready(function () {
                                 $('#usage_purpose').val(response.usage_purpose);
                             }
                             if (!response.redirect_to_assignment) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: assetId ? 'Updated!' : 'Added!',
-                                    text: response.message,
-                                });
+                            $('#flash-message-container').html(response.flasher);
                             }
 
                             $('#addNewAsset').modal('hide');
@@ -2926,6 +2997,7 @@ $(document).ready(function () {
                             $("#btnSubmit").prop("disabled",false);
 
                             $('#addasset')[0].reset(); // Reset the form
+                        }
 
                         },
                         error: function(xhr) {
@@ -2937,11 +3009,7 @@ $(document).ready(function () {
                                     $('#nameError').text(errors.asset_name[
                                         0]); // Example error field
                                 }
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error',
-                                    text: xhr.responseJSON.message || 'An error occurred.',
-                                });
+                                $('#flash-message-container').html(xhr.responseJSON.flasher);
                             }
 
                             console.log(xhr);
@@ -2988,24 +3056,29 @@ $(document).ready(function () {
                             $("#btnSubmit").prop("disabled", false);
                             $('#assetTable').DataTable().ajax.reload(null,
                                 false); // Reload without resetting pagination
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Updated!',
-                                text: response.message,
-                            });
-
+                                $('#flash-message-container').html(response.flasher);
                         },
-                        error: function(xhr) {
-                            if (xhr.status === 422) {
-                                // Handle validation errors
-                                const errors = xhr.responseJSON.errors;
-                                console.log(errors); // Log errors to the console
-                                // Optionally display errors on the form
-                            } else {
-                                console.error("Error: " + xhr.responseText); // Log other errors
-                            }
-                            $("#btnSubmit").prop("disabled", false);
-                        }
+                        error: function (xhr) {
+    $("#btnSubmit").prop("disabled", false);
+
+    if (xhr.status === 422) {
+        const errors = xhr.responseJSON.errors;
+
+        // Display validation errors
+        if (errors.employee_id) {
+            $('#employeeError').text(errors.employee_id[0]); // Inline error
+        }
+
+        // Optional: Display Flasher message
+        if (xhr.responseJSON.flasher) {
+            $('#flash-message-container').html(xhr.responseJSON.flasher);
+        }
+    } else {
+        console.error("Unexpected Error: " + xhr.responseText);
+        $('#flash-message-container').html("Something went wrong");
+
+    }
+}
                     });
                 });
             });
@@ -3017,6 +3090,7 @@ $(document).ready(function () {
                     processing: true,
                     serverSide: true,
                     ajax: "{{ route('asset.assignments.data') }}",
+                    pageLength: 100, // Set default entries per page
                     columns: [       
                          { 
             data: null,
@@ -3278,31 +3352,8 @@ $(document).ready(function () {
                 $('#addNewAsset').modal('show');
             });
 
-            $(document).on('click', '.nextButtonasset', function () {
-    const assetId = $('#assetId').val(); // Ensure you have asset ID in a hidden input field.
+            
 
-    // Fetch and populate data for the next modal
-    $.ajax({
-        url: `/assets/${assetId}`, // Your route for fetching asset data
-        type: 'GET',
-        success: function (response) {
-            // Populate fields in #allocateStaff modal
-            $('#asset_id').val(response.id);
-            $('select[name="department_id"]').val(response.department_id).trigger('change');
-            $('select[name="position_id"]').val(response.position_id).trigger('change');
-            $('select[name="staff_id"]').val(response.staff_id).trigger('change');
-            $('input[name="assigning_date"]').val(response.assigning_date);
-            $('input[name="review_date"]').val(response.review_date);
-            $('input[name="usage_purpose"]').val(response.usage_purpose);
-        },
-        error: function (xhr) {
-            console.error('Error fetching asset details:', xhr);
-        },
-    });
-
-    // Open the next modal
-    $('#allocateStaff').modal('show');
-});
             // $('#addNewAsset').on('show.bs.modal', function(event) {
             //     const button = $(event.relatedTarget); // Button that triggered the modal
 
@@ -3316,27 +3367,13 @@ $(document).ready(function () {
             $('#assetTable').on('click', '.deleteasset', function() {
                 const assetId = $(this).data('id'); // Get the asset ID from the button's data-id attribute
 
-                // Show SweetAlert confirmation dialog
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {
+                if (confirm("Are you sure you want to delete this?")) {
                     $.ajax({
                         url: `/assets/${assetId}`, // Your API endpoint for deleting assets
                         type: 'DELETE',
                         success: function(response) {
-                            // alert(response.message); // Show success message
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Deleted!',
-                                text: response.message,
-                            });
+                            $('#flash-message-container').html(response.flasher);
+
                             $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
                         },
                         error: function(xhr) {
@@ -3346,7 +3383,6 @@ $(document).ready(function () {
                 }
             });
 
-            });
 
             $(document).ready(function() {
                 // Handle Unassign button click
@@ -3402,6 +3438,22 @@ $(document).ready(function () {
             });
 
 
+// clear retrun form
+
+    $(document).ready(function () {
+    // Clear the form fields when the modal is closed
+    $('#UnassignStaff').on('hidden.bs.modal', function () {
+        // Reset the form
+        $('#returnForm')[0].reset();
+
+        // Clear specific fields if needed
+        $('#returnForm input[type="hidden"]').val('');
+        $('#returnForm select').prop('selectedIndex', 0);
+        $('#returnForm input').val('');
+    });
+});
+
+
 
             $('#returnsubmit').on('click', function() {
                 const formData = new FormData($('#returnForm')[0]);
@@ -3415,11 +3467,8 @@ $(document).ready(function () {
                     contentType: false,
                     success: function(response) {
                         $("#returnsubmit").prop("disabled", false)
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Assigned!',
-                            text: response.message,
-                        });
+                        $('#flash-message-container').html(response.flasher);
+
                         $("#returnsubmit").prop("disabled", false);
 
                         // alert('Document Unassigne successfully!');
@@ -3454,58 +3503,43 @@ $(document).ready(function () {
                     contentType: false,
                     success: function(response) {
                         // alert('Document updated successfully!');
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Updated!',
-                            text: response.message,
-                        });
-                        $('#editDocumentModal').modal('hide');
+                        $('#editDocumentModalE').modal('hide');
                         $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
+                        $('#flash-message-container').html(response.flasher);
                     },
                     error: function(xhr) {
                         alert('Error updating the document.');
                     },
                 });
             });
+
+
+
             $(document).on('click', '.deleteDocumentE', function() {
                 const id = $(this).data('id');
                 console.log('Delete document for ID:', id);
 
-                // Show SweetAlert confirmation dialog
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: "You won't be able to revert this!",
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#3085d6',
-                    cancelButtonColor: '#d33',
-                    confirmButtonText: 'Yes, delete it!'
-                }).then((result) => {
-                    if (result.isConfirmed) {
+                if (confirm("Are you sure you want to delete this?")) {
+
                         // Perform the delete operation via AJAX
                         $.ajax({
                             url: `/asset-assignment/${id}/delete-documentE`, // Backend route for deleting the document
                             type: 'DELETE',
                             success: function(response) {
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Deleted!',
-                                    text: response.message,
-                                });
+                                $('#flash-message-container').html(response.flasher);
+
                                 $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
                             },
                             error: function(xhr) {
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error!',
-                                    text: 'There was an error deleting the document.',
-                                });
+                                $('#flash-message-container').html('There was an error deleting the document.');
                             },
                         });
                     }
                 });
-            });
 
+
+
+                
             $(document).on('click', '.uploadDocumentE', function() {
                 const id = $(this).data('id');
                 console.log('Upload document for ID:', id);
@@ -3529,12 +3563,8 @@ $(document).ready(function () {
                     contentType: false,
                     success: function(response) {
                         $('#uploadDocumentModalE').modal('hide');
+                        $('#flash-message-container').html(response.flasher);
 
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Uploaded!',
-                            text: response.message,
-                        });
                         $('#assetTable').DataTable().ajax.reload(); // Reload the DataTable
                     },
                     error: function(xhr) {
@@ -3572,11 +3602,8 @@ $(document).ready(function () {
                     contentType: false,
                     success: function(response) {
                         $('#editDocumentModal').modal('hide');
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'updated!',
-                            text: response.message,
-                        });
+                        $('#flash-message-container').html(response.flasher);
+
                         $('#assetTable').DataTable().ajax.reload();
                         // location.reload(); // Optionally refresh the table
                     },
@@ -3610,45 +3637,26 @@ $(document).ready(function () {
                 const id = $(this).data('id');
                 console.log('Delete document for ID:', id);
 
-                // Use Swal for confirmation
-                Swal.fire({
-                    title: 'Are you sure?',
-                    text: 'Do you really want to delete this document? This action cannot be undone.',
-                    icon: 'warning',
-                    showCancelButton: true,
-                    confirmButtonColor: '#d33',
-                    cancelButtonColor: '#3085d6',
-                    confirmButtonText: 'Yes, delete it!',
-                    cancelButtonText: 'Cancel',
-                }).then((result) => {
-                    if (result.isConfirmed) {
+                if (confirm("Are you sure you want to delete this?")) {
+
                         $.ajax({
                             url: `/asset-assignment/${id}/delete-document`,
                             type: 'DELETE',
                             success: function(response) {
                                 // Show success popup
-                                Swal.fire({
-                                    icon: 'success',
-                                    title: 'Deleted!',
-                                    text: response.message,
-                                });
+                                $('#flash-message-container').html(response.flasher);
 
                                 // Reload the DataTable
                                 $('#assetTable').DataTable().ajax.reload();
                             },
                             error: function(xhr) {
-                                // Show error popup
-                                Swal.fire({
-                                    icon: 'error',
-                                    title: 'Error!',
-                                    text: 'Failed to delete the document. Please try again.',
-                                });
+                                $('#flash-message-container').html('Failed to delete the document. Please try again.');
                             },
                         });
                     }
                 });
-            });
-            </script>
+
+ </script>
 
             <script>
             $(document).on('click', '.uploadDocument', function() {
@@ -3673,11 +3681,7 @@ $(document).ready(function () {
                     processData: false,
                     contentType: false,
                     success: function(response) {
-                        Swal.fire({
-                            icon: 'success',
-                            title: 'Uploaded!',
-                            text: response.message,
-                        });
+                        $('#flash-message-container').html(response.flasher);
                         // alert('Document uploaded successfully!');
                         $('#uploadDocumentModal').modal('hide');
                         $('#assetTable').DataTable().ajax.reload();
