@@ -2758,7 +2758,7 @@ class FlightCommController extends Controller
             $all_doors_and_panels_are_closed = !empty($all_doors_and_panels_are_closed) ?"Yes":"";
 
             
-            if ($all_doors_and_panels_are_closed != "Yes" && $Pts_exist->all_doors_and_panels_are_closed) {
+            if (!empty($all_doors_and_panels_are_closed) && ($all_doors_and_panels_are_closed != "Yes") && $Pts_exist->all_doors_and_panels_are_closed) {
                 $all_doors_and_panels_are_closed = "Yes";
             }
 
@@ -3055,7 +3055,7 @@ class FlightCommController extends Controller
             if (!is_null($request->cabin_bags_at_gate)) {
                 $Pts_exist->cabin_bags_at_gate = $request->cabin_bags_at_gate;
             }
-            if ($request->all_doors_and_panels_are_closed == "Yes") {
+            if (!empty($request->all_doors_and_panels_are_closed) && $request->all_doors_and_panels_are_closed == "Yes") {
                 $Pts_exist->all_doors_and_panels_are_closed = 1;
             } else {
                 $Pts_exist->all_doors_and_panels_are_closed = null;
@@ -3185,10 +3185,10 @@ class FlightCommController extends Controller
             if (!is_null($request->cabin_bags_at_gate)) {
                 $Pts->cabin_bags_at_gate = $request->cabin_bags_at_gate;
             }
-            if ($request->all_doors_and_panels_are_closed == "Yes") {
-                $Pts_exist->all_doors_and_panels_are_closed = 1;
+            if (!empty($request->all_doors_and_panels_are_closed) && $request->all_doors_and_panels_are_closed == "Yes") {
+                $Pts->all_doors_and_panels_are_closed = 1;
             } else {
-                $Pts_exist->all_doors_and_panels_are_closed = null;
+                $Pts->all_doors_and_panels_are_closed = null;
             }
             if (!is_null($request->ckin_open)) {
                 $Pts->ckin_open = $request->ckin_open;
