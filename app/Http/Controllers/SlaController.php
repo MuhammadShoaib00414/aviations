@@ -116,8 +116,8 @@ class SlaController extends Controller
                     return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
                 })
                 ->addColumn('arr_duration', function ($row) {
-                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
-                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
+                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : null;
+                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : null;
 
                     if ($row->arr_report_type == "After Arrival" && $row->arr_release_type == "After Arrival") {
 
@@ -140,8 +140,8 @@ class SlaController extends Controller
                     return $row->dep_release_time?formatMinutes($row->dep_release_time):$row->dep_release_time;
                 })
                 ->editColumn('dep_duration', function ($row) {
-                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
-                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : null;
+                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : null;
 
                     if($row->dep_report_type == "Before Departure" && $row->dep_release_type == "Before Departure" ) {
 
