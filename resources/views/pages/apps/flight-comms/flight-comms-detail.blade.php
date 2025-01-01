@@ -2976,7 +2976,36 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     var ptsFieldsArray  =   [];
     $(document).ready(function(){
         $(document).on("change","#jetway_steps, #jetway_on, #back_steps_used, #first_pax_off,#final_walk_around, #last_pax_off, #clearners_off_board, #fueling_start, #fueling_completed, #gate_open, #crew_at_gate, #first_pax_on_board, #last_pax_on_board, #first_bag_loaded, #last_bag_loaded, #bag_search_started, #bag_search_finished, #loadsheet_on_board,#all_doors_closed,#jetway_steps_off, #tug_connected, #pilot_headset, #ready_to_go, #pushback, #cabin_bags_at_checkin, #cabin_bags_at_gate, #all_doors_and_panels_are_closed, #ckin_open, #ckin_closed, #accepted_pax, #boarding_start_time, #pre_boarding_started, #first_pax_boarding_at_gate, #last_pax_boarding_at_gate, #gate_bags_collects_by_loading_team, #mhb_ahl, #mhb_ohd, #mhb_dhr,#clearners_on_board",function(){
+
             const fieldName = $(this).attr('name');
+
+            let fieldValue;
+            if ($(this).is(':checkbox')) {
+                // If it's a checkbox, check if it is checked and set value to 1 or 0
+                fieldValue = $(this).is(':checked') ? 'Yes' : 'No';
+
+                // Check if the field already exists in the array
+                const existingFieldIndex = ptsFieldsArray.findIndex(field => field.name === fieldName);
+
+                if (existingFieldIndex > -1) {
+                    ptsFieldsArray[existingFieldIndex].value = fieldValue;
+                } else {
+                    ptsFieldsArray.push({ name: fieldName, value: fieldValue });
+                }
+            } else {
+                // Handle other input fields
+                fieldValue = $(this).val();
+
+                const existingFieldIndex = ptsFieldsArray.findIndex(field => field.name === fieldName);
+
+                if (existingFieldIndex > -1) {
+                    ptsFieldsArray[existingFieldIndex].value = fieldValue;
+                } else {
+                    ptsFieldsArray.push({ name: fieldName, value: fieldValue });
+                }
+            }
+
+            /*const fieldName = $(this).attr('name');
             const fieldValue = $(this).val();
 
             const existingFieldIndex = ptsFieldsArray.findIndex(field => field.name === fieldName);
@@ -2985,7 +3014,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 ptsFieldsArray[existingFieldIndex].value = fieldValue;
             } else {
                 ptsFieldsArray.push({ name: fieldName, value: fieldValue });
-            }
+            }*/
         });
     });
 
@@ -3085,8 +3114,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-
+                ptsFieldsArray = [];
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('Error occurred.');
