@@ -764,14 +764,13 @@ class StaffWatchController extends Controller
                 $flight_info   = $roster_flight->flight_info ?? '';
                 $aircraft_type = $roster_flight->aircraftType->icao ?? '';
                 $abbr          = $service->abbr ?? '';
-                $abbr2          = $service->abbr.'-'.$service->airlineSla->service_id;
                 $display       = $this->slaBars($flight_info, $abbr, $service_type, $displayStdSta, $aircraft_type, $minutesDifference);
                 $jsonData[] = [
                     'start_date' => [(string)$flight_start->year, $flight_start->month - 1, (string)$flight_start->day, (string)$flight_start->hour, $flight_start->minute, 0],
                     'end_date'   => [(string)$flight_end->year, $flight_end->month - 1, (string)$flight_end->day, (string)$flight_end->hour, $flight_end->minute, 0],
                     "group"      => "<a data-id='{$roster_service->row}' data-uname='{$employee_name}' class='color-green' >{$employee_name}</a>",
                     'className'  => $abbr,
-                    'content'    => "<div id='employee-{$roster_service->row}'  data-name='{$employee_name}' data-roster_service_client_id='{$roster_service->id}' class='row fw-flight-item'>{$display}</div>"
+                    'content'    => "<div id='{$roster_service->row}'  data-name='{$employee_name}' data-staff_sequences='{$roster_service->id}' onclick='openModal(this)' class='row fw-flight-item'>{$display}</div>"
                 ];
             }
         }
@@ -789,17 +788,20 @@ class StaffWatchController extends Controller
 
         $request->validate([
             'start_date' => 'required',
-            'end_date' => 'required',
+           // 'end_date' => 'required',
             'airport_id' => 'required|exists:airports,id',
         ]);
+
         $startDate              = Carbon::parse($request->get('start_date'));
-        $endDate                = Carbon::parse($request->get('end_date'));
+        $endDate                = Carbon::parse($request->get('start_date').' 11:59:59');
         return $this->createStaffSequence($request->airport_id, $startDate, $endDate, null);
     }
-    
+
     public function createStaffSequence($airport_id, $startDate, $endDate, $group_id) {
+
         $jsonData    = [];
         $date        = Carbon::parse($startDate)->format('Y-m-d');
+        StaffSequence::where('date', $date)->delete();
         $sla_flights = $this->filghtSlaService->getSlaTimeLine($airport_id, $startDate, $endDate, $group_id);
         if ($sla_flights) {
             foreach ($sla_flights as $sla_flight) {
@@ -835,11 +837,11 @@ class StaffWatchController extends Controller
                             'airline_id'          => $sla_flight->airline_id,
                             'flight_id'           => $sla_flight->flight_id,
                             'airport_id'          => $airport_id,
+                            'loop_count'          => $i,
                             'dep_service'         => $sla_flight->departure_service??0,
                             'arr_service'         => $sla_flight->arrival_service??0,
                             'turn_around_service' => $sla_flight->turnaround_service??0,
                             'is_active'           => 1,
-                            //'row'                 => $sla_flight->abbr,
                             'created_at'          => now(),
                             'updated_at'          => now(),
                         ];
@@ -851,500 +853,335 @@ class StaffWatchController extends Controller
             StaffSequence::insert($jsonData);
         }
 
-        //        $staffSequence=StaffSequence::where('row',Null)->where('date', $date)->orderBy('flight_id')->orderBy('sla_time_in')->get();
-
-
-        // // // Fetch services ordered by flight and time
-        // $services = StaffSequence::with('airlineSla')->where('row', Null)->where('date', $date)
-        //     ->orderBy('sla_time_in')
-        //     ->get();
-
-        //  $rows = []; // Array to store row data
-        //  $rowCounter = 1; // Start row numbering at 1
-
-        // foreach ($services as $service) {
-        //     $timeIn = Carbon::parse($service->sla_time_in);
-        //     $timeOut = Carbon::parse($service->sla_time_out);
-
-        //     $assignedRow = null;
-
-        //     // Check existing rows for availability
-        //     foreach ($rows as $rowNumber => $row) {
-        //         $isOverlap = false;
-
-        //         // Check for overlapping times in the current row
-        //         foreach ($row as $assignedService) {
-        //             $existingIn = Carbon::parse($assignedService->sla_time_in);
-        //             $existingOut = Carbon::parse($assignedService->sla_time_out);
-
-        //             if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
-        //                 $isOverlap = true;
-        //                 break;
-        //             }
-        //         }
-
-        //         // If no overlap, assign this row
-        //         if (!$isOverlap) {
-        //             $assignedRow = $rowNumber;
-        //             break;
-        //         }
-        //     }
-
-        //     // If no row was found, create a new row
-        //     if (is_null($assignedRow)) {
-        //         $assignedRow = $rowCounter++;
-        //         $rows[$assignedRow] = [];
-        //     }
-
-        //     // Assign the service to the row
-        //     $rows[$assignedRow][] = $service;
-
-        //     // Update the database with the row assignment
-        //     DB::table('staff_sequences')
-        //         ->where('id', $service->id)
-        //         ->update(['row' => $assignedRow]);
-        // }
-
-        // echo "Services have been assigned to rows, avoiding overlaps.";
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        // // Fetch services ordered by flight and time
-        // $services = StaffSequence::with('airlineSla')->where('row', Null)->where('date', $date)
-        // ->orderBy('sla_time_in')
-        // ->get();
-
-        // $rows = []; // Array to store row data
-        // $rowCounter = 1; // Start row numbering at 1
-
-
-        // // Function to calculate the total time for a row, including any gaps
-        // function calculateRowTotalTime($row)
-        // {
-        //     $totalTime = 0;
-        //     $lastEndTime = null;
-
-        //     foreach ($row as $service) {
-        //         $startTime = Carbon::parse($service->sla_time_in);
-        //         $endTime = Carbon::parse($service->sla_time_out);
-
-        //         // Add gap time between services if there was a previous service
-        //         if ($lastEndTime && $startTime->gt($lastEndTime)) {
-        //             $totalTime += $startTime->diffInMinutes($lastEndTime);
-        //         }
-
-        //         // Add service duration
-        //         $totalTime += $startTime->diffInMinutes($endTime);
-        //         $lastEndTime = $endTime;
-        //     }
-
-        //     return $totalTime / 60; // Convert total time to hours
-        // }
-
-        // // Inside your loop for assigning services
-        // foreach ($services as $service) {
-        //     $timeIn = Carbon::parse($service->sla_time_in);
-        //     $timeOut = Carbon::parse($service->sla_time_out);
-
-        //     $assignedRow = null;
-
-        //     // Check existing rows for availability based on time and 8-hour max limit
-        //     foreach ($rows as $rowNumber => $row) {
-        //         $rowTotalTime = calculateRowTotalTime($row);
-        //         $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //         // If adding this service would exceed the 8-hour limit, move to the next row
-        //         if (($rowTotalTime + $newServiceTime) <= 8) {
-        //             $isOverlap = false;
-
-        //             foreach ($row as $assignedService) {
-        //                 $existingIn = Carbon::parse($assignedService->sla_time_in);
-        //                 $existingOut = Carbon::parse($assignedService->sla_time_out);
-
-        //                 if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
-        //                     $isOverlap = true;
-        //                     break;
-        //                 }
-        //             }
-
-        //             if (!$isOverlap) {
-        //                 $assignedRow = $rowNumber;
-        //                 break;
-        //             }
-        //         }
-        //     }
-
-        //     // If no suitable row is found or time exceeds 8 hours, create a new row
-        //     if (is_null($assignedRow)) {
-        //         $assignedRow = $rowCounter++;
-        //         $rows[$assignedRow] = [];
-        //     }
-
-        //     $rows[$assignedRow][] = $service;
-
-        //     // Update the database with the row assignment
-        //     DB::table('staff_sequences')
-        //         ->where('id', $service->id)
-        //         ->update(['row' => $assignedRow]);
-        // }
-
-        // echo "Services have been assigned to rows, avoiding overlaps and exceeding 8 hours per row.";
-
-        // Fetch services ordered by flight and time
-        // $services = StaffSequence::with('slaService.airlineSla')
-        //     // ->whereHas('slaService.airlineSla', function ($query)  {
-        //     //     $query->where('service_id','!=',38);
-        //     // })
-        //     ->where('row', null)
-        //     ->where('date', $date)
-        //     ->orderBy('sla_time_in')
-        //     ->get();
-
-
-        // use Carbon\Carbon;
-
-        // // Fetch services ordered by flight and time
-        // $services = StaffSequence::with('slaService.airlineSla')
-        //     ->where('row', null)
-        //     ->where('date', $date)
-        //     ->orderBy('sla_time_in')
-        //     ->get();
-
-        // $rows = []; // Array to store row data
-        // $rowCounter = 1; // Start row numbering at 1
-
-        // // Function to calculate the total time for a row, including gaps
-        // function calculateRowTotalTime($row)
-        // {
-        //     $totalTime = 0;
-        //     $lastEndTime = null;
-
-        //     foreach ($row as $service) {
-        //         $startTime = Carbon::parse($service->sla_time_in);
-        //         $endTime = Carbon::parse($service->sla_time_out);
-
-        //         // Add gap time between services if there was a previous service
-        //         if ($lastEndTime && $startTime->gt($lastEndTime)) {
-        //             $totalTime += $startTime->diffInMinutes($lastEndTime);
-        //         }
-
-        //         // Add service duration
-        //         $totalTime += $startTime->diffInMinutes($endTime);
-        //         $lastEndTime = $endTime;
-        //     }
-
-        //     return $totalTime / 60; // Convert total time to hours
-        // }
-
-        // // Function to check for time overlaps
-        // function isOverlap($timeIn, $timeOut, $row)
-        // {
-        //     foreach ($row as $assignedService) {
-        //         $existingIn = Carbon::parse($assignedService->sla_time_in);
-        //         $existingOut = Carbon::parse($assignedService->sla_time_out);
-
-        //         // Check if the times overlap
-        //         if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // }
-
-        // // Function to check if a row contains services with a specific service_id
-        // function containsSpecificService($row, $serviceId)
-        // {
-        //     foreach ($row as $service) {
-        //         if ($service->slaService->airlineSla->service_id == $serviceId) {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // }
-
-        // foreach ($services as $service) {
-        //     $timeIn = Carbon::parse($service->sla_time_in);
-        //     $timeOut = Carbon::parse($service->sla_time_out);
-        //     $serviceId = $service->slaService->airlineSla->service_id;
-
-        //     $assignedRow = null;
-
-        //     // Handle service_id == 37
-        //     if ($serviceId == 37) {
-        //         // Check for rows containing only services with service_id == 37
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, 37) && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-
-        //         // If no suitable row found, create a new row
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-        //     // Handle service_id == 38 or 57
-        //     elseif (in_array($serviceId, [38, 57])) {
-        //         // Check for rows containing only services with service_id == 38 or 57
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, $serviceId) && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-
-        //         // If no suitable row found, create a new row
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-        //     // Handle other services
-        //     else {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             // Skip rows containing services with restricted service_ids
-        //             if (containsSpecificService($row, 37) || containsSpecificService($row, 38) || containsSpecificService($row, 57)) {
-        //                 continue;
-        //             }
-
-        //             $rowTotalTime = calculateRowTotalTime($row);
-        //             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //             // If it fits within the row's time limit and does not overlap, assign to this row
-        //             if (($rowTotalTime + $newServiceTime) <= 8 && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $assignedRow = $rowNumber;
-        //                 break;
-        //             }
-        //         }
-
-        //         // If no suitable row is found, create a new row
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-
-        //     // Add the service to the row
-        //     $rows[$assignedRow][] = $service;
-
-        //     // Update the database with the row assignment
-        //     DB::table('staff_sequences')
-        //         ->where('id', $service->id)
-        //         ->update(['row' => $assignedRow]);
-        // }
-
-        // echo "Services have been assigned to rows, avoiding overlaps, filling gaps, and respecting time limits.";
-
-
-
-
-
-
-
-
-        // Fetch services ordered by flight and time
-        // $services = StaffSequence::with('slaService.airlineSla')
-        //     ->where('row', null)
-        //     ->where('date', $date)
-        //     ->orderBy('sla_time_in')
-        //     ->get();
-
-        // $rows = []; // Array to store row data
-        // $rowCounter = 1; // Start row numbering at 1
-
-        // // Function to calculate the total time for a row, including gaps
-        // function calculateRowTotalTime($row)
-        // {
-        //     $totalTime = 0;
-        //     $lastEndTime = null;
-
-        //     foreach ($row as $service) {
-        //         $startTime = Carbon::parse($service->sla_time_in);
-        //         $endTime = Carbon::parse($service->sla_time_out);
-
-        //         // Add gap time between services if there was a previous service
-        //         if ($lastEndTime && $startTime->gt($lastEndTime)) {
-        //             $totalTime += $startTime->diffInMinutes($lastEndTime);
-        //         }
-
-        //         // Add service duration
-        //         $totalTime += $startTime->diffInMinutes($endTime);
-        //         $lastEndTime = $endTime;
-        //     }
-
-        //     return $totalTime / 60; // Convert total time to hours
-        // }
-
-        // // Function to check for time overlaps
-        // function isOverlap($timeIn, $timeOut, $row)
-        // {
-        //     foreach ($row as $assignedService) {
-        //         $existingIn = Carbon::parse($assignedService->sla_time_in);
-        //         $existingOut = Carbon::parse($assignedService->sla_time_out);
-
-        //         // Check if the times overlap
-        //         if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // }
-
-        // // Function to check if a row contains services with a specific service_id
-        // function containsSpecificService($row, $serviceId)
-        // {
-        //     foreach ($row as $service) {
-        //         if ($service->slaService->airlineSla->service_id == $serviceId) {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // }
-
-        // foreach ($services as $service) {
-        //     $timeIn = Carbon::parse($service->sla_time_in);
-        //     $timeOut = Carbon::parse($service->sla_time_out);
-        //     $serviceId = $service->slaService->airlineSla->service_id;
-
-        //     $assignedRow = null;
-
-        //     // Handle service_id == 37
-        //     if ($serviceId == 37) {
-        //         // Check for rows containing only services with service_id == 37
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, 37) && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-
-        //         // If no suitable row found, create a new row
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-        //     // Handle service_id == 38 or 57
-        //     elseif (in_array($serviceId, [38, 57])) {
-        //         // Check for rows containing only services with service_id == 38 or 57
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, $serviceId) && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-
-        //         // If no suitable row found, create a new row
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-        //     // Handle service_id == 36 or 56
-        //     elseif (in_array($serviceId, [36,56])) {
-        //         // Check for rows containing services with service_id == 36 or 56
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if ((containsSpecificService($row, 36) || containsSpecificService($row, 56))) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-
-        //                 // Add service even if overlapping
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-
-        //         // If no suitable row found, create a new row
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-        //     // Handle other services
-        //     else {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             // Skip rows containing restricted service_ids
-        //             if (containsSpecificService($row, 37) || containsSpecificService($row, 38) || containsSpecificService($row, 57)) {
-        //                 continue;
-        //             }
-
-        //             $rowTotalTime = calculateRowTotalTime($row);
-        //             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //             // If it fits within the row's time limit and does not overlap, assign to this row
-        //             if (($rowTotalTime + $newServiceTime) <= 8 && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $assignedRow = $rowNumber;
-        //                 break;
-        //             }
-        //         }
-
-        //         // If no suitable row is found, create a new row
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-
-        //     // Add the service to the row
-        //     $rows[$assignedRow][] = $service;
-
-        //     // Update the database with the row assignment
-        //     DB::table('staff_sequences')
-        //         ->where('id', $service->id)
-        //         ->update(['row' => $assignedRow]);
-        // }
-
-        // echo "Services have been assigned to rows, respecting overlaps, time limits, and service-specific constraints.";
-
-
-
-
-
+            // Fetch services ordered by flight and time
+            $services = StaffSequence::with('slaService.airlineSla')
+                ->where('row', null)
+                ->where('date', $date)
+                ->get();
+                $services = $services->sortBy(function ($service) {
+                    return [
+                        Carbon::parse($service->sla_time_in),
+                       // $service->loop_count,
+                        $service->slaService->airlineSla->services->position??50,
+                        $service->flight_id,
+                    ];
+                });
+
+            $rows = []; // Array to store row data
+            $rowCounter = 1; // Start row numbering at 1
+
+            // Separate services with IDs 38, 57, and 37 for later assignment
+            $specialServices = $services->filter(function ($service) {
+                return in_array($service->slaService->airlineSla->service_id, [38, 57]);
+            });
+            $service37 = $services->filter(function ($service) {
+                return $service->slaService->airlineSla->service_id == 37;
+            });
+            $otherServices = $services->reject(function ($service) {
+                return in_array($service->slaService->airlineSla->service_id, [36,56,38, 57, 37]);
+            });
+            $otherServices2 = $services->filter(function ($service) {
+                return in_array($service->slaService->airlineSla->service_id, [36,56]);
+            });
+
+            // Function to calculate the total time for a row, including gaps
+            function calculateRowTotalTime($row)
+            {
+                $totalTime = 0;
+                $lastEndTime = null;
+
+                foreach ($row as $service) {
+                    $startTime = Carbon::parse($service->sla_time_in);
+                    $endTime = Carbon::parse($service->sla_time_out);
+
+                    if ($lastEndTime && $startTime->gt($lastEndTime)) {
+                        $totalTime += $startTime->diffInMinutes($lastEndTime);
+                    }
+
+                    $totalTime += $startTime->diffInMinutes($endTime);
+                    $lastEndTime = $endTime;
+                }
+
+                return $totalTime / 60; // Convert to hours
+            }
+
+            // Function to check for time overlaps
+            function isOverlap($timeIn, $timeOut, $row)
+            {
+                foreach ($row as $assignedService) {
+                    $existingIn = Carbon::parse($assignedService->sla_time_in);
+                    $existingOut = Carbon::parse($assignedService->sla_time_out);
+
+                    if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            // Function to check if a row contains services with specific service IDs
+            function containsSpecificService($row, $serviceIds)
+            {
+                foreach ($row as $service) {
+                    if (in_array($service->slaService->airlineSla->service_id, $serviceIds)) {
+                        return true;
+                    }
+                }
+                return false;
+            }
+
+            // Function to check if a gap exceeds 1 hour
+            function isGapTooLarge($lastEndTime, $currentStartTime)
+            {
+                return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 60;
+            }
+
+            // Function to check if a row contains 5 or more services, specifically for ID 56
+            function isMaxServicesReached($row, $serviceId)
+            {
+                if ($serviceId == 56) {
+                    return count($row) >= 10; // Allow no more than 5 services of ID 56 in a row
+                }
+                return false;
+            }
+
+            // Assign general and specific services (other than 38, 57, and 37)
+            foreach ($otherServices as $service) {
+                $timeIn = Carbon::parse($service->sla_time_in);
+                $timeOut = Carbon::parse($service->sla_time_out);
+                $serviceId = $service->slaService->airlineSla->service_id;
+
+                $assignedRow = null;
+
+                // Handling for overlapping services (36, 56)
+                if (in_array($serviceId, [56])) {
+                    $assignedRow = null;
+
+                    // Try to find a row that contains a service of ID 56 but not exceeding 5 services
+                    foreach ($rows as $rowNumber => $row) {
+                        if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56])) {
+                        //if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56]) && !isMaxServicesReached($row, $serviceId)) {
+                            $rowTotalTime = calculateRowTotalTime($row);
+                            $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                            if (($rowTotalTime + $newServiceTime) <= 10) {
+                                $assignedRow = $rowNumber;
+                                break;
+                            }
+                        }
+                    }
+
+                    // If no row found, create a new one
+                    if (is_null($assignedRow)) {
+                        $assignedRow = $rowCounter++;
+                        $rows[$assignedRow] = [];
+                    }
+                } elseif (in_array($serviceId, [36])) {
+                    foreach ($rows as $rowNumber => $row) {
+                        if (containsSpecificService($row, [36])) {
+                            $rowTotalTime = calculateRowTotalTime($row);
+                            $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                            if (($rowTotalTime + $newServiceTime) <= 8) {
+                                $assignedRow = $rowNumber;
+                                break;
+                            }
+                        }
+                    }
+                    if (is_null($assignedRow)) {
+                        $assignedRow = $rowCounter++;
+                        $rows[$assignedRow] = [];
+                    }
+                }
+                // Handling for general services (other than 37, 36, 56)
+                else {
+                    foreach ($rows as $rowNumber => $row) {
+                        if (containsSpecificService($row, [37])) {
+                            continue;
+                        }
+
+                        $rowTotalTime = calculateRowTotalTime($row);
+                        $lastService = end($row);
+                        $lastEndTime = $lastService ? Carbon::parse($lastService->sla_time_out) : null;
+
+                        if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
+                            $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                            if (($rowTotalTime + $newServiceTime) <= 8) {
+                                $assignedRow = $rowNumber;
+                                break;
+                            }
+                        }
+                    }
+                    if (is_null($assignedRow)) {
+                        $assignedRow = $rowCounter++;
+                        $rows[$assignedRow] = [];
+                    }
+                }
+
+                // Assign the service to the row
+                $rows[$assignedRow][] = $service;
+
+                // Update the database with the row assignment
+                DB::table('staff_sequences')
+                    ->where('id', $service->id)
+                    ->update(['row' => $assignedRow]);
+            }
+
+
+            // Assign general and specific services (other than 38, 57, and 37)
+            foreach ($otherServices2 as $service) {
+                $timeIn = Carbon::parse($service->sla_time_in);
+                $timeOut = Carbon::parse($service->sla_time_out);
+                $serviceId = $service->slaService->airlineSla->service_id;
+
+                $assignedRow = null;
+
+                // Handling for overlapping services (36, 56)
+                if (in_array($serviceId, [56])) {
+                    $assignedRow = null;
+
+                    // Try to find a row that contains a service of ID 56 but not exceeding 5 services
+                    foreach ($rows as $rowNumber => $row) {
+                        if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56])) {
+                            //if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56]) && !isMaxServicesReached($row, $serviceId)) {
+                            $rowTotalTime = calculateRowTotalTime($row);
+                            $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                            if (($rowTotalTime + $newServiceTime) <= 10) {
+                                $assignedRow = $rowNumber;
+                                break;
+                            }
+                        }
+                    }
+
+                    // If no row found, create a new one
+                    if (is_null($assignedRow)) {
+                        $assignedRow = $rowCounter++;
+                        $rows[$assignedRow] = [];
+                    }
+                } elseif (in_array($serviceId, [36])) {
+                    foreach ($rows as $rowNumber => $row) {
+                        if (containsSpecificService($row, [36])) {
+                            $rowTotalTime = calculateRowTotalTime($row);
+                            $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                            if (($rowTotalTime + $newServiceTime) <= 8) {
+                                $assignedRow = $rowNumber;
+                                break;
+                            }
+                        }
+                    }
+                    if (is_null($assignedRow)) {
+                        $assignedRow = $rowCounter++;
+                        $rows[$assignedRow] = [];
+                    }
+                }
+                // Handling for general services (other than 37, 36, 56)
+                else {
+                    foreach ($rows as $rowNumber => $row) {
+                        if (containsSpecificService($row, [37])) {
+                            continue;
+                        }
+
+                        $rowTotalTime = calculateRowTotalTime($row);
+                        $lastService = end($row);
+                        $lastEndTime = $lastService ? Carbon::parse($lastService->sla_time_out) : null;
+
+                        if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
+                            $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                            if (($rowTotalTime + $newServiceTime) <= 8) {
+                                $assignedRow = $rowNumber;
+                                break;
+                            }
+                        }
+                    }
+                    if (is_null($assignedRow)) {
+                        $assignedRow = $rowCounter++;
+                        $rows[$assignedRow] = [];
+                    }
+                }
+
+                // Assign the service to the row
+                $rows[$assignedRow][] = $service;
+
+                // Update the database with the row assignment
+                DB::table('staff_sequences')
+                ->where('id', $service->id)
+                    ->update(['row' => $assignedRow]);
+            }
+
+            // Assign service 37 at the end using the same logic as before
+            foreach ($service37 as $service) {
+                $timeIn = Carbon::parse($service->sla_time_in);
+                $timeOut = Carbon::parse($service->sla_time_out);
+                $assignedRow = null;
+
+                // Check for already assigned rows for 37 services
+                foreach ($rows as $rowNumber => $row) {
+                    if (containsSpecificService($row, [37]) && !isOverlap($timeIn, $timeOut, $row)) {
+                        $rowTotalTime = calculateRowTotalTime($row);
+                        $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                        if (($rowTotalTime + $newServiceTime) <= 16) {
+                            $assignedRow = $rowNumber;
+                            break;
+                        }
+                    }
+                }
+
+                // If no row found, create a new one
+                if (is_null($assignedRow)) {
+                    $assignedRow = $rowCounter++;
+                    $rows[$assignedRow] = [];
+                }
+
+                // Assign the service to the row
+                $rows[$assignedRow][] = $service;
+
+                // Update the database with the row assignment
+                DB::table('staff_sequences')
+                ->where('id', $service->id)
+                    ->update(['row' => $assignedRow]);
+            }
+
+          //  / Assign service 37 at the end using the same logic as before
+            foreach ($specialServices as $service) {
+                $timeIn = Carbon::parse($service->sla_time_in);
+                $timeOut = Carbon::parse($service->sla_time_out);
+                $assignedRow = null;
+
+                // Check for already assigned rows for 37 services
+                foreach ($rows as $rowNumber => $row) {
+                    if (containsSpecificService($row, [38, 57]) && !isOverlap($timeIn, $timeOut, $row)) {
+                        $rowTotalTime = calculateRowTotalTime($row);
+                        $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+                        if (($rowTotalTime + $newServiceTime) <= 12) {
+                            $assignedRow = $rowNumber;
+                            break;
+                        }
+                    }
+                }
+
+                // If no row found, create a new one
+                if (is_null($assignedRow)) {
+                    $assignedRow = $rowCounter++;
+                    $rows[$assignedRow] = [];
+                }
+
+                // Assign the service to the row
+                $rows[$assignedRow][] = $service;
+
+                // Update the database with the row assignment
+                DB::table('staff_sequences')
+                ->where('id', $service->id)
+                    ->update(['row' => $assignedRow]);
+            }
+
+
+            echo "Services have been assigned to rows.";
 
 
 
@@ -1354,319 +1191,31 @@ class StaffWatchController extends Controller
         // $services = StaffSequence::with('slaService.airlineSla')
         //     ->where('row', null)
         //     ->where('date', $date)
-        //     ->orderBy('sla_time_in')
         //     ->get();
+        // $services = $services->sortBy(function ($service) {
+        //     return [
+        //         Carbon::parse($service->sla_time_in),         // Sort by sla_time_in
+        //         $service->loop_count,                          // Sort by flight_id
+        //         $service->slaService->airlineSla->services->position ?? 50,  // Sort by service_id
+        //         $service->flight_id,                          // Sort by flight_id
+        //     ];
+        // });
 
         // $rows = []; // Array to store row data
         // $rowCounter = 1; // Start row numbering at 1
 
-        // // Function to calculate the total time for a row, including gaps
-        // function calculateRowTotalTime($row)
-        // {
-        //     $totalTime = 0;
-        //     $lastEndTime = null;
-
-        //     foreach ($row as $service) {
-        //         $startTime = Carbon::parse($service->sla_time_in);
-        //         $endTime = Carbon::parse($service->sla_time_out);
-
-        //         // Add gap time between services if there was a previous service
-        //         if ($lastEndTime && $startTime->gt($lastEndTime)) {
-        //             $totalTime += $startTime->diffInMinutes($lastEndTime);
-        //         }
-
-        //         // Add service duration
-        //         $totalTime += $startTime->diffInMinutes($endTime);
-        //         $lastEndTime = $endTime;
-        //     }
-
-        //     return $totalTime / 60; // Convert total time to hours
-        // }
-
-        // // Function to check for time overlaps
-        // function isOverlap($timeIn, $timeOut, $row)
-        // {
-        //     foreach ($row as $assignedService) {
-        //         $existingIn = Carbon::parse($assignedService->sla_time_in);
-        //         $existingOut = Carbon::parse($assignedService->sla_time_out);
-
-        //         // Check if the times overlap
-        //         if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // }
-
-        // // Function to check if a row contains services with a specific service_id
-        // function containsSpecificService($row, $serviceIds)
-        // {
-        //     foreach ($row as $service) {
-        //         if (in_array($service->slaService->airlineSla->service_id, $serviceIds)) {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // }
-
-        // // Function to check if a gap exceeds 1 hour
-        // function isGapTooLarge($lastEndTime, $currentStartTime)
-        // {
-        //     if ($lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 60) {
-        //         return true;
-        //     }
-        //     return false;
-        // }
-
-        // foreach ($services as $service) {
-        //     $timeIn = Carbon::parse($service->sla_time_in);
-        //     $timeOut = Carbon::parse($service->sla_time_out);
-        //     $serviceId = $service->slaService->airlineSla->service_id;
-
-        //     $assignedRow = null;
-
-        //     // Handle specific service IDs (37, 38, 57)
-        //     if (in_array($serviceId, [37, 38, 57])) {
-        //         // Assign to a separate row if no suitable row exists
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, [$serviceId]) && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-        //     // Handle overlapping services (e.g., 36 and 56)
-        //     elseif (in_array($serviceId, [36, 56])) {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, [36, 56])) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 // Allow overlapping but respect the 8-hour limit
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-        //     // Handle general services
-        //     else {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             // Skip rows containing restricted service IDs
-        //             if (containsSpecificService($row, [37, 38, 57])) {
-        //                 continue;
-        //             }
-
-        //             $rowTotalTime = calculateRowTotalTime($row);
-        //             $lastService = end($row);
-        //             $lastEndTime = $lastService ? Carbon::parse($lastService->sla_time_out) : null;
-
-        //             // Check gap time and overlap
-        //             if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-
-        //     // Add the service to the row
-        //     $rows[$assignedRow][] = $service;
-
-        //     // Update the database with the row assignment
-        //     DB::table('staff_sequences')
-        //         ->where('id', $service->id)
-        //         ->update(['row' => $assignedRow]);
-        // }
-
-        // echo "Services have been assigned to rows, respecting overlaps, time limits, and constraints for service-specific conditions and gap times.";
-
-
-
-
-        // // Fetch services ordered by flight and time
-        // $services = StaffSequence::with('slaService.airlineSla')
-        //     ->where('row', null)
-        //     ->where('date', $date)
-        //     ->orderBy('sla_time_in')
-        //     ->get();
-
-        // $rows = []; // Array to store row data
-        // $rowCounter = 1; // Start row numbering at 1
-
-        // // Function to calculate the total time for a row, including gaps
-        // function calculateRowTotalTime($row)
-        // {
-        //     $totalTime = 0;
-        //     $lastEndTime = null;
-
-        //     foreach ($row as $service) {
-        //         $startTime = Carbon::parse($service->sla_time_in);
-        //         $endTime = Carbon::parse($service->sla_time_out);
-
-        //         if ($lastEndTime && $startTime->gt($lastEndTime)) {
-        //             $totalTime += $startTime->diffInMinutes($lastEndTime);
-        //         }
-
-        //         $totalTime += $startTime->diffInMinutes($endTime);
-        //         $lastEndTime = $endTime;
-        //     }
-
-        //     return $totalTime / 60; // Convert to hours
-        // }
-
-        // // Function to check for time overlaps
-        // function isOverlap($timeIn, $timeOut, $row)
-        // {
-        //     foreach ($row as $assignedService) {
-        //         $existingIn = Carbon::parse($assignedService->sla_time_in);
-        //         $existingOut = Carbon::parse($assignedService->sla_time_out);
-
-        //         if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // }
-
-        // // Function to check if a row contains services with specific service IDs
-        // function containsSpecificService($row, $serviceIds)
-        // {
-        //     foreach ($row as $service) {
-        //         if (in_array($service->slaService->airlineSla->service_id, $serviceIds)) {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // }
-
-        // // Function to check if a gap exceeds 1 hour
-        // function isGapTooLarge($lastEndTime, $currentStartTime)
-        // {
-        //     return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 60;
-        // }
-
-        // // Assign services to rows
-        // foreach ($services as $service) {
-        //     $timeIn = Carbon::parse($service->sla_time_in);
-        //     $timeOut = Carbon::parse($service->sla_time_out);
-        //     $serviceId = $service->slaService->airlineSla->service_id;
-
-        //     $assignedRow = null;
-
-        //     // Specific handling for service IDs (37, 38, 57)
-        //     if (in_array($serviceId, [37, 38, 57])) {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, [$serviceId]) && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-        //     // Handling for overlapping services (36, 56)
-        //     elseif (in_array($serviceId, [36, 56])) {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, [36, 56])) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-        //     // Handling for general services
-        //     else {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, [37, 38, 57])) {
-        //                 continue;
-        //             }
-
-        //             $rowTotalTime = calculateRowTotalTime($row);
-        //             $lastService = end($row);
-        //             $lastEndTime = $lastService ? Carbon::parse($lastService->sla_time_out) : null;
-
-        //             if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-
-        //     // Assign the service to the row
-        //     $rows[$assignedRow][] = $service;
-
-        //     // Update the database with the row assignment
-        //     DB::table('staff_sequences')
-        //         ->where('id', $service->id)
-        //         ->update(['row' => $assignedRow]);
-        // }
-
-        // echo "Services have been assigned to rows, respecting overlaps, time limits, and constraints.";
-
-
-
-
-        // // Fetch services ordered by flight and time
-        // $services = StaffSequence::with('slaService.airlineSla')
-        //     ->where('row', null)
-        //     ->where('date', $date)
-        //     ->orderBy('sla_time_in')
-        //     ->get();
-
-        // $rows = []; // Array to store row data
-        // $rowCounter = 1; // Start row numbering at 1
-
-        // // Separate services with IDs 38 and 57 for later assignment
+        // // Separate services with IDs 38, 57, and 37 for later assignment
         // $specialServices = $services->filter(function ($service) {
         //     return in_array($service->slaService->airlineSla->service_id, [38, 57]);
         // });
-        // $otherServices = $services->reject(function ($service) {
-        //     return in_array($service->slaService->airlineSla->service_id, [38, 57]);
+        // $service37 = $services->filter(function ($service) {
+        //     return $service->slaService->airlineSla->service_id == 37;
+        // });
+        // $otherServices2 = $services->reject(function ($service) {
+        //     return in_array($service->slaService->airlineSla->service_id, [34, 35, 39, 38, 57, 37]);
+        // });
+        // $otherServices = $services->filter(function ($service) {
+        //     return in_array($service->slaService->airlineSla->service_id, [34, 35, 39]);
         // });
 
         // // Function to calculate the total time for a row, including gaps
@@ -1721,194 +1270,21 @@ class StaffWatchController extends Controller
         //     return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 60;
         // }
 
-        // // Assign general and specific services
-        // foreach ($otherServices as $service) {
-        //     $timeIn = Carbon::parse($service->sla_time_in);
-        //     $timeOut = Carbon::parse($service->sla_time_out);
-        //     $serviceId = $service->slaService->airlineSla->service_id;
-
-        //     $assignedRow = null;
-
-        //     // Specific handling for service IDs (37)
-        //     if ($serviceId == 37) {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, [37]) && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-        //     // Handling for overlapping services (36, 56)
-        //     elseif (in_array($serviceId, [ 56])) {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, [ 56])) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     } elseif (in_array($serviceId, [36])) {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, [36])) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-        //     // Handling for general services
-        //     else {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, [37])) {
-        //                 continue;
-        //             }
-
-        //             $rowTotalTime = calculateRowTotalTime($row);
-        //             $lastService = end($row);
-        //             $lastEndTime = $lastService ? Carbon::parse($lastService->sla_time_out) : null;
-
-        //             if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
-        //             }
-        //         }
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
-        //     }
-
-        //     // Assign the service to the row
-        //     $rows[$assignedRow][] = $service;
-
-        //     // Update the database with the row assignment
-        //     DB::table('staff_sequences')
-        //         ->where('id', $service->id)
-        //         ->update(['row' => $assignedRow]);
-        // }
-
-        // // Assign special services (38, 57) to the last rows
-        // foreach ($specialServices as $service) {
-        //     $assignedRow = $rowCounter++;
-        //     $rows[$assignedRow] = [$service];
-
-        //     DB::table('staff_sequences')
-        //         ->where('id', $service->id)
-        //         ->update(['row' => $assignedRow]);
-        // }
-
-        // echo "Services have been assigned to rows, with special services assigned to the last rows.";
-
-        // // Fetch services ordered by flight and time
-        // $services = StaffSequence::with('slaService.airlineSla')
-        //     ->where('row', null)
-        //     ->where('date', $date)
-        //     ->orderBy('sla_time_in')
-        //     ->orderBy('flight_id')
-        //     ->get();
-
-        // $rows = []; // Array to store row data
-        // $rowCounter = 1; // Start row numbering at 1
-
-        // // Separate services with IDs 38 and 57 for later assignment
-        // $specialServices = $services->filter(function ($service) {
-        //     return in_array($service->slaService->airlineSla->service_id, [38, 57]);
-        // });
-        // $otherServices = $services->reject(function ($service) {
-        //     return in_array($service->slaService->airlineSla->service_id, [38, 57]);
-        // });
-
-        // // Function to calculate the total time for a row, including gaps
-        // function calculateRowTotalTime($row)
+        // function isGapTooLargeForOther($lastEndTime, $currentStartTime)
         // {
-        //     $totalTime = 0;
-        //     $lastEndTime = null;
-
-        //     foreach ($row as $service) {
-        //         $startTime = Carbon::parse($service->sla_time_in);
-        //         $endTime = Carbon::parse($service->sla_time_out);
-
-        //         if ($lastEndTime && $startTime->gt($lastEndTime)) {
-        //             $totalTime += $startTime->diffInMinutes($lastEndTime);
-        //         }
-
-        //         $totalTime += $startTime->diffInMinutes($endTime);
-        //         $lastEndTime = $endTime;
-        //     }
-
-        //     return $totalTime / 60; // Convert to hours
-        // }
-
-        // // Function to check for time overlaps
-        // function isOverlap($timeIn, $timeOut, $row)
-        // {
-        //     foreach ($row as $assignedService) {
-        //         $existingIn = Carbon::parse($assignedService->sla_time_in);
-        //         $existingOut = Carbon::parse($assignedService->sla_time_out);
-
-        //         if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // }
-
-        // // Function to check if a row contains services with specific service IDs
-        // function containsSpecificService($row, $serviceIds)
-        // {
-        //     foreach ($row as $service) {
-        //         if (in_array($service->slaService->airlineSla->service_id, $serviceIds)) {
-        //             return true;
-        //         }
-        //     }
-        //     return false;
-        // }
-
-        // // Function to check if a gap exceeds 1 hour
-        // function isGapTooLarge($lastEndTime, $currentStartTime)
-        // {
-        //     return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 60;
+        //     return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 120;
         // }
 
         // // Function to check if a row contains 5 or more services, specifically for ID 56
         // function isMaxServicesReached($row, $serviceId)
         // {
         //     if ($serviceId == 56) {
-        //         return count($row) >= 4; // Allow no more than 5 services of ID 56 in a row
+        //         return count($row) >= 10; // Allow no more than 5 services of ID 56 in a row
         //     }
         //     return false;
         // }
 
-        // // Assign general and specific services
+        // // Assign general and specific services (other than 38, 57, and 37)
         // foreach ($otherServices as $service) {
         //     $timeIn = Carbon::parse($service->sla_time_in);
         //     $timeOut = Carbon::parse($service->sla_time_out);
@@ -1916,35 +1292,52 @@ class StaffWatchController extends Controller
 
         //     $assignedRow = null;
 
-        //     // Specific handling for service IDs (37)
-        //     if ($serviceId == 37) {
-        //         foreach ($rows as $rowNumber => $row) {
-        //             if (containsSpecificService($row, [37]) && !isOverlap($timeIn, $timeOut, $row)) {
-        //                 $rowTotalTime = calculateRowTotalTime($row);
-        //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+        //     foreach ($rows as $rowNumber => $row) {
 
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
-        //                     $assignedRow = $rowNumber;
-        //                     break;
-        //                 }
+        //         $rowTotalTime = calculateRowTotalTime($row);
+        //         $lastService = end($row);
+        //         $lastEndTime = $lastService ? Carbon::parse($lastService->sla_time_out) : null;
+
+        //         if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
+        //             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+        //             if (($rowTotalTime + $newServiceTime) <= 8) {
+        //                 $assignedRow = $rowNumber;
+        //                 break;
         //             }
         //         }
-        //         if (is_null($assignedRow)) {
-        //             $assignedRow = $rowCounter++;
-        //             $rows[$assignedRow] = [];
-        //         }
         //     }
+        //     if (is_null($assignedRow)) {
+        //         $assignedRow = $rowCounter++;
+        //         $rows[$assignedRow] = [];
+        //     }
+        //     // Assign the service to the row
+        //     $rows[$assignedRow][] = $service;
+
+        //     // Update the database with the row assignment
+        //     DB::table('staff_sequences')
+        //         ->where('id', $service->id)
+        //         ->update(['row' => $assignedRow]);
+        // }
+
+        // foreach ($otherServices2 as $service) {
+        //     $timeIn = Carbon::parse($service->sla_time_in);
+        //     $timeOut = Carbon::parse($service->sla_time_out);
+        //     $serviceId = $service->slaService->airlineSla->service_id;
+        //     $assignedRow = null;
+
         //     // Handling for overlapping services (36, 56)
-        //     elseif (in_array($serviceId, [56])) {
+        //     if (in_array($serviceId, [56])) {
         //         $assignedRow = null;
 
         //         // Try to find a row that contains a service of ID 56 but not exceeding 5 services
         //         foreach ($rows as $rowNumber => $row) {
-        //             if (!containsSpecificService($row, [37]) && isOverlap($timeIn, $timeOut, $row) && !isMaxServicesReached($row, $serviceId)) {
+        //             if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56])) {
+        //                 //if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56]) && !isMaxServicesReached($row, $serviceId)) {
         //                 $rowTotalTime = calculateRowTotalTime($row);
         //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
-        //                 if (($rowTotalTime + $newServiceTime) <= 8) {
+        //                 if (($rowTotalTime + $newServiceTime) <= 10) {
         //                     $assignedRow = $rowNumber;
         //                     break;
         //                 }
@@ -1984,7 +1377,7 @@ class StaffWatchController extends Controller
         //             $lastService = end($row);
         //             $lastEndTime = $lastService ? Carbon::parse($lastService->sla_time_out) : null;
 
-        //             if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
+        //             if (!isGapTooLargeForOther($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
         //                 $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
         //                 if (($rowTotalTime + $newServiceTime) <= 8) {
@@ -2008,277 +1401,132 @@ class StaffWatchController extends Controller
         //         ->update(['row' => $assignedRow]);
         // }
 
+        // // Assign service 37 at the end using the same logic as before
+        // foreach ($service37 as $service) {
+        //     $timeIn = Carbon::parse($service->sla_time_in);
+        //     $timeOut = Carbon::parse($service->sla_time_out);
+        //     $assignedRow = null;
+
+        //     // Check for already assigned rows for 37 services
+        //     foreach ($rows as $rowNumber => $row) {
+        //         if (containsSpecificService($row, [37]) && !isOverlap($timeIn, $timeOut, $row)) {
+        //             $rowTotalTime = calculateRowTotalTime($row);
+        //             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
+
+        //             if (($rowTotalTime + $newServiceTime) <= 16) {
+        //                 $assignedRow = $rowNumber;
+        //                 break;
+        //             }
+        //         }
+        //     }
+
+        //     // If no row found, create a new one
+        //     if (is_null($assignedRow)) {
+        //         $assignedRow = $rowCounter++;
+        //         $rows[$assignedRow] = [];
+        //     }
+
+        //     // Assign the service to the row
+        //     $rows[$assignedRow][] = $service;
+
+        //     // Update the database with the row assignment
+        //     DB::table('staff_sequences')
+        //         ->where('id', $service->id)
+        //         ->update(['row' => $assignedRow]);
+        // }
+
         // // Assign special services (38, 57) to the last rows
+        // // foreach ($specialServices as $service) {
+        // //     $assignedRow = $rowCounter++;
+        // //     $rows[$assignedRow] = [$service];
+
+        // //     DB::table('staff_sequences')
+        // //         ->where('id', $service->id)
+        // //         ->update(['row' => $assignedRow]);
+        // // }
+
+
+
+        // //  / Assign service 37 at the end using the same logic as before
         // foreach ($specialServices as $service) {
-        //     $assignedRow = $rowCounter++;
-        //     $rows[$assignedRow] = [$service];
+        //     $timeIn = Carbon::parse($service->sla_time_in);
+        //     $timeOut = Carbon::parse($service->sla_time_out);
+        //     $assignedRow = null;
 
-        //     DB::table('staff_sequences')
-        //         ->where('id', $service->id)
-        //         ->update(['row' => $assignedRow]);
-        // }
+        //     // Check for already assigned rows for 37 services
+        //     foreach ($rows as $rowNumber => $row) {
+        //         if (containsSpecificService($row, [38, 57]) && !isOverlap($timeIn, $timeOut, $row)) {
+        //             $rowTotalTime = calculateRowTotalTime($row);
+        //             $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
 
-        // echo "Services have been assigned to rows, with special services assigned to the last rows, and ID 56 services limited to 5 per row.";
+        //             if (($rowTotalTime + $newServiceTime) <= 12) {
+        //                 $assignedRow = $rowNumber;
+        //                 break;
+        //             }
+        //         }
+        //     }
 
+        //     // If no row found, create a new one
+        //     if (is_null($assignedRow)) {
+        //         $assignedRow = $rowCounter++;
+        //         $rows[$assignedRow] = [];
+        //     }
 
+        //     // Assign the service to the row
+        //     $rows[$assignedRow][] = $service;
 
-
-        
-        // Fetch services ordered by flight and time
-        $services = StaffSequence::with('slaService.airlineSla')
-            ->where('row', null)
-            ->where('date', $date)
-            ->get();
-            $services = $services->sortBy(function ($service) {
-                return [
-                    Carbon::parse($service->sla_time_in),         // Sort by sla_time_in
-                    $service->flight_id,                          // Sort by flight_id
-                    $service->slaService->airlineSla->services->position??50,  // Sort by service_id
-                ];
-            });
-
-        $rows = []; // Array to store row data
-        $rowCounter = 1; // Start row numbering at 1
-
-        // Separate services with IDs 38, 57, and 37 for later assignment
-        $specialServices = $services->filter(function ($service) {
-            return in_array($service->slaService->airlineSla->service_id, [38, 57]);
-        });
-        $service37 = $services->filter(function ($service) {
-            return $service->slaService->airlineSla->service_id == 37;
-        });
-        $otherServices = $services->reject(function ($service) {
-            return in_array($service->slaService->airlineSla->service_id, [38, 57, 37]);
-        });
-
-        // Function to calculate the total time for a row, including gaps
-        function calculateRowTotalTime($row)
-        {
-            $totalTime = 0;
-            $lastEndTime = null;
-
-            foreach ($row as $service) {
-                $startTime = Carbon::parse($service->sla_time_in);
-                $endTime = Carbon::parse($service->sla_time_out);
-
-                if ($lastEndTime && $startTime->gt($lastEndTime)) {
-                    $totalTime += $startTime->diffInMinutes($lastEndTime);
-                }
-
-                $totalTime += $startTime->diffInMinutes($endTime);
-                $lastEndTime = $endTime;
-            }
-
-            return $totalTime / 60; // Convert to hours
-        }
-
-        // Function to check for time overlaps
-        function isOverlap($timeIn, $timeOut, $row)
-        {
-            foreach ($row as $assignedService) {
-                $existingIn = Carbon::parse($assignedService->sla_time_in);
-                $existingOut = Carbon::parse($assignedService->sla_time_out);
-
-                if ($timeIn->lt($existingOut) && $timeOut->gt($existingIn)) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        // Function to check if a row contains services with specific service IDs
-        function containsSpecificService($row, $serviceIds)
-        {
-            foreach ($row as $service) {
-                if (in_array($service->slaService->airlineSla->service_id, $serviceIds)) {
-                    return true;
-                }
-            }
-            return false;
-        }
-
-        // Function to check if a gap exceeds 1 hour
-        function isGapTooLarge($lastEndTime, $currentStartTime)
-        {
-            return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 120;
-        }
-
-        // Function to check if a row contains 5 or more services, specifically for ID 56
-        function isMaxServicesReached($row, $serviceId)
-        {
-            if ($serviceId == 56) {
-                return count($row) >= 10; // Allow no more than 5 services of ID 56 in a row
-            }
-            return false;
-        }
-
-        // Assign general and specific services (other than 38, 57, and 37)
-        foreach ($otherServices as $service) {
-            $timeIn = Carbon::parse($service->sla_time_in);
-            $timeOut = Carbon::parse($service->sla_time_out);
-            $serviceId = $service->slaService->airlineSla->service_id;
-
-            $assignedRow = null;
-
-            // Handling for overlapping services (36, 56)
-            if (in_array($serviceId, [56])) {
-                $assignedRow = null;
-
-                // Try to find a row that contains a service of ID 56 but not exceeding 5 services
-                foreach ($rows as $rowNumber => $row) {
-                    if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56])) {
-                    //if (!containsSpecificService($row, [34, 35]) &&  containsSpecificService($row, [56]) && !isMaxServicesReached($row, $serviceId)) {
-                        $rowTotalTime = calculateRowTotalTime($row);
-                        $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-                        if (($rowTotalTime + $newServiceTime) <= 10) {
-                            $assignedRow = $rowNumber;
-                            break;
-                        }
-                    }
-                }
-
-                // If no row found, create a new one
-                if (is_null($assignedRow)) {
-                    $assignedRow = $rowCounter++;
-                    $rows[$assignedRow] = [];
-                }
-            } elseif (in_array($serviceId, [36])) {
-                foreach ($rows as $rowNumber => $row) {
-                    if (containsSpecificService($row, [36])) {
-                        $rowTotalTime = calculateRowTotalTime($row);
-                        $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-                        if (($rowTotalTime + $newServiceTime) <= 8) {
-                            $assignedRow = $rowNumber;
-                            break;
-                        }
-                    }
-                }
-                if (is_null($assignedRow)) {
-                    $assignedRow = $rowCounter++;
-                    $rows[$assignedRow] = [];
-                }
-            }
-            // Handling for general services (other than 37, 36, 56)
-            else {
-                foreach ($rows as $rowNumber => $row) {
-                    if (containsSpecificService($row, [37])) {
-                        continue;
-                    }
-
-                    $rowTotalTime = calculateRowTotalTime($row);
-                    $lastService = end($row);
-                    $lastEndTime = $lastService ? Carbon::parse($lastService->sla_time_out) : null;
-
-                    if (!isGapTooLarge($lastEndTime, $timeIn) && !isOverlap($timeIn, $timeOut, $row)) {
-                        $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-                        if (($rowTotalTime + $newServiceTime) <= 8) {
-                            $assignedRow = $rowNumber;
-                            break;
-                        }
-                    }
-                }
-                if (is_null($assignedRow)) {
-                    $assignedRow = $rowCounter++;
-                    $rows[$assignedRow] = [];
-                }
-            }
-
-            // Assign the service to the row
-            $rows[$assignedRow][] = $service;
-
-            // Update the database with the row assignment
-            DB::table('staff_sequences')
-                ->where('id', $service->id)
-                ->update(['row' => $assignedRow]);
-        }
-
-        // Assign service 37 at the end using the same logic as before
-        foreach ($service37 as $service) {
-            $timeIn = Carbon::parse($service->sla_time_in);
-            $timeOut = Carbon::parse($service->sla_time_out);
-            $assignedRow = null;
-
-            // Check for already assigned rows for 37 services
-            foreach ($rows as $rowNumber => $row) {
-                if (containsSpecificService($row, [37]) && !isOverlap($timeIn, $timeOut, $row)) {
-                    $rowTotalTime = calculateRowTotalTime($row);
-                    $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-                    if (($rowTotalTime + $newServiceTime) <= 16) {
-                        $assignedRow = $rowNumber;
-                        break;
-                    }
-                }
-            }
-
-            // If no row found, create a new one
-            if (is_null($assignedRow)) {
-                $assignedRow = $rowCounter++;
-                $rows[$assignedRow] = [];
-            }
-
-            // Assign the service to the row
-            $rows[$assignedRow][] = $service;
-
-            // Update the database with the row assignment
-            DB::table('staff_sequences')
-            ->where('id', $service->id)
-                ->update(['row' => $assignedRow]);
-        }
-
-        // Assign special services (38, 57) to the last rows
-        // foreach ($specialServices as $service) {
-        //     $assignedRow = $rowCounter++;
-        //     $rows[$assignedRow] = [$service];
-
+        //     // Update the database with the row assignment
         //     DB::table('staff_sequences')
         //         ->where('id', $service->id)
         //         ->update(['row' => $assignedRow]);
         // }
 
 
+        // echo "Services have been assigned to rows.";
+        // //echo "Services have been assigned to rows, with special services assigned to the last rows, and ID 37 assigned to the end with all its specific logic.";
 
-      //  / Assign service 37 at the end using the same logic as before
-        foreach ($specialServices as $service) {
-            $timeIn = Carbon::parse($service->sla_time_in);
-            $timeOut = Carbon::parse($service->sla_time_out);
-            $assignedRow = null;
-
-            // Check for already assigned rows for 37 services
-            foreach ($rows as $rowNumber => $row) {
-                if (containsSpecificService($row, [38, 57]) && !isOverlap($timeIn, $timeOut, $row)) {
-                    $rowTotalTime = calculateRowTotalTime($row);
-                    $newServiceTime = $timeIn->diffInMinutes($timeOut) / 60;
-
-                    if (($rowTotalTime + $newServiceTime) <= 12) {
-                        $assignedRow = $rowNumber;
-                        break;
-                    }
-                }
-            }
-
-            // If no row found, create a new one
-            if (is_null($assignedRow)) {
-                $assignedRow = $rowCounter++;
-                $rows[$assignedRow] = [];
-            }
-
-            // Assign the service to the row
-            $rows[$assignedRow][] = $service;
-
-            // Update the database with the row assignment
-            DB::table('staff_sequences')
-            ->where('id', $service->id)
-                ->update(['row' => $assignedRow]);
-        }
-        
-
-        echo "Services have been assigned to rows, with special services assigned to the last rows, and ID 37 assigned to the end with all its specific logic.";
+    }
+    
+    public function changeRow(Request $request){
+        $request->validate([
+            'staff_sequences_id' => 'required',
+            'row' => 'required',
+            'date' => 'required',
+            'airport_id' => 'required',
+        ]);
 
 
+        $startDate              = Carbon::parse($request->get('date'));
+        $endDate                = Carbon::parse($request->get('date'));
+        $jsonData               = [];
+        $airport_id             = $request->get('airport_id');
+        $row                    = $request->get('row');
+        $staff_sequences_id                    = $request->get('staff_sequences_id');
 
- }   
+        $lines = StaffSequence::where('is_active', 1)
+                        ->where('airport_id', $airport_id)
+                        ->where('row', '!=', null)
+                        ->select('row')
+                        ->whereBetween('date', [$startDate, $endDate])
+                        ->groupBy('row')
+                        ->orderBy('row')
+                        ->get();
+        return view('pages.staff-sequence.modals.change_line', compact('lines', 'row', 'staff_sequences_id'));
+    }
+
+
+    public function changeRowUpdate(Request $request)
+    { 
+        $request->validate([
+            'staff_sequences_id' => 'required',
+            'row_number' => 'required',
+        ]);
+
+        $id   = $request->get('staff_sequences_id');
+        $row  = $request->get('row_number');
+
+        $lines = StaffSequence::where('id', $id)->update(['row' => $row]);
+        return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
+    }
+    
 }

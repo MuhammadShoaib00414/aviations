@@ -62,7 +62,7 @@
         </div>
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
-                <div class="d-flex justify-content-end pe-0">
+                <div class="d-flex justify-content-end pe-6">
                     <button type="submit"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-6"
                         fdprocessedid="8vi54g" id="reset-button">
@@ -687,9 +687,9 @@ $(document).on('click', '.uploadDocument', function() {
                                 if (row.resource_name && data && data !== 'N/A') {
                                     return `
                           <div class="btn-group btn-group-sm" role="group">
-                              <button class="greenBtn w-45px viewDocument rounded-start" data-url="${data}">View</button>
+                              <button class="greenBtn w-45px viewDocument" data-url="${data}">View</button>
                               <button class="editBtn w-45px editDocument" data-id="${row.id}">Edit</button>
-                              <button class="deleteBtn w-45px deleteDocument rounded-end" data-id="${row.id}">Delete</button>
+                              <button class="deleteBtn w-45px deleteDocument" data-id="${row.id}">Delete</button>
                           </div>`;
                                 } else if (row.resource_name) {
                                     return `<button class="blueBtn rounded uploadDocument" data-id="${row.id}">Upload</button>`;
@@ -806,9 +806,15 @@ $(document).on('click', '.viewDocument', function() {
             $('#commentsTable').on('click', '.deleteDocument', function() {
                 const id = $(this).data('id'); // Get the asset ID from the button's data-id attribute
 
-                // Confirm deletion
-                if (confirm('Are you sure you want to delete this asset?')) {
-                    // Send AJAX request to delete the asset
+                Swal.fire({
+        title: 'Are you sure?',
+        text: 'This action cannot be undone!',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonText: 'Yes, delete it!',
+    }).then((result) => {
+        if (result.isConfirmed) {
+
                     $.ajax({
                         url: `/comments-assign/${id}/delete-document`, // Your API endpoint for deleting assets
                         type: 'DELETE',
@@ -829,6 +835,7 @@ $(document).on('click', '.viewDocument', function() {
                         }
                     });
                 }
+            });
             });
 </script>
 

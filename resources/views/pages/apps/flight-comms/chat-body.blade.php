@@ -20,11 +20,26 @@
 
             <div class="chat-message text text-dark">
                 @if($sameName != $sub->user?->name)
-                    <div class="name text-end" style="border-bottom:1px solid #93BAF9 !important;margin-bottom: 3px; padding-top: 3px;padding-bottom: 3px;font-size: 11px!important">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</div>
+                    @if(!empty($sub->message_from))
+                        <div  style="border-bottom:1px solid #93BAF9 !important;">
+                                <span class="messageFrom">{{$sub->message_from}}</span>
+
+                                <span class="name text-end" style="padding-top: 5px;font-size: 11px!important;float: right;">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</span>
+                        </div>
+                    @else
+                        <div class="name text-end" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</div>
+                    @endif
                     @php
                         $sameName = $sub->user?->name
                     @endphp
+                @else
+                    @if(!empty($sub->message_from))
+                        <div style="padding-left: .25rem!important;">
+                            <span class="messageFrom">{{$sub->message_from}}</span>
+                        </div>
+                    @endif
                 @endif
+
 
                 {{-- Display the attachment --}}
                 @if(!empty($sub->file_name))
@@ -70,7 +85,7 @@
     @else
         @if(!empty($sub->file_name)  || !empty($sub->message) || !empty($sub->other))
             <div class="answer left text-start float-start">
-                
+
                 <div class="avatar h-30px w-30px d-flex justify-content-center align-items-center rounded-circle" style="background-color: #FFF4E8; color: #071437;border: 1px solid #bcbaae; font-weight: bold;">
                     @if($sub->user?->image)
                         <img src="{{ $sub->user->image }}" class="rounded-circle" alt="{{ $sub->user?->name }}">
@@ -84,13 +99,37 @@
                     <div class="status online"></div>
                 </div>
 
-                <div class="text text-dark">
+                <div class="chat-message text text-dark">
+
+                    @if($sameName != $sub->user?->name)
+                        @if(!empty($sub->message_from))
+                            <div  style="border-bottom: 1px solid #93BAF9 !important;height: 28px;">
+                                <span style="float:right" class="messageFromLeft">{{$sub->message_from}}</span>
+
+                                <span class="name text-start" style="padding-top: 5px;font-size: 11px!important;float: left;">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</span>
+                            </div>
+                        @else
+                            <div class="name text-start" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</div>
+                        @endif
+                        @php
+                            $sameName = $sub->user?->name
+                        @endphp
+                    @else
+                        @if(!empty($sub->message_from))
+                            <div style="float:right">
+                                <span class="messageFromLeft">{{$sub->message_from}}</span>
+                            </div>
+                        @endif
+                    @endif
+
+                    {{--
                     @if($sameName != $sub->user?->name)
                         <div class="name text-start" style="border-bottom:1px solid #bcbaae !important;margin-bottom: 3px; padding-top: 3px;padding-bottom: 3px;font-size: 11px!important">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</div>
                         @php
                             $sameName = $sub->user?->name
                         @endphp
                     @endif
+                    --}}
 
                     {{-- Display the attachment --}}
                     @if(!empty($sub->file_name))

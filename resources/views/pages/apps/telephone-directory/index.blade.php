@@ -97,6 +97,63 @@
                         </tbody>
                     </table>
                 </div>
+                <form id="addAirlineNumberForm">
+                    @csrf
+                    <div class="modal-body py-2">
+                        <div class="row">
+                            <input type="hidden" name="telephone_id" id="telephoneId">
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Airline</label>
+                                <div class="input-group">
+                                    <select class="input rounded h-25px" data-control="select2"
+                                        data-close-on-select="true" data-placeholder="Select Airline"
+                                        data-allow-clear="true" id="airline_id" name="airline_id">
+                                        <option value=""></option>
+                                        @if (isset($airlines))
+                                            @foreach ($airlines as $airline)
+                                                <option value="{{ $airline->id }}">
+                                                    {{ $airline->iata }} | {{ $airline->icao }} |
+                                                    {{ $airline->name }}
+                                                </option>
+                                            @endforeach
+                                        @else
+                                            <p>No airlines available.</p>
+                                        @endif
+
+
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Location</label>
+                                <input required type="text" name="location" class="input rounded">
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Department</label>
+                                <select name="department_id" class="input rounded" id="departments">
+                                    @foreach ($departments as $department)
+                                        <option value="{{ $department->id }}">
+                                            {{ $department->name }}
+                                        </option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Phone</label>
+                                <input required type="text" name="phone_number" class="input rounded">
+                            </div>
+                            <div class="col-sm-12 d-flex mt-4">
+                                <label class="w-175px">Email</label>
+                                <input required type="email" name="email" class="input rounded">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer pt-0">
+                        <button type="submit"
+                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"
+                            id="btnSubmit">Save<i class="fa-save fa-solid"></i></button>
+                    </div>
+                </form>
             </div>
         @elseif (($tab ?? '') === 'airport')
             <div class="tab-pane fade tableStandard" id="AirportTab" role="tabpanel" aria-labelledby="flightsTab-tab">
@@ -212,63 +269,7 @@
                         <span class="fs-3 pt-0" aria-hidden="true">×</span>
                     </button>
                 </div>
-                <form id="addAirlineNumberForm">
-                    @csrf
-                    <div class="modal-body py-2">
-                        <div class="row">
-                            <input type="hidden" name="telephone_id" id="telephoneId">
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Airline</label>
-                                <div class="input-group">
-                                    <select class="input rounded h-25px" data-control="select2"
-                                        data-close-on-select="true" data-placeholder="Select Airline"
-                                        data-allow-clear="true" id="airline_id" name="airline_id">
-                                        <option value=""></option>
-                                        @if (isset($airlines))
-                                            @foreach ($airlines as $airline)
-                                                <option value="{{ $airline->id }}">
-                                                    {{ $airline->iata }} | {{ $airline->icao }} |
-                                                    {{ $airline->name }}
-                                                </option>
-                                            @endforeach
-                                        @else
-                                            <p>No airlines available.</p>
-                                        @endif
-
-
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Location</label>
-                                <input required type="text" name="location" class="input rounded">
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Department</label>
-                                <select name="department_id" class="input rounded" id="departments">
-                                    @foreach ($departments as $department)
-                                        <option value="{{ $department->id }}">
-                                            {{ $department->name }}
-                                        </option>
-                                    @endforeach
-                                </select>
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Phone</label>
-                                <input required type="text" name="phone_number" class="input rounded">
-                            </div>
-                            <div class="col-sm-12 d-flex mt-4">
-                                <label class="w-175px">Email</label>
-                                <input required type="email" name="email" class="input rounded">
-                            </div>
-                        </div>
-                    </div>
-                    <div class="modal-footer pt-0">
-                        <button type="submit"
-                            class="submitButton h-30px submitButton-green d-flex justify-content-between align-items-center"
-                            id="btnSubmit">Save<i class="fa-save fa-solid"></i></button>
-                    </div>
-                </form>
+               
 
             </div>
         </div>
@@ -467,7 +468,6 @@
 
 </x-default-layout>
 @push('scripts')
-    <script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
     <script>
         $(document).ready(function() {
             $("#addAirlineNumberForm").submit(function(event) {
@@ -475,7 +475,7 @@
 
                 // Prepare the form data
                 var form = $("#addAirlineNumberForm")[0];
-                var formData = new FormData(form);
+                var data = new FormData(form);
 
                 $("#btnSubmit").prop("disabled",
                     true); // Disable the submit button to prevent duplicate submissions

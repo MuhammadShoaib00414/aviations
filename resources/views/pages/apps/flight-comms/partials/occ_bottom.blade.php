@@ -1,32 +1,26 @@
 
 <div class="tab-pane fade bg-color-white editable_div" id="occ" role="tabpanel">
                         <div class="row mt-2">
-{{--                            <div class="col d-flex">--}}
-{{--                                <label class="pe-3">DATE</label>--}}
-{{--                                <div class="input-group mb-4">--}}
-{{--                                    <input class="datepicker input rounded h-25px"--}}
-{{--                                           id="occ_date">--}}
-{{--                                </div>--}}
-{{--                            </div>--}}
-                            <div class="col d-flex">
+
+                            <div class="col-lg-2 d-flex">
                                 <label class="pe-3">From</label>
                                 <div class="input-group mb-4">
                                     <input class="datepicker input rounded h-25px"
                                            id="occ_from">
                                 </div>
                             </div>
-                            <div class="col d-flex">
+                            <div class="col-lg-2 d-flex">
                                 <label class="pe-3">To</label>
                                 <div class="input-group mb-4">
                                     <input class="datepicker input rounded h-25px"
                                            id="occ_to">
                                 </div>
                             </div>
-                            <div class="col">
+                            <div class="col-lg-2 ">
                                 <div class="input-group mb-4">
-                                    <select class="input rounded h-25px multiselect" id="occ_airline_id" name="airline_ids[]"
-                                            multiple>
-
+                                    <select class="input rounded h-25px" id="occ_airline_id" name="airline_ids"
+                                            data-control="select2">
+                                        <option value="" disabled selected>Select</option>
                                         @foreach ($airlines as $airline)
                                             <option value="{{ $airline->id }}">
                                                 {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
@@ -37,7 +31,19 @@
                                     <label class="user-label">Select Airline</label>
                                 </div>
                             </div>
-                            <div class="col">
+
+                            <div class="col-lg-2 ">
+                                <div class="input-group mb-4">
+                                    <select class="input rounded h-25px multiselect" id="occ_flight_no_id" name="flight_no_id[]"
+                                        multiple>
+
+
+                                    </select>
+
+                                    <label class="user-label">Select Flight Number</label>
+                                </div>
+                            </div>
+                            <div class="col-lg-2 ">
                                 <div class="input-group mb-4">
                                     <select class="input rounded h-25px multiselect" id="occ_airport_id" name="airport_ids[]"
                                             multiple>
@@ -51,7 +57,7 @@
                                     <label class="user-label">Select Airport</label>
                                 </div>
                             </div>
-                            <div class="col">
+                            <div class="col-lg-2 ">
                                 <div class="input-group mb-4">
                                     <select type="text" name="text" autocomplete="off" class="input rounded"
                                             data-control="select2" id="occ_type">
@@ -86,7 +92,11 @@
 
     $(document).ready(function() {
 
-        $('#occ_airline_id').multiselect({
+        $('#occ_airline_id').select2({
+
+        });
+
+        $('#occ_flight_no_id').multiselect({
             columns: 1,
             texts: {
                 placeholder: 'Select',
@@ -111,7 +121,42 @@
         $('#occ_type').select2({
         });
 
+        $(document).on("change", "#occ_airline_id", function() {
+            var airline_id = $(this).val();
+            var request;
+            var requestData = {
+                type: "GET",
+                dataType: "JSON",
+                url: baseUrl + "/get-flight-number-by-airline",
+                data: {
+                    "airline_id": airline_id
+                }
+            };
 
+            request = $.ajax(requestData);
+            request.done(function(response) {
+                if (response && response.length) {
+                    $('#occ_flight_no_id').empty();
+
+                    response.forEach(function (flight) {
+                        let flightInfo = flight.flight_info; // Process as needed
+
+                        let option = $('<option>', {
+                            value: flight.id,
+                            text: flightInfo
+                        });
+
+                        $('#occ_flight_no_id').append(option);
+                    });
+
+
+                    $('#occ_flight_no_id').multiselect('reload');
+                }
+            });
+            request.fail(function(jqXHR, textStatus) {
+                console.log(textStatus);
+            });
+        });
 
 
     });
@@ -122,4 +167,6 @@
         closeOnDateSelect: true,
         timepicker:false,
     });
+
+
 </script>

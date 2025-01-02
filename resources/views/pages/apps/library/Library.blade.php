@@ -781,7 +781,7 @@
             function destroy_document(libraryId) {
                 if (confirm('Are you sure you want to delete this document?')) {
                     var url = '{{ route("admin.documents.destroy", ":libraryId") }}'.replace(':libraryId', libraryId);
-                    console.log('Request URL:', url);
+
 
                     $.ajax({
                         type: 'DELETE',

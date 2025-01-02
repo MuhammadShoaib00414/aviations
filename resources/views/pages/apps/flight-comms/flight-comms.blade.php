@@ -21,485 +21,16 @@
                 position: absolute;
                 bottom: 60px;
             }
-        }
-        .scroller {
-            max-height: 500px;
-            overflow-y: scroll
-        }
-        .darkBlueBtnHover {
-            background-color: #2e4362 !important;
-            background-color: #2e4362 !important;
-            /*            border: 2px solid #032e66 !important;*/
-        }
-        /*****************CHAT BODY *******************/
-        .chat-body .answer.left {
-            padding: 0 0 10px 50px;
-        }
-        .chat-body .answer {
-            position: relative;
-/*            min-width: 315px;*/
-/*            max-width: 600px;*/
-            overflow: hidden;
-            clear: both;
-        }
-        .chat-body .answer.left .avatar {
-            left: 0;
-        }
-        .chat .avatar {
-            position: absolute;
-        }
-        .chat .avatar img {
-            display: block;
-            height: 100%;
-        }
-        .chat-body .answer.left .name {
-            font-size: 13px;
-            line-height: 13px;
-            color: #c38045 !important;
-        }
-        .chat-body .answer.right .name {
-            font-size: 13px;
-            line-height: 13px;
-            color: #cf9561 !important;
-        }
-        .chat-body .answer.left .avatar .status {
-            right: 4px;
-        }
-        .chat-body .answer .avatar .status {
-            bottom: 0;
-        }
-        .chat-body .answer.left .text {
-            background: #FFF4E8;
-            border-radius: 0px 8px 8px 8px;
-/*            min-width: 400px;*/
-            text-align: left !important
-        }
-        .chat-body .answer .text {
-            padding: 2px 10px;
-            font-size: 14px;
-            line-height: 20px;
-            position: relative;
-        }
-        .chat-body .answer.left .text:before {
-            left: -11px;
-            top: 0;
-            border-right-color: #FFF4E8;
-            border-right-width: 13px;
-        }
-        .chat-body .answer .text:before {
-            content: '';
-            display: block;
-            position: absolute;
-            border: 0px solid transparent;
-            border-bottom-width: 16px;
-        }
-        .chat-body .answer.left .time {
-            color: #1469f2 !important
-        }
-        .chat-body .answer .time {
-            line-height: 14px;
-            position: relative;
-            padding-bottom: 1px;
-            margin-top: 4px;
-            font-size: 12px
-        }
-        .card .card-body {
-            padding: 0.5rem 0.25rem ;
-        }
-        .chat-body .answer.right {
-            padding: 0 50px 10px 0;
-        }
-        .chat-body .answer.right .name,
-        .chat-body .answer.right .time {
-            color: #0808af !important
-        }
-        .chat-body .answer.right .avatar {
-            right: 0;
-        }
-        .chat-body .answer.right .avatar .status {
-            left: 4px;
-        }
-        .chat-body .answer.right .text {
-            background: #E6F6FE;
-            border-radius: 8px 0px 8px 8px;
-            /*max-width: 500px;
-            min-width: 315px;*/
-            text-align: left !important
-        }
-        .chat-body .answer.right .text:before {
-            right: -9px;
-            top: 0;
-            border-left-color: #E6F6FE;
-            border-left-width: 10px;
-        }
-        .chat-body .answer.right .time {
-            padding-right: 12px;
-            color: #ffff;
-        }
-        .appendme .answer {
-            position: relative;
-            max-width: 600px;
-            overflow: hidden;
-            clear: both;
-        }
-        .appendme .answer.left .avatar {
-            left: 0;
-        }
-        .appendme .answer .avatar {
-            bottom: 36px;
-        }
-        .card .appendme {
-            padding: 0.5rem 0.25rem !important;
-        }
-        .appendme .answer.right {
-            padding: 0 58px 10px 0;
-        }
-        .appendme .answer.right .name,
-        .appendme .answer.right .time {
-            color: navy !important
-        }
-        .appendme .answer.right .avatar {
-            right: 0;
-        }
-        .appendme .answer.right .avatar .status {
-            left: 4px;
-        }
-        .appendme .answer.right .text {
-            background: #e9f2ff;
-            border-radius: 8px 8px 0 8px;
-        }
-        .appendme .answer.right .text:before {
-            right: -30px;
-            border-left-color: #e9f2ff;
-            border-left-width: 12px;
-        }
-        .appendme .answer.right .time {
-            padding-right: 12px;
-            color: #ffff;
-        }
-        /* End Appending */
 
-        .scroll-y.me-n5.pe-5.h-300px.h-lg-auto {
-            max-height: 244px !important;
-        }
-        .scroll-y.me-n5.h-200px.h-lg-auto.mh-500px{
-            /*            flex-grow: 1;*/
-            /*  overflow-y: auto;*/
-              max-height: 73vh!important;
-        }
-        /**************ADD FORM ***************/
-        .timeline.timeline-5 .timeline-items .timeline-item {
-            position: relative;
-        }
-        .chat-datetime{
-            font-size:10px!important;
-        }
-        .message-text {
-            font-size:12px!important;
-        }
-        /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
-            content: "";
-            position: absolute;
-            width: 6px;
-            min-height: 46px;
-            background-color: #0040ff;
-            top: 0px;
-            left: 0px;
-        }*/
-        .w-350px {
-            width:370xp!important;
-        }
-        .timeline-desc.mt-1.w-370px.defaultLine::before{
-            content: "";
-            position: absolute;
-            width: 7px;
-            min-height: 48px;
-            background-color: #ffffff;
-            border:1px solid #ebecee;
-            top: 0px;
-            left: 0px;
-        }
-
-        .timeline-desc.mt-1.cancelled.defaultLine::before{
-            content: "";
-            position: absolute;
-            width: 7px;
-            min-height: 67px;
-            background-color: #ffffff;
-            border:1px solid #ebecee;
-            top: 0px;
-            left: 0px;
-        }
-
-        .timeline-desc.mt-1.w-370px.lightGrayLine::before{
-            content: "";
-            position: absolute;
-            width: 7px;
-            min-height: 48px;
-            background-color: #959595;
-            border:1px solid #ebecee;
-            top: 0px;
-            left: 0px;
-        }
-
-        .timeline-desc.mt-1.cancelled.lightGrayLine::before{
-            content: "";
-            position: absolute;
-            width: 7px;
-            min-height: 67px;
-            background-color: #959595;
-            border:1px solid #ebecee;
-            top: 0px;
-            left: 0px;
-        }
-
-        .timeline-desc.mt-1.w-370px.redLine::before{
-            content: "";
-            position: absolute;
-            width: 7px;
-            min-height: 48px;
-            background-color: #eb2226;
-            border:1px solid #ebecee;
-            top: 0px;
-            left: 0px;
-        }
-
-        .timeline-desc.mt-1.cancelled.redLine::before{
-            content: "";
-            position: absolute;
-            width: 7px;
-            min-height: 67px;
-            background-color: #eb2226;
-            border:1px solid #ebecee;
-            top: 0px;
-            left: 0px;
-        }
-
-        .timeline-desc.mt-1.w-370px.greenLine::before{
-            content: "";
-            position: absolute;
-            width: 7px;
-            min-height: 48px;
-            background-color: rgb(12, 175, 85)!important;
-            border:1px solid #ebecee;
-            top: 0px;
-            left: 0px;
-        }
-
-        .timeline-desc.mt-1.cancelled.greenLine::before{
-            content: "";
-            position: absolute;
-            width: 7px;
-            min-height: 67px;
-            background-color: rgb(12, 175, 85)!important;
-            border:1px solid #ebecee;
-            top: 0px;
-            left: 0px;
-        }
-
-
-        .timeline.timeline-5 .timeline-items .timeline-item .timeline-desc.timeline-desc-light-primary::before {
-            background-color: #ff0000;
-        }
-        .timeline.timeline-5 .timeline-items .timeline-item:last-child{
-            border-bottom: 1px solid lightgray;
-        }
-
-        .timeline.timeline-5 .timeline-items .timeline-item:last-child {
-            border-left-color: transparent;
-            padding-bottom: 0;
-        }
-        .input-group-sm>.input-group-text {
-            border-radius: 0.425rem;
-            font-size: .95rem;
-            padding: 0.15rem 0.55rem;
-        }
-        button.btn.m-btn--pill.m-btn--air.btn-flex.fw-bold.btn-sm.m-btn.m-btn--custom {
-            padding: 5px 10px 5px 10px !important;
-        }
-        /* ------------------------------------------------------------------I Start */
-        #arr .form-group input {
-            width: 58%
-        }
-        #loading-fleetwatch-data {
-            font-size: 11px;
-            color: rgb(95, 95, 95);
-            margin-left: 20px;
-            display: none;
-        }
-        .leftPanelPinkBtn {
-            background-color: #f28d9e !important
-        }
-        .default-label-staff {
-            font-size: 10px !important;
-            color: white;
-            padding: 1px 3px 1px 3px;
-            border-radius: 2px;
-        }
-        .label-warning-slaStaff {
-            background-color: #FF680B !important;
-        }
-        .label-warning-PlnStaff {
-            background-color: #00ab21 !important;
-        }
-        .label-warning-ActStaff {
-            background-color: #007bff !important;
-        }
-        #pts .y-row {
-            font-size: 0.8rem;
-            width: 100%;
-            text-align: left !important;
-            padding-left: 4px;
-            border-right: none;
-        }
-        #pts input.input-field {
-            border: none;
-            background: #faf8ee;
-            width: 100%;
-            height: 16px;
-            text-align: center !important;
-            font-size: 0.83rem;
-        }
-        #pts select.input-field {
-            font-size: 0.8rem;
-        }
-        .ptsLongCol {
-            width: 219px !important;
-        }
-        .clockDiv {
-            background-color: aliceblue;
-            width: 100%;
-            height: 33px;
-        }
-        .upperTrc input.input-field {
-            width: 77%;
-        }
-        .upperTrc input.input-field::placeholder {
-            padding-left: 5px
-        }
-        .upperTrc .smallInput {
-            width: 51% !important;
-        }
-        .specialCol {
-            background-color: #D5FFBE
-        }
-        .upperCkin input.input-field {
-            margin-bottom: 5px;
-            font-size: 0.95rem;
-        }
-        .upperCkin input.input-field::placeholder {
-            font-size: 0.95rem;
-        }
-        #trc input::placeholder {
-            color: black
-        }
-        .timeline-item.min-h-45px.pb-1:hover {
-            background: #ecebf3 !important;
-        }
-        .leftPanelItem:active {
-            background: pink;
-        }
-        .leftPanelItem {
-            background: #ffffac;
-        }
-        .leftPanelItemActive {
-            background: pink;
-        }
-        .descLogo {
-            width: 15%;
-        }
-        .blueBadge {
-            padding: 4px 4px 2px 4px !important;
-            border-radius: 0.2rem
-        }
-        .w-100 {
-            width: 100% !important;
-            font-size: 1rem
-        }
-        .rightPanelAirlineNo {
-            color: #e82a2a;
-        }
-        .typemsg {
-            border: 1px solid #c0dbfe !important;
-            width: 65% !important;
-        }
-        .width69 {
-            width: 69% !important
-        }
-        .width55 {
-            width: 55% !important
-        }
-        .width88 {
-            width: 87.7% !important
-        }
-        .width76 {
-            width: 76% !important
-        }
-        .tabLowerTrc1 {
-            border: 1px solid #032e66 !important
-        }
-        .tabLowerTrc2 {
-            padding: 40px !important !important;
-            display: inline-table !important;
-        }
-        .tabLowerTrc4 input::placeholder {
-            color: black !important;
-        }
-        .tabLowerTrc4trc input::placeholder {
-            color: black !important;
-        }
-        .departureBody {
-            background-color: #dcf0ce;
-        }
-        .arrivalBody {
-            background-color: #d2e3f7;
-        }
-        .square1 {
-            background-color: #dcf0ce;
-        }
-        .square2 {
-            background-color: #d2e3f7;
-        }
-        .popupYellowBodyFlightComm {
-            background-color: #FFF9CF;
-        }
-        .greysmallFeild {
-            background: #edeff5;
-            height: 20px;
-        }
-        .checkinUpperField {
-            width: 55.5%;
-        }
-        .checkinUpperFieldsmall {
-            width: 40% !important;
-        }
-        .flatpickr-calendar {
-            width: 70px !important;
-            font-size: 0.9rem !important
-        }
-        .flatpickr-am-pm {
-            display: none
-        }
-        .flatpickr-time {
-            widows: 65px;
-            line-height: 22px !important
-        }
-        .flatpickr-time input.flatpickr-hour,
-        .flatpickr-time input.flatpickr-minute {
-            height: 20px !important;
-        }
-        .flatpickr-time .numInputWrapper {
-            height: 20px !important;
-        }
-        @media (max-width:786px) {
-            .ckinTable td {
-                font-size: 0.8rem !important
+            .flightCommsLowerTab {
+                border-radius: 8px;
+                padding: 10px;
             }
 
             .flightCommsLowerTab .nav-item {
                 margin-bottom: 0;
             }
-        }
+
             .flightCommsLowerTab .nav-link {
                 color: #495057;
                 border: 1px solid #ced4da;
@@ -546,6 +77,7 @@
             /*****************CHAT BODY *******************/
             .chat-body .answer.left {
                 padding: 0 0 10px 50px;
+                max-width: 95% !important;
             }
 
             .chat-body .answer {
@@ -579,6 +111,7 @@
                 font-size: 13px;
                 line-height: 13px;
                 color: #cf9561 !important;
+
             }
 
             .chat-body .answer.left .avatar .status {
@@ -590,7 +123,7 @@
             }
 
             .chat-body .answer.left .text {
-                background: #ffe5ca;
+                background: #FFF4E8;
                 border-radius: 0px 8px 8px 8px;
                 /*            min-width: 400px;*/
                 text-align: left !important
@@ -606,7 +139,7 @@
             .chat-body .answer.left .text:before {
                 left: -11px;
                 top: 0;
-                border-right-color: #ffe5ca;
+                border-right-color: #FFF4E8;
                 border-right-width: 13px;
             }
 
@@ -636,6 +169,7 @@
 
             .chat-body .answer.right {
                 padding: 0 50px 10px 0;
+                max-width: 95% !important;
             }
 
             .chat-body .answer.right .name,
@@ -652,7 +186,7 @@
             }
 
             .chat-body .answer.right .text {
-                background: #c7eafd;
+                background: #E6F6FE;
                 border-radius: 8px 0px 8px 8px;
                 /*max-width: 500px;
                 min-width: 315px;*/
@@ -662,7 +196,7 @@
             .chat-body .answer.right .text:before {
                 right: -9px;
                 top: 0;
-                border-left-color: #c7eafd;
+                border-left-color: #E6F6FE;
                 border-left-width: 10px;
             }
 
@@ -740,6 +274,14 @@
                 position: relative;
             }
 
+            .chat-datetime {
+                font-size: 10px !important;
+            }
+
+            .message-text {
+                font-size: 12px !important;
+            }
+
             /*.timeline.timeline-5 .timeline-items .timeline-item .timeline-desc::before {
                 content: "";
                 position: absolute;
@@ -757,9 +299,9 @@
                 content: "";
                 position: absolute;
                 width: 7px;
-                min-height: 48px;
+                min-height: 48.75px;
                 background-color: #ffffff;
-                border: 1px solid #ebecee;
+                border: 0.2px solid #ebecee;
                 top: 0px;
                 left: 0px;
             }
@@ -779,9 +321,9 @@
                 content: "";
                 position: absolute;
                 width: 7px;
-                min-height: 48px;
+                min-height: 48.75px;
                 background-color: #959595;
-                border: 1px solid #ebecee;
+                border: 0.2px solid #ebecee;
                 top: 0px;
                 left: 0px;
             }
@@ -801,9 +343,9 @@
                 content: "";
                 position: absolute;
                 width: 7px;
-                min-height: 48px;
+                min-height: 48.75px;
                 background-color: #eb2226;
-                border: 1px solid #ebecee;
+                border: 0.2px solid #ebecee;
                 top: 0px;
                 left: 0px;
             }
@@ -823,9 +365,9 @@
                 content: "";
                 position: absolute;
                 width: 7px;
-                min-height: 48px;
+                min-height: 48.75px;
                 background-color: rgb(12, 175, 85) !important;
-                border: 1px solid #ebecee;
+                border: 0.2px solid #ebecee;
                 top: 0px;
                 left: 0px;
             }
@@ -903,20 +445,9 @@
             #pts .y-row {
                 font-size: 0.8rem;
                 width: 100%;
+                text-align: left !important;
                 padding-left: 4px;
                 border-right: none;
-            }
-
-            .numInput.flatpickr-hour,
-            .numInput.flatpickr-minute {
-                border: 0px !important
-            }
-
-            .flatpickr-time {
-                position: absolute;
-                top: -21px;
-                left: 22px;
-                background-color: rgb(255, 255, 179)
             }
 
             #pts input.input-field {
@@ -930,6 +461,18 @@
 
             #pts select.input-field {
                 font-size: 0.8rem;
+            }
+
+            .numInput.flatpickr-hour,
+            .numInput.flatpickr-minute {
+                border: 0px !important
+            }
+
+            .flatpickr-time {
+                position: absolute;
+                top: -21px;
+                left: 22px;
+                background-color: rgb(255, 255, 179)
             }
 
             .ptsLongCol {
@@ -1467,83 +1010,84 @@
             }
 
             table.table.chat-table thead {
+                height: 0px !important;
                 border-bottom: 1px solid slategrey;
             }
 
-        .hasTime {
-            width: 190px !important;
-        }
-        .tab-pane {
-            transition: none !important;
-        }
-        .header-container {
-            height: 20px;
-            margin-top: 10px;
-            font-size: 14px;
-            margin-bottom: 10px;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-        }
-        .total-flights-heading {
-            text-align:center;
-            padding-top:10px;
-            position: -webkit-sticky;
-            position: sticky !important;
-            bottom: 0;
-            z-index: 10;
-            background: white;
-            margin-bottom: 0px;
-            margin-top: 0px;
-        }
-        .tab-content{
-            overflow :unset;
-        }
-        .w-72px{
-            width:72px !important;
-        }
-        #allArrivalsFlightTable tr,
-        #allDeparturesFlightTable tr,
-        #allFlightTable tr,
-        #cancelledFlightTable tr{
-            background-color: transparent !important
-        }
-        #allArrivalsFlightTable th,
-        #allDeparturesFlightTable th,
-        #allFlightTable th,
-        #cancelledFlightTable th{
-            background-color: transparent !important
-        }
+            table.table.chat-table th {
+                padding-top: 0px !important;
+                padding-bottom: 0px !important;
+                padding-right: 8px;
+                padding-left: 8px;
+                font-weight: 500;
+                font-size: 11px;
+            }
 
-        table.table.chat-table {
-            margin-bottom: 0px;
-        }
-        table.table.chat-table thead {
-            height:0px!important;
-            border-bottom: 1px solid slategrey;
-        }
-        table.table.chat-table th {
-            padding-right: 12px;
-            padding-left: 12px;
-            font-weight: 500;
-            font-size: 12px;
-        }
-        table.table.chat-table td {
-            padding-left: 12px;
-            padding-right: 12px;
-            font-size: 12px;
-            padding-top: 0;
-            padding-bottom: 0;
-            font-weight:300!important;
-        }
             table.table.chat-table td {
-                padding-left: 12px;
-                padding-right: 12px;
-                font-size: 12px;
+                padding-left: 8px;
+                padding-right: 8px;
+                font-size: 11px;
                 padding-top: 0;
                 padding-bottom: 0;
+                font-weight: 300 !important;
+            }
+
+            .chat-table td .border {
+                border: 1px solid black !important;
+                padding: 5px !important;
+                border-radius: 5px !important;
+            }
+
+            .chat-table tr.border {
+                border-bottom: 1px solid #80808080 !important;
+            }
+
+            .messageFrom {
+                font-size: 8px;
+                text-align: left;
+                border: 1px solid #93BAF9;
+                padding: 2px;
+                font-weight: bolder;
+            }
+
+            .messageFromLeft {
+                font-size: 8px;
+                text-align: right;
+                border: 1px solid #93BAF9;
+                padding: 0px 4px;
+                border-radius: 5px;
+                height: 20px;
+                margin-top: 3px;
+                font-weight: bolder;
+                display: block;
+            }
+
+            table#allArrivalsFlightTable thead {
+                display: none !important;
+            }
+
+            table#allArrivalsFlightTable.dataTable {
+                margin-top: 0px !important;
+            }
+
+            table#allFlightTable thead {
+                display: none !important;
+            }
+
+            table#allFlightTable.dataTable {
+                margin-top: 0px !important;
+            }
+
+            table#allDeparturesFlightTable thead {
+                display: none !important;
+            }
+
+            table#allDeparturesFlightTable.dataTable {
+                margin-top: 0px !important;
+            }
+
+            .timeline-items td {
+                padding: 0px !important;
             }
         </style>
     @endpush
@@ -1775,14 +1319,14 @@
         <script src="{{ asset('datetimepicker/jquery.datetimepicker.full.min.js') }}"></script>
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 
-    <script>
-        var firstLoad = 0;
+        <script>
+            var firstLoad = 0;
 
-        // var depFlightsTable = $('#departure_all').DataTable();
-        var depFlightsTable;
-        var arrFlightsTable;
-        var allFlightsTable;
-        var cancelledFlightsTable;
+            // var depFlightsTable = $('#departure_all').DataTable();
+            var depFlightsTable;
+            var arrFlightsTable;
+            var allFlightsTable;
+            var cancelledFlightsTable;
 
             var depTotalRecords = 0;
             var arrTotalRecords = 0;
@@ -1792,286 +1336,32 @@
             var loadChatsInterval;
             var loadFlightsInterval;
 
-        //DEPARTURE
-        function initializeDeparureDataTable(data) {
-            depTotalRecords = data.length;
-            depFlightsTable = $('#allDeparturesFlightTable').DataTable({
-                processing: true,
-                data: data,
-                columns: [
-                    { data: 'timeline_item', name: 'timeline_item', orderable: false, searchable: true }
-                ],
-                paging: false,
-                info: false,
-                searching: true,
-                order: [],
-                drawCallback: function(settings) {
-                    var api = this.api();
-                    var info = api.page.info();
-                    var filteredRecords = api.rows({ filter: 'applied' }).data().length;
-                    var displayMessage = filteredRecords == depTotalRecords
-                        ? `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`
-                        : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${depTotalRecords} total Flights)`;
-                    $('#dep-total-flights').text(displayMessage);
-                }
-            });
-
-            $('#dep-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
-
-            $('#searchDeparturesFlight').on('keyup', function() {
-                depFlightsTable.search($(this).val()).draw();
-            });
-        }
-        //DEPARTURE
-
-        //ARRIVAL
-        function initializeArrivalDataTable(data) {
-            arrTotalRecords = data.length;
-            arrFlightsTable = $('#allArrivalsFlightTable').DataTable({
-                processing: true,
-                data: data,
-                columns: [
-                    { data: 'timeline_item', name: 'timeline_item', orderable: false, searchable: true }
-                ],
-                paging: false,
-                info: false,
-                searching: true,
-                order: [],
-                drawCallback: function(settings) {
-                    var api = this.api();
-                    var info = api.page.info();
-                    var filteredRecords = api.rows({ filter: 'applied' }).data().length;
-                    var displayMessage = filteredRecords == arrTotalRecords
-                        ? `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`
-                        : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${arrTotalRecords} total Flights)`;
-                    $('#arr-total-flights').text(displayMessage);
-                }
-            });
-
-            $('#arr-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
-
-            $('#searchArrivalsFlight').on('keyup', function() {
-                arrFlightsTable.search($(this).val()).draw();
-            });
-        }
-        //ARRIVAL
-
-        //ALL
-        function initializeAllDataTable(data) {
-            allTotalRecords = data.length;
-            allFlightsTable = $('#allFlightTable').DataTable({
-                processing: true,
-                data: data,
-                columns: [
-                    { data: 'timeline_item', name: 'timeline_item', orderable: false, searchable: true }
-                ],
-                paging: false,
-                info: false,
-                searching: true,
-                order: [],
-                drawCallback: function(settings) {
-                    var api = this.api();
-                    var info = api.page.info();
-                    var filteredRecords = api.rows({ filter: 'applied' }).data().length;
-                    var displayMessage = filteredRecords == allTotalRecords
-                        ? `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`
-                        : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${allTotalRecords} total Flights)`;
-                    $('#all-total-flights').text(displayMessage);
-                }
-            });
-
-            $('#all-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
-
-            $('#searchAllFlight').on('keyup', function() {
-                allFlightsTable.search($(this).val()).draw();
-            });
-        }
-        //ALL
-
-        //CANCELLED
-        function initializeCencelledDataTable(data) {
-            cancelledTotalRecords = data.length;
-            cancelledFlightsTable = $('#cancelledFlightTable').DataTable({
-                processing: true,
-                data: data,
-                columns: [
-                    { data: 'timeline_item', name: 'timeline_item', orderable: false, searchable: true }
-                ],
-                paging: false,
-                info: false,
-                searching: true,
-                order: [],
-                drawCallback: function(settings) {
-                    var api = this.api();
-                    var info = api.page.info();
-                    var filteredRecords = api.rows({ filter: 'applied' }).data().length;
-                    var displayMessage = filteredRecords == cancelledTotalRecords
-                        ? `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights`
-                        : `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${cancelledTotalRecords} total Flights)`;
-                    $('#cancelled-total-flights').text(displayMessage);
-                }
-            });
-
-            $('#cancelled-total-flights').text(`Showing 1 to ${data.length} of ${data.length} Flights`);
-
-            $('#searchCancelledFlight').on('keyup', function() {
-                cancelledFlightsTable.search($(this).val()).draw();
-            });
-        }
-        //CANCELLED
-
-        function updateDataTable(data) {
-            depTotalRecords = data.departure_flights.length;
-            depFlightsTable.clear();
-            depFlightsTable.rows.add(data.departure_flights);
-            var searchDeparturesFlight = $("#searchDeparturesFlight").val();
-            depFlightsTable.search(searchDeparturesFlight).draw();
-
-            arrTotalRecords = data.arrival_flights.length;
-            arrFlightsTable.clear();
-            arrFlightsTable.rows.add(data.arrival_flights);
-            var searchArrivalsFlight = $("#searchArrivalsFlight").val();
-            arrFlightsTable.search(searchArrivalsFlight).draw();
-
-            allTotalRecords = data.all_flights.length;
-            allFlightsTable.clear();
-            allFlightsTable.rows.add(data.all_flights);
-            var searchAllFlight = $("#searchAllFlight").val();
-            allFlightsTable.search(searchAllFlight).draw();
-
-            cancelledTotalRecords = data.cancelled_flights.length;
-            cancelledFlightsTable.clear();
-            cancelledFlightsTable.rows.add(data.cancelled_flights);
-            var searchCancelledFlight = $("#searchCancelledFlight").val();
-            cancelledFlightsTable.search(searchCancelledFlight).draw();
-        }
-
-        $(document).ready(function() {
-            anyChange();
-
-            $('#btn_prev_date').off('click').on('click', function() {
-                $('#searchAllFlight').val("");
-                $('#searchArrivalsFlight').val("");
-                $('#searchDeparturesFlight').val("");
-                $('#searchCancelledFlight').val("");
-                var currentDate = new Date($('.dateFilter').val());
-                currentDate.setDate(currentDate.getDate() - 1);
-                var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
-                $('.dateFilter').val(formattedDate);
-                removeFlightFromUrl()
-                anyChange();
-            });
-
-            $('#btn_next_date').off('click').on('click', function() {
-                $('#searchAllFlight').val("");
-                $('#searchArrivalsFlight').val("");
-                $('#searchDeparturesFlight').val("");
-                $('#searchCancelledFlight').val("");
-                var currentDate = new Date($('.dateFilter').val());
-                currentDate.setDate(currentDate.getDate() + 1);
-                var formattedDate = moment(currentDate).format("DD-MMM-YYYY");
-                $('.dateFilter').val(formattedDate);
-                removeFlightFromUrl()
-                anyChange();
-            });
-
-            $(".dateSubmitButton").off('click').on("click",function(){
-                $('#searchAllFlight').val("");
-                $('#searchArrivalsFlight').val("");
-                $('#searchDeparturesFlight').val("");
-                $('#searchCancelledFlight').val("");
-                removeFlightFromUrl()
-                anyChange();
-            });
-
-            $("#refresh").off('click').on("click",function(){
-                $('#searchAllFlight').val("");
-                $('#searchArrivalsFlight').val("");
-                $('#searchDeparturesFlight').val("");
-                $('#searchCancelledFlight').val("");
-                anyChange();
-            });
-
-            $("#today_flights").off('click').on("click",function(){
-                $('#searchAllFlight').val("");
-                $('#searchArrivalsFlight').val("");
-                $('#searchDeparturesFlight').val("");
-                $('#searchCancelledFlight').val("");
-                var date = $("#input_date").val();
-                var currentDate = moment().utc();
-                var todayDate = moment(currentDate).format("DD-MMM-YYYY");
-                if(todayDate != date){
-                    removeFlightFromUrl();
-                }
-                $('.dateFilter').val(todayDate);
-                anyChange();
-            });
-
-            $(document).off('click').on("click",".nav-tabs a[role='tab']",function(){
-                let tab = getQueryParam('tab');
-                if(tab != null){
-                    var id = $(this).attr('id');
-                    let trimmedid = id.replace('_flights', '');
-                    let currentUrl = window.location.href;
-                    let url = new URL(currentUrl);
-                    url.searchParams.set('tab', trimmedid);
-                    window.history.replaceState(null, null, url);
-                }
-
-            });
-
-        });
-
-        function anyChange(flight_id = null){
-            let currentUrl = window.location.href;
-            let url = new URL(currentUrl);
-            var date = $("#input_date").val();
-            let formattedDate = moment.utc(date, "DD-MMM-YYYY").format("dddd, D MMMM YYYY");
-
-            var now = new Date();
-            var nowUTC = now.getUTCFullYear() + '-' + ('0' + (now.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + now.getUTCDate()).slice(-2);
-            let formattedDateForNow = moment.utc(date, "DD-MMM-YYYY").format("YYYY-MM-DD");
-            if(formattedDateForNow != nowUTC){
-                $(".timeNow").hide();
-            } else {
-                $(".timeNow").show();
-            }
-
-            $(".headerDate").text(formattedDate)
-            url.searchParams.set('date', date);
-
-            window.history.replaceState(null, null, url);
-
-            if (loadFlightsInterval) {
-                clearInterval(loadFlightsInterval);
-                loadFlights(true);
-            } else {
-                loadFlights();
-            }
-            loadFlightsInterval = setInterval(function() {
-                loadFlights(true);
-            }, 5000);
-        }
-
-        function loadFlights(updateOnly = false) {
-            var date = $("#input_date").val();
-            var flight_id  = getQueryParam('flight_id');
-
-            $.ajax({
-                url: "{{ route('flight.comms.flightCommsDataNew') }}",
-                method: 'GET',
-                data: {
-                    date: date,
-                    flight_id: flight_id,
-                },
-                success: function(data) {
-                    if (updateOnly && depFlightsTable) {
-                        updateDataTable(data);
-                    } else {
-                        initializeDeparureDataTable(data.departure_flights);
-                        initializeArrivalDataTable(data.arrival_flights);
-                        initializeAllDataTable(data.all_flights);
-                        initializeCencelledDataTable(data.cancelled_flights);
+            //DEPARTURE
+            function initializeDeparureDataTable(data) {
+                depTotalRecords = data.length;
+                depFlightsTable = $('#allDeparturesFlightTable').DataTable({
+                    processing: true,
+                    data: data,
+                    columns: [{
+                        data: 'timeline_item',
+                        name: 'timeline_item',
+                        orderable: false,
+                        searchable: true
+                    }],
+                    paging: false,
+                    info: false,
+                    searching: true,
+                    order: [],
+                    drawCallback: function(settings) {
+                        var api = this.api();
+                        var info = api.page.info();
+                        var filteredRecords = api.rows({
+                            filter: 'applied'
+                        }).data().length;
+                        var displayMessage = filteredRecords == depTotalRecords ?
+                            `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights` :
+                            `Showing ${info.start + 1} to ${info.end} of ${filteredRecords} Flights (Filtered from ${depTotalRecords} total Flights)`;
+                        $('#dep-total-flights').text(displayMessage);
                     }
                 });
 
@@ -2325,7 +1615,7 @@
                 }
                 loadFlightsInterval = setInterval(function() {
                     loadFlights(true);
-                }, 20000);
+                }, 5000);
             }
 
             function loadFlights(updateOnly = false) {
@@ -2419,44 +1709,37 @@
                 url.searchParams.set('flight_id', flight_id);
                 window.history.replaceState(null, null, url);
 
-            $.ajax({
-                type: 'POST',
-                url: '/flight-comm/get-flight',
-                data: { flight_id: flight_id },
-                headers: {
-                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-                },
-                success: function(response) {
-                    $('.flightcommdetailget').empty();
-                    $('.flightcommdetailget').html(response);
-                    
-                    if (loadChatsInterval) {
-                        clearInterval(loadChatsInterval);
-                    }
+                $.ajax({
+                    type: 'POST',
+                    url: '/flight-comm/get-flight',
+                    data: {
+                        flight_id: flight_id
+                    },
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function(response) {
+                        $('.flightcommdetailget').empty();
+                        $('.flightcommdetailget').html(response);
 
-                    firstLoad = 0;
-                    get_chat(flight_id);
-                    seenMessage(flight_id);
-                    get_attach(flight_id);
-                    loadChatsInterval = setInterval(function() {
+                        if (loadChatsInterval) {
+                            clearInterval(loadChatsInterval);
+                        }
+
+                        firstLoad = 0;
                         get_chat(flight_id);
-                    }, 5000);
-                    
-                    /*let r = get_chat(flight_id);
-                    if(r == "get_chat"){
                         seenMessage(flight_id);
                         get_attach(flight_id);
-                        loadChatsInterval = setInterval(function() {
-                            get_chat(flight_id);
-                        }, 5000);
-                    }*/
-                },
-                error: function() {
-                    alert('An error occurred while fetching flight details.');
-                },
-            });
-        }
+                        // loadChatsInterval = setInterval(function() {
+                        //     get_chat(flight_id);
+                        // }, 5000);
 
-    </script>
+                    },
+                    error: function() {
+                        alert('An error occurred while fetching flight details.');
+                    },
+                });
+            }
+        </script>
     @endpush
 </x-fullscreen-layout>

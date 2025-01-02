@@ -22,13 +22,18 @@ class CommentController extends Controller
             'document' => 'nullable|file|mimes:jpg,png,pdf|max:3048',
     ]);
 
+    // if ($request->hasFile('document')) {
+    //     $file = $request->file('document');
+    //     $filename = time() . '.' . $file->getClientOriginalName();
+    //     $file->move(public_path('comments'), $filename);
+    //     $validated['document'] = 'comments/' . $filename;
+    // }
     if ($request->hasFile('document')) {
         $file = $request->file('document');
-        $filename = time() . '.' . $file->getClientOriginalName();
-        $file->move(public_path('comments'), $filename);
-        $validated['document'] = 'comments/' . $filename;
+        $filename = time() . '_' . $file->getClientOriginalName();
+        $file->move(public_path('attachments'), $filename);
+        $validated['document'] = 'attachments/' . $filename;
     }
-
 
     if ($id) {
         // Update existing comment
@@ -96,15 +101,19 @@ public function updateDocument(Request $request)
         Storage::delete($Comment->document);
     }
 
+    // if ($request->hasFile('document')) {
+    //     $file = $request->file('document');
+    //     $filename = time() . '.' . $file->getClientOriginalName();
+    //     $file->move(public_path('comments'), $filename);
+    //     $validated['document'] = 'comments/' . $filename;
+    //     $Comment->document = 'comments/' . $filename;
+    // }
     if ($request->hasFile('document')) {
         $file = $request->file('document');
-        $filename = time() . '.' . $file->getClientOriginalName();
-        $file->move(public_path('comments'), $filename);
-        $validated['document'] = 'comments/' . $filename;
-        $Comment->document = 'comments/' . $filename;
-
+        $filename = time() . '_' . $file->getClientOriginalName();
+        $file->move(public_path('attachments'), $filename);
+        $Comment->document = 'attachments/' . $filename;
     }
-
     // Save the updated assignment
     $Comment->save();
 
@@ -121,16 +130,22 @@ public function uploadDocument(Request $request)
     // $assignment = AssetAssignment::findOrFail($validated['assignment_id']);
     $Comment = Comment::where('id', $validated['document_id'])->firstOrFail();
 
-    // Handle file upload
     if ($request->hasFile('document')) {
         $file = $request->file('document');
         $filename = time() . '_' . $file->getClientOriginalName();
-        $file->move(public_path('comments'), $filename);
+        $file->move(public_path('attachments'), $filename);
+        $Comment->document = 'attachments/' . $filename;
+    }
+    // // Handle file upload
+    // if ($request->hasFile('document')) {
+    //     $file = $request->file('document');
+    //     $filename = time() . '_' . $file->getClientOriginalName();
+    //     $file->move(public_path('comments'), $filename);
 
         // Save the file path in the database
-        $Comment->document = 'comments/' . $filename;
+        // $Comment->document = 'comments/' . $filename;
         $Comment->save();
-    }
+    // }
 
     return response()->json(['message' => 'Document uploaded successfully.']);
 }
@@ -209,13 +224,21 @@ public function update(Request $request, $id)
     $comment->comment = $request->comment;
     $comment->resource_name = $request->resource;
     $comment->date = $request->date;
+
     if ($request->hasFile('document')) {
         $file = $request->file('document');
         $filename = time() . '_' . $file->getClientOriginalName();
-        $file->move(public_path('comments'), $filename);
-        // Save the file path in the database
-        $comment->document = 'comments/' . $filename;
+        $file->move(public_path('attachments'), $filename);
+        $comment->document = 'attachments/' . $filename;
     }
+
+    // if ($request->hasFile('document')) {
+    //     $file = $request->file('document');
+    //     $filename = time() . '_' . $file->getClientOriginalName();
+    //     $file->move(public_path('comments'), $filename);
+    //     // Save the file path in the database
+    //     $comment->document = 'comments/' . $filename;
+    // }
     $comment->save();
 
     return response()->json(['message' => 'Comment updated successfully!']);

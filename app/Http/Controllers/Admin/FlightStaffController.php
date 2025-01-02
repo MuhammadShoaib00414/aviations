@@ -93,4 +93,14 @@ class FlightStaffController extends Controller
 
         return view('pages.staff-sequence.index', compact('dates', 'airlines', 'airports', 'aircrafts','master_aircraftTypes', 'aircraftTypes','all_airport', 'departments'));
     }
+    
+    public function staffSequenceCreate()
+    {
+        
+        $all_airport            = Airport::select('id', 'iata_code', 'icao_code', 'name', 'handling_airport')->orderby('name')->get();
+        $airports               = collect($all_airport)->filter(function ($airport) {
+            return $airport->handling_airport == 1;
+        });
+        return view('pages.staff-sequence.create', compact('airports'));
+    }
 }
