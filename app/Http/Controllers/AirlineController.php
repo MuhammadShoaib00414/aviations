@@ -2803,12 +2803,11 @@ class AirlineController extends Controller
                 ->get();
                 // dd( $staffServiceedits);
 
-            $servicesGroupedByUser = DB::table('staff_airline_slas')
-                ->where('airline_id', $airlineId->id)
-                ->select('service_id')
-                ->groupBy('service_id')
-                ->pluck('service_id')
-                ->toArray();
+          $servicesGroupedByUser = DB::table('staff_airline_slas')
+    ->where('airline_id', $airlineId->id ?? 0) // Use null coalescing for safety
+    ->pluck('service_id')
+    ->toArray();
+
 // dd($servicesGroupedByUser);
             
             $staffServiceedit_ids = DB::table('airline_sla')->whereIn('id',$staffServiceedit->pluck('id')->toArray())->pluck('service_id')->toArray();
@@ -3674,7 +3673,7 @@ class AirlineController extends Controller
     // }
     public function authorizeAccess(Request $request)
     {
-        // dd($request->all());    
+        dd($request->all());    
         $validated = $request->validate([
             'employee_ids' => 'required|array',
             'airport_ids' => 'required|array',

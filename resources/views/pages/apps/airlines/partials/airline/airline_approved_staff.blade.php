@@ -56,6 +56,18 @@
         td.sorting_1.dtfc-fixed-left {
             text-align: center;
         }
+    
+span.theme-avtar {
+  
+    left: 49px;
+    position: absolute;
+    margin-top: 15px;
+    font-size: bold;
+}
+div#approvedstaff_table_info {
+    display: none;
+}
+
 
     </style>
 
@@ -115,7 +127,7 @@
             <div class="row mt-2 p-3">
             <div class="col-lg-3">
                 <input type="text" id="searchInput" onkeyup="filterTable()" name="datatables-search"
-                class="input rounded py-2 ps-4 h-30px" placeholder="Search">
+                class="input rounded py-2 ps-4 h-30px" placeholder="Search" style="display: none;">
             </div>
             <div class="col searchCol ">
                     <div class="d-flex align-items-center position-relative">
@@ -220,10 +232,11 @@
                                     <th class="text-center" scope="col">Station</th>
                                     <th scope="col">Authorized Airport</th>
                                     @foreach($staffServiceedit as $staffapproservice)
-                                      <th scope="col">{{ $staffapproservice->abbr }} </th>
-                                      @if (in_array($staffapproservice->id, $servicesGroupedByUser))
-                                      @endif
-                                      
+                                        @if (in_array($staffapproservice->id, $servicesGroupedByUser))
+                                            <th scope="col">{{ $staffapproservice->abbr }}</th>
+                                        
+                                       
+                                        @endif
                                     @endforeach
                                 </tr>
                             </thead>
@@ -286,13 +299,12 @@
                                                 @endphp
 
                                                 @if ($filteredService?->airport_id == $airport?->id)
-                                                
+                                               
                                                     <tr>
-                                                        <td class="text-center text-nowrap" >{{ $i++ }}</td>
+                                                        <td class="text-center text-nowrap" ></td>
                                                         @if (!$airlineRendered)
-                                                        
-                                                      
                                                             <td class="text-center text-nowrap">
+                                                                <span class="theme-avtar">{{ $i++ }}</span>
                                                                 @php
                                                                     $profileImage = isset($employee->user) && !empty($employee->user->avatar)
                                                                         ? asset('uploads/avatar/' . $employee->user->avatar)
@@ -350,6 +362,7 @@
                                                                     ->where('service_id', $service->id)
                                                                     ->exists();
                                                             @endphp
+                                                              @if (in_array($service->id, $servicesGroupedByUser))
                                                                 <td class="text-center">                                                                
                                                                     @if($isChecked)
                                                                         <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
@@ -359,8 +372,10 @@
                                                                     @else 
                                                                     @endif
                                                                 </td>
+                                                                @endif
                                                         @endforeach
                                                     </tr>
+                                               
                                                 @endif
                                             @endforeach
                                         @endif
@@ -445,9 +460,9 @@
 
                                         @if ($filteredService?->airport_id == $airport?->id)
                                             <tr>
-                                                 <td class="text-center text-nowrap">{{ $i++ }}</td>
+                                            <td class="text-center text-nowrap" ></td>
                                                 @if (!$airlineRendered)
-                                                   
+                                                <span class="theme-avtar">{{ $i++ }}</span>
                                                     <td class="text-center text-nowrap">
                                                         @php
                                                             $profileImage = isset($employee->user) && !empty($employee->user->avatar)
@@ -722,7 +737,7 @@
 
             }
         }
-        $('#authorizeAccessButton').on('click', function () {
+        $('#authorizeAccessButton').one('click', function () {
             console.log('Authorize Access button clicked.');
             let selectedOptions = $('#employeeSelection option:selected');
             let selectedEmployees = [];
@@ -765,6 +780,21 @@
                             location.reload();
                         }, 5000); // Refresh the page after 5 seconds
                         $('#employeeSelection').val(null).trigger('change');
+
+                        // Second AJAX call
+                        $.ajax({
+                            url: '/get-additional-data',
+                            method: 'GET',
+                            dataType: 'json',
+                            success: function(response) {
+                                console.log('Additional data:', response);
+                                // Handle additional data
+                            },
+                            error: function(xhr) {
+                                console.error("An error occurred while fetching additional data: ", xhr);
+                                handleError(xhr);
+                            }
+                        });
                     }
                 },
                 error: function (xhr) {
@@ -773,8 +803,6 @@
                 }
             });
         });
-
-
 
         function renderFlashMessage() {
             $.get('/get-flash-message', function (flasherHtml) {
