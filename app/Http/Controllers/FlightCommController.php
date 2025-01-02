@@ -2582,11 +2582,7 @@ class FlightCommController extends Controller
 
 
             $group   .=  '<table class="table chat-table">
-                        <thead>
-                            <tr>
-                               <th>Broadcast Message</th>
-                            </tr>
-                        </thead>
+
                         <tbody>
                         <tr>
                           <td>'.$broadcast_message.'</td>
@@ -2604,7 +2600,7 @@ class FlightCommController extends Controller
             'flight_id' => $flight_id, // User's specific flight ID
             'sender_id' => Auth::user()->id,
             'other' => "<div class='p-1 rounded'>$group</div>",
-            'message_from'  =>  'OCC'
+            'message_from'  =>  'Broadcast Message'
         ];
         $chat = Chat::create($data);
 
@@ -2658,7 +2654,7 @@ class FlightCommController extends Controller
                 'flight_id' => $flightid,
                 'sender_id' => Auth::user()->id,
                 'other' => "<div class='border border-secondary p-1 rounded mt-2'>$group</div>",
-                'message_from'  =>  'OCC'
+                'message_from'  =>  'Broadcast Message'
             ];
             Chat::create($data);
         }
@@ -2762,208 +2758,59 @@ class FlightCommController extends Controller
                 $all_doors_and_panels_are_closed = "Yes";
             }
 
-            $group_1  = '<div class="row">';
 
-            $group_1 .= '
-                <div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border">
+
+            $group_1 = '<div class="row border p-2">';
+
+            $items = [
+                ['label' => 'JETWAY / STEPS', 'value' => $jetway_steps],
+                ['label' => 'JETWAY ON', 'value' => $jetway_on],
+                ['label' => 'BACK STEPS USED', 'value' => $back_steps_used],
+                ['label' => 'FIRST PAX OFF', 'value' => $first_pax_off],
+                ['label' => 'LAST PAX OFF', 'value' => $last_pax_off],
+                ['label' => 'CLEANERS ON BOARD', 'value' => $clearners_on_board],
+                ['label' => 'CLEANERS OFF', 'value' => $clearners_off_board],
+                ['label' => 'FUELLING START', 'value' => $fueling_start],
+                ['label' => 'FUELLING COMPLETED', 'value' => $fueling_completed],
+                ['label' => 'GATE OPEN', 'value' => $gate_open],
+                ['label' => 'CREW AT GATE', 'value' => $crew_at_gate],
+                ['label' => '1ST PAX ON BOARD', 'value' => $first_pax_on_board],
+                ['label' => 'LAST PAX ON BOARD', 'value' => $last_pax_on_board],
+                ['label' => '1ST BAG LOADED', 'value' => $first_bag_loaded],
+                ['label' => 'LAST BAG LOADED', 'value' => $last_bag_loaded],
+                ['label' => 'BAG SEARCH STARTED', 'value' => $bag_search_started],
+                ['label' => 'BAG SEARCH FINISHED', 'value' => $bag_search_finished],
+                ['label' => 'LOADSHEET ON BOARD', 'value' => $loadsheet_on_board],
+                ['label' => 'ALL DOORS CLOSED', 'value' => $all_doors_closed],
+                ['label' => 'JETWAY/STEPS OFF', 'value' => $jetway_steps_off],
+                ['label' => 'TUG CONNECTED', 'value' => $tug_connected],
+                ['label' => 'FINAL WALK AROUND', 'value' => $final_walk_around],
+                ['label' => 'PILOT HEADSET', 'value' => $pilot_headset],
+                ['label' => 'READY TO GO', 'value' => $ready_to_go],
+                ['label' => 'PUSHBACK', 'value' => $pushback],
+                ['label' => 'CABIN BAGS AT CHECK-IN', 'value' => $cabin_bags_at_checkin],
+                ['label' => 'CABIN BAGS AT GATE', 'value' => $cabin_bags_at_gate],
+            ];
+
+            foreach ($items as $item) {
+                $group_1 .= '
+                <div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border px-1">
                     <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                        <label class="y-row fs-9 text-center mb-2">JETWAY / STEPS</label>
-                        <div class="value fs-9 fw-bold text-center">'.$jetway_steps.'</div>
+                        <label class="y-row fs-9 text-center mb-0">'.$item['label'].'</label>
+                        <div class="value fs-9 fw-bold text-center">'.$item['value'].'</div>
                     </div>
-                </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">JETWAY ON</label>
-                    <div class="value fs-9 fw-bold">'.$jetway_on.'</div>
                 </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">BACK STEPS USED</label>
-                    <div class="value fs-9 fw-bold">'.$back_steps_used.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">FIRST PAX OFF</label>
-                    <div class="value fs-9 fw-bold">'.$first_pax_off.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">LAST PAX OFF</label>
-                    <div class="value fs-9 fw-bold">'.$last_pax_off.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CLEANERS ON BOARD</label>
-                    <div class="value fs-9 fw-bold">'.$clearners_on_board.'</div>
-                </div>
-             </div>';
+                ';
+            }
 
 
-            // Set 2
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CLEANERS OFF</label>
-                    <div class="value fs-9 fw-bold">'.$clearners_off_board.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">FUELLING START</label>
-                    <div class="value fs-9 fw-bold">'.$fueling_start.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">FUELLING COMPLETED</label>
-                    <div class="value fs-9 fw-bold">'.$fueling_completed.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">GATE OPEN</label>
-                    <div class="value fs-9 fw-bold">'.$gate_open.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CREW AT GATE</label>
-                    <div class="value fs-9 fw-bold">'.$crew_at_gate.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">1ST PAX ON BOARD</label>
-                    <div class="value fs-9 fw-bold">'.$first_pax_on_board.'</div>
-                </div>
-             </div>';
-
-
-            // Set 3
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">LAST PAX ON BOARD</label>
-                    <div class="value fs-9 fw-bold">'.$last_pax_on_board.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">1ST BAG LOADED</label>
-                    <div class="value fs-9 fw-bold">'.$first_bag_loaded.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">LAST BAG LOADED</label>
-                    <div class="value fs-9 fw-bold">'.$last_bag_loaded.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">BAG SEARCH STARTED</label>
-                    <div class="value fs-9 fw-bold">'.$bag_search_started.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">BAG SEARCH FINISHED</label>
-                    <div class="value fs-9 fw-bold">'.$bag_search_finished.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">LOADSHEET ON BOARD</label>
-                    <div class="value fs-9 fw-bold">'.$loadsheet_on_board.'</div>
-                </div>
-            </div>';
-
-
-            // Set 4
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">ALL DOORS CLOSED</label>
-                    <div class="value fs-9 fw-bold">'.$all_doors_closed.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">JETWAY/STEPS OFF</label>
-                    <div class="value fs-9 fw-bold">'.$jetway_steps_off.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">TUG CONNECTED</label>
-                    <div class="value fs-9 fw-bold">'.$tug_connected.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">FINAL WALK AROUND</label>
-                    <div class="value fs-9 fw-bold">'.$final_walk_around.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">PILOT HEADSET</label>
-                    <div class="value fs-9 fw-bold">'.$pilot_headset.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">READY TO GO</label>
-                    <div class="value fs-9 fw-bold">'.$ready_to_go.'</div>
-                </div>
-             </div>';
-
-
-            // Set 5
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">PUSHBACK</label>
-                    <div class="value fs-9 fw-bold">'.$pushback.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CABIN BAGS AT CHECK-IN</label>
-                    <div class="value fs-9 fw-bold">'.$cabin_bags_at_checkin.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CABIN BAGS AT GATE</label>
-                    <div class="value fs-9 fw-bold">'.$cabin_bags_at_gate.'</div>
-                </div>
-             </div>';
+//            <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+//                    <div class="border rounded shadow-sm p-3 text-center">
+//                        <span class="d-block fs-9 fw-bold text-uppercase text-dark">'.$item['label'].'</span>
+//                        <span class="d-block fs-9 fw-bold">'.$item['value'].'</span>
+//                    </div>
+//
+//                </div>
 
             $group_1 .= '<div class="col col-lg-4 col-md-4 col-sm-4 mt-8">
                 <div class="form-group d-flex checkDiv" style="background-color: #f3f391;padding-top: 18px;">
@@ -2974,6 +2821,17 @@ class FlightCommController extends Controller
              </div>';
 
             $group_1 .= '</div>';
+
+
+//            $group_1 .= '
+//                <div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border px-1">
+//                    <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
+//                        <label class="y-row fs-9 text-center mb-0">JETWAY / STEPS</label>
+//                        <div class="value fs-9 fw-bold text-center">'.$jetway_steps.'</div>
+//                    </div>
+//                </div>';
+
+
 
 
             $group_1 = preg_replace('/\s+/', ' ', $group_1);
@@ -3009,64 +2867,33 @@ class FlightCommController extends Controller
             $last_pax_boarding_at_gate   = !empty($last_pax_boarding_at_gate) ? $this->highlightChanges($Pts_exist->last_pax_boarding_at_gate??'', $last_pax_boarding_at_gate):$Pts_exist->last_pax_boarding_at_gate??null;
             $gate_bags_collects_by_loading_team = !empty($gate_bags_collects_by_loading_team) ? $this->highlightChanges($Pts_exist->gate_bags_collects_by_loading_team??'', $gate_bags_collects_by_loading_team):$Pts_exist->gate_bags_collects_by_loading_team??null;
 
-            $group_2   .= '<div class="row border">';
 
-            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CKIN OPENED</label>
-                    <div class="value fs-9 fw-bold">'.$ckin_open.'</div>
-                </div>
-             </div>';
 
-            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CKIN CLOSED</label>
-                    <div class="value fs-9 fw-bold">'.$ckin_closed.'</div>
-                </div>
-             </div>';
+            $group_2 .= '<div class="row border p-2">';
 
-            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">ACCEPTED PAX</label>
-                    <div class="value fs-9 fw-bold">'.$accepted_pax.'</div>
-                </div>
-             </div>';
+            $items = [
+                ['label' => 'CKIN OPENED', 'value' => $ckin_open],
+                ['label' => 'CKIN CLOSED', 'value' => $ckin_closed],
+                ['label' => 'ACCEPTED PAX', 'value' => $accepted_pax],
+                ['label' => 'BOARDING START TIME', 'value' => $boarding_start_time],
+                ['label' => 'PRE-BOARDING STARTED', 'value' => $pre_boarding_started],
+                ['label' => '1ST PAX BOARDED AT GATE', 'value' => $first_pax_boarding_at_gate],
+                ['label' => 'LAST PAX BOARDED AT GATE', 'value' => $last_pax_boarding_at_gate],
+                ['label' => 'GATE BAGS COLLECT BY LOADING TEAM', 'value' => $gate_bags_collects_by_loading_team],
+            ];
 
-            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">BOARDING START TIME</label>
-                    <div class="value fs-9 fw-bold">'.$boarding_start_time.'</div>
-                </div>
-             </div>';
+            foreach ($items as $item) {
+                $group_2 .= '
+                <div class="col col-lg-3 col-md-4 col-sm-6 mt-3">
+                    <div class="border rounded shadow-sm p-3 text-center">
+                        <span class="d-block fs-9 fw-bold text-uppercase text-dark">'.$item['label'].'</span>
+                        <span class="d-block fs-9 fw-bold">'.$item['value'].'</span>
+                    </div>
+                </div>';
+            }
 
-            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">PRE-BOARDING STARTED</label>
-                    <div class="value fs-9 fw-bold">'.$pre_boarding_started.'</div>
-                </div>
-             </div>';
+            $group_2 .= '</div>';
 
-            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">1ST PAX BOARDED AT GATE</label>
-                    <div class="value fs-9 fw-bold">'.$first_pax_boarding_at_gate.'</div>
-                </div>
-             </div>';
-
-            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">LAST PAX BOARDED AT GATE</label>
-                    <div class="value fs-9 fw-bold">'.$first_pax_boarding_at_gate.'</div>
-                </div>
-             </div>';
-
-            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">GATE BAGS COLLECT BY LOADING TEAM</label>
-                    <div class="value fs-9 fw-bold">'.$gate_bags_collects_by_loading_team.'</div>
-                </div>
-             </div>';
-            
 
             $group_2 = preg_replace('/\s+/', ' ', $group_2);
             $group_2 = trim($group_2);
