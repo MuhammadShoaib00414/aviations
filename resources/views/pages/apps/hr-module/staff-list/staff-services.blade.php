@@ -201,7 +201,7 @@
                                                                     style="max-width: 80px; max-height: 35px;" />
                                                     @endif
                                                 </td>
-                                                <td class="text-center">
+                                                <td class="">
                                                     @if ($loop->first)
                                                         <a href="#" target="_blank">{{ $airline->name ?? '' }}</a>
                                                     @endif
@@ -312,7 +312,7 @@
                                                                     style="max-width: 80px; max-height: 35px;" />
                                                     @endif
                                                 </td>
-                                                <td class="text-center">
+                                                <td class="">
                                                     @if ($loop->first)
                                                         <a href="#" target="_blank">{{ $airline->name ?? '' }}</a>
                                                     @endif

@@ -1,15 +1,7 @@
 <div class="add-search row align-items-center mt-md-1">
     <div class="row mt-2 pe-0">
-        <div class="col searchCol ">
-            <div class="d-flex align-items-center position-relative">
-                <i  >
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" id="licenseApprovalSearch"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div>
-        </div>
-        <div class="col-sm-5 mt-1 pe-0">
+      
+        <div class="col-12 mt-1 pe-0">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -149,19 +141,17 @@
                 }
                 licenceapprovaltable= $('#licenseApprovalTable').DataTable({
                     processing: true,
-                    serverSide: false,
-                    searching: true,
-
-                    enableExport: true,
-                    fixedHeader: true,
-                    scrollX: true,
-                    // fixedColumns: {
-                    //     leftColumns: 3,
-                    //     rightColumns: 1
-                    // },
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                        serverSide: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        scrollX: true,
                     ajax: {
                         url: "{{ route('admin.airline-approved.index', ['id' => $id,'mode' => $mode]) }}",
 
@@ -186,10 +176,6 @@
 
             $('#licenseApprovalTab').on('click', function () {
                 initializeLicenseApprovalTable();
-            });
-
-            $('#licenseApprovalSearch').on('keyup', function() {
-                licenceapprovaltable.search($('#licenseApprovalSearch').val()).draw();
             });
 
             // Ensure the modal closes properly and Select2 is destroyed to avoid memory leaks

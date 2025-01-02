@@ -23,36 +23,31 @@
             </ul>
         </div>
     </div>
-    @can('Aircraft Type Create')
-    <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start mt-2">
 
-        <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
-            <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-            Add Aircraft Type
-        </button>
-    </div>
-    @endCan
 
     <div class="row mt-2">
-        <div class="col ms-0 searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i  >
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" name="datatables-search"  class="input rounded py-2 w-250px ps-4" placeholder="Search Master Aircraft Type" fdprocessedid="iyusid4">
+        @can('Aircraft Type Create')
+            <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start mt-2">
+
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium " id="addAircraftType">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add Aircraft Type
+                </button>
             </div>
-        </div>
-        <div class="col-sm-5 mt-1 m-t-1">
+        @endCan
+        <div class="col-8 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="8c0svi">
+                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                    data-kt-menu-placement="bottom-end" fdprocessedid="8c0svi">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
                         <span class="path2"></span>
                     </i>
                     Export
                 </button>
-                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4" data-kt-menu="true">
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                    data-kt-menu="true">
                     <div class="menu-item px-3">
                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
                             clipboard</a>
@@ -72,14 +67,16 @@
                 </div>
                 <div id="kt_datatable_export_buttons" class="d-none"></div>
                 <div data-kt-docs-table-toolbar="base">
-                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end" fdprocessedid="rlltay">
+                    <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
+                        data-kt-menu-placement="bottom-end" fdprocessedid="rlltay">
                         <i class="ki-duotone ki-filter fs-2">
                             <span class="path1"></span>
                             <span class="path2"></span>
                         </i>
                         Filters
                     </button>
-                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true" id="kt-toolbar-filter">
+                    <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
+                        id="kt-toolbar-filter">
                         <div class="px-7 py-5">
                             <div class="fs-4 text-dark fw-bold">Filter Options</div>
                         </div>
@@ -88,7 +85,8 @@
                             <section class="mb-10">
                                 <label class="w-150px fs-5 fw-semibold mb-3">Status:</label>
                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid" name="filter_status" id="filter_status">
+                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                        id="filter_status">
                                         <option selected="" value="Y">Online</option>
                                         <option value="N">Offline</option>&gt;
                                     </select>
@@ -96,8 +94,10 @@
                             </section>
 
                             <div class="d-flex justify-content-end">
-                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2" data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply</button>
+                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
+                                    data-kt-docs-table-filter="filter">Apply</button>
                             </div>
                         </div>
                     </div>
@@ -389,7 +389,8 @@
                 </div>
                 <div class="modal-footer pt-0">
                     <div class="d-flex">
-                        <button class="submitButton submitButton-green w-100px" id="actionBtn" onclick="Aircrafttype_save()">Save</button>
+                        <button class="submitButton submitButton-green w-100px" id="actionBtn"
+                            onclick="Aircrafttype_save()">Save</button>
                     </div>
                 </div>
             </div>
@@ -410,110 +411,120 @@
                 // 'use strict';
 
                 var canEdit = @json($canEdit);
-    var canDelete = @json($canDelete);
+                var canDelete = @json($canDelete);
 
-    var ATtable = $('#aircraftTypeTable').DataTable({
-        "processing": true,
-        "serverSide": true,
-        "ajax": "{{ route('admin.aircraft-type.index') }}",
-        "pageLength": 500,
-        fixedHeader: true,
-        scrollX: true,
-        fixedColumns: {
-            leftColumns: 4,
-        },
-        "columns": [
-            {
-                "data": "DT_RowIndex",
-                "orderable": true,
-            },
-            {
-                "data": "name",
-                "class": "text-nowrap text-start"
-            },
-            {
-                "data": "iata_name"
-            },
-            {
-                "data": "icao"
-            },
-            {
-                "data": "airline",
-                "class": "text-nowrap text-start"
-            },
-            {
-                "data": "airline_iata"
-            },
-            {
-                "data": "airline_icao"
-            },
-            {
-                "data": "sub_fleet",
-                "class": "text-nowrap text-start"
-            },
-            {
-                "data": "config_a"
-            },
-            {
-                "data": "config_c"
-            },
-            {
-                "data": "config_w"
-            },
-            {
-                "data": "config_y"
-            },
-            {
-                "data": "min_ccm"
-            },
-            {
-                "data": "policy_ccm"
-            },
-            {
-                "data": "min_fcm"
-            },
-            {
-                "data": "policy_fcm"
-            },
-            {
-                "data": "crew"
-            },
-            {
-                "data": "passenger"
-            },
-            {
-                "data": "speed"
-            },
-            {
-                "data": "ceiling"
-            },
-            {
-                "data": "range"
-            },
-            {
-                "data": "mtow"
-            },
-            {
-                "data": "landing_weight"
-            },
-            {
-                "data": null,
-                "class": "text-nowrap",
-                "orderable": false,
-                "searchable": false,
-                "render": function(data, type, row) {
-                    var buttons = '';
-                    if (canEdit) {
-                        buttons += '<button id="editBtn_' + row.id + '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' + row.id + ')">Edit</button>';
-                    }
-                    if (canDelete) {
-                        buttons += '<button id="deleteBtn_' + row.id + '" class="w-45px rounded-end deleteBtn" data-id="' + row.id + '">Delete</button>';
-                    }
-                    return buttons || '-'; // Return '-' if no buttons
-                }
-            }
-        ]
-    });
+                var ATtable = $('#aircraftTypeTable').DataTable({
+                    "ajax": "{{ route('admin.aircraft-type.index') }}",
+                    processing: true,
+                    serverSide: true,
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 4,
+                    },
+                    "columns": [{
+                            "data": "DT_RowIndex",
+                            "orderable": true,
+                        },
+                        {
+                            "data": "name",
+                            "class": "text-nowrap text-start"
+                        },
+                        {
+                            "data": "iata_name"
+                        },
+                        {
+                            "data": "icao"
+                        },
+                        {
+                            "data": "airline",
+                            "class": "text-nowrap text-start"
+                        },
+                        {
+                            "data": "airline_iata"
+                        },
+                        {
+                            "data": "airline_icao"
+                        },
+                        {
+                            "data": "sub_fleet",
+                            "class": "text-nowrap text-start"
+                        },
+                        {
+                            "data": "config_a"
+                        },
+                        {
+                            "data": "config_c"
+                        },
+                        {
+                            "data": "config_w"
+                        },
+                        {
+                            "data": "config_y"
+                        },
+                        {
+                            "data": "min_ccm"
+                        },
+                        {
+                            "data": "policy_ccm"
+                        },
+                        {
+                            "data": "min_fcm"
+                        },
+                        {
+                            "data": "policy_fcm"
+                        },
+                        {
+                            "data": "crew"
+                        },
+                        {
+                            "data": "passenger"
+                        },
+                        {
+                            "data": "speed"
+                        },
+                        {
+                            "data": "ceiling"
+                        },
+                        {
+                            "data": "range"
+                        },
+                        {
+                            "data": "mtow"
+                        },
+                        {
+                            "data": "landing_weight"
+                        },
+                        {
+                            "data": null,
+                            "class": "text-nowrap",
+                            "orderable": false,
+                            "searchable": false,
+                            "render": function(data, type, row) {
+                                var buttons = '';
+                                if (canEdit) {
+                                    buttons += '<button id="editBtn_' + row.id +
+                                        '" class="w-45px rounded-start editBtn" onclick="editAircraftType(' +
+                                        row.id + ')">Edit</button>';
+                                }
+                                if (canDelete) {
+                                    buttons += '<button id="deleteBtn_' + row.id +
+                                        '" class="w-45px rounded-end deleteBtn" data-id="' + row.id +
+                                        '">Delete</button>';
+                                }
+                                return buttons || '-'; // Return '-' if no buttons
+                            }
+                        }
+                    ]
+                });
                 $('[data-kt-docs-table-filter="search"]').on('keyup', function() {
                     var searchText = $(this).val();
                     ATtable.search(searchText).draw();
@@ -531,14 +542,14 @@
                                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
                             },
                             success: function(response) {
-                                    setTimeout(function() {
-                                        location.reload();
-                                    }, 1000);
-                                },
-                                error: function(xhr, status, error) {
-                                    console.error('Error deleting Aircraft type', error);
-                                    toastr.error("Failed to delete Aircraft type.");
-                                }
+                                setTimeout(function() {
+                                    location.reload();
+                                }, 1000);
+                            },
+                            error: function(xhr, status, error) {
+                                console.error('Error deleting Aircraft type', error);
+                                toastr.error("Failed to delete Aircraft type.");
+                            }
                         });
                     }
                 });

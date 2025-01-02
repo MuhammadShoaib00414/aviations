@@ -48,8 +48,12 @@ class ServiceController extends Controller
                     return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
                 })
                 ->editColumn('tur_duration', function ($row) {
-                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
-                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
+                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : null;
+                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : null;
+
+                    if (is_null($turn_report_time) && is_null($turn_release_time)) {
+                        return null; // Show null instead of 0
+                    }
 
                     if($row->turn_report_type == "Before Arrival" && $row->turn_release_type == "Before Departure") {
                         $tur_duration =  abs($turn_report_time - $turn_release_time);
@@ -78,8 +82,12 @@ class ServiceController extends Controller
                     return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
                 })
                 ->addColumn('arr_duration', function ($row) {
-                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
-                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
+                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : null;
+                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : null;
+
+                    if (is_null($arr_report_time) && is_null($arr_release_time)) {
+                        return null; // Show null instead of 0
+                    }
 
                     if ($row->arr_report_type == "After Arrival" && $row->arr_release_type == "After Arrival") {
 
@@ -110,8 +118,12 @@ class ServiceController extends Controller
                 })
                 ->editColumn('dep_duration', function ($row) {
 
-                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
-                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
+                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : null;
+                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : null;
+
+                    if (is_null($dep_report_time) && is_null($dep_release_time)) {
+                        return null; // Show null instead of 0
+                    }
 
                     if($row->dep_report_type == "Before Departure" && $row->dep_release_type == "Before Departure" ) {
 

@@ -755,8 +755,11 @@
         let itiInstance = window.intlTelInput(inputElement, {
             initialCountry: "auto",
             separateDialCode: true,
+            preferredCountries: ["DE", "ES"],
             utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js",
         });
+
+
 
         inputElement.addEventListener("input", function() {
             let hiddenInput = document.querySelector(hiddenInputElement);

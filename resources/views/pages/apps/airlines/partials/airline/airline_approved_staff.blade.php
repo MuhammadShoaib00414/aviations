@@ -90,7 +90,7 @@ div#approvedstaff_table_info {
                         ->get()
                         ->keyBy('id');
 
-   
+
                     @endphp
 
                     @foreach($employees->sortBy('name') as $employee_airport)
@@ -99,7 +99,7 @@ div#approvedstaff_table_info {
                         ->where('employee_id', $employee_airport->id)
                         ->where('airline_id', $airlineId)
                         ->first();
-                        
+
                         $user = $users->get($employee_airport->user_id);
                         $airport = $airports->get($user->airport_id ?? null);
                         @endphp
@@ -386,7 +386,7 @@ div#approvedstaff_table_info {
                 </table>
             </div>
         </div>
-   
+
         <div class="data-table table-responsive align-middle tableStandard" id="approvedstaff_table_edit"
             style="display: none;">
             <div class="table-responsive">
@@ -871,6 +871,6 @@ div#approvedstaff_table_info {
                 rows[i].style.display = match ? '' : 'none';
             }
         }
-       
+
     </script>
 @endpush
