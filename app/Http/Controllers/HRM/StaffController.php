@@ -144,12 +144,12 @@ class StaffController extends Controller
                 $actionButtons = "<div class='btn-group btn-group-sx p-0' role='group' aria-label='Basic example'>";
 
                 // Check permissions for Edit
-                if (auth()->user()->can('Staff List Edit')) {
+                if (auth()->user()->can('Staff List')) {
                     $actionButtons .= "<a href='{$editUrl}' class='editBtn text-white rounded w-45px h-25px text-center' style='line-height:2.2' data-bs-original-title='Edit'>Edit</a>";
                 }
 
                 // Check permissions for Delete
-                if (auth()->user()->can('Staff List Delete')) {
+                if (auth()->user()->can('Staff List')) {
                     $actionButtons .= "
                     <form method='POST' action='{$deleteUrl}' id='delete-form-{$employee->id}' style='display: inline;'>
                         " . csrf_field() . method_field('DELETE') . "
@@ -1285,7 +1285,7 @@ class StaffController extends Controller
     //     }
     //     Flasher::addSuccess('Employees successfully authorized.');
     //     // , 'data' => $newData
-       
+
 
     //     return response()->json(['success' => 'Service updated successfully'], 200);
     // }
@@ -1293,7 +1293,7 @@ class StaffController extends Controller
 {
     // Dump and inspect the incoming data
     // dd($request->all());
-    
+
     foreach ($request->allCheckboxes as $data) {
         $employeeId = Employee::where('user_id',$data['userId'])->first();
         // $employeeId->id,
@@ -3040,11 +3040,11 @@ class StaffController extends Controller
                 $staffAirports = StaffAirport::where('employee_id', $emp_id)
                     ->where('airline_id', $airline->id)
                     ->get();
-        
+
                 $airportIds = $staffAirports->pluck('airport_id')->toArray();
                 // Fetch only the airports assigned to this employee for this airline
                 $airports = Airport::whereIn('id', $airportIds)->where('handling_airport', 1)->get();
-        
+
                 foreach ($airports as $airport) {
                     $row = [
                         'DT_RowIndex' => $airportCount + 1,
@@ -3058,7 +3058,7 @@ class StaffController extends Controller
                         'airline_id' => $airline->id,
                         'airport_id' => $airport->id
                     ];
-        
+
                     $hasAssignedService = false;
                     foreach ($services as $service) {
                         $assigned = $airline->airlineSlas()
@@ -3066,20 +3066,20 @@ class StaffController extends Controller
                             ->where('airport_id', $airport->id)
                             ->exists();
                         $row['service_' . $service->id] = $assigned ? true : false;
-        
+
                         if ($assigned) {
                             $hasAssignedService = true;
                         }
                     }
-        
+
                     // Only add if the airport has a valid service assigned
                     if ($hasAssignedService) {
                         $validAirportRows[] = $row;
                     }
-        
+
                     $airportCount++;
                 }
-        
+
                 if (count($validAirportRows) > 0) {
                     $validAirportRows[0]['id'] = $airline->id;
                     $validAirportRows[0]['name'] = $airline->name;
@@ -3087,12 +3087,12 @@ class StaffController extends Controller
                     $validAirportRows[0]['icao'] = $airline->icao;
                     $validAirportRows[0]['picture'] = asset('storage/airline_img/' . ($airline->picture ?? 'no_logo.png'));
                     $validAirportRows[0]['rowspan'] = count($validAirportRows);
-        
+
                     $data = array_merge($data, $validAirportRows);
                 }
             }
         }
-        
+
 
         return response()->json([
             'data' => $data,
