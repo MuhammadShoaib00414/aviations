@@ -142,23 +142,6 @@
             </div>
         @endif
     <div class="data-table table-responsive align-middle">
-        <!-- <table class="table mt-4 align-middle table tableStandard" id="kt_table_handling_airline_service_1"
-            style="display: table;">
-            <thead>
-                <tr>
-                    <th class="text-center">No</th>
-                    <th class="text-center">Airline</th>
-                    <th class="text-center">Name</th>
-                    <th class="text-center">IATA</th>
-                    <th class="text-center">ICAO</th>
-                    <th class="text-center">Airport</th>
-                    @foreach($services as $service)
-                        <th class="text-center">{{ $service->abbr }}</th>
-                    @endforeach
-                </tr>
-            </thead>
-            <tbody id="airline_service_body"></tbody>
-        </table> -->
         <table class="table mt-2 align-middle table tableStandard" id="kt_table_handling_airline_service_1">
             <thead>
                 <tr>
@@ -167,7 +150,7 @@
                     <th class="text-center text-nowrap align-middle px-2">Name</th>
                     <th class="text-center text-nowrap align-middle px-2">IATA</th>
                     <th class="text-center text-nowrap align-middle px-2">ICAO</th>
-                    <th class="text-center text-nowrap align-middle px-2">Airport</th>
+                    <th class="text-center text-nowrap align-middle px-2">Authorized Airport</th>
                 
                     @foreach($staffservices as $service)
                         <th class="text-center text-nowrap align-middle px-2">{{ $service->abbr }}</th>
@@ -390,6 +373,32 @@
 
 
 <script type="text/javascript">
+    
+    // $(document).ready(function () {
+    //         if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_1')) {
+    //             var staffList = $('#kt_table_handling_airline_service_1').DataTable({
+    //                 processing: true,
+    //                 searching: true,
+    //                 paging: true,
+    //                 pageLength: 500,
+    //                 lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+    //                 dom: 'lfrtip',
+    //                 fixedHeader: true,
+    //                 scrollX: true,
+    //                 fixedColumns: {
+    //                     leftColumns: 4
+    //                 },
+    //                 language: {
+    //                     info: "_TOTAL_ entries"
+    //                 }
+    //             });
+
+    //             $('#search-input').on('keyup', function () {
+    //                 staffList.search($(this).val()).draw();
+    //             });
+    //         }
+    //     });
+
     function fetchData() {
         const options = {
             processing: true,

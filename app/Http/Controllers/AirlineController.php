@@ -2789,7 +2789,7 @@ class AirlineController extends Controller
             $staffServiceedit = $query->where('status', 'Active')
                 ->orderByRaw("CASE {$orderByQuery} ELSE 99 END") // Use ELSE for items not in the array
                 ->get();
-           
+        
             $airport_ids = DB::table('airline_sla')->where('airline_id', $airline->id)->distinct()->pluck('airport_id')->toArray();
 
             $staffServiceedit_ids = DB::table('airline_sla')
@@ -2801,8 +2801,15 @@ class AirlineController extends Controller
             $staffServiceedit = DB::table('services')
                 ->whereIn('id', $staffServiceedit_ids)
                 ->get();
+                // dd( $staffServiceedits);
 
-// dd($staffServiceedit);
+            $servicesGroupedByUser = DB::table('staff_airline_slas')
+                ->where('airline_id', $airlineId->id)
+                ->select('service_id')
+                ->groupBy('service_id')
+                ->pluck('service_id')
+                ->toArray();
+// dd($servicesGroupedByUser);
             
             $staffServiceedit_ids = DB::table('airline_sla')->whereIn('id',$staffServiceedit->pluck('id')->toArray())->pluck('service_id')->toArray();
             //    dd($staffServiceedit_ids,$staffServiceedit->pluck('id')->toArray());                                                           
@@ -2825,12 +2832,24 @@ class AirlineController extends Controller
             $contact_airline = ContactGeneral::where('airline_id', $id)->get();
             $aircraft_types = \App\Models\Admin\AircraftType::where('airline_id', $id)->get();
 
-            $staffAirlineSlaIds = DB::table('staff_airline_slas')
+            
+            $staffAirlineSlaIds = DB::table('staff_airport')
                 ->where('airline_id', $id)
-                ->groupBy('staff_id')
-                ->pluck('staff_id')
+                ->groupBy('employee_id')
+                ->pluck('employee_id')
                 ->toArray();
-
+   
+                $employees = Employee::with('user')
+                // ->whereIn('id', $staffAirlineSlaIds)
+                ->distinct()
+                ->get(); 
+                
+                $employees_staff = Employee::with('user')
+                ->whereIn('id', $staffAirlineSlaIds)
+                ->distinct()
+                ->get(); 
+                
+            
 
             $staffAirlineSla = DB::table('staff_airport')
                 ->where('airline_id', $id)
@@ -2840,11 +2859,7 @@ class AirlineController extends Controller
 
             $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();
 
-            $employees = Employee::with('user')
-                // ->whereIn('user_id', $employees_ids)
-                ->distinct()
-                ->get();
-
+           
 
             $employees_ids = Employee::whereIn('id', $staffAirlineSla)->pluck('user_id')->toArray();
 
@@ -2892,7 +2907,10 @@ class AirlineController extends Controller
                     'staffapproservices' => $staffapproservices,
                     'staffServiceedit' => $staffServiceedit,
                     'airportData' => $airportData,
-                    'employees_airports' => $employees_airports
+                    'employees_airports' => $employees_airports,
+                    'servicesGroupedByUser' => $servicesGroupedByUser,
+                    'employees_staff' => $employees_staff,
+                    'airline_id'=> $id
                 ]
             );
         } else {

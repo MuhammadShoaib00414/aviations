@@ -38,7 +38,7 @@ class StaffModulePermissionController extends Controller
             ->map(function ($group) {
                 return [
                     'airline_name' => $group->first()->airline->name, // Replace 'name' with the actual column for airline name
-                    'airports' => $group->map(fn($item) => $item->airport->icao_code . ' | ' . $item->airport->iata_code)->toArray(), // Replace 'name' with the actual column for airport name
+                    'airports' => $group->map(fn($item) => $item->airport->iata_code . ' | ' . $item->airport->icao_code)->toArray(), // Replace 'name' with the actual column for airport name
                 ];
             });
 

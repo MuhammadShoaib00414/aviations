@@ -1,20 +1,6 @@
 <x-default-layout>
     <div id="flash-message-container"></div>
     @push('styles')
-        <!-- <style>
-                                                                                                    .input:focus~label,
-                                                                                                    input:valid~label,
-                                                                                                    select:valid~label,
-                                                                                                    textarea:valid~label {
-                                                                                                        transform: translateY(0%) scale(0.8);
-                                                                                                    }
-
-                                                                                                    .tableStandard td,
-                                                                                                    #tabgeneral td,
-                                                                                                    .airlineDetailsTable td {
-                                                                                                        text-align: center !important;
-                                                                                                    }
-                                                                                                </style> -->
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
@@ -135,6 +121,7 @@
                                             </tr>
                                         </thead>
                                         <tbody>
+                                            
                                             @forelse ($employeeAirlineAirport as $airline)
                                                 <tr>
                                                     <td class="ms-15">{{ $airline['airline_name'] }}</td>

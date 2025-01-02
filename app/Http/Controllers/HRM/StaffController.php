@@ -58,6 +58,7 @@ use App\Models\HRM\RosterServiceClient;
 use App\Models\Admin\LicenseApproval;
 use App\Imports\StaffImport;
 use App\Models\Admin\AirlineSlaService;
+use App\Models\Admin\ClientAirportAirlineMapping;
 use App\Models\EmployeeOffDay;
 use PhpOffice\PhpSpreadsheet\Shared\Date;
 use App\Models\HRM\StaffBreak;
@@ -1229,6 +1230,61 @@ class StaffController extends Controller
             ->where('id', '!=', $id)
             ->first();
         $staffapproservices = Service::select('name', 'id', 'abbr')->get();
+
+        $staff_airline_ids = StaffAirport::where('employee_id', $id)->pluck('airline_id');
+        $airlineId = Airline::where('id', $staff_airline_ids[0])->first(['id', 'name']);
+
+        // dd($staff_airline_ids);
+        $airlineAirportMappingIds = ClientAirportAirlineMapping::where('airline_id', $airlineId->id)->pluck('airport_id')->toArray();
+
+        $airlineAirports = Airport::select('id', 'name', 'iata_code', 'icao_code')->whereIn('id', $airlineAirportMappingIds)->get();
+        $customOrder = ['CKIN', 'CKIN-T', 'Gate', 'GATE-T', 'Admn', 'ADMN-T', 'SPVR', 'SPVR-T', 'TRC', 'TRC-T', 'LOFO', 'LOFO-T'];
+        $query = AirlineSlaService::query();
+
+        $query->with('airlineSlaServiceConfigs');
+      
+        $query->whereHas('airlineSla', function ($subquery) use ($airlineId, $airlineAirportMappingIds) {
+            $subquery->where('airline_id', $airlineId->id);
+            if ($airlineAirportMappingIds && $airlineAirportMappingIds != 'all_airports') {
+                $subquery->whereIn('airport_id', $airlineAirportMappingIds);
+            }
+        });
+       
+
+        // Create a CASE statement for ordering
+        $orderByCase = [];
+        foreach ($customOrder as $index => $abbr) {
+            $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
+        }
+
+        $orderByQuery = implode(' ', $orderByCase);
+
+        $staffServiceedit = $query->where('status', 'Active')
+            ->orderByRaw("CASE {$orderByQuery} ELSE 99 END") // Use ELSE for items not in the array
+            ->get();
+       
+            
+        $airport_ids = DB::table('airline_sla')->where('airline_id', $airlineId->id)->distinct()->pluck('airport_id')->toArray();
+
+        $staffServiceedit_ids = DB::table('airline_sla')
+            ->whereIn('airport_id', $airport_ids)
+            ->where('airline_id', $airlineId->id)
+            ->pluck('service_id')
+            ->toArray();
+
+        $staffServiceedit = DB::table('services')
+            ->whereIn('id', $staffServiceedit_ids)
+            ->get();
+
+        $servicesGroupedByUser = DB::table('staff_airline_slas')
+            ->where('airline_id', $airlineId->id)
+            ->select('service_id')
+            ->groupBy('service_id')
+            ->pluck('service_id')
+            ->toArray();
+
+
+
         // return view('assets.index', compact('assets'));
         return view('pages.apps.hr-module.staff-list.staff-services', compact('staffAirlineSlaIds', 'staffapproservices', 'employees_airports', 'employeesReportingTo', 'airlineData', 'services', 'instance', 'leaves', 'employeenotavailability', 'userDetail', 'assets', 'employee', 'employeesId', 'branches', 'departments', 'designations', 'documents'));
         // } else {
@@ -3092,6 +3148,8 @@ class StaffController extends Controller
                 }
             }
         }
+
+        
         
 
         return response()->json([
