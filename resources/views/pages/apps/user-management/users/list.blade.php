@@ -90,14 +90,17 @@
 
     <div class="row mt-2">
         <div class="col searchCol ms-7">
-            <!-- <div class="d-flex align-items-center position-relative my-1">
-                <i>
+            <div class="d-flex align-items-center position-relative my-1">
+                <!-- <i>
                     <span class="path1"></span>
                     <span class="path2"></span>
                 </i>
                 <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                    class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div> -->
+                    class="input rounded py-2 w-250px ps-4" placeholder="Search"> -->
+                <div class="mb-3">
+                    <input type="search" class="form-control w-200px" id="tableSearch" placeholder="Search...">
+                </div>
+            </div>
         </div>
         <div class="col-sm-5 mt-1 pe-lg-8">
             <div class="d-flex justify-content-end exportBtns pe-4">
@@ -267,39 +270,20 @@
 
 
                 </tr>
-                <tr>
-                    <td colspan="13" class="p-0">
-                        <div class="data-table table-responsive align-top toggleTable">
-                            <table class="table tableStandard table-striped table-sm mb-0 align-top">
-                                <thead>
-                                    <tr>
-                                        <th>Module</th>
-                                        <th>Sub Modules</th>
-                                        <th>Links</th>
-                                        <th>Sub Links</th>
-                                        <th colspan="4">Permissions</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <!-- Dynamic permissions will be inserted here -->
 
-                                </tbody>
-                            </table>
-                        </div>
-                    </td>
-                </tr>
 
                 @endforeach
 
             </tbody>
         </table>
     </div>
+
+
     @push('scripts')
     <script>
         $(document).ready(function() {
-            $.fn.dataTable.ext.errMode = 'none';
 
-            $('#userTable').DataTable({
+            window.userTable = $('#userTable').DataTable({
                 processing: true,
                 searching: true,
                 paging: true,
@@ -311,8 +295,55 @@
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
-                    leftColumns: 2,
-                    rightColumns: 3,
+                    leftColumns: 3,
+                    rightColumns: 2,
+                }
+            });
+            $('#tableSearch').on('keyup', function() {
+                userTable.search(this.value).draw();
+            });
+
+
+            $(document).on("click", ".toggleRow", function(e) {
+                if (!$(e.target).is("select, button, input, label")) {
+                    const tr = $(this).closest('tr');
+                    const row = userTable.row(tr);
+                    const employeeId = $(this).data("id");
+                    const selectedRole = $(this).find('select[name="privilege"]').val();
+
+                    if (row.child.isShown()) {
+                        row.child.hide();
+                        tr.removeClass('shown');
+                    } else if (selectedRole) {
+                        userTable.rows().every(function() {
+                            if (this.child.isShown()) {
+                                this.child.hide();
+                                $(this.node()).removeClass('shown');
+                            }
+                        });
+
+                        const permissionTable = `
+                    <div class="data-table table-responsive align-top toggleTable">
+                        <table class="table tableStandard table-striped table-sm mb-0 align-top">
+                            <thead>
+                                <tr>
+                                    <th>Module</th>
+                                    <th>Sub Modules</th>
+                                    <th>Links</th>
+                                    <th>Sub Links</th>
+                                    <th colspan="4">Permissions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+
+                        row.child(permissionTable).show();
+                        tr.addClass('shown');
+                        fetchPermissions(selectedRole, employeeId, $(row.child()));
+                    }
                 }
             });
         });
