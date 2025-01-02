@@ -124,7 +124,7 @@
                                             
                                             @forelse ($employeeAirlineAirport as $airline)
                                                 <tr>
-                                                    <td class="ms-15">{{ $airline['airline_name'] }}</td>
+                                                    <td class="ms-15 text-center">{{ $airline['airline_name'] }}</td>
 
                                                     <td class="text-center">
                                                         @foreach ($airline['airports'] as $airport)

@@ -24,7 +24,10 @@
                         position: absolute !important;
                         right: 0 !important;
                     }
-
+                    div#approvedstaff_tables_edit_length {
+                        position: absolute !important;
+                        right: 0 !important;
+                    }
                     div.dataTables_wrapper div.dataTables_filter {
                         text-align: left !important;
                     }
@@ -285,10 +288,10 @@
                                                 @if ($filteredService?->airport_id == $airport?->id)
                                                 
                                                     <tr>
-                                                     
+                                                        <td class="text-center text-nowrap" >{{ $i++ }}</td>
                                                         @if (!$airlineRendered)
                                                         
-                                                            <td class="text-center text-nowrap">{{ $i++ }}</td>
+                                                      
                                                             <td class="text-center text-nowrap">
                                                                 @php
                                                                     $profileImage = isset($employee->user) && !empty($employee->user->avatar)
@@ -319,7 +322,8 @@
                                                             <td></td>
                                                             <td></td>
                                                             <td></td>
-                                                            <td></td>
+                                                          
+                                                          
                                                         @endif
 
                                                         <td class="text-center">{{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
@@ -441,8 +445,9 @@
 
                                         @if ($filteredService?->airport_id == $airport?->id)
                                             <tr>
+                                                 <td class="text-center text-nowrap">{{ $i++ }}</td>
                                                 @if (!$airlineRendered)
-                                                    <td class="text-center text-nowrap">{{ $i++ }}</td>
+                                                   
                                                     <td class="text-center text-nowrap">
                                                         @php
                                                             $profileImage = isset($employee->user) && !empty($employee->user->avatar)
@@ -473,7 +478,7 @@
                                                     <td></td>
                                                     <td></td>
                                                     <td></td>
-                                                    <td></td>
+                                                   
                                                 @endif
 
                                                 <td class="text-center">{{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
@@ -541,55 +546,55 @@
 
     <script>
 
-        // $(document).ready(function () {
-        //     if (!$.fn.DataTable.isDataTable('#approvedstaff_table')) {
-        //         // var staffList = $('#approvedstaff_table').DataTable({
-        //         //     processing: true,
-        //         //     searching: true,
-        //         //     paging: true,
-        //         //     pageLength: 500,
-        //         //     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-        //         //     dom: 'lfrtip',
-        //         //     fixedHeader: true,
-        //         //     scrollX: true,
-        //         //     fixedColumns: {
-        //         //         leftColumns: 4
-        //         //     },
-        //         //     language: {
-        //         //         info: "_TOTAL_ entries"
-        //         //     }
-        //         // });
+        $(document).ready(function () {
+            if (!$.fn.DataTable.isDataTable('#approvedstaff_table')) {
+                var staffList = $('#approvedstaff_table').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    // scrollX: true,
+                    // fixedColumns: {
+                    //     leftColumns: 4
+                    // },
+                    language: {
+                        info: "_TOTAL_ entries"
+                    }
+                });
 
-        //         $('#search-input').on('keyup', function () {
-        //             staffList.search($(this).val()).draw();
-        //         });
-        //     }
-        // });
+                $('#search-input').on('keyup', function () {
+                    staffList.search($(this).val()).draw();
+                });
+            }
+        });
 
-        // $(document).ready(function () {
-        //     if (!$.fn.DataTable.isDataTable('#approvedstaff_tables_edit')) {
-        //         var staffList = $('#approvedstaff_tables_edit').DataTable({
-        //             processing: true,
-        //             searching: true,
-        //             paging: true,
-        //             pageLength: 500,
-        //             lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-        //             dom: 'lfrtip',
-        //             fixedHeader: true,
-        //             scrollX: true,
-        //             fixedColumns: {
-        //                 leftColumns: 4
-        //             },
-        //             language: {
-        //                 info: "_TOTAL_ entries"
-        //             }
-        //         });
+        $(document).ready(function () {
+            if (!$.fn.DataTable.isDataTable('#approvedstaff_tables_edit')) {
+                var staffList = $('#approvedstaff_tables_edit').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    // scrollX: true,
+                    // fixedColumns: {
+                    //     leftColumns: 4
+                    // },
+                    language: {
+                        info: "_TOTAL_ entries"
+                    }
+                });
 
-        //         $('#search-input').on('keyup', function () {
-        //             staffList.search($(this).val()).draw();
-        //         });
-        //     }
-        // });
+                $('#search-input').on('keyup', function () {
+                    staffList.search($(this).val()).draw();
+                });
+            }
+        });
         // $(document).ready(function () {
         //     // Initialize DataTable
         //     const approvedstaff_table_default = $('#approvedstaff_table_default').DataTable({
@@ -703,7 +708,7 @@
 
             // Toggle visibility
             if (table1.style.display === "none") {
-                table1.style.display = "table";  // Show table1
+                table1.style.display = "block";  // Show table1
                 table1.classList.add('d-inline-block');
                 table2.style.display = "none";   // Hide table2
 
@@ -712,7 +717,7 @@
             } else {
                 table1.style.display = "none";   // Hide table1
                 table1.classList.remove('d-inline-block');
-                table2.style.display = "table";  // Show table2
+                table2.style.display = "block";  // Show table2
                 $('#submitSelection').addClass('d-none');
 
             }
