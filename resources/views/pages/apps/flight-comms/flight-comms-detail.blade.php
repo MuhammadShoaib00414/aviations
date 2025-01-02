@@ -2495,12 +2495,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 get_chat(flight_id);
                 seenMessage(flight_id);
                 get_attach(flight_id);
-                // loadChatsInterval = setInterval(function() {
-                //     get_chat(flight_id);
-                // }, 5000);
-                // get_chat(flight_id);
-                // anyChange(flight_id);
-                // loadFlights();
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
+                get_chat(flight_id);
+                anyChange(flight_id);
+                loadFlights();
             },
             error: function() {
                 alert('An error occurred while sending chat.');
