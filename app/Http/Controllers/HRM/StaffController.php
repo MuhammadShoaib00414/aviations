@@ -90,7 +90,7 @@ class StaffController extends Controller
     public function getEmployeeData(Request $request)
     {
 
-        $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user'])->get();
+        $employees = Employee::with('staffcompany')->with(['branch', 'department', 'designation', 'user'])->orderBy('name', 'ASC')->get();
 
 
         $data = $employees->map(function ($employee, $key) use ($request) {
@@ -168,6 +168,7 @@ class StaffController extends Controller
 
 
             return [
+
                 'no' => $key + 1,
                 'picture' => $picture,
 
