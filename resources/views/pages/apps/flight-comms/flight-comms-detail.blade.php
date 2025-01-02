@@ -3005,111 +3005,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 }
             }
 
-            /*const fieldName = $(this).attr('name');
-            const fieldValue = $(this).val();
-
-            const existingFieldIndex = ptsFieldsArray.findIndex(field => field.name === fieldName);
-
-            if (existingFieldIndex > -1) {
-                ptsFieldsArray[existingFieldIndex].value = fieldValue;
-            } else {
-                ptsFieldsArray.push({ name: fieldName, value: fieldValue });
-            }*/
         });
     });
 
     function pts_save() {
         ptsFieldsArray.push({ name: 'flight_id', value: flight_id });
 
-
-        // var utc_or_local = document.getElementById('utc_or_local').value;
-        // var jetway_steps = document.getElementById('jetway_steps').value;
-        // var jetway_on = document.getElementById('jetway_on').value;
-        // var back_steps_used = document.getElementById('back_steps_used').value;
-        // var first_pax_off = document.getElementById('first_pax_off').value;
-        // var last_pax_off = document.getElementById('last_pax_off').value;
-        // var clearners_on_board = document.getElementById('clearners_on_board').value;
-        // var clearners_off_board = document.getElementById('clearners_off_board').value;
-        // var fueling_start = document.getElementById('fueling_start').value;
-        // var fueling_completed = document.getElementById('fueling_completed').value;
-        // var gate_open = document.getElementById('gate_open').value;
-        // var crew_at_gate = document.getElementById('crew_at_gate').value;
-        // var boarding_start_time = document.getElementById('boarding_start_time').value;
-        // var pre_boarding_started = document.getElementById('pre_boarding_started').value;
-        // var first_pax_boarding_at_gate = document.getElementById('first_pax_boarding_at_gate').value;
-        // var last_pax_boarding_at_gate = document.getElementById('last_pax_boarding_at_gate').value;
-        // var first_pax_on_board = document.getElementById('first_pax_on_board').value;
-        // var last_pax_on_board = document.getElementById('last_pax_on_board').value;
-        // var accepted_pax = document.getElementById('accepted_pax').value;
-        // var first_bag_loaded = document.getElementById('first_bag_loaded').value;
-        // var last_bag_loaded = document.getElementById('last_bag_loaded').value;
-        // var gate_bags_collects_by_loading_team = document.getElementById('gate_bags_collects_by_loading_team').value;
-        // var bag_search_started = document.getElementById('bag_search_started').value;
-        // var bag_search_finished = document.getElementById('bag_search_finished').value;
-        // var loadsheet_on_board = document.getElementById('loadsheet_on_board').value;
-        // var all_doors_closed = document.getElementById('all_doors_closed').value;
-        // var jetway_steps_off = document.getElementById('jetway_steps_off').value;
-        // var tug_connected = document.getElementById('tug_connected').value;
-        // var final_walk_around = document.getElementById('final_walk_around').value;
-        // var pilot_headset = document.getElementById('pilot_headset').value;
-        // var ready_to_go = document.getElementById('ready_to_go').value;
-        // var pushback = document.getElementById('pushback').value;
-        // var cabin_bags_at_checkin = document.getElementById('cabin_bags_at_checkin').value;
-        // var cabin_bags_at_gate = document.getElementById('cabin_bags_at_gate').value;
-        // var all_doors_and_panels_are_closed = document.getElementById('all_doors_and_panels_are_closed').value;
-        // var ckin_open = document.getElementById('ckin_open').value;
-        // var ckin_closed = document.getElementById('ckin_closed_pts').value; //id changed for pts
-        // var mhb_ahl = document.getElementById('mhb_ahl_pts').value; //id changed for pts
-        // var mhb_ohd = document.getElementById('mhb_ohd_pts').value;
-        // var mhb_dhr = document.getElementById('mhb_dhr_pts').value;
-
         $.ajax({
             type: 'POST',
             url: 'flight-comm/pts_save',
             data : ptsFieldsArray,
-            // data: {
-            //     flight_id: flight_id,
-            //     utc_or_local: utc_or_local,
-            //     jetway_steps: jetway_steps,
-            //     jetway_on: jetway_on,
-            //     back_steps_used: back_steps_used,
-            //     first_pax_off: first_pax_off,
-            //     last_pax_off: last_pax_off,
-            //     clearners_on_board: clearners_on_board,
-            //     clearners_off_board: clearners_off_board,
-            //     fueling_start: fueling_start,
-            //     fueling_completed: fueling_completed,
-            //     gate_open: gate_open,
-            //     crew_at_gate: crew_at_gate,
-            //     boarding_start_time: boarding_start_time,
-            //     pre_boarding_started: pre_boarding_started,
-            //     first_pax_boarding_at_gate: first_pax_boarding_at_gate,
-            //     last_pax_boarding_at_gate: last_pax_boarding_at_gate,
-            //     first_pax_on_board: first_pax_on_board,
-            //     last_pax_on_board: last_pax_on_board,
-            //     accepted_pax: accepted_pax,
-            //     first_bag_loaded: first_bag_loaded,
-            //     last_bag_loaded: last_bag_loaded,
-            //     gate_bags_collects_by_loading_team: gate_bags_collects_by_loading_team,
-            //     bag_search_started: bag_search_started,
-            //     bag_search_finished: bag_search_finished,
-            //     loadsheet_on_board: loadsheet_on_board,
-            //     all_doors_closed: all_doors_closed,
-            //     jetway_steps_off: jetway_steps_off,
-            //     tug_connected: tug_connected,
-            //     final_walk_around: final_walk_around,
-            //     pilot_headset: pilot_headset,
-            //     ready_to_go: ready_to_go,
-            //     pushback: pushback,
-            //     cabin_bags_at_checkin: cabin_bags_at_checkin,
-            //     cabin_bags_at_gate: cabin_bags_at_gate,
-            //     all_doors_and_panels_are_closed: all_doors_and_panels_are_closed,
-            //     ckin_open: ckin_open,
-            //     ckin_closed: ckin_closed,
-            //     mhb_ahl: mhb_ahl,
-            //     mhb_ohd: mhb_ohd,
-            //     mhb_dhr: mhb_dhr
-            // },
+
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
