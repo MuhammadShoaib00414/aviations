@@ -3673,7 +3673,7 @@ class AirlineController extends Controller
     // }
     public function authorizeAccess(Request $request)
     {
-        dd($request->all());    
+       
         $validated = $request->validate([
             'employee_ids' => 'required|array',
             'airport_ids' => 'required|array',

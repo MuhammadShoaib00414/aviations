@@ -120,16 +120,19 @@
     </div>
     @php
         $staffAssignments = App\Models\StaffAirport::where('employee_id', $employee->id)->get();
+       
         $staffairlineIds = $staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
+        
         $staffairports = $staffAssignments->unique('airport_id')->pluck('airport_id')->toArray();
-
+       
         $staff_sla = \DB::table('airline_sla')
             ->whereIn('airline_id', $staffairlineIds)
             ->whereIn('airport_id', $staffairports)
             ->distinct('service_id')
             ->pluck('service_id')->toArray();
-
+           // dd(  $staffairlineIds, $staffairports);
         $checkstaffServices = \DB::table('staff_airline_slas')
+            ->where('id',$employee->id)
             ->whereIn('airline_id', $staffairlineIds)
             ->whereIn('airport_id', $staffairports)
             ->whereIn('service_id', $staff_sla)
@@ -138,7 +141,7 @@
             ->toArray();
 
 
-        $staffservices = \App\Models\Admin\Service::whereIn('id', values: $checkstaffServices)->get();
+        $staffservices = \App\Models\Admin\Service::whereIn('id', $checkstaffServices)->get();
         $services = \App\Models\Admin\Service::whereIn('id', $staff_sla)->get();  
     @endphp
     @if(\Auth::user()->type === 'admin')

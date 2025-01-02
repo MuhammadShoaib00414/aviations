@@ -59,10 +59,10 @@
     
 span.theme-avtar {
   
-    left: 49px;
-    position: absolute;
-    margin-top: 15px;
-    font-size: bold;
+    left: -83px !important;
+    position: absolute !important;
+    margin-top: 15px!important;
+    font-size: bold !important;
 }
 div#approvedstaff_table_info {
     display: none;
@@ -116,7 +116,7 @@ div#approvedstaff_table_info {
             </div>
 
             <div class="col-lg-4">
-                <button type="button" id="authorizeAccessButton" class="btn btn-primary btn-sm text-nowrap">Authorize
+                <button type="button" id="authorizeAccessButtons" class="btn btn-primary btn-sm text-nowrap">Authorize
                     Access</button>
             </div>
         </div>
@@ -571,10 +571,10 @@ div#approvedstaff_table_info {
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     dom: 'lfrtip',
                     fixedHeader: true,
-                    // scrollX: true,
-                    // fixedColumns: {
-                    //     leftColumns: 4
-                    // },
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 5
+                    },
                     language: {
                         info: "_TOTAL_ entries"
                     }
@@ -596,10 +596,10 @@ div#approvedstaff_table_info {
                     lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
                     dom: 'lfrtip',
                     fixedHeader: true,
-                    // scrollX: true,
-                    // fixedColumns: {
-                    //     leftColumns: 4
-                    // },
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 5
+                    },
                     language: {
                         info: "_TOTAL_ entries"
                     }
@@ -737,72 +737,144 @@ div#approvedstaff_table_info {
 
             }
         }
-        $('#authorizeAccessButton').one('click', function () {
-            console.log('Authorize Access button clicked.');
-            let selectedOptions = $('#employeeSelection option:selected');
-            let selectedEmployees = [];
-            let airportIds = [];
+        // $('#authorizeAccessButtons').one('click', function () {
+        //     console.log('Authorize Access button clicked.');
+        //     let selectedOptions = $('#employeeSelection option:selected');
+        //     let selectedEmployees = [];
+        //     let airportIds = [];
 
-            console.log('Selected options:', selectedOptions);
+        //     console.log('Selected options:', selectedOptions);
 
-            // Gather selected employee IDs and airport IDs
-            selectedOptions.each(function () {
-                selectedEmployees.push($(this).val());
-                airportIds.push($(this).data('airport-id'));
-            });
+        //     // Gather selected employee IDs and airport IDs
+        //     selectedOptions.each(function () {
+        //         selectedEmployees.push($(this).val());
+        //         airportIds.push($(this).data('airport-id'));
+        //     });
 
-            console.log('Selected Employees:', selectedEmployees);
-            console.log('Airport IDs:', airportIds);
+        //     console.log('Selected Employees:', selectedEmployees);
+        //     console.log('Airport IDs:', airportIds);
 
-            if (selectedEmployees.length === 0) {
-                console.log('No employees selected.');
-                alert('Please select at least one employee.');
-                return;
-            }
+        //     if (selectedEmployees.length === 0) {
+        //         console.log('No employees selected.');
+        //         alert('Please select at least one employee.');
+        //         return;
+        //     }
 
-            console.log('Preparing to send AJAX request.');
-            $.ajax({
-                url: '{{ route("admin.authorize.access") }}',
-                method: 'POST',
-                data: {
-                    _token: '{{ csrf_token() }}',
-                    employee_ids: selectedEmployees,
-                    airport_ids: airportIds,
-                    airline_id: '{{ $airlineId }}'
-                },
-                dataType: 'json',
-                success: function (response) {
-                    console.log('Server response:', response);
-                    if (response.success) {
-                        console.log('Access authorized successfully.');
-                        renderFlashMessage();
-                        setTimeout(function () {
-                            location.reload();
-                        }, 5000); // Refresh the page after 5 seconds
-                        $('#employeeSelection').val(null).trigger('change');
+        //     console.log('Preparing to send AJAX request.');
+        //     $.ajax({
+        //         url: '{{ route("admin.authorize.access") }}',
+        //         method: 'POST',
+        //         data: {
+        //             _token: '{{ csrf_token() }}',
+        //             employee_ids: selectedEmployees,
+        //             airport_ids: airportIds,
+        //             airline_id: '{{ $airlineId }}'
+        //         },
+        //         dataType: 'json',
+        //         success: function (response) {
+        //             console.log('Server response:', response);
+        //             if (response.success) {
+        //                 console.log('Access authorized successfully.');
+        //                 renderFlashMessage();
+        //                 setTimeout(function () {
+        //                     location.reload();
+        //                 }, 5000); // Refresh the page after 5 seconds
+        //                 $('#employeeSelection').val(null).trigger('change');
 
-                        // Second AJAX call
-                        $.ajax({
-                            url: '/get-additional-data',
-                            method: 'GET',
-                            dataType: 'json',
-                            success: function(response) {
-                                console.log('Additional data:', response);
-                                // Handle additional data
-                            },
-                            error: function(xhr) {
-                                console.error("An error occurred while fetching additional data: ", xhr);
-                                handleError(xhr);
-                            }
-                        });
-                    }
-                },
-                error: function (xhr) {
-                    console.error("An error occurred: ", xhr);
-                    handleError(xhr);
-                }
-            });
+        //                 // Second AJAX call
+        //                 $.ajax({
+        //                     url: '/get-additional-data',
+        //                     method: 'GET',
+        //                     dataType: 'json',
+        //                     success: function(response) {
+        //                         console.log('Additional data:', response);
+        //                         // Handle additional data
+        //                     },
+        //                     error: function(xhr) {
+        //                         console.error("An error occurred while fetching additional data: ", xhr);
+        //                         handleError(xhr);
+        //                     }
+        //                 });
+        //             }
+        //         },
+        //         error: function (xhr) {
+        //             console.error("An error occurred: ", xhr);
+        //             handleError(xhr);
+        //         }
+        //     });
+        // });
+
+
+        $(document).ready(function () {
+    // Remove any existing click handlers to ensure no duplicate bindings
+    $('#authorizeAccessButtons').off('click').one('click', function (e) {
+        e.preventDefault(); // Prevent default behavior
+        e.stopPropagation(); // Prevent event bubbling
+
+        console.log('Authorize Access button clicked.');
+
+        let selectedOptions = $('#employeeSelection option:selected');
+        let selectedEmployees = [];
+        let airportIds = [];
+
+        console.log('Selected options:', selectedOptions);
+
+        // Gather selected employee IDs and airport IDs
+        selectedOptions.each(function () {
+            selectedEmployees.push($(this).val());
+            airportIds.push($(this).data('airport-id'));
         });
+
+        console.log('Selected Employees:', selectedEmployees);
+        console.log('Airport IDs:', airportIds);
+
+        if (selectedEmployees.length === 0) {
+            console.log('No employees selected.');
+            alert('Please select at least one employee.');
+            return;
+        }
+
+        console.log('Preparing to send AJAX request.');
+        $.ajax({
+            url: '{{ route("admin.authorize.access") }}',
+            method: 'POST',
+            data: {
+                _token: '{{ csrf_token() }}',
+                employee_ids: selectedEmployees,
+                airport_ids: airportIds,
+                airline_id: '{{ $airlineId }}'
+            },
+            dataType: 'json',
+            success: function (response) {
+                console.log('Server response:', response);
+                if (response.success) {
+                    console.log('Access authorized successfully.');
+                    renderFlashMessage();
+
+                    // Clear the selection
+                    $('#employeeSelection').val(null).trigger('change');
+
+                    // Schedule a page reload after 5 seconds
+                    setTimeout(function () {
+                        location.reload();
+                    }, 5000);
+
+                    // Second AJAX call for additional data
+                    // fetchAdditionalData();
+                } else {
+                    console.error('Authorization failed. Server response:', response);
+                }
+            },
+            error: function (xhr) {
+                console.error("An error occurred: ", xhr);
+                handleError(xhr);
+            }
+        });
+    });
+
+    // Function to fetch additional data
+   
+});
 
         function renderFlashMessage() {
             $.get('/get-flash-message', function (flasherHtml) {
