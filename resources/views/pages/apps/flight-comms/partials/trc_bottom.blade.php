@@ -75,7 +75,7 @@
                     </div>
                     <div class="d-flex">
                         <div class="input-group">
-                            <select  type="text" name="text" autocomplete="off" class="input rounded h-25px fs-8" name="aircraft_id" id="aircraft_id_trc">
+                            <select   autocomplete="off" class="input rounded h-25px fs-8" name="aircraft_id" id="aircraft_id_trc">
                                 <option disabled selected>A/C REGN</option>
 
                                 @foreach ($aircrafts as $aircraft)

@@ -10,6 +10,6 @@ class ChatSsr extends Model
     use HasFactory;
 
     protected $table="chat_ssr";
-    protected $fillable=["flight_id","umnr","vip","maas","ssr_name"];
+    protected $fillable=["flight_id","ssr_name","ssr_value"];
 
 }

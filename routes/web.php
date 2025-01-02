@@ -1023,6 +1023,7 @@ Route::any('/flight-comm/occ_save', [FlightCommController::class, 'occ_save'])->
 Route::get('/flight-comms/departure', [FlightCommController::class, 'departure'])->name('flight.departure');
 Route::get('/flight-comms/arrival', [FlightCommController::class, 'arrival'])->name('flight.arrival');
 Route::get('/flight-comms/all', [FlightCommController::class, 'all'])->name('flight.all');
+Route::get('/get-flight-number-by-airline',[FlightCommController::class, 'getFlightNumbers']);
 
 Route::get('/update-sequence/{date}', function ($date) {
     // FlightSequence::truncate();

@@ -4,7 +4,7 @@
         Flight Comms
     @endsection
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
-    
+
     @push('styles')
     <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
@@ -398,6 +398,19 @@
         #pts select.input-field {
             font-size: 0.8rem;
         }
+
+        .numInput.flatpickr-hour,
+        .numInput.flatpickr-minute {
+            border: 0px !important
+        }
+
+        .flatpickr-time {
+            position: absolute;
+            top: -21px;
+            left: 22px;
+            background-color: rgb(255, 255, 179)
+        }
+
         .ptsLongCol {
             width: 219px !important;
         }
@@ -846,16 +859,19 @@
             height:0px!important;
             border-bottom: 1px solid slategrey;
         }
+
         table.table.chat-table th {
-            padding-right: 12px;
-            padding-left: 12px;
+            padding-top: 0px!important;
+            padding-bottom: 0px!important;
+            padding-right: 8px;
+            padding-left: 8px;
             font-weight: 500;
-            font-size: 12px;
+            font-size: 11px;
         }
         table.table.chat-table td {
-            padding-left: 12px;
-            padding-right: 12px;
-            font-size: 12px;
+            padding-left: 8px;
+            padding-right: 8px;
+            font-size: 11px;
             padding-top: 0;
             padding-bottom: 0;
             font-weight:300!important;
@@ -866,6 +882,11 @@
             padding: 5px!important;
             border-radius: 5px!important;
         }
+
+        .chat-table tr.border {
+            border-bottom: 1px solid #80808080!important;
+        }
+
         .messageFrom {
             font-size: 8px;
             text-align: left;
@@ -880,6 +901,27 @@
             padding: 2px;
             font-weight: bolder;
         }
+        table#allArrivalsFlightTable thead {
+            display:none!important;
+        }
+        table#allArrivalsFlightTable.dataTable {
+            margin-top:0px!important;
+        }
+        
+        table#allFlightTable thead {
+            display:none!important;
+        }
+        table#allFlightTable.dataTable {
+            margin-top:0px!important;
+        }
+
+        table#allDeparturesFlightTable thead {
+            display:none!important;
+        }
+        table#allDeparturesFlightTable.dataTable {
+            margin-top:0px!important;
+        }
+
     </style>
 
     @endpush
@@ -1464,7 +1506,7 @@
                 success: function(response) {
                     $('.flightcommdetailget').empty();
                     $('.flightcommdetailget').html(response);
-                    
+
                     if (loadChatsInterval) {
                         clearInterval(loadChatsInterval);
                     }
@@ -1473,18 +1515,10 @@
                     get_chat(flight_id);
                     seenMessage(flight_id);
                     get_attach(flight_id);
-                    loadChatsInterval = setInterval(function() {
-                        get_chat(flight_id);
-                    }, 5000);
-                    
-                    /*let r = get_chat(flight_id);
-                    if(r == "get_chat"){
-                        seenMessage(flight_id);
-                        get_attach(flight_id);
-                        loadChatsInterval = setInterval(function() {
-                            get_chat(flight_id);
-                        }, 5000);
-                    }*/
+                    // loadChatsInterval = setInterval(function() {
+                    //     get_chat(flight_id);
+                    // }, 5000);
+
                 },
                 error: function() {
                     alert('An error occurred while fetching flight details.');
