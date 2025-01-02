@@ -994,6 +994,9 @@ $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
 if($hasPermission){
 @endphp
 
+
+
+
 <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion pe-1">
     <span class="menu-link border border-light pe-2 rounded-0">
         <span class="menu-icon">
