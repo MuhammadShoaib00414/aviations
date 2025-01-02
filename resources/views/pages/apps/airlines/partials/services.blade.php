@@ -32,16 +32,7 @@
     @endCan
 </ul>
 <div class="row mt-2">
-    <div class="col searchCol">
-        <div class="d-flex align-items-center position-relative ">
-            <i  >
-                <span class="path1"></span>
-                <span class="path2"></span>
-            </i>
-            <input type="text" id="services-search-input"  class="input rounded py-2 w-250px ps-4" placeholder="Search Service">
-        </div>
-    </div>
-    <div class="col-sm-5 mt-1 ">
+    <div class="col-12 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
             @can('Services Export')
             <button type="button" class="btn btn-primary btn-sm  w-95px" data-kt-menu-trigger="click"
@@ -153,14 +144,19 @@
                 $('#kt_table_airline_service').DataTable().destroy();
             }
             Servicetables = $('#kt_table_airline_service').DataTable({
-                processing: true,
-                serverSide: true,
-                searching: true,
-                paging: false,
                 reportName: "Export Handling Airlines Services",
-                lengthChange: false,
-                fixedHeader: true,
-                scrollX: true,
+                processing: true,
+                        serverSide: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        scrollX: true,
                 fixedColumns: {
                     leftColumns: 2,
                     rightColumns: 1
@@ -304,10 +300,7 @@
                 TblCrudAirlineService.refreshTable();
             });
         });
-        $('#services-search-input').on('input', function () {
 
-                Servicetables.search($(this).val()).draw();
-            });
         $(document).on('click', '[id^="editBtn_"]', function () {
             var rowId = $(this).data('service-id');
 

@@ -39,6 +39,7 @@ class TelephoneDirectoryController extends Controller
     }
     public function store(Request $request)
     {
+        dd($request->all());
         // Validate the input
         $request->validate([
             'telephone_id' => 'required|exists:telephone_directory,id',

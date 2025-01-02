@@ -211,18 +211,18 @@
                                                                     style="max-width: 80px; max-height: 35px;" />
                                                     @endif
                                                 </td>
-                                                <td class="text-center">
+                                                <td class="">
                                                     @if ($loop->first)
                                                         <a href="#" target="_blank">{{ $airline->name ?? '' }}</a>
                                                     @endif
                                                 </td>
-                                                <td class="text-center">
+                                                <td class="">
                                                   
                                                         <a href="#" target="_blank">{{ $airline->iata ?? '' }}</a>
                                                         @if ($loop->first)
                                                     @endif
                                                 </td>
-                                                <td class="text-center">
+                                                <td class="">
                                                    
                                                         <a href="#" target="_blank">{{ $airline->icao ?? '' }}</a>
                                                         @if ($loop->first)
@@ -230,7 +230,10 @@
                                                 </td>
 
                                                 <!-- Airport IATA code -->
-                                                 <td class="text-center"> {{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
+                                                <td class="d-flex">
+                                                    <p class="mb-0 w-30px">{{ $airport->iata_code }}</p> |
+                                                    {{ $airport->icao_code }}
+                                                </td>
 
                                                 <!-- Checkboxes for services -->
                                                 @foreach ($staffservices as $service)
@@ -322,18 +325,18 @@
                                                                     style="max-width: 80px; max-height: 35px;" />
                                                     @endif
                                                 </td>
-                                                <td class="text-center">
+                                                <td class="">
                                                     @if ($loop->first)
                                                         <a href="#" target="_blank">{{ $airline->name ?? '' }}</a>
                                                     @endif
                                                 </td>
-                                                <td class="text-center">
+                                                <td class="">
                                                   
                                                         <a href="#" target="_blank">{{ $airline->iata ?? '' }}</a>
                                                         @if ($loop->first)
                                                     @endif
                                                 </td>
-                                                <td class="text-center">
+                                                <td class="">
                                                   
                                                         <a href="#" target="_blank">{{ $airline->icao ?? '' }}</a>
                                                         @if ($loop->first)
@@ -341,7 +344,10 @@
                                                 </td>
 
                                                 <!-- Airport IATA code -->
-                                                 <td class="text-center"> {{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
+                                                <td class="d-flex">
+                                                    <p class="mb-0 w-30px">{{ $airport->iata_code }}</p> |
+                                                    {{ $airport->icao_code }}
+                                                </td>
 
                                                 <!-- Checkboxes for services -->
                                                 @foreach ($services as $service)

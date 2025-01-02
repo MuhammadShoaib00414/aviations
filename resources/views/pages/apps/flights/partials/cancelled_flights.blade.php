@@ -1,30 +1,18 @@
 <div class="add-search row align-items-center mt-md-1">
-    <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-        <div class="w-100 d-flex h-lg-30px ms-lg-7">
-            <div class="col-sm-1 w-115px ps-1 d-flex">
-                <input class=" border border-1 border-black mt-3 me-2 select-all-checkbox h-15px w-15px selectAllCheckbox Cancel-selectAllCheckbox" type="checkbox" flight-for="Cancel" id="selectCancelAllCheckbox" aria-label="Select All">
-                <label class="mt-2" for="selectCancelAllCheckbox">Select All</label>
-            </div>
-            <div class="col-sm-4 ps-1 mt-2">
-                <button type="button" class="blueBtn rounded fs-7 py-1 restoreFlightMultiple" action-from="Cancel">Restore selected flights</button>
-                <button type="button" class="editBtn rounded fs-7 py-1 removeFlightMultiple" action-from="Cancel">Remove selected flights</button>
-            </div>
-        </div>
-    </div>
-
     <div class="row mt-2 pe-0">
-        <div class=" ms-7 col ms-0 searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i  >
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" id="live-flight-search" name="live-flight-search"  class="input rounded py-2 w-250px ps-4" placeholder="Filter ">
-            </div>
+        <div class="col-sm-6 ps-6 d-flex align-items-center">
+            <input
+                class=" border border-1 border-black me-2 select-all-checkbox h-15px w-15px selectAllCheckbox Cancel-selectAllCheckbox"
+                flight-for="Cancel" type="checkbox" id="selectCancelAllCheckbox" aria-label="Select All">
+            <label class="fs-5 mt-n3" for="selectCancelAllCheckbox">Select All</label>
+            <button type="button" class="blueBtn rounded h-30px fs-7 py-1 restoreFlightMultiple ms-9"
+                action-from="Cancel">Restore selected flights</button>
+            <button type="button" class="editBtn rounded h-30px fs-7 py-1 removeFlightMultiple ms-4"
+                action-from="Cancel">Remove selected flights</button>
         </div>
-        <div class="col-sm-5 mt-1 m-t-1 pe-lg-8">
+        <div class="col-sm-6 mt-1 m-t-1 pe-0">
             <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -32,7 +20,8 @@
                     </i>
                     Export
                 </button>
-                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
@@ -69,8 +58,8 @@
                             <section class="mb-10">
                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid"
-                                        name="filter_status" id="filter_status">
+                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                        id="filter_status">
                                         <option selected="" value="Y">Online</option>
                                         <option value="N">Offline</option>&gt;
                                     </select>
@@ -78,12 +67,9 @@
                             </section>
 
                             <div class="d-flex justify-content-end">
-                                <button
-                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary"
-                                    data-kt-menu-dismiss="true"
+                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
                                     data-kt-docs-table-filter="filter">Apply</button>
                             </div>
                         </div>
@@ -178,13 +164,18 @@
 
         DataTables = $('#kt_table_cancel_flights').DataTable({
             processing: true,
-            serverSide: true,
-            searching: false,
-            enableExport: true,
-            paging: false,
-            reportName: "Cancel Flights",
-            lengthChange: false,
-            fixedHeader: true,
+                serverSide: false,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                reportName: "Export Airline Handling Airports",
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
             scrollX: true,
             fixedColumns: {
                 leftColumns:4,

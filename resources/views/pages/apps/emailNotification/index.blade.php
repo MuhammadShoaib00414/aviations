@@ -1,9 +1,5 @@
 <x-default-layout>
     <style>
-        #emailGroupsTable_filter {
-            display: none;
-        }
-
         .ck.ck-toolbar>.ck-toolbar__items>:not(.ck-toolbar__line-break) {
             margin-right: 0px !important;
         }
@@ -17,34 +13,24 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" aria-current="page">Email Notification</a></li>
-                <li><a href="#">Delay Diversion</a></li>
+                <li><a href="#" aria-current="page" class="w-200px">Email Notification</a></li>
+                <li><a href="#" class="w-200px">Delay Diversion</a></li>
             </ul>
         </div>
     </div>
-    <div class="add-button  col-11  col-lg-3  text-md-start mt-2">
 
-        @can('Delay Diversion Create')
-            <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
-                data-bs-target="#{{ $modalId }}">
-                <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                Add New Email Group
-            </button>
-        @endcan
-    </div>
     <div class="row mt-2">
-        <div class="col searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i>
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" id="handlingAirportSearch"
-                    name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search "
-                    fdprocessedid="li852g">
-            </div>
+        <div class="add-button col-lg-3 col-sm-6  text-md-start mt-2">
+
+            @can('Delay Diversion Create')
+                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 " data-bs-toggle="modal"
+                    data-bs-target="#{{ $modalId }}">
+                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                    Add New Email Group
+                </button>
+            @endcan
         </div>
-        <div class="col-sm-5 mt-1 ">
+        <div class="col-lg-9 col-sm-6 mt-1 ">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end" fdprocessedid="lihj86">
@@ -127,8 +113,8 @@
             </thead>
         </table>
     </div>
-    <div class="modal fade" id="{{ $modalId }}" tabindex="-1" role="dialog"
-        aria-labelledby="{{ $modalLabel }}" aria-hidden="true">
+    <div class="modal fade" id="{{ $modalId }}" tabindex="-1" role="dialog" aria-labelledby="{{ $modalLabel }}"
+        aria-hidden="true">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white px-2 py-0">
@@ -312,8 +298,7 @@
                             <label class="mb-0 w-225px">Email Body</label>
                             <div class="input-group mb-2">
                                 <textarea required="" type="text" name="details" autocomplete="off" class="input rounded ckeditor"
-                                    rows="3" id="editor1"
-                                    >
+                                    rows="3" id="editor1">
                                     Dear Concerned<br>
                                     <br>
                                     Flight {Flight_No} has been delayed because of {delay_reason} for {delay_duration} minutes.<br>
@@ -398,10 +383,21 @@
                     });
                 });
                 $('#emailGroupsTable').DataTable({
-                    processing: true,
-                    serverSide: true,
-                    searching: true,
                     ajax: "{{ route('admin.emailNotificationGroups.index') }}",
+                    processing: true,
+                    serverSide: false,
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    reportName: "Export Airline Handling Airports",
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
                     columns: [{
                             data: 'DT_RowIndex',
                             name: 'DT_RowIndex',
@@ -482,9 +478,6 @@
                         }
                     ],
                 });
-                $('#dataTableSearchInput').on('keyup', function() {
-                    $('#emailGroupsTable').DataTable().search(this.value).draw();
-                })
                 $('#emailGroupsTable').on('click', '.edit-btn', function() {
                     var groupId = $(this).data('id');
 

@@ -339,16 +339,8 @@
                 {{-- Hours Report Tab --}}
                 <div class="tab-pane fade show active" id="Hours-Report" role="tabpanel"
                     aria-labelledby="flightsTab-tab">
-                    <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol ps-lg-10">
-                            <div class="d-flex align-items-center position-relative my-1">
-
-                                <input type="text" data-kt-docs-table-filter="search" id="hoursSearch"
-                                    name="datatables-search" class="input rounded py-2 w-250px ps-4"
-                                    placeholder="Search">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-7">
+                    <div class="row mt-4">
+                        <div class="col-12 mt-1 m-t-1 pe-lg-3">
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -468,16 +460,8 @@
 
                 {{-- Export Roster Tab --}}
                 <div class="tab-pane fade" id="Export-Roster" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol ps-lg-10">
-                            <div class="d-flex align-items-center position-relative my-1">
-
-                                <input type="text" data-kt-docs-table-filter="search" id="exportTableSearch"
-                                    name="datatables-search" class="input rounded py-2 w-250px ps-4"
-                                    placeholder="Search">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-7">
+                    <div class="row mt-4">
+                        <div class="col-12 mt-1 m-t-1 pe-lg-3">
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -586,16 +570,8 @@
                 {{-- Staff Allocation Tab --}}
                 <div class="tab-pane fade" id="Staff-Allocation-Report" role="tabpanel"
                     aria-labelledby="flightsTab-tab">
-                    <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol ps-lg-10">
-                            <div class="d-flex align-items-center position-relative my-1">
-
-                                <input type="text" data-kt-docs-table-filter="search" id="sattAllocationSearch"
-                                    name="datatables-search" class="input rounded py-2 w-250px ps-4"
-                                    placeholder="Search">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-7">
+                    <div class="row mt-4">
+                        <div class="col-12 mt-1 m-t-1 pe-lg-3">
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -694,16 +670,8 @@
 
                 {{-- By Staff Tab --}}
                 <div class="tab-pane fade " id="By-Staff" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol ps-lg-10">
-                            <div class="d-flex align-items-center position-relative my-1">
-
-                                <input type="text" data-kt-docs-table-filter="search" id="byStaffSearch"
-                                    name="datatables-search" class="input rounded py-2 w-250px ps-4"
-                                    placeholder="Search">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-7">
+                    <div class="row mt-4">
+                        <div class="col-12 mt-1 m-t-1 pe-lg-3">
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -857,16 +825,8 @@
 
                 {{-- Office Duties Tab --}}
                 <div class="tab-pane fade " id="Office-Duties" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol ps-lg-10">
-                            <div class="d-flex align-items-center position-relative my-1">
-
-                                <input type="text" data-kt-docs-table-filter="search" id="offlicDutySearch"
-                                    name="datatables-search" class="input rounded py-2 w-250px ps-4"
-                                    placeholder="Search">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-7">
+                    <div class="row mt-4">
+                        <div class="col-12 mt-1 m-t-1 pe-lg-3">
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -981,15 +941,8 @@
 
                 {{-- By Airline Tab --}}
                 <div class="tab-pane fade " id="By-Airline" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol ps-lg-10">
-                            <div class="d-flex align-items-center position-relative my-1">
-                                <input type="text" data-kt-docs-table-filter="search" id="airlineSearch"
-                                    name="datatables-search" class="input rounded py-2 w-250px ps-4"
-                                    placeholder="Search">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-7">
+                    <div class="row mt-4">
+                        <div class="col-12 mt-1 m-t-1 pe-lg-3">
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -1086,16 +1039,8 @@
 
                 {{-- By Flight Tab --}}
                 <div class="tab-pane fade " id="By-Flight" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol ps-lg-10">
-                            <div class="d-flex align-items-center position-relative my-1">
-
-                                <input type="text" data-kt-docs-table-filter="search" id="byFlightSearch"
-                                    name="datatables-search" class="input rounded py-2 w-250px ps-4"
-                                    placeholder="Search">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-7">
+                    <div class="row mt-4">
+                        <div class="col-12 mt-1 m-t-1 pe-lg-3">
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -1191,16 +1136,8 @@
 
                 {{-- By Flight Date Tab --}}
                 <div class="tab-pane fade " id="By-Flight-Date" role="tabpanel" aria-labelledby="flightsTab-tab">
-                    <div class="row mb-2 mt-4">
-                        <div class="col ms-0 searchCol ps-lg-10">
-                            <div class="d-flex align-items-center position-relative my-1">
-
-                                <input type="text" data-kt-docs-table-filter="search" id="flightDateSearch"
-                                    name="datatables-search" class="input rounded py-2 w-250px ps-4"
-                                    placeholder="Search">
-                            </div>
-                        </div>
-                        <div class="col-sm-5 mt-1 m-t-1 pe-lg-7">
+                    <div class="row mt-4">
+                        <div class="col-12 mt-1 m-t-1 pe-lg-3">
                             <div class="d-flex justify-content-end exportBtns s9">
                                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px"
                                     data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
@@ -1529,14 +1466,17 @@
 
             // Initialize the DataTable with the new form data
             var hoursTable = $('#rosterHoursReportTable').DataTable({
+                serverSide: false,
                 processing: true,
                 searching: true,
+                enableExport: true,
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
@@ -1643,11 +1583,6 @@
                 ],
 
             });
-
-            // Search functionality for the by Staff table
-            $('#hoursSearch').on('keyup', function() {
-                hoursTable.search($('#hoursSearch').val()).draw();
-            });
         }
 
 
@@ -1663,14 +1598,17 @@
 
             // Initialize DataTable if it hasn't been initialized already
             var staffExportTable = $('#staffExportRosterTable').DataTable({
+                serverSide: false,
                 processing: true,
                 searching: true,
+                enableExport: true,
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                dom: 'lfrtip',
                 fixedHeader: true,
                 // scrollX: true,
                 fixedColumns: {
@@ -1713,14 +1651,6 @@
                     }
                 }]
             });
-
-            // Search functionality for the by Staff table
-            $('#exportTableSearch').on('keyup', function() {
-                staffExportTable.search($('#exportTableSearch').val()).draw();
-            });
-
-
-            // });
         }
 
 
@@ -1734,14 +1664,17 @@
             }
 
             var staffAllocationTable = $('#staffAllocationTable').DataTable({
+                serverSide: false,
                 processing: true,
                 searching: true,
+                enableExport: true,
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                dom: 'lfrtip',
                 fixedHeader: true,
                 // scrollX: true,
                 fixedColumns: {
@@ -1781,13 +1714,6 @@
                     }
                 }]
             });
-
-            // Search functionality for the by Staff table
-            $('#sattAllocationSearch').on('keyup', function() {
-                staffAllocationTable.search($('#sattAllocationSearch').val()).draw();
-            });
-
-            // });
         }
 
 
@@ -1800,14 +1726,17 @@
             }
 
             var byStafftable = $('#byStaffTable').DataTable({
+                serverSide: false,
                 processing: true,
                 searching: true,
+                enableExport: true,
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                dom: 'lfrtip',
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
@@ -1886,13 +1815,6 @@
 
                 ]
             });
-
-            // Search functionality for the by Staff table
-            $('#byStaffSearch').on('keyup', function() {
-                byStafftable.search($('#byStaffSearch').val()).draw();
-            });
-
-            // });
         }
 
         // By Office Duty Report
@@ -1905,14 +1827,18 @@
             }
 
             var officeDutyTable = $('#officeDutyTable').DataTable({
+                serverSide: false,
                 processing: true,
                 searching: true,
+                enableExport: true,
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                dom: 'lfrtip',
+                fixedHeader: true,
                 fixedColumns: {
                     leftColumns: 4
                 },
@@ -1995,13 +1921,6 @@
                     }
                 ]
             });
-
-            // Search functionality for the Airline table
-            $('#offlicDutySearch').on('keyup', function() {
-                officeDutyTable.search($('#offlicDutySearch').val()).draw();
-            });
-
-            // });
         }
 
         // By Airline Report
@@ -2015,14 +1934,18 @@
             }
 
             var airlineTable = $('#airlineDataTable').DataTable({
+                serverSide: false,
                 processing: true,
                 searching: true,
+                enableExport: true,
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                dom: 'lfrtip',
+                fixedHeader: true,
                 ajax: {
                     url: '/get-airline-data',
                     type: 'GET',
@@ -2065,13 +1988,6 @@
                 ]
             });
 
-            // Search functionality for the Airline table
-            $('#airlineSearch').on('keyup', function() {
-                airlineTable.search($('#airlineSearch').val()).draw();
-            });
-
-            // });
-
         }
 
         // By Flight
@@ -2087,14 +2003,18 @@
 
 
             var flighttable = $('#flightDataTable').DataTable({
+                serverSide: false,
                 processing: true,
                 searching: true,
+                enableExport: true,
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                dom: 'lfrtip',
+                fixedHeader: true,
                 fixedHeader: true,
                 ajax: {
                     url: '/get-flight-data',
@@ -2123,15 +2043,6 @@
                 ]
             });
 
-
-            // Search functionality for the flight table
-            $('#byFlightSearch').on('keyup', function() {
-                flighttable.search($('#byFlightSearch').val()).draw();
-            });
-
-
-            // });
-
         }
 
 
@@ -2146,14 +2057,17 @@
             }
 
             byFlightDate = $('#byFlightDateTable').DataTable({
+                serverSide: false,
                 processing: true,
                 searching: true,
+                enableExport: true,
                 paging: true,
                 pageLength: 500,
                 lengthMenu: [
                     [10, 25, 50, 100, 500, -1],
                     [10, 25, 50, 100, 500, "All"]
                 ],
+                dom: 'lfrtip',
                 fixedHeader: true,
 
 
@@ -2205,9 +2119,6 @@
                 ]
             });
 
-            $('#flightDateSearch').on('keyup', function() {
-                byFlightDate.search($('#flightDateSearch').val()).draw();
-            });
 
 
             // });
