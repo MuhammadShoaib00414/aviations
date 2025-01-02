@@ -787,7 +787,7 @@ input[type="file"]::file-selector-button {
     padding: 0.25rem;
 }
 .rounded {
-    border-radius: 8px !important;
+    border-radius: 0.3rem !important;
 }
 .level-3-wrapper {
     grid-template-columns: repeat(3, 1fr);
@@ -1115,29 +1115,29 @@ button.disabled {
     border-color: transparent;
     border-left-color: #3b557c;
   }
-  .form-select-sm {
-    padding-bottom: .25rem !important;
-    padding-top: .25rem !important;
-}
-
-.form-select {
-    padding: .5rem 4.9rem .5rem 0.5rem !important;
+.dataTables_length .form-select {
+    padding: .56rem 4.9rem .56rem 0.5rem !important;
 }
 div.dataTables_wrapper div.dataTables_length {
-    padding: 0.5rem 0 0 0;
+    padding: 0.5rem 0 0 0 !important;
     float: inline-end;
 }
-select.form-select.form-select-sm.form-select-solid {
+.dataTables_length select.form-select.form-select-sm.form-select-solid {
     border: 1.5px solid #032e66 !important;
     border-radius: 8px !important;
-}
-div.dataTables_wrapper div.dataTables_filter {
-    display: none;
-}
-.searchCol .position-relative{
-    top: 40px;
 }
 .dataTables_length::before{
     content: "Show";
     padding-right: 10px;
+}
+.dataTables_filter .form-control.form-control-solid {
+    background-color: transparent !important;
+    border: 1px solid #032e66 !important;
+    color: var(--bs-gray-700);
+    transition: color 0.2s ease;
+    border-radius: 8px !important;
+}
+div.dataTables_wrapper div.dataTables_filter {
+    padding: 0.5rem 0 0 0 !important;
+    text-align: left !important;
 }

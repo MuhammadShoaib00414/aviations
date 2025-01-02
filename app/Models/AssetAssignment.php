@@ -17,16 +17,29 @@ class AssetAssignment extends Model
         'staff_id',
         'attachmentE',
         'employee_id',
+        'emp_department_id',
+        'emp_position_id',
         'assigning_date',
         'review_date',
         'usage_purpose',
         'assigned_by',
         'is_assigned',
     ];
+    public function empdepdartment()
+    {
+        return $this->belongsTo(Department::class, 'emp_department_id'); // Links to hrm_employees as staff
+    }   
+    
+     public function emppostion()
+    {
+        return $this->belongsTo(Position::class, 'emp_position_id'); // Links to hrm_employees as staff
+    }
+
     public function assignedBy()
     {
         return $this->belongsTo(User::class, 'assigned_by');
     }
+    
     public function asset()
     {
         return $this->belongsTo(Asset::class);

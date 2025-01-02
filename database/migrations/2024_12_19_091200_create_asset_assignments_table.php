@@ -20,6 +20,8 @@ return new class extends Migration
             $table->foreignId('staff_id')->nullable()->constrained('hrm_employees')->onDelete('cascade'); // Refers to the staff
             $table->string('attachmentE')->nullable(); // Path to uploaded attachment
             $table->foreignId('employee_id')->nullable()->constrained('hrm_employees')->onDelete('cascade'); // Refers to the employee
+            $table->foreignId('emp_department_id')->nullable()->constrained('departments')->onDelete('cascade');
+            $table->foreignId('emp_position_id')->nullable()->constrained('positions')->onDelete('cascade');  
             $table->date('assigning_date')->nullable();
             $table->date('review_date')->nullable();
             $table->string('usage_purpose')->nullable();

@@ -2972,7 +2972,7 @@ class FlightCommController extends Controller
                         <div class="value fs-9 fw-bold">'.$all_doors_and_panels_are_closed.'</div>
                 </div>
              </div>';
-            
+
             $group_1 .= '</div>';
 
 

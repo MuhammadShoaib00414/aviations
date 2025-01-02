@@ -43,7 +43,7 @@
         <div aria-label="Breadcrumb" class="steps rounded">
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
-                <li><a href="#" class="secondStep w-200px">Aircraft Registration</a></li>
+                <li><a href="#" class="secondStep w-225px">Aircraft Registration</a></li>
             </ul>
         </div>
     </div>
@@ -868,32 +868,20 @@
     {{-- Aircraft Registration --}}
     <div class="tab-content">
         <div class="tab-pane fade show active " id="aircraft_reg" role="tabpanel" aria-labelledby="flightsTab-tab">
-
-           @can('Aircraft Registration Create')
-            <div class="add-button px-0 col-11 ms-0 col-lg-4 text-md-start">
-                <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
-                <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
-                    data-bs-target="#addNewaircraftreg">
-                    <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
-                    Add New Aircraft
-                </button>
-                <!-- </a> -->
-            </div>
-           @endcan
-
             <div class="row mt-2">
-                <div class="col ms-0 searchCol">
-                    <div class="d-flex align-items-center position-relative my-1">
-                        <i  >
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                             class="input rounded py-2 w-250px ps-4" placeholder="Search">
-                    </div>
-                </div>
-
-                <div class="col-sm-5 mt-1 m-t-1">
+                
+           @can('Aircraft Registration Create')
+           <div class="add-button px-0 col-sm-6 ms-0 col-lg-4 text-md-start">
+               <!-- <a href="{{ url('/add-aircraft_reg') }}"> -->
+               <button class="rounded border-0 py-2 px-5 px-lg-4 fw-medium mt-md-1 mt-2" data-bs-toggle="modal"
+                   data-bs-target="#addNewaircraftreg">
+                   <span class="rounded me-1 text-white py-1 px-2 greenBtn">+</span>
+                   Add New Aircraft
+               </button>
+               <!-- </a> -->
+           </div>
+          @endcan
+                <div class="col-lg-8 col-sm-6 mt-1 m-t-1">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm me-3" id="bulk-change-btn">
                             <i class="ki-duotone ki-pencil fs-2">
@@ -1195,12 +1183,19 @@
 
 
                 var AT_REGtable = $('#kt_table_aircraft_registration').DataTable({
-                    "processing": true,
-                    "serverSide": true,
                     "ajax": "{{ route('admin.Aircraft_reg_index') }}",
-                    "pageLength": 500,
-                    fixedHeader: true,
-                    scrollX: true,
+                    processing: true,
+                        serverSide: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        scrollX: true,
                     fixedColumns: {
                         leftColumns: 3,
                     },
