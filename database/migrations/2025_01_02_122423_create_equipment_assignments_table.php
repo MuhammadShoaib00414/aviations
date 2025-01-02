@@ -21,7 +21,6 @@ return new class extends Migration
             $table->foreignId('employee_id')->nullable()->constrained('hrm_employees')->onDelete('cascade'); // Refers to the employee
             $table->date('assignment_date');
             $table->timestamps();
-
         });
     }
 

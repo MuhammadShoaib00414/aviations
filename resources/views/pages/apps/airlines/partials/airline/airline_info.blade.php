@@ -98,13 +98,13 @@
         // table_1.destroy();
 
         Airline_Info_tables = $('#kt_table_handling_airline_info').DataTable({
-            processing: true,
+            reportName: "Export Handli ng Airlines Infos",
             serverSide: true,
+            processing: true,
             searching: true,
             enableExport: true,
             paging: true,
             pageLength: 500,
-            reportName: "Export Handling Airlines Infos",
             lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
             dom: 'lfrtip',
             fixedHeader: {

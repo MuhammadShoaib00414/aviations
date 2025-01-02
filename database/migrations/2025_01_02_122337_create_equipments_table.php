@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('equipments', function (Blueprint $table) {
             $table->id();
-            $table->string('equipment_id'); 
+            $table->string('equipment_id');
 
             // Asset Identification
             $table->string('equipment_type');
@@ -42,7 +42,7 @@ return new class extends Migration
             $table->decimal('current_value', 15, 2)->nullable();
             $table->string('asset_life_span')->nullable(); // Life span in years
 
-            $table->string('equipment_status')->nullable();           
+            $table->string('equipment_status')->nullable();
 
 
             $table->timestamps(); // Created at and updated at

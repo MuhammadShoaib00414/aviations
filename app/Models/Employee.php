@@ -68,7 +68,15 @@ class Employee extends Model
 
 
     ];
+    public function assignments()
+    {
+        return $this->hasMany(AssetAssignment::class, 'employee_id');
+    }
 
+    public function returns()
+    {
+        return $this->hasMany(AssetReturn::class, 'employee_return_to');
+    }
     public function documents()
     {
         return $this->hasMany('App\Models\EmployeeDocument', 'employee_id', 'employee_id')->get();

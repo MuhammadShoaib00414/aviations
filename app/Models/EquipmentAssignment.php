@@ -47,4 +47,5 @@ class EquipmentAssignment extends Model
     {
         return $this->belongsTo(Position::class, 'position_id'); // Links to positions table
     }
+    
 }

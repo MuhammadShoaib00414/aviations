@@ -18,6 +18,28 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 
 class AssetsController extends Controller
 {
+    public function getPositionsByDepartment($departmentId)
+    {
+        try {
+            $positions = Position::where('department_id', $departmentId)->get();
+            return response()->json(['positions' => $positions]);
+        } catch (\Exception $e) {
+            return response()->json(['error' => 'Failed to fetch positions.'], 500);
+        }
+    }
+//     public function getPositionsByDepartment($departmentId)
+// {
+//     $positions = Position::where('department_id', $departmentId)->get();
+//     return response()->json(['positions' => $positions]);
+// }
+
+// public function getStaffByDepartment($positionId)
+// {
+//     $staff = Employee::where('designation_id', $positionId)->get();
+//     return response()->json(['staff' => $staff]);
+// }
+
+
     public function index(){
         
         $assetTypes = AssetType::all();
@@ -347,6 +369,21 @@ public function assignAsset(Request $request) {
     $validated['attachmentE'] = $validated['attachmentE'] ?? null;
     $validated['employee_id'] = $validated['employee_id'] ?? null;
 
+    $emp_department = null;
+    $emp_position = null;
+    
+    // Fetch employee details
+    if ($validated['employee_id']) {
+        $employee = Employee::select('designation_id', 'department_id')
+            ->where('id', $validated['employee_id'])
+            ->first();
+    
+        if ($employee) {
+            $emp_department = $employee->department_id;
+            $emp_position = $employee->designation_id;
+        }
+    }
+    // dd($emp_department);
     // Handle file uploads
     if ($request->hasFile('attachmentD')) {
         $file = $request->file('attachmentD');
@@ -373,6 +410,8 @@ public function assignAsset(Request $request) {
                 'staff_id' => $validated['staff_id'] ?? null,
                 'attachmentE' => $validated['attachmentE'] ?? null,
                 'employee_id' => $validated['employee_id'],
+                'emp_department_id' => $emp_department,
+                'emp_position_id' => $emp_position,
                 'assigning_date' => $validated['assigning_date'],
                 'review_date' => $validated['review_date'],
                 'usage_purpose' => $validated['usage_purpose'],
@@ -406,6 +445,8 @@ public function assignAsset(Request $request) {
             [
                 'attachmentE' => $validated['attachmentE'] ?? null,
                 'employee_id' => $validated['employee_id'],
+                'emp_department_id' => $emp_department,
+                'emp_position_id' => $emp_position,
                 'assigning_date' => $validated['assigning_date'],
                 'review_date' => $validated['review_date'],
                 'usage_purpose' => $validated['usage_purpose'],
@@ -437,7 +478,7 @@ public function assignAsset(Request $request) {
 
 public function getAssignments(Request $request)
 {
-    $assets = Asset::with(['assignment.department', 'assignment.position', 'assignment.employee','assetType'])
+    $assets = Asset::with(['assignment.department', 'assignment.position', 'assignment.employee','assignment.empdepdartment','assignment.emppostion','assetType'])
         ->get()
         ->map(function ($asset) {
             $assignment = $asset->assignment;
@@ -459,20 +500,24 @@ public function getAssignments(Request $request)
                 'authorised_by' => $asset->authorised_by ?? 'N/A',
                 'order_by' => $asset->order_by ?? 'N/A',
                 'receive_by' => $asset->receive_by ?? 'N/A',
+                'department_id' => $assignment->department->id ?? null,
                 'department_acc' => $assignment->department->name ?? null,
-                'position' => $assignment->position->name ?? 'N/A',
+                'position_id' => $assignment->position->id ?? null,
+                'position' => $assignment->position->name ?? null,
+                'staff_id_uni' => $assignment->staff->id ?? null,
                 'staff_id' => $assignment->staff->name ?? 'N/A',
                 'documentD' => $assignment->attachmentD ?? null,
-                'department' => $assignment->department->name ?? 'N/A',
-                'position' => $assignment->position->name ?? 'N/A',
+                'department' => $assignment->empdepdartment->name ?? null,
+                'position' => $assignment->emppostion->name ?? null,
+                'employee_id' => $assignment->employee->id ?? null,
                 'employee' => $assignment->employee->name ?? null,
                 'documentE' => $assignment->attachmentE ?? 'N/A',
                 'asset_status' => $asset->asset_status ?? 'N/A',
                 'assigned_by' => $assignment->assignedBy->name ?? 'N/A',
                 'assignment_date' => $assignment->assigning_date ?? 'N/A',
-                'review_date' => $assignment->review_date ?? 'N/A',
-                'usage_purpose' => $assignment->usage_purpose ?? 'N/A',
-                'asset_location' => $asset->current_location ?? 'N/A',
+                'review_date' => $assignment->review_date ?? '',
+                'usage_purpose' => $assignment->usage_purpose ?? '',
+                'asset_location' => $asset->current_location ?? '',
                 'is_assigned' => $assignment->is_assigned ?? '',
             ];
         });
