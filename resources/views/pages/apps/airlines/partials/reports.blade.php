@@ -116,7 +116,7 @@
                 </div>
                 <div class="d-flex">
                     <select id="yearSelect" name="year[]" class="multiselect input rounded h-25px" multiple>
-                        @for ($year = 2018; $year <= date('Y'); $year++)
+                        @for ($year = 2018; $year <= 2026; $year++)
                             <option value="{{ $year }}">{{ $year }}</option>
                         @endfor
                     </select>
@@ -221,8 +221,8 @@
                 <span class="path1"></span>
                 <span class="path2"></span>
             </i>
-            <input type="text" id="search" data-kt-docs-table-filter="search" name="datatables-search"
-                class="input rounded py-2 w-250px ps-4" placeholder="Search ">
+            <!-- <input type="text" id="search" data-kt-docs-table-filter="search" name="datatables-search"
+                class="input rounded py-2 w-250px ps-4" placeholder="Search "> -->
         </div>
 
     </div>
@@ -665,15 +665,19 @@
                 thead.html(headerRow);
 
                 $(tableID).DataTable({
-                    destroy: true,
                     processing: true,
-                    serverSide: true,
-                    scrollX: true,
-                    paging: false,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    dom: 'lfrtip',
                     fixedHeader: true,
                     scrollX: true,
                     fixedColumns: {
-                        leftColumns: 2
+                        leftColumns: 4
+                    },
+                    language: {
+                        info: "_TOTAL_ entries"
                     },
                     ajax: {
                         url: '/admin/airlines',
@@ -1401,6 +1405,8 @@
                 });
                 thead.append(headerRow);
 
+                
+
                 $(tableID).DataTable({
                     destroy: true,
                     processing: true,
@@ -1484,7 +1490,21 @@
         });
     </script>
 @endpush
+<style>
+   div#kt_airline_reports_yearly_length {
+    position: absolute !important;
+    right: 0 !important;
+}
+div#kt_table_handling_airlines_length {
+    position: absolute !important;
+    right: 0 !important;
+}
+div.dataTables_wrapper div.dataTables_filter {
+    text-align: left !important;
+}
+</style>
 <style scoped>
+  
     div#kt_airline_reports_yearly_info {
         display: none;
     }

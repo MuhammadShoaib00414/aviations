@@ -1,20 +1,6 @@
 <x-default-layout>
     <div id="flash-message-container"></div>
     @push('styles')
-        <!-- <style>
-                                                                                                    .input:focus~label,
-                                                                                                    input:valid~label,
-                                                                                                    select:valid~label,
-                                                                                                    textarea:valid~label {
-                                                                                                        transform: translateY(0%) scale(0.8);
-                                                                                                    }
-
-                                                                                                    .tableStandard td,
-                                                                                                    #tabgeneral td,
-                                                                                                    .airlineDetailsTable td {
-                                                                                                        text-align: center !important;
-                                                                                                    }
-                                                                                                </style> -->
         <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
     @endpush
@@ -48,6 +34,19 @@
         .cursor-pointer {
             cursor: pointer;
         }
+
+        /* div#kt_table_handling_airline_service_01_length {
+    position: absolute !important;
+    right: 0 !important;
+} */
+        div.dataTables_wrapper div.dataTables_filter {
+            text-align: left !important;
+        }
+
+        div#kt_table_handling_airline_service_01_length {
+            position: absolute;
+            right: 0;
+        }
     </style>
     <?php
     ?>
@@ -74,89 +73,92 @@
             @endif
             <div class="card p-5">
                 <div class="card-body p-0">
-                        <div class="row justify-content-center pb-3">
-                            <!-- Airline Dropdown -->
-                            <div class="col mx-2">
-                                <label class="">Airline</label>
-                                <div class="d-flex">
-                                    <!-- onchange="fetchAirportsByAirlines()" -->
-                                    <div class="input-group justify-content-center">
-                                        <select name="airline_id[]" onchange="fetchAirportsByAirlines()"
-                                            class="form-select rounded multi-select multiselect" multiple
-                                            id="airline-select">
-                                            <!-- <option value="">Select Airline</option> -->
-                                            @foreach ($airlines as $airline)
-                                                <option value="{{ $airline->id }}">
-                                                    {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
+                    <div class="row justify-content-center pb-3">
+                        <!-- Airline Dropdown -->
+                        <div class="col mx-2">
+                            <label class="">Airline</label>
+                            <div class="d-flex">
+                                <!-- onchange="fetchAirportsByAirlines()" -->
+                                <div class="input-group justify-content-center">
+                                    <select name="airline_id[]" onchange="fetchAirportsByAirlines()"
+                                        class="form-select rounded multi-select multiselect" multiple
+                                        id="airline-select">
+                                        <!-- <option value="">Select Airline</option> -->
+                                        @foreach ($airlines as $airline)
+                                            <option value="{{ $airline->id }}">
+                                                {{ $airline->iata }} | {{ $airline->icao }} | {{ $airline->name }}
+                                            </option>
+                                        @endforeach
+                                    </select>
                                 </div>
-                            </div>
-
-                           
-                            <!-- Airport Dropdown -->
-                            <div class="col mx-2  ">
-                                <label class="">Airport</label>
-                                <div class="airport-dropdown"></div>
-                                <div class="d-flex airport-dropdown-hide">
-                                    <div class="input-group justify-content-center">
-                                        <!-- onchange="fetchAirlinesByAirports()" -->
-                                        <select name="airport_id[]" onchange="fetchAirlinesByAirports()"
-                                            class="form-select rounded multi-select multiselect" multiple
-                                            id="airport-select">
-
-                                            @foreach ($airports as $airport)
-                                                <option value="{{ $airport->id }}">
-                                                    {{ $airport->iata_code }} | {{ $airport->icao_code }}
-                                                </option>
-                                            @endforeach
-                                        </select>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col mx-2 mt-5">
-                                <button type="button" id="submitSelection" class="submitButton h-25px py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
-                                    Save
-                                    <i class="fa-save fa-solid"></i>
-                                </button>
                             </div>
                         </div>
-                        <div class="row">
-                            <div class="col-xl-12">
-                                <div class="data-tables table-responsive align-middle">
-                                    <table class="table tableStandard table-bordered border-dark mt-0 align-middle">
-                                        <thead>
+
+
+                        <!-- Airport Dropdown -->
+                        <div class="col mx-2  ">
+                            <label class="">Airport</label>
+                            <div class="airport-dropdown"></div>
+                            <div class="d-flex airport-dropdown-hide">
+                                <div class="input-group justify-content-center">
+                                    <!-- onchange="fetchAirlinesByAirports()" -->
+                                    <select name="airport_id[]" onchange="fetchAirlinesByAirports()"
+                                        class="form-select rounded multi-select multiselect" multiple
+                                        id="airport-select">
+
+                                        @foreach ($airports as $airport)
+                                            <option value="{{ $airport->id }}">
+                                                {{ $airport->iata_code }} | {{ $airport->icao_code }}
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col mx-2 mt-5">
+                            <button type="button" id="submitSelection"
+                                class="submitButton h-25px py-3 mt-3 mb-1 submitButton-green d-flex justify-content-between align-items-center float-end me-0">
+                                Save
+                                <i class="fa-save fa-solid"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="data-tables table-responsive align-middle">
+                                <table class="table tableStandard table-bordered border-dark mt-0 align-middle"
+                                    id="kt_table_handling_airline_service_01">
+                                    <thead>
+                                        <tr>
+                                            <th>Airline</th>
+                                            <th>Airports</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+
+                                        @forelse ($employeeAirlineAirport as $airline)
                                             <tr>
-                                                <th>Airline</th>
-                                                <th>Airports</th>
+                                                <td class="ms-15 text-center">{{ $airline['airline_name'] }}</td>
+
+                                                <td class="text-center">
+                                                    @foreach ($airline['airports'] as $airport)
+                                                        <span class="me-1">{{ $airport }}</span>
+                                                    @endforeach
+                                                    <span class="me-1 airport-badges"></span>
+                                                </td>
                                             </tr>
-                                        </thead>
-                                        <tbody>
-                                            @forelse ($employeeAirlineAirport as $airline)
-                                                <tr>
-                                                    <td class="ms-15">{{ $airline['airline_name'] }}</td>
+                                        @empty
+                                            <tr>
+                                                <td colspan="2" class="text-center">No data available</td>
+                                            </tr>
+                                        @endforelse
+                                    </tbody>
+                                </table>
 
-                                                    <td class="text-center">
-                                                        @foreach ($airline['airports'] as $airport)
-                                                            <span class="badge bg-secondary me-1">{{ $airport }}</span>
-                                                        @endforeach
-                                                        <span class="badge bg-secondary me-1 airport-badges"></span>
-                                                    </td>
-                                                </tr>
-                                            @empty
-                                                <tr>
-                                                    <td colspan="2" class="text-center">No data available</td>
-                                                </tr>
-                                            @endforelse
-                                        </tbody>
-                                    </table>
-
-                                </div>
                             </div>
                         </div>
+                    </div>
                 </div>
 
             </div>
@@ -228,6 +230,32 @@
 
             });
 
+            $(document).ready(function () {
+                if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_01')) {
+                    var staffList = $('#kt_table_handling_airline_service_01').DataTable({
+                        processing: true,
+                        searching: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        // scrollX: true,
+                        // fixedColumns: {
+                        //     leftColumns: 4
+                        // },
+                        language: {
+                            info: "_TOTAL_ entries"
+                        }
+                    });
+
+                    $('#search-input').on('keyup', function () {
+                        staffList.search($(this).val()).draw();
+                    });
+                }
+            });
+
+
         </script>
 
         <script>
@@ -291,77 +319,6 @@
                     });
                 });
             });
-
-            // $(document).ready(function () {
-            //     $('#submitSelection').on('click', function () {
-            //         const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
-            //         const selectedAirports = $('#airport-select').val(); // Get selected airport IDs
-
-            //         // if (!selectedAirlines || !selectedAirports) {
-            //         //     alert('Please select at least one airline and one airport.');
-            //         //     return;
-            //         // }
-
-            //         $.ajax({
-            //             url: "{{ url('staff-modules-permissions-save-airlines') }}", // Laravel route
-            //             type: "POST",
-            //             data: {
-            //                 airline_id: selectedAirlines,   // Pass airline IDs array
-            //                 airport_ids: selectedAirports,  // Pass airport IDs array
-            //                 employee_id: "{{ $employee->id }}",
-            //                 _token: "{{ csrf_token() }}"   // CSRF token for security
-            //             },
-            //             dataType: 'json',
-            //             success: function (response) {
-            //                 console.log('response', response.success);
-            //                 if (response.success) {
-            //                     console.log('response p')
-            //                     $.get('/get-flash-message', function (flasherHtml) {
-            //                         $('#flash-message-container').html(flasherHtml);
-            //                     });
-            //                     // Update the badge list with the newly selected airlines and airports
-            //                     // const updatedAirlines = response.data.airlines; // Updated airline data from the server
-            //                     const updatedAirports = response.data.airports; // Updated airport data from the server
-
-            //                     const airlineBadgesContainer = $('.airline-badges'); // Target the airline badges container
-            //                     const airportBadgesContainer = $('.airport-badges'); // Target the airport badges container
-
-            //                     airlineBadgesContainer.empty(); // Clear the current airline badges
-            //                     airportBadgesContainer.empty(); // Clear the current airport badges
-
-            //                     updatedAirlines.forEach(airline => {
-            //                         airlineBadgesContainer.append(
-            //                             `<span class="me-1">${airline.iata}</span>`
-            //                         );
-            //                     });
-
-            //                     updatedAirports.forEach(airport => {
-            //                         airportBadgesContainer.append(
-            //                             `<span class="badge bg-primary me-1">${airport.name}</span>`
-            //                         );
-            //                     });
-
-            //                     // Fetch flash messages (optional)
-
-
-            //                     // Reset the selects
-            //                     $('#airline-select').val(null).trigger('change');
-            //                     $('#airport-select').val(null).trigger('change');
-            //                 }
-            //                 else {
-
-            //                     $.get('/get-flash-message', function (flasherHtml) {
-            //                         $('#flash-message-container').html(flasherHtml);
-            //                     });
-            //                 }
-
-            //             },
-            //             error: function (xhr, status, error) {
-            //                 alert('An error occurred: ' + xhr.responseJSON.message);
-            //             }
-            //         });
-            //     });
-            // });
 
             function fetchAirportsByAirlines() {
                 const selectedAirlines = $('#airline-select').val(); // Get selected airline IDs
@@ -452,7 +409,7 @@
             // });
 
             // Function to fetch airports based on selected airlines
-           
+
             // Function to fetch airlines based on selected airports
             function fetchAirlinesByAirports() {
                 console.log('fetchAirlinesByAirports() - START');
@@ -484,8 +441,8 @@
                             console.log('Populating airline dropdown.');
                             response.airlines.forEach(airline => {
                                 airlineDropdown.append(`<option value="${airline.id}">
-                                                ${airline.iata} | ${airline.icao} | ${airline.name}
-                                            </option>`);
+                                                        ${airline.iata} | ${airline.icao} | ${airline.name}
+                                                    </option>`);
                             });
                         } else {
                             console.warn('No airlines found for the selected airport(s).');

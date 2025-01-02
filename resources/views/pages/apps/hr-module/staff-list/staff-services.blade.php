@@ -1,5 +1,9 @@
 <x-default-layout>
     <div id="flash-message-container"></div>
+    @push('styles')
+        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
+        <link rel="stylesheet" href="{{ asset('datetimepicker/jquery.datetimepicker.css') }}">
+    @endpush
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/custom-staff.css') }}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -10,6 +14,7 @@
     <!-- Include intl-tel-input JS and utils.js -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/intlTelInput.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.13/js/utils.js"></script>
+
     @php
         $profile = \App\Models\Utility::get_file('uploads/avatar/');
 
@@ -63,8 +68,9 @@
             margin-right: 8px !important;
             margin-left: 7px !important;
         }
+
         #kt_table_handling_airline_service_1 tr,
-        #kt_table_handling_airline_service_2 tr{
+        #kt_table_handling_airline_service_2 tr {
             background-color: white !important;
             height: 33px;
         }
@@ -108,21 +114,25 @@
     @endif
     {{ Form::close() }}
     <div class="d-flex justify-content-end w-100 mt-2">
-        <button type="button" id="toggleButton" class="submitButton h-30px submitButton-yellow d-flex justify-content-between align-items-center text-nowrap px-1 float-end mx-0 my-0" onclick="toggleTables()">Edit <i
-                class="fa-edit fa-solid"></i> </button>
+        <button type="button" id="toggleButton"
+            class="submitButton h-30px submitButton-yellow d-flex justify-content-between align-items-center text-nowrap px-1 float-end mx-0 my-0"
+            onclick="toggleTables()">Edit <i class="fa-edit fa-solid"></i> </button>
     </div>
     @php
         $staffAssignments = App\Models\StaffAirport::where('employee_id', $employee->id)->get();
+       
         $staffairlineIds = $staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
+        
         $staffairports = $staffAssignments->unique('airport_id')->pluck('airport_id')->toArray();
-
+       
         $staff_sla = \DB::table('airline_sla')
             ->whereIn('airline_id', $staffairlineIds)
             ->whereIn('airport_id', $staffairports)
             ->distinct('service_id')
             ->pluck('service_id')->toArray();
-
-        $checkstaffServices =  \DB::table('staff_airline_slas')
+           // dd(  $staffairlineIds, $staffairports);
+        $checkstaffServices = \DB::table('staff_airline_slas')
+            ->where('id',$employee->id)
             ->whereIn('airline_id', $staffairlineIds)
             ->whereIn('airport_id', $staffairports)
             ->whereIn('service_id', $staff_sla)
@@ -130,35 +140,18 @@
             ->pluck('service_id')
             ->toArray();
 
-            
-        $staffservices = \App\Models\Admin\Service::whereIn('id', values: $checkstaffServices)->get();  
+
+        $staffservices = \App\Models\Admin\Service::whereIn('id', $checkstaffServices)->get();
         $services = \App\Models\Admin\Service::whereIn('id', $staff_sla)->get();  
     @endphp
-            @if(\Auth::user()->type === 'admin')
-            <div class="d-flex justify-content-end w-100">
-                <button type="button" id="submitSelection"
-                    class="submitButton h-30px submitButton-green d-flex justify-content-between me-0 align-items-center d-none">Save
-                    <i class="fa-save fa-solid"></i></button>
-            </div>
-        @endif
+    @if(\Auth::user()->type === 'admin')
+        <div class="d-flex justify-content-end w-100">
+            <button type="button" id="submitSelection"
+                class="submitButton h-30px submitButton-green d-flex justify-content-between me-0 align-items-center d-none">Save
+                <i class="fa-save fa-solid"></i></button>
+        </div>
+    @endif
     <div class="data-table table-responsive align-middle">
-        <!-- <table class="table mt-4 align-middle table tableStandard" id="kt_table_handling_airline_service_1"
-            style="display: table;">
-            <thead>
-                <tr>
-                    <th class="text-center">No</th>
-                    <th class="text-center">Airline</th>
-                    <th class="text-center">Name</th>
-                    <th class="text-center">IATA</th>
-                    <th class="text-center">ICAO</th>
-                    <th class="text-center">Airport</th>
-                    @foreach($services as $service)
-                        <th class="text-center">{{ $service->abbr }}</th>
-                    @endforeach
-                </tr>
-            </thead>
-            <tbody id="airline_service_body"></tbody>
-        </table> -->
         <table class="table mt-2 align-middle table tableStandard" id="kt_table_handling_airline_service_1">
             <thead>
                 <tr>
@@ -167,8 +160,8 @@
                     <th class="text-center text-nowrap align-middle px-2">Name</th>
                     <th class="text-center text-nowrap align-middle px-2">IATA</th>
                     <th class="text-center text-nowrap align-middle px-2">ICAO</th>
-                    <th class="text-center text-nowrap align-middle px-2">Airport</th>
-                
+                    <th class="text-center text-nowrap align-middle px-2">Authorized Airport</th>
+
                     @foreach($staffservices as $service)
                         <th class="text-center text-nowrap align-middle px-2">{{ $service->abbr }}</th>
                     @endforeach
@@ -216,24 +209,21 @@
                                                         <a href="#" target="_blank">{{ $airline->name ?? '' }}</a>
                                                     @endif
                                                 </td>
-                                                <td class="">
-                                                  
-                                                        <a href="#" target="_blank">{{ $airline->iata ?? '' }}</a>
-                                                        @if ($loop->first)
+                                                <td class="text-center">
+
+                                                    <a href="#" target="_blank">{{ $airline->iata ?? '' }}</a>
+                                                    @if ($loop->first)
                                                     @endif
                                                 </td>
-                                                <td class="">
-                                                   
-                                                        <a href="#" target="_blank">{{ $airline->icao ?? '' }}</a>
-                                                        @if ($loop->first)
+                                                <td class="text-center">
+
+                                                    <a href="#" target="_blank">{{ $airline->icao ?? '' }}</a>
+                                                    @if ($loop->first)
                                                     @endif
                                                 </td>
 
                                                 <!-- Airport IATA code -->
-                                                <td class="d-flex">
-                                                    <p class="mb-0 w-30px">{{ $airport->iata_code }}</p> |
-                                                    {{ $airport->icao_code }}
-                                                </td>
+                                                <td class="text-center"> {{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
 
                                                 <!-- Checkboxes for services -->
                                                 @foreach ($staffservices as $service)
@@ -246,21 +236,21 @@
                                                                 ->where('airport_id', $airport->id)
                                                                 ->isNotEmpty() ? 'checked' : '';
 
-                                                                $filteredServicedata = DB::table('airline_sla')
-                                                                    ->where('airline_id', $airline->id)
-                                                                    ->where('airport_id', $airport->id)
-                                                                    ->where('service_id', $service->id)
-                                                                    ->first();
+                                                            $filteredServicedata = DB::table('airline_sla')
+                                                                ->where('airline_id', $airline->id)
+                                                                ->where('airport_id', $airport->id)
+                                                                ->where('service_id', $service->id)
+                                                                ->first();
                                                         @endphp
-                                                         @if ($filteredServicedata?->airport_id == $airport->id)
-                                                        <td class="text-center">
-                                                            <input
-                                                                class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox {{ $isChecked == '' ? 'un-selected' : '' }}"
-                                                                data-airline-id="{{ $airline->id }}" data-service-id="{{ $service->id }}"
-                                                                data-airport-id="{{ $airport->id }}" data-user-id="{{ $userDetail->user->id }}"
-                                                                type="checkbox" {{ $isChecked }} {{ !$isServiceAssigned ? 'disabled' : '' }}
-                                                                style="border-radius: 3px !important;" />
-                                                        </td>
+                                                        @if ($filteredServicedata?->airport_id == $airport->id)
+                                                            <td class="text-center">
+                                                                <input
+                                                                    class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox {{ $isChecked == '' ? 'un-selected' : '' }}"
+                                                                    data-airline-id="{{ $airline->id }}" data-service-id="{{ $service->id }}"
+                                                                    data-airport-id="{{ $airport->id }}" data-user-id="{{ $userDetail->user->id }}"
+                                                                    type="checkbox" {{ $isChecked }} {{ !$isServiceAssigned ? 'disabled' : '' }}
+                                                                    style="border-radius: 3px !important;" />
+                                                            </td>
                                                         @endif
                                                 @endforeach
                                             </tr>
@@ -330,24 +320,21 @@
                                                         <a href="#" target="_blank">{{ $airline->name ?? '' }}</a>
                                                     @endif
                                                 </td>
-                                                <td class="">
-                                                  
-                                                        <a href="#" target="_blank">{{ $airline->iata ?? '' }}</a>
-                                                        @if ($loop->first)
+                                                <td class="text-center">
+
+                                                    <a href="#" target="_blank">{{ $airline->iata ?? '' }}</a>
+                                                    @if ($loop->first)
                                                     @endif
                                                 </td>
-                                                <td class="">
-                                                  
-                                                        <a href="#" target="_blank">{{ $airline->icao ?? '' }}</a>
-                                                        @if ($loop->first)
+                                                <td class="text-center">
+
+                                                    <a href="#" target="_blank">{{ $airline->icao ?? '' }}</a>
+                                                    @if ($loop->first)
                                                     @endif
                                                 </td>
 
                                                 <!-- Airport IATA code -->
-                                                <td class="d-flex">
-                                                    <p class="mb-0 w-30px">{{ $airport->iata_code }}</p> |
-                                                    {{ $airport->icao_code }}
-                                                </td>
+                                                <td class="text-center"> {{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
 
                                                 <!-- Checkboxes for services -->
                                                 @foreach ($services as $service)
@@ -359,24 +346,24 @@
                                                                 ->where('airline_id', $airline->id)
                                                                 ->where('airport_id', $airport->id)
                                                                 ->isNotEmpty() ? 'checked' : '';
-                                                                $filteredServicedata = DB::table('airline_sla')
-                                                                    ->where('airline_id', $airline->id)
-                                                                    ->where('airport_id', $airport->id)
-                                                                    ->where('service_id', $service->id)
-                                                                    ->first();
+                                                            $filteredServicedata = DB::table('airline_sla')
+                                                                ->where('airline_id', $airline->id)
+                                                                ->where('airport_id', $airport->id)
+                                                                ->where('service_id', $service->id)
+                                                                ->first();
                                                         @endphp
-                                                         <td class="text-center">
-                                                         @if ($filteredServicedata?->airport_id == $airport->id)
-                                                       
-                                                            <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
-                                                                data-airline-id="{{ $airline->id }}" data-service-id="{{ $service->id }}"
-                                                                data-airport-id="{{ $airport->id }}" data-user-id="{{ $userDetail->user->id }}"
-                                                                type="checkbox" {{ $isChecked }} {{ !$isServiceAssigned ? 'disabled' : '' }}
-                                                                style="border-radius: 3px !important;" />
-                                                        
-                                                    
+                                                        <td class="text-center">
+                                                            @if ($filteredServicedata?->airport_id == $airport->id)
 
-                                                        @endif
+                                                                <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                                                                    data-airline-id="{{ $airline->id }}" data-service-id="{{ $service->id }}"
+                                                                    data-airport-id="{{ $airport->id }}" data-user-id="{{ $userDetail->user->id }}"
+                                                                    type="checkbox" {{ $isChecked }} {{ !$isServiceAssigned ? 'disabled' : '' }}
+                                                                    style="border-radius: 3px !important;" />
+
+
+
+                                                            @endif
                                                         </td>
                                                 @endforeach
                                             </tr>
@@ -396,6 +383,32 @@
 
 
 <script type="text/javascript">
+
+    // $(document).ready(function () {
+    //     if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_2')) {
+    //         var staffList = $('#kt_table_handling_airline_service_2').DataTable({
+    //             processing: true,
+    //             searching: true,
+    //             paging: true,
+    //             pageLength: 500,
+    //             lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+    //             dom: 'lfrtip',
+    //             fixedHeader: true,
+    //             scrollX: true,
+    //             fixedColumns: {
+    //                 leftColumns: 4
+    //             },
+    //             language: {
+    //                 info: "_TOTAL_ entries"
+    //             }
+    //         });
+
+    //         $('#search-input').on('keyup', function () {
+    //             staffList.search($(this).val()).draw();
+    //         });
+    //     }
+    // });
+
     function fetchData() {
         const options = {
             processing: true,
