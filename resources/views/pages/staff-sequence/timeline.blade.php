@@ -397,84 +397,35 @@
         }
 
         function openModal(element) {
-            let idString = $(element).attr('id');
-            let parts = idString.split('-');
-            let prefix = parts[0];
-            if (prefix == 'flight') {
-                $('#loader').show();
-                let flight_id = parts[1]
-                let date = $('.dateFilter').val()
-                let airline_id = $(element).attr('data-airline_id');
-                let airport_id = $('#airport').find(":selected").val()
-                let airport_name = $('#airport').find(":selected").text();
-                $.ajax({
-                    url: "{{url('api/staff-sequence/add-new-form-popup')}}",
-                    method: 'GET',
-                    data: {
-                        'flight_id': flight_id,
-                        'airport_id': airport_id,
-                        'airport_name': airport_name,
-                        'airline_id': airline_id,
-                        'date': date
-                    },
-                    success: function (data) {
-                        // Handle success
-                        $('#loader').hide();
-                        $("#addNewStaffFormBody").html(data);
-                        $("#addNewStaffModalMain").modal('show');
-                        $('select[data-control="select2"]').each(function () {
-                            $(this).select2({
-                                dropdownParent: $('.addNewStaffModalMain'),
-                                closeOnSelect: $(this).data('close-on-select') === true,
-                                placeholder: $(this).data('placeholder'),
-                                allowClear: $(this).data('allow-clear') === true
-                            });
-                        });
-                        $('.dmyDatepicker').datetimepicker({
-                            format: 'd-M-Y',
-                            timepicker: false
-                        });
-                       // initDateTimePicker();
-                    },
-                    error: function (xhr, status, error) {
-                        $('#loader').hide();
-                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
-                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
-                    }
-                });
-            }else if(prefix == 'employee') {
+            $("#viewModal").modal('show');
+            
                 $('#loader').show()
-                let name = $(element).attr('data-name');
-                let department_id = $(element).attr('data-department_id');
-                let date = $('.dateFilter').val()
-                let airport_id = $('#airport').find(":selected").val()
+                let staff_sequences_id = $(element).attr('data-staff_sequences');
+                let row = $(element).attr('id');
+                let date = $('.dateFilter').val();
+                let airport_id = $('#airport').find(":selected").val();
                 let airport_name = $('#airport').find(":selected").text();
-                let employee_name = name;
-                let employee_id = parts[1];
                 $.ajax({
-                    url: "{{url('api/staff-sequence/view-flight-staff-details')}}",
+                    url: "{{url('api/staff-sequence/change-row')}}",
                     method: 'GET',
                     data: {
-                        'employee_id': employee_id,
-                        'employee_name': employee_name,
-                        'department_id': department_id,
+                        'staff_sequences_id': staff_sequences_id,
+                        'row': row,
                         'date': date,
                         'airport_id': airport_id,
-                        'airport_name': airport_name
                     },
                     success: function (data) {
-                        $("#viewStaffModalMain").addClass('Width900');
-                        $("#viewStaffModalMain").removeClass('Width60');
-                        $("#viewStafffFormBody").html(data);
+                        $("#viewModal").addClass('Width60');
+                        $("#viewModalBody").html(data);
                         $('select[data-control="select2"]').each(function () {
                             $(this).select2({
-                                dropdownParent: $('.viewStaffModalMain'),
+                                dropdownParent: $('.viewModal'),
                                 closeOnSelect: $(this).data('close-on-select') === true,
                                 placeholder: $(this).data('placeholder'),
                                 allowClear: $(this).data('allow-clear') === true
                             });
                         });
-                        $("#viewStaffModalMain").modal('show');
+                        $("#viewModal").modal('show');
                         $('#loader').hide();
                     },
                     error: function (xhr, status, error) {
@@ -483,7 +434,7 @@
                         toastr.error("Error", errorMessage, MESSAGE_ERROR);
                     }
                 });
-            }
+            
         }
 
         $(function() {
