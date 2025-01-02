@@ -2972,7 +2972,7 @@ class FlightCommController extends Controller
                         <div class="value fs-9 fw-bold">'.$all_doors_and_panels_are_closed.'</div>
                 </div>
              </div>';
-            
+
             $group_1 .= '</div>';
 
 
@@ -3009,36 +3009,64 @@ class FlightCommController extends Controller
             $last_pax_boarding_at_gate   = !empty($last_pax_boarding_at_gate) ? $this->highlightChanges($Pts_exist->last_pax_boarding_at_gate??'', $last_pax_boarding_at_gate):$Pts_exist->last_pax_boarding_at_gate??null;
             $gate_bags_collects_by_loading_team = !empty($gate_bags_collects_by_loading_team) ? $this->highlightChanges($Pts_exist->gate_bags_collects_by_loading_team??'', $gate_bags_collects_by_loading_team):$Pts_exist->gate_bags_collects_by_loading_team??null;
 
-            $group_2   .=  '<table class="table chat-table text-center"><tbody>';
+            $group_2   .= '<div class="row border">';
 
-                    $group_2   .=  '<tr>
-                        <td>CKIN OPENED</td>
-                        <td>CKIN CLOSED</td>
-                        <td>ACCEPTED PAX</td>
-                        <td>BOARDING START TIME</td>
-                    </tr>';
-                    $group_2   .=  '<tr class="border">
-                        <th>'.$ckin_open.'</th>
-                        <th>'.$ckin_closed.'</th>
-                        <th>'.$accepted_pax.'</th>
-                        <th>'.$boarding_start_time.'</th>
-                    </tr>';
+            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
+                    <label class="y-row fs-9 text-center">CKIN OPENED</label>
+                    <div class="value fs-9 fw-bold">'.$ckin_open.'</div>
+                </div>
+             </div>';
 
-                    $group_2   .=  '<tr>
-                        <td>PRE-BOARDING STARTED</td>
-                        <td>1ST PAX BOARDED AT GATE</td>
-                        <td>LAST PAX BOARDED AT GATE</td>
-                        <td>GATE BAGS COLLECT BY LOADING TEAM</td>
-                    </tr>';
-                    $group_2   .=  '<tr class="border">
-                        <th>'.$pre_boarding_started.'</th>
-                        <th>'.$first_pax_boarding_at_gate.'</th>
-                        <th>'.$last_pax_boarding_at_gate.'</th>
-                        <th>'.$gate_bags_collects_by_loading_team.'</th>
-                    </tr>';
+            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
+                    <label class="y-row fs-9 text-center">CKIN CLOSED</label>
+                    <div class="value fs-9 fw-bold">'.$ckin_closed.'</div>
+                </div>
+             </div>';
 
-            $group_2   .=  '</tbody></table>';
+            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
+                    <label class="y-row fs-9 text-center">ACCEPTED PAX</label>
+                    <div class="value fs-9 fw-bold">'.$accepted_pax.'</div>
+                </div>
+             </div>';
 
+            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
+                    <label class="y-row fs-9 text-center">BOARDING START TIME</label>
+                    <div class="value fs-9 fw-bold">'.$boarding_start_time.'</div>
+                </div>
+             </div>';
+
+            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
+                    <label class="y-row fs-9 text-center">PRE-BOARDING STARTED</label>
+                    <div class="value fs-9 fw-bold">'.$pre_boarding_started.'</div>
+                </div>
+             </div>';
+
+            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
+                    <label class="y-row fs-9 text-center">1ST PAX BOARDED AT GATE</label>
+                    <div class="value fs-9 fw-bold">'.$first_pax_boarding_at_gate.'</div>
+                </div>
+             </div>';
+
+            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
+                    <label class="y-row fs-9 text-center">LAST PAX BOARDED AT GATE</label>
+                    <div class="value fs-9 fw-bold">'.$first_pax_boarding_at_gate.'</div>
+                </div>
+             </div>';
+
+            $group_2 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
+                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
+                    <label class="y-row fs-9 text-center">GATE BAGS COLLECT BY LOADING TEAM</label>
+                    <div class="value fs-9 fw-bold">'.$gate_bags_collects_by_loading_team.'</div>
+                </div>
+             </div>';
+            
 
             $group_2 = preg_replace('/\s+/', ' ', $group_2);
             $group_2 = trim($group_2);
