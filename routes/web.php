@@ -718,6 +718,9 @@ Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name
         // roles
         Route::resource('roles', RolesPermissionsController::class);
         Route::get('/roles-permissions', [RolesPermissionsController::class, 'create'])->name('roles-permissions.create');
+        Route::get('/roles-permissions-name-change', [RolesPermissionsController::class, 'permmison_name_change'])->name('roles-permissions-name-change');
+        Route::post('/roles-permissions-name-change', [RolesPermissionsController::class, 'permmison_name_change_store'])->name('roles-permissions-name-change-store');
+        Route::post('/update-module-name', [RolesPermissionsController::class, 'updateModuleName'])->name('updateModuleName');
         // Route::get('/roles/{id}/permissions', [RolesPermissionsController::class, 'getRolePermissions'])->name('roles.permissions');
         // Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions']);
         // Route::post('/get-role-permissions', [UserManagementController::class, 'getRolePermissions'])->name('get-role-permissions');
