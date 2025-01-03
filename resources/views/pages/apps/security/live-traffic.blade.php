@@ -107,7 +107,6 @@
                     <th class="text-center align-middle text-nowrap px-5">Domain</th>
                     <th class="text-center align-middle text-nowrap px-5">Page</th>
                     <th class="text-center align-middle text-nowrap px-5">Date & Time</th>
-                    <th class="text-center align-middle text-nowrap px-5">Action</th>
                 </tr>
             </thead>
             <tbody>

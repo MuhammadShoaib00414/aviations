@@ -60,6 +60,9 @@
         td.sorting_1.dtfc-fixed-left {
             text-align: center;
         }
+        div#approvedstaff_tables_edit_info {
+    display: none;
+}
 
         span.theme-avtar {
 
