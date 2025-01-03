@@ -395,4 +395,161 @@ class RolesPermissionsController extends Controller
         return $permissionsByModule;
 
     }
+
+
+    public function permmison_name_change()
+    {
+
+        $modules = Module::with('childModules')->where('parent_id', 0)->get();
+        $permissionsByModule = [];
+
+        foreach ($modules as $module) {
+            $moduleRow = [
+                "name"          => $module->name,
+                "permission_id" => $module->permission ? $module->permission->id : "",
+                "row_span"      => 0,
+            ];
+
+            $childrenLinks = [];
+            foreach ($module->childModules as $child) {
+                $subLinks   =   [];
+                $childRowSpan = 0;
+                $subLinks1  =   [];
+                if ($child->childModules->isNotEmpty()) {
+                    foreach ($child->childModules as $child1) {
+                        $subLinks1 = [];
+                        $child1RowSpan = 0;
+
+                        if ($child1->childModules->isNotEmpty()) {
+                            foreach ($child1->childModules as $child2) {
+                                $permissions = [];
+                                foreach ($child2->permissions as $permission) {
+                                    if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                                        $permissions[] = [
+                                            'permission_id' => $permission->id,
+                                            'name'          => $matches[1],
+                                        ];
+                                    }
+                                }
+
+                                $subLinks1[] = [
+                                    "name"          => $child2->name,
+                                    "permission_id" => $child2->permission ? $child2->permission->id : "",
+                                    "children"      => $permissions,
+                                    "row_span"      => 1, // Each child2 counts as 1 row span
+                                ];
+                                $child1RowSpan += 1;
+                            }
+                        } else {
+                            $permissions = [];
+                            foreach ($child1->permissions as $permission) {
+                                if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                                    $permissions[] = [
+                                        'permission_id' => $permission->id,
+                                        'name'          => $matches[1],
+                                    ];
+                                }
+                            }
+
+                            $subLinks1[] = [
+                                "name"          => "",
+                                "permission_id" => "",
+                                "children"      => $permissions,
+                                "row_span"      => 1,
+                            ];
+                            $child1RowSpan += 1;
+                        }
+
+                        $subLinks[] = [
+                            "name"          => $child1->name,
+                            "permission_id" => $child1->permission ? $child1->permission->id : "",
+                            "children"      => $subLinks1,
+                            "row_span"      => $child1RowSpan,
+                        ];
+                        $childRowSpan += $child1RowSpan;
+                    }
+                } else {
+                    $permissions = [];
+                    foreach ($child->permissions as $permission) {
+                        if (preg_match('/\b(Create|View|Delete|Edit)\b$/', $permission->name, $matches)) {
+                            $permissions[] = [
+                                'permission_id' => $permission->id,
+                                'name'          => $matches[1],
+                            ];
+                        }
+                    }
+
+                    $subLinks1[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $permissions,
+                        "row_span"      => 1,
+                    ];
+
+                    $subLinks[] = [
+                        "name"          => "",
+                        "permission_id" => "",
+                        "children"      => $subLinks1,
+                        "row_span"      => 1,
+                    ];
+
+                    $childRowSpan = 1;
+                }
+
+                $childrenLinks[] = [
+                    "name"          => $child->name,
+                    "permission_id" => $child->permission ? $child->permission->id : "",
+                    "children"      => $subLinks,
+                    "row_span"      => $childRowSpan,
+                ];
+                $moduleRow['row_span'] += $childRowSpan;
+            }
+
+            $moduleRow['children'] = $childrenLinks;
+            $permissionsByModule[] = $moduleRow;
+        }
+        
+        // dd($permissionsByModule);
+        return view('role_name_change', compact('permissionsByModule'));
+    }
+
+    public function permmison_name_change_store(Request $request){
+                // dd($request->all());
+                $request->validate([
+                    'name' => 'required|unique:roles,name',
+                ]);
+        
+                $role = Role::create(['name' => $request->input('name')]);
+                $role->syncPermissions($request->input('permissions'));
+                if ($role) {
+                    return redirect()->back()->with('success', 'Role permission assigned successfully');
+                } else {
+                    return redirect()->back()->with('success', 'Role not assigned something went wrong');
+                }
+    }
+
+    public function updateModuleName(Request $request)
+    {
+        $request->validate([
+            'module_id' => 'required|exists:modules,id',
+            'new_name' => 'required|string|max:255',
+            'type' => 'required|in:module,submodule,link,sublink'
+        ]);
+    
+        try {
+            $module = Module::findOrFail($request->module_id);
+            $module->subname = $request->new_name;
+            $module->save();
+    
+            return response()->json([
+                'success' => true,
+                'message' => 'Name updated successfully'
+            ]);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Failed to update name'
+            ], 500);
+        }
+    }
 }
