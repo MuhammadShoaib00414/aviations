@@ -15,7 +15,7 @@ display: none;
             <div aria-label="Breadcrumb" class="steps rounded">
                 <ul class="d-flex mb-0 list-style-none ps-0">
                     <li><a href="#">OCC</a></li>
-                    <li><a href="#" class="secondStep w-225px"><span id="currentTab"></span> Flight Schedule</a></li>
+                    <li><a href="#" class="secondStep w-250px"><span id="currentTab"></span> Flight Schedule</a></li>
                 </ul>
             </div>
         </div>
