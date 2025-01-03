@@ -64,13 +64,19 @@
     display: none;
 }
 
-        span.theme-avtar {
-
-            left: -83px !important;
+        span.theme-avtar_view {
+            left: -100px!important;
             position: absolute !important;
             margin-top: 15px !important;
             font-size: bold !important;
         }
+        span.theme-avtar {
+            left: -247px !important;
+            position: absolute !important;
+            margin-top: 15px !important;
+            font-size: bold !important;
+        }
+
 
         div#approvedstaff_table_info {
             display: none;
@@ -226,15 +232,11 @@
 
                     </div>
                     <button type="button" onclick="toggleTables()" id="editButton"
-        class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-0 mt-3">
-    Edit <i class="fa-edit fa-solid"></i>
-</button>
-
-
+                            class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1 float-end me-0 mt-3">
+                        Edit <i class="fa-edit fa-solid"></i>
+                    </button>
                 </div>
             </div>
-
-
         </div>
     </div>
 
@@ -242,170 +244,154 @@
         <div class="table-responsive">
             <table class="table table-bordered table-striped text-center w-100" id="approvedstaff_table">
                 <thead>
-                    <tr>
+                
                         <th class="text-center" scope="col">No.</th>
                         <th class="text-center" scope="col">Picture</th>
                         <th class="text-center" scope="col"> Name</th>
                         <th class="text-center" scope="col">Station</th>
                         <th scope="col">Authorized Airport</th>
                         @foreach($staffServiceedit as $staffapproservice)
-                                            @if (in_array($staffapproservice->id, $servicesGroupedByUser))
-                                                <th scope="col">{{ $staffapproservice->abbr }}</th>
-
-
-                                            @endif
+                             @if (in_array($staffapproservice->id, $servicesGroupedByUser))
+                                <th scope="col">{{ $staffapproservice->abbr }}</th>
+                            @endif
                         @endforeach
+                    
                     </tr>
                 </thead>
                 <tbody>
-                    @php $i = 1; @endphp
-                                @foreach($employees_staff->sortBy('name') as $employee)
-                                                                    @php
-                                                                        $staffAssignments = App\Models\StaffAirport::where('employee_id', $employee->id)->get();
-                                                                        $staffairlineIds = [$airline_id];//$staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
+                @php $i = 1; @endphp
+                @foreach($employees_staff->sortBy('name') as $employee)
+                    @php
+                        $staffAssignments = App\Models\StaffAirport::where('employee_id', $employee->id)->get();
+                        $staffairlineIds = [$airline_id];
+                        $staff_sla = \DB::table('airline_sla')
+                            ->whereIn('airline_id', $staffairlineIds)
+                            ->distinct('service_id')
+                            ->pluck('service_id')->toArray();
+                        $checkstaffServices = \DB::table('staff_airline_slas')
+                            ->whereIn('airline_id', $staffairlineIds)
+                            ->whereIn('service_id', $staff_sla)
+                            ->groupBy('service_id')
+                            ->pluck('service_id')
+                            ->toArray();
+                        $staffservices = \App\Models\Admin\Service::whereIn('id', $staff_sla)->get();
+                        $staff_services_ids = $staffservices->pluck('id')->toArray();
+                        $userDetail = App\Models\Employee::with('user', 'airports')->find($employee->id);
+                    @endphp
 
+                    @foreach($airlines as $airline)
+                        @if (in_array($airline->id, $staffairlineIds))
+                            @php
+                                $staffAirports = App\Models\StaffAirport::where('employee_id', $employee->id)
+                                    ->where('airline_id', $airline->id)
+                                    ->get();
+                                $airportIds = $staffAirports->pluck('airport_id')->toArray();
+                                $assignedAirports = App\Models\Admin\Airport::whereIn('id', $airportIds)
+                                    ->where('handling_airport', 1)
+                                    ->get();
+                                $airlineRendered = false; // Flag to check if airline info is already rendered
+                            @endphp
 
+                            @foreach ($airports as $airport)
+                                @php
+                                    $filteredService = DB::table('airline_sla')
+                                        ->where('airline_id', $airlineId)
+                                        ->where('airport_id', $airport?->id)
+                                        ->first();
+                                    $staffServiceedit_ids_data = DB::table('airline_sla')
+                                        ->where('airport_id', $airport?->id)
+                                        ->where('airline_id', $airline->id)
+                                        ->pluck('service_id')
+                                        ->toArray();
+                                @endphp
 
-                                                                        $staff_sla = \DB::table('airline_sla')
-                                                                            ->whereIn('airline_id', $staffairlineIds)
-                                                                            ->distinct('service_id')
-                                                                            ->pluck('service_id')->toArray();
+                                @if ($filteredService?->airport_id == $airport?->id)
+                                    <tr>
+                                        <td class="text-center text-nowrap"></td>
+                                        @if (!$airlineRendered)
+                                            <td class="text-center text-nowrap">
+                                                <span class="theme-avtar_view">{{ $i++ }}</span>
+                                                @php
+                                                    $profileImage = isset($employee->user) && !empty($employee->user->avatar)
+                                                        ? asset('uploads/avatar/' . $employee->user->avatar)
+                                                        : ($employee->gender === 'Female'
+                                                            ? asset('uploads/avatar/female.jpg')
+                                                            : asset('uploads/avatar/male.jpg'));
+                                                @endphp
+                                                <img class="rounded-circle" width="40" height="40" src="{{ $profileImage }}" alt="Profile Image">
+                                            </td>
+                                            <td class="text-center text-nowrap">
+                                                <a href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
+                                                    {{ $employee->name }}
+                                                </a>
+                                            </td>
+                                            <td class="text-center text-nowrap">
+                                                @php
+                                                    $users = \DB::table('users')->where('id', $employee->user_id)->first();
+                                                    $staffairports = \DB::table('airports')
+                                                        ->where('handling_airport', 1)
+                                                        ->where('id', $users->airport_id)
+                                                        ->first();
+                                                @endphp
+                                                {{ $staffairports?->iata_code ?? '' }}
+                                            </td>
+                                            @php $airlineRendered = true; @endphp
+                                        @else
+                                            <td></td>
+                                            <td></td>
+                                            <td></td>
+                                          
+                                        @endif
 
-                                                                        $checkstaffServices = \DB::table('staff_airline_slas')
-                                                                            ->whereIn('airline_id', $staffairlineIds)
-                                                                            ->whereIn('service_id', $staff_sla)
-                                                                            ->groupBy('service_id')
-                                                                            ->pluck('service_id')
-                                                                            ->toArray();
+                                        <td class="text-center">{{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
+                                       
+                                          
+                                        
+                                        @foreach ($staffServiceedit as $key => $service)
+                                            @php
+                                                $user = DB::table('hrm_employees')->where('id', $employee->id)->first();
+                                                $isChecked = DB::table('staff_airline_slas')
+                                                    ->where('staff_id', $user->user_id)
+                                                    ->where('airline_id', $airline->id)
+                                                    ->where('airport_id', $airport->id)
+                                                    ->where('service_id', $service->id)
+                                                    ->exists() ? 'checked' : '';
+                                                $filteredServicedata = DB::table('airline_sla')
+                                                    ->where('airline_id', $airlineId)
+                                                    ->where('airport_id', $airport->id)
+                                                    ->where('service_id', $service->id)
+                                                    ->first();
+                                                $airportservice = DB::table('airline_sla')
+                                                    ->where('airline_id', $airlineId)
+                                                    ->where('airport_id', $airport->id)
+                                                    ->where('service_id', $service->id)
+                                                    ->exists();
+                                            @endphp
+                                            @if (in_array($service->id, $servicesGroupedByUser))
+                                                <td class="text-center">
+                                                    @if($isChecked)
+                                                        <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
+                                                            data-airline-id="{{ $airline->id }}" data-service-id="{{ $service->id }}"
+                                                            data-airport-id="{{ $airport->id }}" data-user-id="{{ $userDetail?->user?->id }}"
+                                                            type="checkbox" {{ $isChecked }} style="border-radius: 3px !important;" />
+                                                    @else
+                                                    @endif
+                                                </td>
+                                            @endif
+                                        @endforeach
 
-                                                                        $staffservices = \App\Models\Admin\Service::whereIn('id', $staff_sla)->get();
-                                                                        $staff_services_ids = $staffservices->pluck('id')->toArray();
-                                                                        $userDetail = App\Models\Employee::with('user', 'airports')->find($employee->id);
-                                                                    @endphp
+                                      
+                                    </tr>
+                                @endif
+                            @endforeach
+                        @endif
+                    @endforeach
+                @endforeach
+            </tbody>
 
-
-
-                                                    @foreach($airlines as $airline)
-                                                                                    @if (in_array($airline->id, $staffairlineIds))
-                                                                                                @php
-                                                                                                    $staffAirports = App\Models\StaffAirport::where('employee_id', $employee->id)
-                                                                                                        ->where('airline_id', $airline->id)
-                                                                                                        ->get();
-                                                                                                    $airportIds = $staffAirports->pluck('airport_id')->toArray();
-
-                                                                                                    $assignedAirports = App\Models\Admin\Airport::whereIn('id', $airportIds)
-                                                                                                        ->where('handling_airport', 1)
-                                                                                                        ->get();
-
-                                                                                                    $airlineRendered = false; // Flag to check if airline info is already rendered
-                                                                                                @endphp
-
-
-                                                                                                @foreach ($airports as $airport)
-                                                                                                                                    @php
-                                                                                                                                        $filteredService = DB::table('airline_sla')
-                                                                                                                                            ->where('airline_id', $airlineId)
-                                                                                                                                            ->where('airport_id', $airport?->id)
-                                                                                                                                            ->first();
-
-                                                                                                                                        $staffServiceedit_ids_data = DB::table('airline_sla')
-                                                                                                                                            ->where('airport_id', $airport?->id)
-                                                                                                                                            ->where('airline_id', $airline->id)
-                                                                                                                                            ->pluck('service_id')
-                                                                                                                                            ->toArray();
-                                                                                                                                    @endphp
-
-                                                                                                        @if ($filteredService?->airport_id == $airport?->id)
-
-                                                                                                            <tr>
-                                                                                                                <td class="text-center text-nowrap"></td>
-                                                                                                                @if (!$airlineRendered)
-                                                                                                                    <td class="text-center text-nowrap">
-                                                                                                                        <span class="theme-avtar">{{ $i++ }}</span>
-                                                                                                                        @php
-                                                                                                                            $profileImage = isset($employee->user) && !empty($employee->user->avatar)
-                                                                                                                                ? asset('uploads/avatar/' . $employee->user->avatar)
-                                                                                                                                : ($employee->gender === 'Female'
-                                                                                                                                    ? asset('uploads/avatar/female.jpg')
-                                                                                                                                    : asset('uploads/avatar/male.jpg'));
-                                                                                                                        @endphp
-                                                                                                                        <img class="rounded-circle" width="40" height="40" src="{{ $profileImage }}"
-                                                                                                                            alt="Profile Image">
-                                                                                                                    </td>
-                                                                                                                    <td class="text-center text-nowrap">
-                                                                                                                        <a
-                                                                                                                            href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
-                                                                                                                            {{ $employee->name }}
-                                                                                                                        </a>
-                                                                                                                    </td>
-                                                                                                                    <td class="text-center text-nowrap">
-                                                                                                                        @php
-                                                                                                                            $users = \DB::table('users')->where('id', $employee->user_id)->first();
-                                                                                                                            $staffairports = \DB::table('airports')
-                                                                                                                                ->where('handling_airport', 1)
-                                                                                                                                ->where('id', $users->airport_id)
-                                                                                                                                ->first();
-                                                                                                                        @endphp
-                                                                                                                        {{ $staffairports?->iata_code ?? '' }}
-                                                                                                                    </td>
-                                                                                                                    @php                        $airlineRendered = true; @endphp
-                                                                                                                @else
-                                                                                                                    <td></td>
-                                                                                                                    <td></td>
-                                                                                                                    <td></td>
-
-
-                                                                                                                @endif
-
-                                                                                                                <td class="text-center">{{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
-
-                                                                                                                @foreach ($staffServiceedit as $key => $service)
-                                                                                                                                                        @php
-                                                                                                                                                            $user = DB::table('hrm_employees')->where('id', $employee->id)->first();
-                                                                                                                                                            $isChecked = DB::table('staff_airline_slas')
-                                                                                                                                                                ->where('staff_id', $user->user_id)
-                                                                                                                                                                ->where('airline_id', $airline->id)
-                                                                                                                                                                ->where('airport_id', $airport->id)
-                                                                                                                                                                ->where('service_id', $service->id)
-                                                                                                                                                                ->exists() ? 'checked' : '';
-
-                                                                                                                                                            $filteredServicedata = DB::table('airline_sla')
-                                                                                                                                                                ->where('airline_id', $airlineId)
-                                                                                                                                                                ->where('airport_id', $airport->id)
-                                                                                                                                                                ->where('service_id', $service->id)
-                                                                                                                                                                ->first();
-
-                                                                                                                                                            $airportservice = DB::table('airline_sla')
-                                                                                                                                                                ->where('airline_id', $airlineId)
-                                                                                                                                                                ->where('airport_id', $airport->id)
-                                                                                                                                                                ->where('service_id', $service->id)
-                                                                                                                                                                ->exists();
-                                                                                                                                                        @endphp
-                                                                                                                    @if (in_array($service->id, $servicesGroupedByUser))
-                                                                                                                        <td class="text-center">
-                                                                                                                            @if($isChecked)
-                                                                                                                                <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
-                                                                                                                                    data-airline-id="{{ $airline->id }}" data-service-id="{{ $service->id }}"
-                                                                                                                                    data-airport-id="{{ $airport->id }}" data-user-id="{{ $userDetail?->user?->id }}"
-                                                                                                                                    type="checkbox" {{ $isChecked }} style="border-radius: 3px !important;" />
-                                                                                                                            @else
-                                                                                                                            @endif
-                                                                                                                        </td>
-                                                                                                                    @endif
-                                                                                                                @endforeach
-                                                                                                            </tr>
-
-                                                                                                        @endif
-                                                                                                @endforeach
-                                                                                    @endif
-                                                    @endforeach
-                                @endforeach
-
-                </tbody>
             </table>
         </div>
     </div>
-
     <div class="data-table table-responsive align-middle tableStandard" id="approvedstaff_table_edit"
         style="display: none;">
         <div class="table-responsive">
@@ -643,51 +629,7 @@
             });
         });
 
-        // $(document).ready(function () {
-        //     // Initialize DataTable
-        //     const approvedstaff_table_default = $('#approvedstaff_table_default').DataTable({
-        //         "pageLength": 10, // Default pagination
-        //         "dom": 'lrtip',   // Keeps only pagination and search
-        //         "language": {
-        //             "paginate": {
-        //                 "next": 'Next',
-        //                 "previous": 'Previous'
-        //             },
-        //             "info": "", // Removes "Showing X to Y of Z entries" text
-        //             "search": "Search:"
-        //         },
-        //         "initComplete": function () {
-        //             // Hide headers and table body dynamically
-        //             $('#approvedstaff_table_default thead').hide();
-        //             $('#approvedstaff_table_default tbody').hide();
-        //         }
-        //     });
-
-        //     // Custom search bar handler
-        //     $('#approvedairlineOperatorSearch').on('keyup', function () {
-        //         approvedstaff_table_default.search($(this).val()).draw();
-        //     });
-        // });
-
-        //     $(document).ready(function () {
-        //     // Initialize DataTables
-        //     const table = $('#approvedstaff_table_default').DataTable({
-        //         paging: true,        // Enable pagination
-        //         searching: true,     // Enable searching
-        //         info: true,          // Display table information
-        //         autoWidth: false,    // Disable auto column width adjustment
-        //         order: [],           // Disable initial sorting
-        //         language: {
-        //             search: "Filter records:", // Customize the search label
-        //         }
-        //     });
-
-        //     // Link the external search input field
-        //     $('#approvedairlineOperatorSearch').on('keyup', function () {
-        //         table.search(this.value).draw();
-        //     });
-        // });
-        $('#submitSelection').off('click').on('click', function () {
+           $('#submitSelection').off('click').on('click', function () {
             console.log('Save button clicked');
             var requests = [];
 

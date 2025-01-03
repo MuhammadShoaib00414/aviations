@@ -1350,33 +1350,74 @@ class StaffController extends Controller
     {
         // Dump and inspect the incoming data
         // dd($request->all());
-        
+
+        // foreach ($request->allCheckboxes as $data) {
+        //     $employeeId = Employee::where('user_id',$data['userId'])->first();
+        //     $isChecked = $data['isChecked'];
+        //     $recordData = [
+        //         'staff_id' => $data['userId'],
+        //         'service_id' => $data['serviceId'],
+        //         'airline_id' => $data['airlineId'],
+        //         'airport_id' => $data['airportId'], // Include airport_id
+        //     ];
+        //     if ($isChecked) {
+        //         // Create the record if the checkbox is checked
+        //         StaffAirlineSla::updateOrCreate($recordData);
+        //     } else {
+        //         // Delete the record if the checkbox is unchecked
+        //         StaffAirlineSla::where($recordData)->delete();
+        //     }
+        // }
+
         foreach ($request->allCheckboxes as $data) {
-            $employeeId = Employee::where('user_id',$data['userId'])->first();
-            // $employeeId->id,
+            $employeeId = Employee::where('user_id', $data['userId'])->first();
             $isChecked = $data['isChecked'];
-    
+            $recordDataStaff = [
+                'employee_id' => $employeeId->id,
+                'airline_id' => $data['airlineId'],
+                'airport_id' => $data['airportId'], // Include airport_id
+            ];
+
             $recordData = [
                 'staff_id' => $data['userId'],
                 'service_id' => $data['serviceId'],
                 'airline_id' => $data['airlineId'],
                 'airport_id' => $data['airportId'], // Include airport_id
             ];
-    
+
+            // Check if the record exists in the staff_airport table
+            $exists = StaffAirport::where([
+                'employee_id' => $recordDataStaff['employee_id'],
+                'airline_id' => $recordDataStaff['airline_id'],
+                'airport_id' => $recordDataStaff['airport_id']
+            ])->exists();
+
             if ($isChecked) {
-                // Create the record if the checkbox is checked
+                // Insert into staff_airline_slas table
                 StaffAirlineSla::updateOrCreate($recordData);
+                if (!$exists) {
+                    // Insert into staff_airport table if not exists
+                    StaffAirport::create($recordDataStaff);
+                }
             } else {
                 // Delete the record if the checkbox is unchecked
                 StaffAirlineSla::where($recordData)->delete();
+                // if ($exists) {
+                //     StaffAirport::where([
+                //         'employee_id' => $recordDataStaff['employee_id'],
+                //         'airline_id' => $recordDataStaff['airline_id'],
+                //         'airport_id' => $recordDataStaff['airport_id']
+                //     ])->delete();
+                // }
             }
         }
-    
+
+
         Flasher::addSuccess('Service updated successfully.');
-    
+
         return response()->json(['success' => 'Service updated successfully'], 200);
     }
-    
+
 
 
 

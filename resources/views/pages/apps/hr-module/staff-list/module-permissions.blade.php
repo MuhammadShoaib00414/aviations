@@ -137,7 +137,7 @@
                                     </thead>
                                     <tbody>
 
-                                        @forelse ($employeeAirlineAirport as $airline)
+                                        @foreach ($employeeAirlineAirport as $airline)
                                             <tr>
                                                 <td class="ms-15 text-center">{{ $airline['airline_name'] }}</td>
 
@@ -148,11 +148,8 @@
                                                     <span class="me-1 airport-badges"></span>
                                                 </td>
                                             </tr>
-                                        @empty
-                                            <tr>
-                                                <td colspan="2" class="text-center">No data available</td>
-                                            </tr>
-                                        @endforelse
+                                      
+                                        @endforeach
                                     </tbody>
                                 </table>
 
@@ -232,40 +229,78 @@
 
            
 
-            $(document).ready(function () {
-    if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_01')) {
-        var staffList = $('#kt_table_handling_airline_service_01').DataTable({
-            processing: true,
-            searching: true,
-            paging: true,
-            pageLength: 500,
-            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-            dom: 'lfrtip',
-            fixedHeader: true,
-            scrollX: true,
-            fixedColumns: {
-                leftColumns: 5
-            },
-            language: {
-                info: "_TOTAL_ entries"
+            // $(document).ready(function () {
+            //     if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_01')) {
+            //         var staffList = $('#kt_table_handling_airline_service_01').DataTable({
+            //             processing: true,
+            //             searching: true,
+            //             paging: true,
+            //             pageLength: 500,
+            //             lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            //             dom: 'lfrtip',
+            //             fixedHeader: true,
+            //             scrollX: true,
+            //             fixedColumns: {
+            //                 leftColumns: 5
+            //             },
+            //             language: {
+            //                 info: "_TOTAL_ entries"
+            //             }
+            //         });
+
+            //         // Add search input functionality
+            //         $('#search-input').on('keyup', function () {
+            //             staffList.search($(this).val()).draw();
+            //         });
+
+            //         // Adjust column sizing on table initialization and window resize
+            //         staffList.columns.adjust();
+
+            //         // Ensure proper alignment on window resize
+            //         $(window).on('resize', function () {
+            //             staffList.columns.adjust();
+            //         });
+            //     }
+            // });
+
+            
+    $(document).ready(function () {
+            // Initialize the first table
+            if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_01')) {
+                var staffList1 = $('#kt_table_handling_airline_service_01').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true, // Enable horizontal scrolling
+                    fixedColumns: {
+                        leftColumns: 5 // Freeze the first three columns
+                    },
+                    language: {
+                        info: "_TOTAL_ entries"
+                    }
+                });
+
+                $('#search-input').on('keyup', function () {
+                    staffList1.search($(this).val()).draw();
+                });
             }
+
+            // Initialize the second table
+           
+            // Adjust DataTable layout when showing the edit table
+            // $('#editButton').on('click', function () {
+            //     // $('#approvedstaff_table').hide(); // Hide the first table
+            //     // $('#approvedstaff_tables_edit').show(); // Show the edit table
+
+            //     // Ensure proper column alignment for the edit table
+            //     var table = $('#kt_table_handling_airline_service_2').DataTable();
+            //     table.columns.adjust().fixedColumns().relayout();
+            // });
         });
-
-        // Add search input functionality
-        $('#search-input').on('keyup', function () {
-            staffList.search($(this).val()).draw();
-        });
-
-        // Adjust column sizing on table initialization and window resize
-        staffList.columns.adjust();
-
-        // Ensure proper alignment on window resize
-        $(window).on('resize', function () {
-            staffList.columns.adjust();
-        });
-    }
-});
-
 
 
         </script>
