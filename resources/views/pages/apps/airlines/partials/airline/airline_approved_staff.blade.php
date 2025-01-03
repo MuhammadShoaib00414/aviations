@@ -580,11 +580,55 @@ div#approvedstaff_table_info {
                     }
                 });
 
+                // Add search input functionality
                 $('#search-input').on('keyup', function () {
                     staffList.search($(this).val()).draw();
                 });
+
+                // Adjust column sizing on table initialization and window resize
+                staffList.columns.adjust();
+
+                // Ensure proper alignment on window resize
+                $(window).on('resize', function () {
+                    staffList.columns.adjust();
+                });
             }
         });
+
+        $(document).ready(function () {
+            if (!$.fn.DataTable.isDataTable('#approvedstaff_tables_edit')) {
+                var staffList = $('#approvedstaff_tables_edit').DataTable({
+                    processing: true,
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true,
+                    fixedColumns: {
+                        leftColumns: 5
+                    },
+                    language: {
+                        info: "_TOTAL_ entries"
+                    }
+                });
+
+                // Add search input functionality
+                $('#search-input').on('keyup', function () {
+                    staffList.search($(this).val()).draw();
+                });
+
+                // Adjust column sizing on table initialization and window resize
+                staffList.columns.adjust();
+
+                // Ensure proper alignment on window resize
+                $(window).on('resize', function () {
+                    staffList.columns.adjust();
+                });
+            }
+        });
+
 
         $(document).ready(function () {
             if (!$.fn.DataTable.isDataTable('#approvedstaff_tables_edit')) {

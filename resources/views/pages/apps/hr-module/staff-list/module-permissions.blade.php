@@ -230,30 +230,42 @@
 
             });
 
-            $(document).ready(function () {
-                if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_01')) {
-                    var staffList = $('#kt_table_handling_airline_service_01').DataTable({
-                        processing: true,
-                        searching: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                        dom: 'lfrtip',
-                        fixedHeader: true,
-                        // scrollX: true,
-                        // fixedColumns: {
-                        //     leftColumns: 4
-                        // },
-                        language: {
-                            info: "_TOTAL_ entries"
-                        }
-                    });
+           
 
-                    $('#search-input').on('keyup', function () {
-                        staffList.search($(this).val()).draw();
-                    });
-                }
-            });
+            $(document).ready(function () {
+    if (!$.fn.DataTable.isDataTable('#kt_table_handling_airline_service_01')) {
+        var staffList = $('#kt_table_handling_airline_service_01').DataTable({
+            processing: true,
+            searching: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            dom: 'lfrtip',
+            fixedHeader: true,
+            scrollX: true,
+            fixedColumns: {
+                leftColumns: 5
+            },
+            language: {
+                info: "_TOTAL_ entries"
+            }
+        });
+
+        // Add search input functionality
+        $('#search-input').on('keyup', function () {
+            staffList.search($(this).val()).draw();
+        });
+
+        // Adjust column sizing on table initialization and window resize
+        staffList.columns.adjust();
+
+        // Ensure proper alignment on window resize
+        $(window).on('resize', function () {
+            staffList.columns.adjust();
+        });
+    }
+});
+
 
 
         </script>
