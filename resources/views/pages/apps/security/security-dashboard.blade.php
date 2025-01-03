@@ -189,7 +189,7 @@
             <div class="col-lg-7">
                 <div id="panel-network" class="card card-secondary card-outline">
                     <div class="card-header">
-                        <h3 class="card-title"><i class="fas fa-chart-bar"></i> Threat Statistics</h3>
+                        <h3 class="card-title"><i class="fas fa-chart-bar me-3"></i> Threat Statistics</h3>
                     </div>
                     <div class="card-body">
                         <canvas id="log-stats" width="619" height="309"
@@ -249,7 +249,7 @@
 
         <div class="card card-primary card-outline mt-5">
             <div class="card-header">
-                <h3 class="card-title"><i class="fas fa-stream"></i> Modules Status</h3>
+                <h3 class="card-title"><i class="fas fa-stream me-3"></i> Modules Status</h3>
             </div>
             <div class="card-body">
                 <div class="row">

@@ -1205,9 +1205,9 @@ class FlightCommController extends Controller
                 $second_group   .=  '<table class="table chat-table">
                         <thead>
                             <tr>
-                                <th>Gate</th>
-                                <th>Stand</th>
-                                <th>Baggage Belt</th>
+                                <th>GATE</th>
+                                <th>STAND</th>
+                                <th>BAGGAGE BELT</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -2199,7 +2199,8 @@ class FlightCommController extends Controller
             }
 
             $arr_exist->save();
-        } else {
+        }
+        else {
             $arr = new Arr;
             if (!is_null($request->lofo)) {
                 $arr->lofo = $request->lofo;
@@ -2582,14 +2583,10 @@ class FlightCommController extends Controller
 
 
             $group   .=  '<table class="table chat-table">
-                        <thead>
-                            <tr>
-                               <th>Broadcast Message</th>
-                            </tr>
-                        </thead>
+
                         <tbody>
                         <tr>
-                          <td>'.$broadcast_message.'</td>
+                          <th>'.$broadcast_message.'</th>
                         </tr>
                         </tbody>
                     </table>';
@@ -2604,7 +2601,7 @@ class FlightCommController extends Controller
             'flight_id' => $flight_id, // User's specific flight ID
             'sender_id' => Auth::user()->id,
             'other' => "<div class='p-1 rounded'>$group</div>",
-            'message_from'  =>  'OCC'
+            'message_from'  =>  'Broadcast Message'
         ];
         $chat = Chat::create($data);
 
@@ -2631,11 +2628,11 @@ class FlightCommController extends Controller
             $flights->where('airline_id', $airline);
         }
 
-        if (!empty(!$flight_no)) {
+        if (!empty($flight_no)) { // Corrected this condition
             $flights->whereIn('master_id', $flight_no);
         }
 
-        if(!empty($type) || !empty($airport)){
+        if (!empty($type) || !empty($airport)) {
             if ($type === "arrival") {
                 $flights->whereIn('arrival_airport_id', $airport);
             } elseif ($type === "departure") {
@@ -2648,7 +2645,7 @@ class FlightCommController extends Controller
             }
         }
 
-          $flight_ids = $flights->pluck('id')->toArray();
+        $flight_ids = $flights->pluck('id')->toArray();
 
 
 //        $data = [];
@@ -2658,7 +2655,7 @@ class FlightCommController extends Controller
                 'flight_id' => $flightid,
                 'sender_id' => Auth::user()->id,
                 'other' => "<div class='border border-secondary p-1 rounded mt-2'>$group</div>",
-                'message_from'  =>  'OCC'
+                'message_from'  =>  'Broadcast Message'
             ];
             Chat::create($data);
         }
@@ -2673,6 +2670,7 @@ class FlightCommController extends Controller
 
     public function pts_save(Request $request)
     {
+
         $flight_id = $request->flight_id;
 
         $Pts_exist = Pts::where('flight_id', $flight_id)->first();
@@ -2696,7 +2694,7 @@ class FlightCommController extends Controller
         $first_pax_on_board = !empty($request->first_pax_on_board)?$request->first_pax_on_board : '';
         $last_pax_on_board = !empty($request->last_pax_on_board)?$request->last_pax_on_board : '';
         $first_bag_loaded = !empty($request->first_bag_loaded)?$request->first_bag_loaded : '';
-        $last_bag_loaded = !empty($request->last_bag_loaded)?$request->last_bag_loaded : ' ';
+        $last_bag_loaded = !empty($request->last_bag_loaded)?$request->last_bag_loaded: '';
         $bag_search_started = !empty($request->bag_search_started)?$request->bag_search_started : '';
         $bag_search_finished = !empty($request->bag_search_finished)?$request->bag_search_finished : '';
         $loadsheet_on_board = !empty($request->loadsheet_on_board)?$request->loadsheet_on_board : '';
@@ -2712,278 +2710,6 @@ class FlightCommController extends Controller
 
         $all_doors_and_panels_are_closed = !empty($request->all_doors_and_panels_are_closed) && ($request->all_doors_and_panels_are_closed == "Yes")?$request->all_doors_and_panels_are_closed : '';
 
-
-        if (
-            !empty($jetway_steps)|| !empty($jetway_on) || !empty($back_steps_used) ||
-            !empty($first_pax_off) || !empty($last_pax_off) || !empty($clearners_on_board) ||
-            !empty($clearners_off_board) || !empty($fueling_start) || !empty($fueling_completed) ||
-            !empty($gate_open) || !empty($crew_at_gate) || !empty($first_pax_on_board) ||
-            !empty($last_pax_on_board) || !empty($first_bag_loaded) || !empty($last_bag_loaded) ||
-            !empty($bag_search_started) || !empty($bag_search_finished) || !empty($loadsheet_on_board) ||
-            !empty($all_doors_closed) || !empty($jetway_steps_off) || !empty($tug_connected) ||
-            !empty($final_walk_around) || !empty($pilot_headset) || !empty($ready_to_go) ||
-            !empty($pushback) || !empty($cabin_bags_at_checkin) || !empty($cabin_bags_at_gate) || !empty($all_doors_and_panels_are_closed))
-        {
-            $jetway_steps            = !empty($jetway_steps) ? $this->highlightChanges($Pts_exist->jetway_steps??'', $jetway_steps):$Pts_exist->jetway_steps??null;
-            $jetway_on               = !empty($jetway_on) ? $this->highlightChanges($Pts_exist->jetway_on??'', $jetway_on):$Pts_exist->jetway_on??null;
-            $back_steps_used         = !empty($back_steps_used) ? $this->highlightChanges($Pts_exist->back_steps_used??'', $back_steps_used):$Pts_exist->back_steps_used??null;
-            $first_pax_off           = !empty($first_pax_off) ? $this->highlightChanges($Pts_exist->first_pax_off??'', $first_pax_off):$Pts_exist->first_pax_off??null;
-            $last_pax_off            = !empty($last_pax_off)  ? $this->highlightChanges($Pts_exist->last_pax_off??'', $last_pax_off):$Pts_exist->last_pax_off??null;
-            $clearners_on_board      = !empty($clearners_on_board) ? $this->highlightChanges($Pts_exist->clearners_on_board??'', $clearners_on_board):$Pts_exist->clearners_on_board??null;
-
-
-
-            $clearners_off_board     = !empty($clearners_off_board) ? $this->highlightChanges($Pts_exist->clearners_off_board??'', $clearners_off_board):$Pts_exist->clearners_off_board??null;
-            $fueling_start           = !empty($fueling_start) ? $this->highlightChanges($Pts_exist->fueling_start??'', $fueling_start):$Pts_exist->fueling_start??null;
-            $fueling_completed       = !empty($fueling_completed) ? $this->highlightChanges($Pts_exist->fueling_completed??'', $fueling_completed):$Pts_exist->fueling_completed??null;
-            $gate_open               = !empty($gate_open) ? $this->highlightChanges($Pts_exist->gate_open??'', $gate_open):$Pts_exist->gate_open??null;
-            $crew_at_gate            = !empty($crew_at_gate) ? $this->highlightChanges($Pts_exist->crew_at_gate??'', $crew_at_gate):$Pts_exist->crew_at_gate??null;
-            $first_pax_on_board      = !empty($first_pax_on_board) ? $this->highlightChanges($Pts_exist->first_pax_on_board??'', $first_pax_on_board):$Pts_exist->first_pax_on_board??null;
-            $last_pax_on_board       = !empty($last_pax_on_board)  ? $this->highlightChanges($Pts_exist->last_pax_on_board??'', $last_pax_on_board):$Pts_exist->last_pax_on_board??null;
-            $first_bag_loaded        = !empty($first_bag_loaded) ? $this->highlightChanges($Pts_exist->first_bag_loaded??'', $first_bag_loaded):$Pts_exist->first_bag_loaded??null;
-            $last_bag_loaded         = !empty($last_bag_loaded) ? $this->highlightChanges( $Pts_exist->last_bag_loaded??'', $last_bag_loaded):$Pts_exist->last_bag_loaded??null;
-            $bag_search_started      = !empty($bag_search_started) ? $this->highlightChanges( $Pts_exist->bag_search_started??'', $bag_search_started):$Pts_exist->bag_search_started??null;
-            $bag_search_finished     = !empty($bag_search_finished) ? $this->highlightChanges( $Pts_exist->bag_search_finished??'', $bag_search_finished):$Pts_exist->bag_search_finished??null;
-            $loadsheet_on_board      = !empty($loadsheet_on_board)  ?  $this->highlightChanges( $Pts_exist->loadsheet_on_board??'', $loadsheet_on_board):$Pts_exist->loadsheet_on_board??null;
-            $all_doors_closed        = !empty($all_doors_closed) ? $this->highlightChanges( $Pts_exist->all_doors_closed??'', $all_doors_closed):$Pts_exist->all_doors_closed??null;
-            $jetway_steps_off        = !empty($jetway_steps_off) ? $this->highlightChanges( $Pts_exist->jetway_steps_off??'', $jetway_steps_off):$Pts_exist->jetway_steps_off??null;
-            $tug_connected           = !empty($tug_connected) ? $this->highlightChanges( $Pts_exist->tug_connected??'', $tug_connected):$Pts_exist->tug_connected??null;
-            $final_walk_around       = !empty($final_walk_around) ? $this->highlightChanges( $Pts_exist->final_walk_around??'', $final_walk_around):$Pts_exist->final_walk_around??null;
-            $pilot_headset           = !empty($pilot_headset) ? $this->highlightChanges( $Pts_exist->pilot_headset??'', $pilot_headset ):$Pts_exist->pilot_headset ??null;
-            $ready_to_go             = !empty($ready_to_go) ? $this->highlightChanges( $Pts_exist->ready_to_go??'', $ready_to_go ):$Pts_exist->ready_to_go ??null;
-            $pushback                = !empty($pushback) ? $this->highlightChanges( $Pts_exist->pushback??'', $pushback ):$Pts_exist->pushback ??null;
-            $cabin_bags_at_checkin   = !empty($cabin_bags_at_checkin) ? $this->highlightChanges( $Pts_exist->cabin_bags_at_checkin??'', $cabin_bags_at_checkin ):$Pts_exist->cabin_bags_at_checkin ??null;
-            $cabin_bags_at_gate      = !empty($cabin_bags_at_gate) ? $this->highlightChanges( $Pts_exist->cabin_bags_at_gate??'', $cabin_bags_at_gate ):$Pts_exist->cabin_bags_at_gate ??null;
-
-            $all_doors_and_panels_are_closed = !empty($all_doors_and_panels_are_closed) ?"Yes":"";
-
-
-            if (!empty($all_doors_and_panels_are_closed) && ($all_doors_and_panels_are_closed != "Yes") && $Pts_exist->all_doors_and_panels_are_closed) {
-                $all_doors_and_panels_are_closed = "Yes";
-            }
-
-            $group_1  = '<div class="row">';
-
-            $group_1 .= '
-                <div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border">
-                    <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                        <label class="y-row fs-9 text-center mb-2">JETWAY / STEPS</label>
-                        <div class="value fs-9 fw-bold text-center">'.$jetway_steps.'</div>
-                    </div>
-                </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">JETWAY ON</label>
-                    <div class="value fs-9 fw-bold">'.$jetway_on.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">BACK STEPS USED</label>
-                    <div class="value fs-9 fw-bold">'.$back_steps_used.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">FIRST PAX OFF</label>
-                    <div class="value fs-9 fw-bold">'.$first_pax_off.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">LAST PAX OFF</label>
-                    <div class="value fs-9 fw-bold">'.$last_pax_off.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CLEANERS ON BOARD</label>
-                    <div class="value fs-9 fw-bold">'.$clearners_on_board.'</div>
-                </div>
-             </div>';
-
-
-            // Set 2
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CLEANERS OFF</label>
-                    <div class="value fs-9 fw-bold">'.$clearners_off_board.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">FUELLING START</label>
-                    <div class="value fs-9 fw-bold">'.$fueling_start.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">FUELLING COMPLETED</label>
-                    <div class="value fs-9 fw-bold">'.$fueling_completed.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">GATE OPEN</label>
-                    <div class="value fs-9 fw-bold">'.$gate_open.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CREW AT GATE</label>
-                    <div class="value fs-9 fw-bold">'.$crew_at_gate.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">1ST PAX ON BOARD</label>
-                    <div class="value fs-9 fw-bold">'.$first_pax_on_board.'</div>
-                </div>
-             </div>';
-
-
-            // Set 3
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">LAST PAX ON BOARD</label>
-                    <div class="value fs-9 fw-bold">'.$last_pax_on_board.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">1ST BAG LOADED</label>
-                    <div class="value fs-9 fw-bold">'.$first_bag_loaded.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">LAST BAG LOADED</label>
-                    <div class="value fs-9 fw-bold">'.$last_bag_loaded.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">BAG SEARCH STARTED</label>
-                    <div class="value fs-9 fw-bold">'.$bag_search_started.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">BAG SEARCH FINISHED</label>
-                    <div class="value fs-9 fw-bold">'.$bag_search_finished.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">LOADSHEET ON BOARD</label>
-                    <div class="value fs-9 fw-bold">'.$loadsheet_on_board.'</div>
-                </div>
-            </div>';
-
-
-            // Set 4
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">ALL DOORS CLOSED</label>
-                    <div class="value fs-9 fw-bold">'.$all_doors_closed.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">JETWAY/STEPS OFF</label>
-                    <div class="value fs-9 fw-bold">'.$jetway_steps_off.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">TUG CONNECTED</label>
-                    <div class="value fs-9 fw-bold">'.$tug_connected.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">FINAL WALK AROUND</label>
-                    <div class="value fs-9 fw-bold">'.$final_walk_around.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">PILOT HEADSET</label>
-                    <div class="value fs-9 fw-bold">'.$pilot_headset.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">READY TO GO</label>
-                    <div class="value fs-9 fw-bold">'.$ready_to_go.'</div>
-                </div>
-             </div>';
-
-
-            // Set 5
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">PUSHBACK</label>
-                    <div class="value fs-9 fw-bold">'.$pushback.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CABIN BAGS AT CHECK-IN</label>
-                    <div class="value fs-9 fw-bold">'.$cabin_bags_at_checkin.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-2 col-md-4 col-sm-4 mt-8 border ">
-                <div class="form-group d-flex flex-column justify-content-center align-items-center border border-dark">
-                    <label class="y-row fs-9 text-center">CABIN BAGS AT GATE</label>
-                    <div class="value fs-9 fw-bold">'.$cabin_bags_at_gate.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '<div class="col col-lg-4 col-md-4 col-sm-4 mt-8">
-                <div class="form-group d-flex checkDiv" style="background-color: #f3f391;padding-top: 18px;">
-                    <label class="y-row fs-9 text-center ptsLongCol" style="font-size: 0.9rem;font-weight: 800;">ALL DOORS AND PANEL ARE
-                        CLOSED</label>
-                        <div class="value fs-9 fw-bold">'.$all_doors_and_panels_are_closed.'</div>
-                </div>
-             </div>';
-
-            $group_1 .= '</div>';
-
-
-            $group_1 = preg_replace('/\s+/', ' ', $group_1);
-            $group_1 = trim($group_1);
-        }
-
-
-        // Group 2
-
-        $group_2 = "";
         $ckin_open                   = !empty($request->ckin_open)?$request->ckin_open : '';
         $ckin_closed                 = !empty($request->ckin_closed)?$request->ckin_closed : '';
         $accepted_pax                = !empty($request->accepted_pax)?$request->accepted_pax : '';
@@ -2991,90 +2717,360 @@ class FlightCommController extends Controller
         $pre_boarding_started        = !empty($request->pre_boarding_started)?$request->pre_boarding_started : '';
         $first_pax_boarding_at_gate  = !empty($request->first_pax_boarding_at_gate)?$request->first_pax_boarding_at_gate : '';
         $last_pax_boarding_at_gate   = !empty($request->last_pax_boarding_at_gate)?$request->last_pax_boarding_at_gate : '';
-        $gate_bags_collects_by_loading_team = !empty($request->gate_bags_collects_by_loading_team)?$request->gate_bags_collects_by_loading_team : ' ';
+        $gate_bags_collects_by_loading_team = !empty($request->gate_bags_collects_by_loading_team)?$request->gate_bags_collects_by_loading_team : '';
 
 
-        if (
-            !empty($ckin_open)|| !empty($ckin_closed) || !empty($accepted_pax) ||
-            !empty($boarding_start_time) || !empty($pre_boarding_started)
-            || !empty($first_pax_boarding_at_gate) ||
-            !empty($last_pax_boarding_at_gate) || !empty($gate_bags_collects_by_loading_team))
-        {
-            $ckin_open                   = !empty($ckin_open) ? $this->highlightChanges($Pts_exist->ckin_open??'', $ckin_open):$Pts_exist->ckin_open??null;
-            $ckin_closed                 = !empty($ckin_closed) ? $this->highlightChanges($Pts_exist->ckin_closed??'', $ckin_closed):$Pts_exist->ckin_closed??null;
-            $accepted_pax                = !empty($accepted_pax) ? $this->highlightChanges($Pts_exist->accepted_pax??'', $accepted_pax):$Pts_exist->accepted_pax??null;
-            $boarding_start_time         = !empty($boarding_start_time) ? $this->highlightChanges($Pts_exist->boarding_start_time??'', $boarding_start_time):$Pts_exist->boarding_start_time??null;
-            $pre_boarding_started        = !empty($pre_boarding_started) ? $this->highlightChanges($Pts_exist->pre_boarding_started??'', $pre_boarding_started):$Pts_exist->pre_boarding_started??null;
-            $first_pax_boarding_at_gate  = !empty($first_pax_boarding_at_gate) ? $this->highlightChanges($Pts_exist->first_pax_boarding_at_gate??'', $first_pax_boarding_at_gate):$Pts_exist->first_pax_boarding_at_gate??null;
+        $mhb_ahl = !empty($request->mhb_ahl)?$request->mhb_ahl : '';
+        $mhb_ohd = !empty($request->mhb_ohd)?$request->mhb_ohd : '';
+        $mhb_dhr = !empty($request->mhb_dhr)?$request->mhb_dhr : '';
+
+
+        $group_1 .= '<table class="table chat-table"><tbody>';
+
+        if (!empty($jetway_steps)) {
+            $jetway_steps = !empty($jetway_steps) ? $this->highlightChanges($Pts_exist->jetway_steps ?? '', $jetway_steps) : ($Pts_exist->jetway_steps ?? null);
+
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>JETWAY / STEPS</td>';
+            $group_1 .= '<th>' . $jetway_steps . '</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($jetway_on)){
+            $jetway_on = !empty($jetway_on) ? $this->highlightChanges($Pts_exist->jetway_on??'', $jetway_on):$Pts_exist->jetway_on??null;
+
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>JETWAY ON</td>';
+            $group_1 .= '<th>' . $jetway_on . '</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($back_steps_used)){
+            $back_steps_used         = !empty($back_steps_used) ? $this->highlightChanges($Pts_exist->back_steps_used??'', $back_steps_used):$Pts_exist->back_steps_used??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>BACK STEPS USED</td>';
+            $group_1 .= '<th>' . $back_steps_used . '</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($first_pax_off)){
+            $first_pax_off = !empty($first_pax_off) ? $this->highlightChanges($Pts_exist->first_pax_off??'', $first_pax_off):$Pts_exist->first_pax_off??null;
+
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>FIRST PAX OFF</td>';
+            $group_1 .= '<th>'.$first_pax_off.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($last_pax_off)){
+            $last_pax_off = !empty($last_pax_off)  ? $this->highlightChanges($Pts_exist->last_pax_off??'', $last_pax_off):$Pts_exist->last_pax_off??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>LAST PAX OFF</td>';
+            $group_1 .= '<th>' . $last_pax_off . '</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($clearners_off_board)){
+            $clearners_on_board      = !empty($clearners_on_board) ? $this->highlightChanges($Pts_exist->clearners_on_board??'', $clearners_on_board):$Pts_exist->clearners_on_board??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>CLEANERS ON BOARD</td>';
+            $group_1 .= '<th>'.$clearners_on_board.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($clearners_off_board)){
+            $clearners_off_board = !empty($clearners_off_board) ? $this->highlightChanges($Pts_exist->clearners_off_board??'', $clearners_off_board):$Pts_exist->clearners_off_board??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>CLEANERS OFF</td>';
+            $group_1 .= '<th>'.$clearners_off_board.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($fueling_start)){
+            $fueling_start = !empty($fueling_start) ? $this->highlightChanges($Pts_exist->fueling_start??'', $fueling_start):$Pts_exist->fueling_start??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>FUELLING START</td>';
+            $group_1 .= '<th>'.$fueling_start.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($fueling_completed)){
+            $fueling_completed = !empty($fueling_completed) ? $this->highlightChanges($Pts_exist->fueling_completed??'', $fueling_completed):$Pts_exist->fueling_completed??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>FUELLING COMPLETED</td>';
+            $group_1 .= '<th>'.$fueling_completed.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($gate_open)){
+            $gate_open = !empty($gate_open) ? $this->highlightChanges($Pts_exist->gate_open??'', $gate_open):$Pts_exist->gate_open??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>GATE OPEN</td>';
+            $group_1 .= '<th>'.$gate_open.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($crew_at_gate)){
+            $crew_at_gate = !empty($crew_at_gate) ? $this->highlightChanges($Pts_exist->crew_at_gate??'', $crew_at_gate):$Pts_exist->crew_at_gate??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>CREW AT GATE</td>';
+            $group_1 .= '<th>'.$crew_at_gate.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($first_pax_on_board)){
+            $first_pax_on_board = !empty($first_pax_on_board) ? $this->highlightChanges($Pts_exist->first_pax_on_board??'', $first_pax_on_board):$Pts_exist->first_pax_on_board??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>1ST PAX ON BOARD</td>';
+            $group_1 .= '<th>'.$first_pax_on_board.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($last_pax_on_board)){
+            $last_pax_on_board = !empty($last_pax_on_board)  ? $this->highlightChanges($Pts_exist->last_pax_on_board??'', $last_pax_on_board):$Pts_exist->last_pax_on_board??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>LAST PAX ON BOARD</td>';
+            $group_1 .= '<th>'.$last_pax_on_board.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($first_bag_loaded)){
+            $first_bag_loaded = !empty($first_bag_loaded) ? $this->highlightChanges($Pts_exist->first_bag_loaded??'', $first_bag_loaded):$Pts_exist->first_bag_loaded??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>1ST BAG LOADED</td>';
+            $group_1 .= '<th>'.$first_bag_loaded.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if (!empty($last_bag_loaded)) {
+            $last_bag_loaded = $this->highlightChanges(
+                $Pts_exist->last_bag_loaded ?? '',
+                $last_bag_loaded
+            ) ?: ($Pts_exist->last_bag_loaded ?? null);
+
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>LAST BAG LOADED</td>';
+            $group_1 .= '<th>' . $last_bag_loaded . '</th>';
+            $group_1 .= '</tr>';
+        }
+
+
+        if(!empty($bag_search_started)){
+            $bag_search_started = !empty($bag_search_started) ? $this->highlightChanges( $Pts_exist->bag_search_started??'', $bag_search_started):$Pts_exist->bag_search_started??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>BAG SEARCH STARTED</td>';
+            $group_1 .= '<th>'.$bag_search_started.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($bag_search_finished)){
+            $bag_search_finished = !empty($bag_search_finished) ? $this->highlightChanges( $Pts_exist->bag_search_finished??'', $bag_search_finished):$Pts_exist->bag_search_finished??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>BAG SEARCH FINISHED</td>';
+            $group_1 .= '<th>'.$bag_search_finished.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($loadsheet_on_board)){
+            $loadsheet_on_board      = !empty($loadsheet_on_board)  ?  $this->highlightChanges( $Pts_exist->loadsheet_on_board??'', $loadsheet_on_board):$Pts_exist->loadsheet_on_board??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>LOADSHEET ON BOARD</td>';
+            $group_1 .= '<th>'.$loadsheet_on_board.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($all_doors_closed)){
+            $all_doors_closed = !empty($all_doors_closed) ? $this->highlightChanges( $Pts_exist->all_doors_closed??'', $all_doors_closed):$Pts_exist->all_doors_closed??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>ALL DOORS CLOSED</td>';
+            $group_1 .= '<th>'.$all_doors_closed.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($jetway_steps_off)){
+            $jetway_steps_off = !empty($jetway_steps_off) ? $this->highlightChanges( $Pts_exist->jetway_steps_off??'', $jetway_steps_off):$Pts_exist->jetway_steps_off??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>JETWAY/STEPS OFF</td>';
+            $group_1 .= '<th>'.$jetway_steps_off.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($tug_connected)){
+            $tug_connected = !empty($tug_connected) ? $this->highlightChanges( $Pts_exist->tug_connected??'', $tug_connected):$Pts_exist->tug_connected??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>TUG CONNECTED</td>';
+            $group_1 .= '<th>'.$tug_connected.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($final_walk_around)){
+            $final_walk_around = !empty($final_walk_around) ? $this->highlightChanges( $Pts_exist->final_walk_around??'', $final_walk_around):$Pts_exist->final_walk_around??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>FINAL WALK AROUND</td>';
+            $group_1 .= '<th>'.$final_walk_around.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($pilot_headset)){
+            $pilot_headset = !empty($pilot_headset) ? $this->highlightChanges( $Pts_exist->pilot_headset??'', $pilot_headset ):$Pts_exist->pilot_headset ??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>PILOT HEADSET</td>';
+            $group_1 .= '<th>'.$pilot_headset.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($ready_to_go)){
+            $ready_to_go = !empty($ready_to_go) ? $this->highlightChanges( $Pts_exist->ready_to_go??'', $ready_to_go ):$Pts_exist->ready_to_go ??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>READY TO GO</td>';
+            $group_1 .= '<th>'.$ready_to_go.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($pushback)){
+            $pushback  = !empty($pushback) ? $this->highlightChanges( $Pts_exist->pushback??'', $pushback ):$Pts_exist->pushback ??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>PUSHBACK</td>';
+            $group_1 .= '<th>'.$pushback.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($cabin_bags_at_checkin)){
+            $cabin_bags_at_checkin   = !empty($cabin_bags_at_checkin) ? $this->highlightChanges( $Pts_exist->cabin_bags_at_checkin??'', $cabin_bags_at_checkin ):$Pts_exist->cabin_bags_at_checkin ??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>CABIN BAGS AT CHECK-IN</td>';
+            $group_1 .= '<th>'.$cabin_bags_at_checkin.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($cabin_bags_at_gate)){
+            $cabin_bags_at_gate = !empty($cabin_bags_at_gate) ? $this->highlightChanges( $Pts_exist->cabin_bags_at_gate??'', $cabin_bags_at_gate ):$Pts_exist->cabin_bags_at_gate ??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>CABIN BAGS AT GATE</td>';
+            $group_1 .= '<th>'.$cabin_bags_at_gate.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if (!empty($all_doors_and_panels_are_closed)) {
+
+            $all_doors_and_panels_are_closed = "Yes";
+
+            if (!empty($Pts_exist->all_doors_and_panels_are_closed)
+                && $all_doors_and_panels_are_closed != "Yes") {
+                $all_doors_and_panels_are_closed = "Yes";
+            }
+
+            // Add row to group
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>ALL DOORS AND PANEL ARE</td>';
+            $group_1 .= '<th>' . $all_doors_and_panels_are_closed . '</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($ckin_open)){
+            $ckin_open = !empty($ckin_open) ? $this->highlightChanges($Pts_exist->ckin_open??'', $ckin_open):$Pts_exist->ckin_open??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>CKIN OPENED</td>';
+            $group_1 .= '<th>'.$ckin_open.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($ckin_closed)){
+            $ckin_closed  = !empty($ckin_closed) ? $this->highlightChanges($Pts_exist->ckin_closed??'', $ckin_closed):$Pts_exist->ckin_closed??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>CKIN CLOSED</td>';
+            $group_1 .= '<th>'.$ckin_closed.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($accepted_pax)){
+            $accepted_pax = !empty($accepted_pax) ? $this->highlightChanges($Pts_exist->accepted_pax??'', $accepted_pax):$Pts_exist->accepted_pax??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>ACCEPTED PAX</td>';
+            $group_1 .= '<th>'.$accepted_pax.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($boarding_start_time)){
+            $boarding_start_time = !empty($boarding_start_time) ? $this->highlightChanges($Pts_exist->boarding_start_time??'', $boarding_start_time):$Pts_exist->boarding_start_time??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>BOARDING START TIME</td>';
+            $group_1 .= '<th>'.$boarding_start_time.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($pre_boarding_started)){
+            $pre_boarding_started = !empty($pre_boarding_started) ? $this->highlightChanges($Pts_exist->pre_boarding_started??'', $pre_boarding_started):$Pts_exist->pre_boarding_started??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>PRE-BOARDING STARTED</td>';
+            $group_1 .= '<th>'.$pre_boarding_started.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($first_pax_boarding_at_gate)){
+            $first_pax_boarding_at_gate = !empty($first_pax_boarding_at_gate) ? $this->highlightChanges($Pts_exist->first_pax_boarding_at_gate??'', $first_pax_boarding_at_gate):$Pts_exist->first_pax_boarding_at_gate??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>1ST PAX BOARDED AT GATE</td>';
+            $group_1 .= '<th>'.$first_pax_boarding_at_gate.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($last_pax_boarding_at_gate)){
             $last_pax_boarding_at_gate   = !empty($last_pax_boarding_at_gate) ? $this->highlightChanges($Pts_exist->last_pax_boarding_at_gate??'', $last_pax_boarding_at_gate):$Pts_exist->last_pax_boarding_at_gate??null;
-            $gate_bags_collects_by_loading_team = !empty($gate_bags_collects_by_loading_team) ? $this->highlightChanges($Pts_exist->gate_bags_collects_by_loading_team??'', $gate_bags_collects_by_loading_team):$Pts_exist->gate_bags_collects_by_loading_team??null;
-
-            $group_2   .=  '<table class="table chat-table text-center"><tbody>';
-
-                    $group_2   .=  '<tr>
-                        <td>CKIN OPENED</td>
-                        <td>CKIN CLOSED</td>
-                        <td>ACCEPTED PAX</td>
-                        <td>BOARDING START TIME</td>
-                    </tr>';
-                    $group_2   .=  '<tr class="border">
-                        <th>'.$ckin_open.'</th>
-                        <th>'.$ckin_closed.'</th>
-                        <th>'.$accepted_pax.'</th>
-                        <th>'.$boarding_start_time.'</th>
-                    </tr>';
-
-                    $group_2   .=  '<tr>
-                        <td>PRE-BOARDING STARTED</td>
-                        <td>1ST PAX BOARDED AT GATE</td>
-                        <td>LAST PAX BOARDED AT GATE</td>
-                        <td>GATE BAGS COLLECT BY LOADING TEAM</td>
-                    </tr>';
-                    $group_2   .=  '<tr class="border">
-                        <th>'.$pre_boarding_started.'</th>
-                        <th>'.$first_pax_boarding_at_gate.'</th>
-                        <th>'.$last_pax_boarding_at_gate.'</th>
-                        <th>'.$gate_bags_collects_by_loading_team.'</th>
-                    </tr>';
-
-            $group_2   .=  '</tbody></table>';
-
-
-            $group_2 = preg_replace('/\s+/', ' ', $group_2);
-            $group_2 = trim($group_2);
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>LAST PAX BOARDED AT GATE</td>';
+            $group_1 .= '<th>'.$last_pax_boarding_at_gate.'</th>';
+            $group_1 .= '</tr>';
         }
 
+        if (!empty($gate_bags_collects_by_loading_team)) {
+            $gate_bags_collects_by_loading_team = $this->highlightChanges(
+                $Pts_exist->gate_bags_collects_by_loading_team ?? '',
+                $gate_bags_collects_by_loading_team
+            );
 
-        // Group 3
-        $group_3 = "";
-        $mhb_ahl = isset($request->mhb_ahl)?$request->mhb_ahl : '';
-        $mhb_ohd = isset($request->mhb_ohd)?$request->mhb_ohd : '';
-        $mhb_dhr = isset($request->mhb_dhr)?$request->mhb_dhr : '';
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>GATE BAGS COLLECT BY LOADING TEAM</td>';
+            $group_1 .= '<th>' . $gate_bags_collects_by_loading_team . '</th>';
+            $group_1 .= '</tr>';
+        }
 
-
-        if (!empty($mhb_ahl) || !empty($mhb_ohd) || !empty($mhb_dhr)) {
+        if(!empty($mhb_ahl)){
             $mhb_ahl    = !empty($mhb_ahl) ? $this->highlightChanges($Pts_exist->mhb_ahl??'', $mhb_ahl):$Pts_exist->mhb_ahl??null;
-            $mhb_ohd    = !empty($mhb_ohd) ? $this->highlightChanges($Pts_exist->mhb_ohd??'', $mhb_ohd):$Pts_exist->mhb_ohd??null;
-            $mhb_dhr    = !empty($mhb_dhr) ? $this->highlightChanges($Pts_exist->mhb_dhr??'', $mhb_dhr):$Pts_exist->mhb_dhr??null;
-
-
-            $group_3 .= '<table class="table chat-table"><tbody>';
-
-            $group_3 .= '<tr>';
-            $group_3 .= '<td>MHB AHL</td>';
-            $group_3 .= '<th>'.$mhb_ahl.'</th>';
-            $group_3 .= '<td>MHB OHD</td>';
-            $group_3 .= '<th>'.$mhb_ohd.'</th>';
-            $group_3 .= '<td>MHB DPR</td>';
-            $group_3 .= '<th>'.$mhb_dhr.'</th>';
-            $group_3 .= '</tr>';
-
-
-            $group_3 .= '</tbody></table>';
-
-            $group_3 = preg_replace('/\s+/', ' ', $group_3);
-            $group_3 = trim($group_3);
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>MHB AHL</td>';
+            $group_1 .= '<th>'.$mhb_ahl.'</th>';
+            $group_1 .= '</tr>';
         }
+
+        if(!empty($mhb_ohd)){
+            $mhb_ohd    = !empty($mhb_ohd) ? $this->highlightChanges($Pts_exist->mhb_ohd??'', $mhb_ohd):$Pts_exist->mhb_ohd??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>MHB OHD</td>';
+            $group_1 .= '<th>'.$mhb_ohd.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+        if(!empty($mhb_dhr)){
+            $mhb_dhr    = !empty($mhb_dhr) ? $this->highlightChanges($Pts_exist->mhb_dhr??'', $mhb_dhr):$Pts_exist->mhb_dhr??null;
+            $group_1 .= '<tr>';
+            $group_1 .= '<td>MHB DPR</td>';
+            $group_1 .= '<th>'.$mhb_dhr.'</th>';
+            $group_1 .= '</tr>';
+        }
+
+
+        $group_1 .= '</tbody></table>';
+
+        $group_1 = preg_replace('/\s+/', ' ', $group_1);
+        $group_1 = trim($group_1);
+
+
+
+
+
+
+
 
         if ($Pts_exist) {
             if (!is_null($request->utc_or_local)) {
@@ -3205,7 +3201,8 @@ class FlightCommController extends Controller
                 $Pts_exist->mhb_dhr = $request->mhb_dhr;
             }
             $Pts_exist->save();
-        } else {
+        }
+        else {
             $Pts = new Pts();
             if (!is_null($request->utc_or_local)) {
                 $Pts->utc_or_local = $request->utc_or_local;
@@ -3339,12 +3336,12 @@ class FlightCommController extends Controller
             $Pts->save();
         }
 
-        if (!empty($group_1) || !empty($group_2) || !empty($group_3)) {
-            // $group_2$group_3
+        if (!empty($group_1)) {
+
             $data = [
                 'flight_id' => $request->flight_id,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='p-1 rounded'>$group_1$group_2$group_3</div>",
+                'other' => "<div class='p-1 rounded'>$group_1</div>",
                 'message_from' =>  'PTS'
             ];
 
@@ -3417,11 +3414,11 @@ class FlightCommController extends Controller
             $group_1 .= '<table class="table chat-table">
                 <thead>
                     <tr>
-                        <td>Aircraft Type</td>
-                        <td>Aircraft Reg</td>
-                        <td>Gate</td>
-                        <td>Stand</td>
-                        <td>Baggage Belt</td>
+                        <td>AIRCRAFT TYPE</td>
+                        <td>AIRCRAFT REGN</td>
+                        <td>GATE</td>
+                        <td>STAND</td>
+                        <td>BAGGAGE BELT</td>
                     </tr>
                 </thead>
                 <tbody>

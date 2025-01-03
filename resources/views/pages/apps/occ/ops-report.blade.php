@@ -249,7 +249,7 @@
         </div>
         <div class="card-footer p-3">
             <div class="col-sm-12 mt-1 ">
-                <div class="d-flex justify-content-end pe-4">
+                <div class="d-flex justify-content-end ">
                     <button id="reset" type="button"
                         class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-5"
                         fdprocessedid="vg8z6f">
@@ -258,39 +258,7 @@
                     <button id="generate" type="submit"
                         class="submitButton h-30px d-flex justify-content-between align-items-center w-95px"
                         fdprocessedid="8uokhd">
-                        Generate<svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
-                            viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
-                            preserveAspectRatio="xMidYMid meet">
-
-                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
-                                <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
-                                        40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
-                                        -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
-                                        20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
-                                        45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
-                                        -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
-                                </path>
-                                <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
-                                        49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
-                                        -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
-                                        96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
-                                        -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
-                                        24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
-                                        -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
-                                        115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
-                                <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
-                                        -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
-                                        -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
-                                        -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
-                                        202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
-                                        105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
-                                        154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
-                                        -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
-                                        -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
-                                        23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
-                            </g>
-                        </svg>
+                        Search <i class="fa-search fa-solid"> </i>
                     </button>
                 </div>
             </div>
@@ -324,18 +292,8 @@
     <div id="dailyButtonContainer" class="d-flex flex-wrap mb-3 mt-3 d-none">
     </div>
     <div class="row mt-2">
-        <div class="col searchCol ps-5">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i>
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" id="search" data-kt-docs-table-filter="search" name="datatables-search"
-                    class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div>
-        </div>
-        <div class="col-sm-5 mt-1 ">
-            <div class="d-flex justify-content-end exportBtns pe-9">
+        <div class="col-12 mt-1 ">
+            <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -447,31 +405,6 @@
 </x-default-layout>
 <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
 <script>
-    // document.querySelectorAll('.radio-filter').forEach(radio => {
-    //         radio.addEventListener('change', function () {
-    //             // Disable all inputs and selects
-    //             document.querySelectorAll('.input').forEach(el => {
-    //                 el.disabled = true;
-    //             });
-
-    //             // Enable the target input or select
-    //             const target = document.querySelector(this.getAttribute('data-target'));
-    //             if (target) {
-    //                 target.disabled = false;
-    //             }
-    //         });
-    //     });
-    // document.querySelectorAll('.radio-filter').forEach((radio) => {
-    //     radio.addEventListener('change', function () {
-    //         document.querySelectorAll('.input').forEach((select) => {
-    //             select.disabled = true; // Disable all select inputs
-    //         });
-    //         const target = document.querySelector(this.dataset.target);
-    //         if (target) {
-    //             target.disabled = false; // Enable the target select input
-    //         }
-    //     });
-    // });
     $('.multiselect').multiselect({
         columns: 1,
         texts: {
@@ -721,9 +654,7 @@
             // table.ajax.reload(); // Reload the table with the cleared filters
         });
         $('#OpsTable').DataTable({
-            processing: true,
             serverSide: false,
-            searching: true,
             ajax: {
                 url: '/OPS-report-data', // API endpoint
                 type: 'GET',
@@ -753,12 +684,12 @@
                 }
                 // dataSrc: 'data',
             },
+            processing: true,
+            searching: true,
             paging: true,
             pageLength: 500,
-            lengthMenu: [
-                [10, 25, 50, 100, 500, -1],
-                [10, 25, 50, 100, 500, "All"]
-            ],
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            dom: 'lfrtip',
             fixedHeader: true,
             scrollX: true, // Enable horizontal scrolling
             fixedColumns: {
