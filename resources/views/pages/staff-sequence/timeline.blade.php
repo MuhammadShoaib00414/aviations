@@ -1,0 +1,499 @@
+<div class="flight_watch_container">
+    <div id="form_and_time_container" class="mb-0">
+        <div id="time_container" class="text-center">
+            <span class="timeNow">Today: {{ date('D, d M y') }}</span>
+            <h4 class="timeNow redTime">
+                Time Now: <span class="timeNow" id="timeNow" style="color: #ff0400"></span>
+            </h4>
+        </div>
+        <div class="row justify-content-end rounded"
+            style="border: 1px solid #016064d6;padding: 10px;margin-left: 0;margin-right: 0;align-items:center;">
+
+            <div class="col-lg-2 col-xl-2 col-sm-12 px-0 d-flex justify-content-center">
+                <div class="upperDateCol mt-1">
+                    <form method="GET" action="{{ url()->current() }}" id="go_to_date_form" class="form-inline">
+                        <div class="input-group input-group-sm upperDate">
+                            <span class="input-group-text nextBtn"style="background: #016064d6 !important">
+                                <button id="btn_prev_date" class="btn fw-bold p-0" type="button">
+                                    {!! getSvgIcon('duotune/arrows/arr022.svg', 'svg-icon svg-icon-light') !!}
+                                </button>
+                            </span>
+
+                            <input
+                                class="form-control w-90px w-lg-75px w-md-100px  ps-1 pe-0 border border-dark border-opacity-50 dateFilter"
+                                value="{{ date('d-M-Y') }}" style="margin:0px;text-align: center;" type="text">
+
+                            <span class="input-group-text rounded-end nextBtn" style="background: #016064d6 !important">
+                                <button id="btn_next_date" class="btn fw-bold p-0" type="button">
+                                    {!! getSvgIcon('duotune/arrows/arr023.svg', 'svg-icon svg-icon-light') !!}
+                                </button>
+                            </span>
+                            <button id="btn_go_to_date" class="btn submitBtn btn-sm mx-1 h-35px" type="submit" style="background: #016064d6 !important"
+                                value="submit">Submit</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="col-lg-7 col-xl-7 col-sm-12 mt-md-2 displaynone">
+                <div class="d-flex flex-row weeklyDates">
+                    <div class="d-flex gap-4 justify-content-center flex-grow-1">
+                        @foreach ($dates as $date)
+                            <div class="p-2 text-center text-nowrap {{ now()->format('d M y') === \Carbon\Carbon::parse($date)->format('d M y') ? 'current-date2' : '' }}"
+                                style="background-color:#01606421;border-radius:5px; border:1px solid #016064d6;">
+                                <a href="#" class="custom_date_selector" id="{{ $date }}" style="color:#016064d6">
+                                    <p class="m-0 p-0 fw-bold">{{ $date }}</p>
+                                </a>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+            <div class=" col-lg-1 col-xl-1 my-2 col-sm-6 ">
+                {{-- <div class="input-group">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="group_id" multiple="multiple">
+                        @foreach ($departments as $department)
+                            <option value="{{ $department->id }}" class="group-option" >{{ $department->name }}</option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Department</label>
+                </div> --}}
+            </div>
+            <div class=" col-lg-1 col-xl-1 px-0 my-2 col-sm-6">
+                {{-- <div class="input-group">
+                    <select autocomplete="off" class="input rounded" data-close-on-select="false" data-placeholder="" data-allow-clear="true" id="airline" multiple="multiple">
+                        @foreach ($airlines as $airline)
+                            <option value="{{ $airline->id }}" class="airline-option" data-full-name="{{ $airline->full_name }}">
+                                <span>{{ $airline->full_name }}</span> 
+                            </option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Airline/Operator</label>
+                </div> --}}
+            </div>
+            <div class=" col-lg-1 col-xl-1 pe-0 my-2 col-sm-6 ">
+                <div class="input-group">
+                    <select autocomplete="off" class="input rounded h-25px" data-close-on-select="false" id="airport">
+                        <option value="" selected disabled>Select Airport</option>
+                        @foreach ($airports as $airport)
+                            <option value="{{ $airport->id }}" class="airport-option"
+                                data-icao="{{ $airport->icao_code ?? 'X' }}"
+                                data-iata="{{ $airport->iata_code ?? 'X' }}">
+                                <span>{{ $airport->iata_code ?? 'X' }}</span> |
+                                <span>{{ $airport->icao_code ?? 'X' }}</span>
+                            </option>
+                        @endforeach
+                    </select>
+                    <label class="user-label">Airport</label>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="row align-items-center align-self-center">
+        <div class="col d-flex justify-content-center align-items-center">
+            <select id="timeline_range" name="timeline_range"
+                class="form-control shadow-none w-115px px-2 py-1 border-0 border-top-0">
+                <option value="12">12 Hours View</option>
+                <option value="16">16 Hours View</option>
+                <option value="24" selected>24 Hours View</option>
+            </select>
+        </div>
+    </div>
+    {{-- <div id="fleetwatch_message_block" style="clear: both"></div> --}}
+    <div id="timeline-container">
+        <div id="mytimeline" class="position-relative" style="min-height: 50px; width: 100%;"></div>
+    </div>
+    <div class="col-sm-12 d-flex justify-content-center">
+        <span class="color_item flight_color w-50px ADMN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ADMN</span>
+        <span class="color_item flight_color w-50px CKIN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CKIN</span>
+        <span class="color_item flight_color w-50px GATE h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GATE</span>
+        <span class="color_item flight_color w-50px TRC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TRC</span>
+        <span class="color_item flight_color w-50px LOFO h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LOFO</span>
+        <span class="color_item flight_color w-50px SPVR h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SPVR</span>
+        <span class="color_item flight_color w-50px SECS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECS</span>
+        <span class="color_item flight_color w-50px TKTG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TKTG</span>
+        <span class="color_item flight_color w-50px TURN h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">TURN</span>
+        <span class="color_item flight_color w-50px LDCL h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">LDCL</span>
+        <span class="color_item flight_color w-50px DOCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">DOCC</span>
+        <span class="color_item flight_color w-50px AUX h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">AUX</span>
+        <span class="color_item flight_color w-50px MAAS h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">MAAS</span>
+        <span class="color_item flight_color w-50px SECG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">SECG</span>
+        <span class="color_item flight_color w-50px CSD h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">CSD</span>
+        <span class="color_item flight_color w-50px FDOC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">FDOC</span>
+        <span class="color_item flight_color w-50px OCC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">OCC</span>
+        {{-- <span class="color_item flight_color w-50px GHBG h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">GHBG</span> --}}
+        <span class="color_item flight_color w-50px ASVC h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">ASVC</span>
+        <span class="color_item flight_color w-50px WOUT h-25px text-center text-white fs-7 me-4 rounded mt-2 d-flex justify-content-center align-items-center">WOUT</span>
+        <span class="color_item flight_color w-50px QHOST h-25px text-center text-white fs-7 me-0 rounded mt-2 d-flex justify-content-center align-items-center" style="background-color: #3558be">OTHER</span>
+    </div>
+    <div class="clearfix"></div>
+    <hr class="my-3">
+</div>
+@include('partials.modals.flight_details_popup')
+<!-- FullCalendar CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.css" rel="stylesheet" />
+
+<!-- FullCalendar JS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/fullcalendar/6.1.8/index.global.min.js"></script>
+
+@push('scripts')
+    <script type="text/javascript">
+        function guidGenerator() {
+            var randLetter = String.fromCharCode(65 + Math.floor(Math.random() * 26));
+            return randLetter + Date.now();
+        }
+
+        $.ajaxSetup({
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            }
+        });
+        var flight_with_icao = null;
+
+        $(function() {
+            document.getElementById('timeline_range').value = staff_timeline_range;
+            $(".kt_datepicker_8").flatpickr({
+                enableTime: true,
+                noCalendar: true,
+                dateFormat: "H:i",
+                time_24hr: true,
+            });
+
+            $('.datetimepicker').datetimepicker({
+                format: 'Y-m-d',
+                timepicker: false
+            });
+
+            var utcMoment = moment.utc();
+
+            $('.dateFilter').datetimepicker({
+                format: 'd-M-Y',
+                timepicker: false
+            });
+
+            var inputDate = $(".dateFilter").val();
+
+            $('#airline').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirlineOption,
+                templateSelection: formatAirlineOption
+            });
+            
+            $('#group_id').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatGroupOption,
+                templateSelection: formatGroupOption
+            });
+
+            $('#airport').select2({
+                dropdownAutoWidth: true,
+                templateResult: formatAirportOption,
+                templateSelection: formatAirportOption,
+                minimumResultsForSearch: -1
+            });
+
+            function formatAirlineOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="airline-option">' +option.text +'</div>'
+                );
+                return $option;
+            }
+            
+            function formatGroupOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="group-option">' +option.text +'</div>'
+                );
+                return $option;
+            }
+
+            function formatAirportOption(option) {
+                if (!option.id) {
+                    return option.text;
+                }
+                var $option = $(
+                    '<div class="airport-option">' +
+                    '<span class="airport-option-iata">' + (option.element.dataset.iata || ' ') + '</span> | ' +
+                    '<span class="airport-option-icao">' + option.element.dataset.icao + '</span>' +
+                    '</div>'
+                );
+                return $option;
+            }
+
+            jQuery('#airline').on('change', function() {
+                const $select = $(this);
+                const numSelected = $select.select2('data').length;
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            });
+            
+            jQuery('#group_id').on('change', function() {
+                const $select = $(this);
+                const numSelected = $select.select2('data').length;
+                if (numSelected > 0) {
+                    $select.next('span.select2').find('ul').html(function() {
+                        return `<li class="class="select2-selection__choice">${numSelected} selected</li>`;
+                    });
+                }
+            });
+
+            jQuery('#airline').on('change', function() {
+                var inputDate = $(".dateFilter").val();
+                var airlines = jQuery(this).val();
+                var airport = jQuery('#airport').val();
+                var group_id = jQuery('#group_id').val();
+                customMethod(inputDate, airlines, airport, group_id)
+            });
+
+            jQuery('#airport').on('change', function() {
+                var inputDate = $(".dateFilter").val();
+                var airport = jQuery(this).val();
+                var airlines = jQuery('#airline').val();
+                var group_id = jQuery('#group_id').val();
+                customMethod(inputDate, airlines, airport,group_id);
+                document.cookie = "staff_timelineAirport=" + airport + ";path=/";
+            });
+
+            jQuery('#go_to_date_form').on('submit', function(e) {
+                e.preventDefault();
+                var inputDate = $(".dateFilter").val();
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
+                var group_id = jQuery('#group_id').val();
+                customMethod(inputDate, airlines, airport,group_id);
+            });
+
+            jQuery('.custom_date_selector').on('click', function(e) {
+                e.preventDefault();
+                let selected_date = jQuery(this).attr('id');
+                var currentDate = new Date(selected_date);
+                formatedDate = formatDate(currentDate)
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
+                var group_id = jQuery('#group_id').val();
+                customMethod(formatedDate, airlines, airport,group_id);
+            })
+
+            $('#btn_next_date').on('click', function() {
+                var currentDate = new Date($('.dateFilter').val());
+                currentDate.setDate(currentDate.getDate() + 1);
+                formatedDate = formatDate(currentDate)
+
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
+                var group_id = jQuery('#group_id').val();
+                customMethod(formatedDate, airlines, airport,group_id);
+            })
+
+            $('#btn_prev_date').on('click', function() {
+                var currentDate = new Date($('.dateFilter').val());
+                currentDate.setDate(currentDate.getDate() - 1);
+                formatedDate = formatDate(currentDate)
+                $('.dateFilter').val(moment(formatedDate).format("DD-MMM-YYYY"));
+                var airlines = jQuery('#airline').val();
+                var airport = jQuery('#airport').val();
+                var group_id = jQuery('#group_id').val();
+                customMethod(formatedDate, airlines, airport,group_id);
+            });
+        });
+
+
+        function formatDate(currentDate) {
+            var year = currentDate.getFullYear();
+            var month = ('0' + (currentDate.getMonth() + 1)).slice(-2);
+            var day = ('0' + currentDate.getDate()).slice(-2);
+            return formattedDate = year + '-' + month + '-' + day;
+        }
+
+        function formatDateString(inputDate) {
+            const date = new Date(inputDate);
+            if (isNaN(date)) {
+                throw new Error('Invalid date');
+            }
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            const hours = String(date.getHours()).padStart(2, '0');
+            const minutes = String(date.getMinutes()).padStart(2, '0');
+            const seconds = String(date.getSeconds()).padStart(2, '0');
+
+            return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
+        }
+
+        function customMethod(date, airline = [], airport = 0, group_id = 0) {
+
+            $('#flightMessages').find('tbody').empty();
+            let start_date = date + " 00:00:00";
+            let end_date = date + " 23:59:59";
+
+            if (staff_timeline_range === 12) {
+                start_date = date + " 00:00:00";
+                end_date = date + " 11:59:59";
+            } else if (staff_timeline_range === 16) {
+                start_date = date + " 00:00:00";
+                end_date = date + " 15:59:59";
+            }
+
+            let formattedStartDate = formatDateString(start_date);
+            let formattedEndDate = formatDateString(end_date);
+            timeline.setVisibleChartRange(formattedStartDate, formattedEndDate);
+            timeline.redraw();
+            var request, loading = $("#loading-fleetwatch-data");
+            var requestData = {
+                type: "GET",
+                dataType: "JSON",
+                url: baseUrl + "/api/staff-sequence/ajax-get-range",
+                data: {
+                    start_date: formattedStartDate,
+                    end_date: formattedEndDate,
+                    airline: airline,
+                    airport: airport,
+                    group_id: group_id
+                }
+            };
+            $('#loader').show()
+            request = $.ajax(requestData);
+            request.done(function(data) {
+                if (typeof data.success !== "undefined") {
+
+                    var flights = [],
+                        flightItem, maintenanceItem, flt, jsonData = data.jsonData,
+                        flight_message = data.flight_messages,
+                        flight_message = data.flight_messages;
+
+                    flights = prepareDataForTimeline(jsonData, true);
+                    timeline.setData(flights);
+                    timeline.redraw();
+                    updateFlightTracker(data);
+
+                }
+                $('#loader').hide();
+            });
+            request.fail(function(jqXHR, textStatus) {
+                $('#loader').hide();
+                showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
+            });
+            request.always(function() {
+                loading.delay(2000).fadeOut(500);
+            });
+        }
+
+        function _date_format(dateString) {
+            const date = new Date(dateString);
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
+        function openModal(element) {
+            $("#viewModal").modal('show');
+            
+                $('#loader').show()
+                let staff_sequences_id = $(element).attr('data-staff_sequences');
+                let row = $(element).attr('id');
+                let date = $('.dateFilter').val();
+                let airport_id = $('#airport').find(":selected").val();
+                let airport_name = $('#airport').find(":selected").text();
+                $.ajax({
+                    url: "{{url('api/staff-sequence/change-row')}}",
+                    method: 'GET',
+                    data: {
+                        'staff_sequences_id': staff_sequences_id,
+                        'row': row,
+                        'date': date,
+                        'airport_id': airport_id,
+                    },
+                    success: function (data) {
+                        $("#viewModal").addClass('Width60');
+                        $("#viewModalBody").html(data);
+                        $('select[data-control="select2"]').each(function () {
+                            $(this).select2({
+                                dropdownParent: $('.viewModal'),
+                                closeOnSelect: $(this).data('close-on-select') === true,
+                                placeholder: $(this).data('placeholder'),
+                                allowClear: $(this).data('allow-clear') === true
+                            });
+                        });
+                        $("#viewModal").modal('show');
+                        $('#loader').hide();
+                    },
+                    error: function (xhr, status, error) {
+                        $('#loader').hide();
+                        var errorMessage = xhr.responseJSON && xhr.responseJSON.message ? xhr.responseJSON.message : "Failed to add Flight No ";
+                        toastr.error("Error", errorMessage, MESSAGE_ERROR);
+                    }
+                });
+            
+        }
+
+        $(function() {
+            $('#timeline_range').on('change', function() {
+                var timelineRangeValueNew = parseInt($(this).val());
+                timeline_range = timelineRangeValueNew;
+                document.cookie = "staff_timelineRange=" + timelineRangeValueNew + ";path=/";
+
+                let start_date = _date_format(timeline.start);
+                let end_date = _date_format(timeline.end);
+
+                if (timelineRangeValueNew === 12) {
+                    timeline.setScale(3, 30);
+                    start_date = start_date + " 00:00:00";
+                    end_date = end_date + " 11:59:59";
+                } else if (timelineRangeValueNew === 16) {
+                    timeline.setScale(3, 30);
+                    start_date = start_date + " 00:00:00";
+                    end_date = end_date + " 15:59:59";
+                } else if (timelineRangeValueNew === 24) {
+                    timeline.setScale(4, 1);
+                    start_date = start_date + " 00:00:00";
+                    end_date = end_date + " 23:59:59";
+                }
+
+                timeline.setVisibleChartRange(formatDateString(start_date), formatDateString(end_date));
+                timeline.redraw();
+            });
+            $(document).on('click', '#manual_entry', function(e) {
+                e.preventDefault();
+                $(this).attr('disabled', true);
+                $(this).html('Adding...');
+                let message = $("#message").val();
+                if (message) {
+                    $.ajax({
+                        type: 'POST',
+                        url: "{{ route('manual_entry') }}",
+                        data: {
+                            message: message,
+                            user_email: "{{ auth()->user()->email }}"
+                        },
+                        success: function(data) {
+                            toastr.success("Success", "Manual  Entry Added !", MESSAGE_SUCCESS);
+                            var startDate = timeline.start;
+                            var day = startDate.getDate();
+                            var month = startDate.toLocaleString('default', {
+                                month: 'short'
+                            });
+                            var year = startDate.getFullYear().toString().substr(-2);
+                            var selected_date = day + ' ' + month + ' ' + year;
+                            customMethod(selected_date)
+                        }
+                    });
+                } else {
+                    toastr.error("Error!", "Please provide Message!", MESSAGE_ERROR);
+                }
+                $(this).removeAttr('disabled');
+                $(this).html('Submit');
+            });
+        });
+    </script>
+@endpush

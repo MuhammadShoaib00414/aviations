@@ -27,28 +27,15 @@
         </div>
     @endcan
 
-    <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline h-45px">
-        <div class="w-100 d-flex ">
-            <div class="col-sm-1 w-90px ps-1 d-flex">
-                <input class="border border-1 border-black mt-6 select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
-                <label class="mt-6" for="selectAllFNCheckbox">Select All</label>
-            </div>
+    <div class="row mt-3">
+        <div class="col-sm-5 ps-1 d-flex align-items-center">
+            <input class="border border-1 border-black select-all-checkbox h-15px w-15px" flight-for="Live" type="checkbox" id="selectAllFNCheckbox" aria-label="Select All">
+            <label class="fs-5" for="selectAllFNCheckbox">Select All</label>
             @can('Flight Numbers Delete')
-            <div class="col-sm-4 ps-1 mt-4">
-                <button type="button" class="deleteBtn rounded fs-7 py-1" id="deleteAllCheckedFN">Delete selected flight numbers</button>
-            </div>
+            <button type="button" class="deleteBtn rounded fs-7 py-1 ms-5 h-30px" id="deleteAllCheckedFN">Delete selected flight numbers</button>
             @endcan
         </div>
-    </div>
-
-    <div class="row">
-        <div class="col ms-0 searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i  ></i>
-                <input type="text" id="searchFlightNumber" name="searchFlightNumber"  class="input rounded py-2 w-250px ps-4" placeholder="Search">
-            </div>
-        </div>
-        <div class="col-sm-5 mt-1 m-t-1">
+        <div class="col-lg-7 col-sm-6 mt-1 m-t-1">
             <div class="d-flex justify-content-end exportBtns">
                 <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
@@ -164,7 +151,7 @@
                                     <select class="fs-8 h-25px input rounded airline_field" data-control="select2" data-close-on-select="true" data-placeholder="Select" id="airline_id" name="airline_id" required>
                                         <option value="">Select</option>
                                         @foreach($airlines ?? [] as $airline)
-                                            <option value="{{ $airline->id }}">{{!empty($airline->icao) ? $airline->icao : ""}} | {{!empty($airline->iata) ? $airline->iata : ""}} | {{ $airline->name }}</option>
+                                            <option value="{{ $airline->id }}">{{!empty($airline->iata) ? $airline->iata : ""}} | {{!empty($airline->icao) ? $airline->icao : ""}} | {{ $airline->name }}</option>
                                         @endforeach
                                     </select>
                                 </div>
@@ -284,20 +271,18 @@
 
             var flightNumberTable =   $('#flightNumberTable').DataTable({
                 processing: true,
-                serverSide: false,
-                searching: true,
-                // lengthChange: false,
-
-                enableExport: true,
-                fixedHeader: true,
-                scrollX: true,
-                fixedColumns: {
-                    leftColumns: 3,
-                    rightColumns: 1
-                },
-                paging: true,
-                pageLength: 500,
-                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    serverSide: false,
+                    searching: true,
+                    enableExport: true,
+                    paging: true,
+                    reportName: "Export Airline Handling Airports",
+                    pageLength: 500,
+                    lengthMenu: [
+                        [10, 25, 50, 100, 500, -1],
+                        [10, 25, 50, 100, 500, "All"]
+                    ],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
                 ajax: "{{ route('admin.admin-flight-number.index') }}",
                 "columns": [
                     { data: 'sel',class:'w-12', searchable: false, sortable: false },
@@ -627,22 +612,22 @@
                     $("#e_arrival_airport").append('<option value="">Select</option>');
                     if(direction == "In Bound"){
                         $.each(airports, function(index, airport) {
-                            var airport_opt = airport.icao_code + ' | ' + airport.iata_code + ' | ' + airport.name;
+                            var airport_opt =   airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
                             $("#e_departure_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
                         });
 
                         $.each(handling_airports, function(index, airport) {
-                            var airport_opt = airport.icao_code + ' | ' + airport.iata_code + ' | ' + airport.name;
+                            var airport_opt =  airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
                             $("#e_arrival_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
                         });
                     } else {
                         $.each(handling_airports, function(index, airport) {
-                            var airport_opt = airport.icao_code + ' | ' + airport.iata_code + ' | ' + airport.name;
+                            var airport_opt =  airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
                             $("#e_departure_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
                         });
 
                         $.each(airports, function(index, airport) {
-                            var airport_opt = airport.icao_code + ' | ' + airport.iata_code + ' | ' + airport.name;
+                            var airport_opt =  airport.iata_code + ' | ' + airport.icao_code + ' | ' + airport.name;
                             $("#e_arrival_airport").append('<option value="' + airport.id + '">' + airport_opt + '</option>');
                         });
                     }

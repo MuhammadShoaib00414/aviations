@@ -27,7 +27,7 @@ use App\Models\HRM\User;
 use App\Models\Position;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
-
+use Illuminate\Support\Facades\DB;
 
 class StaffReportController extends Controller
 {
@@ -47,7 +47,6 @@ class StaffReportController extends Controller
                 'hrm_employees' => $hrm_employees,
                 'license_approvals' => $license_approvals
             ]);
-
         }
 
 
@@ -120,12 +119,24 @@ class StaffReportController extends Controller
             ->get();
 
 
-        return view('pages.apps.hr-module.Staff-Report.Staff-Reports',
-            compact('hrm_employees', 'license_approvals', 'airports',
-                'airlines', 'sla_services', 'services', 'employeesWithLicensesToday',
-                'employeesWithLicenses7Days', 'employeesWithLicenses14Days',
+        return view(
+            'pages.apps.hr-module.Staff-Report.Staff-Reports',
+            compact(
+                'hrm_employees',
+                'license_approvals',
+                'airports',
+                'airlines',
+                'sla_services',
+                'services',
+                'employeesWithLicensesToday',
+                'employeesWithLicenses7Days',
+                'employeesWithLicenses14Days',
                 'employeesWithLicenses30Days',
-                'employeesWithLicenses60Days', 'employeesWithLicenses90Days', 'departments'));
+                'employeesWithLicenses60Days',
+                'employeesWithLicenses90Days',
+                'departments'
+            )
+        );
     }
 
     public function updateLicenseDate(Request $request)
@@ -174,7 +185,7 @@ class StaffReportController extends Controller
     public function getRosterHoursReport(Request $request)
     {
 
-//        dd($request->all());
+        //        dd($request->all());
         // Retrieve the parameters from the request
         $airline_id = $request->airline_id;
         $airport_id = $request->airport_id;
@@ -217,8 +228,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
-
         } elseif ($airline_id) {
             // if request has airline & date only
             $rosterServiceClients = RosterServiceClient::whereIn('airline_id', $airline_id)
@@ -291,7 +300,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         } elseif ($flight_id) {
             // When flight_id is in Request
             $flightIds = Flight::whereIn('master_id', $flight_id)
@@ -321,7 +329,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         } else {
             $rosterServiceClients = RosterServiceClient::where('is_active', 1)
                 ->where('roster_type_id', 1)
@@ -344,7 +351,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         }
 
         $data = $rosterServiceClients->map(function ($rosterServiceClient) {
@@ -430,7 +436,6 @@ class StaffReportController extends Controller
                 'total_hours' => $totalHours,
                 'total_actual_hours' => $totalActualHours,
             ];
-
         });
 
         return response()->json(['data' => $data]);
@@ -448,30 +453,30 @@ class StaffReportController extends Controller
         $allServices = Service::all();
 
         if ($airline_id && $flight_id) {
-                $flightIds = Flight::whereIn('master_id', $flight_id)
-                    ->pluck('id');
+            $flightIds = Flight::whereIn('master_id', $flight_id)
+                ->pluck('id');
 
-                $rosterServiceClients = RosterServiceClient::whereIn('flight_id', $flightIds)
-                    ->where('is_active', 1)
-                    ->where('roster_type_id', 1)
-                    ->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
-                        $fromDate = Carbon::parse($request->from_date)->startOfDay();
-                        $toDate = Carbon::parse($request->to_date)->endOfDay();
-                        $query->whereBetween('date', [$fromDate, $toDate]);
-                    })
-                    ->when($request->filled('month') && $request->filled('year'), function ($query) use ($request) {
-                        $query->whereMonth('date', $request->month)
-                            ->whereYear('date', $request->year);
-                    })
-                    ->when($request->filled('period') && $request->filled('month') && $request->filled('year'), function ($query) use ($request) {
-                        if ($request->period === '1-15') {
-                            $query->whereDay('date', '<=', 15);
-                        } elseif ($request->period === '16-30') {
-                            $query->whereDay('date', '>=', 16);
-                        }
-                    })
-                    ->get();
-        }elseif ($airline_id){
+            $rosterServiceClients = RosterServiceClient::whereIn('flight_id', $flightIds)
+                ->where('is_active', 1)
+                ->where('roster_type_id', 1)
+                ->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
+                    $fromDate = Carbon::parse($request->from_date)->startOfDay();
+                    $toDate = Carbon::parse($request->to_date)->endOfDay();
+                    $query->whereBetween('date', [$fromDate, $toDate]);
+                })
+                ->when($request->filled('month') && $request->filled('year'), function ($query) use ($request) {
+                    $query->whereMonth('date', $request->month)
+                        ->whereYear('date', $request->year);
+                })
+                ->when($request->filled('period') && $request->filled('month') && $request->filled('year'), function ($query) use ($request) {
+                    if ($request->period === '1-15') {
+                        $query->whereDay('date', '<=', 15);
+                    } elseif ($request->period === '16-30') {
+                        $query->whereDay('date', '>=', 16);
+                    }
+                })
+                ->get();
+        } elseif ($airline_id) {
             $rosterServiceClients = RosterServiceClient::whereIn('airline_id', $airline_id)
                 ->where('is_active', 1)
                 ->where('roster_type_id', 1)
@@ -492,7 +497,7 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-        }elseif($airport_id){
+        } elseif ($airport_id) {
             $rosterServiceClients = RosterServiceClient::where('airport_id', $airport_id)
                 ->where('is_active', 1)
                 ->where('roster_type_id', 1)
@@ -513,9 +518,7 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-        }
-
-        else {
+        } else {
             $rosterServiceClients = RosterServiceClient::where('is_active', 1)
                 ->where('roster_type_id', 1)
                 ->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
@@ -535,7 +538,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         }
 
         // Get unique flight IDs
@@ -617,13 +619,12 @@ class StaffReportController extends Controller
                         $timeInList[] = '<span class="text-danger">-</span>';
                         $timeOutList[] = '<span class="text-danger">-</span>';
                     }
-                }elseif ($assignedCount > $requiredStaff) {
+                } elseif ($assignedCount > $requiredStaff) {
                     foreach (array_slice($employeeList, $requiredStaff) as $i => $extra) {
                         $employeeList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $extra . '</span>';
                         $timeInList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $timeInList[$requiredStaff + $i] . '</span>';
                         $timeOutList[$requiredStaff + $i] = '<span class="label bg-color-red fs-9 ms-0 mt-1" style="margin-left: -0.12rem !important;">' . $timeOutList[$requiredStaff + $i] . '</span>';
                     }
-
                 }
 
 
@@ -642,12 +643,10 @@ class StaffReportController extends Controller
         })->filter()->values();
 
         return response()->json($data);
-
-
     }
 
 
-//     Staff Allocation Report
+    //     Staff Allocation Report
 
 
     public function getStaffAllocationReport(Request $request)
@@ -659,8 +658,7 @@ class StaffReportController extends Controller
         // Fetch all services to use for headers
         $allServices = Service::all();
 
-        if ($airline_id && $flight_id)
-        {
+        if ($airline_id && $flight_id) {
             $flightIds = Flight::whereIn('master_id', $flight_id)
                 ->pluck('id');
 
@@ -684,9 +682,7 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
-        }
-        elseif ($airline_id) {
+        } elseif ($airline_id) {
             // Fetch active RosterServiceClients for the given airline and filter by request parameters
             $rosterServiceClients = RosterServiceClient::whereIn('airline_id', $airline_id)
                 ->where('is_active', 1)
@@ -708,31 +704,28 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-        }
-        elseif ($airport_id)
-        {
-                $rosterServiceClients = RosterServiceClient::where('airport_id', $airport_id)
-                    ->where('is_active', 1)
-                    ->where('roster_type_id', 1)
-                    ->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
-                        $fromDate = Carbon::parse($request->from_date)->startOfDay();
-                        $toDate = Carbon::parse($request->to_date)->endOfDay();
-                        $query->whereBetween('date', [$fromDate, $toDate]);
-                    })
-                    ->when($request->filled('month') && $request->filled('year'), function ($query) use ($request) {
-                        $query->whereMonth('date', $request->month)
-                            ->whereYear('date', $request->year);
-                    })
-                    ->when($request->filled('period') && $request->filled('month') && $request->filled('year'), function ($query) use ($request) {
-                        if ($request->period === '1-15') {
-                            $query->whereDay('date', '<=', 15);
-                        } elseif ($request->period === '16-30') {
-                            $query->whereDay('date', '>=', 16);
-                        }
-                    })
-                    ->get();
-        }
-        else {
+        } elseif ($airport_id) {
+            $rosterServiceClients = RosterServiceClient::where('airport_id', $airport_id)
+                ->where('is_active', 1)
+                ->where('roster_type_id', 1)
+                ->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
+                    $fromDate = Carbon::parse($request->from_date)->startOfDay();
+                    $toDate = Carbon::parse($request->to_date)->endOfDay();
+                    $query->whereBetween('date', [$fromDate, $toDate]);
+                })
+                ->when($request->filled('month') && $request->filled('year'), function ($query) use ($request) {
+                    $query->whereMonth('date', $request->month)
+                        ->whereYear('date', $request->year);
+                })
+                ->when($request->filled('period') && $request->filled('month') && $request->filled('year'), function ($query) use ($request) {
+                    if ($request->period === '1-15') {
+                        $query->whereDay('date', '<=', 15);
+                    } elseif ($request->period === '16-30') {
+                        $query->whereDay('date', '>=', 16);
+                    }
+                })
+                ->get();
+        } else {
             $rosterServiceClients = RosterServiceClient::where('is_active', 1)
                 ->where('roster_type_id', 1)
                 ->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
@@ -886,8 +879,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
-
         } elseif ($airline_id) {
 
             // When Airline is provided
@@ -938,7 +929,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         } elseif ($department_id) {
 
             //When Department is provided
@@ -992,7 +982,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         }
         // Get unique employee IDs from the roster service clients
         $uniqueEmployeeIds = $rosterServiceClients->pluck('employee_id')->unique();
@@ -1221,7 +1210,7 @@ class StaffReportController extends Controller
     public function getOfficeDutyReport(Request $request)
     {
 
-//        dd($request->all());
+        //        dd($request->all());
         $airport_id = $request->airport_id;
         $service_id = $request->sla_service_id;
         $department_id = $request->department_id;
@@ -1274,11 +1263,9 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         } elseif ($department_id) {
 
-            $rosterServiceClients = RosterServiceClient::where('department_id', $department_id)->
-            where('is_active', 1)->where('roster_type_id', 2)
+            $rosterServiceClients = RosterServiceClient::where('department_id', $department_id)->where('is_active', 1)->where('roster_type_id', 2)
                 ->when($request->filled('from_date') && $request->filled('to_date'), function ($query) use ($request) {
                     $fromDate = Carbon::parse($request->from_date)->startOfDay();
                     $toDate = Carbon::parse($request->to_date)->endOfDay();
@@ -1298,7 +1285,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         } else {
 
             $rosterServiceClients = RosterServiceClient::with(['employee', 'rosterService'])
@@ -1431,7 +1417,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         } else {
 
             $airlines = RosterServiceClient::where('is_active', 1)
@@ -1457,7 +1442,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         }
 
 
@@ -1514,7 +1498,6 @@ class StaffReportController extends Controller
                 'actual_hours' => $actualHours,
                 'airline_id' => $airline->id,
             ];
-
         });
 
         return response()->json([
@@ -1559,7 +1542,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         } elseif ($airline_id) {
             // When Airline ID is in Request Only
             $flights = RosterServiceClient::whereIn('airline_id', $airline_id)
@@ -1672,15 +1654,13 @@ class StaffReportController extends Controller
         });  // Convert the collection to a simple array
 
         return response()->json(['data' => $data->values()]);
-
-
     }
 
 
     // Get Flight Report by Date
     public function getFlightByDate(Request $request)
     {
-//        dd($request->all());
+        //        dd($request->all());
         $flight_id = $request->flight_id;
         $airline_id = $request->airline_id;
 
@@ -1713,7 +1693,6 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         } elseif ($airline_id) {
             // When Airline ID is in Request Only
             $flights = RosterServiceClient::whereIn('airline_id', $airline_id)
@@ -1768,14 +1747,13 @@ class StaffReportController extends Controller
                     }
                 })
                 ->get();
-
         }
 
         $uniqueFlightIds = $flights->pluck('flight_id')->unique();
 
 
         // Prepare the data for each unique flight
-        $data = $uniqueFlightIds->map(function ($flightId) use ($flights, & $index) {
+        $data = $uniqueFlightIds->map(function ($flightId) use ($flights, &$index) {
             $flight = Flight::find($flightId);
             if (!$flight) {
                 return [
@@ -1858,48 +1836,244 @@ class StaffReportController extends Controller
         });  // Convert the collection to a simple array
 
         return response()->json(['data' => $data->values()]);
-
     }
 
 
+    // public function staff_turnover_index(Request $request)
+    // {
+
+    //     $handling_airlines = Airport::where('handling_airport', 1)->get();
+
+
+    //     $staff_turnover = Employee::with(['user.airport', 'designation']);
+
+
+    //     if ($request->has('airport') && !empty($request->airport)) {
+    //         $staff_turnover->whereHas('user.airport', function ($query) use ($request) {
+    //             $query->where('iata_code', $request->airport);
+    //         });
+    //     }
+
+
+    //     if ($request->has('from') && $request->has('to') && !empty($request->from) && !empty($request->to)) {
+    //         $fromDate = Carbon::parse($request->from)->startOfDay();
+    //         $toDate = Carbon::parse($request->to)->endOfDay();
+    //         $staff_turnover->whereBetween('company_doj', [$fromDate, $toDate]);
+    //     }
+
+    //     $staff_turnover = $staff_turnover->get();
+
+    //     $grouped_data = $staff_turnover->groupBy(function ($item) {
+    //         return Carbon::parse($item->company_doj)->format('Y-m');
+    //     });
+
+    //     $sorted_grouped_data = $grouped_data->sortKeysDesc();
+
+    //     $totals = [];
+    //     foreach ($sorted_grouped_data as $monthYear => $employees) {
+    //         $total_joined = $employees->count();
+    //         $total_left = $employees->whereNotNull('company_dot')->count();
+    //         $totals[$monthYear] = $total_joined - $total_left;
+    //     }
+
+    //     $airlines = Airline::orderBy('name', 'ASC')->get();
+    //     $currentYear = date('Y');
+    //     $airports = Airport::where('handling_airport', 1)->get();
+
+    //     $years = range(2018, $currentYear);
+
+
+    //     return view('pages.apps.hr-module.staff-turnover.index', compact('sorted_grouped_data', 'totals', 'handling_airlines' , 'airlines' , 'years' , 'airports'));
+    // }
+    // Updated Controller Method
+    // Updated Controller Method
+    // Updated Controller Method
     public function staff_turnover_index(Request $request)
     {
 
         $handling_airlines = Airport::where('handling_airport', 1)->get();
-
-
         $staff_turnover = Employee::with(['user.airport', 'designation']);
+        // Set default values
+        $currentYear = date('Y');
+        $currentMonth = date('n');
+        $defaultMonths = [$currentMonth]; 
+        $defaultYears = [$currentYear]; 
+        $defaultPeriod = 'monthly'; 
+        // Default filter for current month and year if no filters selected
+        // if (!$request->has('airport') && !$request->has('filterType')) {
+        //     $currentMonth = date('m');
+        //     $currentYear = date('Y');
 
-
+        //     $staff_turnover->whereYear('company_doj', $currentYear)
+        //         ->whereMonth('company_doj', $currentMonth);
+        // }
+        // Filter by airport if selected
         if ($request->has('airport') && !empty($request->airport)) {
             $staff_turnover->whereHas('user.airport', function ($query) use ($request) {
-                $query->where('iata_code', $request->airport);
+                $query->whereIn('id', $request->airport);
             });
         }
 
-
-        if ($request->has('from') && $request->has('to') && !empty($request->from) && !empty($request->to)) {
-            $fromDate = Carbon::parse($request->from)->startOfDay();
-            $toDate = Carbon::parse($request->to)->endOfDay();
+        // Handle date range or month/year filtering based on filterType
+        if ($request->filterType === 'date' && $request->filled(['date_from', 'date_to'])) {
+            $fromDate = Carbon::parse($request->date_from)->startOfDay();
+            $toDate = Carbon::parse($request->date_to)->endOfDay();
             $staff_turnover->whereBetween('company_doj', [$fromDate, $toDate]);
+        } elseif ($request->filterType === 'monthYear') {
+            // dd($request->has('total_only'));
+            if ($request->filled('year')) {
+                $staff_turnover->where(function ($query) use ($request) {
+                    $query->whereIn(DB::raw('YEAR(company_doj)'), (array)$request->year);
+                });
+            }
+            // Add this condition before other period checks
+            if ($request->filled(['month', 'year'])) {
+                $staff_turnover->where(function ($query) use ($request) {
+                    foreach ((array)$request->year as $year) {
+                        foreach ((array)$request->month as $month) {
+                            $query->orWhere(function ($subQuery) use ($year, $month) {
+                                $subQuery->whereYear('company_doj', $year)
+                                    ->whereMonth('company_doj', $month);
+                            });
+                        }
+                    }
+                });
+            }
+
+            if ($request->period === 'quarterly' && $request->filled('year')) {
+                $staff_turnover->where(function ($query) use ($request) {
+                    foreach ((array)$request->year as $year) {
+                        $query->orWhere(function ($subQuery) use ($year) {
+                            $subQuery->whereYear('company_doj', $year)
+                                ->where(function ($quarterQuery) {
+                                    $quarter = request('quarter');
+
+                                    if ($quarter === 'Q1') {
+                                        $quarterQuery->whereBetween(DB::raw('MONTH(company_doj)'), [1, 3]);
+                                    } elseif ($quarter === 'Q2') {
+                                        $quarterQuery->whereBetween(DB::raw('MONTH(company_doj)'), [4, 6]);
+                                    } elseif ($quarter === 'Q3') {
+                                        $quarterQuery->whereBetween(DB::raw('MONTH(company_doj)'), [7, 9]);
+                                    } elseif ($quarter === 'Q4') {
+                                        $quarterQuery->whereBetween(DB::raw('MONTH(company_doj)'), [10, 12]);
+                                    }
+                                });
+                        });
+                    }
+                });
+            }
+
+            if ($request->period === 'monthly' && $request->filled(['month', 'year'])) {
+                $staff_turnover->where(function ($query) use ($request) {
+                    foreach ((array)$request->year as $year) {
+                        foreach ((array)$request->month as $month) {
+                            $query->orWhere(function ($subQuery) use ($year, $month) {
+                                $subQuery->whereYear('company_doj', $year)
+                                    ->whereMonth('company_doj', $month);
+                            });
+                        }
+                    }
+                });
+            }
         }
+
+        if ($request->has('total_only') && $request->total_only) {
+            $staff_turnover = $staff_turnover->get();
+
+            // Group data based on selected period
+            if ($request->period === 'quarterly') {
+                $grouped_data = $staff_turnover->groupBy(function ($item) {
+                    $month = (int) date('n', strtotime($item->company_doj));
+                    $quarter = (int) ceil($month / 3);
+                    $year = (int) date('Y', strtotime($item->company_doj));
+                    return "$year-Q$quarter";
+                });
+            } elseif ($request->period === 'yearly') {
+                $grouped_data = $staff_turnover->groupBy(function ($item) {
+                    return date('Y', strtotime($item->company_doj));
+                });
+            } else {
+                $grouped_data = $staff_turnover->groupBy(function ($item) {
+                    return date('Y-m', strtotime($item->company_doj));
+                });
+            }
+
+            $sorted_grouped_data = $grouped_data->sortKeysDesc();
+
+            $table_data = $sorted_grouped_data->map(function ($employees, $dateKey) {
+                return [
+                    'joined' => $employees->count(),
+                    'left' => $employees->whereNotNull('date_of_termination')->count(),
+                    'total' => $employees->count() - $employees->whereNotNull('date_of_termination')->count()
+                ];
+            });
+
+            if ($request->ajax()) {
+                return view('pages.apps.hr-module.staff-turnover._table', compact('table_data'))->render();
+            }
+        }
+
 
         $staff_turnover = $staff_turnover->get();
 
-        $grouped_data = $staff_turnover->groupBy(function ($item) {
-            return Carbon::parse($item->company_doj)->format('Y-m');
-        });
-
-        $sorted_grouped_data = $grouped_data->sortKeysDesc();
-
-        $totals = [];
-        foreach ($sorted_grouped_data as $monthYear => $employees) {
-            $total_joined = $employees->count();
-            $total_left = $employees->whereNotNull('company_dot')->count();
-            $totals[$monthYear] = $total_joined - $total_left;
+        // Group data based on selected period
+        if ($request->period === 'quarterly') {
+            $grouped_data = $staff_turnover->groupBy(function ($item) {
+                $month = (int) date('n', strtotime($item->company_doj)); // Extract month
+                $quarter = (int) ceil($month / 3);
+                $year = (int) date('Y', strtotime($item->company_doj)); // Extract year
+                return "$year-Q$quarter"; // Treat key as string
+            });
+        } elseif ($request->period === 'yearly') {
+            $grouped_data = $staff_turnover->groupBy(function ($item) {
+                return (string) date('Y', strtotime($item->company_doj)); // Extract year as string
+            });
+        } elseif ($request->period === 'monthly') {
+            $grouped_data = $staff_turnover->groupBy(function ($item) {
+                return date('Y-m', strtotime($item->company_doj)); // Extract year-month
+            });
+        } else {
+            $grouped_data = $staff_turnover->groupBy(function ($item) {
+                return date('Y-m', strtotime($item->company_doj)); // Extract year-month
+            });
         }
 
-        return view('pages.apps.hr-module.staff-turnover.index', compact('sorted_grouped_data', 'totals', 'handling_airlines'));
-    }
+        // Avoid any parsing for grouped keys
+        $sorted_grouped_data = $grouped_data->mapWithKeys(function ($group, $key) {
+            return [$key => $group]; // Use key as-is, explicitly treated as string
+        })->sortKeysDesc();
 
+        // Calculate totals
+        $totals = [];
+        foreach ($sorted_grouped_data as $dateKey => $employees) {
+            $total_joined = $employees->count();
+            $total_left = $employees->whereNotNull('date_of_termination')->count();
+            $totals[$dateKey] = $total_joined - $total_left;
+        }
+
+        // Additional data for filters
+        $airlines = Airline::orderBy('name', 'ASC')->get();
+        $currentYear = date('Y');
+        $airports = Airport::where('handling_airport', 1)->get();
+        $years = range(2018, $currentYear + 2);
+
+        if ($request->ajax()) {
+            return view('pages.apps.hr-module.staff-turnover._table', compact(
+                'sorted_grouped_data',
+                'totals'
+            ))->render();
+        }
+
+        return view('pages.apps.hr-module.staff-turnover.index', compact(
+            'sorted_grouped_data',
+            'totals',
+            'handling_airlines',
+            'airlines',
+            'years',
+            'airports',
+            'defaultMonths',
+            'defaultYears',  
+            'defaultPeriod' 
+        ));
+    }
 }

@@ -1,7 +1,8 @@
 <?php
 
 namespace App\Providers;
-
+use Illuminate\Auth\Events\Login;
+use App\Listeners\LogSuccessfulLogin;
 use App\Models\Admin\Flight;
 use App\Observers\FlightObserver;
 use Illuminate\Auth\Events\Registered;
@@ -19,6 +20,9 @@ class EventServiceProvider extends ServiceProvider
     protected $listen = [
         Registered::class => [
             SendEmailVerificationNotification::class,
+        ],
+        Login::class => [
+            LogSuccessfulLogin::class,
         ],
     ];
 

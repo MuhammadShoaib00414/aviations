@@ -197,6 +197,7 @@ return [
         App\Providers\RouteServiceProvider::class,
         // Yoeunes\Toastr\ToastrServiceProvider::class
         Collective\Html\HtmlServiceProvider::class,
+
     ],
 
     /*

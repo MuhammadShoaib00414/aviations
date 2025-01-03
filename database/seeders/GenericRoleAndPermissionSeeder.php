@@ -228,6 +228,18 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Edit',
                     'Delete',
                 ],
+                'Upload Delay Codes' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'Comments' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
                 'Email Notifications' => [
                     'Delay Diversion' => [
                         'Create',
@@ -419,6 +431,12 @@ class GenericRoleAndPermissionSeeder extends Seeder
                     'Edit',
                 ],
                 'Roles & Permissions' => [
+                    'Create',
+                    'View',
+                    'Edit',
+                    'Delete',
+                ],
+                'Assets' => [
                     'Create',
                     'View',
                     'Edit',
@@ -907,6 +925,9 @@ class GenericRoleAndPermissionSeeder extends Seeder
                 'Monthly Statics' => [
                     'View'
                 ],
+                'Operation Flight List' => [
+                    'View'
+                ],
                 'OPS Report' => [
                     'View'
                 ],
@@ -975,6 +996,22 @@ class GenericRoleAndPermissionSeeder extends Seeder
                         'View'
                     ],
                 ]
+            ],
+            'Operations' => [
+                'IR-OPS' => [
+                    'View'
+                ],
+                'GSE Watch' => [
+                    'View'
+                ],
+            ],
+            'System Security' => [
+                'SYSTEM CONTROL' => [
+                    'View'
+                ],
+                'System Access' => [
+                    'View'
+                ],
             ],
         ];
 

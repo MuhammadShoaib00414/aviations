@@ -1,5 +1,5 @@
 <div class="row mt-2">
-    <div class="col searchCol ">
+    {{-- <div class="col searchCol ">
         <div class="d-flex align-items-center position-relative">
             <i  >
                 <span class="path1"></span>
@@ -8,8 +8,8 @@
             <input type="text" data-kt-docs-table-filter="search" id="airlineOperatorSearch" name="datatables-search"
                  class="input rounded py-2 w-250px ps-4" placeholder="Search">
         </div>
-    </div>
-    <div class="col-sm-5 mt-1 ">
+    </div> --}}
+    <div class="col-sm-12 mt-1 ">
         <div class="d-flex justify-content-end exportBtns">
             @can('Airline Operator Export')
             <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
@@ -127,15 +127,13 @@
 
             Operatortables = $('#kt_table_handling_airlines').DataTable({
                 processing: true,
-                enableExport: true,
-                paging: false,
-                searching: true,
-                lengthChange: false,
-                fixedHeader: {
-                    header: true,
-                    footer: false
-                },
-                scrollX: true,
+            searching: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            dom: 'lfrtip',
+            fixedHeader: true,
+            scrollX: true,   // Enable horizontal scrolling
                 reportName: "Export Handling Airlines Services",
                 ajax: {
                     url: "{{ route('admin.airlines.index') }}",
@@ -214,9 +212,9 @@
 
 
 
-            $('#airlineOperatorSearch').on('keyup', function() {
-                Operatortables.search($('#airlineOperatorSearch').val()).draw();
-            });
+            // $('#airlineOperatorSearch').on('keyup', function() {
+            //     Operatortables.search($('#airlineOperatorSearch').val()).draw();
+            // });
 
             $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
                 const btn = $(e.currentTarget);

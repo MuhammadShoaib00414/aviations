@@ -94,7 +94,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 <div class="card" id="kt_chat_messenger">
     <div class="card-header p-2 pb-0" id="kt_chat_messenger_header">
         <div class="row w-100 inline-flex">
-            <div class="col-lg-9">
+            <div class="col-lg-9 ps-5">
                 <div>
                     <a class="rightPanelAirlineNo fweight500 fs-2 mt-3" target="_blank"
                         href="#">{{ $flight_details['flight']['flight_info'] }} | {{ $flight_details['departure_airport']['iata_code'] }}-{{$flight_details['arrival_airport']['iata_code']}}</a>
@@ -103,35 +103,21 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             </div>
 
             <div class="col-lg-3">
-                <div class="d-flex justify-content-end">
+                <div class="d-flex justify-content-end mt-2">
                     @if(!empty($inbound_pairing_flight))
 
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
-                            FLIGHT {{$inbound_pairing_flight->flight_info}}</a>
+                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">I/B FLT
+                            {{$inbound_pairing_flight->flight_info}}</a>
                     @elseif(!empty($outbound_pairing_flight))
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$outbound_pairing_flight->flight_id.'&tab=departure')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">OUTBOUND
-                            FLIGHT {{$outbound_pairing_flight->flight_info}}</a>
+                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$outbound_pairing_flight->flight_id.'&tab=departure')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">O/B FLT
+                            {{$outbound_pairing_flight->flight_info}}</a>
                     @endif
                 </div>
             </div>
-            {{--
-            <div class="col card-toolbar justify-content-end mt-0">
-                <div class="d-flex">
-                    @if(!empty($inbound_pairing_flight))
-
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($inbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$inbound_pairing_flight->flight_id.'&tab=arrival')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">INBOUND
-                            FLIGHT {{$inbound_pairing_flight->flight_info}}</a>
-                    @elseif(!empty($outbound_pairing_flight))
-                        <a href="{{url('/flight-comms?date='.\Carbon\Carbon::parse($outbound_pairing_flight->scheduled_departure_time)->format('d-M-Y').'&flight_id='.$outbound_pairing_flight->flight_id.'&tab=departure')}}" class="btn m-btn--pill m-btn--air btn-flex fw-bold btn-sm m-btn m-btn--custom ms-2 text-light deleteBtn   btn-active-danger btn-active-color-white">OUTBOUND
-                            FLIGHT {{$outbound_pairing_flight->flight_info}}</a>
-                    @endif
-                </div>
-            </div>
-            --}}
         </div>
 
         <div class="row w-100">
-            <div class="col-lg-12">
+            <div class="col-lg-12 ps-5">
                 <div class="text-dark inline-flex -5fs">
                     <div class="badge {{$time_label_color}}" style="font-size:12px!important">{{$time_label}}</div>
                     <span style="margin-left: 10px;"> {{$date_time}}</span>
@@ -304,27 +290,25 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </div>
                 </div>
             </div>
+
             <div class="card-footer pt-4c pb-0" id="kt_chat_messenger_footer">
                 <div class="d-flex justify-content-around align-items-center">
 
                     <div class="d-flex align-items-center">
-                        <button class="w-125px submitButton"id="toggleTabButton" type="button"
+                        <button class="w-125px submitButton" id="toggleTabButton" type="button"
                             data-kt-element="send">Update Info</button>
-                        <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1"
-                            data-bs-toggle="modal" data-bs-target="#attchmentModal">
-                            <i
-                                class="ki-duotone ki-paper-clip fs-3 clip BlueBg text-light rounded-circle p-2 fs-6"></i>
+                        <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1" data-bs-toggle="modal" data-bs-target="#attchmentModal">
+                            <i class="ki-duotone ki-paper-clip fs-3 clip BlueBg text-light rounded-circle p-2 fs-6"></i>
                         </button>
                     </div>
-                    <input type="hidden" id="c_flight_id" value="{{ $flight_details['flight']['id'] }}">
-                    <textarea class="input rounded mb-2 " rows="3" data-kt-element="input" placeholder="Type Your Message Here"
-                        id="chat_message"></textarea>
+                    <input type="hidden" id="c_flight_id" name="flight_id" value="{{ $flight_details['flight']['id'] }}">
+                    <textarea class="input rounded mb-2 " rows="3" data-kt-element="input" placeholder="Type Your Message Here" id="chat_message"></textarea>
                     <button class=" submitButton w-80px px-2" data-kt-element="send" onclick="chat()">Send</button>
                 </div>
             </div>
             {{-- Bottom Tab --}}
 
-            <div id="toggleTab" class="scroll-y" style="height:280px;">
+            <div id="toggleTab" style="display:none;" class="scroll-y" style="height:280px;">
                 <div
                     class="row d-flex align-items-center px-0 flightCommsLowerTab text-dark fw-bold border-0 m-2 my-0 rounded pb-0">
                     <div class="col-lg-10 col-md-12 col-sm-6 px-0">
@@ -386,7 +370,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         </div>
                     </div>
                 </div>
-                <div class="tab-content p-3 pt-2">
+                <div class="tab-content p-3 pt-2 scroll-y">
                     {{-- CODE FOR TOTAL ONBOARD --}}
                     @php
                         $total_value = 0;
@@ -516,7 +500,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col-lg-1 col-sm-6 px-0">
                             <label class="control-label">POS</label>
                             <div class="greysmallFeild text-start border-0 ps-2 width69">
-                                {{ $flight_details['flight']['trcs']['pos_trc'] }}</div>
+                                {{ $flight_details['flight']['pos'] }}</div>
                         </div>
                     </div>
                 </div>
@@ -554,22 +538,20 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 CFG</td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    559
+                                    {{ $flight_details['flight']['capacity_j'] ?? '-' }}
                                 </div>
                             </td>
                             <td class="tabLowerTrc4trc">
-                                <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    321
-                                </div>
+                                {{ $flight_details['flight']['capacity_s'] ?? '-' }}
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    095
+                                    {{ $flight_details['flight']['capacity_y'] ?? '-' }}
                                 </div>
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px w-30px fs-8 text-center border-0 ">
-                                    861
+                                    {{ $flight_details['flight']['capacity_w'] ?? '-' }}
                                 </div>
                             </td>
                         </tr>
@@ -578,22 +560,22 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 BKD</td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    895
+                                    {{ $flight_details['flight']['pax_a_booked'] ?? '-' }}
                                 </div>
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    762
+                                    {{ $flight_details['flight']['pax_c_booked'] ?? '-' }}
                                 </div>
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    302
+                                    {{ $flight_details['flight']['pax_w_booked'] ?? '-' }}
                                 </div>
                             </td>
                             <td class="tabLowerTrc4trc">
                                 <div class="input-field tabLowerTrc5 h-20px fs-8 w-30px text-center border-0 ">
-                                    951
+                                    {{ $flight_details['flight']['pax_y_booked'] ?? '-' }}
                                 </div>
                             </td>
                         </tr>
@@ -792,6 +774,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 </div>
             </div>
         </div>
+
         <div class="upperCkin tab-pane" id="kt_tab_pane_2">
             <div class="d-flex flex-stack m-3">
                 <div class="w-100 align-items-center ms-2">
@@ -843,21 +826,43 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">CFG</label>
                             <div class=" d-flex">
-                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">569</div>
-                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">565</div>
-                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">132</div>
-                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">789</div>
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
+                                    {{ $flight_details['flight']['capacity_f'] ?? '0' }}
+                                </div>
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
+                                    @if ($flight_details['flight']['capacity_j'] == null)
+                                        {{ $flight_details['flight']['capacity_c'] ?? '-' }}
+                                    @else
+                                        {{ $flight_details['flight']['capacity_j'] ?? '-' }}
+                                    @endif
+
+                                </div>
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
+                                    @if ($flight_details['flight']['capacity_s'] == null)
+                                        {{ $flight_details['flight']['capacity_w'] ?? '-' }}
+                                    @else
+                                        {{ $flight_details['flight']['capacity_s'] ?? '-' }}
+                                    @endif
+
+                                </div>
+                                <div class="fs-8 w-50px h-20px border-0 ms-1 ps-1">
+                                    @if($flight_details['flight']['capacity_y'] == null)
+                                        {{ $flight_details['flight']['capacity_m'] ?? '-' }}
+                                    @else
+                                        {{ $flight_details['flight']['capacity_y'] ?? '-' }}
+                                    @endif
+                                </div>
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">CKIN DESK No.</label>
                             <div class="input-field  checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['ckin_desk_no'] }}</div>
+                            {{!empty( $lastCkin ) ? $lastCkin->desk_no : ''}}
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">No OF CKIN DESK USED</label>
                             <div class="input-field fs-8 checkinUpperFieldsmall ps-3 h-20px">
-                                {{ $flight_details['flight']['ckin_desk_used'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->desk_used : ''}}
                             </div>
                         </div>
                     </div>
@@ -865,44 +870,44 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">ALL MATERIAL SECURED AT CKIN</label>
                             <div class="input-field w-35px checkinUpperField fs-8 h-20px border-0 ps-2 ms-2">
-                                {{ $flight_details['flight']['ckin_secured'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->secured_at_ckin : ''}}
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">ALL MATERIAL SECURED AT GATE</label>
                             <div class="input-field w-35px checkinUpperField fs-8 h-20px border-0 ps-2 ms-2">
-                                {{ $flight_details['flight']['secured_gate'] }}
-                            </div>
-                        </div>
-                        <div class="col d-flex p-0">
-                            <label class="fs-8 fw-bold">CKIN OPENED &nbsp; &nbsp; </label>
-                            <div class="input-field  checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['ckin_opened']['time'] }}</div>
+                                {{!empty( $lastCkin ) ? $lastCkin->secured_at_gate : ''}}
+                              </div>
+                          </div>
+                          <div class="col d-flex p-0">
+                              <label class="fs-8 fw-bold">CKIN OPENED &nbsp; &nbsp; </label>
+                              <div class="input-field  checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
+                              {{!empty( $lastCkin ) ? $lastCkin->ckin_opened : ''}}
                         </div>
                     </div>
                     <div class="row w-100 ms-1 mt-2">
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">CKIN CLOSED</label>
                             <div class="input-field w-85px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['ckin_closed']['time'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->ckin_closed : ''}}
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">BDG GATE OPENED</label>
                             <div class="input-field w-55px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['bdg_gate_opened']['time'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->gate_opened : ''}}
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">BDG STARTED</label>
                             <div class="input-field w-85px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['bdg_gate_started']['time'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->bdg_started : ''}}
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">BDG COMPLETED</label>
                             <div class="input-field ms-1 w-65px checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['bdg_gate_completed']['time'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->bdg_completed : ''}}
                             </div>
                         </div>
                     </div>
@@ -912,7 +917,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">CKIN STAFF</label>
                             <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-4 ms-2">
-                                {{ $flight_details['flight']['ckin_staff'] }}
+                                @php
+
+                                    $selectedStaffIds = $lastCkin ? json_decode($lastCkin->ckin_staff, true) ?? [] : [];
+                                    $selectedStaffNames = $staffs->whereIn('id', $selectedStaffIds)->pluck('name')->toArray();
+                                @endphp
+                                {{ implode(', ', $selectedStaffNames) }}
                             </div>
                         </div>
                     </div>
@@ -920,7 +930,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">GATE STAFF</label>
                             <div class="input-field width88 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['gate_staff'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->gate_staff : ''}}
                             </div>
                         </div>
                     </div>
@@ -928,13 +938,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold w-75px">SPVR</label>
                             <div class="input-field width88 me-1 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['spvr'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->spvr : ''}}
                             </div>
                         </div>
                         <div class="col d-flex p-0">
                             <label class="fs-8 fw-bold">SPVR RMKS</label>
                             <div class="input-field width76 checkinUpperField fs-8 h-20px border-0 ps-3 ms-2">
-                                {{ $flight_details['flight']['spvr_remarks'] }}
+                                {{!empty( $lastCkin ) ? $lastCkin->spvr_remark : ''}}
                             </div>
                         </div>
                     </div>
@@ -956,27 +966,27 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 <tbody>
                                     <td class="ps-3">
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            865
+                                            {{ $flight_details['flight']['pax_a_booked'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            236
+                                            {{ $flight_details['flight']['pax_c_booked'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            789
+                                            {{ $flight_details['flight']['pax_w_booked'] ?? '-'}}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            323
+                                            {{ $flight_details['flight']['pax_y_booked'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            456
+                                            {{ $flight_details['flight']['pax_inf_booked'] ?? '-' }}
                                         </div>
                                     </td>
                                 </tbody>
@@ -999,27 +1009,27 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 <tbody>
                                     <td class="ps-3">
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            132
+                                            {{ $flight_details['flight']['pax_a_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            541
+                                            {{ $flight_details['flight']['pax_c_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            213
+                                            {{ $flight_details['flight']['pax_w_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            656
+                                            {{ $flight_details['flight']['pax_y_actual'] ?? '-'}}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            154
+                                            {{ $flight_details['flight']['pax_inf_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                 </tbody>
@@ -1082,32 +1092,32 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                     <th class="text-center p-0">M</th>
                                     <th class="text-center p-0">F</th>
                                     <th class="text-center p-0">C</th>
-                                    <th class="text-center p-0">I</th>
+                                    <th class="text-center p-0">INF</th>
                                 </thead>
                                 <tbody>
                                     <td class="ps-3">
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            323
+                                            {{ $flight_details['flight']['pax_adults_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            233
+                                            {{ $flight_details['flight']['pax_m_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            848
+                                            {{ $flight_details['flight']['pax_f_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            565
+                                            {{ $flight_details['flight']['pax_ch_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            513
+                                            {{ $flight_details['flight']['pax_inf_actual'] ?? '-' }}
                                         </div>
                                     </td>
                                 </tbody>
@@ -1130,27 +1140,27 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 <tbody>
                                     <td class="ps-3">
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            328
+                                            {{ $flight_details['flight']['zone_seating']['oa'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            232
+                                            {{ $flight_details['flight']['zone_seating']['ob'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            452
+                                            {{ $flight_details['flight']['zone_seating']['oc'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            401
+                                            {{ $flight_details['flight']['zone_seating']['od'] ?? '-' }}
                                         </div>
                                     </td>
                                     <td>
                                         <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
-                                            123
+                                            {{ $flight_details['flight']['zone_seating']['oe'] ?? '-' }}
                                         </div>
                                     </td>
                                 </tbody>
@@ -1172,10 +1182,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                         <td class="ps-3">
                                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
                                                 45
+                                            </div>
                                         </td>
                                         <td>
                                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
                                                 236
+                                            </div>
                                         </td>
                                     </tbody>
                                 </table>
@@ -1188,10 +1200,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                         <td>
                                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
                                                 78
+                                            </div>
                                         </td>
                                         <td>
                                             <div class="input-field w-35px h-20px border-0 ms-1 greysmallFeild ps-1 ">
                                                 786
+                                            </div>
                                         </td>
                                     </tbody>
                                 </table>
@@ -1504,8 +1518,11 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 </div>
 
             </div>
+               </div>
+            </div>
         </div>
-        <div class="upperLdm tab-pane p-2" id="kt_tab_pane_3">
+
+         <div class="upperLdm tab-pane p-2" id="kt_tab_pane_3">
             <div class="container tabLowerTrc1 px-2 rounded py-2 mt-5">
                 <div class="row">
                     <div class="col-6">
@@ -1513,7 +1530,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-100px">LOFO
                                 STAFF</label>
                             <div class="greysmallFeild  w-275px border-0 ps-2">
-                                {{ $flight_details['flight']['lofo'] }}</div>
+                                {{isset($lastArr->lofo) ? $lastArr->lofo : ''}}</div>
                         </div>
                     </div>
                 </div>
@@ -1523,7 +1540,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-100px">LOFO
                                 RMKS</label>
                             <div class="greysmallFeild  w-100 border-0 ps-2 ms-3">
-                                {{ $flight_details['flight']['lofo_remarks'] }}
+                                {{isset($lastArr->lofo_remarks) ? $lastArr->lofo_remarks : ''}}
                             </div>
                         </div>
                     </div>
@@ -1534,13 +1551,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-100px">START
                                 TIME</label>
                             <div class="greysmallFeild  w-90px border-0 ps-2">
-                                {{ $flight_details['flight']['start_time'] }}</div>
+                                {{isset($lastArr->start_time) ? $lastArr->start_time : ''}}</div>
                         </div>
                         <div class="form-group mb-2 d-flex ms-2">
                             <label class=" h-20px text-start ps-2 w-80px">END
                                 TIME</label>
                             <div class="greysmallFeild  w-90px border-0 ps-2">
-                                {{ $flight_details['flight']['end_time'] }}</div>
+                                {{isset($lastArr->end_time) ? $lastArr->end_time : ''}}</div>
                         </div>
                     </div>
                     <div class="col d-flex pe-1">
@@ -1548,17 +1565,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                             <label class=" h-20px text-start ps-2 w-75px ">MHB
                                 AHL </label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{ $flight_details['flight']['mhb_ahl'] }}</div>
+                                {{isset($lastArr->mhb_ahl) ? $lastArr->mhb_ahl : ''}}</div>
                         </div>
                         <div class="form-group mb-2 d-flex">
                             <label class=" h-20px text-start ps-2 w-75px">OHD</label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{ $flight_details['flight']['ohd'] }}</div>
+                                {{isset($lastArr->ohd) ? $lastArr->ohd : ''}}</div>
                         </div>
                         <div class="form-group mb-2 d-flex">
                             <label class=" h-20px text-start ps-2 w-75px">DPR</label>
                             <div class="greysmallFeild  w-45px me-3 border-0 ps-2">
-                                {{ $flight_details['flight']['dpr'] }}</div>
+                                {{isset($lastArr->dpr) ? $lastArr->dpr : ''}}</div>
                         </div>
                     </div>
                 </div>
@@ -2090,6 +2107,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         </div>
 
     </div>
+
     <div class="modal fade" id="attchmentModal" tabindex="-1" role="dialog" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered d-flex justify-content-center" role="document">
@@ -2105,6 +2123,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </button>
                 </div>
                 <div class="modal-body">
+
+                    <input type="hidden" id="attach_flight_id" value="{{ $flight_details['flight']['id'] }}">
+
                     <select id="type" name="type" class="input rounded py-2">
                         <option selected disabled>select type</option>
                         <option value="Cargo">Cargo</option>
@@ -2125,12 +2146,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="  submitButton w-80px" data-bs-dismiss="modal" data-kt-element="send"
+                    <button class=" submitButton w-80px" data-bs-dismiss="modal" data-kt-element="send"
                         onclick="attach_send()">Attach</button>
                 </div>
             </div>
         </div>
     </div>
+
     <div class="modal fade" id="cateringModal" tabindex="-1" aria-labelledby="toddlersLabel"
         aria-hidden="true">
         <div class="modal-dialog" role="document">
@@ -2409,10 +2431,48 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             </div>
         </div>
     </div>
+
+    <div class="modal fade" id="viewAttachmentModal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="toddlersLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Attachment
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4">
+                    <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object>
+                </div>
+            </div>
+        </div>
+    </div>
+
 </div>
 <script>
-    function chat() {
+    var flight_id;
+    $(document).ready(function(){
+        flight_id = document.getElementById('c_flight_id').value;
+    });
 
+
+    $(document).on('click','.viewAttachmentBtn',function(){
+        $(".attachmentObject").attr('data','');
+        $(".attachmentObject").attr('data',$(this).attr('file-path'));
+        $("#viewAttachmentModal").modal("show");
+    });
+
+    function scrollToBottom() {
+        var chatBox = $('.chat_body');
+        chatBox.scrollTop(chatBox[0].scrollHeight);
+    }
+
+    function chat() {
         var chat_message = document.getElementById('chat_message').value;
         var flight_id = document.getElementById('c_flight_id').value;
 
@@ -2428,9 +2488,19 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             },
             success: function(response) {
                 document.getElementById('chat_message').value = '';
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
-                // anyChange(flight_id);
-                // loadFlights();
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
+                get_chat(flight_id);
+                anyChange(flight_id);
+                loadFlights();
             },
             error: function() {
                 alert('An error occurred while sending chat.');
@@ -2438,10 +2508,8 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
     }
 
-
     function attach_send() {
-
-        var flight_id = document.getElementById('flight_id').value;
+        var flight_id = document.getElementById('attach_flight_id').value;
         var type = document.getElementById('type').value;
         var message_attach = document.getElementById('message_attach').value;
         var file_data = $('#file').prop('files')[0];
@@ -2462,6 +2530,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
+                $('#attchmentModal').modal('hide');
                 get_attach(flight_id);
             },
             error: function() {
@@ -2471,9 +2540,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     }
 
     function get_attach(flight_id) {
-
-        // var flight_id = document.getElementById('flight_id').value;
-
+        var flight_id = document.getElementById('flight_id').value;
         $.ajax({
             type: 'GET',
             url: 'flight-comm/get_attach',
@@ -2493,7 +2560,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
     }
 
-
     function get_chat(flight_id = "") {
         if (flight_id == "") {
             flight_id = $('#c_flight_id').val();
@@ -2508,15 +2574,25 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             },
             success: function(response) {
                 $('.chat-body').html(response);
-                setTimeout(function() {
-                    var chatBody = $('.chat-body');
-                    chatBody.scrollTop(chatBody.prop('scrollHeight'));
-                }, 100);
+                if(firstLoad == 0){
+                    setTimeout(function() {
+                        scrollToBottom();
+                    }, 50);
+                    firstLoad = 1;
+                }
             },
             error: function() {
                 console.log("error in getting chat");
             },
         });
+
+        return "get_chat";
+    }
+
+    function seenMessage(flight_id){
+        if (flight_id == "") {
+            flight_id = $('#c_flight_id').val();
+        }
 
         var msgCount = $("#msg-count-"+flight_id).text();
         if (msgCount && !isNaN(parseInt(msgCount)) && parseInt(msgCount) > 0) {
@@ -2539,110 +2615,93 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         }
     }
 
+    // Save Check In
+
+    var checkInFieldsArray  =   [];
+    $(document).ready(function(){
+
+        // checkInFieldsArray.push({ name: 'flight_id', value: flight_id });
+        $(document).on("change", "#ckin_staff", function() {
+            const ckinStaffArray = Array.from(this.selectedOptions);
+            const ckinStaff = ckinStaffArray.map(option => ({ id: option.value, name: option.text }));
+
+            const existingIndex = checkInFieldsArray.findIndex(field => field.name === 'ckin_staff');
+
+            if (existingIndex !== -1) {
+                checkInFieldsArray[existingIndex].value = JSON.stringify(ckinStaff);
+            } else {
+                checkInFieldsArray.push({ name: 'ckin_staff', value: JSON.stringify(ckinStaff) });
+            }
+        });
+
+        $(document).on("change", "#gate_staff", function() {
+            const gateStaffArray = Array.from(this.selectedOptions);
+            const gate_staff = gateStaffArray.map(option => ({ id: option.value, name: option.text }));
+
+            const existingIndex = checkInFieldsArray.findIndex(field => field.name === 'gate_staff');
+
+            if (existingIndex !== -1) {
+                checkInFieldsArray[existingIndex].value = JSON.stringify(gate_staff);
+            } else {
+                checkInFieldsArray.push({ name: 'gate_staff', value: JSON.stringify(gate_staff) });
+            }
+        });
+
+        $(document).on("change", "#spvr", function() {
+            const spvrArray = Array.from(this.selectedOptions);
+            const spvr = spvrArray.map(option => ({ id: option.value, name: option.text }));
+
+            const existingIndex = checkInFieldsArray.findIndex(field => field.name === 'spvr');
+
+            if (existingIndex !== -1) {
+                checkInFieldsArray[existingIndex].value = JSON.stringify(spvr);
+            } else {
+                checkInFieldsArray.push({ name: 'spvr', value: JSON.stringify(spvr) });
+            }
+        });
+
+        $(document).on("change",
+            "#cfg_capacity_a_ci, #cfg_capacity_c_ci, #cfg_capacity_j_ci, #cfg_capacity_w_ci, #cfg_capacity_s_ci, #cfg_capacity_y_ci, #cfg_capacity_m_ci, #aircraft_config_a, #aircraft_config_c, #aircraft_config_w, #aircraft_config_y1,#aircraft_config_y2, #gate_c_in, #stand_ci, #baggage_belt_ci, #ckin_secured, #secured_gate, #ckin_desk_no, #ckin_desk_used, #ckin_opened, #ckin_closed, #bdg_gate_opened, #bdg_gate_started, #bdg_gate_completed, #bdg_gate_closed, #spvr_remarks, #pax_a_booked, #pax_c_booked, #pax_w_booked, #pax_y_booked, #pax_inf_booked, #pax_a_actual, #pax_c_actual, #pax_w_actual, #pax_y_actual, #pax_inf_actual, #pax_jmp_actual, #pax_adults_actual, #pax_f_actual, #pax_ch_actual, #pax_inf_actual_pax, oa, #ob, #oc, #od, #oe, #cargo_pcs, #cargo, #baggage_pcs, #baggage, #mail_pcs, #mail, #eic_pcs, #eic, #transit_pcs, #transit,#flight_special,#flight_booking_status,#flight_schedule_info,#flight_docs_check,#flight_ramp,#flight_other, #pax_m_actual" ,
+            function() {
+                const fieldName = $(this).attr('name');
+                const fieldValue = $(this).val() || "";
+
+                const existingFieldIndex = checkInFieldsArray.findIndex(field => field.name === fieldName);
+
+                if (existingFieldIndex > -1) {
+                    checkInFieldsArray[existingFieldIndex].value = fieldValue;
+                } else {
+                    checkInFieldsArray.push({ name: fieldName, value: fieldValue });
+                }
+            });
+        });
+
+
     function check_in_save() {
-        var flight_id = document.getElementById('c_flight_id').value;
-        var gate = document.getElementById('gate_c_in').value;
-        var stand_ci = document.getElementById('stand_ci').value;
-        var baggage_belt_ci = document.getElementById('baggage_belt_ci').value;
+        checkInFieldsArray.push({ name: 'flight_id', value: flight_id });
 
-        var cfg_capacity_a_ci = document.getElementById('cfg_capacity_a_ci')?.value;
-        var cfg_capacity_c_ci = document.getElementById('cfg_capacity_c_ci')?.value;
-        var cfg_capacity_j_ci = document.getElementById('cfg_capacity_j_ci')?.value;
-        var cfg_capacity_w_ci = document.getElementById('cfg_capacity_w_ci')?.value;
-        var cfg_capacity_s_ci = document.getElementById('cfg_capacity_s_ci')?.value;
-        var cfg_capacity_y_ci = document.getElementById('cfg_capacity_y_ci')?.value;
-        var cfg_capacity_m_ci = document.getElementById('cfg_capacity_m_ci')?.value;
-
-
-        // var pos = document.getElementById('pos_c_in').value;
-        var ckin_desk_no = document.getElementById('ckin_desk_no').value;
-        if ($('#ckin_secured').is(':checked')) {
-            var ckin_secured = "Yes";
-        } else {
-            var ckin_secured = null;
-        }
-
-        if ($('#secured_gate').is(':checked')) {
-            var secured_gate = "Yes";
-        } else {
-            var secured_gate = null;
-        }
-        var ckin_desk_used = document.getElementById('ckin_desk_used').value;
-        var ckin_opened = document.getElementById('ckin_opened').value;
-        var ckin_closed = document.getElementById('ckin_closed').value;
-        var bdg_gate_opened = document.getElementById('bdg_gate_opened').value;
-        var bdg_gate_started = document.getElementById('bdg_gate_started').value;
-        var bdg_gate_completed = document.getElementById('bdg_gate_completed').value;
-        var bdg_gate_closed = document.getElementById('bdg_gate_closed').value;
-        var ckin_staff = document.getElementById('ckin_staff').value;
-        var gate_staff = document.getElementById('gate_staff').value;
-        var spvr = document.getElementById('spvr').value;
-        var flight_special = document.getElementById('flight_special').value;
-        var flight_booking_status = document.getElementById('flight_booking_status').value;
-        var flight_schedule_info = document.getElementById('flight_schedule_info').value;
-        var flight_docs_check = document.getElementById('flight_docs_check').value;
-        var flight_ramp = document.getElementById('flight_ramp').value;
-        var flight_other = document.getElementById('flight_other').value;
-        var spvr_remarks = document.getElementById('spvr_remarks').value;
-
-        //Booked Pax Begin
-        var pax_a_booked = document.getElementById('pax_a_booked').value;
-        var pax_c_booked = document.getElementById('pax_c_booked').value;
-        var pax_w_booked = document.getElementById('pax_w_booked').value;
-        var pax_y_booked = document.getElementById('pax_y_booked').value;
-        var pax_inf_booked = document.getElementById('pax_inf_booked').value;
-        //Booked Pax End
 
         $.ajax({
             type: 'POST',
             url: 'flight-comm/check_in_save',
-            data: {
-                flight_id: flight_id,
-                gate: gate,
-                stand_ci:stand_ci,
-                baggage_belt_ci:baggage_belt_ci,
-                cfg_capacity_a: cfg_capacity_a_ci,
-                cfg_capacity_j: cfg_capacity_j_ci,
-                cfg_capacity_s: cfg_capacity_s_ci,
-                cfg_capacity_c: cfg_capacity_c_ci,
-                cfg_capacity_w: cfg_capacity_w_ci,
-                cfg_capacity_y: cfg_capacity_y_ci,
-                cfg_capacity_m: cfg_capacity_m_ci,
+            data: checkInFieldsArray,
 
-                // pos: pos,
-                ckin_desk_no: ckin_desk_no,
-                ckin_secured: ckin_secured,
-                ckin_desk_used: ckin_desk_used,
-                secured_gate: secured_gate,
-                ckin_opened: ckin_opened,
-                ckin_closed: ckin_closed,
-                bdg_gate_opened: bdg_gate_opened,
-                bdg_gate_started: bdg_gate_started,
-                bdg_gate_completed: bdg_gate_completed,
-                bdg_gate_closed: bdg_gate_closed,
-                ckin_staff: ckin_staff,
-                gate_staff: gate_staff,
-                spvr: spvr,
-                spvr_remarks: spvr_remarks,
-                flight_other: flight_other,
-                flight_ramp: flight_ramp,
-                flight_docs_check: flight_docs_check,
-                flight_schedule_info: flight_schedule_info,
-                flight_booking_status: flight_booking_status,
-                flight_special: flight_special,
-
-                pax_a_booked: pax_a_booked,
-                pax_c_booked: pax_c_booked,
-                pax_w_booked: pax_w_booked,
-                pax_y_booked: pax_y_booked,
-                pax_inf_booked: pax_inf_booked,
-            },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
+                checkInFieldsArray = [];
+                // get_chat(flight_id);
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('error occured .');
@@ -2653,27 +2712,36 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
     function ssr_save() {
         var flight_id = document.getElementById('c_flight_id').value;
-        var ssr_name = document.getElementById('ssr_name').value;
-        var umnr = document.getElementById('umnr').value;
-        var vip = document.getElementById('vip').value;
-        var maas = document.getElementById('maas').value;
+
+        var ssrData = {};
+        $('.ssr_field input').each(function () {
+            var fieldId = $(this).attr('id');
+            var fieldValue = $(this).val();
+            ssrData[fieldId] = fieldValue;
+        });
 
         $.ajax({
             type: 'POST',
             url: 'flight-comm/ssr_save',
             data: {
                 flight_id: flight_id,
-                ssr_name: ssr_name,
-                umnr: umnr,
-                vip: vip,
-                maas: maas,
+                ssr_fields: ssrData,
             },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
+                // get_chat(flight_id);
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('error occured .');
@@ -2708,8 +2776,16 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('error occured .');
@@ -2720,6 +2796,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     function dsr_save() {
 
         var flight_id = document.getElementById('c_flight_id').value;
+        var flight_no = document.getElementById('flight_no').value;
         var doi = document.getElementById('doi').value;
         var date = document.getElementById('date').value;
         var pax_name = document.getElementById('pax_name').value;
@@ -2734,6 +2811,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             url: 'flight-comm/dsr_save',
             data: {
                 flight_id: flight_id,
+                flight_no: flight_no,
                 doi: doi,
                 date: date,
                 pax_name: pax_name,
@@ -2747,8 +2825,28 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
+
+                // Clear all form fields
+
+                $('#flight_no').val('').trigger('change');
+                document.getElementById('doi').value = '';
+                document.getElementById('date').value = '';
+                document.getElementById('pax_name').value = '';
+                $('#currency').val('').trigger('change');
+                document.getElementById('amount').value = '';
+                document.getElementById('pnr').value = '';
+                $('#fop').val('').trigger('change');
+                $('#service_type').val('').trigger('change');
             },
             error: function() {
                 alert('error occured .');
@@ -2757,7 +2855,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     }
 
     function fhr_save() {
-
         var flight_id = document.getElementById('c_flight_id').value;
         var missed_artsg = document.getElementById('missed_artsg').value;
         var delay_explanation = document.getElementById('delay_explanation').value;
@@ -2784,8 +2881,25 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
+
+                document.getElementById('missed_artsg').value = '';
+                document.getElementById('delay_explanation').value ='';
+                document.getElementById('checkin_issue').value ='';
+                document.getElementById('ramp').value = '';
+                document.getElementById('safety').value ='';
+                document.getElementById('other').value='';
+                document.getElementById('invol_denied_boarding').value='';
+
             },
             error: function() {
                 alert('error occured .');
@@ -2796,133 +2910,127 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     function occ_save() {
 
         var flight_id = document.getElementById('c_flight_id').value;
-        var date = document.getElementById('date').value;
-        var airline = document.getElementById('airline').value;
-        var airport = document.getElementById('airport').value;
-        var type_departure_arrival = document.getElementById('type_departure_arrival').value;
+        var from = document.getElementById('occ_from').value;
+        var to = document.getElementById('occ_to').value;
+        var airline_id = document.getElementById('occ_airline_id').value;
+
+        var flightNoSelect = document.getElementById('occ_flight_no_id');
+        var selectedflightNo = Array.from(flightNoSelect.selectedOptions).map(option => option.value);
+
+        var airportSelect = document.getElementById('occ_airport_id');
+        var selectedAirports = Array.from(airportSelect.selectedOptions).map(option => option.value);
+
+        var type_departure_arrival = document.getElementById('occ_type').value;
+
         var broadcast_message = document.getElementById('broadcast_message').value;
 
+
+
+        // AJAX Request
         $.ajax({
             type: 'POST',
             url: 'flight-comm/occ_save',
             data: {
                 flight_id: flight_id,
-                date: date,
-                airline: airline,
-                airport: airport,
-                type_departure_arrival: type_departure_arrival,
+                // date: date,
+                from : from,
+                to : to,
+                airline:airline_id , // Corrected
+                airport: selectedAirports, // Corrected
+                type: type_departure_arrival,
+                flight_no : selectedflightNo,
                 broadcast_message: broadcast_message,
             },
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
+                // document.getElementById('occ_date').value ='';
+                document.getElementById('occ_from').value ='';
+                document.getElementById('occ_to').value ='';
+                $('#occ_airline_id').multiselect('reset');
+                $('#occ_airport_id').multiselect('reset');
+                $('#occ_type').val('').trigger('change');
+                document.getElementById('broadcast_message').value = '';
+
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
-            error: function() {
-                alert('error occured .');
+            error: function(xhr, status, error) {
+                console.error('Error:', error);
+                alert('An error occurred while saving.');
             },
         });
     }
 
+
+
+    var ptsFieldsArray  =   [];
+    $(document).ready(function(){
+        $(document).on("change","#jetway_steps, #jetway_on, #back_steps_used, #first_pax_off,#final_walk_around, #last_pax_off, #clearners_off_board, #fueling_start, #fueling_completed, #gate_open, #crew_at_gate, #first_pax_on_board, #last_pax_on_board, #first_bag_loaded, #last_bag_loaded, #bag_search_started, #bag_search_finished, #loadsheet_on_board,#all_doors_closed,#jetway_steps_off, #tug_connected, #pilot_headset, #ready_to_go, #pushback, #cabin_bags_at_checkin, #cabin_bags_at_gate, #all_doors_and_panels_are_closed, #ckin_open, #ckin_closed, #accepted_pax, #boarding_start_time, #pre_boarding_started, #first_pax_boarding_at_gate, #last_pax_boarding_at_gate, #gate_bags_collects_by_loading_team, #mhb_ahl, #mhb_ohd, #mhb_dhr,#clearners_on_board",function(){
+
+            const fieldName = $(this).attr('name');
+
+            let fieldValue;
+            if ($(this).is(':checkbox')) {
+                // If it's a checkbox, check if it is checked and set value to 1 or 0
+                fieldValue = $(this).is(':checked') ? 'Yes' : 'No';
+
+                // Check if the field already exists in the array
+                const existingFieldIndex = ptsFieldsArray.findIndex(field => field.name === fieldName);
+
+                if (existingFieldIndex > -1) {
+                    ptsFieldsArray[existingFieldIndex].value = fieldValue;
+                } else {
+                    ptsFieldsArray.push({ name: fieldName, value: fieldValue });
+                }
+            } else {
+                // Handle other input fields
+                fieldValue = $(this).val();
+
+                const existingFieldIndex = ptsFieldsArray.findIndex(field => field.name === fieldName);
+
+                if (existingFieldIndex > -1) {
+                    ptsFieldsArray[existingFieldIndex].value = fieldValue;
+                } else {
+                    ptsFieldsArray.push({ name: fieldName, value: fieldValue });
+                }
+            }
+
+        });
+    });
+
     function pts_save() {
-
-        var flight_id = document.getElementById('c_flight_id').value;
-
-        var utc_or_local = document.getElementById('utc_or_local').value;
-        var jetway_steps = document.getElementById('jetway_steps').value;
-        var jetway_on = document.getElementById('jetway_on').value;
-        var back_steps_used = document.getElementById('back_steps_used').value;
-        var first_pax_off = document.getElementById('first_pax_off').value;
-        var last_pax_off = document.getElementById('last_pax_off').value;
-        var clearners_on_board = document.getElementById('clearners_on_board').value;
-        var clearners_off_board = document.getElementById('clearners_off_board').value;
-        var fueling_start = document.getElementById('fueling_start').value;
-        var fueling_completed = document.getElementById('fueling_completed').value;
-        var gate_open = document.getElementById('gate_open').value;
-        var crew_at_gate = document.getElementById('crew_at_gate').value;
-        var boarding_start_time = document.getElementById('boarding_start_time').value;
-        var pre_boarding_started = document.getElementById('pre_boarding_started').value;
-        var first_pax_boarding_at_gate = document.getElementById('first_pax_boarding_at_gate').value;
-        var last_pax_boarding_at_gate = document.getElementById('last_pax_boarding_at_gate').value;
-        var first_pax_on_board = document.getElementById('first_pax_on_board').value;
-        var last_pax_on_board = document.getElementById('last_pax_on_board').value;
-        var accepted_pax = document.getElementById('accepted_pax').value;
-        var first_bag_loaded = document.getElementById('first_bag_loaded').value;
-        var last_bag_loaded = document.getElementById('last_bag_loaded').value;
-        var gate_bags_collects_by_loading_team = document.getElementById('gate_bags_collects_by_loading_team').value;
-        var bag_search_started = document.getElementById('bag_search_started').value;
-        var bag_search_finished = document.getElementById('bag_search_finished').value;
-        var loadsheet_on_board = document.getElementById('loadsheet_on_board').value;
-        var all_doors_closed = document.getElementById('all_doors_closed').value;
-        var jetway_steps_off = document.getElementById('jetway_steps_off').value;
-        var tug_connected = document.getElementById('tug_connected').value;
-        var final_walk_around = document.getElementById('final_walk_around').value;
-        var pilot_headset = document.getElementById('pilot_headset').value;
-        var ready_to_go = document.getElementById('ready_to_go').value;
-        var pushback = document.getElementById('pushback').value;
-        var cabin_bags_at_checkin = document.getElementById('cabin_bags_at_checkin').value;
-        var cabin_bags_at_gate = document.getElementById('cabin_bags_at_gate').value;
-        var all_doors_and_panels_are_closed = document.getElementById('all_doors_and_panels_are_closed').value;
-        var ckin_open = document.getElementById('ckin_open').value;
-        var ckin_closed = document.getElementById('ckin_closed_pts').value; //id changed for pts
-        var mhb_ahl = document.getElementById('mhb_ahl_pts').value; //id changed for pts
-        var mhb_ohd = document.getElementById('mhb_ohd_pts').value;
-        var mhb_dhr = document.getElementById('mhb_dhr_pts').value;
+        ptsFieldsArray.push({ name: 'flight_id', value: flight_id });
 
         $.ajax({
             type: 'POST',
             url: 'flight-comm/pts_save',
-            data: {
-                flight_id: flight_id,
-                utc_or_local: utc_or_local,
-                jetway_steps: jetway_steps,
-                jetway_on: jetway_on,
-                back_steps_used: back_steps_used,
-                first_pax_off: first_pax_off,
-                last_pax_off: last_pax_off,
-                clearners_on_board: clearners_on_board,
-                clearners_off_board: clearners_off_board,
-                fueling_start: fueling_start,
-                fueling_completed: fueling_completed,
-                gate_open: gate_open,
-                crew_at_gate: crew_at_gate,
-                boarding_start_time: boarding_start_time,
-                pre_boarding_started: pre_boarding_started,
-                first_pax_boarding_at_gate: first_pax_boarding_at_gate,
-                last_pax_boarding_at_gate: last_pax_boarding_at_gate,
-                first_pax_on_board: first_pax_on_board,
-                last_pax_on_board: last_pax_on_board,
-                accepted_pax: accepted_pax,
-                first_bag_loaded: first_bag_loaded,
-                last_bag_loaded: last_bag_loaded,
-                gate_bags_collects_by_loading_team: gate_bags_collects_by_loading_team,
-                bag_search_started: bag_search_started,
-                bag_search_finished: bag_search_finished,
-                loadsheet_on_board: loadsheet_on_board,
-                all_doors_closed: all_doors_closed,
-                jetway_steps_off: jetway_steps_off,
-                tug_connected: tug_connected,
-                final_walk_around: final_walk_around,
-                pilot_headset: pilot_headset,
-                ready_to_go: ready_to_go,
-                pushback: pushback,
-                cabin_bags_at_checkin: cabin_bags_at_checkin,
-                cabin_bags_at_gate: cabin_bags_at_gate,
-                all_doors_and_panels_are_closed: all_doors_and_panels_are_closed,
-                ckin_open: ckin_open,
-                ckin_closed: ckin_closed,
-                mhb_ahl: mhb_ahl,
-                mhb_ohd: mhb_ohd,
-                mhb_dhr: mhb_dhr
-            },
+            data : ptsFieldsArray,
+
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
             success: function(response) {
-                console.log(response);
+                ptsFieldsArray = [];
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
                 get_chat(flight_id);
+                seenMessage(flight_id);
+                get_attach(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('Error occurred.');
@@ -2930,94 +3038,58 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
     }
 
-    function trc_save() {
+    /*
+    FOR TRC
+    */
+        var trcFieldsArray  =   [];
+        $(document).ready(function(){
+            $(document).on("change","#aircraft_type_id_trc, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",function(){
+                const fieldName = $(this).attr('name');
+                const fieldValue = $(this).val();
 
-        var flight_id = document.getElementById('c_flight_id').value;
+                const existingFieldIndex = trcFieldsArray.findIndex(field => field.name === fieldName);
 
-        var name = document.getElementById('name').value;
-        var gate_trc = document.getElementById('gate_trc').value;
-        var pos_trc = document.getElementById('pos_trc').value;
-        var remarks = document.getElementById('remarks').value;
-        var crew = document.getElementById('crew').value;
-        var pantry = document.getElementById('pantry').value;
-        // var uplifted = document.getElementById('uplifted').value??"";
-        var captain = document.getElementById('captain').value??"";
-        var dow = document.getElementById('dow').value;
-        var doi_trc = document.getElementById('doi_trc').value;
-        var mtow = document.getElementById('mtow').value;
-        var rtow = document.getElementById('rtow').value;
-        var taxi = document.getElementById('taxi').value;
-        var block = document.getElementById('block').value;
-        // var altn = document.getElementById('altn').value;
-        // var take_off = document.getElementById('take_off').value;
-        var trip = document.getElementById('trip').value;
-        var eet = document.getElementById('eet').value;
-
-        var dest = document.getElementById('dest').value;
-        var pos_2 = document.getElementById('pos_2').value;
-        var lr = document.getElementById('lr').value;
-        var content = document.getElementById('content').value;
-        var uld_id = document.getElementById('uld_id').value;
-        var owner = document.getElementById('owner').value;
-        var pcs = document.getElementById('pcs').value;
-        var wt = document.getElementById('wt').value;
-        var vr = document.getElementById('vr').value;
-        var noctoc = document.getElementById('noctoc').value;
-        var details = document.getElementById('details').value;
-        var stand_trc = document.getElementById('stand_trc').value;
-        var baggage_belt_trc = document.getElementById('baggage_belt_trc').value;
-        var tof_fuel = document.getElementById('tof_fuel').value;
-
-        $.ajax({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            type: 'POST',
-            url: 'flight-comm/trc_save',
-            data: {
-                flight_id: flight_id,
-                name: name,
-                remarks: remarks,
-                crew: crew,
-                pantry: pantry,
-                // uplifted: uplifted,
-                captain: captain,
-                dow: dow,
-                doi_trc: doi_trc,
-                mtow: mtow,
-                rtow: rtow,
-                taxi: taxi,
-                block: block,
-                // altn: altn,
-                // take_off: take_off,
-                trip: trip,
-                eet: eet,
-                dest: dest,
-                pos_2: pos_2,
-                lr: lr,
-                content: content,
-                uld_id: uld_id,
-                owner: owner,
-                pcs: pcs,
-                wt: wt,
-                vr: vr,
-                noctoc: noctoc,
-                details: details,
-                gate_trc: gate_trc,
-                pos_trc: pos_trc,
-                stand: stand_trc,
-                baggage_belt: baggage_belt_trc,
-                tof_fuel: tof_fuel,
-            },
-            success: function(response) {
-                console.log(response);
-                get_chat(flight_id);
-            },
-            error: function() {
-                alert('Error occurred.');
-            },
+                if (existingFieldIndex > -1) {
+                    trcFieldsArray[existingFieldIndex].value = fieldValue;
+                } else {
+                    trcFieldsArray.push({ name: fieldName, value: fieldValue });
+                }
+            });
         });
-    }
+
+        function trc_save() {
+            trcFieldsArray.push({ name: 'flight_id', value: flight_id });
+            $.ajax({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                type: 'POST',
+                url: 'flight-comm/trc_save',
+                data : trcFieldsArray,
+
+                success: function(response) {
+                    trcFieldsArray = [];
+                    if(response.status == 'success'){
+                        if (loadChatsInterval) {
+                            clearInterval(loadChatsInterval);
+                        }
+                        firstLoad = 0;
+                        get_chat(flight_id);
+                        seenMessage(flight_id);
+                        get_attach(flight_id);
+                        loadChatsInterval = setInterval(function() {
+                            get_chat(flight_id);
+                        }, 5000);
+                    }
+                },
+                error: function() {
+                    alert('Error occurred.');
+                },
+            });
+        }
+    /*
+    FOR TRC
+    */
 
     $(".kt_datepicker_8").flatpickr({
         enableTime: true,
@@ -3041,16 +3113,16 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         $('.getTimeButton').click(function() {
             const utcTime = getCurrentUTCTime();
             let parentDiv = $(this).parent();
-            parentDiv.find('.utcTimeInput').val(utcTime);
+            parentDiv.find('.utcTimeInput').val(utcTime).change();
         });
 
 
         $("#toggleTabButton").click(function() {
             if($(".chat_body").hasClass('h-400px')){
                 $(".chat_body").removeClass('h-400px');
-                $(".chat_body").addClass('h-200px');
+                $(".chat_body").addClass('h-100px');
             } else {
-                $(".chat_body").removeClass('h-200px');
+                $(".chat_body").removeClass('h-100px');
                 $(".chat_body").addClass('h-400px');
             }
 

@@ -79,6 +79,7 @@
             paging: true,
             pageLength: 500,
             lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            dom: 'lfrtip',
             fixedHeader: true,
             scrollX: true,   // Enable horizontal scrolling
             fixedColumns: {
@@ -121,10 +122,10 @@
 
         });
 
-
         $('#search-input').on('keyup', function() {
             staffList.search($('#search-input').val()).draw();
         });
     });
+
 </script>
 @endpush

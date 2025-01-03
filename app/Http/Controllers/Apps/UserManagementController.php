@@ -14,11 +14,14 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Password; // Add this at the top if not included
 use Illuminate\Support\Facades\Mail;     // For sending email
 use App\Mail\ResetPasswordEmail;
+use App\Models\Admin\Department;
+use App\Models\BlockedIP;
 use App\Models\Module;
 use Flasher\Laravel\Facade\Flasher;
 use Illuminate\Support\Facades\Auth;
 use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role as ModelsRole;
+use Illuminate\Support\Facades\Session;
 
 class UserManagementController extends Controller
 {
@@ -30,19 +33,61 @@ class UserManagementController extends Controller
         return $dataTable->render('pages.apps.user-management.users.list');
     }
 
-    public function userAdminList()
+    // public function userAdminList()
+    // {
+    //     $departments = Department::all();
+    //     $roles = ModelsRole::all();
+    //     $employees = Employee::with('staffcompany')
+    //         ->with(['branch', 'department', 'designation', 'user'])
+    //         ->get();
+
+    //     $filteredRoles = $roles->filter(function ($role) {
+    //         return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name);
+    //     });
+
+    //     return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles' , 'departments'));
+    // }
+    public function userAdminList(Request $request)
     {
+        $departments = Department::all();
         $roles = ModelsRole::all();
-        $employees = Employee::with('staffcompany')
-            ->with(['branch', 'department', 'designation', 'user'])
-            ->get();
+
+        // Filter roles to exclude specific patterns
+        // $filteredRoles = $roles->filter(function ($role) {
+        //     return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name);
+        // });
 
         $filteredRoles = $roles->filter(function ($role) {
-            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name);
+            return !preg_match('/ [A-Za-z]+ [A-Za-z]+$/', $role->name) && $role->name !== 'Super Admin';
         });
 
-        return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles'));
+        // Query employees with filters
+        $employees = Employee::with(['staffcompany', 'branch', 'department', 'designation', 'user'])
+            ->when($request->employee_first_name, function ($query, $firstName) {
+                return $query->where('first_name', 'LIKE', "%$firstName%");
+            })
+            ->when($request->employee_last_name, function ($query, $lastName) {
+                return $query->where('last_name', 'LIKE', "%$lastName%");
+            })
+            ->when($request->department, function ($query, $department) {
+                return $query->where('department_id', $department);
+            })
+            ->when($request->employee_role, function ($query, $roleId) use ($roles) {
+                // Fetch the role name based on the selected ID
+                $role = $roles->firstWhere('id', $roleId);
+                if ($role) {
+                    return $query->whereHas('user', function ($userQuery) use ($role) {
+                        $userQuery->where('type', $role->name);
+                    });
+                }
+            })
+            ->get();
+
+        return view('pages.apps.user-management.users.list', compact('employees', 'filteredRoles', 'departments'));
     }
+
+
+
 
     public function getRolePermissions(Request $request)
     {
@@ -186,58 +231,121 @@ class UserManagementController extends Controller
         ]);
     }
 
+
+
+
+    // public function updateUserType(Request $request, $id)
+    // {
+    //     $employee = Employee::findOrFail($id);
+    //     $selectedAction = $request->input('user_actions');
+
+    //     $roleId = $request->input('privilege');
+    //     $permissions = $request->input('permissions', []);
+    //     dd($selectedAction . ' Reqyest get ' . $request . ' Emplouee get  ' . $employee);
+
+    //     // Remove invalid permissions like NaN or null
+    //     $permissions = array_filter($permissions, function ($permission) {
+    //         return is_numeric($permission) && Permission::find($permission);
+    //     });
+
+    //     $role = Role::find($roleId);
+    //     if (!$role) {
+    //         Flasher::addError('Invalid role selected.');
+    //         return response()->json(['success' => false, 'flash' => true]);
+    //     }
+
+    //     $newRoleName = $request->input('new_role_name');
+    //     $user = $employee->user;
+
+    //     if ($selectedAction) {
+    //         return $this->handleSpecialActions($employee, $selectedAction, $request);
+    //     }
+
+    //     $currentPermissions = $role->permissions->pluck('id')->toArray();
+
+    //     $permissionsChanged = !(
+    //         empty(array_diff($permissions, $currentPermissions)) &&
+    //         empty(array_diff($currentPermissions, $permissions))
+    //     );
+
+    //     if (!$permissionsChanged) {
+    //         $user->type = $role->name;
+    //         $user->syncRoles([$role->name]);
+    //         $user->save();
+
+    //         Flasher::addSuccess('Existing role assigned successfully.');
+    //         return response()->json(['success' => true, 'flash' => true]);
+    //     }
+
+
+    //     $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
+    //     $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
+
+    //     $newRole->syncPermissions(array_merge($currentPermissions, $permissions));
+
+    //     $user->type = $role->name;
+    //     $user->syncRoles([$newRole->name]);
+    //     $user->save();
+
+    //     Flasher::addSuccess('New role created and assigned successfully.');
+    //     return response()->json([
+    //         'success' => true,
+    //         'flash' => true,
+    //         'role' => $role->name,
+    //         'permissions' => $permissions,
+    //     ]);
+    // }
     public function updateUserType(Request $request, $id)
     {
         $employee = Employee::findOrFail($id);
-        $selectedAction = $request->input('action');
         $roleId = $request->input('privilege');
         $permissions = $request->input('permissions', []);
-
-
-        // Remove invalid permissions like NaN or null
+    
+        // Ensure permissions are valid
         $permissions = array_filter($permissions, function ($permission) {
             return is_numeric($permission) && Permission::find($permission);
         });
-
+        $permissions = $permissions ?: []; // Default to empty array
+    
+        // Validate role
+        if (!$roleId) {
+            Flasher::addError('No valid role selected.');
+            return response()->json(['success' => false, 'flash' => true]);
+        }
+    
         $role = Role::find($roleId);
         if (!$role) {
             Flasher::addError('Invalid role selected.');
             return response()->json(['success' => false, 'flash' => true]);
         }
-
-        $newRoleName = $request->input('new_role_name');
-        $user = $employee->user;
-
-        if ($selectedAction) {
-            return $this->handleSpecialActions($employee, $selectedAction, $request);
-        }
-
+    
+        // Check if permissions have changed
         $currentPermissions = $role->permissions->pluck('id')->toArray();
-
-        $permissionsChanged = !(
-            empty(array_diff($permissions, $currentPermissions)) &&
-            empty(array_diff($currentPermissions, $permissions))
-        );
-
+        $permissionsChanged = !empty(array_diff($permissions, $currentPermissions)) ||
+            !empty(array_diff($currentPermissions, $permissions));
+    
         if (!$permissionsChanged) {
+            $user = $employee->user;
             $user->type = $role->name;
             $user->syncRoles([$role->name]);
             $user->save();
-
+    
             Flasher::addSuccess('Existing role assigned successfully.');
             return response()->json(['success' => true, 'flash' => true]);
         }
-
-
+    
+        // Create a new dynamic role if permissions changed
         $dynamicRoleName = $role->name . ' ' . $employee->first_name . ' ' . $employee->last_name;
         $newRole = Role::firstOrCreate(['name' => $dynamicRoleName]);
-
-        $newRole->syncPermissions(array_merge($currentPermissions, $permissions));
-
+        
+        // Use only the new permissions instead of merging with current permissions
+        $newRole->syncPermissions($permissions);
+    
+        $user = $employee->user;
         $user->type = $role->name;
         $user->syncRoles([$newRole->name]);
         $user->save();
-
+    
         Flasher::addSuccess('New role created and assigned successfully.');
         return response()->json([
             'success' => true,
@@ -247,16 +355,39 @@ class UserManagementController extends Controller
         ]);
     }
 
+    public function handleUserAction(Request $request, $id)
+    {
+        $employee = Employee::findOrFail($id);
+        $selectedAction = $request->input('user_actions');
+
+        if (!$selectedAction) {
+            Flasher::addError('No action selected.');
+            return response()->json(['success' => false, 'flash' => true]);
+        }
+
+        return $this->handleSpecialActions($employee, $selectedAction, $request);
+    }
 
 
     private function handleSpecialActions($employee, $action, $request)
     {
+        // dd($employee . '  '. $action . '  '. $request);
         if ($action === 'Reset password') {
-            $this->resetPassword($employee);
-            Flasher::addSuccess('Password reset email sent successfully.');
+            try {
+                $this->resetPassword($employee);
+                Flasher::addSuccess('Password reset email sent successfully.');
+            } catch (\Exception $e) {
+                Flasher::addError($e->getMessage());
+                return response()->json(['success' => false, 'message' => $e->getMessage()]);
+            }
         } elseif ($action === 'Delete session') {
-            $this->deleteUserSessions($employee);
-            Flasher::addSuccess('User logged out from all sessions.');
+            try {
+                $this->deleteUserSessions($employee);
+                Flasher::addSuccess('User logged out from all sessions successfully.');
+            } catch (\Exception $e) {
+                Flasher::addError($e->getMessage());
+                return response()->json(['success' => false, 'message' => $e->getMessage()]);
+            }
         } elseif ($action === 'Block IP') {
             $this->blockUserIp($employee, $request);
             Flasher::addSuccess('User IP blocked successfully.');
@@ -275,24 +406,57 @@ class UserManagementController extends Controller
 
         return response()->json(['success' => true, 'flash' => true]);
     }
-
-
-
-
-
-
-    public function viewUserLog($userId)
+    private function resetPassword($employee)
     {
-        $logs = DB::table('user_logs')
-            ->where('user_id', $userId)
-            ->orderBy('created_at', 'desc')
-            ->get();
+        if (!$employee->user || !$employee->user->email) {
+            throw new \Exception('User or email not found.');
+        }
 
-        return view('pages.user-logs', compact('logs'));
+        // Use Laravel's Password Reset functionality
+        \Password::broker()->sendResetLink(['email' => $employee->user->email]);
+    }
+
+    private function deleteUserSessions($employee)
+    {
+        $user = $employee->user;
+
+        if ($user) {
+            // Delete only sessions belonging to the specific user
+            DB::table('sessions')->where('user_id', $user->id)->delete();
+
+            return true;
+        }
+
+        throw new \Exception("User not found.");
+    }
+
+    private function blockUserIp($employee, $request)
+    {
+        $ipAddress = $request->ip(); // Fetch current IP address (you can adjust if needed)
+
+        // Check if the IP is already blocked
+        if (BlockedIP::where('ip_address', $ipAddress)->exists()) {
+            throw new \Exception("This IP is already blocked.");
+        }
+
+        // Save the IP to the database
+        BlockedIP::create([
+            'user_id' => $employee->user->id,
+            'ip_address' => $ipAddress
+        ]);
+        return true;
     }
 
 
-
+    public function showUserLogs($id)
+    {
+        $logs = DB::table('user_logs')
+            ->where('user_id', $id)
+            ->orderBy('created_at', 'desc')
+            ->get();
+    
+        return view('pages.user-logs', compact('logs'));
+    }
 
     /**
      * Show the form for creating a new resource.

@@ -40,7 +40,7 @@
                             <option value="" disabled selected>Select Airport</option>
                             @forelse($airport1 as $airport)
                                 <option value="{{$airport->iata_code}}">
-                                    {{ $airport->icao_code }}  | {{ $airport->iata_code }}
+                                    {{ $airport->iata_code }}  | {{ $airport->icao_code }}
                             </option> @empty
                                 <option value="" disabled>No airports available</option>
                             @endforelse
@@ -48,7 +48,7 @@
                     </div>
                     <div class="col mx-4 mt-4 ">
                         <div>
-                            <label class=" fs-7 my-0 ms-lg-9">From</label>
+                            <label class=" fs-7 my-0 ms-2">From</label>
                         </div>
                         <div class="d-flex">
                             <input id="fromDate" class="datepicker input rounded h-25px ms-2" name="fromDate">
@@ -119,22 +119,9 @@
         </div>
         @endif
     </div>
-    <div class="row">
-
-    </div>
 </div>
 <div class="row mt-2">
-    <div class="col searchCol ps-14">
-        <div class="d-flex align-items-center position-relative">
-            <i  >
-                <span class="path1"></span>
-                <span class="path2"></span>
-            </i>
-            <input type="text" data-kt-docs-table-filter="search" id="airlineFhrSearch" name="datatables-search"
-                 class="input rounded py-2 w-250px ps-4" placeholder="Search" fdprocessedid="1ijwd">
-        </div>
-    </div>
-    <div class="col-sm-5 mt-1 pe-10">
+    <div class="col-12 mt-1 pe-2">
         <div class="d-flex justify-content-end exportBtns">
             <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                 data-kt-menu-placement="bottom-end" fdprocessedid="5ytvr9">
@@ -294,11 +281,17 @@
 
             const fhrTable = $('#airlineFHRTable').DataTable({
                 processing: true,
-                paging: true,
-                pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                    fixedHeader: true,
-                     scrollX: true,   // Enable horizontal scrolling
+                        serverSide: true,
+                        searching: true,
+                        enableExport: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [
+                            [10, 25, 50, 100, 500, -1],
+                            [10, 25, 50, 100, 500, "All"]
+                        ],
+                        dom: 'lfrtip',
+                        scrollX: true,
                     fixedColumns: {
                         leftColumns: 2,
                     },
@@ -370,12 +363,6 @@
                     },
                 ],
             });
-
-            // Trigger table reload on search button click
-            $('#generate_fhr').on('click', function () {
-                fhrTable.ajax.reload();
-            });
-
             $('#reset_fhr').on('click', function () {
                 $('#airport_field').val('');
                 $('#fromDate').val('');

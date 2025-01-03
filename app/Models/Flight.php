@@ -169,7 +169,7 @@ class Flight extends Model
     {
         return $this->hasOne(FlightSequence::class, 'flight_id');
     }
-    
+
     public function departureAirport()
     {
         return $this->belongsTo(Airport::class, 'departure_airport_id');

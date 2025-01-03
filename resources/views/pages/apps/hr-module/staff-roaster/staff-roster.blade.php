@@ -87,7 +87,7 @@
                                         <option value="">Select Airport</option>
                                         @foreach ($airports as $airport)
                                             <option value="{{ $airport->id }}">
-                                                {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                                                {{ $airport->iata_code }}  | {{ $airport->icao_code }}
                                             </option>
                                         @endforeach
                                     </select>
@@ -1154,6 +1154,6 @@
             document.getElementById("airlineTabList").style.display = "none";
         </script>
 
-        
+
     @endpush
 </x-fullscreen-layout>

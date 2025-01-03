@@ -9,7 +9,7 @@ class Chat extends Model
 {
     use HasFactory;
 
-    protected $fillable=['flight_id','message','sender_id','attachment','type','file_name','other'];
+    protected $fillable=['flight_id','message','sender_id','attachment','type','file_name','other','message_from'];
     /**
      * Get the user that owns the Chat
      *

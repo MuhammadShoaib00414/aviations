@@ -1,33 +1,16 @@
 <div class="add-search row align-items-center mt-md-1">
-    <div class="delete-data fw-medium fs-5 dc-desk row align-items-baseline">
-        <div class="w-100 d-flex h-lg-30px ms-lg-7">
-            <div class="col-sm-1 w-115px ps-1 d-flex">
-                <input
-                    class=" border border-1 border-black mt-3 me-2 select-all-checkbox h-15px w-15px "
-                    type="checkbox" id="selectAllCheckbox" aria-label="Select All">
-                <label class="mt-2">Select All</label>
-            </div>
-            <div class="col-sm-4 ps-1 mt-2">
-                <button type="button" class="deleteBtn rounded fs-7 py-1">Cancel selected flights</button>
-                <button type="button" class="blueBtn rounded fs-7 py-1">Restore selected flights</button>
-            </div>
-
-        </div>
-    </div>
-
     <div class="row mt-2 pe-0">
-        <div class=" ms-7 col ms-0 searchCol">
-            <div class="d-flex align-items-center position-relative my-1">
-                <i  >
-                    <span class="path1"></span>
-                    <span class="path2"></span>
-                </i>
-                <input type="text" data-kt-docs-table-filter="search" id="live-flight-search" name="live-flight-search"  class="input rounded py-2 w-250px ps-4" placeholder="Filter ">
-            </div>
+        <div class="col-sm-6 ps-6 d-flex align-items-center">
+            <input
+                class=" border border-1 border-black me-2 select-all-checkbox h-15px w-15px"
+                flight-for="Remove" type="checkbox" id="selectAllCheckbox" aria-label="Select All">
+            <label class="fs-5 mt-n3" for="selectAllCheckbox">Select All</label>
+            <button type="button" class="blueBtn rounded h-30px fs-7 py-1 ms-9">Restore selected flights</button>
+            <button type="button" class="deleteBtn rounded h-30px fs-7 py-1 ms-4">Cancel selected flights</button>
         </div>
-        <div class="col-sm-5 mt-1 m-t-1 pe-lg-8">
+        <div class="col-sm-6 mt-1 m-t-1 pe-0">
             <div class="d-flex justify-content-end exportBtns">
-                    <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
+                <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
                     data-kt-menu-placement="bottom-end">
                     <i class="ki-duotone ki-exit-up fs-2">
                         <span class="path1"></span>
@@ -35,7 +18,8 @@
                     </i>
                     Export
                 </button>
-                <div id="kt_datatable_export_menu" class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                <div id="kt_datatable_export_menu"
+                    class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
                     data-kt-menu="true">
                     <div class="menu-item px-3">
                         <a href="#" class="menu-link px-3" data-kt-export="copy">Copy to
@@ -72,8 +56,8 @@
                             <section class="mb-10">
                                 <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                 <div class="d-flex flex-column flex-wrap fw-semibold">
-                                    <select class="form-select form-select-sm form-select-solid"
-                                        name="filter_status" id="filter_status">
+                                    <select class="form-select form-select-sm form-select-solid" name="filter_status"
+                                        id="filter_status">
                                         <option selected="" value="Y">Online</option>
                                         <option value="N">Offline</option>&gt;
                                     </select>
@@ -81,12 +65,9 @@
                             </section>
 
                             <div class="d-flex justify-content-end">
-                                <button
-                                    class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                    data-kt-menu-dismiss="true"
-                                    data-kt-docs-table-filter="reset">Reset</button>
-                                <button class="btn-filter-apply btn btn-sm btn-primary"
-                                    data-kt-menu-dismiss="true"
+                                <button class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
+                                    data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset</button>
+                                <button class="btn-filter-apply btn btn-sm btn-primary" data-kt-menu-dismiss="true"
                                     data-kt-docs-table-filter="filter">Apply</button>
                             </div>
                         </div>
@@ -96,6 +77,7 @@
         </div>
     </div>
 </div>
+
 
 <div class="data-table table-responsive align-middle tableStandard">
     <table class="table dataTable align-middle" id="kt_table_manual_created_flights">
@@ -169,108 +151,185 @@
 </div>
 
 @push('scripts')
-<script>
-    $(document).on('click','#manualCreatedFlightsTab',function(){
-        loadManualCreatedlights();
-    });
+    <script>
+        $(document).on('click', '#manualCreatedFlightsTab', function() {
+            loadManualCreatedlights();
+        });
 
-    function loadManualCreatedlights(){
-        if ($.fn.DataTable.isDataTable('#kt_table_manual_created_flights')) {
-            $('#kt_table_manual_created_flights').DataTable().destroy();
-        }
+        function loadManualCreatedlights() {
+            if ($.fn.DataTable.isDataTable('#kt_table_manual_created_flights')) {
+                $('#kt_table_manual_created_flights').DataTable().destroy();
+            }
 
-        DataTables = $('#kt_table_manual_created_flights').DataTable({
-            processing: true,
-            serverSide: true,
-            searching: false,
-            enableExport: true,
-            paging: false,
-            reportName: "Auto Created Flights",
-            lengthChange: false,
-            fixedHeader: true,
-            scrollX: true,
-            fixedColumns: {
-                leftColumns:4,
-            },
-            ajax: {
-                url: "{{ route('flights.index') }}",
-                type: "GET",
-                data: function (d) {
-                    d.flightsFor    =   "ManualCreated";
-                    // d.filter_status = $('[name="filter_status"]').val();
-                    d.airline_id = $('[name="airline_id"]').val();
-                    d.airport_id = $('[name="airport_id"]').val();
-                    d.from_date = $('[name="from_date"]').val();
-                    d.to_date = $('[name="to_date"]').val();
-                    d.flight = $('[name="flight"]').val();
-                    d.search = $("#manual-created-flight-search").val();
+            DataTables = $('#kt_table_manual_created_flights').DataTable({
+                processing: true,
+                serverSide: false,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                reportName: "Export Airline Handling Airports",
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 4,
+                },
+                ajax: {
+                    url: "{{ route('flights.index') }}",
+                    type: "GET",
+                    data: function(d) {
+                        d.flightsFor = "ManualCreated";
+                        // d.filter_status = $('[name="filter_status"]').val();
+                        d.airline_id = $('[name="airline_id"]').val();
+                        d.airport_id = $('[name="airport_id"]').val();
+                        d.from_date = $('[name="from_date"]').val();
+                        d.to_date = $('[name="to_date"]').val();
+                        d.flight = $('[name="flight"]').val();
+                        d.search = $("#manual-created-flight-search").val();
+                    }
+                },
+                columns: [{
+                        data: 'sel',
+                        searchable: false,
+                        sortable: false
+                    },
+                    {
+                        data: 'DT_RowIndex',
+                        searchable: false,
+                        sortable: false,
+                        class: 'fw-bold'
+                    },
+                    {
+                        data: 'actions',
+                        searchable: false,
+                        sortable: false
+                    },
+                    {
+                        data: 'flight'
+                    },
+                    {
+                        data: 'call_sign'
+                    },
+                    {
+                        data: 'staff_assigned'
+                    },
+                    {
+                        data: 'departure'
+                    },
+                    {
+                        data: 'arrival'
+                    },
+                    {
+                        data: 'aircraft_type'
+                    },
+                    {
+                        data: 'aircraft'
+                    },
+                    {
+                        data: 'svc_type'
+                    },
+                    {
+                        data: 'std',
+                        class: 'text-nowrap'
+                    },
+                    // { data: 'ptd',class: 'text-nowrap' },
+                    {
+                        data: 'etd',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'atd',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'abn',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'sta',
+                        class: 'text-nowrap'
+                    },
+                    // { data: 'pta',class: 'text-nowrap' },
+                    {
+                        data: 'eta',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'tdn',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'ata',
+                        class: 'text-nowrap'
+                    },
+                    {
+                        data: 'messages',
+                        class: 'text-start text-nowrap'
+                    },
+                    {
+                        data: 'notes',
+                        class: 'text-start text-nowrap py-1'
+                    },
+                    {
+                        data: 'last_updated_user',
+                        class: 'text-nowrap py-1'
+                    },
+                    {
+                        data: 'last_updated_at',
+                        class: 'text-nowrap py-1'
+                    },
+                    {
+                        data: 'schedule',
+                        class: 'text-nowrap py-1'
+                    },
+                    {
+                        data: 'created_by_user',
+                        class: 'text-nowrap py-1'
+                    },
+                    {
+                        data: 'created_at',
+                        class: 'text-nowrap py-1'
+                    },
+                ]
+            });
+
+            $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
+                const btn = $(e.currentTarget);
+                const filter_status = $('[name="filter_status"]');
+
+                if (btn.is('.btn-filter-apply')) {
+                    DataTables.settings()[0].ajax.data.filter_status = filter_status.val();
                 }
-            },
-            columns: [
-                { data: 'sel', searchable: false, sortable: false },
-                { data: 'DT_RowIndex', searchable: false, sortable: false, class: 'fw-bold' },
-                { data: 'actions',searchable: false, sortable: false },
-                { data: 'flight' },
-                { data: 'call_sign' },
-                { data: 'staff_assigned' },
-                { data: 'departure' },
-                { data: 'arrival' },
-                { data: 'aircraft_type' },
-                { data: 'aircraft' },
-                { data: 'svc_type' },
-                { data: 'std',class: 'text-nowrap' },
-                // { data: 'ptd',class: 'text-nowrap' },
-                { data: 'etd',class: 'text-nowrap' },
-                { data: 'atd',class: 'text-nowrap' },
-                { data: 'abn',class: 'text-nowrap' },
-                { data: 'sta',class: 'text-nowrap' },
-                // { data: 'pta',class: 'text-nowrap' },
-                { data: 'eta',class: 'text-nowrap' },
-                { data: 'tdn',class: 'text-nowrap' },
-                { data: 'ata',class: 'text-nowrap' },
-                { data: 'messages',class:'text-start text-nowrap' },
-                { data: 'notes',class:'text-start text-nowrap py-1' },
-                { data: 'last_updated_user',class:'text-nowrap py-1' },
-                { data: 'last_updated_at',class:'text-nowrap py-1' },
-                { data: 'schedule',class:'text-nowrap py-1' },
-                { data: 'created_by_user',class:'text-nowrap py-1' },
-                { data: 'created_at',class:'text-nowrap py-1' },
-            ]
-        });
 
-        $('.btn-filter-reset, .btn-filter-apply').on('click', function(e) {
-            const btn = $(e.currentTarget);
-            const filter_status = $('[name="filter_status"]');
+                if (btn.is('.btn-filter-reset')) {
+                    DataTables.settings()[0].ajax.data.filter_status = 'Y';
+                    filter_status.eq(1).prop('selected', true);
+                }
 
-            if (btn.is('.btn-filter-apply')) {
-                DataTables.settings()[0].ajax.data.filter_status = filter_status.val();
-            }
-
-            if (btn.is('.btn-filter-reset')) {
-                DataTables.settings()[0].ajax.data.filter_status = 'Y';
-                filter_status.eq(1).prop('selected', true);
-            }
-
-            DataTables.ajax.reload();
-        });
-
-        $('#manual-created-flight-search').on('input', function () {
-            DataTables.ajax.reload();
-        });
-
-        $(document).on('submit','#searchForm',function(){
-            if ($("#manualCreatedFlightsTab").hasClass("active")) {
                 DataTables.ajax.reload();
-            }
-        });
+            });
 
-        $(document).on('click','.resetSearchForm',function(){
-            $("#searchForm")[0].reset();
-            if ($("#manualCreatedFlightsTab").hasClass("active")) {
+            $('#manual-created-flight-search').on('input', function() {
                 DataTables.ajax.reload();
-            }
-        });
-    }
+            });
 
-</script>
+            $(document).on('submit', '#searchForm', function() {
+                if ($("#manualCreatedFlightsTab").hasClass("active")) {
+                    DataTables.ajax.reload();
+                }
+            });
+
+            $(document).on('click', '.resetSearchForm', function() {
+                $("#searchForm")[0].reset();
+                if ($("#manualCreatedFlightsTab").hasClass("active")) {
+                    DataTables.ajax.reload();
+                }
+            });
+        }
+    </script>
 @endpush

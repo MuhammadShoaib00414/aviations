@@ -46,11 +46,13 @@ class SlaController extends Controller
                 }
             });
 
+
             // Create a CASE statement for ordering
             $orderByCase = [];
             foreach ($customOrder as $index => $abbr) {
                 $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
             }
+
             $orderByQuery = implode(' ', $orderByCase);
 
             $data = $query->where('status', 'Active')
@@ -91,15 +93,21 @@ class SlaController extends Controller
                     return $row->turn_release_time?formatMinutes($row->turn_release_time):null;
                 })
                 ->addColumn('tur_duration', function ($row) {
-                    if($row->arr_release_type == "Before Departure") {
-                        $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
-                        $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
-                        $tur_duration =  ($turn_report_time - $turn_release_time);
+                    $turn_report_time = $row->turn_report_time ? $row->turn_report_time : null;
+                    $turn_release_time = $row->turn_release_time ? $row->turn_release_time : null;
+
+                    if (is_null($turn_report_time) && is_null($turn_release_time)) {
+                        return null; // Show null instead of 0
+                    }
+
+                    if($row->turn_report_type == "Before Arrival" && $row->turn_release_type == "Before Departure") {
+                        $tur_duration =  abs($turn_report_time - $turn_release_time);
                         return formatMinutes($tur_duration);
-                    }else
-                    {
-                        $turn_report_time = $row->turn_report_time ? $row->turn_report_time : 0;
-                        $turn_release_time = $row->turn_release_time ? $row->turn_release_time : 0;
+                    }elseif($row->turn_report_type == "After Arrival" && $row->turn_release_type == "After Departure") {
+                        $tur_duration = abs($turn_report_time - $turn_release_time);
+                        return formatMinutes($tur_duration);
+                    }
+                    else{
                         $tur_duration = ($turn_report_time + $turn_release_time);
                         return formatMinutes($tur_duration);
                     }
@@ -112,14 +120,22 @@ class SlaController extends Controller
                     return $row->arr_release_time?formatMinutes($row->arr_release_time):null;
                 })
                 ->addColumn('arr_duration', function ($row) {
-                    if($row->turn_release_type == "Before Arrival") {
-                        $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
-                        $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
-                        $arr_duration = ($arr_report_time - $arr_release_time);
+                    $arr_report_time = $row->arr_report_time ? $row->arr_report_time : null;
+                    $arr_release_time = $row->arr_release_time ? $row->arr_release_time : null;
+
+                    if (is_null($arr_report_time) && is_null($arr_release_time)) {
+                        return null; // Show null instead of 0
+                    }
+
+                    if ($row->arr_report_type == "After Arrival" && $row->arr_release_type == "After Arrival") {
+
+                        $arr_duration = abs($arr_report_time - $arr_release_time);
                         return formatMinutes($arr_duration);
-                    }else {
-                        $arr_report_time = $row->arr_report_time ? $row->arr_report_time : 0;
-                        $arr_release_time = $row->arr_release_time ? $row->arr_release_time : 0;
+                    } elseif ($row->arr_report_type == "Before Arrival" && $row->arr_release_type == "Before Arrival") {
+
+                        $arr_duration = abs($arr_report_time - $arr_release_time);
+                        return formatMinutes($arr_duration);
+                    }else{
                         $arr_duration = ($arr_report_time + $arr_release_time);
                         return formatMinutes($arr_duration);
                     }
@@ -132,14 +148,22 @@ class SlaController extends Controller
                     return $row->dep_release_time?formatMinutes($row->dep_release_time):$row->dep_release_time;
                 })
                 ->editColumn('dep_duration', function ($row) {
-                    if($row->dep_release_type == "Before Departure") {
-                        $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
-                        $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
-                        $dep_duration =  ($dep_report_time - $dep_release_time);
+                    $dep_report_time = $row->dep_report_time ? $row->dep_report_time : null;
+                    $dep_release_time = $row->dep_release_time ? $row->dep_release_time : null;
+
+                    if (is_null($dep_report_time) && is_null($dep_release_time)) {
+                        return null; // Show null instead of 0
+                    }
+
+                    if($row->dep_report_type == "Before Departure" && $row->dep_release_type == "Before Departure" ) {
+
+                        $dep_duration =  abs($dep_report_time - $dep_release_time);
                         return formatMinutes($dep_duration);
+                    }elseif ($row->dep_release_type == "After Departure" &&  $row->dep_report_type == "After Departure") {
+                        $dep_duration = abs($dep_report_time - $dep_release_time);
+                        return formatMinutes($dep_duration);
+
                     }else{
-                        $dep_report_time = $row->dep_report_time ? $row->dep_report_time : 0;
-                        $dep_release_time = $row->dep_release_time ? $row->dep_release_time : 0;
                         $dep_duration =  ($dep_report_time + $dep_release_time);
                         return formatMinutes($dep_duration);
                     }
@@ -269,7 +293,16 @@ class SlaController extends Controller
 
         $sla = Sla::find($airlineSlaService->airline_sla_id);
 
+
         if (!$sla) {
+            Flasher::addError('SLA not found');
+            return response()->json([
+                'flasher' => Flasher::render(),
+                'success' => false,
+            ]);
+        }
+
+        if(!$sla->service_id){
             Flasher::addError('SLA not found');
             return response()->json([
                 'flasher' => Flasher::render(),
@@ -279,6 +312,8 @@ class SlaController extends Controller
 
         try {
             $airlineSlaService->delete();
+
+            \DB::table('staff_airline_slas')->where('service_id', $sla->service_id)->delete();
 
             if (AirlineSlaService::where('airline_sla_id', $sla->id)->count() === 0) {
                 $sla->delete();

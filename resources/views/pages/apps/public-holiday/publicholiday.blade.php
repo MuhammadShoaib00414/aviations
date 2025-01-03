@@ -147,7 +147,7 @@ hr {
 
                                     // Prepare a string of airport codes
                                     $airportNames = $airportss->map(function ($airport) {
-                                        return "{$airport->icao_code} | {$airport->iata_code}";
+                                        return "{$airport->iata_code} | {$airport->icao_code} ";
                                     })->implode(', ');
                                 }
                             @endphp
@@ -278,7 +278,7 @@ hr {
                                                                         @if (in_array($airport->id, old('airline_ids', $stationIds)))
                                                                             selected
                                                                         @endif>
-                                                                        {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                                                                       {{ $airport->iata_code }} | {{ $airport->icao_code }}
                                                                     </option>
                                                                 @endforeach
                                                             </select>
@@ -372,7 +372,7 @@ hr {
                                 <select class="multiselect" name="airline_ids[]" multiple="multiple">
                                         @foreach ($airports as $airport)
                                             <option value="{{ $airport->id }}">
-                                                    {{ $airport->icao_code }} | {{ $airport->iata_code }}
+                                                {{ $airport->iata_code }} | {{ $airport->icao_code }}
                                             </option>
                                         @endforeach
                                     </select>
