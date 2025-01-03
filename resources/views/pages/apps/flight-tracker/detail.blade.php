@@ -5,26 +5,26 @@
     @endsection
 
     @push('styles')
-        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet"/>
+        <link href="{{ asset('multiselect/jquery.multiselect.css') }}" rel="stylesheet" />
         <style>
             /*label {
-                display: inline-block;
-                max-width: 100%;
-                margin-bottom: 5px;
-                text-align: end;
-                margin-top: 0.15rem;
-                padding-right: 8px;
-                font-weight: 500;
-            }*/
+                        display: inline-block;
+                        max-width: 100%;
+                        margin-bottom: 5px;
+                        text-align: end;
+                        margin-top: 0.15rem;
+                        padding-right: 8px;
+                        font-weight: 500;
+                    }*/
 
             .highlighted-row {
                 background-color: #ffff00 !important;
             }
 
-            .input:focus ~ label,
-            input:valid ~ label,
-            select:valid ~ label,
-            textarea:valid ~ label {
+            .input:focus~label,
+            input:valid~label,
+            select:valid~label,
+            textarea:valid~label {
                 display: inline-block !important;
                 max-width: 100% !important;
                 text-align: end !important;
@@ -80,7 +80,7 @@
     </div>
 
     <div class="card my-2">
-        <form action="{{route('admin.flight-tracker.index')}}" id="searchForm">
+        <form action="{{ route('admin.flight-tracker.index') }}" id="searchForm">
             <div class="card-body py-3 px-5">
                 <div class="row justify-content-center">
                     <h4 class="text-muted">Filter Criteria</h4>
@@ -88,11 +88,12 @@
                     <div class="col col-md-3 mx-4 mt-4 ">
                         <label class="mb-0 w-60px" for="airline_id">Airline</label>
                         <select name="airline_id" multiple id="airline_id" class="multiselect">
-                            @if(isset($airlines) && count($airlines) > 0)
+                            @if (isset($airlines) && count($airlines) > 0)
                                 @foreach ($airlines as $airline)
-                                    <option value="{{$airline->id}}"><span>{{ $airline->icao }}</span> |
+                                    <option value="{{ $airline->id }}"><span>{{ $airline->icao }}</span> |
                                         <span>{{ empty($airline->iata) ? ' ' : $airline->iata }}</span>
-                                        | {{ $airline->name }}</option>
+                                        | {{ $airline->name }}
+                                    </option>
                                 @endforeach
                             @endif
                         </select>
@@ -101,10 +102,11 @@
                     <div class="col mx-4 mt-4  ">
                         <label class="mb-0 w-60px" for="airport_id">Airport</label>
                         <select name="airport_id" multiple id="airport_id" class="multiselect">
-                            @if(isset($airports) && count($airports) > 0)
+                            @if (isset($airports) && count($airports) > 0)
                                 @foreach ($airports as $airport)
-                                    <option value="{{$airport->id}}"><span>{{ $airport->icao_code ?? 'X' }}</span> |
-                                        <span>{{ $airport->iata_code ?? 'X' }}</span></option>
+                                    <option value="{{ $airport->id }}"><span>{{ $airport->icao_code ?? 'X' }}</span> |
+                                        <span>{{ $airport->iata_code ?? 'X' }}</span>
+                                    </option>
                                 @endforeach
                             @endif
                         </select>
@@ -131,14 +133,14 @@
                         <div class="d-flex">
                             <input class="form-check-input w-17px h-15px mt-1-3" type="radio">
                             <input id="start_date" name="start_date" class="datepicker  input  rounded h-25px ms-2  "
-                                   value="{{ date('Y-m-d') }}">
+                                value="{{ date('Y-m-d') }}">
                         </div>
                     </div>
 
                     <div class="col mx-4 mt-4   ">
                         <label class="my-0" for="end_date">To </label>
                         <input id="end_date" name="end_date" class="datepicker input  rounded h-25px"
-                               value="{{ date('Y-m-d') }}">
+                            value="{{ date('Y-m-d') }}">
                     </div>
                 </div>
             </div>
@@ -146,47 +148,14 @@
             <div class="card-footer p-3">
                 <div class="d-flex justify-content-end pe-4">
                     <button type="submit"
-                            class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4"
-                            fdprocessedid="vg8z6f">
+                        class="submitButton h-30px submitButton-orange d-flex justify-content-between align-items-center w-95px me-4"
+                        fdprocessedid="vg8z6f">
                         Reset
                         <i class="fa-refresh  fa-solid"></i></button>
                     <button type="submit"
-                            class="submitButton h-30px d-flex justify-content-between align-items-center w-95px"
-                            fdprocessedid="8uokhd">
-                        Generate
-                        <svg version="1.0" xmlns="http://www.w3.org/2000/svg" class="w-22px h-22px"
-                             viewBox="0 0 512.000000 512.000000" fill="white" stroke="white"
-                             preserveAspectRatio="xMidYMid meet">
-
-                            <g transform="translate(0.000000,512.000000) scale(0.100000,-0.100000)" fill="#ffff">
-                                <path d="M3140 4953 c-58 -22 -109 -95 -110 -155 0 -15 18 -62 40 -104 39 -73
-                                        40 -76 18 -72 -235 51 -365 68 -528 68 -798 0 -1536 -454 -1898 -1168 -309
-                                        -607 -308 -1318 1 -1926 33 -66 76 -136 94 -157 74 -82 201 -66 255 31 30 55
-                                        20 119 -35 215 -223 393 -284 880 -168 1332 166 645 702 1163 1351 1307 207
-                                        45 395 57 588 35 105 -11 282 -46 295 -58 4 -4 -34 -27 -84 -51 -116 -55 -144
-                                        -89 -144 -171 0 -65 18 -98 76 -137 61 -42 100 -31 399 112 146 70 277 139
-                                        293 154 34 32 52 88 43 135 -7 37 -283 526 -319 566 -39 42 -117 63 -167 44z">
-                                </path>
-                                <path d="M4197 3726 c-109 -39 -136 -138 -71 -256 132 -244 206 -472 233 -722
-                                        49 -451 -83 -919 -362 -1288 -60 -78 -210 -233 -292 -300 -425 -348 -986 -484
-                                        -1525 -369 -52 12 -98 24 -103 28 -4 4 33 26 83 50 116 55 145 89 145 172 0
-                                        96 -58 154 -153 154 -52 -1 -80 -12 -322 -129 -146 -70 -277 -139 -293 -154
-                                        -34 -32 -52 -88 -43 -135 7 -37 283 -526 319 -566 48 -52 122 -64 188 -31 46
-                                        24 75 66 85 123 5 35 1 51 -34 119 -23 43 -37 78 -32 78 4 0 46 -9 92 -20 112
-                                        -27 320 -50 444 -50 1017 0 1894 720 2093 1719 76 377 41 792 -95 1158 -43
-                                        115 -145 321 -181 364 -47 55 -115 77 -176 55z"></path>
-                                <path d="M2485 3576 c-58 -26 -82 -66 -144 -235 -68 -186 -101 -246 -184 -337
-                                        -90 -99 -179 -152 -373 -223 -176 -65 -215 -89 -240 -148 -18 -41 -18 -105 0
-                                        -146 25 -60 64 -84 235 -146 202 -74 254 -104 356 -206 102 -102 132 -154 206
-                                        -356 38 -104 69 -173 86 -191 74 -77 194 -78 265 -1 18 18 49 86 87 192 74
-                                        202 104 254 206 356 102 102 154 132 356 206 171 62 210 86 235 146 18 41 18
-                                        105 0 146 -25 60 -64 84 -235 146 -202 74 -254 104 -356 206 -102 102 -132
-                                        154 -206 356 -62 171 -86 210 -146 235 -41 18 -109 17 -148 0z m105 -602 c75
-                                        -142 273 -336 403 -395 34 -15 34 -23 0 -38 -130 -59 -328 -253 -403 -395 -14
-                                        -25 -27 -46 -30 -46 -3 0 -16 21 -30 46 -75 142 -273 336 -403 395 -34 15 -34
-                                        23 0 38 130 59 328 253 403 395 14 25 27 46 30 46 3 0 16 -21 30 -46z"></path>
-                            </g>
-                        </svg>
+                        class="submitButton h-30px d-flex justify-content-between align-items-center w-95px"
+                        fdprocessedid="8uokhd">
+                        Search <i class="fa-search fa-solid"></i>
                     </button>
                 </div>
             </div>
@@ -201,11 +170,12 @@
             <div class="container m-0 ps-0">
                 <div class="row mt-4">
                     <div class="col-3"><img class="ops-airline-logo w-150px"
-                                            src="{{ asset('storage/airline_img/'.$flight_details['airline']['picture']) }}">
+                            src="{{ asset('storage/airline_img/' . $flight_details['airline']['picture']) }}">
                     </div>
                     <div class="col-lg-4 col-sm-6">
-                        <h3 class="w-275px">{{$flight_details['airline']?$flight_details['airline']['name']:''}}<br>
-                            <h6 class="flights-trckers-9">{{ $flight_details['flight']['flight_info']}}
+                        <h3 class="w-275px">
+                            {{ $flight_details['airline'] ? $flight_details['airline']['name'] : '' }}<br>
+                            <h6 class="flights-trckers-9">{{ $flight_details['flight']['flight_info'] }}
                                 | {{ $flight_details['aircraft_aircraft_gate'] }}</h6>
                             <h6 class="flights-trckers-9">SVC TYPE;</h6>
                         </h3>
@@ -215,7 +185,8 @@
             <div class="container-fluid m-0 ps-0">
                 <div class="row">
                     <div class="col-lg-3 col-sm-6">
-                        <h1 class="flights-trckers-12">{{ $flight_details['departure_airport']['iata_code'] }} &nbsp;&nbsp;&nbsp;</h1>
+                        <h1 class="flights-trckers-12">{{ $flight_details['departure_airport']['iata_code'] }}
+                            &nbsp;&nbsp;&nbsp;</h1>
                         <P><B>{{ $flight_details['departure_airport']['city'] }},
                                 {{ $flight_details['departure_airport']['country']['name'] }}</B><br>{{ $flight_details['departure_airport']['name'] }}
                             <br><b>STD:</b>
@@ -240,7 +211,7 @@
                     </div>
                     <div class="col-6">
                         <hr class="flights-trckers-14">
-                        <img src="{{asset('assets/media/1.png')}}" class="air-logo-1 flights-trckers-15 mt-3">
+                        <img src="{{ asset('assets/media/1.png') }}" class="air-logo-1 flights-trckers-15 mt-3">
                     </div>
                     <div class="col-lg-3 col-sm-6 text-end">
                         <h1 class="flights-trckers-12">
@@ -279,7 +250,7 @@
             @can('Single Airline Flights View')
                 <li class="nav-item-inner" role="presentation">
                     <a role="tab" aria-selected="true" href="#tabactype" data-bs-toggle="tab"
-                       class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
+                        class="active nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0">
                         Flight
                     </a>
                 </li>
@@ -287,7 +258,7 @@
             @can('Single Airline Flight Messages View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                       role="tab" aria-selected="false" href="#tabmess" data-bs-toggle="tab" tabindex="-1">
+                        role="tab" aria-selected="false" href="#tabmess" data-bs-toggle="tab" tabindex="-1">
                         Flight Messages
                     </a>
                 </li>
@@ -296,143 +267,143 @@
             @can('Single Airline Flight PRL View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'PRL') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_1" data-bs-toggle="tab" tabindex="-1" id="prl_tab">PRL</a>
+                        {!! check_msg_available($flight_messages, 'PRL') !!} role="tab" aria-selected="false" href="#kt_tab_pane_1"
+                        data-bs-toggle="tab" tabindex="-1" id="prl_tab">PRL</a>
                 </li>
             @endcan
 
             @can('Single Airline Flight PNL View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'PNL') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_2" data-bs-toggle="tab" tabindex="-1" id="pnl_tab">PNL</a>
+                        {!! check_msg_available($flight_messages, 'PNL') !!} role="tab" aria-selected="false" href="#kt_tab_pane_2"
+                        data-bs-toggle="tab" tabindex="-1" id="pnl_tab">PNL</a>
                 </li>
             @endcan
 
-             @can('Single Airline Flight MVT View')
+            @can('Single Airline Flight MVT View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, ['MVT', 'MVA', 'DIV']) !!} role="tab" aria-selected="false"
-                       id="mvt_tab" href="#kt_tab_pane_3" data-bs-toggle="tab" tabindex="-1">MVT</a>
+                        {!! check_msg_available($flight_messages, ['MVT', 'MVA', 'DIV']) !!} role="tab" aria-selected="false" id="mvt_tab"
+                        href="#kt_tab_pane_3" data-bs-toggle="tab" tabindex="-1">MVT</a>
                 </li>
-             @endcan
+            @endcan
 
-             @can('Single Airline Flight LDM View')
+            @can('Single Airline Flight LDM View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'LDM') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_4" data-bs-toggle="tab" tabindex="-1" id="ldm_tab">LDM</a>
+                        {!! check_msg_available($flight_messages, 'LDM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_4"
+                        data-bs-toggle="tab" tabindex="-1" id="ldm_tab">LDM</a>
                 </li>
-             @endcan
+            @endcan
 
             @can('Single Airline Flight LIR View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'LIR') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_5" data-bs-toggle="tab" tabindex="-1" id="lir_tab">LIR</a>
+                        {!! check_msg_available($flight_messages, 'LIR') !!} role="tab" aria-selected="false" href="#kt_tab_pane_5"
+                        data-bs-toggle="tab" tabindex="-1" id="lir_tab">LIR</a>
                 </li>
-             @endcan
+            @endcan
 
             @can('Single Airline Flight LDS View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'LDS') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_6" data-bs-toggle="tab" tabindex="-1" id="lds_tab">LDS</a>
+                        {!! check_msg_available($flight_messages, 'LDS') !!} role="tab" aria-selected="false" href="#kt_tab_pane_6"
+                        data-bs-toggle="tab" tabindex="-1" id="lds_tab">LDS</a>
                 </li>
             @endcan
 
             @can('Single Airline Flight NOCTOC View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'NOTOC') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_7" data-bs-toggle="tab" tabindex="-1" id="notoc_tab">NOTOC</a>
+                        {!! check_msg_available($flight_messages, 'NOTOC') !!} role="tab" aria-selected="false" href="#kt_tab_pane_7"
+                        data-bs-toggle="tab" tabindex="-1" id="notoc_tab">NOTOC</a>
                 </li>
             @endcan
 
             @can('Single Airline Flight PAL CAL View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_9" data-bs-toggle="tab" tabindex="-1" id="pal_cal_tab">PAL CAL</a>
+                        {!! check_msg_available($flight_messages, ['PAL', 'CAL']) !!} role="tab" aria-selected="false" href="#kt_tab_pane_9"
+                        data-bs-toggle="tab" tabindex="-1" id="pal_cal_tab">PAL CAL</a>
                 </li>
             @endcan
 
             @can('Single Airline Flight CPM View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'CPM') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_8" data-bs-toggle="tab" tabindex="-1" id="cpm_tab">CPM</a>
+                        {!! check_msg_available($flight_messages, 'CPM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_8"
+                        data-bs-toggle="tab" tabindex="-1" id="cpm_tab">CPM</a>
                 </li>
             @endcan
 
             @can('Single Airline Flight PSM View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'PSM') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_10" data-bs-toggle="tab" tabindex="-1" id="psm_tab">PSM</a>
+                        {!! check_msg_available($flight_messages, 'PSM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_10"
+                        data-bs-toggle="tab" tabindex="-1" id="psm_tab">PSM</a>
                 </li>
             @endcan
 
             @can('Single Airline Flight PTM View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'PTM') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_11" data-bs-toggle="tab" tabindex="-1" id="ptm_tab">PTM</a>
+                        {!! check_msg_available($flight_messages, 'PTM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_11"
+                        data-bs-toggle="tab" tabindex="-1" id="ptm_tab">PTM</a>
                 </li>
             @endcan
 
-             @can('Single Airline Flight UCM View')
+            @can('Single Airline Flight UCM View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'UCM') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_12" data-bs-toggle="tab" tabindex="-1" id="ucm_tab">UCM</a>
+                        {!! check_msg_available($flight_messages, 'UCM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_12"
+                        data-bs-toggle="tab" tabindex="-1" id="ucm_tab">UCM</a>
                 </li>
-             @endcan
+            @endcan
 
-             @can('Single Airline Flight TPM View')
+            @can('Single Airline Flight TPM View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'TPM') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_13" data-bs-toggle="tab" tabindex="-1" id="tpm_tab">TPM</a>
+                        {!! check_msg_available($flight_messages, 'TPM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_13"
+                        data-bs-toggle="tab" tabindex="-1" id="tpm_tab">TPM</a>
                 </li>
-             @endcan
+            @endcan
 
-             @can('Single Airline Flight CREW View')
+            @can('Single Airline Flight CREW View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'CREW') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_14" data-bs-toggle="tab" tabindex="-1" id="crew_tab">CREW</a>
+                        {!! check_msg_available($flight_messages, 'CREW') !!} role="tab" aria-selected="false" href="#kt_tab_pane_14"
+                        data-bs-toggle="tab" tabindex="-1" id="crew_tab">CREW</a>
                 </li>
-             @endcan
+            @endcan
 
-             @can('Single Airline Flight ACDM View')
+            @can('Single Airline Flight ACDM View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'ACDM') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_17" data-bs-toggle="tab" tabindex="-1" id="acdm_tab">ACDM</a>
+                        {!! check_msg_available($flight_messages, 'ACDM') !!} role="tab" aria-selected="false" href="#kt_tab_pane_17"
+                        data-bs-toggle="tab" tabindex="-1" id="acdm_tab">ACDM</a>
                 </li>
             @endcan
 
             @can('Single Airline Flight OTHS View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'OTHS') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_15" data-bs-toggle="tab" tabindex="-1" id="oths_tab">OTHS</a>
+                        {!! check_msg_available($flight_messages, 'OTHS') !!} role="tab" aria-selected="false" href="#kt_tab_pane_15"
+                        data-bs-toggle="tab" tabindex="-1" id="oths_tab">OTHS</a>
                 </li>
             @endcan
 
             @can('Single Airline Flight SOD View')
                 <li class="nav-item-inner" role="presentation">
                     <a class="nav-link top-button pt-0 pb-1 px-2  fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0 "
-                       {!! check_msg_available($flight_messages, 'SOD') !!} role="tab" aria-selected="false"
-                       href="#kt_tab_pane_16" data-bs-toggle="tab" tabindex="-1" id="sod_tab">SOD</a>
+                        {!! check_msg_available($flight_messages, 'SOD') !!} role="tab" aria-selected="false" href="#kt_tab_pane_16"
+                        data-bs-toggle="tab" tabindex="-1" id="sod_tab">SOD</a>
                 </li>
             @endcan
 
         </ul>
         @can('Single Airline Flight History View')
             <span class="p-2">
-                <a class="submitButton submitButton-green mt-0 w-100px pt-3 ps-3" href="{{url('Flight-History')}}">
+                <a class="submitButton submitButton-green mt-0 w-100px pt-3 ps-3" href="{{ url('Flight-History') }}">
                     Flight History
                 </a>
             </span>
@@ -440,20 +411,13 @@
     </div>
 
     <div class="tab-content">
-        {{-- FLIGHTS--}}
+        {{-- FLIGHTS --}}
         <div class="tab-pane fade show active" id="tabactype" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row">
-                <div class="col searchCol">
-                    <div class="d-flex align-items-center position-relative mt-2 mb-0">
-                        <input type="text" id="searchFlights" data-kt-docs-table-filter="search"
-                               name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search"
-                               fdprocessedid="v4yw7m">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 mb-0">
+                <div class="col-12 mt-1 mb-0">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
+                            data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -461,8 +425,8 @@
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                             data-kt-menu="true">
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
                             <div class="menu-item px-3">
                                 <a class="menu-link px-3" data-kt-export="copy" id="flight_arrival_copy">Copy to
                                     clipboard</a>
@@ -483,7 +447,7 @@
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
                             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                    data-kt-menu-placement="bottom-end" fdprocessedid="zvnjzn">
+                                data-kt-menu-placement="bottom-end" fdprocessedid="zvnjzn">
                                 <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
@@ -491,7 +455,7 @@
                                 Filters
                             </button>
                             <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                 id="kt-toolbar-filter">
+                                id="kt-toolbar-filter">
                                 <div class="px-7 py-5">
                                     <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                 </div>
@@ -501,7 +465,7 @@
                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
                                             <select class="form-select form-select-sm form-select-solid"
-                                                    name="filter_status" id="filter_status">
+                                                name="filter_status" id="filter_status">
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
                                             </select>
@@ -511,12 +475,10 @@
                                     <div class="d-flex justify-content-end">
                                         <button
                                             class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset
+                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
                                         </button>
                                         <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                data-kt-menu-dismiss="true"
-                                                data-kt-docs-table-filter="filter">Apply
+                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply
                                         </button>
                                     </div>
                                 </div>
@@ -528,34 +490,34 @@
 
             <div class="table-responsive">
                 <table class="table table-striped table-sm  dataTable tableStandard border-top" id="all_flights"
-                       role="grid">
+                    role="grid">
                     <thead class="text-center">
-                    <tr>
-                        <th class="text-center align-middle px-3 text-nowrap">Airline
-                        </th>
-                        <th class="text-center align-middle px-3 text-nowrap">Flt No
-                        </th>
-                        <th class="text-center align-middle px-3 text-nowrap">Notes
-                        </th>
-                        <th class="text-center align-middle px-3 text-nowrap">A/C REG
-                            (TYPE)
-                        </th>
-                        <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
-                        <th class="text-center align-middle px-3 text-nowrap">STD</th>
-                        <th class="text-center align-middle px-3 text-nowrap">DEP</th>
-                        <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
-                        <th class="text-center align-middle px-3 text-nowrap">TIME</th>
-                        <th class="text-center align-middle px-3 text-nowrap">GATE</th>
-                        <th class="text-center align-middle px-3 text-nowrap">POS</th>
-                        <th class="text-center align-middle px-3 text-nowrap">PAX</th>
-                        <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
+                        <tr>
+                            <th class="text-center align-middle px-3 text-nowrap">Airline
+                            </th>
+                            <th class="text-center align-middle px-3 text-nowrap">Flt No
+                            </th>
+                            <th class="text-center align-middle px-3 text-nowrap">Notes
+                            </th>
+                            <th class="text-center align-middle px-3 text-nowrap">A/C REG
+                                (TYPE)
+                            </th>
+                            <th class="text-center align-middle px-3 text-nowrap">ADEP</th>
+                            <th class="text-center align-middle px-3 text-nowrap">STD</th>
+                            <th class="text-center align-middle px-3 text-nowrap">DEP</th>
+                            <th class="text-center align-middle px-3 text-nowrap">DELAY CODE</th>
+                            <th class="text-center align-middle px-3 text-nowrap">TIME</th>
+                            <th class="text-center align-middle px-3 text-nowrap">GATE</th>
+                            <th class="text-center align-middle px-3 text-nowrap">POS</th>
+                            <th class="text-center align-middle px-3 text-nowrap">PAX</th>
+                            <th class="text-center align-middle px-3 text-nowrap">TOTAL</th>
 
-                        <th class="text-center align-middle px-3 text-nowrap">ADES</th>
-                        <th class="text-center align-middle px-3 text-nowrap">STA</th>
-                        <th class="text-center align-middle px-3 text-nowrap">ARR</th>
-                        <th class="text-center align-middle px-3 text-nowrap">FLT INFO
-                        </th>
-                    </tr>
+                            <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                            <th class="text-center align-middle px-3 text-nowrap">STA</th>
+                            <th class="text-center align-middle px-3 text-nowrap">ARR</th>
+                            <th class="text-center align-middle px-3 text-nowrap">FLT INFO
+                            </th>
+                        </tr>
                     </thead>
                     <tbody>
 
@@ -564,22 +526,15 @@
             </div>
 
         </div>
-        {{-- FLIGHTS--}}
+        {{-- FLIGHTS --}}
 
         {{-- FLIGHT MESSAGES --}}
         <div class="tab-pane fade " id="tabmess" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row">
-                <div class="col searchCol">
-                    <div class="d-flex align-items-center position-relative mt-2 mb-0">
-                        <input type="text" id="searchMessages" data-kt-docs-table-filter="search"
-                               name="datatables-search" class="input rounded py-2 w-250px ps-4" placeholder="Search"
-                               fdprocessedid="v4yw7m">
-                    </div>
-                </div>
-                <div class="col-sm-5 mt-1 mb-0">
+                <div class="col-12 mt-1 mb-0">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-3" data-kt-menu-trigger="click"
-                                data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
+                            data-kt-menu-placement="bottom-end" fdprocessedid="jw5s0b">
                             <i class="ki-duotone ki-exit-up fs-2">
                                 <span class="path1"></span>
                                 <span class="path2"></span>
@@ -587,8 +542,8 @@
                             Export
                         </button>
                         <div id="kt_datatable_export_menu"
-                             class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
-                             data-kt-menu="true">
+                            class="menu menu-sub menu-sub-dropdown menu-column menu-rounded menu-gray-600 menu-state-bg-light-primary fw-semibold fs-7 w-200px py-4"
+                            data-kt-menu="true">
                             <div class="menu-item px-3">
                                 <a class="menu-link px-3" data-kt-export="copy" id="flight_arrival_copy">Copy to
                                     clipboard</a>
@@ -609,7 +564,7 @@
                         <div id="kt_datatable_export_buttons" class="d-none"></div>
                         <div data-kt-docs-table-toolbar="base">
                             <button type="button" class="btn btn-primary btn-sm w-95px" data-kt-menu-trigger="click"
-                                    data-kt-menu-placement="bottom-end" fdprocessedid="zvnjzn">
+                                data-kt-menu-placement="bottom-end" fdprocessedid="zvnjzn">
                                 <i class="ki-duotone ki-filter fs-2">
                                     <span class="path1"></span>
                                     <span class="path2"></span>
@@ -617,7 +572,7 @@
                                 Filters
                             </button>
                             <div class="menu menu-sub menu-sub-dropdown w-300px w-md-325px" data-kt-menu="true"
-                                 id="kt-toolbar-filter">
+                                id="kt-toolbar-filter">
                                 <div class="px-7 py-5">
                                     <div class="fs-4 text-dark fw-bold">Filter Options</div>
                                 </div>
@@ -627,7 +582,7 @@
                                         <label class="form-label fs-5 fw-semibold mb-3">Status:</label>
                                         <div class="d-flex flex-column flex-wrap fw-semibold">
                                             <select class="form-select form-select-sm form-select-solid"
-                                                    name="filter_status" id="filter_status">
+                                                name="filter_status" id="filter_status">
                                                 <option selected="" value="Y">Online</option>
                                                 <option value="N">Offline</option>&gt;
                                             </select>
@@ -637,12 +592,10 @@
                                     <div class="d-flex justify-content-end">
                                         <button
                                             class="btn-filter-reset btn btn-sm btn-light btn-active-light-primary me-2"
-                                            data-kt-menu-dismiss="true"
-                                            data-kt-docs-table-filter="reset">Reset
+                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="reset">Reset
                                         </button>
                                         <button class="btn-filter-apply btn btn-sm btn-primary"
-                                                data-kt-menu-dismiss="true"
-                                                data-kt-docs-table-filter="filter">Apply
+                                            data-kt-menu-dismiss="true" data-kt-docs-table-filter="filter">Apply
                                         </button>
                                     </div>
                                 </div>
@@ -654,20 +607,20 @@
 
             <div class="table-responsive">
                 <table class="table table-striped table-sm  dataTable tableStandard border-top" id="flightMessages"
-                       role="grid">
+                    role="grid">
                     <thead class="text-center">
-                    <tr>
-                        <th class="text-center align-middle px-3 text-nowrap">Airline
-                        </th>
-                        <th class="text-center align-middle px-3 text-nowrap">Flt No
-                        </th>
-                        <th class="text-center align-middle px-3 text-nowrap">ADEP
-                        </th>
-                        <th class="text-center align-middle px-3 text-nowrap">DEP Time</th>
-                        <th class="text-center align-middle px-3 text-nowrap">ADES</th>
-                        <th class="text-center align-middle px-3 text-nowrap">ARR Time</th>
-                        <th class="text-center align-middle px-3 text-nowrap">Messages</th>
-                    </tr>
+                        <tr>
+                            <th class="text-center align-middle px-3 text-nowrap">Airline
+                            </th>
+                            <th class="text-center align-middle px-3 text-nowrap">Flt No
+                            </th>
+                            <th class="text-center align-middle px-3 text-nowrap">ADEP
+                            </th>
+                            <th class="text-center align-middle px-3 text-nowrap">DEP Time</th>
+                            <th class="text-center align-middle px-3 text-nowrap">ADES</th>
+                            <th class="text-center align-middle px-3 text-nowrap">ARR Time</th>
+                            <th class="text-center align-middle px-3 text-nowrap">Messages</th>
+                        </tr>
                     </thead>
                     <tbody>
 
@@ -677,7 +630,7 @@
         </div>
         {{-- FLIGHT MESSAGES --}}
 
-        {{-- PRL BEGIN--}}
+        {{-- PRL BEGIN --}}
         <div class="tab-pane fade" id="kt_tab_pane_1" role="tabpanel">
             @forelse($flight_messages->where('message_type','PRL') as $message)
                 <div class="popupYellowBody mt-2 prl-body p-3 mb-2">
@@ -698,9 +651,9 @@
                 <div class=" mt-2 prl-body p-3 mb-2">No PRL data available</div>
             @endforelse
         </div>
-        {{-- PRL END--}}
+        {{-- PRL END --}}
 
-        {{-- PNL BEGIN--}}
+        {{-- PNL BEGIN --}}
         <div class="tab-pane fade" id="kt_tab_pane_2" role="tabpanel">
             @forelse($flight_messages->where('message_type','PNL') as $message)
                 <div class="popupYellowBody mt-2  p-3 mb-2">
@@ -721,9 +674,9 @@
                 <div class=" mt-2 p-3 mb-2" style="background: white">No PNL data available</div>
             @endforelse
         </div>
-        {{-- PNL END--}}
+        {{-- PNL END --}}
 
-        {{-- MVT BEGIN--}}
+        {{-- MVT BEGIN --}}
         <div class="tab-pane fade" id="kt_tab_pane_3" role="tabpanel">
             <div class="row mt-3">
                 <div class="col">
@@ -778,9 +731,9 @@
                 </div>
             </div>
         </div>
-        {{-- MVT END--}}
+        {{-- MVT END --}}
 
-        {{-- LDM BEGIN--}}
+        {{-- LDM BEGIN --}}
         <div class="tab-pane fade " id="kt_tab_pane_4" role="tabpanel">
             @forelse($flight_messages->where('message_type','LDM') as $message)
                 <div class="popupYellowBody mt-2 ldm-body p-3 mb-2">
@@ -801,9 +754,9 @@
                 <div class=" mt-2 ldm-body p-3 mb-2">No LDM data available</div>
             @endforelse
         </div>
-        {{-- LDM END--}}
+        {{-- LDM END --}}
 
-        {{-- LIR BEGIN--}}
+        {{-- LIR BEGIN --}}
         <div class="tab-pane fade" id="kt_tab_pane_5" role="tabpanel">
             @forelse($flight_messages->where('message_type','LIR') as $message)
                 <div class="popupYellowBody mt-2 lir-body p-3 mb-2">
@@ -824,7 +777,7 @@
                 <div class=" mt-2 lir-body p-3 mb-2">No LIR data available</div>
             @endforelse
         </div>
-        {{-- LIR END--}}
+        {{-- LIR END --}}
 
         {{-- LDS --}}
         <div class="tab-pane fade" id="kt_tab_pane_6" role="tabpanel">
@@ -1102,257 +1055,257 @@
                         <div class="col-lg-12 staff-container p-0 mh-500px min-h-175px" data-type="">
                             <table class="table-responsive border-bottom w-100 tableStandard">
                                 <thead>
-                                <tr>
-                                    <th class="fw-bold text-center fs-6 text-dark bg-gray-200">SLA
-                                    </th>
-                                    <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
-                                        Staff
-                                    </th>
-                                    <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
-                                        Start Time
-                                    </th>
-                                    <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
-                                        Release Time
-                                    </th>
-                                    <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
-                                        Duration
-                                    </th>
-                                </tr>
+                                    <tr>
+                                        <th class="fw-bold text-center fs-6 text-dark bg-gray-200">SLA
+                                        </th>
+                                        <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                                            Staff
+                                        </th>
+                                        <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                                            Start Time
+                                        </th>
+                                        <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                                            Release Time
+                                        </th>
+                                        <th class="fw-bold text-center fs-6 text-dark bg-gray-200">
+                                            Duration
+                                        </th>
+                                    </tr>
                                 </thead>
                                 <tbody>
-                                <tr class="bgLightYellow ">
-                                    <td><span
-                                            class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">CKIN</span>
-                                    </td>
-                                    <td>
+                                    <tr class="bgLightYellow ">
+                                        <td><span
+                                                class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">CKIN</span>
+                                        </td>
+                                        <td>
                                             <span
                                                 class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Required :
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Required :
                                                 1</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">
                                                 06:30</span>
-                                    </td>
-                                </tr>
-                                <tr class="bgLightGrey">
-                                    <td class="">1
-                                    </td>
-                                    <td>
-                                        DUS - Jane Moris
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                    </tr>
+                                    <tr class="bgLightGrey">
+                                        <td class="">1
+                                        </td>
+                                        <td>
+                                            DUS - Jane Moris
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">
                                                 06:30</span>
-                                    </td>
-                                </tr>
-                                <tr class="bgLightGrey">
-                                    <td rowspan="2">2
-                                    </td>
-                                    <td rowspan="2">
-                                        DUS - Ali Haq
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                    </tr>
+                                    <tr class="bgLightGrey">
+                                        <td rowspan="2">2
+                                        </td>
+                                        <td rowspan="2">
+                                            DUS - Ali Haq
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
 
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
 
-                                    </td>
-                                </tr>
-                                <tr class="bgLightGrey">
-                                    <td>
-                                        <span
-                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+
+                                        </td>
+                                    </tr>
+                                    <tr class="bgLightGrey">
+                                        <td>
+                                            <span
+                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                </tr>
-                                <tr class="bgLightYellow ">
-                                    <td><span
-                                            class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">GATE</span>
-                                    </td>
-                                    <td>
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">
+                                                06:30</span>
+                                        </td>
+                                    </tr>
+                                    <tr class="bgLightYellow ">
+                                        <td><span
+                                                class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">GATE</span>
+                                        </td>
+                                        <td>
                                             <span
                                                 class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Required :
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Required :
                                                 0</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">
                                                 06:30</span>
-                                    </td>
-                                </tr>
-                                <tr class="bgLightYellow ">
-                                    <td><span
-                                            class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">ADMIN</span>
-                                    </td>
-                                    <td>
+                                        </td>
+                                    </tr>
+                                    <tr class="bgLightYellow ">
+                                        <td><span
+                                                class="label font-sm label-warning-ActStaff rounded p-1 text-light fw-normal fs-9   ">ADMIN</span>
+                                        </td>
+                                        <td>
                                             <span
                                                 class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9">DEPARTURE</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Required :
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Required :
                                                 1</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-slaStaff rounded p-1 text-light fw-normal fs-9 ms-10">SLA</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">
                                                 06:30</span>
-                                    </td>
-                                </tr>
-                                <tr class="bgLightGrey">
-                                    <td>1
-                                    </td>
-                                    <td>
-                                        DUS - Jane Moris
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                    </tr>
+                                    <tr class="bgLightGrey">
+                                        <td>1
+                                        </td>
+                                        <td>
+                                            DUS - Jane Moris
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">
                                                 06:30</span>
-                                    </td>
-                                </tr>
-                                <tr class="bgLightGrey">
-                                    <td rowspan="2">2
-                                    </td>
-                                    <td rowspan="2">
-                                        DUS - Ali Haq
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
-                                                06:30</span>
-
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                    </tr>
+                                    <tr class="bgLightGrey">
+                                        <td rowspan="2">2
+                                        </td>
+                                        <td rowspan="2">
+                                            DUS - Ali Haq
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
 
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
-                                        <span class="label fw-bold fs-9 text-dark ps-3">
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
 
-                                    </td>
-                                </tr>
-                                <tr class="bgLightGrey">
-                                    <td>
-                                        <span
-                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-PlnStaff rounded p-1 text-light fw-normal fs-9 ms-10">PLN</span>
+                                            <span class="label fw-bold fs-9 text-dark ps-3">
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
+
+                                        </td>
+                                    </tr>
+                                    <tr class="bgLightGrey">
+                                        <td>
+                                            <span
+                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                    <td>
-                                        <span
-                                            class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
-                                        <span class="label mt-2 fw-bold fs-9 text-dark ps-3">
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">Aug 28,
                                                 06:30</span>
-                                    </td>
-                                </tr>
+                                        </td>
+                                        <td>
+                                            <span
+                                                class="label label-warning-ActStaff rounded p-1 text-light fw-normal fs-9 ms-10">ACT</span>
+                                            <span class="label mt-2 fw-bold fs-9 text-dark ps-3">
+                                                06:30</span>
+                                        </td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -1366,26 +1319,28 @@
     @push('scripts')
         <script src="{{ asset('multiselect/jquery.multiselect.js') }}"></script>
         <script>
-
-            jQuery(document).ready(function () {
+            jQuery(document).ready(function() {
                 var baseUrl = "{{ asset('') }}";
-                $(document).on("change", "#airline_id", function () {
+                $(document).on("change", "#airline_id", function() {
                     var airline_ids = $(this).val();
                     var request;
                     var requestData = {
                         type: "GET",
                         dataType: "JSON",
                         url: baseUrl + "ft-airline-flight-numbers",
-                        data: {"airline_ids": airline_ids}
+                        data: {
+                            "airline_ids": airline_ids
+                        }
                     };
 
                     request = $.ajax(requestData);
-                    request.done(function (response) {
+                    request.done(function(response) {
                         if (response && response.length) {
                             $('#flight_no').empty();
 
-                            response.forEach(function (flight) {
-                                let airportDetail = (flight.departure_airport?.iata_code || '') +
+                            response.forEach(function(flight) {
+                                let airportDetail = (flight.departure_airport?.iata_code ||
+                                        '') +
                                     ' - ' +
                                     (flight.arrival_airport?.iata_code || '');
                                 let flightInfo = flight.flight_info.substring(2);
@@ -1393,7 +1348,8 @@
                                 let option = $('<option>', {
                                     value: flight.id,
                                     text: flightInfo + ' ' + airportDetail,
-                                    selected: flight.isSelected // Optional: Check if flight is pre-selected
+                                    selected: flight
+                                        .isSelected // Optional: Check if flight is pre-selected
                                 });
 
                                 $('#flight_no').append(option);
@@ -1402,12 +1358,12 @@
                             $('#flight_no').multiselect('reload');
                         }
                     });
-                    request.fail(function (jqXHR, textStatus) {
+                    request.fail(function(jqXHR, textStatus) {
                         console.log(textStatus);
                     });
                 });
 
-                $(document).on('submit', '#searchForm', function (e) {
+                $(document).on('submit', '#searchForm', function(e) {
                     e.preventDefault();
 
                     var airline_id = $('select[name="airline_id"]').val() ?? [],
@@ -1435,20 +1391,22 @@
                     window.location.href = targetUrl;
                 });
 
-                $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-                    $.fn.dataTable.tables({visible: true, api: true}).columns.adjust().fixedHeader.adjust();
+                $('button[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
+                    $.fn.dataTable.tables({
+                        visible: true,
+                        api: true
+                    }).columns.adjust().fixedHeader.adjust();
                 });
-                var id = "{{$flight_details['flight']['master_id']}}";
-                var flightId = "{{$flight_details['flight']['id']}}";
+                var id = "{{ $flight_details['flight']['master_id'] }}";
+                var flightId = "{{ $flight_details['flight']['id'] }}";
 
                 loadFlights()
 
-                var flightColumns = [
-                    {
+                var flightColumns = [{
                         "data": null,
                         "title": "Airline",
                         className: "p-2 text-center",
-                        "render": function (data) {
+                        "render": function(data) {
                             var url = "/storage/airline_img/" + data.logo;
                             return "<img class='w-65px mh-21px' src='" + url + "' alt='Airline Logo'/>";
                         }
@@ -1457,7 +1415,7 @@
                         "data": null,
                         "title": "Flt No",
                         className: "text-nowrap",
-                        render: function (data, type, row) {
+                        render: function(data, type, row) {
                             return `<a href="/flight-tracker-history/${row.flight_id}" target="_blank">
                                         <div class='td-flt-no'>${row.fltflt_no}</div>
                                     </a>`;
@@ -1472,7 +1430,7 @@
                         "data": "ac_registration",
                         "title": "A/C REG (TYPE)",
                         className: "text-nowrap",
-                        "render": function (data) {
+                        "render": function(data) {
                             return "<div class='td-ac_registration'>" + data + "</div>";
                         }
                     },
@@ -1480,7 +1438,7 @@
                         "data": "adep",
                         "title": "ADEP",
                         className: "text-nowrap",
-                        "render": function (data) {
+                        "render": function(data) {
                             return "<div class='td-adep'>" + data + "</div>";
                         }
                     },
@@ -1488,15 +1446,16 @@
                         "data": null,
                         "title": "STD",
                         className: "text-nowrap",
-                        "render": function (data) {
-                            return data.std.day_time !== '--' ? "<div class='td-STD'>" + data.std.day_time + "</div>" : ' ';
+                        "render": function(data) {
+                            return data.std.day_time !== '--' ? "<div class='td-STD'>" + data.std.day_time +
+                                "</div>" : ' ';
                         }
                     },
                     {
                         "data": "dep_time",
                         "title": "DEP",
                         className: "text-nowrap",
-                        "render": function (data) {
+                        "render": function(data) {
                             return "<div class='td-dep_time'>" + data + "</div>";
                         }
                     },
@@ -1504,7 +1463,7 @@
                         "data": "flight_delays",
                         "title": "DL CODE",
                         className: "text-nowrap",
-                        "render": function (data) {
+                        "render": function(data) {
                             return "<div class='td-flight_delays'>" + data + "</div>";
                         }
                     },
@@ -1512,7 +1471,7 @@
                         "data": "delayTime",
                         "title": "TIME",
                         className: "",
-                        "render": function (data) {
+                        "render": function(data) {
                             return "<div class='td-delayTime'>" + data + "</div>";
                         }
                     },
@@ -1520,7 +1479,7 @@
                         "data": "gate",
                         "title": "GATE",
                         className: "",
-                        "render": function (data) {
+                        "render": function(data) {
                             return data ? "<div class='td-gate'>" + data + "</div>" : "";
                         }
                     },
@@ -1533,7 +1492,7 @@
                         "data": "pax_string",
                         "title": "PAX",
                         className: "text-nowrap",
-                        "render": function (data) {
+                        "render": function(data) {
                             return "<div class='td-pax_string'>" + data + "</div>";
                         }
                     },
@@ -1541,7 +1500,7 @@
                         "data": "pax_total",
                         "title": "TOTAL",
                         className: "text-nowrap",
-                        "render": function (data) {
+                        "render": function(data) {
                             return data != 0 ? "<div class='td-pax_total'>" + data + "</div>" : "";
                         }
                     },
@@ -1549,7 +1508,7 @@
                         "data": "ades",
                         "title": "ADES",
                         className: "",
-                        "render": function (data) {
+                        "render": function(data) {
                             return "<div class='td-ades'>" + data + "</div>";
                         }
                     },
@@ -1557,7 +1516,7 @@
                         "data": null,
                         "title": "STA",
                         className: "text-nowrap p-2 text-center",
-                        "render": function (data) {
+                        "render": function(data) {
                             return data.sta.day_time !== '--' ? data.sta.day_time : ' ';
                         }
                     },
@@ -1565,7 +1524,7 @@
                         "data": "arr_time",
                         "title": "ARR",
                         className: "text-nowrap",
-                        "render": function (data) {
+                        "render": function(data) {
                             return "<div class='td-arr_time'>" + data + "</div>";
                         }
                     },
@@ -1573,7 +1532,7 @@
                         "data": "flt_info",
                         "title": "FLT INFO",
                         className: "text-nowrap p-2 text-start",
-                        "render": function (data) {
+                        "render": function(data) {
                             return data;
                         }
                     }
@@ -1586,7 +1545,9 @@
                             type: "GET",
                             dataType: "JSON",
                             url: baseUrl + "fth-flights",
-                            data: {id: id}
+                            data: {
+                                id: id
+                            }
                         };
 
                         const data = await $.ajax(requestData);
@@ -1596,34 +1557,39 @@
                             table_1.destroy();
                             var table_1 = $('#all_flights').DataTable({
                                 "data": data.flights,
-                                createdRow: function (row, data) {
+                                createdRow: function(row, data) {
                                     if (data.flight_id == flightId) {
                                         $(row).addClass('highlighted-row');
                                     }
                                 },
                                 "bPaginate": true,
-                                lengthChange: true,
-                                fixedHeader: true,
                                 scrollX: true,
                                 enableExport: true,
                                 fixedColumns: {
                                     leftColumns: 2,
                                 },
+                                processing: true,
+                                searching: true,
                                 paging: true,
                                 pageLength: 500,
-                                processing: true,
-                                serverSide: false,
-                                searching: true,
-                                lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                                lengthMenu: [
+                                    [10, 25, 50, 100, 500, -1],
+                                    [10, 25, 50, 100, 500, "All"]
+                                ],
+                                dom: 'lfrtip',
+                                fixedHeader: true,
                                 columns: flightColumns
                             });
 
-                            $('#searchFlights').on('keyup', function () {
+                            $('#searchFlights').on('keyup', function() {
                                 table_1.search($('#searchFlights').val()).draw();
                             });
 
-                            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function (e) {
-                                $.fn.dataTable.tables({visible: true, api: true}).columns.adjust().fixedHeader.adjust();
+                            $('a[data-bs-toggle="tab"]').on('shown.bs.tab', function(e) {
+                                $.fn.dataTable.tables({
+                                    visible: true,
+                                    api: true
+                                }).columns.adjust().fixedHeader.adjust();
                             });
                         } else {
                             toastr.error(data.text, "Error!");
@@ -1641,12 +1607,14 @@
                         type: "GET",
                         dataType: "JSON",
                         url: baseUrl + "fth-flight-messages",
-                        data: {id: id}
+                        data: {
+                            id: id
+                        }
                     };
 
                     request = $.ajax(requestData);
 
-                    request.done(function (responseData) {
+                    request.done(function(responseData) {
                         if ($.fn.DataTable.isDataTable('#flightMessages')) {
                             $('#flightMessages').DataTable().destroy();
                         }
@@ -1655,27 +1623,29 @@
                         var table = $('#flightMessages').DataTable({
                             "data": responseData,
                             "bPaginate": true,
-                            lengthChange: true,
-                            fixedHeader: true,
                             scrollX: true,
                             enableExport: true,
                             fixedColumns: {
                                 leftColumns: 2,
                             },
+                            processing: true,
+                            searching: true,
                             paging: true,
                             pageLength: 500,
-                            processing: true,
-                            serverSide: false,
-                            searching: true,
-                            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                            columns: [
-                                {
+                            lengthMenu: [
+                                [10, 25, 50, 100, 500, -1],
+                                [10, 25, 50, 100, 500, "All"]
+                            ],
+                            dom: 'lfrtip',
+                            fixedHeader: true,
+                            columns: [{
                                     "data": null,
                                     "title": "Airline",
                                     className: "p-2 text-center",
-                                    "render": function (data) {
+                                    "render": function(data) {
                                         var url = baseUrl + "storage/airline_img/" + data.logo;
-                                        return "<img class='ops-airline-logo w-60px mt-n1' src='" + url +
+                                        return "<img class='ops-airline-logo w-60px mt-n1' src='" +
+                                            url +
                                             "' alt='Airline Logo'/>";
                                     }
                                 },
@@ -1693,12 +1663,14 @@
                                     "data": null,
                                     "title": "DEP Time",
                                     className: "text-start text-nowrap p-2",
-                                    "render": function (data) {
+                                    "render": function(data) {
                                         if (data.atd != null && data.atd.day_time != '--') {
                                             return 'ATD  ' + data.atd.day_time;
-                                        } else if (data.etd != null && data.etd.day_time != '--') {
+                                        } else if (data.etd != null && data.etd.day_time !=
+                                            '--') {
                                             return 'ETD  ' + data.etd.day_time;
-                                        } else if (data.ptd != null && data.ptd.day_time != '--') {
+                                        } else if (data.ptd != null && data.ptd.day_time !=
+                                            '--') {
                                             return 'PTD  ' + data.ptd.day_time;
                                         } else {
                                             return "";
@@ -1714,12 +1686,14 @@
                                     "data": null,
                                     "title": "ARR Time",
                                     className: "text-start text-nowrap p-2",
-                                    "render": function (data) {
+                                    "render": function(data) {
                                         if (data.ata != null && data.ata.day_time != '--') {
                                             return 'ATA  ' + data.ata.day_time;
-                                        } else if (data.eta != null && data.eta.day_time != '--') {
+                                        } else if (data.eta != null && data.eta.day_time !=
+                                            '--') {
                                             return 'ETA  ' + data.eta.day_time;
-                                        } else if (data.pta != null && data.pta.day_time != '--') {
+                                        } else if (data.pta != null && data.pta.day_time !=
+                                            '--') {
                                             return 'PTA  ' + data.pta.day_time;
                                         } else {
                                             return "";
@@ -1730,14 +1704,16 @@
                                     "data": "message_type_count",
                                     "title": "Messages",
                                     className: "p-2 w-50 text-start text-nowrap",
-                                    "render": function (data) {
+                                    "render": function(data) {
                                         if (Array.isArray(data)) {
-                                            var messageTypes = data.map(function (item) {
-                                                if (item.message_type == 'MVT' && item.is_arrival ==
+                                            var messageTypes = data.map(function(item) {
+                                                if (item.message_type == 'MVT' && item
+                                                    .is_arrival ==
                                                     0) {
                                                     return " <span class='py-2 label bg-color-green'>MVT D <span class='badge badge-primary rounded-pill'>" +
                                                         item.count + "</span></span>";
-                                                } else if (item.message_type == 'MVT' && item
+                                                } else if (item.message_type == 'MVT' &&
+                                                    item
                                                     .is_arrival == 1) {
                                                     return " <span class='py-2 label bg-color-blue'>MVT A <span class='badge badge-primary rounded-pill'>" +
                                                         item.count + "</span></span>";
@@ -1780,20 +1756,20 @@
                                     }
                                 },
                             ],
-                            createdRow: function (row, data) {
+                            createdRow: function(row, data) {
                                 if (data.flight_id == flightId) {
                                     $(row).addClass('highlighted-row');
                                 }
                             }
                         });
-                        $('#searchMessages').on('keyup', function () {
+                        $('#searchMessages').on('keyup', function() {
                             table.search($('#searchMessages').val()).draw();
                         });
                     });
-                    request.fail(function (jqXHR, textStatus) {
+                    request.fail(function(jqXHR, textStatus) {
                         showMessage("Request failed: " + textStatus, "Error!", MESSAGE_DANGER, messageBlock);
                     });
-                    request.always(function () {
+                    request.always(function() {
                         // loading.delay(2000).fadeOut(500);
                     });
                 }
@@ -1811,4 +1787,3 @@
         </script>
     @endpush
 </x-default-layout>
-

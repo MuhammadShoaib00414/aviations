@@ -25,7 +25,7 @@
         }
     </style>
     @section('title')
-    Edit Staff
+        Edit Staff
     @endsection
 
     <div class=" d-flex align-items-start">
@@ -50,34 +50,32 @@
             <div class="card p-5 pt-0">
                 <form id="dateRangeForm">
                     <div class="row align-items-center mt-4">
-                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                            <label class="w-50px text-end pe-1">Period</label>
-                            <div class="input-group">
-                                <select id="period" class="input rounded w-125px h-25px">
-                                    <option selected="" disabled="">Select Period</option>
-                                    <option value="1">Period 1</option>
-                                    <option value="2">Period 2</option>
-                                    <option value="3">Period 3</option>
-                                    <option value="4">Period 4</option>
-                                </select>
-                            </div>
+                        <div class="col-lg-2 col-sm-6">
+                            <label class="ps-2 mb-0 w-60px">Period</label>
+                            <select id="period" class="input rounded h-25px">
+                                <option selected="" disabled="">Select Period</option>
+                                <option value="1">Period 1</option>
+                                <option value="2">Period 2</option>
+                                <option value="3">Period 3</option>
+                                <option value="4">Period 4</option>
+                            </select>
                         </div>
-                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                            <label class="w-50px text-end pe-1">From</label>
+                        <div class="col-lg-2 col-sm-6">
+                            <label class="ps-2 w-50px">From</label>
                             <div class="input-group">
                                 <input type="text" id="from_date" name="from_date" autocomplete="off"
-                                    class="datepicker input rounded w-125px h-25px">
+                                    class="datepicker input rounded h-25px">
                             </div>
                         </div>
-                        <div class="col-lg-2 col-sm-6 d-flex align-items-center">
-                            <label class="w-50px text-end pe-1">To</label>
+                        <div class="col-lg-2 col-sm-6">
+                            <label class="ps-2 w-50px">To</label>
                             <div class="input-group">
                                 <input type="text" id="to_date" name="to_date" autocomplete="off"
-                                    class="datepicker input rounded w-125px h-25px">
+                                    class="datepicker input rounded h-25px">
                             </div>
                         </div>
-                        <div class="col-lg-1 col-sm-6 ps-3">
-                            <button type="submit" class="submitButton">Submit</button>
+                        <div class="col-lg-6 col-sm-6">
+                            <button type="submit" class="submitButton float-end">Submit</button>
                         </div>
                     </div>
                 </form>
@@ -93,14 +91,16 @@
                     </li>
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                            role="tab" aria-selected="false" href="#total" data-bs-toggle="tab" tabindex="-1">
+                            role="tab" aria-selected="false" href="#total" data-bs-toggle="tab"
+                            tabindex="-1">
                             Total
                             <span class="underline"></span>
                         </a>
                     </li>
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                            role="tab" aria-selected="false" href="#daily" data-bs-toggle="tab" tabindex="-1">
+                            role="tab" aria-selected="false" href="#daily" data-bs-toggle="tab"
+                            tabindex="-1">
                             Daily
                             <span class="underline"></span>
 
@@ -108,7 +108,8 @@
                     </li>
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                            role="tab" aria-selected="false" href="#monthly" data-bs-toggle="tab" tabindex="-1">
+                            role="tab" aria-selected="false" href="#monthly" data-bs-toggle="tab"
+                            tabindex="-1">
                             Monthly
                             <span class="underline"></span>
 
@@ -116,7 +117,8 @@
                     </li>
                     <li class="nav-item-inner ms-2" role="presentation">
                         <a class="nav-link subNav rounded-0 py-2 px-2 fs-6 mt-2  text-dark border-0 position-relative"
-                            role="tab" aria-selected="false" href="#yearly" data-bs-toggle="tab" tabindex="-1">
+                            role="tab" aria-selected="false" href="#yearly" data-bs-toggle="tab"
+                            tabindex="-1">
                             Yearly
                             <span class="underline"></span>
 
@@ -129,16 +131,12 @@
                         <div class="row">
                             <div class="col ms-0 searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
                                     <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                         class="input rounded py-2 w-250px ps-4" placeholder="Search ">
+                                        class="input rounded py-2 w-250px ps-4" placeholder="Search ">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 m-t-1">
-                                <div class="d-flex justify-content-end exportBtns pe-9">
+                                <div class="d-flex justify-content-end exportBtns">
                                     <button type="button" class="btn btn-primary btn-sm  me-3"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-exit-up fs-2">
@@ -159,10 +157,12 @@
                                                 Excel</a>
                                         </div>
                                         <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                                CSV</a>
                                         </div>
                                         <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                                PDF</a>
                                         </div>
                                     </div>
                                     <div id="kt_datatable_export_buttons" class="d-none"></div>
@@ -241,16 +241,12 @@
                         <div class="row">
                             <div class="col ms-0 searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
                                     <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                         class="input rounded py-2 w-250px ps-4" placeholder="Search ">
+                                        class="input rounded py-2 w-250px ps-4" placeholder="Search ">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 m-t-1">
-                                <div class="d-flex justify-content-end exportBtns pe-9">
+                                <div class="d-flex justify-content-end exportBtns">
                                     <button type="button" class="btn btn-primary btn-sm  me-3"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-exit-up fs-2">
@@ -271,10 +267,12 @@
                                                 Excel</a>
                                         </div>
                                         <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                                CSV</a>
                                         </div>
                                         <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                                PDF</a>
                                         </div>
                                     </div>
                                     <div id="kt_datatable_export_buttons" class="d-none"></div>
@@ -357,16 +355,12 @@
                         <div class="row">
                             <div class="col ms-0 searchCol">
                                 <div class="d-flex align-items-center position-relative my-1">
-                                    <i class="ki-duotone ki-magnifier fs-1 position-absolute ms-6">
-                                        <span class="path1"></span>
-                                        <span class="path2"></span>
-                                    </i>
                                     <input type="text" data-kt-docs-table-filter="search" name="datatables-search"
-                                         class="input rounded py-2 w-250px ps-4" placeholder="Search ">
+                                        class="input rounded py-2 w-250px ps-4" placeholder="Search ">
                                 </div>
                             </div>
                             <div class="col-sm-5 mt-1 m-t-1">
-                                <div class="d-flex justify-content-end exportBtns pe-9">
+                                <div class="d-flex justify-content-end exportBtns">
                                     <button type="button" class="btn btn-primary btn-sm  me-3"
                                         data-kt-menu-trigger="click" data-kt-menu-placement="bottom-end">
                                         <i class="ki-duotone ki-exit-up fs-2">
@@ -387,10 +381,12 @@
                                                 Excel</a>
                                         </div>
                                         <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as CSV</a>
+                                            <a href="#" class="menu-link px-3" data-kt-export="csv">Export as
+                                                CSV</a>
                                         </div>
                                         <div class="menu-item px-3">
-                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as PDF</a>
+                                            <a href="#" class="menu-link px-3" data-kt-export="pdf">Export as
+                                                PDF</a>
                                         </div>
                                     </div>
                                     <div id="kt_datatable_export_buttons" class="d-none"></div>
@@ -483,8 +479,8 @@
 
 </x-default-layout>
 <script type="text/javascript">
-    $(document).ready(function () {
-        $('#dateRangeForm').submit(function (e) {
+    $(document).ready(function() {
+        $('#dateRangeForm').submit(function(e) {
             e.preventDefault();
 
 
@@ -509,57 +505,90 @@
                 $('#rosterTable').DataTable().destroy(); // Destroy previous instance if it exists
             }
             $('#rosterTable').DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 3
-                    },
-                    ajax: {
-                        url: '/get-profile-roster-duties',
-                        type: 'GET',
-                        data: formData,
-                        dataSrc: '', // Use this if your response is just the array
-                        error: function (xhr, status, error) {
-                            console.error('Error fetching duties data:', error);
-                        }
-                    },
-                    columns: [
-                        { data: 'date', class: 'text-center' },
-                        { data: 'detail', class: 'text-center' },
-                        { data: 'airline', class: 'text-center' },
-                        { data: 'service', class: 'text-center' },
-                        { data: 'pln_start_datetime', class: 'text-center' },
-                        { data: 'act_start_datetime', class: 'text-center' },
-                        { data: 'pln_release_datetime', class: 'text-center' },
-                        { data: 'act_release_datetime', class: 'text-center' },
-                        { data: 'break_time', class: 'text-center' },
-                        { data: 'rmks', class: 'text-center' }
-                    ],
-                    createdRow: function (row, data, dataIndex) {
-                        // Check if the act_start_datetime indicates "Day Off"
-                        if (data.act_start_datetime === 'Day Off') {
-                            $(row).addClass('day-off'); // Add class for Day Off
-                        }
-                        // Check if the act_start_datetime indicates "On Leave"
-                        else if (data.act_start_datetime === 'On Leave') {
-                            $(row).addClass('on-leave'); // Add class for On Leave
-                        }
+                processing: true,
+                searching: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                fixedHeader: true,
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 3
+                },
+                ajax: {
+                    url: '/get-profile-roster-duties',
+                    type: 'GET',
+                    data: formData,
+                    dataSrc: '', // Use this if your response is just the array
+                    error: function(xhr, status, error) {
+                        console.error('Error fetching duties data:', error);
                     }
+                },
+                columns: [{
+                        data: 'date',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'detail',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'airline',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'service',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'pln_start_datetime',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'act_start_datetime',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'pln_release_datetime',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'act_release_datetime',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'break_time',
+                        class: 'text-center'
+                    },
+                    {
+                        data: 'rmks',
+                        class: 'text-center'
+                    }
+                ],
+                createdRow: function(row, data, dataIndex) {
+                    // Check if the act_start_datetime indicates "Day Off"
+                    if (data.act_start_datetime === 'Day Off') {
+                        $(row).addClass('day-off'); // Add class for Day Off
+                    }
+                    // Check if the act_start_datetime indicates "On Leave"
+                    else if (data.act_start_datetime === 'On Leave') {
+                        $(row).addClass('on-leave'); // Add class for On Leave
+                    }
+                }
             });
 
         }
 
 
         function loadTotalData(formData) {
-            $('a[href="#total"]').on('shown.bs.tab', function () {
+            $('a[href="#total"]').on('shown.bs.tab', function() {
 
                 if ($.fn.DataTable.isDataTable('#totalDutiesTable')) {
-                    $('#totalDutiesTable').DataTable().destroy(); // Destroy previous instance if it exists
+                    $('#totalDutiesTable').DataTable()
+                .destroy(); // Destroy previous instance if it exists
                 }
 
                 $('#totalDutiesTable').DataTable({
@@ -567,28 +596,54 @@
                         url: '/get-total-roster-hours',
                         type: 'GET',
                         data: formData,
-                        error: function (xhr, status, error) {
+                        error: function(xhr, status, error) {
                             console.error('Error fetching total duties data:', error);
                         }
                     },
-                    columns: [
-                        { data: 'total_office_planned_hours', class: 'text-center' },
-                        { data: 'total_office_actual_hours', class: 'text-center' },
-                        { data: 'total_roster_planned_hours', class: 'text-center' },
-                        { data: 'total_roster_actual_hours', class: 'text-center' },
-                        { data: 'total_planned_hours', class: 'text-center' },
-                        { data: 'total_actual_hours', class: 'text-center' },
-                        { data: 'normal_hours', class: 'text-center' },
-                        { data: 'night_shift', class: 'text-center' },
-                        { data: 'weekend', class: 'text-center' },
-                        { data: 'public_holiday', class: 'text-center' }
+                    columns: [{
+                            data: 'total_office_planned_hours',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'total_office_actual_hours',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'total_roster_planned_hours',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'total_roster_actual_hours',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'total_planned_hours',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'total_actual_hours',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'normal_hours',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'night_shift',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'weekend',
+                            class: 'text-center'
+                        },
+                        {
+                            data: 'public_holiday',
+                            class: 'text-center'
+                        }
                     ]
                 });
 
             });
         }
     });
-
-
-
 </script>
