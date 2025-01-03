@@ -56,9 +56,9 @@
         td.sorting_1.dtfc-fixed-left {
             text-align: center;
         }
-    
+
 span.theme-avtar {
-  
+
     left: -83px !important;
     position: absolute !important;
     margin-top: 15px!important;
@@ -125,20 +125,7 @@ div#approvedstaff_table_info {
     <div class="">
         <div class="" role="tabpanel" aria-labelledby="flightsTab-tab">
             <div class="row mt-2 p-3">
-            <div class="col-lg-3">
-                <input type="text" id="searchInput" onkeyup="filterTable()" name="datatables-search"
-                class="input rounded py-2 ps-4 h-30px" placeholder="Search" style="display: none;">
-            </div>
-            <div class="col searchCol ">
-                    <div class="d-flex align-items-center position-relative">
-                        <i>
-                            <span class="path1"></span>
-                            <span class="path2"></span>
-                        </i>
-                        <input type="text" id="searchInput" onkeyup="filterTable()" name="datatables-search"
-                            class="input rounded py-2 w-250px ps-4 h-30px" placeholder="Search" style="display: none;">
-                    </div>
-                </div>
+
                 <div class="col-md-12 mt-1 ">
                     <div class="d-flex justify-content-end exportBtns">
                         <button type="button" class="btn btn-primary btn-sm  me-5 w-95px" data-kt-menu-trigger="click"
@@ -234,8 +221,8 @@ div#approvedstaff_table_info {
                                     @foreach($staffServiceedit as $staffapproservice)
                                         @if (in_array($staffapproservice->id, $servicesGroupedByUser))
                                             <th scope="col">{{ $staffapproservice->abbr }}</th>
-                                        
-                                       
+
+
                                         @endif
                                     @endforeach
                                 </tr>
@@ -246,9 +233,9 @@ div#approvedstaff_table_info {
                                     @php
                                         $staffAssignments = App\Models\StaffAirport::where('employee_id', $employee->id)->get();
                                         $staffairlineIds = [$airline_id];//$staffAssignments->unique('airline_id')->pluck('airline_id')->toArray();
-                                       
-                                            
-                                           
+
+
+
                                         $staff_sla = \DB::table('airline_sla')
                                             ->whereIn('airline_id', $staffairlineIds)
                                             ->distinct('service_id')
@@ -266,7 +253,7 @@ div#approvedstaff_table_info {
                                         $userDetail = App\Models\Employee::with('user', 'airports')->find($employee->id);
                                     @endphp
 
-                                          
+
 
                                     @foreach($airlines as $airline)
                                         @if (in_array($airline->id, $staffairlineIds))
@@ -282,7 +269,7 @@ div#approvedstaff_table_info {
 
                                                 $airlineRendered = false; // Flag to check if airline info is already rendered
                                             @endphp
-                                            
+
 
                                             @foreach ($airports as $airport)
                                                 @php
@@ -299,7 +286,7 @@ div#approvedstaff_table_info {
                                                 @endphp
 
                                                 @if ($filteredService?->airport_id == $airport?->id)
-                                               
+
                                                     <tr>
                                                         <td class="text-center text-nowrap" ></td>
                                                         @if (!$airlineRendered)
@@ -316,7 +303,7 @@ div#approvedstaff_table_info {
                                                             </td>
                                                             <td class="text-center text-nowrap">
                                                                 <a href="{{ route('hr.staff.edit', ['staff' => Illuminate\Support\Facades\Crypt::encrypt($employee->id)]) }}">
-                                                                    {{ $employee->name }} 
+                                                                    {{ $employee->name }}
                                                                 </a>
                                                             </td>
                                                             <td class="text-center text-nowrap">
@@ -334,8 +321,8 @@ div#approvedstaff_table_info {
                                                             <td></td>
                                                             <td></td>
                                                             <td></td>
-                                                          
-                                                          
+
+
                                                         @endif
 
                                                         <td class="text-center">{{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
@@ -363,25 +350,25 @@ div#approvedstaff_table_info {
                                                                     ->exists();
                                                             @endphp
                                                               @if (in_array($service->id, $servicesGroupedByUser))
-                                                                <td class="text-center">                                                                
+                                                                <td class="text-center">
                                                                     @if($isChecked)
                                                                         <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
                                                                             data-airline-id="{{ $airline->id }}" data-service-id="{{ $service->id }}"
                                                                             data-airport-id="{{ $airport->id }}" data-user-id="{{ $userDetail?->user?->id }}"
                                                                             type="checkbox" {{ $isChecked }} style="border-radius: 3px !important;" />
-                                                                    @else 
+                                                                    @else
                                                                     @endif
                                                                 </td>
                                                                 @endif
                                                         @endforeach
                                                     </tr>
-                                               
+
                                                 @endif
                                             @endforeach
                                         @endif
                                     @endforeach
                                 @endforeach
-                              
+
             </tbody>
                 </table>
             </div>
@@ -406,7 +393,7 @@ div#approvedstaff_table_info {
                             </thead>
                             <tbody>
                                 @php $i = 1; @endphp
-                                
+
                                 @foreach($employees_staff->sortBy('name') as $employee)
                                 @php
                                     $staffAssignments_edit = App\Models\StaffAirport::where('employee_id', $employee->id)->get();
@@ -493,7 +480,7 @@ div#approvedstaff_table_info {
                                                     <td></td>
                                                     <td></td>
                                                     <td></td>
-                                                   
+
                                                 @endif
 
                                                 <td class="text-center">{{ $airport->iata_code }} | {{ $airport->icao_code }}</td>
@@ -521,21 +508,21 @@ div#approvedstaff_table_info {
                                                             ->exists();
                                                     @endphp
 
-                                                
+
                                                         <td class="text-center">
-                                                                
-                                                        @if($airportservice)     
+
+                                                        @if($airportservice)
                                                                 <input class="h-15px w-15px rounded-0 my-1 form-check-input single-checkbox"
                                                                     data-airline-id="{{ $airline->id }}" data-service-id="{{ $service->id }}"
                                                                     data-airport-id="{{ $airport->id }}" data-user-id="{{ $userDetail?->user?->id }}"
                                                                     type="checkbox" {{ $isChecked }} style="border-radius: 3px !important;" />
-                                                            
-                                                              
+
+
                                                             @else
-                                                            
+
                                                             @endif
                                                         </td>
-                                                
+
                                                 @endforeach
                                             </tr>
                                         @endif
@@ -917,7 +904,7 @@ div#approvedstaff_table_info {
     });
 
     // Function to fetch additional data
-   
+
 });
 
         function renderFlashMessage() {
