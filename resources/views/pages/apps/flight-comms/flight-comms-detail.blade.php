@@ -2948,7 +2948,8 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 // document.getElementById('occ_date').value ='';
                 document.getElementById('occ_from').value ='';
                 document.getElementById('occ_to').value ='';
-                $('#occ_airline_id').multiselect('reset');
+                $('#occ_airline_id').val('').trigger('change');
+                $('#occ_flight_no_id').multiselect('reset');
                 $('#occ_airport_id').multiselect('reset');
                 $('#occ_type').val('').trigger('change');
                 document.getElementById('broadcast_message').value = '';
