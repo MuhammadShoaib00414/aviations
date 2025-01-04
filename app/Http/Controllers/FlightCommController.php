@@ -1941,7 +1941,7 @@ class FlightCommController extends Controller
             $data = [
                 'flight_id' => $request->flight_id,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='p-1 rounded'>$group_first$second_group$group_3$group_4$group_5$group_6$group_7$group_8$group_9$group_10</div>",
+                'other' => "<div class='rounded'>$group_first$second_group$group_3$group_4$group_5$group_6$group_7$group_8$group_9$group_10</div>",
                 'message_from'  =>  'CHECK IN'
             ];
 
@@ -2091,7 +2091,7 @@ class FlightCommController extends Controller
             $data = [
                 'flight_id' => $flight_id,
                 'sender_id' => Auth::id(),
-                'other' => "<div class='p-1 rounded'>$group</div>",
+                'other' => "<div class='rounded'>$group</div>",
                 'message_from' => 'SSR',
             ];
 
@@ -2170,7 +2170,7 @@ class FlightCommController extends Controller
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
-            'other' => "<div class='p-1 rounded'>$group</div>",
+            'other' => "<div class='rounded'>$group</div>",
             'message_from'  =>  'ARR',
         ];
 
@@ -2378,7 +2378,7 @@ class FlightCommController extends Controller
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
-            'other' => "<div class='p-1 rounded'>$group</div>",
+            'other' => "<div class='rounded'>$group</div>",
             'message_from'  =>  'DSR'
         ];
 
@@ -2508,7 +2508,7 @@ class FlightCommController extends Controller
         $data = [
             'flight_id' => $request->flight_id,
             'sender_id' => Auth::user()->id,
-            'other' => "<div class='p-1 rounded'>$group</div>",
+            'other' => "<div class='rounded'>$group</div>",
             'message_from'  =>  'FHR'
         ];
 
@@ -2600,7 +2600,7 @@ class FlightCommController extends Controller
         $data = [
             'flight_id' => $flight_id, // User's specific flight ID
             'sender_id' => Auth::user()->id,
-            'other' => "<div class='p-1 rounded'>$group</div>",
+            'other' => "<div class='rounded'>$group</div>",
             'message_from'  =>  'Broadcast Message'
         ];
         $chat = Chat::create($data);
@@ -2654,7 +2654,7 @@ class FlightCommController extends Controller
             $data= [
                 'flight_id' => $flightid,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='border border-secondary p-1 rounded mt-2'>$group</div>",
+                'other' => "<div class='p-1 rounded'>$group</div>",
                 'message_from'  =>  'Broadcast Message'
             ];
             Chat::create($data);
@@ -3341,7 +3341,7 @@ class FlightCommController extends Controller
             $data = [
                 'flight_id' => $request->flight_id,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='p-1 rounded'>$group_1</div>",
+                'other' => "<div class='rounded'>$group_1</div>",
                 'message_from' =>  'PTS'
             ];
 
@@ -3502,18 +3502,18 @@ class FlightCommController extends Controller
 
         if (!empty($crew) || !empty($pantry) || !empty($dow) || !empty($doi_trc) || !empty($mtow) || !empty($rtow) || !empty($eet) || !empty($block) || !empty($taxi) || !empty($tof_fuel) || !empty($trip) || !empty($captain)) {
 
-            $crew   =   !empty($crew)?$this->highlightChanges($trc_exist->crew??'', $crew):$trc_exist->crew;
-            $pantry   =   !empty($pantry)?$this->highlightChanges($trc_exist->pantry??'', $pantry):$trc_exist->pantry;
-            $dow   =   !empty($dow)?$this->highlightChanges($trc_exist->dow??'', $dow):$trc_exist->dow;
-            $doi_trc   =   !empty($doi_trc)?$this->highlightChanges($trc_exist->doi_trc??'', $doi_trc):$trc_exist->doi_trc;
-            $mtow   =   !empty($mtow)?$this->highlightChanges($trc_exist->mtow??'', $mtow):$trc_exist->mtow;
-            $rtow   =   !empty($rtow)?$this->highlightChanges($trc_exist->rtow??'', $rtow):$trc_exist->rtow;
-            $eet   =   !empty($eet)?$this->highlightChanges($trc_exist->eet??'', $eet):$trc_exist->eet;
-            $block   =   !empty($block)?$this->highlightChanges($trc_exist->block??'', $block):$trc_exist->block;
-            $taxi   =   !empty($taxi)?$this->highlightChanges($trc_exist->taxi??'', $taxi):$trc_exist->taxi;
-            $tof_fuel   =   !empty($tof_fuel)?$this->highlightChanges($trc_exist->tof_fuel??'', $tof_fuel):$trc_exist->tof_fuel;
-            $trip   =   !empty($trip)?$this->highlightChanges($trc_exist->trip??'', $trip):$trc_exist->trip;
-            $captain   =   !empty($captain)?$this->highlightChanges($trc_exist->captain??'', $captain):$trc_exist->captain;
+            $crew   =   !empty($crew)?$this->highlightChanges($trc_exist->crew??'', $crew):$trc_exist->crew??'';
+            $pantry   =   !empty($pantry)?$this->highlightChanges($trc_exist->pantry??'', $pantry):$trc_exist->pantry??'';
+            $dow   =   !empty($dow)?$this->highlightChanges($trc_exist->dow??'', $dow):$trc_exist->dow??'';
+            $doi_trc   =   !empty($doi_trc)?$this->highlightChanges($trc_exist->doi_trc??'', $doi_trc):$trc_exist->doi_trc??'';
+            $mtow   =   !empty($mtow)?$this->highlightChanges($trc_exist->mtow??'', $mtow):$trc_exist->mtow??'';
+            $rtow   =   !empty($rtow)?$this->highlightChanges($trc_exist->rtow??'', $rtow):$trc_exist->rtow??'';
+            $eet   =   !empty($eet)?$this->highlightChanges($trc_exist->eet??'', $eet):$trc_exist->eet??'';
+            $block   =   !empty($block)?$this->highlightChanges($trc_exist->block??'', $block):$trc_exist->block??'';
+            $taxi   =   !empty($taxi)?$this->highlightChanges($trc_exist->taxi??'', $taxi):$trc_exist->taxi??'';
+            $tof_fuel   =   !empty($tof_fuel)?$this->highlightChanges($trc_exist->tof_fuel??'', $tof_fuel):$trc_exist->tof_fuel??'';
+            $trip   =   !empty($trip)?$this->highlightChanges($trc_exist->trip??'', $trip):$trc_exist->trip??'';
+            $captain   =   !empty($captain)?$this->highlightChanges($trc_exist->captain??'', $captain):$trc_exist->captain??'';
 
             $group_3 .= '<table class="table chat-table">
                 <thead>
@@ -3814,7 +3814,7 @@ class FlightCommController extends Controller
             $data = [
                 'flight_id' => $request->flight_id,
                 'sender_id' => Auth::user()->id,
-                'other' => "<div class='p-1 rounded'>$group_1$group_2$group_3</div>",
+                'other' => "<div class='rounded'>$group_1$group_2$group_3</div>",
                  'message_from' =>  'TRC'
             ];
 
