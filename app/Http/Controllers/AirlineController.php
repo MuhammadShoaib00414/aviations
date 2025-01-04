@@ -2798,15 +2798,23 @@ class AirlineController extends Controller
                 ->pluck('service_id')
                 ->toArray();
 
+            $customOrder = ['CKIN', 'GATE', 'ADMN', 'LOFO', 'QHOST', 'ASVC', 'SPVR', 'TRC'];
+            $orderByCase = [];
+            foreach ($customOrder as $index => $abbr) {
+                $orderByCase[] = "WHEN abbr = '{$abbr}' THEN {$index}";
+            }
+            $orderByQuery = implode(' ', $orderByCase);
+
             $staffServiceedit = DB::table('services')
                 ->whereIn('id', $staffServiceedit_ids)
+                ->orderByRaw("CASE {$orderByQuery} ELSE 99 END")
                 ->get();
-                // dd( $staffServiceedits);
+              
 
           $servicesGroupedByUser = DB::table('staff_airline_slas')
-    ->where('airline_id', $airlineId->id ?? 0) // Use null coalescing for safety
-    ->pluck('service_id')
-    ->toArray();
+            ->where('airline_id', $airlineId->id ?? 0) // Use null coalescing for safety
+            ->pluck('service_id')
+            ->toArray();
 
 // dd($servicesGroupedByUser);
             
@@ -2874,6 +2882,8 @@ class AirlineController extends Controller
             $staffapproservices = Service::select('name', 'id', 'abbr')->get();
             // $airportData = DB::table('airports')->pluck('icao_code', 'id');
             $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
+            
+            
 
             return view(
                 'pages.apps.airlines.partials.list',
