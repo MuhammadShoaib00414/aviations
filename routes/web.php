@@ -364,6 +364,8 @@ Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name
         // Get Total Roster Hours
         Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
 
+        Route::get('user-profile/assets/data', [AssetsController::class, 'getUserProfileAssets'])->name('asset-profile-data');
+
 
         //Conditions
         Route::post('/conditions', [MainDepartmentController::class, 'condition_store'])->name('condition.store');
