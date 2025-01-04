@@ -212,7 +212,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     <div class="tab-content">
         <div class="chat tab-pane active show" id="kt_tab_pane_0">
             <div class="card-body" id="kt_chat_messenger_body">
-                <div class="scroll-y h-400px chat_body" data-kt-element="messages" data-kt-scroll="true"
+                <div class="scroll-y h-480px chat_body" data-kt-element="messages" data-kt-scroll="true"
                     data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                     data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_app_toolbar, #kt_toolbar, #kt_footer, #kt_app_footer, #kt_chat_messenger_header, #kt_chat_messenger_footer"
                     data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_messenger_body"
@@ -3119,12 +3119,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
 
         $("#toggleTabButton").click(function() {
-            if($(".chat_body").hasClass('h-400px')){
-                $(".chat_body").removeClass('h-400px');
+            if($(".chat_body").hasClass('h-480px')){
+                $(".chat_body").removeClass('h-480px');
                 $(".chat_body").addClass('h-100px');
             } else {
                 $(".chat_body").removeClass('h-100px');
-                $(".chat_body").addClass('h-400px');
+                $(".chat_body").addClass('h-480px');
             }
 
             $("#toggleTab").toggle();

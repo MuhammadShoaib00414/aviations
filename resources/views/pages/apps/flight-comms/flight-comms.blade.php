@@ -82,10 +82,10 @@
 
             .chat-body .answer {
                 position: relative;
-                /*            min-width: 315px;*/
-                /*            max-width: 600px;*/
                 overflow: hidden;
                 clear: both;
+                max-width: 95% !important;
+                min-width:40%!important;
             }
 
             .chat-body .answer.left .avatar {
@@ -169,7 +169,7 @@
 
             .chat-body .answer.right {
                 padding: 0 50px 10px 0;
-                max-width: 95% !important;
+
             }
 
             .chat-body .answer.right .name,
@@ -267,6 +267,9 @@
                 /*            flex-grow: 1;*/
                 /*  overflow-y: auto;*/
                 max-height: 73vh !important;
+            }
+            .scroll-y.chat_body.h-480px {
+                height:480px!important;
             }
 
             /**************ADD FORM ***************/
@@ -1042,16 +1045,20 @@
                 border-bottom: 1px solid #80808080 !important;
             }
 
-            .messageFrom {
-                font-size: 8px;
+            .messageFromRight {
+                font-size: 9px;
                 text-align: left;
                 border: 1px solid #93BAF9;
-                padding: 2px;
+                padding: 0px 4px;
+                border-radius: 5px;
+                height: 20px!important;
+                margin-top: 3px;
                 font-weight: bolder;
+                display:inline-block;
             }
 
             .messageFromLeft {
-                font-size: 8px;
+                font-size: 9px;
                 text-align: right;
                 border: 1px solid #93BAF9;
                 padding: 0px 4px;
@@ -1059,7 +1066,8 @@
                 height: 20px;
                 margin-top: 3px;
                 font-weight: bolder;
-                display: block;
+                display: inline-block;
+                float: right;
             }
 
             table#allArrivalsFlightTable thead {
@@ -1730,9 +1738,9 @@
                         get_chat(flight_id);
                         seenMessage(flight_id);
                         get_attach(flight_id);
-                        // loadChatsInterval = setInterval(function() {
-                        //     get_chat(flight_id);
-                        // }, 5000);
+                        loadChatsInterval = setInterval(function() {
+                            get_chat(flight_id);
+                        }, 5000);
 
                     },
                     error: function() {
