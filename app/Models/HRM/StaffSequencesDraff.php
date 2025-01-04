@@ -6,6 +6,9 @@ use App\Models\Admin\Sla;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Admin\Flight;
+use App\Models\Admin\AirlineSlaService;
+
+class StaffSequencesDraff  extends Model
 {
     use HasFactory;
     protected $table = 'staff_sequences_draff';
