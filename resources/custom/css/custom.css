@@ -1048,8 +1048,8 @@ table.dataTable thead > tr > td.sorting_desc_disabled:after {
 button.disabled {
     opacity: 0.7;
 }
-  .steps.rounded li a {
-    color: #FFF;
+.steps.rounded li a {
+    color: #fff;
     display: block;
     background: #3b557c;
     position: relative;
@@ -1058,46 +1058,47 @@ button.disabled {
     margin-right: 23px;
     min-width: 165px;
     font-size: 18px;
-  }
-  .steps.rounded li:nth-child(even) a {
-    background-color: #0077B6;
-  }
-  .steps.rounded li:nth-child(3) a {
-    background-color: #00B4D8;
-  }
-  .steps.rounded li:nth-child(even) a:before {
-    border-color: #0077B6;
+}
+.steps.rounded li:nth-child(even) a {
+    background-color: #0077b6;
+}
+.steps.rounded li:nth-child(3) a {
+    background-color: #00b4d8;
+}
+.steps.rounded li:nth-child(even) a:before {
+    border-color: #0077b6;
     border-left-color: transparent;
-  }
-  .steps.rounded li:nth-child(even) a:after {
-    border-left-color: #0077B6;
-  }
-  .steps.rounded li:nth-child(3) a:before {
-    border-color: #00B4D8;
+}
+.steps.rounded li:nth-child(even) a:after {
+    border-left-color: #0077b6;
+}
+.steps.rounded li:nth-child(3) a:before {
+    border-color: #00b4d8;
     border-left-color: transparent;
-  }
-  .steps.rounded li:nth-child(3) a:after {
-    border-left-color: #00B4D8;
-  }
-  .steps.rounded li:first-child a {
+}
+.steps.rounded li:nth-child(3) a:after {
+    border-left-color: #00b4d8;
+}
+.steps.rounded li:first-child a {
     padding-left: 15px;
     -moz-border-radius: 4px 0 0 4px;
     -webkit-border-radius: 4px;
     border-radius: 4px 0 0 4px;
-  }
-  .steps.rounded li:first-child a:before {
+}
+.steps.rounded li:first-child a:before {
     border: none;
-  }
-  .steps.rounded li:last-child a {
+}
+.steps.rounded li:last-child a {
     padding-right: 15px;
     -moz-border-radius: 0 4px 4px 0;
     -webkit-border-radius: 0;
     border-radius: 0 4px 4px 0;
-  }
-  .steps.rounded li:last-child a:after {
+}
+.steps.rounded li:last-child a:after {
     border: none;
-  }
-  .steps.rounded li a:before, .steps.rounded li a:after {
+}
+.steps.rounded li a:before,
+.steps.rounded li a:after {
     content: "";
     position: absolute;
     top: 0;
@@ -1105,18 +1106,18 @@ button.disabled {
     border-width: 20px 16px;
     width: 0;
     height: 0;
-  }
-  .steps.rounded li a:before {
+}
+.steps.rounded li a:before {
     left: -16px;
     border-left-color: transparent;
-  }
-  .steps.rounded li a:after {
+}
+.steps.rounded li a:after {
     left: 100%;
     border-color: transparent;
     border-left-color: #3b557c;
-  }
+}
 .dataTables_length .form-select {
-    padding: .56rem 4.9rem .56rem 0.5rem !important;
+    padding: 0.56rem 4.9rem 0.56rem 0.5rem !important;
 }
 div.dataTables_wrapper div.dataTables_length {
     padding: 0.5rem 0 0 0 !important;
@@ -1126,7 +1127,7 @@ div.dataTables_wrapper div.dataTables_length {
     border: 1.5px solid #032e66 !important;
     border-radius: 8px !important;
 }
-.dataTables_length::before{
+.dataTables_length::before {
     content: "Show";
     padding-right: 10px;
 }

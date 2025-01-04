@@ -157,11 +157,11 @@
             <div class="tab-content">
                 {{-- Airline Library --}}
                 <div class="tab-pane fade active show" role="tabpanel" id="airline-libraryTab">
-                    <button class="submitButton submitButton-green ms-0 w-100 h-35px MainReadAndSign"
-                        id="airline-read-sign-data">Read & Sign
-                    </button>
-                    <button class="security rounded bg-yellow py-1 mt-1 fs-6 fw-bold border-4 w-100 MainSafety"
-                        id="safetyBtn">Safety</button>
+{{--                    <button class="submitButton submitButton-green ms-0 w-100 h-35px MainReadAndSign"--}}
+{{--                        id="airline-read-sign-data">Read & Sign--}}
+{{--                    </button>--}}
+{{--                    <button class="security rounded bg-yellow py-1 mt-1 fs-6 fw-bold border-4 w-100 MainSafety"--}}
+{{--                        id="safetyBtn">Safety</button>--}}
                     <ul class="menu flex-column ps-0">
 
                         <li class="mainLi">
@@ -173,12 +173,12 @@
                             <div id="tree-container-{{ $airline->id }}"
                                 class="tree airlineTree position-relative my-2 py-1 px-2 fs-8 fw-normal card d-none">
 
-                                <button class="submitButton submitButton-green ms-0 w-100 h-35px"
-                                    id="single-airline-read-sign" data-airline-id="{{ $airline->id }}">Read & Sign
-                                </button>
+{{--                                <button class="submitButton submitButton-green ms-0 w-100 h-35px"--}}
+{{--                                    id="single-airline-read-sign" data-airline-id="{{ $airline->id }}">Read & Sign--}}
+{{--                                </button>--}}
 
-                                <button class="security rounded bg-yellow py-1 my-3 fs-6 fw-bold border-4"
-                                    id="securityBtn" data-airline-id="{{ $airline->id }}">Safety</button>
+{{--                                <button class="security rounded bg-yellow py-1 my-3 fs-6 fw-bold border-4"--}}
+{{--                                    id="securityBtn" data-airline-id="{{ $airline->id }}">Safety</button>--}}
                                 <div class="mt-3 mx-2">
                                     <ul class="mb-1  ps-0">
                                         @foreach ($airline->folders as $folder)

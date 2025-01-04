@@ -20,15 +20,13 @@
             <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                     <label class="y-row w-100-md h-30px text-center">JETWAY / STEPS</label>
-                    <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="w-6 h-6 h-30px">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                    </div>
-                    <input type="text" id="jetway_steps" name="jetway_steps" value="{{!empty( $lastpts ) ? $lastpts->jetway_steps : ''}}"
-                        class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+
+                    <select id="jetway_steps" name="jetway_steps"
+                            class="input-field text-center border-0 w-100 h-15px  w-100-md">
+                        <option value=""  disabled selected>Select</option>
+                        <option value="J" {{ !empty($lastpts) && $lastpts->jetway_steps == 'J' ? 'selected' : '' }}>J</option>
+                        <option value="S" {{ !empty($lastpts) && $lastpts->jetway_steps == 'S' ? 'selected' : '' }}>S</option>
+                    </select>
                 </div>
             </div>
             <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
@@ -46,17 +44,16 @@
                 </div>
             </div>
             <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
+
                 <div class="form-group d-flex flex-column justify-content-center align-items-center">
                     <label class="y-row w-100-md h-30px text-center">BACK STEPS USED</label>
-                    <div class="clockDiv d-flex justify-content-center mb-1 getTimeButton">
-                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
-                            stroke="currentColor" class="w-6 h-6 h-30px">
-                            <path stroke-linecap="round" stroke-linejoin="round"
-                                d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                        </svg>
-                    </div>
-                    <input type="text" id="back_steps_used" name="back_steps_used"  value="{{!empty( $lastpts ) ? $lastpts->back_steps_used : ''}}"
-                        class="input-field kt_datepicker_8 text-center border-0 w-100 h-15px utcTimeInput w-100-md">
+
+                    <select id="back_steps_used" name="back_steps_used"
+                            class="input-field text-center border-0 w-100 h-15px  w-100-md">
+                        <option value=""  disabled selected>Select</option>
+                        <option value="Yes" {{ !empty($lastpts) && $lastpts->jetway_steps == 'Yes' ? 'selected' : '' }}>Yes</option>
+                        <option value="No" {{ !empty($lastpts) && $lastpts->jetway_steps == 'No' ? 'selected' : '' }}>No</option>
+                    </select>
                 </div>
             </div>
             <div class="col col-lg-2 col-md-4 col-sm-4 mt-8">
@@ -404,7 +401,7 @@
                         CLOSED</label>
                     <div class="form-check ps-0">
                         <input class="form-check-input h-12px w-12px mb-1 ms-2 w-100-md" type="checkbox"
-                            value="" id="all_doors_and_panels_are_closed" name="all_doors_and_panels_are_closed">
+                            value="" id="all_doors_and_panels_are_closed" name="all_doors_and_panels_are_closed" {{ isset($lastpts) && $lastpts->all_doors_and_panels_are_closed == 1 ? 'checked' : '' }}>
                     </div>
                 </div>
             </div>
@@ -553,7 +550,7 @@
         </div>
     </div>
     <div class="d-flex">
-        <button class="submitButton w-100px" onclick="pts_save()">Save
+        <button class="submitButton saveChangesBtn submitButton-green w-100px" onclick="pts_save()">Save
             Changes</button>
     </div>
 </div>

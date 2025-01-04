@@ -21,10 +21,10 @@
             <div class="chat-message text text-dark">
                 @if($sameName != $sub->user?->name)
                     @if(!empty($sub->message_from))
-                        <div  style="border-bottom:1px solid #93BAF9 !important;">
-                                <span class="messageFrom">{{$sub->message_from}}</span>
+                        <div  style="border-bottom:1px solid #93BAF9 !important;height: 28px;">
+                                <span class="messageFromRight">{{$sub->message_from}}</span>
 
-                                <span class="name text-end" style="padding-top: 5px;font-size: 11px!important;float: right;">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</span>
+                                <span class="name text-end" style="padding-top: 8px;font-size: 11px!important;float: right;">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</span>
                         </div>
                     @else
                         <div class="name text-end" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</div>
@@ -34,8 +34,8 @@
                     @endphp
                 @else
                     @if(!empty($sub->message_from))
-                        <div style="padding-left: .25rem!important;">
-                            <span class="messageFrom">{{$sub->message_from}}</span>
+                        <div style="height: 28px;border-bottom:1px solid #93BAF9 !important">
+                            <span class="messageFromRight">{{$sub->message_from}}</span>
                         </div>
                     @endif
                 @endif
@@ -103,10 +103,10 @@
 
                     @if($sameName != $sub->user?->name)
                         @if(!empty($sub->message_from))
-                            <div  style="border-bottom: 1px solid #93BAF9 !important;height: 28px;">
+                            <div  style="border-bottom: 1px solid #93BAF9 !important;height: 28px;width: 100%">
                                 <span style="float:right" class="messageFromLeft">{{$sub->message_from}}</span>
 
-                                <span class="name text-start" style="padding-top: 5px;font-size: 11px!important;float: left;">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</span>
+                                <span class="name text-start" style="padding-top: 8px;font-size: 11px!important;float: left;">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</span>
                             </div>
                         @else
                             <div class="name text-start" style="border-bottom:1px solid #93BAF9 !important;padding-top: 3px;padding-bottom:3px ;font-size: 11px!important;">{{$sub->user?->name}} - {{$sub->user?->airport->iata_code}}</div>
@@ -116,7 +116,7 @@
                         @endphp
                     @else
                         @if(!empty($sub->message_from))
-                            <div style="float:right">
+                            <div style="float:right; border-bottom:1px solid #93BAF9 !important;height:28px;width: 100%;">
                                 <span class="messageFromLeft">{{$sub->message_from}}</span>
                             </div>
                         @endif

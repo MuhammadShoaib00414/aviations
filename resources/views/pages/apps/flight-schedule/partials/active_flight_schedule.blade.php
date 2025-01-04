@@ -37,12 +37,14 @@
 
         Operatortables = $('#kt_table_handling_active_flights_schedules').DataTable({
             processing: true,
-            serverSide: true,
-            searching: false,
-            enableExport: true,
-            paging: false,
+            searching: true,
+            paging: true,
+            pageLength: 500,
+            lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+            dom: 'lfrtip',
+            fixedHeader: true,
+            scrollX: true,
             reportName: "Active Flight Schedule",
-            lengthChange: false,
             ajax: {
                 url: "{{ route('occ.flightSchedule') }}",
                 type: "GET",

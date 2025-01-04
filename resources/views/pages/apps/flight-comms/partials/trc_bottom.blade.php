@@ -224,10 +224,10 @@
                                 if (is_numeric($taxi) && is_numeric($tof_fuel)) {
                                     $block = $taxi + $tof_fuel;
                                 } else {
-                                    $block = '-';
+                                    $block = '';
                                 }
                             @endphp
-                            <input type="text" disabled name="block" autocomplete="off"
+                            <input type="text"  name="block" autocomplete="off"
                                 class="border border-dark fs-8 border-opacity-50 input rounded text-center ps-0 mb-1 w-xl-55px w-xxl-60px w-lg-40px fs-8"
                                 value="{{!empty( $block ) ? $block : ''}}" id="block">
                         </td>
@@ -518,7 +518,7 @@
     </div>
     <div class="d-flex flex-stack">
         <div class="d-flex">
-            <button class="submitButton submitButton-green w-100px ms-0" onclick="trc_save()">Save Changes</button>
+            <button class="submitButton saveChangesBtn submitButton-green w-100px ms-0" onclick="trc_save()">Save Changes</button>
         </div>
     </div>
 </div>

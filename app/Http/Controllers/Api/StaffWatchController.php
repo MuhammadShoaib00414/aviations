@@ -9,6 +9,7 @@ use App\Models\HRM\Roster;
 use App\Models\HRM\StaffAirlineSla;
 use App\Models\HRM\RosterServiceClient;
 use App\Models\HRM\StaffSequence;
+use App\Models\HRM\StaffSequencesDraff;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
@@ -835,6 +836,7 @@ class StaffWatchController extends Controller
                             'sla_time_out'        => Carbon::parse($arrivalTime)->format('Y-m-d H:i'),
                             'sla_id'              => $sla_flight->service_id,
                             'airline_id'          => $sla_flight->airline_id,
+                            'flight_no'           => $sla_flight->flight_info,
                             'flight_id'           => $sla_flight->flight_id,
                             'airport_id'          => $airport_id,
                             'loop_count'          => $i,
@@ -1528,5 +1530,44 @@ class StaffWatchController extends Controller
         $lines = StaffSequence::where('id', $id)->update(['row' => $row]);
         return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
     }
+
+    public function staffSequenceDraff(Request $request)
+    {
+        $request->validate([
+            'airport_id' => 'required',
+            'date'       => 'required',
+        ]);
+        $airport_id = $request->get('airport_id');
+        $date       = Carbon::parse($request->get('date'));
+
+
+        
+        $staffSequences = StaffSequence::where('airport_id', $airport_id)
+                                ->where('date', $date)
+                                ->where('row', '!=',null)
+                                ->get();
+
+
+        $data = $staffSequences->map(function ($sequence) {
+            return [
+                'row'                 => $sequence->row,
+                'flight_no'           => $sequence->flight_no,
+                'loop_count'          => $sequence->loop_count,
+                'sla_time_in'         => $sequence->sla_time_in,
+                'sla_time_out'        => $sequence->sla_time_out,
+                'sla_id'              => $sequence->sla_id,
+                'airline_id'          => $sequence->airline_id,
+                'airport_id'          => $sequence->airport_id,
+                'dep_service'         => $sequence->dep_service,
+                'arr_service'         => $sequence->arr_service,
+                'turn_around_service' => $sequence->turn_around_service,
+            ];
+        })->toArray();
+        StaffSequencesDraff::where('airport_id', $airport_id)->delete();
+        StaffSequencesDraff::insert($data);
+        return response()->json(['success' => true, 'message' => 'Updated successfully. ']);
+    }
+
+
     
 }
