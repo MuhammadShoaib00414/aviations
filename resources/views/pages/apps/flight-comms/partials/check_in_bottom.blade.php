@@ -3018,7 +3018,7 @@
     </div>
     <input type="hidden" value="{{ $flight_details['flight_id'] }}" id="flight_id">
     <div class="d-flex mt-4">
-        <button class="submitButton w-100px" onclick="check_in_save()">Save
+        <button class="submitButton saveChangesBtn submitButton-green w-100px" onclick="check_in_save()">Save
             Changes</button>
     </div>
 </div>

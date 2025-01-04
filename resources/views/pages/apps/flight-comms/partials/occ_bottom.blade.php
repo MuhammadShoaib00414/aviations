@@ -81,7 +81,7 @@
                         </div>
                         <div class="row">
                             <div class="d-flex  float-end">
-                                <button class="submitButton w-100px" onclick="occ_save()">Save
+                                <button class="submitButton saveChangesBtn submitButton-green w-100px" onclick="occ_save()">Save
                                     Changes</button>
                             </div>
                         </div>
