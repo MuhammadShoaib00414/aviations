@@ -51,7 +51,7 @@
 
 
                         <div class="d-flex">
-                            <button class="submitButton w-100px" onclick="fhr_save()">Save
+                            <button class="submitButton saveChangesBtn submitButton-green w-100px" onclick="fhr_save()">Save
                                 Changes</button>
                         </div>
                     </div>
