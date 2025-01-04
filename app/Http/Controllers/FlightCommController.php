@@ -140,11 +140,20 @@ class FlightCommController extends Controller
         })->filter()->values();
         //CANCELLED FLIGHTS
 
+        $newMessageAlert = ChatRecipient::where([
+            'recipient_id' => auth()->user()->id ?? 0,
+            'is_seen' => 0
+        ])
+        ->where('created_at', '>=', Carbon::now()->subSeconds(5))
+        ->count();
+
+
         return response()->json([
             'departure_flights' => $departure_flights,
             'arrival_flights' => $arrival_flights,
             'all_flights' => $all_flights,
             'cancelled_flights' => $cancelled_flights,
+            'newMessageAlert'   =>  $newMessageAlert,
         ]);
     }
 

@@ -2497,6 +2497,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 firstLoad = 0;
                 get_chat(flight_id);
                 $('.sendMsgBtn').prop('disabled', false).text('Send');
+                playSendMessageBeep();
                 seenMessage(flight_id);
                 // get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
@@ -2691,15 +2692,20 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
                 checkInFieldsArray = [];
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                // get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -2731,14 +2737,19 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                // get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -2775,14 +2786,19 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                // get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -2823,14 +2839,19 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                    $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+                },
             success: function(response) {
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                // get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -2879,18 +2900,10 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
-                }
-                firstLoad = 0;
-                get_chat(flight_id);
-                seenMessage(flight_id);
-                // get_attach(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
-
                 document.getElementById('missed_artsg').value = '';
                 document.getElementById('delay_explanation').value ='';
                 document.getElementById('checkin_issue').value ='';
@@ -2898,7 +2911,19 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 document.getElementById('safety').value ='';
                 document.getElementById('other').value='';
                 document.getElementById('invol_denied_boarding').value='';
-
+               
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
+                get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
+                seenMessage(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('error occured .');
@@ -2923,8 +2948,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
         var broadcast_message = document.getElementById('broadcast_message').value;
 
-
-
         // AJAX Request
         $.ajax({
             type: 'POST',
@@ -2943,6 +2966,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
                 // document.getElementById('occ_date').value ='';
                 document.getElementById('occ_from').value ='';
@@ -2952,14 +2978,15 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 $('#occ_airport_id').multiselect('reset');
                 $('#occ_type').val('').trigger('change');
                 document.getElementById('broadcast_message').value = '';
-
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                // get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -3019,15 +3046,20 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
                 ptsFieldsArray = [];
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                // get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -3078,8 +3110,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         }
                         firstLoad = 0;
                         get_chat(flight_id);
-                        seenMessage(flight_id);
+                        playSendMessageBeep();
                         toggleTabButton();
+                        seenMessage(flight_id);
                         // get_attach(flight_id);
                         loadChatsInterval = setInterval(function() {
                             get_chat(flight_id);

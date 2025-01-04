@@ -1099,6 +1099,7 @@
             }
         </style>
     @endpush
+    <audio id="sendMessageBeepSound" src="{{asset('assets//media/send_message.mp3')}}"></audio>
     <div class="container-fluid">
         <div class="row pt-5">
             <div class="flex-column  mb-10 mb-lg-1 pe-1 leftSide">
@@ -1627,6 +1628,12 @@
 
             });
             
+            function playSendMessageBeep() {
+                var beep = $('#sendMessageBeepSound')[0]; // Get the audio element
+                beep.currentTime = 0; // Reset the sound to the beginning
+                beep.play(); // Play the beep sound
+            }
+
             function toggleTabButton(){
                 if($(".chat_body").hasClass('h-480px')){
                     $(".chat_body").removeClass('h-480px');
@@ -1690,6 +1697,10 @@
                             initializeArrivalDataTable(data.arrival_flights);
                             initializeAllDataTable(data.all_flights);
                             initializeCencelledDataTable(data.cancelled_flights);
+                        }
+                        if(data.newMessageAlert > 0){
+                            var beep = new Audio("{{asset('assets/media/receive_message.mp3')}}");
+                            beep.play();
                         }
                     }
                 });
