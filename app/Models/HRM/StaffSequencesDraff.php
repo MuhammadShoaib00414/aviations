@@ -9,7 +9,7 @@ use App\Models\Admin\Flight;
 use App\Models\Admin\AirlineSlaService;
 
 class StaffSequencesDraff  extends Model
-{
+{ 
     use HasFactory;
     protected $table = 'staff_sequences_draff';
     protected $fillable = [
