@@ -22,7 +22,7 @@
                     <label class="y-row w-100-md h-30px text-center">JETWAY / STEPS</label>
 
                     <select id="jetway_steps" name="jetway_steps"
-                            class="input-field text-center border-0 w-100 h-15px  w-100-md" data-control="select2">
+                            class="input-field text-center border-0 w-100 h-15px  w-100-md">
                         <option value=""  disabled selected>Select</option>
                         <option value="J" {{ !empty($lastpts) && $lastpts->jetway_steps == 'J' ? 'selected' : '' }}>J</option>
                         <option value="S" {{ !empty($lastpts) && $lastpts->jetway_steps == 'S' ? 'selected' : '' }}>S</option>
@@ -49,7 +49,7 @@
                     <label class="y-row w-100-md h-30px text-center">BACK STEPS USED</label>
 
                     <select id="back_steps_used" name="back_steps_used"
-                            class="input-field text-center border-0 w-100 h-15px  w-100-md" data-control="select2">
+                            class="input-field text-center border-0 w-100 h-15px  w-100-md">
                         <option value=""  disabled selected>Select</option>
                         <option value="Yes" {{ !empty($lastpts) && $lastpts->jetway_steps == 'Yes' ? 'selected' : '' }}>Yes</option>
                         <option value="No" {{ !empty($lastpts) && $lastpts->jetway_steps == 'No' ? 'selected' : '' }}>No</option>
@@ -550,20 +550,7 @@
         </div>
     </div>
     <div class="d-flex">
-        <button class="submitButton w-100px" onclick="pts_save()">Save
+        <button class="submitButton saveChangesBtn submitButton-green w-100px" onclick="pts_save()">Save
             Changes</button>
     </div>
 </div>
-
-<script>
-    $(document).ready(function() {
-
-        $('#jetway_steps').select2({
-
-        });
-
-        $('#back_steps_used').select2({
-
-        });
-    });
-</script>

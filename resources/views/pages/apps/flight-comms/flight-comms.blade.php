@@ -1589,10 +1589,55 @@
                         url.searchParams.set('tab', trimmedid);
                         window.history.replaceState(null, null, url);
                     }
+                });
 
+                $(document).on('click','.flightwatchTab',function(){
+                    var clickTab = $(this).attr('href');
+                    console.log(clickTab);
+                    switch (clickTab) {
+                        case '#chkin':
+                            $('#chatSaveChangesTop').attr('onclick', 'check_in_save()');
+                            break;
+                        case '#ssr':
+                            $('#chatSaveChangesTop').attr('onclick', 'ssr_save()');
+                            break;
+                        case '#arr':
+                            $('#chatSaveChangesTop').attr('onclick', 'arr_save()');
+                            break;
+                        case '#pts':
+                            $('#chatSaveChangesTop').attr('onclick', 'pts_save()');
+                            break;
+                        case '#dsr':
+                            $('#chatSaveChangesTop').attr('onclick', 'dsr_save()');
+                            break;
+                        case '#fhr':
+                            $('#chatSaveChangesTop').attr('onclick', 'fhr_save()');
+                            break;
+                        case '#staff':
+                            $('#chatSaveChangesTop').attr('onclick', '#');
+                            break;
+                        case '#occ':
+                            $('#chatSaveChangesTop').attr('onclick', 'occ_save()');
+                            break;
+                        default:
+                            $('#chatSaveChangesTop').attr('onclick', 'trc_save()');
+                            break;
+                    }
                 });
 
             });
+            
+            function toggleTabButton(){
+                if($(".chat_body").hasClass('h-480px')){
+                    $(".chat_body").removeClass('h-480px');
+                    $(".chat_body").addClass('h-100px');
+                } else {
+                    $(".chat_body").removeClass('h-100px');
+                    $(".chat_body").addClass('h-480px');
+                }
+
+                $("#toggleTab").toggle();
+            }
 
             function anyChange(flight_id = null) {
                 let currentUrl = window.location.href;
@@ -1737,7 +1782,7 @@
                         firstLoad = 0;
                         get_chat(flight_id);
                         seenMessage(flight_id);
-                        get_attach(flight_id);
+                        // get_attach(flight_id);
                         loadChatsInterval = setInterval(function() {
                             get_chat(flight_id);
                         }, 5000);
