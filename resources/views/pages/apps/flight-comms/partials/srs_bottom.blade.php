@@ -45,7 +45,7 @@
 {{--                            </div>--}}
 {{--                        </div>--}}
                         <div class="d-flex">
-                            <button class="submitButton w-100px" onclick="ssr_save()">Save
+                            <button class="submitButton submitButton-green saveChangesBtn w-100px" onclick="ssr_save()">Save
                                 Changes</button>
                         </div>
                     </div>

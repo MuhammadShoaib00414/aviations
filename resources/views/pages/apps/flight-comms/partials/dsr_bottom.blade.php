@@ -117,7 +117,7 @@
                         </div>
                         <div class="d-flex flex-stack">
                             <div class="d-flex mt-4">
-                                <button class="submitButton submitButton-green w-100px" onclick="dsr_save()">Save Changes</button>
+                                <button class="submitButton submitButton-green saveChangesBtn w-100px" onclick="dsr_save()">Save Changes</button>
                             </div>
                         </div>
                     </div>
