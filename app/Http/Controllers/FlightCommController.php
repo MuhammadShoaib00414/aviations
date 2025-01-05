@@ -2971,7 +2971,7 @@ class FlightCommController extends Controller
 
             // Add row to group
             $group_1 .= '<tr>';
-            $group_1 .= '<td>ALL DOORS AND PANEL ARE</td>';
+            $group_1 .= '<td>ALL DOORS AND PANEL ARE CLOSED</td>';
             $group_1 .= '<th>' . $all_doors_and_panels_are_closed . '</th>';
             $group_1 .= '</tr>';
         }

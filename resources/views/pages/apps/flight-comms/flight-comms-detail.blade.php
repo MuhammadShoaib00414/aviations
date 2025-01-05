@@ -2145,8 +2145,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class="submitButton  w-80px" data-bs-dismiss="modal" data-kt-element="send"
-                        onclick="attach_send()">Attach</button>
+                    <button class="submitButton  w-80px submitButton-green attachSendBtn" onclick="attach_send()">Attach</button>
                 </div>
             </div>
         </div>
@@ -2431,7 +2430,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         </div>
     </div>
 
-    <div class="modal fade" id="viewAttachmentModal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal fade" id="viewAttachmentModal">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -2445,14 +2444,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </button>
                 </div>
 
-                <div class="modal-body py-4">
-                    <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object>
+                <div class="modal-body py-4 viewAttachmentBody">
+                    {{-- <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object> --}}
                 </div>
             </div>
         </div>
     </div>
 
 </div>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
+
 <script>
     var flight_id;
     $(document).ready(function(){
@@ -2461,8 +2463,65 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
 
     $(document).on('click','.viewAttachmentBtn',function(){
-        $(".attachmentObject").attr('data','');
-        $(".attachmentObject").attr('data',$(this).attr('file-path'));
+        const filePath = $(this).attr('file-path');
+        const uniqueKey = new Date().getTime(); // Generate a unique timestamp
+
+        const fileExtension = filePath.split('.').pop().toLowerCase();
+
+        let content = '';
+
+        if (['xls', 'xlsx'].includes(fileExtension)) {
+            
+            fetch(filePath)
+            .then((response) => response.arrayBuffer())
+            .then((arrayBuffer) => {
+                const workbook = XLSX.read(arrayBuffer, { type: "array" });
+                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                const html = XLSX.utils.sheet_to_html(firstSheet);
+                $(".viewAttachmentBody").html(html);
+                $("#viewAttachmentModal").modal("show");
+            })
+            .catch(() => {
+                $(".viewAttachmentBody").html('<p>Error loading Excel file.</p>');
+            });
+
+            // googleViewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(filePath)}&embedded=true`;
+            // content = `<iframe src="${googleViewerUrl}" style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+        } if (['doc', 'docx'].includes(fileExtension)) {
+            if (fileExtension === 'docx') {
+                fetch(filePath)
+                    .then((response) => {
+                        if (!response.ok) {
+                            throw new Error("Failed to fetch document.");
+                        }
+                        return response.arrayBuffer();
+                    })
+                    .then((arrayBuffer) => {
+                        mammoth.convertToHtml({ arrayBuffer: arrayBuffer })
+                            .then((result) => {
+                                $(".viewAttachmentBody").html(`<div style="padding: 15px;">${result.value}</div>`);
+                                $("#viewAttachmentModal").modal("show");
+                            })
+                            .catch(() => {
+                                $(".viewAttachmentBody").html('<p>Error displaying the document.</p>');
+                            });
+                    })
+                    .catch(() => {
+                        $(".viewAttachmentBody").html('<p>Error loading the document.</p>');
+                    });
+            } else {
+                const downloadLink = `<a href="${filePath}" download class="btn btn-success ">Download File</a>`;
+                content = `<p>Preview not available. Click below to download:</p>${downloadLink}`;
+            }
+        } else if(['jpg', 'jpeg', 'png', 'pdf','txt'].includes(fileExtension)) {
+            content = `<object class="attachmentObject" data="${filePath}?v=${uniqueKey}" style="width: 100%; height: 550px;"></object>`;
+        } else {
+            const downloadLink = `<a href="${filePath}" download class="btn btn-success btn-sm">Download File</a>`;
+            content = `<p>Preview not available. Click below to download:</p>${downloadLink}`;
+        }
+
+        $(".viewAttachmentBody").html(content);
+
         $("#viewAttachmentModal").modal("show");
     });
 
@@ -2521,6 +2580,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         form_data.append('type', type);
         form_data.append('message_attach', message_attach);
         form_data.append('flight_id', flight_id);
+
         $.ajax({
             type: 'POST',
             url: 'flight-comm/attach_send',
@@ -2532,9 +2592,24 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.attachSendBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
                 $('#attchmentModal').modal('hide');
-                get_attach(flight_id);
+
+                $('.attachSendBtn').prop('disabled', false).text('Attach');
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
+                get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
+                seenMessage(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('An error occurred while sending chat.');
