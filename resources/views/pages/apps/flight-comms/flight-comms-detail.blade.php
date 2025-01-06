@@ -1584,14 +1584,11 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             <div class="container">
                 <div class="row" id="append_here_attach">
 
-                    <div class="image-box">
-                        @foreach ($chat_flight as $chat)
-                            <div class="chat-item">
-
-
+                    <div class="image-box container">
+                        @foreach ($attachments as $attachment)
+                            <div class="col-md-3 col-sm-4 col-6 chat-item">
                                 {{-- Check if there's an attachment and display it if it's an image --}}
                                 @php
-                                    $attachment = $chat->attachment;
                                     $fileExtension = strtolower(pathinfo($attachment, PATHINFO_EXTENSION));
                                 @endphp
 
@@ -1599,11 +1596,20 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                     <div class="chat-attachment">
                                         <img src="{{ asset($attachment) }}" alt="Attachment" class="img-thumbnail image-content" style="max-width: 200px; max-height: 200px;" data-index="{{ $loop->index }}">
                                     </div>
-                                @else
+                                @elseif(in_array($fileExtension, ['pdf']))
                                     <div class="chat-attachment">
                                         <a href="javascript:void(0);" file-path="{{asset($attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/pdf.png')}}" class="image-content"></a>
                                     </div>
+                                @elseif(in_array($fileExtension, ['txt']))
+                                    <div class="chat-attachment">
+                                        <a href="javascript:void(0);" file-path="{{asset($attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/text.png')}}" class="image-content"></a>
+                                    </div>
+                                @elseif(in_array($fileExtension, ['doc','docx']))
+                                    <div class="chat-attachment">
+                                        <a href="javascript:void(0);" file-path="{{asset($attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/doc.png')}}" class="image-content"></a>
+                                    </div>
                                 @endif
+
                             </div>
                         @endforeach
                     </div>
