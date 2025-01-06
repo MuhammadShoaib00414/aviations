@@ -168,9 +168,9 @@
     <div class="row">
 
         <div class="col-md-4 mt-4">
-          <div>
-          <label class="mb-0 ps-6">Period</label>
-          </div>
+            <div>
+                <label class="mb-0 ps-6">Period</label>
+            </div>
             <div class="d-flex">
                 <div class="w-10px"></div>
                 <div class="input-group justify-content-center">
@@ -663,49 +663,61 @@
                     headerRow.append(`<th class="text-center px-3">${col.title}</th>`);
                 });
                 thead.html(headerRow);
+                if (!$.fn.DataTable.isDataTable('#kt_airline_reports_yearly')) {
+                    $(tableID).DataTable({
+                        processing: true,
+                        searching: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        scrollX: true, // Enable horizontal scrolling
+                        fixedColumns: {
+                            leftColumns: 5 // Freeze the first three columns
+                        },
+                        language: {
+                            info: "_TOTAL_ entries"
+                        },
+                        ajax: {
+                            url: '/admin/airlines',
+                            type: 'GET',
+                            data: {
+                                tab: 'reports',
+                                ...filters,
+                                group_by_airport: $('#flexCheckChecked').is(':checked')
+                            },
+                            dataSrc: function (json) {
+                                json.data.forEach((row) => {
+                                    const key = `flights_${new Date().getFullYear()}`;
+                                    if (!row.hasOwnProperty(key)) {
+                                        row[key] = 0;
+                                    }
+                                });
+                                console.log('data 2', json.data);
+                                return json.data;
+                            },
+                        },
+                        columns: columns,
+                        // lengthMenu: [
+                        //     [10, 25, 50, 100, 500],
+                        //     [10, 25, 50, 100, 500]
+                        // ],
 
-                $(tableID).DataTable({
-                    processing: true,
-                    searching: true,
-                    paging: true,
-                    pageLength: 500,
-                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                    dom: 'lfrtip',
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 4
-                    },
-                    language: {
-                        info: "_TOTAL_ entries"
-                    },
-                    ajax: {
-                        url: '/admin/airlines',
-                        type: 'GET',
-                        data: {
-                            tab: 'reports',
-                            ...filters,
-                            group_by_airport: $('#flexCheckChecked').is(':checked')
-                        },
-                        dataSrc: function (json) {
-                            json.data.forEach((row) => {
-                                const key = `flights_${new Date().getFullYear()}`;
-                                if (!row.hasOwnProperty(key)) {
-                                    row[key] = 0;
-                                }
-                            });
-                            console.log('data 2', json.data);
-                            return json.data;
-                        },
-                    },
-                    columns: columns,
-                    // lengthMenu: [
-                    //     [10, 25, 50, 100, 500],
-                    //     [10, 25, 50, 100, 500]
-                    // ],
+                    });
+                }
+                $('#report_tab').on('click', function () {
+                    // $('#approvedstaff_table').hide(); // Hide the first table
+                    // $('#approvedstaff_tables_edit').show(); // Show the edit table
+
+                    // Ensure proper column alignment for the edit table
+                    var table = $('#kt_airline_reports_yearly').DataTable();
+                    table.columns.adjust().fixedColumns().relayout();
                 });
             }
             loadTableData();
+
+
 
 
             $('#generateButton').on('click', function () {
@@ -772,17 +784,18 @@
                         title: 'Airline',
                         data: 'name'
                     });
+                   
                     columns.push({
-                        title: 'Airports',
-                        data: 'airports'
+                        title: 'IATA',
+                        data: 'iata'
                     });
                     columns.push({
                         title: 'ICAO',
                         data: 'icao'
                     });
                     columns.push({
-                        title: 'IATA',
-                        data: 'iata'
+                        title: 'Airports',
+                        data: 'airports'
                     });
                 } else {
 
@@ -790,13 +803,14 @@
                         title: 'Airline',
                         data: 'name'
                     });
-                    columns.push({
-                        title: 'ICAO',
-                        data: 'icao'
-                    });
+                  
                     columns.push({
                         title: 'IATA',
                         data: 'iata'
+                    });
+                    columns.push({
+                        title: 'ICAO',
+                        data: 'icao'
                     });
                 }
 
@@ -1371,6 +1385,7 @@
                     //         title: 'Airports',
                     //     });
                     // }
+                    console.log('yearly' , selectedYears);
                     if (dateFrom && dateTo) {
                         const fromYear = new Date(dateFrom).getFullYear();
                         const toYear = new Date(dateTo).getFullYear();
@@ -1405,19 +1420,23 @@
                 });
                 thead.append(headerRow);
 
-                
 
+                if (!$.fn.DataTable.isDataTable('#kt_airline_reports_yearly')) {
                 $(tableID).DataTable({
-                    destroy: true,
                     processing: true,
-                    serverSide: true,
-                    scrollX: true,
-                    paging: false,
-                    fixedHeader: true,
-                    scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 2
-                    },
+                        searching: true,
+                        paging: true,
+                        pageLength: 500,
+                        lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                        dom: 'lfrtip',
+                        fixedHeader: true,
+                        scrollX: true, // Enable horizontal scrolling
+                        fixedColumns: {
+                            leftColumns: 5 // Freeze the first three columns
+                        },
+                        language: {
+                            info: "_TOTAL_ entries"
+                        },
                     ajax: {
                         url: '/admin/airlines',
                         type: 'GET',
@@ -1474,6 +1493,7 @@
                     //     [10, 25, 50, 100, 500]
                     // ]
                 });
+            }
                 loadTableData(filters);
             });
 
@@ -1491,23 +1511,28 @@
     </script>
 @endpush
 <style>
-   div#kt_airline_reports_yearly_length {
-    position: absolute !important;
-    right: 0 !important;
+    .ms-options-wrap>.ms-options .ms-selectall {
+    text-transform: capitalize!important;
+
 }
-div#kt_table_handling_airlines_length {
-    position: absolute !important;
-    right: 0 !important;
+.ms-options-wrap>.ms-options .ms-selectall {
+    text-transform: capitalize !important;
 }
-div.dataTables_wrapper div.dataTables_filter {
-    text-align: left !important;
-}
+    div#kt_airline_reports_yearly_length {
+        position: absolute !important;
+        right: 0 !important;
+    }
+
+    div#kt_table_handling_airlines_length {
+        position: absolute !important;
+        right: 0 !important;
+    }
+
+    div.dataTables_wrapper div.dataTables_filter {
+        text-align: left !important;
+    }
 </style>
 <style scoped>
-  
-    div#kt_airline_reports_yearly_info {
-        display: none;
-    }
 
     /* .dataTables_scrollHeadInner {
         width: 1588px !important;

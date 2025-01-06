@@ -607,7 +607,7 @@
     <!-- <script src="https://cdn.jsdelivr.net/npm/@flasher/flasher@latest/dist/flasher.min.js"></script> -->
 
     <script>
-$(document).off('click', '.deleteBtn').on('click', '.deleteBtn', function () {
+$(document).off('click', '.AirlineDeletes').on('click', '.AirlineDeletes', function () {
     var employeeId = $(this).data('employee-id');
     var airlineId = $(this).data('airline-id');
 
