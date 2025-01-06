@@ -140,9 +140,7 @@
                 fixedHeader: true,
                 scrollX: true,
                 fixedColumns: {
-                    leftColumns: 3,
-                    rightColumns: 1
-                },
+                    leftColumns:2},
                 ajax: {
                     url: "{{ route('admin.airport.handling_airline') }}",
                     type: "GET",

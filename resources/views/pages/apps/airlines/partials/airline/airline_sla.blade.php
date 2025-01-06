@@ -230,7 +230,7 @@
                 <div id="serviceContent" class="">
                     <form id="editsla">
                         @csrf
-                        <div class="row mt-4">
+                        <div class="row mt-4 align-items-center">
                             <div class="col-2 no-left-padding ">
                                 <div class="input-group">
                                     <input class="input rounded" type="hidden" name="id" id="serviceId"
@@ -240,12 +240,18 @@
                                     <label class="user-label">Abbrivation*</label>
                                 </div>
                             </div>
-                            <div class="col-3 no-left-padding ">
+                            <div class="col-4 no-left-padding ">
                                 <div class="input-group">
                                     <input type="text" autocomplete="off" id="name" name="name"
                                         class="input rounded" value="" required="">
                                     <label class="user-label">Name*</label>
                                 </div>
+                            </div>
+                            <div class="col-6 d-flex justify-content-end">
+                                <button
+                                    class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1"
+                                    type="button" id="btnservice_airport">Save Changes<i
+                                        class="fa-save fa-solid"></i></button>
                             </div>
                         </div>
                         <div class="row border-bottom border-dark mt-3">
