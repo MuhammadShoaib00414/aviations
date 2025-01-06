@@ -92,8 +92,10 @@ class AirlineController extends Controller
                                 ->where('airline_id', $airline->id)
                                 ->where('status', 'Active')
                                 ->whereNull('deleted_at')
+                              
+                                    ->count();
                                 
-                                ->count();
+                                
                             if ($count > 0) {
                                 $data[$yearKey] = $count;
                             }
@@ -1203,7 +1205,7 @@ class AirlineController extends Controller
                     ]);
                 }
 
-                if (!$groupByAirport &&$request->get('period') === 'yearly' && $request->has('year')) {
+                if (!$groupByAirport && $request->get('period') === 'yearly' && $request->has('year')) {
 
                     $selectedYears = $request->get('year');
 
@@ -1244,9 +1246,6 @@ class AirlineController extends Controller
                             //     ->whereYear('departure_date', $year)
                             //     ->count();
                             $count = \DB::table('flights')
-                                // ->whereYear('departure_date', date('Y'))
-                                // ->where('airline_id', $airline->id)
-                                // ->count();
                                 ->whereYear('scheduled_arrival_time', $year)
                                 ->whereYear('scheduled_departure_time', $year)
                                 ->where('airline_id', $airline->id)
@@ -1256,7 +1255,7 @@ class AirlineController extends Controller
                             $data[$yearKey] = $count;
                         }
 
-                        $data['flights_count'] = (int) $data['flights_' . date('Y')];
+                        // $data['flights_count'] = (int) $data['flights_' . date('Y')];
                         return $data;
                     })->filter()->sortByDesc('flights_count')->values();
 
@@ -1289,16 +1288,15 @@ class AirlineController extends Controller
                             foreach ($selectedMonths as $month) {
                                 $monthKey = 'flights_' . $month . '_' . $year;
 
-                                // $count = $airline->flights()
-                                //     ->whereYear('departure_date', $year)
-                                //     ->whereMonth('departure_date', $month)
-                                //     ->count();
-
                                 $count = \DB::table('flights')
-                                    ->whereYear('departure_date', $year)
-                                    ->whereMonth('departure_date', $month)
-                                    ->where('airline_id', $airline->id)
-                                    ->count();
+                                    ->where('airline_id',  $airline->id)
+                                        ->whereDate('scheduled_arrival_time', $year . '-' . $month . '-01')
+                                        ->whereDate('scheduled_departure_time', $year . '-' . $month . '-01')
+                                        ->where('status', 'Active')
+                                        ->whereNotNull('airline_id')
+                                        ->whereNull('deleted_at')
+                                        
+                                        ->count();
 
                                 $data[$monthKey] = $count;
                                 $data['flights_count'] += $count; // Add monthly count to Total Flights
