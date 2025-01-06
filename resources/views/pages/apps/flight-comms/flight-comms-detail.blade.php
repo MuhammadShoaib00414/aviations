@@ -1583,6 +1583,32 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         <div class="upperLdm tab-pane" id="kt_tab_pane_4">
             <div class="container">
                 <div class="row" id="append_here_attach">
+
+                    <div class="image-box">
+                        @foreach ($chat_flight as $chat)
+                            <div class="chat-item">
+
+
+                                {{-- Check if there's an attachment and display it if it's an image --}}
+                                @php
+                                    $attachment = $chat->attachment;
+                                    $fileExtension = strtolower(pathinfo($attachment, PATHINFO_EXTENSION));
+                                @endphp
+
+                                @if (in_array($fileExtension, ['jpg', 'jpeg', 'png', 'gif']))
+                                    <div class="chat-attachment">
+                                        <img src="{{ asset($attachment) }}" alt="Attachment" class="img-thumbnail image-content" style="max-width: 200px; max-height: 200px;" data-index="{{ $loop->index }}">
+                                    </div>
+                                @else
+                                    <div class="chat-attachment">
+                                        <a href="javascript:void(0);" file-path="{{asset($attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/pdf.png')}}" class="image-content"></a>
+                                    </div>
+                                @endif
+                            </div>
+                        @endforeach
+                    </div>
+
+
                 </div>
             </div>
         </div>
@@ -2451,6 +2477,39 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         </div>
     </div>
 
+    {{-- Show image pop up     --}}
+    <div class="modal fade" id="viewImageModal" tabindex="-1" aria-labelledby="viewAttachmentModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content bg-light">
+                <div class="modal-header darkbluebg text-white py-0 px-2">
+                    <h5 class="modal-title fs-6 text-white fw-light" id="viewAttachmentModalLabel">
+                        <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
+                        Attachment
+                    </h5>
+
+                    <button type="button" class="close w-30px rounded-circle deleteBtn" data-bs-dismiss="modal" aria-label="Close">
+                        <span class="fs-3 pt-0" aria-hidden="true">×</span>
+                    </button>
+                </div>
+
+                <div class="modal-body py-4 viewAttachmentBody">
+                    <div class="popup-img-container">
+                        <button id="prevImage" class="nav-btn">&#10094;</button>
+
+                        <img id="popupImage" src="" alt="Popup Image" class="img-fluid">
+
+                        <button id="nextImage" class="nav-btn">&#10095;</button>
+                    </div>
+                </div>
+
+{{--                <div class="modal-footer">--}}
+{{--                    <button id="prevImage" class="btn btn-secondary">Previous</button>--}}
+{{--                    <button id="nextImage" class="btn btn-secondary">Next</button>--}}
+{{--                </div>--}}
+            </div>
+        </div>
+    </div>
+
 </div>
 <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
@@ -2459,6 +2518,39 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     var flight_id;
     $(document).ready(function(){
         flight_id = document.getElementById('c_flight_id').value;
+
+
+        let images = [];
+        let currentIndex = -1;
+
+        $('.img-thumbnail').each(function() {
+            if ($(this).is('img')) {
+                images.push($(this).attr('src'));
+            }
+        });
+
+        // Open popup when an image is clicked
+        $('.img-thumbnail').click(function() {
+            currentIndex = $(this).data('index'); // Get the index of the clicked image
+            $('#popupImage').attr('src', images[currentIndex]); // Set the image source in the popup
+            $('#viewImageModal').modal('show'); // Show the modal
+        });
+
+        // Navigate to the previous image
+        $('#prevImage').click(function() {
+            if (currentIndex > 0) {
+                currentIndex--; // Decrease index
+                $('#popupImage').attr('src', images[currentIndex]); // Update the image
+            }
+        });
+
+        // Navigate to the next image
+        $('#nextImage').click(function() {
+            if (currentIndex < images.length - 1) {
+                currentIndex++; // Increase index
+                $('#popupImage').attr('src', images[currentIndex]); // Update the image
+            }
+        });
     });
 
 
@@ -2471,7 +2563,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         let content = '';
 
         if (['xls', 'xlsx'].includes(fileExtension)) {
-            
+
             fetch(filePath)
             .then((response) => response.arrayBuffer())
             .then((arrayBuffer) => {
@@ -2986,7 +3078,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 document.getElementById('safety').value ='';
                 document.getElementById('other').value='';
                 document.getElementById('invol_denied_boarding').value='';
-               
+
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
@@ -3150,6 +3242,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     */
         var trcFieldsArray  =   [];
         $(document).ready(function(){
+
             $(document).on("change","#aircraft_type_id_trc, #aircraft_id_trc, #gate_trc, #stand_trc, #baggage_belt_trc, #trc_name, #trc_mobile, #trc_remarks, #crew, #pantry, #dow, #doi_trc, #mtow, #rtow, #eet, #block, #taxi,#tof_fuel,#trip, #captain",function(){
                 const fieldName = $(this).attr('name');
                 const fieldValue = $(this).val();
@@ -3229,6 +3322,42 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
 
 
-        
+
     });
 </script>
+
+<style>
+    /* Popup Image Container */
+    .popup-img-container {
+        position: relative;
+        text-align: center;
+    }
+
+    .nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background-color: rgba(0, 0, 0, 0.5);
+        color: white;
+        font-size: 2rem;
+        border: none;
+        cursor: pointer;
+        padding: 10px;
+        z-index: 1;
+    }
+
+    #prevImage {
+        left: 10px;  /* Position the "Previous" button to the left */
+    }
+
+    #nextImage {
+        right: 10px;  /* Position the "Next" button to the right */
+    }
+
+    #popupImage {
+        max-width: 100%;
+        max-height: 70vh;
+        object-fit: contain;
+    }
+
+</style>

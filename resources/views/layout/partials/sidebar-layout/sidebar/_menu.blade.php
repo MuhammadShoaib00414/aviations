@@ -358,74 +358,74 @@
                 }
                 @endphp
 
-            {{-- <div class="menu-item pt-1">--}}
-            {{-- @php--}}
-            {{-- $module = \App\Models\Module::where('name','Library')->with(['childModules.permission'])->first();--}}
-            {{-- $user = auth()->user();--}}
-            {{-- $hasPermission = $user->hasPermissionTo($module->name) ||--}}
-            {{-- $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));--}}
-            {{-- if($hasPermission){--}}
-            {{-- @endphp--}}
-            {{-- <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/Library') }}"--}}
-            {{-- target="_blank">--}}
-            {{-- <span class="menu-bullet ms-8">--}}
-            {{-- <span class="bullet bullet-dot"></span>--}}
-            {{-- </span>--}}
-            {{-- <span class="menu-title">Library</span>--}}
-            {{-- </a>--}}
-            {{-- @php--}}
-            {{-- }--}}
-            {{-- @endphp--}}
-            {{-- </div>--}}
+             <div class="menu-item pt-1">
+             @php
+                 $module = \App\Models\Module::where('name','Library')->with(['childModules.permission'])->first();
+                 $user = auth()->user();
+                 $hasPermission = $user->hasPermissionTo($module->name) ||
+                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
+             if($hasPermission){
+             @endphp
+                 <a class="menu-link border border-light pe-2 rounded-0" href="{{ url('/open-library') }}"
+                 target="_blank">
+             <span class="menu-bullet ms-8">
+             <span class="bullet bullet-dot"></span>
+             </span>
+             <span class="menu-title">Library</span>
+             </a>
+             @php
+             }
+             @endphp
+             </div>
 
-            <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion">
-                @php
-                $module = \App\Models\Module::where('name','Library')->with(['childModules.permission'])->first();
-                $user = auth()->user();
-                $hasPermission = $user->hasPermissionTo($module->name) ||
-                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
-                if($hasPermission){
-                @endphp
+{{--            <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion">--}}
+{{--                @php--}}
+{{--                $module = \App\Models\Module::where('name','Library')->with(['childModules.permission'])->first();--}}
+{{--                $user = auth()->user();--}}
+{{--                $hasPermission = $user->hasPermissionTo($module->name) ||--}}
+{{--                $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));--}}
+{{--                if($hasPermission){--}}
+{{--                @endphp--}}
 
-                @if($hasPermission)
-                <span class="menu-link border border-light pe-2 rounded-0">
-                    <span class="menu-bullet ms-8">
-                        <span class="bullet bullet-dot"></span>
-                    </span>
-                    <span class="menu-title">Library</span>
-                    <span class="menu-arrow"></span>
-                </span>
+{{--                @if($hasPermission)--}}
+{{--                <span class="menu-link border border-light pe-2 rounded-0">--}}
+{{--                    <span class="menu-bullet ms-8">--}}
+{{--                        <span class="bullet bullet-dot"></span>--}}
+{{--                    </span>--}}
+{{--                    <span class="menu-title">Library</span>--}}
+{{--                    <span class="menu-arrow"></span>--}}
+{{--                </span>--}}
 
 
 
-                <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"
-                    style="display: none; overflow: hidden;">
+{{--                <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"--}}
+{{--                    style="display: none; overflow: hidden;">--}}
 
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{ url('/Library') }}" target="_blank">
-                            <span class="menu-bullet ms-8">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">Setting</span>
-                        </a>
-                    </div>
+{{--                    <div class="menu-item pt-1">--}}
+{{--                        <a class="menu-link border border-light pe-2 rounded-0"--}}
+{{--                            href="{{ url('/Library') }}" target="_blank">--}}
+{{--                            <span class="menu-bullet ms-8">--}}
+{{--                                <span class="bullet bullet-dot"></span>--}}
+{{--                            </span>--}}
+{{--                            <span class="menu-title">Setting</span>--}}
+{{--                        </a>--}}
+{{--                    </div>--}}
 
-                    <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0"
-                            href="{{ url('/open-library') }}" target="_blank">
-                            <span class="menu-bullet ms-8">
-                                <span class="bullet bullet-dot"></span>
-                            </span>
-                            <span class="menu-title">View</span>
-                        </a>
-                    </div>
-                </div>
-                @endif
-                @php
-                }
-                @endphp
-            </div>
+{{--                    <div class="menu-item pt-1">--}}
+{{--                        <a class="menu-link border border-light pe-2 rounded-0"--}}
+{{--                            href="{{ url('/open-library') }}" target="_blank">--}}
+{{--                            <span class="menu-bullet ms-8">--}}
+{{--                                <span class="bullet bullet-dot"></span>--}}
+{{--                            </span>--}}
+{{--                            <span class="menu-title">View</span>--}}
+{{--                        </a>--}}
+{{--                    </div>--}}
+{{--                </div>--}}
+{{--                @endif--}}
+{{--                @php--}}
+{{--                }--}}
+{{--                @endphp--}}
+{{--            </div>--}}
 
 
             <div class="menu-item pt-1">
