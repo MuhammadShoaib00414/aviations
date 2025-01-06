@@ -152,8 +152,7 @@ $h_airports = \App\Models\Admin\Airport::with('airportTerminals')->select('id', 
             fixedHeader: true,
             scrollX: true,
             fixedColumns: {
-                leftColumns: 3,
-                rightColumns: 1
+                leftColumns: 2
             },
             ajax: {
                 url: "{{ route('admin.airline.airline_handling_airports') }}",

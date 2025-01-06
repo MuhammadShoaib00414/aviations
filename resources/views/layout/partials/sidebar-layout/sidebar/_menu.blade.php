@@ -116,7 +116,7 @@
             <div class="menu-item  pt-1">
 
 
-                <a class="menu-link border border-light pe-2 rounded-0"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.master-aircraft-type.index') ? 'active' : '' }}"
                     href="{{ route('admin.master-aircraft-type.index') }}" target="_blank">
                     <span class="menu-bullet  ms-8">
                         <span class="bullet bullet-dot"></span>
@@ -138,7 +138,7 @@
                 @endphp
             <div class="menu-item  pt-1">
 
-                <a class="menu-link border border-light pe-2 rounded-0"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.aircraft-type.index') ? 'active' : '' }}"
                     href="{{ route('admin.aircraft-type.index') }}" target="_blank">
                     <span class="menu-bullet  ms-8">
                         <span class="bullet bullet-dot"></span>
@@ -160,7 +160,7 @@
                 @endphp
             <div class="menu-item pt-1">
 
-                <a class="menu-link border border-light pe-2 rounded-0"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.Aircraft_reg_index') ? 'active' : '' }}"
                     href="{{route('admin.Aircraft_reg_index') }}" target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
@@ -204,7 +204,7 @@
                 if($hasPermission){
                 @endphp
                 <div class="menu-item pt-1">
-                    <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Delay-codes')}}"
+                    <a class="menu-link border border-light pe-2 rounded-0 " href="{{url('Delay-codes')}}"
                         target="_blank">
                         <span class="menu-bullet ms-8">
                             <span class="bullet bullet-dot"></span>
@@ -257,7 +257,7 @@
                     style="display: none; overflow: hidden;">
 
                     <div class="menu-item pt-1">
-                        <a class="menu-link border border-light pe-2 rounded-0"
+                        <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.emailNotificationGroups.index') ? 'active' : '' }}"
                             href="{{ route('admin.emailNotificationGroups.index') }}" target="_blank">
                             <span class="menu-bullet ms-8">
                                 <span class="bullet bullet-dot"></span>
@@ -305,7 +305,7 @@
                 @endphp
             <div class="menu-item pt-1">
 
-                <a class="menu-link border border-light pe-2 rounded-0"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.flight-type.index') ? 'active' : '' }}"
                     href="{{ route('admin.flight-type.index') }}" target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
@@ -327,7 +327,7 @@
                 @endphp
             <div class="menu-item pt-1">
 
-                <a class="menu-link border border-light pe-2 rounded-0"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.admin-flight-number.index') ? 'active' : '' }}"
                     href="{{ route('admin.admin-flight-number.index') }}" target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
@@ -346,7 +346,7 @@
                 if($hasPermission){
                 @endphp
             <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flights.index') }}"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('flights.index') ? 'active' : '' }}" href="{{ route('flights.index') }}"
                     target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
@@ -436,7 +436,7 @@
                 $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
                 if($hasPermission){
                 @endphp
-                <a class="menu-link border border-light pe-2 rounded-0"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.licence-approval.index') ? 'active' : '' }}"
                     href="{{route('admin.licence-approval.index')}}" target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
@@ -677,7 +677,7 @@ if($hasPermission){
         if($hasPermission){
         @endphp
         <div class="menu-item pt-1">
-            <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+            <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.staff.create') ? 'active' : '' }}"
                 href="{{ route('hr.staff.create') }}">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
@@ -769,7 +769,7 @@ if($hasPermission){
             @endphp
         <div class="menu-item pt-1">
 
-            <a target="_blank" class="menu-link border border-light pe-2 rounded-0"
+            <a target="_blank" class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('hr.staff-reports') ? 'active' : '' }}"
                 href="{{route('hr.staff-reports')}}">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
@@ -878,7 +878,7 @@ if($hasPermission){
             @endphp
         <div class="menu-item pt-1">
 
-            <a class="menu-link border border-light pe-2 rounded-0"
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.departments.index') ? 'active' : '' }}"
                 href="{{route('admin.departments.index')}}" target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
@@ -1023,7 +1023,7 @@ if($hasPermission){
             $module->childModules->some(fn($child) => $user->hasPermissionTo($child->name));
             if($hasPermission){
             @endphp
-            <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight.comms') }}"
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('flight.comms') ? 'active' : '' }}" href="{{ route('flight.comms') }}"
                 target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
@@ -1044,7 +1044,7 @@ if($hasPermission){
             if($hasPermission){
             @endphp
             <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('occ.flightSchedule') ? 'active' : '' }}"
                     href="{{route('occ.flightSchedule')}}"
                     target="_blank">
                     <span class="menu-bullet ms-8">
@@ -1065,7 +1065,7 @@ if($hasPermission){
             @endphp
 
             <div class="menu-item pt-1">
-                <a class="menu-link border border-light pe-2 rounded-0"
+                <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('occ.uploadFlightSchedule') ? 'active' : '' }}"
                     href="{{route('occ.uploadFlightSchedule')}}" target="_blank">
                     <span class="menu-bullet ms-8">
                         <span class="bullet bullet-dot"></span>
@@ -1086,7 +1086,7 @@ if($hasPermission){
         if($hasPermission){
         @endphp
         <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0"
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('admin.flight-tracker.index') ? 'active' : '' }}"
                 href="{{route('admin.flight-tracker.index')}}" target="_blank">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
@@ -1105,7 +1105,7 @@ if($hasPermission){
         if($hasPermission){
         @endphp
         <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('flight-watch') }}"
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('flight-watch') ? 'active' : '' }}" href="{{ route('flight-watch') }}"
                 target="_blank">
                 <span class="menu-icon  ms-6 me-0 {{ request()->routeIs('flight-watch') ? 'active' : '' }}">
                     <span class="bullet bullet-dot "></span>
@@ -1125,7 +1125,7 @@ if($hasPermission){
         if($hasPermission){
         @endphp
         <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0" href="{{ route('turnaround-watch') }}"
+            <a class="menu-link border border-light pe-2 rounded-0 {{ request()->routeIs('turnaround-watch') ? 'active' : '' }}" href="{{ route('turnaround-watch') }}"
                 target="_blank">
                 <span class="menu-icon  ms-6 me-0">
                     <span class="bullet bullet-dot "></span>
