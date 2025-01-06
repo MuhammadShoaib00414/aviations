@@ -212,7 +212,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     <div class="tab-content">
         <div class="chat tab-pane active show" id="kt_tab_pane_0">
             <div class="card-body" id="kt_chat_messenger_body">
-                <div class="scroll-y h-400px chat_body" data-kt-element="messages" data-kt-scroll="true"
+                <div class="scroll-y h-480px chat_body" data-kt-element="messages" data-kt-scroll="true"
                     data-kt-scroll-activate="{default: false, lg: true}" data-kt-scroll-max-height="auto"
                     data-kt-scroll-dependencies="#kt_header, #kt_app_header, #kt_app_toolbar, #kt_toolbar, #kt_footer, #kt_app_footer, #kt_chat_messenger_header, #kt_chat_messenger_footer"
                     data-kt-scroll-wrappers="#kt_content, #kt_app_content, #kt_chat_messenger_body"
@@ -295,7 +295,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 <div class="d-flex justify-content-around align-items-center">
 
                     <div class="d-flex align-items-center">
-                        <button class="w-125px submitButton" id="toggleTabButton" type="button"
+                        <button class="w-125px submitButton" onclick="toggleTabButton()" type="button"
                             data-kt-element="send">Update Info</button>
                         <button type="button" class="bg-transparent border-0 btn-icon btn-active-light-primary me-1" data-bs-toggle="modal" data-bs-target="#attchmentModal">
                             <i class="ki-duotone ki-paper-clip fs-3 clip BlueBg text-light rounded-circle p-2 fs-6"></i>
@@ -303,7 +303,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </div>
                     <input type="hidden" id="c_flight_id" name="flight_id" value="{{ $flight_details['flight']['id'] }}">
                     <textarea class="input rounded mb-2 " rows="3" data-kt-element="input" placeholder="Type Your Message Here" id="chat_message"></textarea>
-                    <button class=" submitButton w-80px px-2" data-kt-element="send" onclick="chat()">Send</button>
+                    <button class="submitButton sendMsgBtn w-80px px-2" onclick="chat()">Send</button>
                 </div>
             </div>
             {{-- Bottom Tab --}}
@@ -365,8 +365,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </div>
                     <div class="col-lg-2 col-sm-6 pe-0">
                         <div class="d-flex  float-end">
-                            <button class="submitButton w-100px">Save
-                                Changes</button>
+                            <button id="chatSaveChangesTop" onclick="trc_save()" class="submitButton saveChangesBtn saveChangesBtn submitButton-green w-100px">Save Changes</button>
                         </div>
                     </div>
                 </div>
@@ -2146,8 +2145,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </div>
                 </div>
                 <div class="modal-footer pt-0">
-                    <button class=" submitButton w-80px" data-bs-dismiss="modal" data-kt-element="send"
-                        onclick="attach_send()">Attach</button>
+                    <button class="submitButton  w-80px submitButton-green attachSendBtn" onclick="attach_send()">Attach</button>
                 </div>
             </div>
         </div>
@@ -2432,7 +2430,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         </div>
     </div>
 
-    <div class="modal fade" id="viewAttachmentModal" tabindex="-1" aria-labelledby="toddlersLabel" aria-hidden="true">
+    <div class="modal fade" id="viewAttachmentModal">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
@@ -2446,14 +2444,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </button>
                 </div>
 
-                <div class="modal-body py-4">
-                    <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object>
+                <div class="modal-body py-4 viewAttachmentBody">
+                    {{-- <object class="attachmentObject" data="" type="application/pdf" style="width: 100%; height: 550px;"></object> --}}
                 </div>
             </div>
         </div>
     </div>
 
 </div>
+<script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.4.2/mammoth.browser.min.js"></script>
+
 <script>
     var flight_id;
     $(document).ready(function(){
@@ -2462,8 +2463,65 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
 
     $(document).on('click','.viewAttachmentBtn',function(){
-        $(".attachmentObject").attr('data','');
-        $(".attachmentObject").attr('data',$(this).attr('file-path'));
+        const filePath = $(this).attr('file-path');
+        const uniqueKey = new Date().getTime(); // Generate a unique timestamp
+
+        const fileExtension = filePath.split('.').pop().toLowerCase();
+
+        let content = '';
+
+        if (['xls', 'xlsx'].includes(fileExtension)) {
+            
+            fetch(filePath)
+            .then((response) => response.arrayBuffer())
+            .then((arrayBuffer) => {
+                const workbook = XLSX.read(arrayBuffer, { type: "array" });
+                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                const html = XLSX.utils.sheet_to_html(firstSheet);
+                $(".viewAttachmentBody").html(html);
+                $("#viewAttachmentModal").modal("show");
+            })
+            .catch(() => {
+                $(".viewAttachmentBody").html('<p>Error loading Excel file.</p>');
+            });
+
+            // googleViewerUrl = `https://docs.google.com/viewer?url=${encodeURIComponent(filePath)}&embedded=true`;
+            // content = `<iframe src="${googleViewerUrl}" style="width: 100%; height: 550px;" frameborder="0"></iframe>`;
+        } if (['doc', 'docx'].includes(fileExtension)) {
+            if (fileExtension === 'docx') {
+                fetch(filePath)
+                    .then((response) => {
+                        if (!response.ok) {
+                            throw new Error("Failed to fetch document.");
+                        }
+                        return response.arrayBuffer();
+                    })
+                    .then((arrayBuffer) => {
+                        mammoth.convertToHtml({ arrayBuffer: arrayBuffer })
+                            .then((result) => {
+                                $(".viewAttachmentBody").html(`<div style="padding: 15px;">${result.value}</div>`);
+                                $("#viewAttachmentModal").modal("show");
+                            })
+                            .catch(() => {
+                                $(".viewAttachmentBody").html('<p>Error displaying the document.</p>');
+                            });
+                    })
+                    .catch(() => {
+                        $(".viewAttachmentBody").html('<p>Error loading the document.</p>');
+                    });
+            } else {
+                const downloadLink = `<a href="${filePath}" download class="btn btn-success ">Download File</a>`;
+                content = `<p>Preview not available. Click below to download:</p>${downloadLink}`;
+            }
+        } else if(['jpg', 'jpeg', 'png', 'pdf','txt'].includes(fileExtension)) {
+            content = `<object class="attachmentObject" data="${filePath}?v=${uniqueKey}" style="width: 100%; height: 550px;"></object>`;
+        } else {
+            const downloadLink = `<a href="${filePath}" download class="btn btn-success btn-sm">Download File</a>`;
+            content = `<p>Preview not available. Click below to download:</p>${downloadLink}`;
+        }
+
+        $(".viewAttachmentBody").html(content);
+
         $("#viewAttachmentModal").modal("show");
     });
 
@@ -2486,21 +2544,25 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.sendMsgBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
                 document.getElementById('chat_message').value = '';
+
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                $('.sendMsgBtn').prop('disabled', false).text('Send');
+                playSendMessageBeep();
                 seenMessage(flight_id);
-                get_attach(flight_id);
+                // get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
-                get_chat(flight_id);
-                anyChange(flight_id);
-                loadFlights();
+
             },
             error: function() {
                 alert('An error occurred while sending chat.');
@@ -2518,6 +2580,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         form_data.append('type', type);
         form_data.append('message_attach', message_attach);
         form_data.append('flight_id', flight_id);
+
         $.ajax({
             type: 'POST',
             url: 'flight-comm/attach_send',
@@ -2529,9 +2592,24 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.attachSendBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
                 $('#attchmentModal').modal('hide');
-                get_attach(flight_id);
+
+                $('.attachSendBtn').prop('disabled', false).text('Attach');
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
+                get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
+                seenMessage(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('An error occurred while sending chat.');
@@ -2689,16 +2767,20 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
                 checkInFieldsArray = [];
-                // get_chat(flight_id);
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -2730,15 +2812,19 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
-                // get_chat(flight_id);
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -2775,14 +2861,19 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -2794,7 +2885,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     }
 
     function dsr_save() {
-
         var flight_id = document.getElementById('c_flight_id').value;
         var flight_no = document.getElementById('flight_no').value;
         var doi = document.getElementById('doi').value;
@@ -2824,14 +2914,19 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                    $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+                },
             success: function(response) {
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -2880,18 +2975,10 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
-                if (loadChatsInterval) {
-                    clearInterval(loadChatsInterval);
-                }
-                firstLoad = 0;
-                get_chat(flight_id);
-                seenMessage(flight_id);
-                get_attach(flight_id);
-                loadChatsInterval = setInterval(function() {
-                    get_chat(flight_id);
-                }, 5000);
-
                 document.getElementById('missed_artsg').value = '';
                 document.getElementById('delay_explanation').value ='';
                 document.getElementById('checkin_issue').value ='';
@@ -2899,7 +2986,19 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 document.getElementById('safety').value ='';
                 document.getElementById('other').value='';
                 document.getElementById('invol_denied_boarding').value='';
-
+               
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
+                if (loadChatsInterval) {
+                    clearInterval(loadChatsInterval);
+                }
+                firstLoad = 0;
+                get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
+                seenMessage(flight_id);
+                loadChatsInterval = setInterval(function() {
+                    get_chat(flight_id);
+                }, 5000);
             },
             error: function() {
                 alert('error occured .');
@@ -2924,8 +3023,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
 
         var broadcast_message = document.getElementById('broadcast_message').value;
 
-
-
         // AJAX Request
         $.ajax({
             type: 'POST',
@@ -2944,6 +3041,9 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
                 // document.getElementById('occ_date').value ='';
                 document.getElementById('occ_from').value ='';
@@ -2953,14 +3053,15 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 $('#occ_airport_id').multiselect('reset');
                 $('#occ_type').val('').trigger('change');
                 document.getElementById('broadcast_message').value = '';
-
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -3020,15 +3121,20 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
+            beforeSend: function() {
+                $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+            },
             success: function(response) {
                 ptsFieldsArray = [];
+                $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
                     clearInterval(loadChatsInterval);
                 }
                 firstLoad = 0;
                 get_chat(flight_id);
+                playSendMessageBeep();
+                toggleTabButton();
                 seenMessage(flight_id);
-                get_attach(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
                 }, 5000);
@@ -3067,17 +3173,22 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 type: 'POST',
                 url: 'flight-comm/trc_save',
                 data : trcFieldsArray,
-
+                beforeSend: function() {
+                    $('.saveChangesBtn').prop('disabled', true).text('Wait...');
+                },
                 success: function(response) {
                     trcFieldsArray = [];
+                    $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                     if(response.status == 'success'){
                         if (loadChatsInterval) {
                             clearInterval(loadChatsInterval);
                         }
                         firstLoad = 0;
                         get_chat(flight_id);
+                        playSendMessageBeep();
+                        toggleTabButton();
                         seenMessage(flight_id);
-                        get_attach(flight_id);
+                        // get_attach(flight_id);
                         loadChatsInterval = setInterval(function() {
                             get_chat(flight_id);
                         }, 5000);
@@ -3118,16 +3229,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
 
 
-        $("#toggleTabButton").click(function() {
-            if($(".chat_body").hasClass('h-400px')){
-                $(".chat_body").removeClass('h-400px');
-                $(".chat_body").addClass('h-100px');
-            } else {
-                $(".chat_body").removeClass('h-100px');
-                $(".chat_body").addClass('h-400px');
-            }
-
-            $("#toggleTab").toggle();
-        });
+        
     });
 </script>

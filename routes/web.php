@@ -333,9 +333,8 @@ Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name
         Route::post('/store-staff-service', [StaffController::class, 'storeStaffservice'])->name('storeStaffservice');
 
         Route::post('/hr/store-staff-all-services', [StaffController::class, 'storeStaffAllServices'])->name('storeStaffAllServices');
-
-
-
+        
+        Route::post('/hr/delete-employee-airline', [StaffController::class, 'deleteEmployeeAirline'])->name('deleteEmployeeAirline');
 
         Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
 
@@ -363,6 +362,8 @@ Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name
 
         // Get Total Roster Hours
         Route::get('/get-total-roster-hours', [StaffController::class, 'getTotalRosterHours']);
+
+        Route::get('user-profile/assets/data', [AssetsController::class, 'getUserProfileAssets'])->name('asset-profile-data');
 
 
         //Conditions

@@ -82,10 +82,10 @@
 
             .chat-body .answer {
                 position: relative;
-                /*            min-width: 315px;*/
-                /*            max-width: 600px;*/
                 overflow: hidden;
                 clear: both;
+                max-width: 95% !important;
+                min-width:40%!important;
             }
 
             .chat-body .answer.left .avatar {
@@ -169,7 +169,7 @@
 
             .chat-body .answer.right {
                 padding: 0 50px 10px 0;
-                max-width: 95% !important;
+
             }
 
             .chat-body .answer.right .name,
@@ -267,6 +267,9 @@
                 /*            flex-grow: 1;*/
                 /*  overflow-y: auto;*/
                 max-height: 73vh !important;
+            }
+            .scroll-y.chat_body.h-480px {
+                height:480px!important;
             }
 
             /**************ADD FORM ***************/
@@ -1042,16 +1045,20 @@
                 border-bottom: 1px solid #80808080 !important;
             }
 
-            .messageFrom {
-                font-size: 8px;
+            .messageFromRight {
+                font-size: 9px;
                 text-align: left;
                 border: 1px solid #93BAF9;
-                padding: 2px;
+                padding: 0px 4px;
+                border-radius: 5px;
+                height: 20px!important;
+                margin-top: 3px;
                 font-weight: bolder;
+                display:inline-block;
             }
 
             .messageFromLeft {
-                font-size: 8px;
+                font-size: 9px;
                 text-align: right;
                 border: 1px solid #93BAF9;
                 padding: 0px 4px;
@@ -1059,7 +1066,8 @@
                 height: 20px;
                 margin-top: 3px;
                 font-weight: bolder;
-                display: block;
+                display: inline-block;
+                float: right;
             }
 
             table#allArrivalsFlightTable thead {
@@ -1091,6 +1099,7 @@
             }
         </style>
     @endpush
+    <audio id="sendMessageBeepSound" src="{{asset('assets//media/send_message.mp3')}}"></audio>
     <div class="container-fluid">
         <div class="row pt-5">
             <div class="flex-column  mb-10 mb-lg-1 pe-1 leftSide">
@@ -1581,10 +1590,61 @@
                         url.searchParams.set('tab', trimmedid);
                         window.history.replaceState(null, null, url);
                     }
+                });
 
+                $(document).on('click','.flightwatchTab',function(){
+                    var clickTab = $(this).attr('href');
+                    console.log(clickTab);
+                    switch (clickTab) {
+                        case '#chkin':
+                            $('#chatSaveChangesTop').attr('onclick', 'check_in_save()');
+                            break;
+                        case '#ssr':
+                            $('#chatSaveChangesTop').attr('onclick', 'ssr_save()');
+                            break;
+                        case '#arr':
+                            $('#chatSaveChangesTop').attr('onclick', 'arr_save()');
+                            break;
+                        case '#pts':
+                            $('#chatSaveChangesTop').attr('onclick', 'pts_save()');
+                            break;
+                        case '#dsr':
+                            $('#chatSaveChangesTop').attr('onclick', 'dsr_save()');
+                            break;
+                        case '#fhr':
+                            $('#chatSaveChangesTop').attr('onclick', 'fhr_save()');
+                            break;
+                        case '#staff':
+                            $('#chatSaveChangesTop').attr('onclick', '#');
+                            break;
+                        case '#occ':
+                            $('#chatSaveChangesTop').attr('onclick', 'occ_save()');
+                            break;
+                        default:
+                            $('#chatSaveChangesTop').attr('onclick', 'trc_save()');
+                            break;
+                    }
                 });
 
             });
+            
+            function playSendMessageBeep() {
+                var beep = $('#sendMessageBeepSound')[0]; // Get the audio element
+                beep.currentTime = 0; // Reset the sound to the beginning
+                beep.play(); // Play the beep sound
+            }
+
+            function toggleTabButton(){
+                if($(".chat_body").hasClass('h-480px')){
+                    $(".chat_body").removeClass('h-480px');
+                    $(".chat_body").addClass('h-100px');
+                } else {
+                    $(".chat_body").removeClass('h-100px');
+                    $(".chat_body").addClass('h-480px');
+                }
+
+                $("#toggleTab").toggle();
+            }
 
             function anyChange(flight_id = null) {
                 let currentUrl = window.location.href;
@@ -1637,6 +1697,10 @@
                             initializeArrivalDataTable(data.arrival_flights);
                             initializeAllDataTable(data.all_flights);
                             initializeCencelledDataTable(data.cancelled_flights);
+                        }
+                        if(data.newMessageAlert > 0){
+                            var beep = new Audio("{{asset('assets/media/receive_message.mp3')}}");
+                            beep.play();
                         }
                     }
                 });
@@ -1729,10 +1793,10 @@
                         firstLoad = 0;
                         get_chat(flight_id);
                         seenMessage(flight_id);
-                        get_attach(flight_id);
-                        // loadChatsInterval = setInterval(function() {
-                        //     get_chat(flight_id);
-                        // }, 5000);
+                        // get_attach(flight_id);
+                        loadChatsInterval = setInterval(function() {
+                            get_chat(flight_id);
+                        }, 5000);
 
                     },
                     error: function() {
