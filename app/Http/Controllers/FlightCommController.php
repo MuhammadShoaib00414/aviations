@@ -848,6 +848,9 @@ class FlightCommController extends Controller
         // Show Last PTS Data
         $lastpts = Pts::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
+        // Show Attachment
+        $attachments = Chat::where('flight_id', $flight_id)->orderBy('created_at')->pluck('attachment');
+
 
 
 
@@ -913,7 +916,7 @@ class FlightCommController extends Controller
             compact('flight_details', 'flight_messages', 'chat_flight',
                 'aircraftTypes', 'aircrafts', 'flight_numbers', 'h_airports', 'inbound_pairing_flight',
                 'outbound_pairing_flight','lastCkin','staffs','lastTrc','lastSsr','lastArr',
-                'flightNbr','airlines','airports','lastpts'));
+                'flightNbr','airlines','airports','lastpts','attachments'));
     }
 
     public function check_in_save(Request $request)
