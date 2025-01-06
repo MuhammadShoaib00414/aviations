@@ -70,7 +70,7 @@
         <div class="card-footer p-3">
             <div class="row">
                 <div class="col-lg-6 col-sm-6 ps-lg-8">
-                    <a href="{{ url('/fhr_setting') }}"
+                    <a href="{{ route('admin.fhr-settings',request('id')) }}"
                         class=" submitButton submitButton-info w-90px pt-3 me-0 ps-3">FHR Setting</a>
                 </div>
                 <div class="col-lg-6 col-sm-6 ">

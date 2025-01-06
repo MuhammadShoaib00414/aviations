@@ -163,8 +163,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     tabindex="-1">ARR</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation">
-                <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_4" aria-selected="false" role="tab"
-                    tabindex="-1">PIC</a>
+                <a class="nav-link" data-bs-toggle="tab" id="loadFlightCommsPic" href="#kt_tab_pane_4" aria-selected="false" role="tab" tabindex="-1">PIC</a>
             </li>
             <li class="nav-item px-1 ms-1 h-20px fs-8" role="presentation" {!! check_msg_available($flight_messages, 'MVT') !!}>
                 <a class="nav-link" data-bs-toggle="tab" href="#kt_tab_pane_5" aria-selected="false" role="tab"
@@ -347,8 +346,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#fhr" data-bs-toggle="tab"
-                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0"
-                                        tabindex="-1">FHR</a>
+                                        class="nav-link top-button pt-0 pb-1 px-2 fs-6 mt-2 flightwatchTab ms-1 text-dark rounded border-0" id="fhrTab" tabindex="-1">FHR</a>
                                 </li>
                                 <li class="nav-item-inner" role="presentation">
                                     <a role="tab" aria-selected="false" href="#staff" data-bs-toggle="tab"
@@ -443,7 +441,12 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     {{-- DSR Eend --}}
 
                     {{-- FHR Begin --}}
+                    <div class="tab-pane fade bg-color-white editable_div" id="fhr" role="tabpanel">
+                        <div id="fhrForm"></div>
+                    </div>
+                    {{-- 
                     @include('pages.apps.flight-comms.partials.fhr_bottom')
+                    --}}
                     {{-- FHR End --}}
 
                     {{-- STAFF Begin --}}
@@ -1580,44 +1583,14 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 </div>
             </div>
         </div>
+
         <div class="upperLdm tab-pane" id="kt_tab_pane_4">
             <div class="container">
                 <div class="row" id="append_here_attach">
-
-                    <div class="image-box container">
-                        @foreach ($attachments as $attachment)
-                            <div class="col-md-3 col-sm-4 col-6 chat-item">
-                                {{-- Check if there's an attachment and display it if it's an image --}}
-                                @php
-                                    $fileExtension = strtolower(pathinfo($attachment, PATHINFO_EXTENSION));
-                                @endphp
-
-                                @if (in_array($fileExtension, ['jpg', 'jpeg', 'png', 'gif']))
-                                    <div class="chat-attachment">
-                                        <img src="{{ asset($attachment) }}" alt="Attachment" class="img-thumbnail image-content" style="max-width: 200px; max-height: 200px;" data-index="{{ $loop->index }}">
-                                    </div>
-                                @elseif(in_array($fileExtension, ['pdf']))
-                                    <div class="chat-attachment">
-                                        <a href="javascript:void(0);" file-path="{{asset($attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/pdf.png')}}" class="image-content"></a>
-                                    </div>
-                                @elseif(in_array($fileExtension, ['txt']))
-                                    <div class="chat-attachment">
-                                        <a href="javascript:void(0);" file-path="{{asset($attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/text.png')}}" class="image-content"></a>
-                                    </div>
-                                @elseif(in_array($fileExtension, ['doc','docx']))
-                                    <div class="chat-attachment">
-                                        <a href="javascript:void(0);" file-path="{{asset($attachment)}}" class="viewAttachmentBtn"><img src="{{asset('assets/media/logo/icon/doc.png')}}" class="image-content"></a>
-                                    </div>
-                                @endif
-
-                            </div>
-                        @endforeach
-                    </div>
-
-
                 </div>
             </div>
         </div>
+
         <div class="upperMvt tab-pane m-3 scroller" id="kt_tab_pane_5">
             <div class="row w-100 mt-3">
                 <div class="col ">
@@ -2484,11 +2457,11 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     </div>
 
     {{-- Show image pop up     --}}
-    <div class="modal fade" id="viewImageModal" tabindex="-1" aria-labelledby="viewAttachmentModalLabel" aria-hidden="true">
+    <div class="modal fade" id="viewImageModal">
         <div class="modal-dialog modal-lg" role="document">
             <div class="modal-content bg-light">
                 <div class="modal-header darkbluebg text-white py-0 px-2">
-                    <h5 class="modal-title fs-6 text-white fw-light" id="viewAttachmentModalLabel">
+                    <h5 class="modal-title fs-6 text-white fw-light">
                         <img class="py-2 px-1" src="{{ asset('assets/media/modal-icon.png') }}" height="35px">
                         Attachment
                     </h5>
@@ -2498,7 +2471,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                     </button>
                 </div>
 
-                <div class="modal-body py-4 viewAttachmentBody">
+                <div class="modal-body py-4">
                     <div class="popup-img-container">
                         <button id="prevImage" class="nav-btn">&#10094;</button>
 
@@ -2507,11 +2480,6 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                         <button id="nextImage" class="nav-btn">&#10095;</button>
                     </div>
                 </div>
-
-{{--                <div class="modal-footer">--}}
-{{--                    <button id="prevImage" class="btn btn-secondary">Previous</button>--}}
-{{--                    <button id="nextImage" class="btn btn-secondary">Next</button>--}}
-{{--                </div>--}}
             </div>
         </div>
     </div>
@@ -2525,19 +2493,17 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     $(document).ready(function(){
         flight_id = document.getElementById('c_flight_id').value;
 
-
-        let images = [];
         let currentIndex = -1;
-
-        $('.img-thumbnail').each(function() {
-            if ($(this).is('img')) {
-                images.push($(this).attr('src'));
-            }
-        });
+        let images = [];
 
         // Open popup when an image is clicked
-        $('.img-thumbnail').click(function() {
-            currentIndex = $(this).data('index'); // Get the index of the clicked image
+        $(document).on('click','.img-thumbnail',function() {
+            $('.img-thumbnail').each(function() {
+                if ($(this).is('img')) {
+                    images.push($(this).attr('src'));
+                }
+            });
+            currentIndex = $('.img-thumbnail').index(this);; // Get the index of the clicked image
             $('#popupImage').attr('src', images[currentIndex]); // Set the image source in the popup
             $('#viewImageModal').modal('show'); // Show the modal
         });
@@ -2703,7 +2669,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 firstLoad = 0;
                 get_chat(flight_id);
                 playSendMessageBeep();
-                toggleTabButton();
+                // toggleTabButton();
                 seenMessage(flight_id);
                 loadChatsInterval = setInterval(function() {
                     get_chat(flight_id);
@@ -2715,26 +2681,7 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         });
     }
 
-    function get_attach(flight_id) {
-        var flight_id = document.getElementById('flight_id').value;
-        $.ajax({
-            type: 'GET',
-            url: 'flight-comm/get_attach',
-            data: {
-                flight_id: flight_id
-            },
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
-            },
-            success: function(response) {
-                jQuery('#append_here_attach').html(response);
-            },
-            error: function() {
-                console.log("error in getting attach");
-            },
-        });
-
-    }
+    
 
     function get_chat(flight_id = "") {
         if (flight_id == "") {
@@ -3048,28 +2995,46 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
     }
 
     function fhr_save() {
-        var flight_id = document.getElementById('c_flight_id').value;
-        var missed_artsg = document.getElementById('missed_artsg').value;
-        var delay_explanation = document.getElementById('delay_explanation').value;
-        var checkin_issue = document.getElementById('checkin_issue').value;
-        var ramp = document.getElementById('ramp').value;
-        var safety = document.getElementById('safety').value;
-        var other = document.getElementById('other').value;
-        var invol_denied_boarding = document.getElementById('invol_denied_boarding').value;
+        var fhrFieldArray = [];
+
+        // fhrFieldArray.push({ name: 'flight_id', value: flight_id });
+
+        var fhrFormFieldArray = [];
+        $('.fhr_fields').each(function() {
+            var fieldName = $(this).attr('name');
+            var fieldValue = $(this).val()??'';
+            if(fieldValue != ''){
+                fhrFormFieldArray.push({ name: fieldName, value: fieldValue });
+            }
+        });
+        fhrFieldArray = {
+            'flight_id':flight_id,
+            'records':fhrFormFieldArray
+        }
+
+        // var flight_id = document.getElementById('c_flight_id').value;
+        // var missed_artsg = document.getElementById('missed_artsg').value;
+        // var delay_explanation = document.getElementById('delay_explanation').value;
+        // var checkin_issue = document.getElementById('checkin_issue').value;
+        // var ramp = document.getElementById('ramp').value;
+        // var safety = document.getElementById('safety').value;
+        // var other = document.getElementById('other').value;
+        // var invol_denied_boarding = document.getElementById('invol_denied_boarding').value;
 
         $.ajax({
             type: 'POST',
             url: 'flight-comm/fhr_save',
-            data: {
-                flight_id: flight_id,
-                missed_artsg: missed_artsg,
-                delay_explanation: delay_explanation,
-                checkin_issue: checkin_issue,
-                ramp: ramp,
-                safety: safety,
-                other: other,
-                invol_denied_boarding: invol_denied_boarding
-            },
+            // data: {
+            //     flight_id: flight_id,
+            //     missed_artsg: missed_artsg,
+            //     delay_explanation: delay_explanation,
+            //     checkin_issue: checkin_issue,
+            //     ramp: ramp,
+            //     safety: safety,
+            //     other: other,
+            //     invol_denied_boarding: invol_denied_boarding
+            // },
+            data: fhrFieldArray,
             headers: {
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             },
@@ -3077,13 +3042,13 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 $('.saveChangesBtn').prop('disabled', true).text('Wait...');
             },
             success: function(response) {
-                document.getElementById('missed_artsg').value = '';
-                document.getElementById('delay_explanation').value ='';
-                document.getElementById('checkin_issue').value ='';
-                document.getElementById('ramp').value = '';
-                document.getElementById('safety').value ='';
-                document.getElementById('other').value='';
-                document.getElementById('invol_denied_boarding').value='';
+                // document.getElementById('missed_artsg').value = '';
+                // document.getElementById('delay_explanation').value ='';
+                // document.getElementById('checkin_issue').value ='';
+                // document.getElementById('ramp').value = '';
+                // document.getElementById('safety').value ='';
+                // document.getElementById('other').value='';
+                // document.getElementById('invol_denied_boarding').value='';
 
                 $('.saveChangesBtn').prop('disabled', false).text('Save Changes');
                 if (loadChatsInterval) {
@@ -3309,6 +3274,25 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
         time_24hr: true,
     });
 
+    function get_attach(flight_id) {
+        $.ajax({
+            type: 'GET',
+            url: 'flight-comm/get_attach',
+            data: {
+                flight_id: flight_id
+            },
+            headers: {
+                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+            },
+            success: function(response) {
+                jQuery('#append_here_attach').html(response);
+            },
+            error: function() {
+                console.log("error in getting attach");
+            },
+        });
+    }
+
     $(document).ready(function() {
         $("#toggleTab").hide();
 
@@ -3327,8 +3311,31 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             parentDiv.find('.utcTimeInput').val(utcTime).change();
         });
 
+        $(document).on('click','#loadFlightCommsPic',function(){
+            var flight_id = getQueryParam('flight_id');
+            get_attach(flight_id);
+        });
 
+        $(document).on('click','#fhrTab',function(){
+            var flight_id = getQueryParam('flight_id');
 
+            $.ajax({
+                type: 'GET',
+                url: 'flight-comm/get_fhr_form',
+                data: {
+                    flight_id: flight_id
+                },
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                },
+                success: function(response) {
+                    jQuery('#fhrForm').html(response);
+                },
+                error: function() {
+                    console.log("error in getting attach");
+                },
+            });
+        });
     });
 </script>
 

@@ -1,7 +1,7 @@
 <x-default-layout>
 
     @section('title')
-        SLA Setting
+        FHR Setting
     @endsection
 
     <div class=" d-flex align-items-start">
@@ -9,17 +9,91 @@
             <ul class="d-flex mb-0 list-style-none ps-0">
                 <li><a href="#">Admin</a></li>
                 <li><a href="#" aria-current="page">FHR</a></li>
-                <li><a href="#">FHR-Settings</a></li>
+                <li><a href="#">FHR Settings</a></li>
             </ul>
         </div>
     </div>
-
+    
+    {{-- 
     <link rel="stylesheet" href="{{ asset('assets/css/custom.mini.css') }}">
+    --}}
 
     <div class="card p-5">
-        <div class="tabLowerTrc1 rounded p-1">
+        <form method="POST" action="{{route('admin.fhr-settings.saveFhrSettings',$airline_id)}}">
+            @csrf
+            <input type="hidden" name="airline_id" value="{{$airline_id}}">
+            @if(isset($records) && count($records) > 0)
+                @foreach($records AS $record)
+                    <div class="row mt-2">
+                        <div class="col-3 p-0">
+                            <div class="input-group">
+                                <input type="text" name="fhr_fields[]" autocomplete="off" class="input rounded" value="{{$record->field_name}}">
+                            </div>
+                        </div>
+                        <div class="col-4 ps-0">
+                            <div class="d-flex text-end">
+                                <button type="button" class="button ms-1 border-0 bg-transparent">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon addField">
+                                        <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                        <path d="M8 12H16" stroke-width="1.5"></path>
+                                        <path d="M12 16V8" stroke-width="1.5"></path>
+                                    </svg>
+                                </button>
+                                <button type="button" class="button border-0 bg-transparent">
+                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus removeField">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            @endif
+            <div class="row mt-2">
+                <div class="col-3 p-0">
+                    <div class="input-group">
+                        <input type="text" name="fhr_fields[]" autocomplete="off" class="input rounded ">
+                    </div>
+                </div>
+                <div class="col-4 ps-0">
+                    <div class="d-flex text-end">
+                        <button type="button" class="button ms-1 border-0 bg-transparent">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="icon addField">
+                                <path d="M12 22C17.5 22 22 17.5 22 12C22 6.5 17.5 2 12 2C6.5 2 2 6.5 2 12C2 17.5 6.5 22 12 22Z" stroke-width="1.5"></path>
+                                <path d="M8 12H16" stroke-width="1.5"></path>
+                                <path d="M12 16V8" stroke-width="1.5"></path>
+                            </svg>
+                        </button>
+                        <button type="button" class="button border-0 bg-transparent">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="iconMinus removeField">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
 
-            <button type="button" id="btnsla" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save Changes <i class="fa-save fa-solid"></i></button>
-        </div>
+            <button type="submit" id="btnsla" class="submitButton h-30px submitButton-green w-115px d-flex justify-content-between align-items-center text-nowrap px-1">Save Changes <i class="fa-save fa-solid"></i></button>
+        </form>
     </div>
+
+@push('scripts')
+    <script>
+        $(document).ready(function(){
+            $(document).on('click','.addField',function(){
+                var self = $(this);   
+                let row = self.closest('.row').clone();
+                row.find('input').val('');
+                self.closest('.row').after(row);
+            });
+
+            $(document).on('click','.removeField',function(){
+                let rCount = $('.removeField').length;
+                if(rCount > 1){
+                    $(this).closest('.row').remove();
+                }
+            });
+        });
+    </script>
+@endpush
 </x-default-layout>

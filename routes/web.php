@@ -68,6 +68,8 @@ use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\EquipmentsController;
 use App\Http\Controllers\AssetInventoryController;
+use App\Http\Controllers\FhrController;
+
 use Flasher\Laravel\Facade\Flasher;
 use GuzzleHttp\Middleware;
 use App\Http\Controllers\OTPNetworkController;
@@ -567,9 +569,14 @@ Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name
         Route::get('/sla_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_sla_setting');
         });
-        Route::get('/fhr_setting', function () {
+        
+        Route::get('/fhr-settings/{id}', [FhrController::class, 'fhrSettings'])->name('fhr-settings');
+        Route::post('/fhr-settings/{id}', [FhrController::class, 'saveFhrSettings'])->name('fhr-settings.saveFhrSettings');
+
+        /*Route::get('/fhr_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_fhr_setting');
-        });
+        });*/
+
         Route::view('/License-approval', 'pages.apps.emailNotification.license-approval');
         Route::view('FHR', 'pages.apps.emailNotification.fhr');
 
@@ -1016,6 +1023,7 @@ Route::any('/flight-comm/trc_save', [FlightCommController::class, 'trc_save'])->
 Route::any('/flight-comm/check_in_save', [FlightCommController::class, 'check_in_save'])->name('check_in_save');
 
 Route::any('/flight-comm/chat_send', [FlightCommController::class, 'chat_send'])->name('chat_send');
+Route::any('/flight-comm/get_fhr_form', [FlightCommController::class, 'get_fhr_form'])->name('get_fhr_form');
 Route::any('/flight-comm/attach_send', [FlightCommController::class, 'attach_send'])->name('attach_send');
 Route::any('/flight-comm/get_chat', [FlightCommController::class, 'get_chat'])->name('get_chat');
 Route::any('/flight-comm/get_attach', [FlightCommController::class, 'get_attach'])->name('get_attach');
