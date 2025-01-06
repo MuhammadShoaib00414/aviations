@@ -960,6 +960,7 @@ Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name
             // Airline Routes
             Route::get('airlines', [TelephoneDirectoryController::class, 'indexAirlines'])->name('telephone-directory-airlines');
             Route::post('/airlines/store', [TelephoneDirectoryController::class, 'store'])->name('telephone-directory.store');
+            Route::get('/airlines/show', [TelephoneDirectoryController::class, 'index'])->name('telephone-directory.index');
             Route::put('airlines/{id}', [TelephoneDirectoryController::class, 'updateAirline']);
             Route::delete('airlines/{id}', [TelephoneDirectoryController::class, 'destroyAirline']);
 
