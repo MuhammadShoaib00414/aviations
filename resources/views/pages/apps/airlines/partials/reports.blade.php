@@ -1421,7 +1421,7 @@
                 thead.append(headerRow);
 
 
-                if (!$.fn.DataTable.isDataTable('#kt_airline_reports_yearly')) {
+            
                 $(tableID).DataTable({
                     processing: true,
                         searching: true,
@@ -1463,24 +1463,6 @@
                             });
 
                             console.log('Airports Data:', json.data);
-
-                            // if (period === 'yearly' && group_by_airport === true) {
-                            //     json.data.forEach(item => {
-                            //         if (item.airports && Array.isArray(item.airports)) {
-                            //             item.airports.forEach(airport => {
-                            //                 if (airport.airport_code) {
-                            //                     const key = 'airports_' + airport.airport_code;
-                            //                     item[key] = airport.flights || 0;
-                            //                 } else {
-                            //                     console.warn(`Missing airport_code for airport:`, airport);
-                            //                 }
-                            //             });
-                            //         } else {
-                            //             console.error('Invalid or missing airports data:', item.airports);
-                            //         }
-                            //     });
-                            // }
-
                             return json.data;
                         }
 
@@ -1493,7 +1475,7 @@
                     //     [10, 25, 50, 100, 500]
                     // ]
                 });
-            }
+            
                 loadTableData(filters);
             });
 
