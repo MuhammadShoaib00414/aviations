@@ -1405,7 +1405,7 @@
                 });
                 thead.append(headerRow);
 
-                
+
 
                 $(tableID).DataTable({
                     destroy: true,
@@ -1490,21 +1490,8 @@
         });
     </script>
 @endpush
-<style>
-   div#kt_airline_reports_yearly_length {
-    position: absolute !important;
-    right: 0 !important;
-}
-div#kt_table_handling_airlines_length {
-    position: absolute !important;
-    right: 0 !important;
-}
-div.dataTables_wrapper div.dataTables_filter {
-    text-align: left !important;
-}
-</style>
 <style scoped>
-  
+
     div#kt_airline_reports_yearly_info {
         display: none;
     }
