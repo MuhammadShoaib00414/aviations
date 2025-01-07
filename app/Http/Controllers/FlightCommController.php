@@ -849,10 +849,6 @@ class FlightCommController extends Controller
         $lastpts = Pts::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
 
-
-
-
-
         $handling_airport= "";
         $inbound_pairing_flight = "";
         $outbound_pairing_flight = "";
@@ -2052,6 +2048,7 @@ class FlightCommController extends Controller
     public function get_attach(Request $request)
     {
         $flight_id = $request->flight_id;
+        // $attachments = Chat::where('flight_id', $flight_id)->orderBy('created_at')->pluck('attachment');
         $chat_flight = Chat::with('user')->where('flight_id', $flight_id)->orderBy('created_at')->get();
         return view('pages.apps.flight-comms.pic', compact('chat_flight'));
     }
@@ -2410,10 +2407,29 @@ class FlightCommController extends Controller
 
     public function fhr_save(Request $request)
     {
-        $flight_id = $request->flight_id;
-        $fhr_exist = Fhr::where('flight_id', $flight_id)->first();
-
         $group   =   "";
+        if (isset($request->records) && count($request->records) > 0) {
+            $group   .=  '<table class="table chat-table">
+                           <tbody>';
+            foreach ($request->records as $key => $record) {
+                $group   .= '<tr>
+                  <td>'.$record['name'].'</td>
+                  <th>'.$record['value'].'</th>
+                </tr>';
+            }
+            $group   .= '</tbody>
+                        </table>';
+        } else {
+            return;
+        }
+
+            $group = preg_replace('/\s+/', ' ', $group);
+            $group = trim($group);
+
+        // $flight_id = $request->flight_id;
+        // $fhr_exist = Fhr::where('flight_id', $flight_id)->first();
+
+        /*$group   =   "";
         $invol_denied_boarding = isset($request->invol_denied_boarding) ?$request->invol_denied_boarding : '';
         $other = isset($request->other) ?$request->other : '';
         $ramp = isset($request->ramp) ? $request->ramp : '';
@@ -2424,14 +2440,6 @@ class FlightCommController extends Controller
 
         if (!empty($invol_denied_boarding) || !empty($other) || !empty($ramp) || !empty($checkin_issue)
             || !empty($safety) || !empty($delay_explanation) || !empty($missed_artsg) ) {
-
-//            $invol_denied_boarding    =   !empty($invol_denied_boarding)?$invol_denied_boarding:$fhr_exist->invol_denied_boarding;
-//            $other                    =   !empty($other)?$other:$fhr_exist->other;
-//            $ramp                     =   !empty($ramp)?$ramp:$fhr_exist->ramp;
-//            $checkin_issue            =   !empty($checkin_issue)?$checkin_issue:$fhr_exist->checkin_issue;
-//            $safety                   =   !empty($safety)?$safety:$fhr_exist->safety;
-//            $delay_explanation        =   !empty($delay_explanation)?$delay_explanation:$fhr_exist->delay_explanation;
-//            $missed_artsg             =   !empty($missed_artsg)?$missed_artsg:$fhr_exist->missed_artsg;
 
             $group   .=  '<table class="table chat-table">
                         <thead>
@@ -2512,7 +2520,7 @@ class FlightCommController extends Controller
             $fhr->flight_id = $request->flight_id;
 
             $fhr->save();
-        }
+        }*/
 
         $data = [
             'flight_id' => $request->flight_id,
@@ -3923,5 +3931,14 @@ class FlightCommController extends Controller
         return response()->json($flightNumbers);
     }
 
+    public function get_fhr_form(Request $request)
+    {
+        $flight_id  =   $request->flight_id;
+        $flight     =   Flight::select('airline_id')->where('id',$flight_id)->first();
+
+        $airline_fhr_fields = \App\Models\Admin\AirlineFhrField::where('airline_id',$flight->airline_id)->get();
+
+        return view('pages.apps.flight-comms.partials.fhr_bottom',compact('airline_fhr_fields'));
+    }
 
 }
