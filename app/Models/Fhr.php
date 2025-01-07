@@ -10,5 +10,5 @@ class Fhr extends Model
     use HasFactory;
     protected $table="fhr";
 
-    protected $fillable = ['invol_denied_boarding', 'other', 'ramp', 'checkin_issue','safety','delay_explanation','missed_artsg','flight_id'];
+    protected $fillable = ['flight_id','name','value'];
 }

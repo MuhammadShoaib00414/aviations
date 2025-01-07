@@ -335,7 +335,7 @@ Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name
         Route::post('/store-staff-service', [StaffController::class, 'storeStaffservice'])->name('storeStaffservice');
 
         Route::post('/hr/store-staff-all-services', [StaffController::class, 'storeStaffAllServices'])->name('storeStaffAllServices');
-        
+
         Route::post('/hr/delete-employee-airline', [StaffController::class, 'deleteEmployeeAirline'])->name('deleteEmployeeAirline');
 
         Route::get('/hr/read-sign/{id}', [StaffController::class, 'readsign'])->name('readsign');
@@ -569,7 +569,7 @@ Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name
         Route::get('/sla_setting', function () {
             return view('pages.apps.airlines.partials.airline.airline_sla_setting');
         });
-        
+
         Route::get('/fhr-settings/{id}', [FhrController::class, 'fhrSettings'])->name('fhr-settings');
         Route::post('/fhr-settings/{id}', [FhrController::class, 'saveFhrSettings'])->name('fhr-settings.saveFhrSettings');
 
@@ -1024,6 +1024,7 @@ Route::any('/flight-comm/check_in_save', [FlightCommController::class, 'check_in
 
 Route::any('/flight-comm/chat_send', [FlightCommController::class, 'chat_send'])->name('chat_send');
 Route::any('/flight-comm/get_fhr_form', [FlightCommController::class, 'get_fhr_form'])->name('get_fhr_form');
+Route::any('/flight-comm/get_pts_form', [FlightCommController::class, 'get_pts_form'])->name('get_pts_form');
 Route::any('/flight-comm/attach_send', [FlightCommController::class, 'attach_send'])->name('attach_send');
 Route::any('/flight-comm/get_chat', [FlightCommController::class, 'get_chat'])->name('get_chat');
 Route::any('/flight-comm/get_attach', [FlightCommController::class, 'get_attach'])->name('get_attach');
