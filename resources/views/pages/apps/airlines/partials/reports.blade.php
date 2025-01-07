@@ -1406,8 +1406,8 @@
                             });
                         });
                     } else {
-                        alert('Please select at least one year or provide From and To dates.');
-                        return;
+                        // alert('Please select at least one year or provide From and To dates.');
+                        // return;
                     }
 
 
