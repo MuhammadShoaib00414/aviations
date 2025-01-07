@@ -292,9 +292,9 @@
                         ],
                         dom: 'lfrtip',
                         scrollX: true,
-                    fixedColumns: {
-                        leftColumns: 2,
-                    },
+                        fixedColumns: {
+                            leftColumns: 6,
+                        },
 
                 ajax: {
                     url: "{{ route('admin.airlineFHR.data', ['id' => $id, 'mode' => $mode]) }}",
@@ -341,7 +341,7 @@
                             if(data){
                                 return `${row.delay_type} ${row.delay_code}`;
                             }
-                            return data || 'N/A';
+                            return data || ' ';
                         }, name: 'delay_type'
                     },
                     { data: 'delay_time', name: 'delay_time',
@@ -349,7 +349,7 @@
                             if (data && data.length === 4) {
                                 return `${data.substring(0, 2)}:${data.substring(2, 4)}`; // Format to 00:28
                             }
-                            return data || 'N/A'; // Return original value or fallback
+                            return data || ' '; // Return original value or fallback
                         },
                     },
                     {data: 'pax_y_actual', name: 'pax_y_actual'},
