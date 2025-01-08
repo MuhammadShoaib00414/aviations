@@ -961,7 +961,7 @@ class StaffWatchController extends Controller
             // Function to check if a gap exceeds 1 hour
             function isGapTooLarge($lastEndTime, $currentStartTime)
             {
-                return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 15;
+                return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 60;
             }
 
             // Function to check if a row contains 5 or more services, specifically for ID 56
