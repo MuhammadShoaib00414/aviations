@@ -631,14 +631,36 @@ if($hasPermission){
         <span class="menu-arrow"></span>
     </span>
     <div class="menu-sub menu-sub-accordion">
-        <div class="menu-item pt-1">
-            <a class="menu-link border border-light pe-2 rounded-0" href="{{url('billingreport')}}"
-                target="_blank">
+        <div data-kt-menu-trigger="click" class="menu-item pt-1 menu-accordion">
+            <span class="menu-link border border-light pe-2 rounded-0">
                 <span class="menu-bullet ms-8">
                     <span class="bullet bullet-dot"></span>
                 </span>
-                <span class="menu-title">Billing Report</span>
-            </a>
+                <span class="menu-title">Billing Reports</span>
+                <span class="menu-arrow"></span>
+            </span>
+            <div class="menu-sub menu-sub-accordion innerMenu menu-active-bg" kt-hidden-height="209"
+                style="display: none; overflow: hidden;">
+
+                <div class="menu-item pt-1">
+                    <a class="menu-link border border-light pe-2 rounded-0"
+                        href="{{url('Billing-Report')}}" target="_blank">
+                        <span class="menu-bullet ms-8">
+                            <span class="bullet bullet-dot"></span>
+                        </span>
+                        <span class="menu-title">View 1</span>
+                    </a>
+                </div>
+                <div class="menu-item pt-1">
+                    <a class="menu-link border border-light pe-2 rounded-0" href="{{url('Billing-Report-2')}}"
+                        target="_blank">
+                        <span class="menu-bullet ms-8">
+                            <span class="bullet bullet-dot"></span>
+                        </span>
+                        <span class="menu-title">View 2</span>
+                    </a>
+                </div>
+            </div>
         </div>
     </div>
 </div>
