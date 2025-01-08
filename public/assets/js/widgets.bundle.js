@@ -16552,6 +16552,7 @@ var KTChartsWidget6 = function () {
     }
 }();
 
+
 // Webpack support
 if (typeof module !== 'undefined') {
     module.exports = KTChartsWidget6;
