@@ -68,6 +68,7 @@ use App\Http\Controllers\Occ\OpsReportController;
 use App\Http\Controllers\CommentController;
 use App\Http\Controllers\EquipmentsController;
 use App\Http\Controllers\AssetInventoryController;
+use App\Http\Controllers\BillingReportController;
 use App\Http\Controllers\FhrController;
 
 use Flasher\Laravel\Facade\Flasher;
@@ -241,9 +242,12 @@ Route::get('/get-employees', [EquipmentsController::class, 'getEmployees']);
 
     Route::get('/asset-inventory/data', [AssetInventoryController::class, 'getAssignments'])->name('asset.inventory.data');
 Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name('asset.inventory');
-    // Route::view('/Flight-Tracker', 'pages.apps.flight-tracker.index');
-    // Route::view('/Flight-tracker', 'pages.apps.flight-tracker.flighttracker');
-    // Route::view('/Admin-Inventory', 'pages.apps.inventory.index');
+Route::get('/Billing-Report', [BillingReportController::class, 'index'])->name('billingreport');
+Route::get('/Billing-Report-data', [BillingReportController::class, 'getBillingReportData'])->name('billing.report.data');
+Route::get('/export-billing-report', [BillingReportController::class, 'exportBillingReport'])->name('export.flights');
+
+Route::get('/Billing-Report-2', [BillingReportController::class, 'index2'])->name('billingreport2');
+Route::get('/Billing-Report-data2', [BillingReportController::class, 'getBillingReportData2'])->name('billing.report.data2');
     Route::view('/Device-registration', 'pages.apps.hr-module.device-registration.index')->middleware('can:Device Registration');
 
     Route::view('/Flight-History', 'pages.apps.flight-tracker.flighthistory');
@@ -949,7 +953,6 @@ Route::get('/Admin-Inventory', [AssetInventoryController::class, 'index'])->name
         Route::view('/rostershours', 'pages.apps.hr-module.staff-list.roster-hours');
         Route::view('/officedutiestraining', 'pages.apps.hr-module.staff-list.office-duties');
         Route::view('/License-History', 'pages.apps.hr-module.staff-list.license-history');
-        Route::view('/billingreport', 'pages.apps.Finance.billingreport');
         Route::view('/punctuality-network', 'pages.apps.occ.punctuality.punctuality-network');
         Route::view('/By-station', 'pages.apps.occ.punctuality.by-station');
         Route::view('/Uld-report', 'pages.apps.occ.uld-report');
