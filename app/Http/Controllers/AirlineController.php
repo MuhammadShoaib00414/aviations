@@ -44,14 +44,6 @@ class AirlineController extends Controller
 
     public function index(Request $request)
     {
-
-        // SELECT COUNT(*)
-        // FROM flights
-        // WHERE airline_id IN (49)
-        //   AND (scheduled_arrival_time >= '2025-01-01 00:00:00' AND DATE(scheduled_departure_time) <= '2025-12-31 00:00:00')
-        //   AND status = 'Active'
-        //   AND airline_id IS NOT NULL
-        //   AND flights.deleted_at IS NULL;
         if ($request->ajax()) {
             if ($request->get('tab') === 'reports') {
                 $type = $request->get('type', 'All');
@@ -2819,10 +2811,7 @@ class AirlineController extends Controller
 
     public function list(Request $request, $id)
     {
-
-        // dd('sa');
         if (\Auth::user()->can('Airline Create')) {
-
             $users = User::select('id', 'name')->get();
             $generalInfo = ContactGeneral::where('airline_id', $id)->get();
             $airlineId = Airline::where('id', $id)->first(['id', 'name']);
@@ -2887,15 +2876,13 @@ class AirlineController extends Controller
                 ->get();
               
 
-          $servicesGroupedByUser = DB::table('staff_airline_slas')
-            ->where('airline_id', $airlineId->id ?? 0) // Use null coalescing for safety
-            ->pluck('service_id')
-            ->toArray();
+            $servicesGroupedByUser = DB::table('staff_airline_slas')
+                ->where('airline_id', $airlineId->id ?? 0) // Use null coalescing for safety
+                ->pluck('service_id')
+                ->toArray();
 
-// dd($servicesGroupedByUser);
             
             $staffServiceedit_ids = DB::table('airline_sla')->whereIn('id',$staffServiceedit->pluck('id')->toArray())->pluck('service_id')->toArray();
-            //    dd($staffServiceedit_ids,$staffServiceedit->pluck('id')->toArray());                                                           
             $countryid = Airline::where('id', $airline->id)->value('country_id');
             $unique_airport_ids = $airports;
             $iata_code = Airport::select('iata_code')->get();
@@ -2954,11 +2941,9 @@ class AirlineController extends Controller
                 ->where('caam.airline_id', $airlineId)
                 ->whereNotIn('u.id', $employees_ids)
                 ->get();
-            // dd(($employees));
             $staffapproservices = Service::select('name', 'id', 'abbr')->get();
             // $airportData = DB::table('airports')->pluck('icao_code', 'id');
             $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
-            
             
 
             return view(
@@ -3050,7 +3035,6 @@ class AirlineController extends Controller
         $staffapproservices = Service::select('name', 'id', 'abbr')->get();
         // $airportData = DB::table('airports')->pluck('icao_code', 'id');
         $airportData = DB::table('airports')->pluck('iata_code', 'id')->toArray();
-
         return view(
             'pages.apps.airlines.partials.list',
             [

@@ -42,8 +42,8 @@
             text-align: center;
         }
         div#approvedstaff_tables_edit_info {
-    display: none;
-}
+            display: none;
+        }
 
         span.theme-avtar_view {
             left: -200px!important;
@@ -72,9 +72,9 @@
             width: 100%;
             overflow: auto;
         }
-.deleteBtn:hover {
-    background-color: #c82333;
-}
+        .deleteBtn:hover {
+            background-color: #c82333;
+        }
 
     </style>
 
@@ -321,7 +321,6 @@
                                                 <td></td>
                                                 <td></td>
                                                 <td></td>
-
                                             @endif
                                             <td >
                                                 <div class="d-flex">
@@ -329,9 +328,6 @@
                                                     {{ $airport->icao_code }}
                                                 </div>
                                             </td>
-                                            {{-- <td class="text-center">{{ $airport->iata_code }} | {{ $airport->icao_code }}</td> --}}
-
-
 
                                             @foreach ($staffServiceedit as $key => $service)
                                                 @php
@@ -555,44 +551,42 @@
 
 
 @push('scripts')
-    <!-- <script src="https://cdn.jsdelivr.net/npm/@flasher/flasher@latest/dist/flasher.min.js"></script> -->
 
     <script>
-$(document).off('click', '.AirlineDeletes').on('click', '.AirlineDeletes', function () {
-    var employeeId = $(this).data('employee-id');
-    var airlineId = $(this).data('airline-id');
+        $(document).off('click', '.AirlineDeletes').on('click', '.AirlineDeletes', function () {
+            var employeeId = $(this).data('employee-id');
+            var airlineId = $(this).data('airline-id');
 
-    if (confirm('Are you sure you want to delete this employee from all airports?')) {
-        $.ajax({
-            type: 'POST',
-            url: '/hr/delete-employee-airline',
-            contentType: 'application/json',
-            data: JSON.stringify({
-                employee_id: employeeId,
-                airline_id: airlineId,
-                _token: '{{ csrf_token() }}'
-            }),
-            success: function (response) {
-                // Handle success
-                $.get('/get-flash-message', function (flasherHtml) {
-                    $('#flash-message-container').html(flasherHtml);
+            if (confirm('Are you sure you want to delete this employee from all airports?')) {
+                $.ajax({
+                    type: 'POST',
+                    url: '/hr/delete-employee-airline',
+                    contentType: 'application/json',
+                    data: JSON.stringify({
+                        employee_id: employeeId,
+                        airline_id: airlineId,
+                        _token: '{{ csrf_token() }}'
+                    }),
+                    success: function (response) {
+                        // Handle success
+                        $.get('/get-flash-message', function (flasherHtml) {
+                            $('#flash-message-container').html(flasherHtml);
+                        });
+                        // Remove the row after successful deletion
+                        $('tr[data-employee-id="' + employeeId + '"][data-airline-id="' + airlineId + '"]').remove();
+                    },
+                    error: function (xhr) {
+                        console.error("An error occurred: ", xhr);
+                        alert('An error occurred while deleting the employee from the airline.');
+                        if (xhr.responseJSON && xhr.responseJSON.message) {
+                            toastr.error(xhr.responseJSON.message);
+                        } else {
+                            toastr.error('An unexpected error occurred.');
+                        }
+                    }
                 });
-                // Remove the row after successful deletion
-                $('tr[data-employee-id="' + employeeId + '"][data-airline-id="' + airlineId + '"]').remove();
-            },
-            error: function (xhr) {
-                console.error("An error occurred: ", xhr);
-                alert('An error occurred while deleting the employee from the airline.');
-                if (xhr.responseJSON && xhr.responseJSON.message) {
-                    toastr.error(xhr.responseJSON.message);
-                } else {
-                    toastr.error('An unexpected error occurred.');
-                }
             }
         });
-    }
-});
-
 
         $(document).ready(function () {
             // Initialize the first table
@@ -654,8 +648,7 @@ $(document).off('click', '.AirlineDeletes').on('click', '.AirlineDeletes', funct
             });
         });
 
-           $('#submitSelection').off('click').on('click', function () {
-            console.log('Save button clicked');
+        $('#submitSelection').off('click').on('click', function () {
             var requests = [];
 
             $('.single-checkbox').each(function () {
@@ -697,7 +690,6 @@ $(document).off('click', '.AirlineDeletes').on('click', '.AirlineDeletes', funct
             });
         });
 
-        // Function to update "Select All" checkbox based on row checkboxes
         function updateSelectAllCheckbox(row) {
             var allCheckboxes = row.find('.single-checkbox');
             var allChecked = true;
@@ -737,73 +729,6 @@ $(document).off('click', '.AirlineDeletes').on('click', '.AirlineDeletes', funct
 
             }
         }
-        // $('#authorizeAccessButtons').one('click', function () {
-        //     console.log('Authorize Access button clicked.');
-        //     let selectedOptions = $('#employeeSelection option:selected');
-        //     let selectedEmployees = [];
-        //     let airportIds = [];
-
-        //     console.log('Selected options:', selectedOptions);
-
-        //     // Gather selected employee IDs and airport IDs
-        //     selectedOptions.each(function () {
-        //         selectedEmployees.push($(this).val());
-        //         airportIds.push($(this).data('airport-id'));
-        //     });
-
-        //     console.log('Selected Employees:', selectedEmployees);
-        //     console.log('Airport IDs:', airportIds);
-
-        //     if (selectedEmployees.length === 0) {
-        //         console.log('No employees selected.');
-        //         alert('Please select at least one employee.');
-        //         return;
-        //     }
-
-        //     console.log('Preparing to send AJAX request.');
-        //     $.ajax({
-        //         url: '{{ route("admin.authorize.access") }}',
-        //         method: 'POST',
-        //         data: {
-        //             _token: '{{ csrf_token() }}',
-        //             employee_ids: selectedEmployees,
-        //             airport_ids: airportIds,
-        //             airline_id: '{{ $airlineId }}'
-        //         },
-        //         dataType: 'json',
-        //         success: function (response) {
-        //             console.log('Server response:', response);
-        //             if (response.success) {
-        //                 console.log('Access authorized successfully.');
-        //                 renderFlashMessage();
-        //                 setTimeout(function () {
-        //                     location.reload();
-        //                 }, 5000); // Refresh the page after 5 seconds
-        //                 $('#employeeSelection').val(null).trigger('change');
-
-        //                 // Second AJAX call
-        //                 $.ajax({
-        //                     url: '/get-additional-data',
-        //                     method: 'GET',
-        //                     dataType: 'json',
-        //                     success: function(response) {
-        //                         console.log('Additional data:', response);
-        //                         // Handle additional data
-        //                     },
-        //                     error: function(xhr) {
-        //                         console.error("An error occurred while fetching additional data: ", xhr);
-        //                         handleError(xhr);
-        //                     }
-        //                 });
-        //             }
-        //         },
-        //         error: function (xhr) {
-        //             console.error("An error occurred: ", xhr);
-        //             handleError(xhr);
-        //         }
-        //     });
-        // });
-
 
         $(document).ready(function () {
             // Remove any existing click handlers to ensure no duplicate bindings
@@ -881,11 +806,13 @@ $(document).off('click', '.AirlineDeletes').on('click', '.AirlineDeletes', funct
                 $('#flash-message-container').html(flasherHtml);
             });
         }
+
         function handleError(xhr) {
             console.error("An error occurred: ", xhr);
             let message = xhr.responseJSON?.message || 'An unexpected error occurred.';
             toastr.error(message);
         }
+
         function filterTable() {
             const input = document.getElementById('searchInput');
             const filter = input.value.toLowerCase();
@@ -905,6 +832,7 @@ $(document).off('click', '.AirlineDeletes').on('click', '.AirlineDeletes', funct
                 rows[i].style.display = match ? '' : 'none';
             }
         }
+
         function filterTable() {
             const input = document.getElementById('searchInput');
             const filter = input.value.toLowerCase();
@@ -924,6 +852,7 @@ $(document).off('click', '.AirlineDeletes').on('click', '.AirlineDeletes', funct
                 rows[i].style.display = match ? '' : 'none';
             }
         }
+
         function filterTable() {
             const input = document.getElementById('searchInput');
             const filter = input.value.toLowerCase();

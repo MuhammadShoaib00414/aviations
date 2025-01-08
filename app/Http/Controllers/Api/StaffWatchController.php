@@ -855,10 +855,36 @@ class StaffWatchController extends Controller
             StaffSequence::insert($jsonData);
         }
 
+        $servicesDraffs = StaffSequence::with('slaService.airlineSla')
+                                    ->where('row', null)
+                                    ->where('date', $date)
+                                    ->where('airport_id', $airport_id)
+                                    ->get();
+
+        $servicesDraffs->map(function ($servicesDraff) {
+            $updateFromDraff = StaffSequencesDraff::where('airport_id', $servicesDraff->airport_id)
+                                                ->where('flight_no', $servicesDraff->flight_no)
+                                                ->where('sla_id', $servicesDraff->sla_id)
+                                                ->where('airline_id', $servicesDraff->airline_id)
+                                                ->where('dep_service', $servicesDraff->dep_service)
+                                                ->where('arr_service', $servicesDraff->arr_service)
+                                                ->where('turn_around_service', $servicesDraff->turn_around_service)
+                                                ->where('loop_count', $servicesDraff->loop_count)
+                                                ->first();
+
+            if ($updateFromDraff) {
+                $servicesDraff->row = $updateFromDraff->row;
+                $servicesDraff->save();
+            }
+        });
+
+
+
             // Fetch services ordered by flight and time
             $services = StaffSequence::with('slaService.airlineSla')
                 ->where('row', null)
                 ->where('date', $date)
+                ->where('airport_id', $airport_id)
                 ->get();
                 $services = $services->sortBy(function ($service) {
                     return [

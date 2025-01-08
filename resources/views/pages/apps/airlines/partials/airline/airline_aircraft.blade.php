@@ -524,8 +524,6 @@
             });
         }
 
-        
-
         // DataTables for Subfleet
         function loadAircraftSubfleet(){
             if ($.fn.DataTable.isDataTable('#kt_table_handling_subfleet')) {

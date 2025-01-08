@@ -613,8 +613,6 @@
         $(document).ready(function () {
 
 
-
-
             function loadTableData(filters = {}) {
                 const tableID = '#kt_airline_reports_yearly';
                 const sectionID = '#yearly';
@@ -715,10 +713,9 @@
                     table.columns.adjust().fixedColumns().relayout();
                 });
             }
-            loadTableData();
-
-
-
+            $(document).on('click','#report_tab',function(){
+                loadTableData();
+            });
 
             $('#generateButton').on('click', function () {
                 let data;

@@ -111,7 +111,10 @@
 
 @push('scripts')
     <script>
-        $(document).ready(function() {
+        $(document).on('click','#airline_service',function(){
+            if ($.fn.DataTable.isDataTable('#kt_table_handling_airline_service')) {
+                $('#kt_table_handling_airline_service').DataTable().destroy();
+            }
 
             $.ajax({
                 url: "{{ route('admin.airline-service.index') }}",

@@ -846,10 +846,6 @@ class FlightCommController extends Controller
         //Show Last ARR Data
         $lastArr = ARR::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
-        // Show Last PTS Data
-        $lastpts = Pts::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
-
-
         $handling_airport= "";
         $inbound_pairing_flight = "";
         $outbound_pairing_flight = "";
@@ -910,7 +906,7 @@ class FlightCommController extends Controller
             compact('flight_details', 'flight_messages', 'chat_flight',
                 'aircraftTypes', 'aircrafts', 'flight_numbers', 'h_airports', 'inbound_pairing_flight',
                 'outbound_pairing_flight','lastCkin','staffs','lastTrc','lastSsr','lastArr',
-                'flightNbr','airlines','airports','lastpts'));
+                'flightNbr','airlines','airports'));
     }
 
     public function check_in_save(Request $request)
@@ -2409,8 +2405,6 @@ class FlightCommController extends Controller
 
     public function fhr_save(Request $request)
     {
-
-
         $group   =   "";
         if (isset($request->records) && count($request->records) > 0) {
 
@@ -2440,11 +2434,19 @@ class FlightCommController extends Controller
          $records = $request->records;
 
          foreach ($records as $record){
-             Fhr::updateOrCreate([
-                'flight_id' => $flight_id,
-                'name' => $record['name'],
-                 'value' => $record['value'],
-            ]);
+            $exist = Fhr::where(['flight_id'=>$flight_id,'name'=>$record['name']])->first();
+            if (!empty($exist)) {
+                $exist->update([
+                    'name' => $record['name'],
+                    'value' => $record['value'],
+                ]);
+            } else {
+                Fhr::create([
+                    'flight_id' => $flight_id,
+                    'name' => $record['name'],
+                     'value' => $record['value'],
+                ]);
+            }
          }
 
         $data = [
@@ -3873,8 +3875,9 @@ class FlightCommController extends Controller
         $flight_id  =   $request->flight_id;
         $flight     =   Flight::select('airline_id')->where('id',$flight_id)->first();
         $airline_pts_fields = AirlinePtsField::where('airline_id',$flight->airline_id)->pluck('field_name')->toArray();
+        $lastpts = Pts::where('flight_id', $flight_id)->orderBy('id', 'desc')->first();
 
-        return view('pages.apps.flight-comms.partials.pts_bottom',compact('airline_pts_fields'));
+        return view('pages.apps.flight-comms.partials.pts_bottom',compact('airline_pts_fields','lastpts'));
     }
 
 }
