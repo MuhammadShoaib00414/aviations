@@ -16463,14 +16463,14 @@ var KTChartsWidget6 = function () {
 			        }                                                       
                 }
             },
-            dataLabels: {  // Docs: https://apexcharts.com/docs/options/datalabels/
-                enabled: true,              
-                textAnchor: 'start',  
-                offsetX: -25,                 
-				formatter: function (val) {
-					return val + ' mins';
-				}                                      
-            },             
+            // dataLabels: {  // Docs: https://apexcharts.com/docs/options/datalabels/
+            //     enabled: true,              
+            //     textAnchor: 'start',  
+            //     offsetX: -25,                 
+			// 	formatter: function (val) {
+			// 		return val + ' mins';
+			// 	}                                      
+            // },             
             legend: {
                 show: false
             },                               
@@ -16551,6 +16551,7 @@ var KTChartsWidget6 = function () {
         }   
     }
 }();
+
 
 // Webpack support
 if (typeof module !== 'undefined') {
