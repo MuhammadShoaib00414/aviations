@@ -12,6 +12,16 @@ class FhrController extends Controller
         $records = AirlineFhrField::where('airline_id',$id)->get();
         $pts_records = AirlinePtsField::where('airline_id', $id)->pluck('field_name')->toArray();
 
+        $fhr_fields  = [
+            'MISSED ARTSG 5 EXPLANATION',
+            'DELAY EXPLANATION',
+            'CHECK-IN/TKTG ISSUES',
+            'RAMP/CREWDISRUPTIVE PAX ETC',
+            'SAFETY/SECURITY/SYSTEM',
+            'OTHER',
+            'INVOL DENIED BOARDING',
+        ];  
+
         // PTS Options
         $pts_options = [
             'jetway/steps' => 'JETWAY / STEPS',
@@ -55,8 +65,7 @@ class FhrController extends Controller
             'mhb_dhr'=>'MHB DHR',
         ];
 
-        return view('pages.apps.airlines.partials.airline.airline_fhr_setting',['airline_id'=>$id,
-            'records'=>$records ,'pts_options'=> $pts_options, 'pts_records'=>$pts_records]);
+        return view('pages.apps.airlines.partials.airline.airline_fhr_setting',['airline_id'=>$id,'fhr_fields'=>$fhr_fields, 'records'=>$records ,'pts_options'=> $pts_options, 'pts_records'=>$pts_records]);
     }
 
     public function saveFhrSettings(Request $request)

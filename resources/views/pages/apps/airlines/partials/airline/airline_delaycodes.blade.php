@@ -453,13 +453,7 @@
                     $('#editdelayCodeGroupsDropdown').prop('disabled', false);
                 }
             });
-
-
-
-
         });
-
-
 
         function clearFormFields() {
             $('#numericCode').val('');
@@ -473,8 +467,6 @@
             $('#newGroupLocal').val('');
             $('#emailNotificationGroupsDropdown').val('');
         }
-
-
 
         $(document).ready(function() {
             $('#editdelayCodeGroupsDropdown, #editnewGroup').prop('disabled', false);
@@ -494,111 +486,114 @@
                 clearFormFields();
             });
 
-
-
             var airlineId = window.location.pathname.split('/').pop();
-            var delayTable = $('#kt_table_deley1').DataTable({
-                        processing: true,
-                        serverSide: true,
-                        searching: true,
-                        enableExport: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [
-                            [10, 25, 50, 100, 500, -1],
-                            [10, 25, 50, 100, 500, "All"]
-                        ],
-                        dom: 'lfrtip',
-                        scrollX: true,
-                        fixedColumns: {
-                            leftColumns: 3,
-                        },
-                        ajax: {
-                            url: "{{ route('admin.airline.delaycodes.index') }}",
-                            data: {
-                                airline_id: airlineId
-                            },
-                            data1: function(d) {
-                                d.airline_id = airlineId;
+            var delayTable;
+            function initializeDelayCodeDataTable(){
+                if ($.fn.DataTable.isDataTable('#kt_table_deley1')) {
+                    $('#kt_table_deley1').DataTable().destroy();
+                }
+             delayTable = $('#kt_table_deley1').DataTable({
+                processing: true,
+                serverSide: true,
+                searching: true,
+                enableExport: true,
+                paging: true,
+                pageLength: 500,
+                lengthMenu: [
+                    [10, 25, 50, 100, 500, -1],
+                    [10, 25, 50, 100, 500, "All"]
+                ],
+                dom: 'lfrtip',
+                scrollX: true,
+                fixedColumns: {
+                    leftColumns: 3,
+                },
+                ajax: {
+                    url: "{{ route('admin.airline.delaycodes.index') }}",
+                    data: {
+                        airline_id: airlineId
+                    },
+                    data1: function(d) {
+                        d.airline_id = airlineId;
 
-                            },
-                            type: "GET",
+                    },
+                    type: "GET",
+                },
+                    columns: [{
+                            data: 'sel',
+                            name: 'sel',
+                            orderable: false,
+                            searchable: false,
+                            className: 'text-center',
+                            render: function(data, type, full, meta) {
+                                return '<input type="checkbox" class="select-checkbox" data-id="' +
+                                    data + '';
+                            }
                         },
-                        columns: [{
-                                data: 'sel',
-                                name: 'sel',
-                                orderable: false,
-                                searchable: false,
-                                className: 'text-center',
-                                render: function(data, type, full, meta) {
-                                    return '<input type="checkbox" class="select-checkbox" data-id="' +
-                                        data + '';
-                                }
-                            },
-                            {
-                                data: 'DT_RowIndex',
-                                name: 'DT_RowIndex',
-                                orderable: false,
-                                searchable: false,
-                                className: 'text-center'
-                            },
-                            {
-                                data: 'group',
-                                name: 'group',
-                                class: 'text-nowrap',
-                                render: function(data, type, row) {
-                                    return data !== '' ? data : '-';
-                                }
-                            },
-                            {
-                                data: 'group_local',
-                                name: 'group_local',
-                                class: 'text-nowrap'
-                            },
-                            {
-                                data: 'airline',
-                                name: 'airline',
-                                class: 'text-nowrap',
-                                defaultContent: '-'
-                            },
-                            {
-                                data: 'numeric_code',
-                                name: 'numeric_code',
-                                defaultContent: '-'
-                            },
-                            {
-                                data: 'alpha_code',
-                                name: 'alpha_code',
-                                class: 'text-nowrap',
-                                defaultContent: '-'
-                            },
-                            {
-                                data: 'email_notification_group',
-                                name: 'email_notification_group',
-                            },
-                            {
-                                data: 'description',
-                                class: 'text-nowrap',
-                                name: 'description',
-                                defaultContent: '-'
-                            },
-                            {
-                                data: 'description_local',
-                                name: 'description_local',
-                                defaultContent: '-'
-                            },
-                            {
-                                data: 'explanation',
-                                name: 'explanation',
-                                class: 'text-nowrap',
-                                defaultContent: '-'
-                            },
-                            {
-                                data: 'explanation_local',
-                                name: 'explanation_local',
-                                defaultContent: '-'
-                            },
-                            @if ($mode == 'edit') {
+                        {
+                            data: 'DT_RowIndex',
+                            name: 'DT_RowIndex',
+                            orderable: false,
+                            searchable: false,
+                            className: 'text-center'
+                        },
+                        {
+                            data: 'group',
+                            name: 'group',
+                            class: 'text-nowrap',
+                            render: function(data, type, row) {
+                                return data !== '' ? data : '-';
+                            }
+                        },
+                        {
+                            data: 'group_local',
+                            name: 'group_local',
+                            class: 'text-nowrap'
+                        },
+                        {
+                            data: 'airline',
+                            name: 'airline',
+                            class: 'text-nowrap',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'numeric_code',
+                            name: 'numeric_code',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'alpha_code',
+                            name: 'alpha_code',
+                            class: 'text-nowrap',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'email_notification_group',
+                            name: 'email_notification_group',
+                        },
+                        {
+                            data: 'description',
+                            class: 'text-nowrap',
+                            name: 'description',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'description_local',
+                            name: 'description_local',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'explanation',
+                            name: 'explanation',
+                            class: 'text-nowrap',
+                            defaultContent: '-'
+                        },
+                        {
+                            data: 'explanation_local',
+                            name: 'explanation_local',
+                            defaultContent: '-'
+                        },
+                        @if ($mode == 'edit') {
                             data: null,
                             name: 'Actions',
                             class: 'text-nowrap',
@@ -610,31 +605,38 @@
                                 actions +=
                                     '<button  class="editBtn rounded-start w-45px" id="edit-delay" data-toggle="modal" data-target="#Editnewdelaymodal" data-id="' +
                                     row.id + '">Edit</button>'; @endif
-                            @if (auth()->user()->can('Airline Detail Delay Codes Delete')) actions += '<button id="delaydlt-btn_' + row.id +
-                                    '" class="deleteBtn rounded-end w-45px" data-id="' + row.id +
-                                    '">Delete</button>'; @endif
-                            return actions;
+                                @if (auth()->user()->can('Airline Detail Delay Codes Delete')) actions += '<button id="delaydlt-btn_' + row.id +
+                                        '" class="deleteBtn rounded-end w-45px" data-id="' + row.id +
+                                        '">Delete</button>'; @endif
+                                return actions;
+                            }
                         }
-                    }
-                    @elseif($mode == 'view') {
-                        data: null,
-                        name: 'Actions',
-                        render: function() {
-                            return '';
+                        @elseif($mode == 'view') {
+                            data: null,
+                            name: 'Actions',
+                            render: function() {
+                                return '';
+                            },
+                            visible: false
                         },
-                        visible: false
-                    },
-                    @endif
+                        @endif
 
 
-                ],
-                // select: {
-                //     style: 'single',
-                // },
-                createdRow: function(row, data, dataIndex) {
-                    $('td:eq(1)', row).html(dataIndex + 1);
-                },
+            ],
+            // select: {
+            //     style: 'single',
+            // },
+            createdRow: function(row, data, dataIndex) {
+                $('td:eq(1)', row).html(dataIndex + 1);
+            },
+            
         });
+            }
+
+            $(document).on('click','#delcode',function(){
+                initializeDelayCodeDataTable();
+            })
+
         $(document).on('click', '#add-btn', function() {
             var airlineId = window.location.pathname.split('/').pop(); // Extract airline ID from URL
 
@@ -743,8 +745,6 @@
         });
 
 
-
-
         $(document).on('click', '#edit-btndelay', function() {
             var editId = $('#edit-btndelay').data('edit-id'); // Get the selected delay code ID
             var selectedGroup = $('#editdelayCodeGroupsDropdown').val();
@@ -790,7 +790,6 @@
             });
         });
 
-
         function getSelectedAirlineId(inputElement, datalistId) {
             var enteredValue = inputElement.val().trim().toLowerCase();
             var matchingOption = $(datalistId + ' option').filter(function() {
@@ -803,8 +802,6 @@
                 return null; // If no match is found, return null
             }
         }
-
-
 
         function resetForm() {
             $('#selectAllCheckbox').prop('checked', false);

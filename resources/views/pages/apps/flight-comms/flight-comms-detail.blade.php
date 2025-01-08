@@ -3308,7 +3308,8 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
             return `${formattedHours}:${formattedMinutes}`;
             return now.toUTCString();
         }
-        $('.getTimeButton').click(function() {
+
+        $(document).on('click','.getTimeButton',function(){
             const utcTime = getCurrentUTCTime();
             let parentDiv = $(this).parent();
             parentDiv.find('.utcTimeInput').val(utcTime).change();
@@ -3354,6 +3355,14 @@ if (in_array($flight_details['departure_airport_id'], $h_airports)) {
                 },
                 success: function(response) {
                     jQuery('#ptsForm').html(response);
+                    $(".kt_datepicker_8").flatpickr({
+                        enableTime: true,
+                        noCalendar: true,
+                        dateFormat: "H:i",
+                        time_24hr: true,
+                    });
+
+
                 },
                 error: function() {
                     console.log("error in getting attach");

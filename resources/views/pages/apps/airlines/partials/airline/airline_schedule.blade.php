@@ -143,8 +143,4 @@
 
         </tbody>
     </table>
-
-
-
-
 </div>
