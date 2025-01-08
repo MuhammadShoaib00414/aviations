@@ -784,7 +784,7 @@
                         title: 'Airline',
                         data: 'name'
                     });
-                   
+
                     columns.push({
                         title: 'IATA',
                         data: 'iata'
@@ -803,7 +803,7 @@
                         title: 'Airline',
                         data: 'name'
                     });
-                  
+
                     columns.push({
                         title: 'IATA',
                         data: 'iata'
@@ -1303,79 +1303,45 @@
                 if (period === 'daily' && dateFrom && dateTo) {
                     const fromDate = new Date(dateFrom);
                     const toDate = new Date(dateTo);
-                    const totalDays = Math.ceil(Math.abs(toDate.getTime() - fromDate.getTime()) / (1000 *
-                        60 * 60 * 24));
+                    const totalDays = Math.ceil(Math.abs(toDate - fromDate) / (1000 * 60 * 60 * 24));
+
                     console.log('Total days:', totalDays);
-                    const selectedMonths = [];
-                    const selectedYears = [];
 
-                    for (let date = fromDate; date <= toDate; date = new Date(date.setDate(date.getDate() +
-                        1))) {
-                        const month = date.getMonth() + 1;
-                        const year = date.getFullYear();
+                    // Initialize an array to hold the column configurations
+                    let columnTitles = [];
 
-                        if (!selectedMonths.includes(month)) {
-                            selectedMonths.push(month);
-                        }
-
-                        if (!selectedYears.includes(year)) {
-                            selectedYears.push(year);
-                        }
-                    }
-
-                    console.log('Step 3: Initializing columns');
-                    let columnTitles = []; // Initialize columns
-
-                    if (selectedMonths && selectedMonths.length > 0 && selectedYears && selectedYears.length > 0) {
-                        console.log('Step 2: Iterating over selected months', selectedMonths);
-                        console.log('Step 2: Iterating over selected years', selectedYears);
-                        let columnTitles = []; // Initialize columns
-                        selectedYears.forEach(function (year) {
-                            console.log('Step 4: Iterating over selected years', year);
-                            selectedMonths.forEach(function (month) {
-                                console.log('Step 5: Iterating over selected months', month);
-                                // Validate the month parameter
-                                if (month < 1 || month > 12) {
-                                    console.error('Invalid month:', month);
-                                    return;
-                                }
-                                // Correct the days in the current month
-                                let daysInMonth = new Date(year, month, 0).getDate();
-                                console.log(`Step 6: Number of days in month ${month}, year ${year}:`, daysInMonth);
-                                for (let day = 1; day <= 30; day++) {
-                                    console.log('Step 7: Iterating over days', day);
-                                    // Correct initialization of the date
-                                    let date = new Date(year, month - 1, day);
-                                    let utcDate = new Date(Date.UTC(year, month - 1, day));
-
-                                    let formattedDate = utcDate.toISOString().split('T')[0].replace(/-/g, '_');
-                                    let columnTitle = utcDate.toLocaleDateString('en-US', {
-                                        day: '2-digit',
-                                        month: 'short',
-                                        year: 'numeric',
-                                    });
-
-                                    // Ensure no duplicates
-                                    if (!columnTitles.includes(formattedDate)) {
-                                        columnTitles.push(formattedDate); // Add to avoid duplicates
-                                        columns.push({
-                                            data: formattedDate,
-                                            title: columnTitle,
-                                            visible: true,
-                                            class: 'text-center',
-                                            searchable: false,
-                                            orderable: false
-                                        });
-                                        console.log('Added column:', { data: formattedDate, title: columnTitle });
-                                    } else {
-                                        console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
-                                    }
-                                }
-                            });
+                    // Loop through each day in the specified date range
+                    for (let date = new Date(fromDate); date <= toDate; date.setDate(date.getDate() + 1)) {
+                        const utcDate = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+                        const formattedDate = utcDate.toISOString().split('T')[0].replace(/-/g, '_'); // Format as Y_m_d
+                        const columnTitle = utcDate.toLocaleDateString('en-US', {
+                            day: '2-digit',
+                            month: 'short',
+                            year: 'numeric',
                         });
-                    } else {
-                        console.error('No selected months or years provided.');
+
+                        // Avoid duplicates in column titles
+                        if (!columnTitles.some(column => column.data === formattedDate)) {
+                            columnTitles.push({
+                                data: formattedDate,
+                                title: columnTitle,
+                                visible: true,
+                                class: 'text-center',
+                                searchable: false,
+                                orderable: false
+                            });
+                            console.log('Added column:', { data: formattedDate, title: columnTitle });
+                        } else {
+                            console.warn('Duplicate column skipped:', { data: formattedDate, title: columnTitle });
+                        }
                     }
+
+                    // Log final column configuration for debugging
+                    console.log('Final columns:', columnTitles);
+
+                    // Further code to apply the columns in your table configuration...
+                } else {
+                    console.error('Invalid period or date range.');
                 }
 
                 if (period === 'yearly') {
@@ -1385,7 +1351,7 @@
                     //         title: 'Airports',
                     //     });
                     // }
-                    console.log('yearly' , selectedYears);
+                    console.log('yearly', selectedYears);
                     if (dateFrom && dateTo) {
                         const fromYear = new Date(dateFrom).getFullYear();
                         const toYear = new Date(dateTo).getFullYear();
@@ -1421,22 +1387,22 @@
                 thead.append(headerRow);
 
 
-            
+
                 $(tableID).DataTable({
                     processing: true,
-                        searching: true,
-                        paging: true,
-                        pageLength: 500,
-                        lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
-                        dom: 'lfrtip',
-                        fixedHeader: true,
-                        scrollX: true, // Enable horizontal scrolling
-                        fixedColumns: {
-                            leftColumns: 5 // Freeze the first three columns
-                        },
-                        language: {
-                            info: "_TOTAL_ entries"
-                        },
+                    searching: true,
+                    paging: true,
+                    pageLength: 500,
+                    lengthMenu: [[10, 25, 50, 100, 500, -1], [10, 25, 50, 100, 500, "All"]],
+                    dom: 'lfrtip',
+                    fixedHeader: true,
+                    scrollX: true, // Enable horizontal scrolling
+                    fixedColumns: {
+                        leftColumns: 5 // Freeze the first three columns
+                    },
+                    language: {
+                        info: "_TOTAL_ entries"
+                    },
                     ajax: {
                         url: '/admin/airlines',
                         type: 'GET',
@@ -1475,7 +1441,7 @@
                     //     [10, 25, 50, 100, 500]
                     // ]
                 });
-            
+
                 loadTableData(filters);
             });
 
@@ -1494,12 +1460,14 @@
 @endpush
 <style>
     .ms-options-wrap>.ms-options .ms-selectall {
-    text-transform: capitalize!important;
+        text-transform: capitalize !important;
 
-}
-.ms-options-wrap>.ms-options .ms-selectall {
-    text-transform: capitalize !important;
-}
+    }
+
+    .ms-options-wrap>.ms-options .ms-selectall {
+        text-transform: capitalize !important;
+    }
+
     div#kt_airline_reports_yearly_length {
         position: absolute !important;
         right: 0 !important;
@@ -1515,7 +1483,6 @@
     }
 </style>
 <style scoped>
-
     /* .dataTables_scrollHeadInner {
         width: 1588px !important;
         padding-right: 0px !important;
