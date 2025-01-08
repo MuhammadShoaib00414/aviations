@@ -961,7 +961,7 @@ class StaffWatchController extends Controller
             // Function to check if a gap exceeds 1 hour
             function isGapTooLarge($lastEndTime, $currentStartTime)
             {
-                return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 120;
+                return $lastEndTime && $currentStartTime->diffInMinutes($lastEndTime) > 90;
             }
 
             // Function to check if a row contains 5 or more services, specifically for ID 56
@@ -1315,7 +1315,7 @@ class StaffWatchController extends Controller
                     ->get();
 
                     $servicesFlights = $servicesFlights->filter(function ($service) {
-                        return in_array($service->slaService->airlineSla->service_id, [33,34, 35, 39]);
+                        return in_array($service->slaService->airlineSla->service_id, [34, 35, 39]);
                     });
                     // Check if there are any services for the current flight
                     if (isset($servicesFlights[0]) && $servicesFlights->isNotEmpty()) {
